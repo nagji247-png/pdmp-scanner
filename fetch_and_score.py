@@ -179,6 +179,22 @@ HISTORY_FILE = "history.csv"
 MARKET_SIGNAL_HISTORY_FILE = "market_signal_history.json"
 
 
+def trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=45):
+    """Return True only while a scheduled Trends slot is within its IST grace window."""
+    if slot_id not in slot_labels or not isinstance(now_utc, dt.datetime):
+        return False
+    ist_tz = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    run_time = now_utc
+    if run_time.tzinfo is None:
+        run_time = run_time.replace(tzinfo=dt.timezone.utc)
+    run_time = run_time.astimezone(ist_tz)
+    expected = dt.datetime.combine(
+        run_time.date(), dt.time.fromisoformat(slot_labels[slot_id]), tzinfo=ist_tz
+    )
+    delay_minutes = (run_time - expected).total_seconds() / 60
+    return 0 <= delay_minutes <= grace_minutes
+
+
 def clean(obj):
     """NaN या infinity को 0 से बदलता है, ताकि JSON फ़ाइल सही बने।"""
     if isinstance(obj, float):
@@ -6470,10 +6486,20 @@ def main():
                 continue
 
     if trends_scan and slot_id in slot_labels:
-        if trends.get("ok") and trends.get("source_data_time") and all(
-            isinstance(trends.get(k), (int, float))
-            for k in ("bull_score_pct", "bear_score_pct", "neutral_score_pct")
-        ):
+        _slot_in_grace = trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=45)
+        _slot_has_valid_data = (
+            trends.get("ok") and trends.get("source_data_time") and all(
+                isinstance(trends.get(k), (int, float))
+                for k in ("bull_score_pct", "bear_score_pct", "neutral_score_pct")
+            )
+        )
+        if not _slot_in_grace:
+            slot_state["slots"][slot_id] = {
+                "time": slot_labels[slot_id], "status": "missed",
+                "checked_at": now_utc.isoformat(),
+                "error": "निर्धारित समय के 45 मिनट बाद रन शुरू हुआ; यह स्लॉट दैनिक औसत में शामिल नहीं होगा",
+            }
+        elif _slot_has_valid_data:
             slot_state["slots"][slot_id] = {
                 "time": slot_labels[slot_id], "status": "success",
                 "source_data_time": trends.get("source_data_time"),
@@ -6570,11 +6596,15 @@ def main():
         trends["daily_label"] = "दैनिक औसत अधूरा — नवीनतम सफल रीडिंग"
         failed = [slot_labels[key] for key in required_slots
                   if slot_records.get(key, {}).get("status") == "failed"]
+        missed = [slot_labels[key] for key in required_slots
+                  if slot_records.get(key, {}).get("status") == "missed"]
         pending = [slot_labels[key] for key in required_slots
-                   if slot_records.get(key, {}).get("status") not in ("success", "failed")]
+                   if slot_records.get(key, {}).get("status") not in ("success", "failed", "missed")]
         details = []
         if failed:
             details.append("असफल: " + ", ".join(failed))
+        if missed:
+            details.append("समय-सीमा पार: " + ", ".join(missed))
         if pending:
             details.append("बाकी: " + ", ".join(pending))
         trends["daily_status_note"] = "दैनिक औसत अधूरा (" + "; ".join(details) + ")"

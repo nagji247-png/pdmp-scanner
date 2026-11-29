@@ -6,6 +6,7 @@ on:
   pull_request:
     paths:
       - "fetch_and_score.py"
+      - "tests/test_trends_slot_grace.py"
       - "signal_performance.py"
       - "signal-performance.js"
       - "tests/test_signal_performance.py"
@@ -32,6 +33,7 @@ on:
     branches: [main]
     paths:
       - "fetch_and_score.py"
+      - "tests/test_trends_slot_grace.py"
       - "signal_performance.py"
       - "signal-performance.js"
       - "tests/test_signal_performance.py"
@@ -113,6 +115,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_client_ce_pe_provisional_score.py' -v
           python -m unittest discover -s tests -p 'test_client_futures_forward_validation.py' -v
           python -m unittest discover -s tests -p 'test_client_futures_promotion.py' -v
+          python -m unittest discover -s tests -p 'test_trends_slot_grace.py' -v
       - name: Run PDMP scan
         env:
           # Manual dispatch, तय चार schedule स्लॉट और allowlisted Trends recovery पर ही Trends चलेगा।
