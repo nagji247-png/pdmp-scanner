@@ -16,6 +16,10 @@ DATA_ONLY_COMPONENTS = (
     "stock_basket",
 )
 
+# Equal base weights approved for the six market-data categories. The score
+# gate renormalizes only across components that independently pass validation.
+DATA_ONLY_WEIGHTS = {name: 1.0 for name in DATA_ONLY_COMPONENTS}
+
 
 def _finite_number(value):
     if isinstance(value, bool):
