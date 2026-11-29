@@ -28,6 +28,7 @@ on:
       - "market_signal_archive_backtest.py"
       - "offline_contrarian_market_backtest.py"
       - "atm_option_window_backtest.py"
+      - "atm_p4_pair_audit.py"
       - "tests/**"
       - ".github/workflows/oi-research-validation.yml"
 
@@ -183,7 +184,7 @@ jobs:
           print("|---|---:|---:|---:|---:|")
           for asset, row in report["by_asset"].items():
               print(f"| {asset} | {row['leg_count']} | {row['classified_leg_count']} | {row['unclassified_leg_count']} | {row['pair_count']} |")
-          print("\\n- Exact key: index + signal date + next-session date + expiry + strike; CE and PE are never substituted.")
+          print("\n- Exact key: index + signal date + next-session date + expiry + strike; CE and PE are never substituted.")
           print("- Production score changed: **No** · Live-score eligible: **No**")
           PY
       - name: Upload P4 FAR pair audit artifacts
