@@ -128,6 +128,7 @@ def main():
     date_index_skip_reasons = {}
     window_ledger = []
     skipped_date_index_count = 0
+    oi_archive_missing_date_index_count = 0
     # One record per unique next-session date, with exact contracts required by
     # the existing signal report. Window duplicates are retained in output rows.
     requests_by_day = defaultdict(dict)
@@ -142,6 +143,8 @@ def main():
                 continue
             skipped_date_index_count += 1
             reasons = entry.get("reasons") or ["unspecified_date_skip"]
+            if any(reason in ("missing_previous_OI", "missing_current_OI") for reason in reasons):
+                oi_archive_missing_date_index_count += 1
             for reason in reasons:
                 date_index_skip_reasons[reason] = date_index_skip_reasons.get(reason, 0) + 1
             for window in WINDOWS:
@@ -242,10 +245,10 @@ def main():
         "skipped_date_index_observation_count": skipped_date_index_count,
         "date_index_skip_reasons": date_index_skip_reasons,
         "oi_archive_scope_definition": "Candidate close-archive date/index observations with both previous-session and signal-session OI records present; this is measured within the candidate close-date universe, not as a claim that all 81 OI sessions are represented.",
-        "oi_archive_eligible_date_index_observations": requested_date_observations - skipped_date_index_count,
+        "oi_archive_eligible_date_index_observations": requested_date_observations - oi_archive_missing_date_index_count,
         "oi_archive_emitted_date_index_observations": observation_count,
-        "oi_archive_date_index_coverage_pct": round(100 * observation_count / (requested_date_observations - skipped_date_index_count), 2) if requested_date_observations > skipped_date_index_count else None,
-        "oi_archive_outside_or_missing_date_index_observations": skipped_date_index_count,
+        "oi_archive_date_index_coverage_pct": round(100 * observation_count / (requested_date_observations - oi_archive_missing_date_index_count), 2) if requested_date_observations > oi_archive_missing_date_index_count else None,
+        "oi_archive_missing_date_index_observations": oi_archive_missing_date_index_count,
         "window_availability_pct": round(100 * available_window_count / requested_window_count, 2) if requested_window_count else None,
         "observed_window_availability_pct": round(100 * available_window_count / observed_window_count, 2) if observed_window_count else None,
         "window_unavailable_reasons": window_unavailable_reasons,
