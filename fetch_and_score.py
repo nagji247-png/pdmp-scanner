@@ -5937,7 +5937,7 @@ def compact_trends_slot_evidence(trends):
         if not isinstance(source, dict):
             evidence.append({"id": key, "time": label, "status": "pending"})
             continue
-        status = source.get("status") if source.get("status") in ("success", "failed") else "pending"
+        status = source.get("status") if source.get("status") in ("success", "failed", "missed") else "pending"
         row = {"id": key, "time": label, "status": status}
         if status == "success":
             row.update({
@@ -5949,9 +5949,9 @@ def compact_trends_slot_evidence(trends):
                 "neutral_pct": source.get("neutral_pct"),
                 "crowd_pct": source.get("crowd_pct"),
             })
-        elif source.get("checked_at"):
+        if status in ("failed", "missed") and source.get("checked_at"):
             row["checked_at"] = source.get("checked_at")
-        if status == "failed" and source.get("error"):
+        if status in ("failed", "missed") and source.get("error"):
             row["error"] = str(source.get("error"))[:240]
         evidence.append(row)
     return {"date": daily.get("date"), "slots": evidence}
