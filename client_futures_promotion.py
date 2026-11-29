@@ -193,6 +193,51 @@ def load_client_futures_promotion(scan_date, path=None):
     }
 
 
+def build_client_futures_diagnostic(context, scan_date, weight=15.0, max_age_days=3):
+    """Expose the raw CLIENT Futures arithmetic as display-only evidence before promotion.
+
+    This is an unvalidated direct-orientation diagnostic, not a directional signal.
+    It is intentionally kept out of provisional and combined scores.
+    """
+    if not isinstance(context, dict) or context.get("available") is not True:
+        return None
+    try:
+        source_date = dt.date.fromisoformat(str(context.get("source_date"))[:10])
+        current_date = dt.date.fromisoformat(str(scan_date)[:10])
+    except (TypeError, ValueError):
+        return None
+    age = (current_date - source_date).days
+    if age < 0 or age > max_age_days:
+        return None
+    evidence = context.get("evidence_components") or {}
+    long_row, short_row = evidence.get("futures_long"), evidence.get("futures_short")
+    if not isinstance(long_row, dict) or not isinstance(short_row, dict):
+        return None
+    try:
+        long_change = float(long_row.get("change"))
+        short_change = float(short_row.get("change"))
+        gross = float(long_row.get("previous_gross")) + float(short_row.get("previous_gross"))
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if not all(map(lambda x: x == x and abs(x) != float("inf"), (long_change, short_change, gross))) or gross <= 0:
+        return None
+    score = clamp_score(10.0 * (long_change - short_change) / gross)
+    if score is None:
+        return None
+    return build_component(
+        score,
+        context.get("source") or "NSE official participant-wise OI · CLIENT Index Futures",
+        source_date.isoformat(),
+        weight,
+        validation_status="DIAGNOSTIC_ONLY",
+        orientation="direct_unvalidated",
+        scope="shared market-wide CLIENT Index Futures; not index-specific",
+        display_only=True,
+        auto_promoted=False,
+        reason="14-session prospective gate पूरा नहीं; raw direct-orientation arithmetic केवल diagnostic display के लिए।",
+    )
+
+
 def build_client_futures_component(context, scan_date, promotion, weight=15.0, max_age_days=3):
     """Create a shared provisional component only after the guarded promotion passes."""
     if not isinstance(promotion, dict) or promotion.get("eligible_for_provisional_final") is not True:
