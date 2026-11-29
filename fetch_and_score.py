@@ -1127,6 +1127,52 @@ def build_asset_component_breakdowns(
             experimental_combined_final = build_data_only_test_score(
                 experimental_combined_components, adaptive_data_only_weights, news_source_date,
             )
+
+            # Separate source-validation progress from the stricter 60-session
+            # prospective directional promotion gate. Only components that
+            # already carry an explicit upstream VALIDATED decision can enter
+            # this partial score; raw diagnostics and unvalidated data stay out.
+            progress_components = {}
+            for key, row in experimental_combined_components.items():
+                if (
+                    isinstance(row, dict)
+                    and row.get("upstream_eligible") is True
+                    and row.get("upstream_validation_status") == "VALIDATED"
+                ):
+                    progress_components[key] = {
+                        "eligible": True,
+                        "validation_status": "VALIDATED",
+                        "score": row.get("score"),
+                        "source": row.get("source"),
+                        "source_date": row.get("source_date"),
+                        "observations": row.get("observations"),
+                    }
+            validation_progress_score = build_data_only_test_score(
+                progress_components, DATA_ONLY_WEIGHTS, news_source_date,
+                minimum_observations=1,
+            )
+            validation_progress_score["scope"] = (
+                "SOURCE-VALIDATED PARTIAL SCORE · predictive 60-session backtest remains separate"
+            )
+            validation_progress_score["display_label"] = (
+                "SOURCE-VALIDATED PARTIAL SCORE"
+                if validation_progress_score.get("status") == "available"
+                else "VALIDATION IN PROGRESS"
+            )
+            experimental_combined_final["validation_progress_score"] = validation_progress_score
+            if experimental_combined_final.get("status") != "available" and validation_progress_score.get("status") == "available":
+                experimental_combined_final["display_score"] = validation_progress_score.get("score")
+                experimental_combined_final["display_status"] = "partial"
+                experimental_combined_final["display_label"] = "SOURCE-VALIDATED PARTIAL SCORE"
+            elif experimental_combined_final.get("status") == "available":
+                experimental_combined_final["display_score"] = experimental_combined_final.get("score")
+                experimental_combined_final["display_status"] = "validated"
+                experimental_combined_final["display_label"] = "VALIDATED DATA-ONLY TEST SCORE"
+            else:
+                experimental_combined_final["display_score"] = None
+                experimental_combined_final["display_status"] = "validation_in_progress"
+                experimental_combined_final["display_label"] = "VALIDATION IN PROGRESS"
+
             experimental_combined_final["weight_validation"] = data_only_weight_validation
             experimental_combined_final["withheld_components"] = {
                 key: row["withheld_reason"]
