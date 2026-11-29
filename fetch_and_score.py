@@ -1165,7 +1165,7 @@ def build_asset_component_breakdowns(
             )
             experimental_combined_final["display_label"] = (
                 "DATA-ONLY TEST SCORE" if experimental_combined_final.get("status") == "available"
-                else "NOT YET ELIGIBLE"
+                else "डेटा जमा / जाँच जारी"
             )
 
         applicable_names = set(components)
