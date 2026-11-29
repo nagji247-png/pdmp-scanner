@@ -31,6 +31,10 @@ on:
       - "market_signal_archive_backtest.py"
       - "offline_contrarian_market_backtest.py"
       - "atm_option_window_backtest.py"
+      - "index_oi_forward_validation.py"
+      - "index_oi_expiry_research.py"
+      - "nse_index_option_oi.json"
+      - "nse_index_close_archive.json"
       - "tests/**"
       - ".github/workflows/oi-research-validation.yml"
 
