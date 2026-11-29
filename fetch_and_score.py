@@ -7,7 +7,7 @@ from component_scoring import (
     parse_utc_timestamp,
     compare_mcx_bhavcopy_contract_oi, compare_nse_udiff_index_futures_oi,
 )
-from data_only_test_score import DATA_ONLY_COMPONENTS, DATA_ONLY_WEIGHTS, build_data_only_test_score
+from data_only_test_score import (DATA_ONLY_COMPONENTS, DATA_ONLY_WEIGHTS, build_data_only_test_score, build_source_validated_progress_score)
 from data_only_weight_validation import (
     apply_backtest_validation, load_data_only_weight_validation,
 )
@@ -1132,24 +1132,8 @@ def build_asset_component_breakdowns(
             # prospective directional promotion gate. Only components that
             # already carry an explicit upstream VALIDATED decision can enter
             # this partial score; raw diagnostics and unvalidated data stay out.
-            progress_components = {}
-            for key, row in experimental_combined_components.items():
-                if (
-                    isinstance(row, dict)
-                    and row.get("upstream_eligible") is True
-                    and row.get("upstream_validation_status") == "VALIDATED"
-                ):
-                    progress_components[key] = {
-                        "eligible": True,
-                        "validation_status": "VALIDATED",
-                        "score": row.get("score"),
-                        "source": row.get("source"),
-                        "source_date": row.get("source_date"),
-                        "observations": row.get("observations"),
-                    }
-            validation_progress_score = build_data_only_test_score(
-                progress_components, DATA_ONLY_WEIGHTS, news_source_date,
-                minimum_observations=1,
+            validation_progress_score = build_source_validated_progress_score(
+                experimental_combined_components, DATA_ONLY_WEIGHTS, news_source_date,
             )
             validation_progress_score["scope"] = (
                 "SOURCE-VALIDATED PARTIAL SCORE · predictive 60-session backtest remains separate"
