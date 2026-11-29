@@ -6,7 +6,7 @@ from pathlib import Path
 
 from client_futures_promotion import (
     evaluate_client_futures_promotion, build_client_futures_component,
-    load_client_futures_promotion, wilson_lower_bound,
+    load_client_futures_promotion, wilson_lower_bound, build_client_futures_diagnostic,
 )
 
 
@@ -75,6 +75,29 @@ class ClientFuturesPromotionTests(unittest.TestCase):
         self.assertAlmostEqual(component["score"], 0.02, places=2)
         self.assertTrue(component["auto_promoted"])
         self.assertTrue(component["not_index_specific"])
+
+    def test_diagnostic_score_is_available_before_promotion_but_display_only(self):
+        context = {
+            "available": True, "source": "NSE official participant OI",
+            "source_date": "2026-11-27",
+            "evidence_components": {
+                "futures_long": {"change": 10229, "previous_gross": 150618},
+                "futures_short": {"change": -5941, "previous_gross": 77370},
+            },
+        }
+        component = build_client_futures_diagnostic(context, "2026-11-29")
+        self.assertIsNotNone(component)
+        self.assertAlmostEqual(component["score"], 0.709, places=3)
+        self.assertEqual(component["validation_status"], "DIAGNOSTIC_ONLY")
+        self.assertTrue(component["display_only"])
+        self.assertFalse(component["auto_promoted"])
+
+    def test_diagnostic_score_rejects_stale_or_incomplete_context(self):
+        stale = {"available": True, "source": "NSE", "source_date": "2026-11-20",
+                 "evidence_components": {"futures_long": {"change": 1, "previous_gross": 2},
+                                         "futures_short": {"change": 1, "previous_gross": 2}}}
+        self.assertIsNone(build_client_futures_diagnostic(stale, "2026-11-29"))
+
 
     def test_stale_report_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
