@@ -1110,6 +1110,10 @@ def build_asset_component_breakdowns(
                         if row.get("matched_observations") is not None
                         else 1
                         if key == "stock_basket" and int(row.get("matched") or 0) > 0
+                        else 1
+                        if key == "client_ce_pe"
+                        and isinstance(row.get("evidence_fields"), list)
+                        and len(row.get("evidence_fields")) == 4
                         else None
                     ),
                     "withheld_reason": (
