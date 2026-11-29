@@ -177,3 +177,44 @@ def build_data_only_test_score(
         "minimum_observations": min_obs,
         "scan_date": scanned.isoformat(),
     }
+
+
+def build_source_validated_progress_score(
+    components,
+    weights,
+    scan_date,
+    max_age_days=3,
+):
+    """Build an explicitly partial score from source-validated components only.
+
+    This is a progress display, not predictive validation. It requires the
+    upstream component's explicit eligible=True + VALIDATED decision, dated
+    source evidence, a finite score, and at least one observation. The
+    prospective 60-session next-session backtest remains a separate stricter
+    gate for the final validated TEST score and adaptive weights.
+    """
+    supplied = components if isinstance(components, dict) else {}
+    eligible = {}
+    for name in DATA_ONLY_COMPONENTS:
+        row = supplied.get(name)
+        if not isinstance(row, dict):
+            continue
+        if row.get("eligible") is not True or row.get("validation_status") != "VALIDATED":
+            continue
+        eligible[name] = {
+            "eligible": True,
+            "validation_status": "VALIDATED",
+            "score": row.get("score"),
+            "source": row.get("source"),
+            "source_date": row.get("source_date"),
+            "observations": row.get("observations"),
+        }
+    result = build_data_only_test_score(
+        eligible, weights, scan_date,
+        minimum_observations=1,
+        max_age_days=max_age_days,
+    )
+    result["score_type"] = "SOURCE_VALIDATED_PROGRESS_ONLY"
+    result["predictive_backtest_required"] = True
+    result["predictive_backtest_minimum_sessions"] = 60
+    return result
