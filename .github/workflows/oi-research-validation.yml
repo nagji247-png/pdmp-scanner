@@ -15,6 +15,10 @@ on:
       - "market_signal_archive_backtest.py"
       - "offline_contrarian_market_backtest.py"
       - "atm_option_window_backtest.py"
+      - "index_oi_forward_validation.py"
+      - "index_oi_expiry_research.py"
+      - "nse_index_option_oi.json"
+      - "nse_index_close_archive.json"
       - "tests/**"
       - ".github/workflows/oi-research-validation.yml"
   push:
@@ -160,6 +164,36 @@ jobs:
         with:
           name: atm-option-window-backtest-${{ github.run_number }}
           path: atm_option_window_backtest_report.json
+          if-no-files-found: error
+          retention-days: 30
+      # Leakage-safe next-session test: signal uses session T OI/price;
+      # outcome is the next available official NSE index close. Research only.
+      - name: Run exact-expiry index FUTIDX next-session chronological holdout
+        run: |
+          python -m py_compile index_oi_forward_validation.py
+          python index_oi_forward_validation.py --min-holdout-samples 60 --out index_oi_forward_validation_report.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          report = json.loads(Path("index_oi_forward_validation_report.json").read_text())
+          print("## NSE Index FUTIDX — next-session chronological holdout (research only)")
+          print("- Signal: same-session exact-expiry OI + price regime.")
+          print("- Outcome: next available official NSE index close; no same-session outcome leakage.")
+          print("- Duplicate expiry observations: reduced to nearest unexpired expiry, one row per index/session.")
+          print("- Production score/data changed: **No**")
+          print("| Index | Total samples | Train accuracy | Holdout samples | Holdout accuracy | Wilson 95% CI | Status |")
+          print("|---|---:|---:|---:|---:|---|---|")
+          for symbol, item in report["indices"].items():
+              train, hold = item["training"], item["holdout"]
+              ci = hold.get("wilson_95_ci_pct")
+              print(f"| {symbol} | {item['total_samples']} | {train['accuracy_pct']}% | {hold['sample_count']} | {hold['accuracy_pct']}% | {ci} | {item['status']} |")
+          print("\n**This report never promotes a score.** Holdout readiness is not proof of a tradable edge.")
+          PY
+      - name: Upload exact-expiry index OI forward validation
+        uses: actions/upload-artifact@v4
+        with:
+          name: index-oi-next-session-holdout-${{ github.run_number }}
+          path: index_oi_forward_validation_report.json
           if-no-files-found: error
           retention-days: 30
       - name: Test per-asset component archive backtest
