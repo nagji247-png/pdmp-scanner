@@ -34,6 +34,13 @@ jobs:
       - name: Run ATM expected-grid and date-coverage regression tests
         run: python -m unittest discover -s tests -p 'test_atm_option_window_backtest.py' -v
 
+      - name: Export underlying index direction backtest
+        run: |
+          python atm_option_window_backtest.py \
+            --oi-archive nse_index_option_oi.json \
+            --close-archive nse_index_close_archive.json \
+            --out atm_index_direction_backtest_report.json
+
       - name: Fetch official next-session option OHLC
         run: |
           python nse_next_session_option_ohlc_audit.py \
@@ -46,6 +53,7 @@ jobs:
         with:
           name: atm-81-session-next-session-option-eod-audit
           path: |
+            atm_index_direction_backtest_report.json
             nse_next_session_option_ohlc_rows.csv
             nse_next_session_option_ohlc_summary.json
           if-no-files-found: error
