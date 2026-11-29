@@ -279,5 +279,39 @@ class DataOnlyTestScoreTests(unittest.TestCase):
         self.assertIn("eod_option_oi", result["withheld_components"])
 
 
+    def test_all_currently_scored_research_components_share_exploratory_weight(self):
+        # Current usable snapshot types: EOD option OI, complete CLIENT CE/PE,
+        # and daily Stock Basket. Each is a research observation, not validation.
+        rows = {
+            "eod_option_oi": {
+                "score": -0.37, "source": "NSE F&O UDiFF",
+                "source_date": "2026-11-27", "observations": 5,
+            },
+            "client_ce_pe": {
+                "score": 1.30, "source": "NSE participant-wise OI · CLIENT",
+                "source_date": "2026-11-27", "observations": 1,
+            },
+            "stock_basket": {
+                "score": -6.00, "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
+                "source_date": "2026-11-27", "observations": 1,
+            },
+        }
+        result = build_exploratory_data_only_score(
+            rows, DATA_ONLY_WEIGHTS, "2026-11-29"
+        )
+        self.assertEqual(result["status"], "exploratory")
+        self.assertEqual(
+            set(result["included_components"]),
+            {"eod_option_oi", "client_ce_pe", "stock_basket"},
+        )
+        self.assertEqual(
+            result["normalized_weights_pct"],
+            {"eod_option_oi": 33.33, "client_ce_pe": 33.33, "stock_basket": 33.33},
+        )
+        self.assertEqual(result["score"], -1.69)
+        self.assertEqual(result["validation_status"], "NOT_VALIDATED")
+        self.assertFalse(result["adaptive_weights_applied"])
+
+
 if __name__ == "__main__":
     unittest.main()
