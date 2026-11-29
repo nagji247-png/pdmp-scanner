@@ -41,6 +41,10 @@ def evaluate(report, start_after="2026-11-27", lookback=20):
                     history.append({"signal": signal, "actual": actual})
                     continue
                 if len(history) < lookback:
+                    # Forward observations before the first eligible decision are
+                    # warm-up only, but must enter history so the evaluator can
+                    # start once it has accumulated the required matched sessions.
+                    history.append({"signal": signal, "actual": actual})
                     continue
                 prior = history[-lookback:]
                 follow_hits = sum(x["signal"] == x["actual"] for x in prior)
