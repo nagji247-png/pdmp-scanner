@@ -1127,6 +1127,34 @@ def build_asset_component_breakdowns(
             experimental_combined_final = build_data_only_test_score(
                 experimental_combined_components, adaptive_data_only_weights, news_source_date,
             )
+            # Show a transparent partial score as soon as an individual
+            # component has passed its upstream data/evidence validation.
+            # Prospective 60-session direction backtest remains a separate,
+            # stricter gate for adaptive promotion; it must not hide already
+            # validated component contributions from the user.
+            partial_component_rows = {}
+            for key, row in experimental_combined_components.items():
+                if (
+                    isinstance(row, dict)
+                    and row.get("upstream_eligible") is True
+                    and row.get("upstream_validation_status") == "VALIDATED"
+                ):
+                    partial_component_rows[key] = {
+                        **row,
+                        "eligible": True,
+                        "validation_status": "VALIDATED",
+                    }
+            component_validated_partial = build_data_only_test_score(
+                partial_component_rows, DATA_ONLY_WEIGHTS, news_source_date,
+            )
+            component_validated_partial["partial"] = True
+            component_validated_partial["label"] = (
+                "PARTIAL · COMPONENT DATA VALIDATED · PROSPECTIVE BACKTEST PENDING"
+            )
+            component_validated_partial["adaptive_weights_applied"] = False
+            experimental_combined_final["component_validated_partial"] = (
+                component_validated_partial
+            )
             experimental_combined_final["weight_validation"] = data_only_weight_validation
             experimental_combined_final["withheld_components"] = {
                 key: row["withheld_reason"]
