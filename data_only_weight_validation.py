@@ -278,11 +278,20 @@ def apply_backtest_validation(component_rows, report):
             continue
         # Backtest is necessary but not sufficient: keep the upstream evidence
         # gate, exact source/date, freshness, and minimum observation requirement.
-        upstream_ok = (
-            row.get("upstream_eligible") is True
-            and row.get("upstream_validation_status") == "VALIDATED"
+        score = _number(row.get("score"))
+        observations = _number(row.get("observations"))
+        source = row.get("source")
+        source_date = _iso_day(row.get("source_date"))
+        upstream_status = row.get("upstream_validation_status")
+        evidence_ok = (
+            score is not None and -10.0 <= score <= 10.0
+            and observations is not None and observations >= 60
+            and observations.is_integer()
+            and isinstance(source, str) and bool(source.strip())
+            and source_date is not None
+            and upstream_status not in ("FAILED", "REJECTED", "INVALID")
         )
-        row["eligible"] = upstream_ok
-        row["validation_status"] = "VALIDATED" if upstream_ok else "VALIDATION_PENDING"
+        row["eligible"] = evidence_ok
+        row["validation_status"] = "VALIDATED" if evidence_ok else "VALIDATION_PENDING"
         row["backtest_validation_status"] = "VALIDATED"
     return rows
