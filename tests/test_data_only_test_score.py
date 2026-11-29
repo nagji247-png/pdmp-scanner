@@ -1,6 +1,6 @@
 import unittest
 
-from data_only_test_score import DATA_ONLY_COMPONENTS, build_data_only_test_score
+from data_only_test_score import (DATA_ONLY_COMPONENTS, build_data_only_test_score, build_source_validated_progress_score)
 
 
 def valid_component(score, source_date="2026-11-27", observations=81):
@@ -219,6 +219,61 @@ class DataOnlyTestScoreTests(unittest.TestCase):
             {"news": valid_component(10), "google_trends": valid_component(-10)},
             {"news": 100, "google_trends": 100},
             "2026-11-29",
+        )
+        self.assertIsNone(result["score"])
+        self.assertEqual(result["status"], "not_yet_eligible")
+        self.assertEqual(result["included_components"], [])
+
+
+    def test_source_validated_progress_score_uses_only_explicitly_validated_components(self):
+        components = {
+            "eod_option_oi": {
+                **valid_component(4, observations=8),
+                "upstream_eligible": True,
+                "upstream_validation_status": "VALIDATED",
+            },
+            "client_ce_pe": {
+                **valid_component(-2, observations=25),
+                "upstream_eligible": False,
+                "upstream_validation_status": "VALIDATION_PENDING",
+            },
+            "index_futures": {
+                **valid_component(9, observations=100),
+                "upstream_eligible": True,
+                "upstream_validation_status": "DIAGNOSTIC_ONLY",
+            },
+        }
+        progress_rows = {
+            key: {
+                **row,
+                "eligible": row["upstream_eligible"],
+                "validation_status": row["upstream_validation_status"],
+            }
+            for key, row in components.items()
+        }
+        result = build_source_validated_progress_score(
+            progress_rows, {"eod_option_oi": 1, "client_ce_pe": 1, "index_futures": 1},
+            "2026-11-29",
+        )
+        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["score"], 4.0)
+        self.assertEqual(result["included_components"], ["eod_option_oi"])
+        self.assertEqual(result["score_type"], "SOURCE_VALIDATED_PROGRESS_ONLY")
+        self.assertTrue(result["predictive_backtest_required"])
+
+    def test_source_progress_score_does_not_promote_unvalidated_or_stale_data(self):
+        rows = {
+            "eod_option_oi": {
+                **valid_component(4, source_date="2026-11-20", observations=10),
+                "eligible": True, "validation_status": "VALIDATED",
+            },
+            "client_ce_pe": {
+                **valid_component(-3, observations=10),
+                "eligible": False, "validation_status": "VALIDATION_PENDING",
+            },
+        }
+        result = build_source_validated_progress_score(
+            rows, {"eod_option_oi": 1, "client_ce_pe": 1}, "2026-11-29",
         )
         self.assertIsNone(result["score"])
         self.assertEqual(result["status"], "not_yet_eligible")
