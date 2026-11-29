@@ -15,6 +15,12 @@ on:
       - "market_signal_archive_backtest.py"
       - "offline_contrarian_market_backtest.py"
       - "atm_option_window_backtest.py"
+      - "atm_option_window_holdout_validation.py"
+      - "eod_option_oi_forward_validation.py"
+      - "index_oi_forward_validation.py"
+      - "index_oi_expiry_research.py"
+      - "nse_index_option_oi.json"
+      - "nse_index_close_archive.json"
       - "tests/**"
       - ".github/workflows/oi-research-validation.yml"
   push:
@@ -27,6 +33,10 @@ on:
       - "market_signal_archive_backtest.py"
       - "offline_contrarian_market_backtest.py"
       - "atm_option_window_backtest.py"
+      - "index_oi_forward_validation.py"
+      - "index_oi_expiry_research.py"
+      - "nse_index_option_oi.json"
+      - "nse_index_close_archive.json"
       - "tests/**"
       - ".github/workflows/oi-research-validation.yml"
 
@@ -44,7 +54,7 @@ jobs:
       - name: Install research dependencies
         run: python -m pip install pandas yfinance feedparser requests
       - name: Validate Python syntax
-        run: python -m py_compile fetch_and_score.py backtest_participant_oi.py summarize_participant_oi_backtest.py validate_market_signal_history.py tests/test_participant_oi_backtest.py tests/test_participant_oi_summary.py tests/test_market_signal_history.py tests/test_atm_option_window_backtest.py market_signal_archive_backtest.py offline_contrarian_market_backtest.py atm_option_window_backtest.py
+        run: python -m py_compile fetch_and_score.py backtest_participant_oi.py summarize_participant_oi_backtest.py validate_market_signal_history.py tests/test_participant_oi_backtest.py tests/test_participant_oi_summary.py tests/test_market_signal_history.py tests/test_atm_option_window_backtest.py tests/test_atm_option_window_holdout_validation.py tests/test_eod_option_oi_forward_validation.py atm_option_window_holdout_validation.py eod_option_oi_forward_validation.py market_signal_archive_backtest.py offline_contrarian_market_backtest.py atm_option_window_backtest.py
       - name: Run OI research unit tests
         run: python -m unittest discover -s tests -v
       # The participant archive is committed and the price fetch is limited to three
@@ -160,6 +170,93 @@ jobs:
         with:
           name: atm-option-window-backtest-${{ github.run_number }}
           path: atm_option_window_backtest_report.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run ATM option-window chronological holdout audit
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-atm-backtest]'))
+        run: |
+          python -m py_compile atm_option_window_holdout_validation.py
+          python atm_option_window_holdout_validation.py --min-holdout-samples 30 --out atm_option_window_holdout_report.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          report = json.loads(Path("atm_option_window_holdout_report.json").read_text())
+          print("## ATM ±5/±10 chronological holdout (research only)")
+          print("- First 60% of dated observations: training; final 40%: holdout.")
+          print("- Outcome: next official NSE index close direction.")
+          print("- Same underlying NSE option archive as EOD Option OI: **not independent evidence**.")
+          print("| Index | Window | Train n / accuracy | Holdout n / accuracy | Wilson 95% CI | Status |")
+          print("|---|---|---:|---:|---|---|")
+          for asset, block in report["by_asset"].items():
+              for window, result in block["windows"].items():
+                  train, hold = result["training"], result["holdout"]
+                  print(f"| {asset} | {window} | {train['sample_count']} / {train['accuracy_pct']}% | {hold['sample_count']} / {hold['accuracy_pct']}% | {hold['wilson_95_ci_pct']} | {result['status']} |")
+          print("\n**Score eligible: No.** Holdout sample readiness is not evidence of an edge.")
+          PY
+      - name: Upload ATM option-window chronological holdout report
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-atm-backtest]'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: atm-option-window-holdout-${{ github.run_number }}
+          path: atm_option_window_holdout_report.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run production EOD Option OI next-session holdout (Research Only)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-atm-backtest]'))
+        run: |
+          python -m py_compile eod_option_oi_forward_validation.py
+          python eod_option_oi_forward_validation.py --lookback 5 --min-holdout-samples 30 --out eod-option-oi-forward-validation-report.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          report = json.loads(Path("eod-option-oi-forward-validation-report.json").read_text())
+          print("## Production EOD Option OI balance — next-session holdout (research only)")
+          print("- Formula: 5-session mean of 10 × (nearest-expiry PE OI − CE OI) / (PE OI + CE OI).")
+          print("- Outcome: next official NSE index close direction.")
+          print("- Shares the NSE option-contract archive with ATM windows; not independent evidence.")
+          print("| Index | Total n | Train accuracy | Holdout n | Holdout accuracy | Baseline | Wilson 95% CI | Status |")
+          print("|---|---:|---:|---:|---:|---:|---|---|")
+          for symbol, item in report["indices"].items():
+              train, hold = item["training"], item["holdout"]
+              print(f"| {symbol} | {item['total_samples']} | {train['accuracy_pct']}% | {hold['sample_count']} | {hold['accuracy_pct']}% | {hold['majority_direction_baseline_accuracy_pct']}% | {hold['wilson_95_ci_pct']} | {item['status']} |")
+          print("\n**Score eligible: No.** Research only; production score and dashboard are unchanged.")
+          PY
+      - name: Upload EOD Option OI forward validation report
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-atm-backtest]'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: eod-option-oi-forward-validation-${{ github.run_number }}
+          path: eod-option-oi-forward-validation-report.json
+          if-no-files-found: error
+          retention-days: 30
+      # Leakage-safe next-session test: signal uses session T OI/price;
+      # outcome is the next available official NSE index close. Research only.
+      - name: Run exact-expiry index FUTIDX next-session chronological holdout
+        run: |
+          python -m py_compile index_oi_forward_validation.py
+          python index_oi_forward_validation.py --min-holdout-samples 60 --out index_oi_forward_validation_report.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          report = json.loads(Path("index_oi_forward_validation_report.json").read_text())
+          print("## NSE Index FUTIDX — next-session chronological holdout (research only)")
+          print("- Signal: same-session exact-expiry OI + price regime.")
+          print("- Outcome: next available official NSE index close; no same-session outcome leakage.")
+          print("- Duplicate expiry observations: reduced to nearest unexpired expiry, one row per index/session.")
+          print("- Production score/data changed: **No**")
+          print("| Index | Total samples | Train accuracy | Holdout samples | Holdout accuracy | Wilson 95% CI | Status |")
+          print("|---|---:|---:|---:|---:|---|---|")
+          for symbol, item in report["indices"].items():
+              train, hold = item["training"], item["holdout"]
+              ci = hold.get("wilson_95_ci_pct")
+              print(f"| {symbol} | {item['total_samples']} | {train['accuracy_pct']}% | {hold['sample_count']} | {hold['accuracy_pct']}% | {ci} | {item['status']} |")
+          print("\n**This report never promotes a score.** Holdout readiness is not proof of a tradable edge.")
+          PY
+      - name: Upload exact-expiry index OI forward validation
+        uses: actions/upload-artifact@v4
+        with:
+          name: index-oi-next-session-holdout-${{ github.run_number }}
+          path: index_oi_forward_validation_report.json
           if-no-files-found: error
           retention-days: 30
       - name: Test per-asset component archive backtest
