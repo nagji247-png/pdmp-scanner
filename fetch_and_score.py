@@ -1062,7 +1062,7 @@ def build_asset_component_breakdowns(
                     "CLIENT CE/PE is a market-wide aggregate; predictive holdout validation pending",
                 ),
                 "client_futures": (
-                    client_context,
+                    futures_component,
                     "CLIENT Futures 14-session prospective gate has not passed",
                 ),
                 "index_futures": (
