@@ -14,6 +14,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from data_only_test_score import DATA_ONLY_COMPONENTS, DATA_ONLY_WEIGHTS
+from stock_basket_freshness import load_exchange_calendar, is_exchange_session
 
 INDEX_ASSETS = ("NIFTY", "SENSEX", "BANKNIFTY")
 MIN_SESSIONS = 60
@@ -75,7 +76,7 @@ def _asset_row(record, asset):
     return (record.get("indices") or {}).get(asset)
 
 
-def _next_session_returns(records):
+def _next_session_returns(records, calendar):
     closes = {asset: [] for asset in INDEX_ASSETS}
     for record in records:
         market_day = _iso_day(record.get("date"))
@@ -91,12 +92,26 @@ def _next_session_returns(records):
                     and close_day == market_day):
                 closes[asset].append((market_day, close))
     result = {}
+    if not isinstance(calendar, dict):
+        return result
     for asset, rows in closes.items():
         rows.sort(key=lambda item: item[0])
         for index in range(len(rows) - 1):
             signal_day, base = rows[index]
             target_day, target = rows[index + 1]
-            if target_day > signal_day and base > 0:
+            # The official exchange calendar must confirm the immediately
+            # following session. Missing archive days are skipped, never
+            # silently treated as a multi-session "next day" outcome.
+            if calendar.get("calendar_year") != signal_day.year:
+                continue
+            expected_day = signal_day
+            for _ in range(10):
+                expected_day = date.fromordinal(expected_day.toordinal() + 1)
+                if is_exchange_session(expected_day, calendar):
+                    break
+            else:
+                continue
+            if target_day == expected_day and base > 0:
                 result[(asset, signal_day)] = (target / base - 1.0) * 100.0
     return result
 
@@ -225,7 +240,8 @@ def build_data_only_weight_validation(archive, as_of_date):
          and _iso_day(row.get("date")) <= as_of],
         key=lambda row: row["date"],
     )[-260:]
-    next_returns = _next_session_returns(ordered)
+    exchange_calendar = load_exchange_calendar()
+    next_returns = _next_session_returns(ordered, exchange_calendar)
     component_reports = {
         name: _evaluate_component(ordered, next_returns, name)
         for name in DATA_ONLY_COMPONENTS
