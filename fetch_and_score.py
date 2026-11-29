@@ -195,6 +195,40 @@ def trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=45):
     return 0 <= delay_minutes <= grace_minutes
 
 
+def expire_pending_trends_slots(slot_state, now_utc, slot_labels, grace_minutes=45):
+    """Mark absent/pending daily slots missed after their IST grace window."""
+    if not isinstance(slot_state, dict) or not isinstance(now_utc, dt.datetime):
+        return slot_state
+    ist_tz = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    run_time = now_utc
+    if run_time.tzinfo is None:
+        run_time = run_time.replace(tzinfo=dt.timezone.utc)
+    run_time = run_time.astimezone(ist_tz)
+    if slot_state.get("date") != run_time.date().isoformat():
+        return slot_state
+    records = slot_state.setdefault("slots", {})
+    if not isinstance(records, dict):
+        records = {}
+        slot_state["slots"] = records
+    for slot_id, label in slot_labels.items():
+        current = records.get(slot_id)
+        status = current.get("status") if isinstance(current, dict) else None
+        if status not in (None, "pending"):
+            continue
+        expected = dt.datetime.combine(
+            run_time.date(), dt.time.fromisoformat(label), tzinfo=ist_tz
+        )
+        if (run_time - expected).total_seconds() <= grace_minutes * 60:
+            continue
+        records[slot_id] = {
+            "time": label,
+            "status": "missed",
+            "checked_at": run_time.astimezone(dt.timezone.utc).isoformat(),
+            "error": "निर्धारित समय के 45 मिनट बाद तक स्लॉट रन दर्ज नहीं हुआ; यह स्लॉट दैनिक औसत में शामिल नहीं होगा",
+        }
+    return slot_state
+
+
 def clean(obj):
     """NaN या infinity को 0 से बदलता है, ताकि JSON फ़ाइल सही बने।"""
     if isinstance(obj, float):
@@ -6484,6 +6518,9 @@ def main():
             if observation_lag < -15 or observation_lag > TRENDS_MAX_AGE_MINUTES:
                 slot_state["slots"].pop(_key, None)
                 continue
+
+    # सामान्य scan भी expired slots को बंद करे; Trends schedule event न आने पर pending न अटके।
+    slot_state = expire_pending_trends_slots(slot_state, now_utc, slot_labels, grace_minutes=45)
 
     if trends_scan and slot_id in slot_labels:
         _slot_in_grace = trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=45)
