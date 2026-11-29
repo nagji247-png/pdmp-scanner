@@ -29,18 +29,19 @@ def _valid_number(value):
     return number if math.isfinite(number) else None
 
 
-def eod_oi_signal(record, symbol):
-    """Use PE-vs-CE OI quantity change from the nearest unexpired expiry only."""
+def eod_oi_signal(record, symbol, expiry=None):
+    """Use PE-vs-CE OI change on the exact expiry used by the ATM comparison."""
     symbols = record.get("symbols") if isinstance(record, dict) else None
     item = symbols.get(symbol) if isinstance(symbols, dict) else None
     by_expiry = item.get("by_expiry") if isinstance(item, dict) else None
     if not isinstance(by_expiry, dict):
         return {"available": False, "reason": "missing_expiry_oi"}
     signal_date = str(record.get("date") or "")
-    for expiry in sorted(by_expiry):
-        if expiry <= signal_date:
+    candidate_expiries = [expiry] if expiry else sorted(by_expiry)
+    for candidate_expiry in candidate_expiries:
+        if not candidate_expiry or candidate_expiry <= signal_date:
             continue
-        sides = by_expiry.get(expiry)
+        sides = by_expiry.get(candidate_expiry)
         if not isinstance(sides, dict):
             continue
         ce = sides.get("CE") or {}
@@ -55,7 +56,7 @@ def eod_oi_signal(record, symbol):
         return {
             "available": net != 0,
             "reason": None if net != 0 else "equal_ce_pe_oi_change",
-            "expiry": expiry,
+            "expiry": candidate_expiry,
             "ce_change_in_oi": int(ce_delta),
             "pe_change_in_oi": int(pe_delta),
             "net_pe_minus_ce_change": int(net),
@@ -157,19 +158,28 @@ def build_report(oi_archive, close_archive, min_holdout_samples=30):
             if actual == "FLAT":
                 skipped["flat_outcome"] += 1
                 continue
-            eod = eod_oi_signal(signal_record, symbol)
+            atm_results = {
+                steps: score_window(previous, signal_record, symbol, spot, steps)
+                for steps in WINDOWS
+            }
+            # Anchor broad EOD OI to the exact expiry selected by the ATM
+            # window; never compare a weekly expiry with a different expiry.
+            comparison_expiry = atm_results[5].get("expiry")
+            eod = eod_oi_signal(signal_record, symbol, comparison_expiry)
             row = {
                 "signal_date": signal_day, "next_session_date": next_day,
                 "spot_close": spot, "next_close": next_close,
                 "next_change_pct": round(100*change/spot, 5), "actual": actual,
+                "comparison_expiry": comparison_expiry,
                 "eod_expiry": eod.get("expiry"),
                 "eod_oi_signal": eod.get("signal") if eod.get("available") else None,
                 "eod_oi_detail": eod,
             }
             for steps in WINDOWS:
-                result = score_window(previous, signal_record, symbol, spot, steps)
+                result = atm_results[steps]
                 field = f"atm{steps}_signal"
                 row[field] = result.get("signal") if result.get("available") else None
+                row[f"atm{steps}_expiry"] = result.get("expiry")
                 row[f"atm{steps}_reason"] = result.get("reason")
             if row["atm5_signal"] is None:
                 skipped["atm5_unavailable"] += 1
@@ -195,7 +205,6 @@ def build_report(oi_archive, close_archive, min_holdout_samples=30):
         for steps in WINDOWS:
             atm_field = f"atm{steps}_signal"
             paired[f"eod_vs_atm{steps}"] = _paired_exact_test(holdout, "eod_oi_signal", atm_field)
-            paired[f"eod_vs_combined{steps}"] = _paired_exact_test(holdout, "eod_oi_signal", f"combined{steps}_signal")
         eligible = all(holdout_metrics[field]["directional_calls"] >= min_holdout_samples
                        for field in ("eod_oi_signal", "atm5_signal"))
         output[symbol] = {
@@ -209,7 +218,7 @@ def build_report(oi_archive, close_archive, min_holdout_samples=30):
         }
     return {
         "status": "research_only",
-        "method": "Nearest unexpired exact expiry EOD total PE change_in_oi minus CE change_in_oi; compared with the same-expiry/same-strike ATM premium+OI window classifier.",
+        "method": "EOD total PE change_in_oi minus CE change_in_oi on the exact same expiry selected by the audited ATM window; compared with the same-expiry/same-strike ATM premium+OI classifier.",
         "outcome": "Immediately next official archived NSE index close versus signal-day close.",
         "split": "Chronological 60% train / 40% holdout; no random shuffle.",
         "combined_rule": "Combined signal is emitted only when EOD OI and ATM signal agree; disagreement is NO CALL, not a forced directional vote.",
