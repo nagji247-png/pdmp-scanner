@@ -177,3 +177,57 @@ def build_data_only_test_score(
         "minimum_observations": min_obs,
         "scan_date": scanned.isoformat(),
     }
+
+
+def build_exploratory_data_only_score(components, weights, scan_date, max_age_days=3):
+    """Research-only score from current usable data; never claims validation."""
+    supplied = components if isinstance(components, dict) else {}
+    configured = weights if isinstance(weights, dict) else {}
+    scanned = _valid_iso_date(scan_date)
+    max_age = _finite_number(max_age_days)
+    if scanned is None or max_age is None or max_age < 0 or not max_age.is_integer():
+        return {"status": "unavailable", "score": None, "research_only": True,
+                "validation_status": "NOT_VALIDATED", "included_components": [],
+                "normalized_weights_pct": {}, "withheld_components": list(DATA_ONLY_COMPONENTS)}
+    included, withheld = {}, {}
+    for name in DATA_ONLY_COMPONENTS:
+        item = supplied.get(name)
+        why = None
+        if not isinstance(item, dict):
+            why = "component data missing"
+        else:
+            value = _finite_number(item.get("score"))
+            observations = _positive_integer(item.get("observations"))
+            source, source_date = item.get("source"), _valid_iso_date(item.get("source_date"))
+            weight = _finite_number(configured.get(name))
+            if value is None or not -10.0 <= value <= 10.0: why = "score missing or outside -10..+10"
+            elif observations is None: why = "at least one usable observation is required"
+            elif not isinstance(source, str) or not source.strip(): why = "source missing"
+            elif source_date is None: why = "exact source date missing"
+            elif (scanned - source_date).days < 0 or (scanned - source_date).days > int(max_age): why = "source date is future-dated or stale"
+            elif weight is None or weight <= 0: why = "positive research weight missing"
+            else:
+                included[name] = {"score": value, "weight": weight, "source": source.strip(),
+                                  "source_date": source_date.isoformat(), "observations": observations,
+                                  "validation_status": "NOT_VALIDATED"}
+        if why: withheld[name] = why
+    pair = ("eod_option_oi", "atm_ce_pe")
+    if all(name in included for name in pair):
+        for name in pair:
+            included.pop(name)
+            withheld[name] = "overlap guard: shares option-chain archive with paired component"
+    max_weight = max((row["weight"] for row in included.values()), default=0.0)
+    scaled = {name: row["weight"] / max_weight for name, row in included.items()} if max_weight else {}
+    total = sum(scaled.values())
+    if total <= 0:
+        return {"status": "no_usable_data", "score": None, "research_only": True,
+                "validation_status": "NOT_VALIDATED", "included_components": [],
+                "normalized_weights_pct": {}, "withheld_components": withheld}
+    normalized = {name: round(value * 100.0 / total, 2) for name, value in scaled.items()}
+    value = sum(included[name]["score"] * scaled[name] for name in included) / total
+    return {"status": "exploratory", "score": round(max(-10.0, min(10.0, value)), 2),
+            "research_only": True, "validation_status": "NOT_VALIDATED",
+            "label": "EXPLORATORY · UNVALIDATED · EDUCATIONAL ONLY",
+            "included_components": list(included), "normalized_weights_pct": normalized,
+            "component_evidence": included, "withheld_components": withheld,
+            "scan_date": scanned.isoformat(), "adaptive_weights_applied": False}

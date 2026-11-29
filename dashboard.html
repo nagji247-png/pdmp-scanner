@@ -1481,12 +1481,18 @@ function renderStandaloneStockBasket(b, assetName) {
   const strictAvailable = strictCombined && strictCombined.status === "available"
     && Number.isFinite(Number(strictCombined.score))
     && Number(strictCombined.score) >= -10 && Number(strictCombined.score) <= 10;
+  const exploratory = strictCombined && strictCombined.exploratory_score;
+  const exploratoryAvailable = exploratory && exploratory.status === "exploratory"
+    && Number.isFinite(Number(exploratory.score))
+    && Number(exploratory.score) >= -10 && Number(exploratory.score) <= 10;
   const combined = partialAvailable && !strictAvailable
     ? {...strictCombined, ...partialCombined, status: "available",
        partial: true, strict_status: strictCombined.status,
        weight_validation: strictCombined.weight_validation}
+    : strictAvailable ? strictCombined
+    : exploratoryAvailable ? {...strictCombined, ...exploratory, status: "exploratory", research_only: true}
     : strictCombined;
-  const combinedAvailable = strictAvailable || partialAvailable;
+  const combinedAvailable = strictAvailable || partialAvailable || exploratoryAvailable;
   const component = rawComponent
     ? {...rawComponent, score: combinedAvailable ? Number(combined.score) : null}
     : (combinedAvailable ? {
@@ -1519,7 +1525,7 @@ function renderStandaloneStockBasket(b, assetName) {
       '<span class="stock-basket-compact-title">TRINETRA 🔱</span>' +
       '<div class="stock-basket-compact-score-row"><b class="' + cls + '">' + label + '</b>' +
       '<button type="button" class="stock-basket-eye" aria-label="' + esc(assetName || "Index") + ' विस्तृत Component विवरण देखें" onclick="openStockBasketDetails(&quot;' + key + '&quot;)">👁️ <span>विवरण</span></button></div>' +
-      (combinedAvailable ? '<small>' + (combined.partial ? 'PARTIAL · COMPONENT DATA VALIDATED · BACKTEST PENDING' : 'VALIDATED DATA') + ' · ' + (combined.included_components || []).length + '/6 घटक</small>' : '') +
+      (combinedAvailable ? '<small>' + (combined.research_only ? 'EXPLORATORY · UNVALIDATED · EDUCATIONAL ONLY' : combined.partial ? 'PARTIAL · COMPONENT DATA VALIDATED · BACKTEST PENDING' : 'VALIDATED DATA') + ' · ' + (combined.included_components || []).length + '/6 घटक</small>' : '') +
       (eodDate ? '<small>EOD डेटा: ' + esc(eodDate) + '</small>' : '') +
     '</div>' +
     '</div>';

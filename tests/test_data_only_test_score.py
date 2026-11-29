@@ -1,6 +1,6 @@
 import unittest
 
-from data_only_test_score import DATA_ONLY_COMPONENTS, build_data_only_test_score
+from data_only_test_score import DATA_ONLY_COMPONENTS, DATA_ONLY_WEIGHTS, build_data_only_test_score, build_exploratory_data_only_score
 
 
 def valid_component(score, source_date="2026-11-27", observations=81):
@@ -223,6 +223,26 @@ class DataOnlyTestScoreTests(unittest.TestCase):
         self.assertIsNone(result["score"])
         self.assertEqual(result["status"], "not_yet_eligible")
         self.assertEqual(result["included_components"], [])
+
+    def test_exploratory_score_is_explicitly_unvalidated(self):
+        rows = {
+            "client_ce_pe": {"score": 4, "source": "NSE", "source_date": "2026-11-29", "observations": 1},
+            "client_futures": {"score": -2, "source": "NSE", "source_date": "2026-11-29", "observations": 3},
+        }
+        result = build_exploratory_data_only_score(rows, DATA_ONLY_WEIGHTS, "2026-11-29")
+        self.assertEqual(result["status"], "exploratory")
+        self.assertEqual(result["score"], 1.0)
+        self.assertEqual(result["validation_status"], "NOT_VALIDATED")
+        self.assertFalse(result["adaptive_weights_applied"])
+
+    def test_exploratory_score_keeps_option_archive_overlap_guard(self):
+        rows = {
+            "eod_option_oi": {"score": 3, "source": "NSE", "source_date": "2026-11-20", "observations": 5},
+            "atm_ce_pe": {"score": 5, "source": "NSE", "source_date": "2026-11-29", "observations": 5},
+        }
+        result = build_exploratory_data_only_score(rows, DATA_ONLY_WEIGHTS, "2026-11-29")
+        self.assertEqual(result["included_components"], ["atm_ce_pe"])
+        self.assertIn("eod_option_oi", result["withheld_components"])
 
 
 if __name__ == "__main__":

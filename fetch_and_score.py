@@ -7,7 +7,7 @@ from component_scoring import (
     parse_utc_timestamp,
     compare_mcx_bhavcopy_contract_oi, compare_nse_udiff_index_futures_oi,
 )
-from data_only_test_score import DATA_ONLY_COMPONENTS, DATA_ONLY_WEIGHTS, build_data_only_test_score
+from data_only_test_score import DATA_ONLY_COMPONENTS, DATA_ONLY_WEIGHTS, build_data_only_test_score, build_exploratory_data_only_score
 from data_only_weight_validation import (
     apply_backtest_validation, load_data_only_weight_validation,
 )
@@ -1154,6 +1154,14 @@ def build_asset_component_breakdowns(
             component_validated_partial["adaptive_weights_applied"] = False
             experimental_combined_final["component_validated_partial"] = (
                 component_validated_partial
+            )
+            exploratory_component_rows = {
+                key: {"score": row.get("score"), "source": row.get("source"),
+                      "source_date": row.get("source_date"), "observations": row.get("observations")}
+                for key, row in experimental_combined_components.items() if isinstance(row, dict)
+            }
+            experimental_combined_final["exploratory_score"] = build_exploratory_data_only_score(
+                exploratory_component_rows, DATA_ONLY_WEIGHTS, news_source_date
             )
             experimental_combined_final["weight_validation"] = data_only_weight_validation
             experimental_combined_final["withheld_components"] = {
