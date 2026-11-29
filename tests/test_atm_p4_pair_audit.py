@@ -26,10 +26,17 @@ def report_with_pairs():
         (detail("CE", False, reason="ZERO_OI_CHANGE"), detail("PE", False, reason="ZERO_OI_CHANGE")),
     ]
     for i, pair in enumerate(fixtures):
+        expected = [{
+            "expiry": "2026-12-01", "strike": 25000, "side": side,
+            "distance_from_atm_steps": 7, "distance_band": "ATM_6_10",
+            "availability": "MATCHED",
+        } for side in ("CE", "PE")]
         observations.append({
             "signal_date": f"2026-11-{20+i:02d}",
             "next_session_date": f"2026-11-{21+i:02d}",
-            "windows": {"atm_plus_minus_10": {"contract_details": list(pair)}},
+            "windows": {"atm_plus_minus_10": {
+                "contract_details": list(pair), "expected_contracts": expected,
+            }},
         })
     return {
         "status": "exploratory_only",
@@ -49,6 +56,36 @@ class P4PairAuditTests(unittest.TestCase):
             "CE_ONLY_CLASSIFIED": 1,
             "PE_ONLY_CLASSIFIED": 1,
         })
+
+
+    def test_missing_ce_pe_and_both_missing_are_counted_from_expected_grid(self):
+        report = report_with_pairs()
+        # Remove CE from pair 1, PE from pair 2, and both legs from pair 3.
+        observations = report["by_asset"]["NIFTY"]["observations"]
+        observations[0]["windows"]["atm_plus_minus_10"]["contract_details"] = [
+            row for row in observations[0]["windows"]["atm_plus_minus_10"]["contract_details"]
+            if row["side"] != "CE"
+        ]
+        observations[1]["windows"]["atm_plus_minus_10"]["contract_details"] = [
+            row for row in observations[1]["windows"]["atm_plus_minus_10"]["contract_details"]
+            if row["side"] != "PE"
+        ]
+        observations[2]["windows"]["atm_plus_minus_10"]["contract_details"] = []
+        _legs, pairs, summary = build_p4_audit(report)
+        statuses = {row["signal_date"]: row["pair_status"] for row in pairs}
+        self.assertEqual(statuses["2026-11--20".replace("--", "-")], "MISSING_CE")
+        self.assertEqual(statuses["2026-11-21"], "MISSING_PE")
+        self.assertEqual(statuses["2026-11-22"], "BOTH_MISSING")
+        self.assertEqual(summary["expected_pair_count"], 4)
+        self.assertEqual(summary["expected_leg_count"], 8)
+        self.assertEqual(summary["missing_leg_count"], 4)
+
+    def test_missing_expected_grid_fails_closed(self):
+        report = report_with_pairs()
+        for obs in report["by_asset"]["NIFTY"]["observations"]:
+            obs["windows"]["atm_plus_minus_10"].pop("expected_contracts")
+        with self.assertRaisesRegex(ValueError, "expected-contract grid missing"):
+            build_p4_audit(report)
 
     def test_direction_agreement_is_reported_without_claiming_independent_signal(self):
         _legs, pairs, summary = build_p4_audit(report_with_pairs())
