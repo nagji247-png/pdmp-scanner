@@ -1125,6 +1125,11 @@ def build_asset_component_breakdowns(
                     "withheld_reason": (
                         None if explicitly_validated else withheld_reason
                     ),
+                    "display_only": row.get("display_only") is True,
+                    "diagnostic_available": row.get("available") is True,
+                    "matched_contracts": row.get("matched_contracts"),
+                    "classified_contracts": row.get("classified_contracts"),
+                    "diagnostic_reason": row.get("reason"),
                     "test_only": True,
                 }
             # Backtest validation is prospective and per component. A component
