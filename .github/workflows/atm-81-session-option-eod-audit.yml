@@ -48,7 +48,7 @@ jobs:
 
       - name: Run frozen forward validation (post-2026-11-27 only)
         run: |
-          python atm_walk_forward_validation.py \\
+          python atm_walk_forward_validation.py \
             --report atm_index_direction_backtest_report.json \\
             --start-after 2026-11-27 \\
             --lookback 20 \\
