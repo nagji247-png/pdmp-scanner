@@ -1363,16 +1363,23 @@ function openStockBasketDetails(key) {
     const hasScore = value && value.score != null && Number.isFinite(Number(value.score));
     const score = hasScore ? Number(value.score) : null;
     const tone = !hasScore ? "score-blocked" : score > 0 ? "score-positive" : score < 0 ? "score-negative" : "score-zero";
-    const scoreLabel = hasScore ? ((score > 0 ? "+" : "") + score.toFixed(2) + "/10") : "स्कोर रोका गया";
+    const scoreLabel = hasScore ? ((score > 0 ? "+" : "") + score.toFixed(2) + "/10") :
+      (value && value.diagnostic_available ? "डेटा उपलब्ध · स्कोर pending" : "स्कोर रोका गया");
     const performance = test.sample_sessions != null
       ? (" · " + test.sample_sessions + " सत्र · hit " + (test.hit_rate_pct == null ? "—" : Number(test.hit_rate_pct).toFixed(1) + "%") +
          " · Wilson " + (test.wilson_95_lower_pct == null ? "—" : Number(test.wilson_95_lower_pct).toFixed(1) + "%") +
          " · Research weight ×" + Number(test.research_weight_multiplier == null ? 1 : test.research_weight_multiplier).toFixed(2))
       : "";
+    const diagnosticMeta = value && value.display_only
+      ? " · RAW DIAGNOSTIC ONLY · संयुक्त Research Score में शामिल नहीं"
+      : (value && value.diagnostic_available
+        ? " · " + Number(value.matched_contracts || 0) + " matched · " +
+          Number(value.classified_contracts || 0) + " classified contracts · diagnostic only"
+        : "");
     return { key: key.toUpperCase(), scoreLabel, tone,
       meta: (value && value.source_date ? value.source_date : "तारीख़ नहीं") +
         " · " + (value && value.source ? value.source : "स्रोत नहीं"),
-      status: (test.status || (value && value.validation_status) || "validation बाकी") + performance };
+      status: (test.status || (value && value.validation_status) || "validation बाकी") + performance + diagnosticMeta };
   });
   const categoryHtml = categories.map(([id, label, count]) =>
     '<div class="stock-basket-category"><span class="stock-basket-category-label">' + label + '</span>' +
