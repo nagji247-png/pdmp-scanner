@@ -1349,7 +1349,8 @@ function openStockBasketDetails(key) {
     const test = validationComponents[key] || {};
     const performance = test.sample_sessions != null
       ? (" · " + test.sample_sessions + " सत्र · hit " + (test.hit_rate_pct == null ? "—" : Number(test.hit_rate_pct).toFixed(1) + "%") +
-         " · Wilson " + (test.wilson_95_lower_pct == null ? "—" : Number(test.wilson_95_lower_pct).toFixed(1) + "%"))
+         " · Wilson " + (test.wilson_95_lower_pct == null ? "—" : Number(test.wilson_95_lower_pct).toFixed(1) + "%") +
+         " · Research weight ×" + Number(test.research_weight_multiplier == null ? 1 : test.research_weight_multiplier).toFixed(2))
       : "";
     return [key.toUpperCase(), (value && value.score != null ? ((Number(value.score) > 0 ? "+" : "") + Number(value.score).toFixed(2) + "/10") : "स्कोर रोका गया") +
       " · " + (value && value.source_date ? value.source_date : "तारीख़ नहीं") +
@@ -1373,7 +1374,7 @@ function openStockBasketDetails(key) {
     ["गणना", c.combined_formula || c.formula || "10 × (बढ़े − गिरे) ÷ आधिकारिक constituent संख्या; सीमा −10 से +10"],
     ["शामिल हिस्से", Array.isArray(combined.included_components) && combined.included_components.length ? combined.included_components.join(", ") : "कोई eligible component नहीं"],
     ["Normalized Weightage", combined.normalized_weights_pct ? Object.entries(combined.normalized_weights_pct).map(([k,v]) => k.toUpperCase() + " " + Number(v).toFixed(1) + "%").join(" · ") : "डेटा नहीं"],
-    ["Weight Formula", weightValidation.status === "adaptive_weights_ready" ? "Backtest से adaptive weights अपडेट · " + (weightValidation.as_of_date || "तारीख़ नहीं") : "समान आधार वेटेज 16.67% प्रत्येक · validation पूरा होने तक सुरक्षित fallback"],
+    ["Weight Formula", weightValidation.status === "adaptive_weights_ready" ? "60-session validation पास · validated adaptive weights · " + (weightValidation.as_of_date || "तारीख़ नहीं") : (weightValidation.status === "progressive_research_weights" ? "हर नए EOD परिणाम पर Research weights स्वतः अपडेट · 10+ samples और हर दिशा में 3+ संकेत · 60-session gate जारी" : "अभी पर्याप्त forward samples नहीं · समान Research base weights")],
     ["Adaptive Multipliers", Object.entries(item.adaptiveWeights || {}).map(([k,v]) => k.toUpperCase() + " ×" + Number(v).toFixed(2)).join(" · ") || "समान ×1.00"],
     ["Backtest Gate", "60+ EOD सत्र · हर दिशा में 15+ संकेत · accuracy ≥55% · Wilson lower >50%"],
     ["चेतावनी", combined.research_only ? "EXPLORATORY · UNVALIDATED · केवल उपलब्ध NSE market-data snapshots; prospective next-session validation जारी।" : (combined.status === "not_yet_eligible" ? "छह market-data घटकों में कोई भी validation + approved weight gate पास नहीं करता; News/Google Trends/Search शामिल नहीं हैं।" : (c.combined_validation || "Cash Basket diagnostic"))],
@@ -1385,7 +1386,7 @@ function openStockBasketDetails(key) {
     '<div id="stockBasketConstituentList" aria-live="polite"></div>' +
     '<div class="stock-basket-detail-grid">' + rows.map(([k,v]) => '<div class="stock-basket-detail-cell"><span>' + esc(k) + '</span><b>' + esc(String(v)) + '</b></div>').join("") +
       combinedRows.map(([k,v]) => '<div class="stock-basket-detail-cell"><span>' + esc(k) + '</span><b>' + esc(String(v)) + '</b></div>').join("") + '</div>' +
-    '<div class="stock-basket-modal-note">यह TRINETRA का experimental संयुक्त TEST score है। Weight बदलाव केवल prospective EOD next-session backtest के बाद होते हैं; डेटा/नमूना कम होने पर 16.67% समान आधार वेटेज fallback रहता है। CLIENT CE/PE और CLIENT Futures market-wide aggregates हैं; ये index-specific नहीं हैं। News, Google Trends और Search शामिल नहीं हैं। पुराने PDMP Main Score और Production Final Score इससे नहीं बदलते। यह trade signal नहीं है।</div>' +
+    '<div class="stock-basket-modal-note">यह TRINETRA का experimental संयुक्त Research Score है। सभी उपलब्ध छह market-data Components के स्कोर/स्रोत/तारीख़ दिखते हैं; डेटा न होने पर कोई अंक नहीं गढ़ा जाएगा। 10+ forward samples और हर दिशा में 3+ संकेत के बाद Research weights प्रत्येक नए EOD परिणाम पर सीमित दायरे में स्वतः बदलते हैं। 60-session, दोनों दिशाओं में 15+ संकेत, accuracy ≥55% और Wilson lower >50% पास होने पर ही validated adaptive weight लागू होगा। CLIENT CE/PE और CLIENT Futures market-wide aggregates हैं; ये index-specific नहीं हैं। News, Google Trends और Search शामिल नहीं हैं। पुराने PDMP Main Score और Production Final Score इससे नहीं बदलते। यह trade signal नहीं है।</div>' +
     (e.reason ? '<div class="stock-basket-modal-note">अलग रखने का कारण: ' + esc(e.reason) + '</div>' : '');
   modal.hidden = false;
   document.body.classList.add("stock-basket-modal-open");
@@ -1503,7 +1504,7 @@ function renderStandaloneStockBasket(b, assetName) {
         matched: null, expected: null, coverage_pct: null,
         combined_included_components: combined.included_components || [],
         combined_normalized_weights_pct: combined.normalized_weights_pct || {},
-        combined_formula: "शुरुआती समान आधार वजन; 60+ prospective EOD backtest पास होने पर component multipliers auto-update; उपलब्ध validated घटकों पर वजन normalize होता है।",
+        combined_formula: "10+ prospective samples और हर दिशा में 3+ संकेत के बाद Research multipliers स्वतः बदलते हैं; 60+ सत्र, दोनों दिशाओं में 15+ संकेत, accuracy और Wilson gate पास होने पर validated adaptive weights लागू होते हैं।",
         combined_validation: "TEST ONLY · NEWS, Google Trends, Search और sentiment शामिल नहीं हैं। यह trade signal नहीं है।"
       } : null);
   const excluded = b && b.excluded_components && b.excluded_components.stock_basket;

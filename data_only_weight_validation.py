@@ -23,6 +23,11 @@ MIN_HIT_RATE_PCT = 55.0
 MIN_WILSON_LOWER_PCT = 50.0
 SCORE_THRESHOLD = 1.0
 MAX_WEIGHT_MULTIPLIER = 1.5
+# Research-only weights begin adapting before the full validation gate closes.
+MIN_PROGRESSIVE_SESSIONS = 10
+MIN_PROGRESSIVE_PER_SIDE = 3
+MIN_PROGRESSIVE_MULTIPLIER = 0.80
+MAX_PROGRESSIVE_MULTIPLIER = 1.20
 
 
 def _number(value):
@@ -246,14 +251,61 @@ def build_data_only_weight_validation(archive, as_of_date):
         name: _evaluate_component(ordered, next_returns, name)
         for name in DATA_ONLY_COMPONENTS
     }
+    # Strict weights remain unchanged until the complete 60-session gate passes.
+    # Research weights adjust cautiously as prospective samples accumulate.
     weights = dict(DATA_ONLY_WEIGHTS)
+    research_weights = dict(DATA_ONLY_WEIGHTS)
     for name, report in component_reports.items():
         if report["status"] == "VALIDATED":
             weights[name] = report["weight_multiplier"]
+            research_weights[name] = report["weight_multiplier"]
+            report["research_weight_multiplier"] = report["weight_multiplier"]
+            report["research_weight_status"] = "60_SESSION_VALIDATED"
+            continue
+        count = int(report.get("sample_sessions") or 0)
+        bullish = int(report.get("bullish_sessions") or 0)
+        bearish = int(report.get("bearish_sessions") or 0)
+        hit_rate = _number(report.get("hit_rate_pct"))
+        multiplier = 1.0
+        status = "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
+        if (count >= MIN_PROGRESSIVE_SESSIONS
+                and bullish >= MIN_PROGRESSIVE_PER_SIDE
+                and bearish >= MIN_PROGRESSIVE_PER_SIDE
+                and hit_rate is not None):
+            confidence = min(1.0, count / MIN_SESSIONS)
+            multiplier = 1.0 + ((hit_rate - 50.0) / 50.0) * confidence
+            multiplier = max(
+                MIN_PROGRESSIVE_MULTIPLIER,
+                min(MAX_PROGRESSIVE_MULTIPLIER, multiplier),
+            )
+            status = "PROGRESSIVE_RESEARCH_ONLY"
+        multiplier = round(multiplier, 4)
+        research_weights[name] = multiplier
+        report["research_weight_multiplier"] = multiplier
+        report["research_weight_status"] = status
 
     ready = any(row["status"] == "VALIDATED" for row in component_reports.values())
+    progressive = any(
+        row.get("research_weight_status") == "PROGRESSIVE_RESEARCH_ONLY"
+        for row in component_reports.values()
+    )
     return {
-        "status": "adaptive_weights_ready" if ready else "equal_weight_fallback",
+        "status": "adaptive_weights_ready" if ready else (
+            "progressive_research_weights" if progressive else "equal_weight_fallback"
+        ),
+        "research_status": "progressive_research_weights" if progressive else (
+            "validated_weights" if ready else "equal_base_weights"
+        ),
+        "research_weights": research_weights,
+        "research_weight_multipliers": {
+            name: report["research_weight_multiplier"]
+            for name, report in component_reports.items()
+        },
+        "progressive_minimum_sessions": MIN_PROGRESSIVE_SESSIONS,
+        "progressive_minimum_per_direction": MIN_PROGRESSIVE_PER_SIDE,
+        "progressive_multiplier_range": [
+            MIN_PROGRESSIVE_MULTIPLIER, MAX_PROGRESSIVE_MULTIPLIER
+        ],
         "as_of_date": as_of.isoformat(),
         "window_sessions": len(ordered),
         "minimum_sessions": MIN_SESSIONS,

@@ -64,8 +64,9 @@ class DataOnlyWeightValidationTests(unittest.TestCase):
         report = build_data_only_weight_validation(
             archive, archive["records"][-1]["date"]
         )
-        self.assertEqual(report["status"], "equal_weight_fallback")
+        self.assertEqual(report["status"], "progressive_research_weights")
         self.assertEqual(report["weights"], DATA_ONLY_WEIGHTS)
+        self.assertNotEqual(report["research_weights"], DATA_ONLY_WEIGHTS)
         self.assertTrue(all(
             row["status"] == "VALIDATION_PENDING"
             for row in report["components"].values()
@@ -87,6 +88,23 @@ class DataOnlyWeightValidationTests(unittest.TestCase):
             self.assertGreater(item["wilson_95_lower_pct"], 50)
             self.assertGreaterEqual(report["weights"][name], 1.0)
             self.assertLessEqual(report["weights"][name], 1.5)
+
+    def test_research_weights_change_progressively_before_60_session_validation(self):
+        archive = make_archive(days=16)
+        report = build_data_only_weight_validation(
+            archive, archive["records"][-1]["date"]
+        )
+        self.assertEqual(report["status"], "progressive_research_weights")
+        self.assertEqual(report["weights"], DATA_ONLY_WEIGHTS)
+        self.assertNotEqual(report["research_weights"], DATA_ONLY_WEIGHTS)
+        for name in DATA_ONLY_COMPONENTS:
+            item = report["components"][name]
+            self.assertGreaterEqual(item["sample_sessions"], 10)
+            self.assertGreaterEqual(item["bullish_sessions"], 3)
+            self.assertGreaterEqual(item["bearish_sessions"], 3)
+            self.assertGreater(item["research_weight_multiplier"], 1.0)
+            self.assertLessEqual(item["research_weight_multiplier"], 1.20)
+            self.assertEqual(item["status"], "VALIDATION_PENDING")
 
     def test_no_forward_close_means_no_lookahead_or_false_sample(self):
         archive = make_archive(days=60)
