@@ -156,5 +156,44 @@ class DataOnlyTestScoreTests(unittest.TestCase):
         self.assertEqual(result["status"], "not_yet_eligible")
 
 
+    def test_score_boundaries_are_inclusive_and_out_of_range_is_rejected(self):
+        for score in (-10, 10):
+            result = build_data_only_test_score(
+                {"client_ce_pe": valid_component(score)},
+                {"client_ce_pe": 1},
+                "2026-11-29",
+            )
+            self.assertEqual(result["score"], float(score))
+        for score in (-10.01, 10.01, True, float("inf"), float("nan")):
+            result = build_data_only_test_score(
+                {"client_ce_pe": valid_component(score)},
+                {"client_ce_pe": 1},
+                "2026-11-29",
+            )
+            self.assertIsNone(result["score"])
+            self.assertIn("client_ce_pe", result["withheld_components"])
+
+    def test_boolean_and_non_positive_weights_are_rejected(self):
+        for weight in (True, False, 0, -1, float("inf"), float("nan")):
+            result = build_data_only_test_score(
+                {"client_ce_pe": valid_component(5)},
+                {"client_ce_pe": weight},
+                "2026-11-29",
+            )
+            self.assertIsNone(result["score"])
+            self.assertEqual(result["status"], "not_yet_eligible")
+            self.assertIn("client_ce_pe", result["withheld_components"])
+
+    def test_unknown_weight_keys_cannot_create_score_components(self):
+        result = build_data_only_test_score(
+            {"news": valid_component(10), "google_trends": valid_component(-10)},
+            {"news": 100, "google_trends": 100},
+            "2026-11-29",
+        )
+        self.assertIsNone(result["score"])
+        self.assertEqual(result["status"], "not_yet_eligible")
+        self.assertEqual(result["included_components"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
