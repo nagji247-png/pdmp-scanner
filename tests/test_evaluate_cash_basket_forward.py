@@ -52,11 +52,14 @@ class CashBasketForwardEvaluationTests(unittest.TestCase):
         self.assertEqual(sample["next_session_close_date"], "2026-11-11")
 
     def test_missing_immediate_session_does_not_skip_to_later_close(self):
-        self.diagnostics["records"][0]["date"] = "2026-11-09"
-        self.history["records"].append({"date": "2026-11-11", "indices": {
-            key: {"close": 101, "close_as_of": "2026-11-11"}
-            for key in ("NIFTY", "BANKNIFTY", "SENSEX")
-        }})
+        # 2026-11-08 is the next scheduled Muhurat session after 2026-11-06.
+        # A later 2026-11-09 close must not be substituted when the 8th is absent.
+        self.history["records"] = [self.history["records"][0], {
+            "date": "2026-11-09", "indices": {
+                key: {"close": 101, "close_as_of": "2026-11-09"}
+                for key in ("NIFTY", "BANKNIFTY", "SENSEX")
+            }
+        }]
         result = evaluate_cash_basket(self.diagnostics, self.history, min_samples=2)
         self.assertEqual(result["indices"]["NIFTY"]["sample_count"], 0)
         self.assertEqual(result["indices"]["NIFTY"]["missing_next_session_close_count"], 1)
