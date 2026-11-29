@@ -51,7 +51,13 @@ jobs:
           set -euo pipefail
           git config user.name "pdmp-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add nse_index_futures_archive.json
+          # Non-trading days intentionally produce no archive file.
+          # Do not fail the workflow when the capture reports skipped_non_session.
+          if [ -f nse_index_futures_archive.json ]; then
+            git add nse_index_futures_archive.json
+          else
+            echo "No archive file created (likely NSE non-trading day); nothing to commit."
+          fi
           if git diff --cached --quiet; then
             echo "No new NSE FUTIDX archive record."
             exit 0
