@@ -1114,8 +1114,8 @@ def build_asset_component_breakdowns(
             "provisional_final": provisional_final,
             "experimental_combined_components": experimental_combined_components,
             "experimental_combined_final": experimental_combined_final,
-            "experimental_combined_weights": PROVISIONAL_WEIGHTS,
-            "experimental_combined_scope": "TEST ONLY · six inputs: stock basket, NSE EOD OI, CLIENT CE/PE, CLIENT Futures, News, Search; excluded from every production score",
+            "experimental_combined_weights": {},
+            "experimental_combined_scope": "TEST ONLY · NSE EOD Option OI, ATM ±5/±10 CE-PE, CLIENT CE/PE, CLIENT Futures, symbol-specific Index Futures, Stock Basket; NEWS, Google Trends, Search and sentiment excluded",
             "stock_basket_diagnostic": stock_basket_diagnostics.get(name),
             "option_buildup_diagnostic": (
                 build_option_buildup_diagnostic(
