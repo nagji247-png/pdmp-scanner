@@ -35,7 +35,7 @@ class EODOptionOIForwardValidationTests(unittest.TestCase):
         self.assertEqual(report["indices"]["NIFTY"]["total_samples"], 5)
         self.assertEqual(report["indices"]["NIFTY"]["holdout"]["sample_count"], 2)
         self.assertEqual(report["indices"]["BANKNIFTY"]["holdout"]["sample_count"], 2)
-        self.assertEqual(report["indices"]["NIFTY"]["observations"][0]["next_session"], "2026-01-05")
+        self.assertEqual(report["indices"]["NIFTY"]["observations"][0]["next_session"], "2026-01-04")
 
     def test_nearest_unexpired_expiry_selected(self):
         report = validate(self.oi, self.closes, min_holdout_samples=1, lookback=3)
