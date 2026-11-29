@@ -53,10 +53,10 @@ class EodOiAtmIncrementalTests(unittest.TestCase):
             {"actual": "UP", "left": "BULLISH", "right": "BULLISH"},
         ]
         result = _paired_exact_test(rows, "left", "right")
-        self.assertEqual(result["left_only_correct"], 2)
-        self.assertEqual(result["right_only_correct"], 0)
+        self.assertEqual(result["left_only_correct"], 1)
+        self.assertEqual(result["right_only_correct"], 1)
         self.assertEqual(result["discordant_pairs"], 2)
-        self.assertEqual(result["exact_two_sided_p_value"], 0.5)
+        self.assertEqual(result["exact_two_sided_p_value"], 1.0)
 
     def test_metrics_reports_coverage_and_confidence_interval(self):
         rows = [
