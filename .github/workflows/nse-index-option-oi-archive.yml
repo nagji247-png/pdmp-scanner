@@ -115,9 +115,13 @@ jobs:
               if isinstance(row, dict) and len(str(row.get("date") or "")) == 10
           })
           missing_close_dates = [day for day in close_dates if day not in set(dates)]
-          repair_dates = list(dict.fromkeys(
-              [day for day in incomplete + missing_close_dates if len(day) == 10]
-          ))[:5]
+          # Repair the newest known holes first so recent audit coverage is
+          # restored promptly; older gaps remain queued for subsequent batches.
+          repair_candidates = {
+              day for day in incomplete + missing_close_dates
+              if len(day) == 10
+          }
+          repair_dates = sorted(repair_candidates, reverse=True)[:5]
           print("REPAIR_DATES=" + ",".join(repair_dates))
           if repair_dates:
               print("HISTORY_MODE=repair_legacy_or_close_archive_gaps")
