@@ -1077,19 +1077,35 @@ def build_asset_component_breakdowns(
             for key in DATA_ONLY_COMPONENTS:
                 row, withheld_reason = raw_test_evidence[key]
                 row = row if isinstance(row, dict) else {}
+                validation_status = row.get("validation_status") or "NOT_VALIDATED"
+                # Eligibility must come from an upstream explicit validation
+                # decision; data presence/coverage alone is not validation.
+                explicitly_validated = (
+                    row.get("eligible") is True
+                    and validation_status == "VALIDATED"
+                )
                 experimental_combined_components[key] = {
-                    "eligible": False,
-                    "validation_status": row.get("validation_status") or "NOT_VALIDATED",
-                    "source": row.get("source") or row.get("source_name") or "Official market-data source pending verification",
+                    "eligible": explicitly_validated,
+                    "validation_status": validation_status,
+                    "score": row.get("score"),
+                    "source": row.get("source") or row.get("source_name"),
                     "source_date": row.get("source_date"),
-                    "observations": row.get("observations") or row.get("sessions") or row.get("matched_observations"),
-                    "withheld_reason": withheld_reason,
+                    "observations": (
+                        row.get("observations")
+                        if row.get("observations") is not None
+                        else row.get("sessions")
+                        if row.get("sessions") is not None
+                        else row.get("matched_observations")
+                    ),
+                    "withheld_reason": (
+                        None if explicitly_validated else withheld_reason
+                    ),
                     "test_only": True,
                 }
-            # No weights have been approved for these six components. Do not
-            # invent defaults or allow News/Google Trends/Search into the gate.
+            # Equal 1:1:1:1:1:1 base weights; only explicitly validated,
+            # fresh components contribute and remaining weights renormalize.
             experimental_combined_final = build_data_only_test_score(
-                experimental_combined_components, {}, news_source_date,
+                experimental_combined_components, DATA_ONLY_WEIGHTS, news_source_date,
             )
             experimental_combined_final["withheld_components"] = {
                 key: row["withheld_reason"]
@@ -1098,7 +1114,10 @@ def build_asset_component_breakdowns(
             experimental_combined_final["scope"] = (
                 "TEST ONLY · six market-data categories; NEWS, Google Trends, Search and sentiment excluded"
             )
-            experimental_combined_final["display_label"] = "NOT YET ELIGIBLE"
+            experimental_combined_final["display_label"] = (
+                "DATA-ONLY TEST SCORE" if experimental_combined_final.get("status") == "available"
+                else "NOT YET ELIGIBLE"
+            )
 
         applicable_names = set(components)
         applicable_names.update(
