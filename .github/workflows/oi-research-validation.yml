@@ -15,6 +15,7 @@ on:
       - "market_signal_archive_backtest.py"
       - "offline_contrarian_market_backtest.py"
       - "atm_option_window_backtest.py"
+      - "eod_oi_atm_incremental_backtest.py"
       - "tests/**"
       - ".github/workflows/oi-research-validation.yml"
   push:
@@ -160,6 +161,43 @@ jobs:
         with:
           name: atm-option-window-backtest-${{ github.run_number }}
           path: atm_option_window_backtest_report.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run EOD OI versus ATM incremental holdout test (Research Only)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+        run: python eod_oi_atm_incremental_backtest.py --out eod_oi_atm_incremental_report.json
+      - name: Add EOD OI versus ATM incremental results
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          report = json.loads(Path("eod_oi_atm_incremental_report.json").read_text())
+          print("## EOD OI vs ATM incremental holdout — Research Only")
+          print(f"- NSE OI archive: **{report['source_archive_sessions']} sessions ({report['source_archive_first_date']} to {report['source_archive_last_date']})**")
+          print("- EOD signal: nearest unexpired expiry PE change in OI minus CE change in OI.")
+          print("- Combined signal: directional call only when EOD and ATM independently agree; disagreement is NO CALL.")
+          print("| Index | Method | Holdout calls | Accuracy | Wilson 95% CI | Coverage |")
+          print("|---|---|---:|---:|---:|---:|")
+          for asset, item in report["by_asset"].items():
+              for method, row in item["holdout_metrics"].items():
+                  ci = row.get("wilson_95_ci_pct")
+                  ci_text = f"{ci[0]}–{ci[1]}%" if ci else "—"
+                  print(f"| {asset} | {method} | {row['correct']}/{row['directional_calls']} | {row['accuracy_pct']}% | {ci_text} | {row['coverage_pct']}% |")
+              print(f"\n**{asset} paired holdout tests**")
+              print("| Comparison | Left only correct | Right only correct | Discordant | Exact p |")
+              print("|---|---:|---:|---:|---:|")
+              for name, test in item["paired_holdout_tests"].items():
+                  print(f"| {name} | {test['left_only_correct']} | {test['right_only_correct']} | {test['discordant_pairs']} | {test['exact_two_sided_p_value']} |")
+              print(f"- Status: **{item['research_status']}**; minimum holdout sample per primary method: {item['minimum_holdout_samples_required']}.")
+          print("\nThis is a directional close-to-close research test, not option premium P&L. Production score changed: **No**.")
+          PY
+      - name: Upload EOD OI versus ATM incremental report
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: eod-oi-atm-incremental-backtest-${{ github.run_number }}
+          path: eod_oi_atm_incremental_report.json
           if-no-files-found: error
           retention-days: 30
       - name: Test per-asset component archive backtest
