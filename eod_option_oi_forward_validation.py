@@ -143,15 +143,19 @@ def _samples(option_archive, close_archive, symbol, lookback=5):
         if key in daily:
             raise ValueError(f"duplicate option archive date: {key}")
         daily[key] = _daily_balance(record, symbol)
+    option_dates = sorted(daily)
     rows = []
-    valid = []
-    for day in sorted(daily):
-        if daily[day] is not None:
-            valid.append(daily[day])
-        if day not in next_day or len(valid) < lookback or valid[-1]["date"] != day:
+    for day_index, day in enumerate(option_dates):
+        if day not in next_day:
             continue
-        window = valid[-lookback:]
-        mean_score = sum(item["score"] for item in window) / lookback
+        # Match production exactly: inspect the last N archive records first,
+        # then average whichever of those records has a valid balance. Do not
+        # reach farther back to replace a missing observation.
+        window_dates = option_dates[max(0, day_index - lookback + 1):day_index + 1]
+        window = [daily[item] for item in window_dates if daily[item] is not None]
+        if not window:
+            continue
+        mean_score = sum(item["score"] for item in window) / len(window)
         if mean_score == 0:
             continue
         next_session = next_day[day]
@@ -163,6 +167,7 @@ def _samples(option_archive, close_archive, symbol, lookback=5):
         rows.append({
             "signal_date": day, "next_session": next_session,
             "lookback_sessions": lookback,
+            "valid_observations_in_window": len(window),
             "expiry_dates_in_window": [item["expiry"] for item in window],
             "daily_scores": [round(item["score"], 6) for item in window],
             "mean_score": round(mean_score, 6),
