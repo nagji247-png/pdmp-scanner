@@ -136,7 +136,7 @@ def evaluate_cash_basket(diagnostics, market_history, min_samples=60, exchange_c
                 "next_session_return_pct": round(forward_return, 4),
             })
         scores = [row["breadth_score"] for row in samples]
-        returns = [row["next_captured_return_pct"] for row in samples]
+        returns = [row["next_session_return_pct"] for row in samples]
         directional = [(s, r) for s, r in zip(scores, returns) if s != 0 and r != 0]
         continuation_hits = sum((s > 0) == (r > 0) for s, r in directional)
         contrarian_hits = len(directional) - continuation_hits
