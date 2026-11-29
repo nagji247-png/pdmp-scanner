@@ -7,6 +7,7 @@ from component_scoring import (
     parse_utc_timestamp,
     compare_mcx_bhavcopy_contract_oi, compare_nse_udiff_index_futures_oi,
 )
+from data_only_test_score import DATA_ONLY_COMPONENTS, build_data_only_test_score
 from client_futures_promotion import (
     build_client_futures_component, load_client_futures_promotion,
 )
@@ -1017,103 +1018,70 @@ def build_asset_component_breakdowns(
             provisional_components, PROVISIONAL_WEIGHTS
         )
 
-        # Separate experiment: combine the six requested inputs without changing
-        # either the published PDMP score or the existing provisional Final.
+        # Strict TEST TRINETRA: market-data categories only. The old experimental
+        # blend admitted News/Search and unvalidated diagnostic scores. Replace it
+        # with the fail-closed eligibility gate; no score is shown until evidence
+        # and explicit weights pass validation. MAIN/production scores stay intact.
         experimental_combined_components = {}
         experimental_combined_final = None
         if name in index_names:
-            experimental_combined_components = {
-                key: value for key, value in provisional_components.items()
-                if key in PROVISIONAL_WEIGHTS
-            }
-
-            # The current cash-basket diagnostic (including partial/research-only
-            # coverage) is allowed in this TEST score only, never promoted to Final.
-            if "stock_basket" not in experimental_combined_components and isinstance(basket, dict):
-                basket_score = basket.get("score")
-                basket_date = basket.get("source_date")
-                try:
-                    basket_matched = int(basket.get("matched") or 0)
-                except (TypeError, ValueError):
-                    basket_matched = 0
-                if (
-                    basket.get("status") in ("complete_diagnostic", "partial_diagnostic")
-                    and basket_matched > 0
-                    and finite_number(basket_score) is not None
-                    and source_date_is_fresh(basket_date, news_source_date, max_age_days=3)
-                ):
-                    basket_test_component = build_component(
-                        basket_score,
-                        basket.get("source") or "NSE/BSE official EOD cash-market breadth diagnostic",
-                        basket_date,
-                        PROVISIONAL_WEIGHTS["stock_basket"],
-                        method=basket.get("method") or "उपलब्ध सत्यापित cash-market shares का diagnostic breadth",
-                        matched=basket_matched,
-                        expected=basket.get("expected"),
-                        coverage_pct=basket.get("coverage_pct"),
-                        validation_status="TEST_ONLY · partial/research-only basket; not eligible for production Final",
-                        test_only=True,
-                    )
-                    if basket_test_component:
-                        experimental_combined_components["stock_basket"] = basket_test_component
-
-            # CLIENT CE/PE is market-wide, not index-specific; keep its explicit
-            # experimental status and never copy it into production components.
-            if client_ce_pe_component:
-                experimental_combined_components["client_ce_pe"] = dict(client_ce_pe_component)
-                experimental_combined_components["client_ce_pe"]["test_only"] = True
-
-            # Raw CLIENT Futures positioning is shown in this experiment only.
-            # It remains withheld from production until the 14-session gate passes.
-            if "client_futures" not in experimental_combined_components and isinstance(client_context, dict):
-                evidence = client_context.get("evidence_components") or {}
-                long_row = evidence.get("futures_long") or {}
-                short_row = evidence.get("futures_short") or {}
-                long_change = finite_number(long_row.get("change"))
-                short_change = finite_number(short_row.get("change"))
-                long_gross = finite_number(long_row.get("previous_gross"))
-                short_gross = finite_number(short_row.get("previous_gross"))
-                futures_gross = (
-                    long_gross + short_gross
-                    if long_gross is not None and short_gross is not None else None
-                )
-                client_date = client_context.get("source_date")
-                if (
-                    client_context.get("available") is True
-                    and long_change is not None and short_change is not None
-                    and futures_gross is not None and futures_gross > 0
-                    and source_date_is_fresh(client_date, news_source_date, max_age_days=3)
-                ):
-                    futures_test_component = build_component(
-                        10.0 * (long_change - short_change) / futures_gross,
-                        client_context.get("source") or "NSE official participant-wise OI · CLIENT Index Futures",
-                        client_date,
-                        PROVISIONAL_WEIGHTS["client_futures"],
-                        method="TEST ONLY: 10 × (CLIENT Futures Long change − Short change) ÷ previous gross exposure; clamp −10..+10",
-                        validation_status="UNVALIDATED_TEST_ONLY · prospective 14-session all-index validation gate not passed",
-                        scope="shared market-wide CLIENT Futures aggregate; not index-specific",
-                        test_only=True,
-                    )
-                    if futures_test_component:
-                        experimental_combined_components["client_futures"] = futures_test_component
-
-            experimental_combined_final = combine_components(
-                experimental_combined_components, PROVISIONAL_WEIGHTS
+            atm_diagnostic = build_option_buildup_diagnostic(
+                index_oi_archive, name, as_of_date=news_source_date,
+                max_age_days=3, min_matched_contracts=20,
+                expected_source_date=expected_option_eod_date,
             )
+            raw_test_evidence = {
+                "eod_option_oi": (
+                    provisional_components.get("eod_oi"),
+                    "NSE EOD option OI holdout validation and independent ATM feature split pending",
+                ),
+                "atm_ce_pe": (
+                    atm_diagnostic,
+                    "ATM ±5/±10 is exploratory and shares the option-chain archive with EOD OI",
+                ),
+                "client_ce_pe": (
+                    client_ce_pe_component,
+                    "CLIENT CE/PE is a market-wide aggregate; predictive holdout validation pending",
+                ),
+                "client_futures": (
+                    client_context,
+                    "CLIENT Futures 14-session prospective gate has not passed",
+                ),
+                "index_futures": (
+                    None,
+                    "Exact-symbol/exact-expiry Index Futures holdout validation is diagnostic-only",
+                ),
+                "stock_basket": (
+                    basket,
+                    "Stock Basket has insufficient forward observations and methodology validation pending",
+                ),
+            }
+            for key in DATA_ONLY_COMPONENTS:
+                row, withheld_reason = raw_test_evidence[key]
+                row = row if isinstance(row, dict) else {}
+                experimental_combined_components[key] = {
+                    "eligible": False,
+                    "validation_status": row.get("validation_status") or "NOT_VALIDATED",
+                    "source": row.get("source") or row.get("source_name") or "Official market-data source pending verification",
+                    "source_date": row.get("source_date"),
+                    "observations": row.get("observations") or row.get("sessions") or row.get("matched_observations"),
+                    "withheld_reason": withheld_reason,
+                    "test_only": True,
+                }
+            # No weights have been approved for these six components. Do not
+            # invent defaults or allow News/Google Trends/Search into the gate.
+            experimental_combined_final = build_data_only_test_score(
+                experimental_combined_components, {}, news_source_date,
+            )
+            experimental_combined_final["withheld_components"] = {
+                key: row["withheld_reason"]
+                for key, row in experimental_combined_components.items()
+            }
+            experimental_combined_final["scope"] = (
+                "TEST ONLY · six market-data categories; NEWS, Google Trends, Search and sentiment excluded"
+            )
+            experimental_combined_final["display_label"] = "NOT YET ELIGIBLE"
 
-            # The combined result replaces the number shown in the EXISTING
-            # STOCK BASKET row. Keep the original cash breadth score alongside
-            # it for audit; do not create a second dashboard panel.
-            if (isinstance(basket, dict)
-                    and "stock_basket" in experimental_combined_components
-                    and experimental_combined_final.get("status") == "available"):
-                basket["cash_breadth_score"] = basket.get("score")
-                basket["combined_score"] = experimental_combined_final.get("score")
-                basket["combined_included_components"] = experimental_combined_final.get("included_components", [])
-                basket["combined_normalized_weights_pct"] = experimental_combined_final.get("normalized_weights_pct", {})
-                basket["combined_weight_total"] = experimental_combined_final.get("weight_total")
-                basket["combined_formula"] = "Weighted average of available fresh Stock Basket, NSE EOD OI, CLIENT CE/PE, CLIENT Futures, News and asset-specific Search components; missing inputs excluded and remaining weights normalized."
-                basket["combined_validation"] = "EXPERIMENTAL · CLIENT CE/PE and CLIENT Futures are market-wide aggregates; Futures unvalidated. Not a trade signal."
         applicable_names = set(components)
         applicable_names.update(
             key for key, value in excluded.items()
@@ -1146,8 +1114,8 @@ def build_asset_component_breakdowns(
             "provisional_final": provisional_final,
             "experimental_combined_components": experimental_combined_components,
             "experimental_combined_final": experimental_combined_final,
-            "experimental_combined_weights": PROVISIONAL_WEIGHTS,
-            "experimental_combined_scope": "TEST ONLY · six inputs: stock basket, NSE EOD OI, CLIENT CE/PE, CLIENT Futures, News, Search; excluded from every production score",
+            "experimental_combined_weights": {},
+            "experimental_combined_scope": "TEST ONLY · NSE EOD Option OI, ATM ±5/±10 CE-PE, CLIENT CE/PE, CLIENT Futures, symbol-specific Index Futures, Stock Basket; NEWS, Google Trends, Search and sentiment excluded",
             "stock_basket_diagnostic": stock_basket_diagnostics.get(name),
             "option_buildup_diagnostic": (
                 build_option_buildup_diagnostic(

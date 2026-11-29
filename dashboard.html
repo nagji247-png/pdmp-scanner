@@ -1344,9 +1344,10 @@ function openStockBasketDetails(key) {
   ] : [];
   const combined = item.combined || {};
   const combinedRows = Object.entries(item.combinedComponents || {}).map(([key, value]) =>
-    [key.toUpperCase(), (value && value.score != null ? ((Number(value.score) > 0 ? "+" : "") + Number(value.score).toFixed(2) + "/10") : "डेटा नहीं") +
+    [key.toUpperCase(), (value && value.score != null ? ((Number(value.score) > 0 ? "+" : "") + Number(value.score).toFixed(2) + "/10") : "स्कोर रोका गया") +
       " · " + (value && value.source_date ? value.source_date : "तारीख़ नहीं") +
-      " · " + (value && value.source ? value.source : "स्रोत नहीं")]
+      " · " + (value && value.source ? value.source : "स्रोत नहीं") +
+      " · " + (value && value.withheld_reason ? value.withheld_reason : (value && value.validation_status ? value.validation_status : "validation बाकी"))]
   );
   const categoryHtml = categories.map(([id, label, count]) =>
     '<div class="stock-basket-category"><span class="stock-basket-category-label">' + label + '</span>' +
@@ -1354,8 +1355,8 @@ function openStockBasketDetails(key) {
     '<button type="button" class="stock-basket-list-eye" data-stock-basket-key="' + key + '" data-stock-basket-category="' + id + '" onclick="showStockBasketConstituentList(this.dataset.stockBasketKey,this.dataset.stockBasketCategory)">👁️ सूची</button></div></div>'
   ).join("");
   const rows = [
-    ["TRINETRA संयुक्त TEST Score", combined.status === "available" && Number.isFinite(Number(combined.score)) ? ((Number(combined.score) > 0 ? "+" : "") + Number(combined.score).toFixed(2) + "/10") : (c.score == null ? "डेटा उपलब्ध नहीं" : ((Number(c.score) > 0 ? "+" : "") + Number(c.score).toFixed(2) + "/10"))],
-    ["स्थिति", combined.status === "available" ? "EXPERIMENTAL TEST ONLY · पुराने PDMP Main Score से अलग" : (c.research_only === true || c.score_eligible === false ? "प्रारंभिक diagnostic · पुराने PDMP Main Score से बाहर" : (c.status || "अलग Diagnostic"))],
+    ["TRINETRA संयुक्त TEST Score", combined.status === "available" && Number.isFinite(Number(combined.score)) ? ((Number(combined.score) > 0 ? "+" : "") + Number(combined.score).toFixed(2) + "/10") : "NOT YET ELIGIBLE"],
+    ["स्थिति", combined.status === "available" ? "VALIDATED MARKET-DATA TEST ONLY · MAIN स्कोर से अलग" : (combined.status === "not_yet_eligible" ? "NOT YET ELIGIBLE · validation/approved weights बाकी" : "डेटा जाँच जारी · MAIN स्कोर से अलग")],
     ["स्रोत", c.source || "डेटा नहीं"],
     ["डेटा तारीख़", c.source_date || "डेटा नहीं"],
     ["आधिकारिक कुल शेयर", val(c.expected)],
@@ -1363,9 +1364,9 @@ function openStockBasketDetails(key) {
     ["कवरेज", val(c.coverage_pct, "%")],
     ["छूटे हुए शेयर", Array.isArray(c.missing_symbols) ? c.missing_symbols.join(", ") || "कोई नहीं" : "डेटा नहीं"],
     ["गणना", c.combined_formula || c.formula || "10 × (बढ़े − गिरे) ÷ आधिकारिक constituent संख्या; सीमा −10 से +10"],
-    ["शामिल हिस्से", Array.isArray(combined.included_components) ? combined.included_components.join(", ") : (Array.isArray(c.combined_included_components) ? c.combined_included_components.join(", ") : "Cash Basket diagnostic")],
+    ["शामिल हिस्से", Array.isArray(combined.included_components) && combined.included_components.length ? combined.included_components.join(", ") : "कोई eligible component नहीं"],
     ["Normalized Weightage", combined.normalized_weights_pct ? Object.entries(combined.normalized_weights_pct).map(([k,v]) => k.toUpperCase() + " " + Number(v).toFixed(1) + "%").join(" · ") : "डेटा नहीं"],
-    ["चेतावनी", c.combined_validation || "Cash Basket diagnostic"],
+    ["चेतावनी", combined.status === "not_yet_eligible" ? "छह market-data घटकों में कोई भी validation + approved weight gate पास नहीं करता; News/Google Trends/Search शामिल नहीं हैं।" : (c.combined_validation || "Cash Basket diagnostic")],
     ["Validation", c.validation && c.validation.passed === true ? "पास" : "अभी पूर्ण सत्यापन नहीं"]
   ];
   content.innerHTML = '<div class="stock-basket-modal-head"><div><div class="stock-basket-eyebrow">TRINETRA · INDEX BREADTH</div><h2>' + esc(item.name) + ' — TRINETRA 🔱</h2></div><button class="stock-basket-close" type="button" aria-label="बंद करें" onclick="closeStockBasketDetails()">✕</button></div>' +
@@ -1467,7 +1468,7 @@ function renderStandaloneStockBasket(b, assetName) {
     && Number.isFinite(Number(combined.score))
     && Number(combined.score) >= -10 && Number(combined.score) <= 10;
   const component = rawComponent
-    ? {...rawComponent, score: combinedAvailable ? Number(combined.score) : (rawComponent.combined_score != null ? rawComponent.combined_score : null)}
+    ? {...rawComponent, score: combinedAvailable ? Number(combined.score) : null}
     : (combinedAvailable ? {
         status: "combined_test_only",
         score: Number(combined.score),
@@ -1484,17 +1485,12 @@ function renderStandaloneStockBasket(b, assetName) {
   stockBasketDetailStore[key] = { component: component || null, excluded: excluded || null, combined: combined || null, combinedComponents: (b && b.experimental_combined_components) || {}, name: assetName || "INDEX" };
   // The existing TRINETRA row displays the combined test score independently
   // of cash-basket availability; missing breadth is never fabricated as zero.
-  const validScore = combinedAvailable || (component
-    && ["complete_diagnostic", "partial_diagnostic"].includes(component.status)
-    && Number(component.matched) > 0
-    && Number.isFinite(Number(component.score))
-    && Number(component.score) >= -10 && Number(component.score) <= 10);
-  const score = validScore ? Number(component.score) : null;
+  const validScore = combinedAvailable;
+  const score = validScore ? Number(combined.score) : null;
   const cls = score > 0 ? "pos" : score < 0 ? "neg" : "zero";
   const label = validScore
-    ? ((score > 0 ? "+" : score < 0 ? "−" : "") + Math.abs(score).toFixed(2) + "/10" +
-       (component.status === "partial_diagnostic" && Number(component.matched) > 0 ? " · " + Number(component.matched) + "/" + Number(component.expected) : ""))
-    : "डेटा जमा / जाँच जारी";
+    ? ((score > 0 ? "+" : score < 0 ? "−" : "") + Math.abs(score).toFixed(2) + "/10")
+    : (combined && combined.status === "not_yet_eligible" ? "NOT YET ELIGIBLE" : "डेटा जमा / जाँच जारी");
   const eodRaw = component && component.source_date ? String(component.source_date) : "";
   const eodMatch = eodRaw.match(/^(\d{4})-(\d{2})-(\d{2})/);
   const eodDate = eodMatch ? eodMatch[3] + "/" + eodMatch[2] + "/" + eodMatch[1] : eodRaw;
