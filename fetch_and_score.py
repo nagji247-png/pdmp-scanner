@@ -12,7 +12,7 @@ from data_only_weight_validation import (
     apply_backtest_validation, load_data_only_weight_validation,
 )
 from client_futures_promotion import (
-    build_client_futures_component, load_client_futures_promotion,
+    build_client_futures_component, build_client_futures_diagnostic, load_client_futures_promotion,
 )
 from provisional_component_scoring import (
     PROVISIONAL_WEIGHTS, index_oi_balance_component,
@@ -1008,6 +1008,12 @@ def build_asset_component_breakdowns(
                 client_context, news_source_date, client_futures_promotion,
                 weight=PROVISIONAL_WEIGHTS["client_futures"], max_age_days=3,
             )
+            futures_diagnostic = (
+                futures_component or build_client_futures_diagnostic(
+                    client_context, news_source_date,
+                    weight=PROVISIONAL_WEIGHTS["client_futures"], max_age_days=3,
+                )
+            )
             if futures_component:
                 provisional_components["client_futures"] = futures_component
                 if isinstance(client_context, dict):
@@ -1071,8 +1077,8 @@ def build_asset_component_breakdowns(
                     "CLIENT CE/PE is a market-wide aggregate; predictive holdout validation pending",
                 ),
                 "client_futures": (
-                    futures_component,
-                    "CLIENT Futures 14-session prospective gate has not passed",
+                    futures_diagnostic,
+                    "CLIENT Futures 14-session prospective gate has not passed; raw direct score is diagnostic-only",
                 ),
                 "index_futures": (
                     None,
@@ -1166,7 +1172,8 @@ def build_asset_component_breakdowns(
             exploratory_component_rows = {
                 key: {"score": row.get("score"), "source": row.get("source"),
                       "source_date": row.get("source_date"), "observations": row.get("observations")}
-                for key, row in experimental_combined_components.items() if isinstance(row, dict)
+                for key, row in experimental_combined_components.items()
+                if isinstance(row, dict) and row.get("display_only") is not True
             }
             experimental_combined_final["exploratory_score"] = build_exploratory_data_only_score(
                 exploratory_component_rows,
