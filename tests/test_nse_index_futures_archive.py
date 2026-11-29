@@ -1,0 +1,97 @@
+import csv
+import datetime as dt
+import io
+import json
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+from unittest.mock import Mock
+
+import nse_index_futures_archive as archive
+
+
+class NSEIndexFuturesArchiveTests(unittest.TestCase):
+    def zip_payload(self, rows=None):
+        rows = rows or [
+            ["2026-11-27", "FO", "NSE", "FUTIDX", "NIFTY", "2026-12-29", "100000", "1200", "26100"],
+            ["2026-11-27", "FO", "NSE", "FUTIDX", "BANKNIFTY", "2026-12-29", "50000", "-300", "59000"],
+            ["2026-11-27", "FO", "NSE", "FUTIDX", "NIFTY", "2027-01-28", "25000", "500", "26200"],
+        ]
+        output = io.StringIO()
+        writer = csv.writer(output)
+        writer.writerow(["BizDt", "Sgmt", "Src", "FinInstrmTp", "TckrSymb", "XpryDt",
+                         "OpnIntrst", "ChngInOpnIntrst", "ClsPric"])
+        writer.writerows(rows)
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("BhavCopy.csv", output.getvalue())
+        return buffer.getvalue()
+
+    def test_parser_keeps_only_nse_index_futures_and_all_expiries(self):
+        rows = archive.parse_udiff_zip(self.zip_payload(), "2026-11-27")
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]["symbol"], "BANKNIFTY")
+        self.assertEqual(rows[1]["expiry"], "2026-12-29")
+        self.assertTrue(all(row["instrument_type"] == "FUTIDX" for row in rows))
+
+    def test_parser_fails_closed_for_bad_zip_missing_symbol_duplicate_and_bad_values(self):
+        with self.assertRaisesRegex(ValueError, "valid ZIP"):
+            archive.parse_udiff_zip(b"not a zip", "2026-11-27")
+        with self.assertRaisesRegex(ValueError, "required index FUTIDX symbols absent"):
+            archive.parse_udiff_zip(self.zip_payload([
+                ["2026-11-27", "FO", "NSE", "FUTIDX", "NIFTY", "2026-12-29", "1", "1", "100"]
+            ]), "2026-11-27")
+        duplicate = [
+            ["2026-11-27", "FO", "NSE", "FUTIDX", "NIFTY", "2026-12-29", "1", "1", "100"],
+            ["2026-11-27", "FO", "NSE", "FUTIDX", "BANKNIFTY", "2026-12-29", "1", "1", "100"],
+            ["2026-11-27", "FO", "NSE", "FUTIDX", "NIFTY", "2026-12-29", "1", "1", "100"],
+        ]
+        with self.assertRaisesRegex(ValueError, "duplicate FUTIDX"):
+            archive.parse_udiff_zip(self.zip_payload(duplicate), "2026-11-27")
+        invalid = [
+            ["2026-11-27", "FO", "NSE", "FUTIDX", "NIFTY", "2026-12-29", "bad", "1", "100"],
+            ["2026-11-27", "FO", "NSE", "FUTIDX", "BANKNIFTY", "2026-12-29", "1", "1", "100"],
+        ]
+        with self.assertRaisesRegex(ValueError, "invalid FUTIDX"):
+            archive.parse_udiff_zip(self.zip_payload(invalid), "2026-11-27")
+
+    def test_parser_rejects_date_mismatch_and_non_index_instruments_are_ignored(self):
+        rows = [
+            ["2026-11-26", "FO", "NSE", "FUTIDX", "NIFTY", "2026-12-29", "1", "1", "100"],
+            ["2026-11-27", "FO", "NSE", "FUTSTK", "RELIANCE", "2026-12-29", "1", "1", "100"],
+            ["2026-11-27", "FO", "NSE", "FUTIDX", "BANKNIFTY", "2026-12-29", "1", "1", "100"],
+        ]
+        with self.assertRaisesRegex(ValueError, "BizDt mismatch"):
+            archive.parse_udiff_zip(self.zip_payload(rows), "2026-11-27")
+
+    def test_fetch_uses_official_udiff_url_and_single_request(self):
+        session = Mock()
+        response = Mock(status_code=200, content=self.zip_payload())
+        session.get.return_value = response
+        payload, url = archive.fetch_official_bhavcopy(dt.date(2026, 11, 27), session=session)
+        self.assertEqual(payload, response.content)
+        self.assertEqual(session.get.call_count, 1)
+        self.assertIn("BhavCopy_NSE_FO_0_0_0_20261127_F_0000.csv.zip", url)
+
+    def test_archive_idempotency_and_atomic_write(self):
+        payload = self.zip_payload()
+        rows = archive.parse_udiff_zip(payload, "2026-11-27")
+        data = {"records": []}
+        self.assertTrue(archive.append_session(data, "2026-11-27", "https://nse.test/file.zip",
+                                               payload, rows, "2026-11-27T16:00:00Z"))
+        self.assertFalse(archive.append_session(data, "2026-11-27", "https://nse.test/file.zip",
+                                                payload, rows, "2026-11-27T16:01:00Z"))
+        self.assertFalse(data["records"][0]["score_eligible"])
+        with self.assertRaisesRegex(ValueError, "different NSE UDiFF snapshot"):
+            archive.append_session(data, "2026-11-27", "https://nse.test/file.zip",
+                                   b"different", rows)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "archive.json"
+            archive.write_archive(path, data)
+            self.assertEqual(json.loads(path.read_text())["records"][0]["contract_count"], 3)
+            self.assertFalse(Path(str(path) + ".tmp").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
