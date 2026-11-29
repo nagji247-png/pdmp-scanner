@@ -192,22 +192,33 @@ class ATMOptionWindowBacktestTests(unittest.TestCase):
         closes = []
         for i, day in enumerate(days):
             indices = {"Nifty 50": 24500 + i, "Nifty Bank": 52000 + i}
+            closes.append({"date": day, "indices": indices})
+        oi_report = build_report({"records": oi_records}, {"records": closes})
+        oi_ledger = oi_report["by_asset"]["NIFTY"]["date_index_ledger"]
+        oi_skips = {row["signal_date"]: row["reasons"] for row in oi_ledger
+                    if row["status"] == "SKIPPED"}
+        self.assertIn("missing_current_OI", oi_skips[days[2]])
+        self.assertIn("missing_previous_OI", oi_skips[days[3]])
+
+        complete_oi = [make_record(day, "2026-11-24", i, i * 10)
+                       for i, day in enumerate(days)]
+        close_records = []
+        for i, day in enumerate(days):
+            indices = {"Nifty 50": 24500 + i, "Nifty Bank": 52000 + i}
             if day == days[2]:
                 indices.pop("Nifty 50")
-            if day == days[4]:
+            if day == days[3]:
                 indices.pop("Nifty Bank")
-            closes.append({"date": day, "indices": indices})
-        report = build_report({"records": oi_records}, {"records": closes})
-        nifty_ledger = report["by_asset"]["NIFTY"]["date_index_ledger"]
-        bank_ledger = report["by_asset"]["BANKNIFTY"]["date_index_ledger"]
+            close_records.append({"date": day, "indices": indices})
+        close_report = build_report({"records": complete_oi}, {"records": close_records})
+        nifty_ledger = close_report["by_asset"]["NIFTY"]["date_index_ledger"]
+        bank_ledger = close_report["by_asset"]["BANKNIFTY"]["date_index_ledger"]
         nifty_skips = {row["signal_date"]: row["reasons"] for row in nifty_ledger
                        if row["status"] == "SKIPPED"}
         bank_skips = {row["signal_date"]: row["reasons"] for row in bank_ledger
                       if row["status"] == "SKIPPED"}
-        self.assertIn("missing_current_OI", nifty_skips[days[2]])
-        self.assertIn("missing_previous_OI", nifty_skips[days[3]])
         self.assertIn("missing_spot_close", nifty_skips[days[2]])
-        self.assertIn("missing_next_session_close", bank_skips[days[3]])
+        self.assertIn("missing_next_session_close", bank_skips[days[2]])
 
     def test_report_uses_next_archived_session_close_and_stays_research_only(self):
         previous = make_record("2026-11-16", "2026-11-24")
