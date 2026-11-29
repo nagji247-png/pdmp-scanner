@@ -32,6 +32,11 @@ class EodOiAtmIncrementalTests(unittest.TestCase):
         self.assertEqual(result["expiry"], "2026-12-01")
         self.assertEqual(result["signal"], "BULLISH")
 
+    def test_exact_expiry_request_does_not_fall_forward(self):
+        result = eod_oi_signal(self.record(), "NIFTY", "2026-11-25")
+        self.assertFalse(result["available"])
+        self.assertEqual(result["reason"], "no_valid_common_nearest_expiry")
+
     def test_equal_ce_pe_change_is_no_call(self):
         row = self.record()
         row["symbols"]["NIFTY"]["by_expiry"]["2026-11-24"]["PE"]["change_in_oi"] = 100
