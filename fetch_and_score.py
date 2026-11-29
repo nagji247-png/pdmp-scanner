@@ -1107,6 +1107,10 @@ def build_asset_component_breakdowns(
                         else row.get("sessions")
                         if row.get("sessions") is not None
                         else row.get("matched_observations")
+                        if row.get("matched_observations") is not None
+                        else 1
+                        if key == "stock_basket" and int(row.get("matched") or 0) > 0
+                        else None
                     ),
                     "withheld_reason": (
                         None if explicitly_validated else withheld_reason
