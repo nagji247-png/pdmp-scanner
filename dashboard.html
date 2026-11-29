@@ -1358,6 +1358,7 @@ function openStockBasketDetails(key) {
   const combined = item.combined || {};
   const weightValidation = item.weightValidation || {};
   const validationComponents = weightValidation.components || {};
+  const normalizedWeights = combined.normalized_weights_pct || {};
   const combinedRows = Object.entries(item.combinedComponents || {}).map(([key, value]) => {
     const test = validationComponents[key] || {};
     const hasScore = value && value.score != null && Number.isFinite(Number(value.score));
@@ -1365,6 +1366,15 @@ function openStockBasketDetails(key) {
     const tone = !hasScore ? "score-blocked" : score > 0 ? "score-positive" : score < 0 ? "score-negative" : "score-zero";
     const scoreLabel = hasScore ? ((score > 0 ? "+" : "") + score.toFixed(2) + "/10") :
       (value && value.diagnostic_available ? "डेटा उपलब्ध · स्कोर pending" : "स्कोर रोका गया");
+    const weightPct = normalizedWeights[key] != null && Number.isFinite(Number(normalizedWeights[key]))
+      ? Number(normalizedWeights[key]) : 0;
+    const included = Array.isArray(combined.included_components) && combined.included_components.includes(key);
+    const contribution = hasScore && included && weightPct > 0 ? score * weightPct / 100 : null;
+    const contributionTone = contribution == null ? "score-blocked"
+      : contribution > 0 ? "score-positive" : contribution < 0 ? "score-negative" : "score-zero";
+    const contributionLabel = contribution == null ? "योगदान नहीं" :
+      ((contribution > 0 ? "+" : "") + contribution.toFixed(3) + " अंक");
+    const weightLabel = included && weightPct > 0 ? weightPct.toFixed(1) + "%" : "शामिल नहीं";
     const performance = test.sample_sessions != null
       ? (" · " + test.sample_sessions + " सत्र · hit " + (test.hit_rate_pct == null ? "—" : Number(test.hit_rate_pct).toFixed(1) + "%") +
          " · Wilson " + (test.wilson_95_lower_pct == null ? "—" : Number(test.wilson_95_lower_pct).toFixed(1) + "%") +
@@ -1376,7 +1386,7 @@ function openStockBasketDetails(key) {
         ? " · " + Number(value.matched_contracts || 0) + " matched · " +
           Number(value.classified_contracts || 0) + " classified contracts · diagnostic only"
         : "");
-    return { key: key.toUpperCase(), scoreLabel, tone,
+    return { key: key.toUpperCase(), scoreLabel, tone, contributionLabel, contributionTone, weightLabel,
       meta: (value && value.source_date ? value.source_date : "तारीख़ नहीं") +
         " · " + (value && value.source ? value.source : "स्रोत नहीं"),
       status: (test.status || (value && value.validation_status) || "validation बाकी") + performance + diagnosticMeta };
@@ -1409,8 +1419,8 @@ function openStockBasketDetails(key) {
     (categoryHtml ? '<div class="stock-basket-category-grid">' + categoryHtml + '</div>' : '') +
     '<div id="stockBasketConstituentList" aria-live="polite"></div>' +
     '<div class="stock-basket-detail-grid">' + rows.map(([k,v]) => '<div class="stock-basket-detail-cell"><span>' + esc(k) + '</span><b>' + esc(String(v)) + '</b></div>').join("") +
-      combinedRows.map(row => '<div class="stock-basket-detail-cell component-score-cell ' + row.tone + '"><span>' + esc(row.key) + '</span><strong class="component-score-pill ' + row.tone + '">' + esc(row.scoreLabel) + '</strong><small class="component-score-meta">' + esc(row.meta) + '</small><small class="component-score-status">' + esc(row.status) + '</small></div>').join("") + '</div>' +
-    '<div class="stock-basket-modal-note">यह TRINETRA का experimental संयुक्त Research Score है। सभी उपलब्ध छह market-data Components के स्कोर/स्रोत/तारीख़ दिखते हैं; डेटा न होने पर कोई अंक नहीं गढ़ा जाएगा। 10+ forward samples और हर दिशा में 3+ संकेत के बाद Research weights प्रत्येक नए EOD परिणाम पर सीमित दायरे में स्वतः बदलते हैं। 60-session, दोनों दिशाओं में 15+ संकेत, accuracy ≥55% और Wilson lower >50% पास होने पर ही validated adaptive weight लागू होगा। CLIENT CE/PE और CLIENT Futures market-wide aggregates हैं; ये index-specific नहीं हैं। News, Google Trends और Search शामिल नहीं हैं। पुराने PDMP Main Score और Production Final Score इससे नहीं बदलते। यह trade signal नहीं है।</div>' +
+      combinedRows.map(row => '<div class="stock-basket-detail-cell component-score-cell ' + row.tone + '"><span>' + esc(row.key) + '</span><strong class="component-score-pill ' + row.tone + '">' + esc(row.scoreLabel) + '</strong><small class="component-score-meta">Research Weight: ' + esc(row.weightLabel) + '</small><strong class="component-score-pill ' + row.contributionTone + '">कुल में योगदान: ' + esc(row.contributionLabel) + '</strong><small class="component-score-meta">' + esc(row.meta) + '</small><small class="component-score-status">' + esc(row.status) + '</small></div>').join("") + '</div>' +
+    '<div class="stock-basket-modal-note">यह TRINETRA का experimental संयुक्त Research Score है। सभी उपलब्ध छह market-data Components के स्कोर, normalized Research Weight और कुल Research Score में weighted contribution दिखते हैं; योगदान = Component Score × Weight ÷ 100। जो component शामिल नहीं है उसका योगदान नहीं दिखाया जाएगा; डेटा न होने पर कोई अंक नहीं गढ़ा जाएगा। 10+ forward samples और हर दिशा में 3+ संकेत के बाद Research weights प्रत्येक नए EOD परिणाम पर सीमित दायरे में स्वतः बदलते हैं। 60-session, दोनों दिशाओं में 15+ संकेत, accuracy ≥55% और Wilson lower >50% पास होने पर ही validated adaptive weight लागू होगा। CLIENT CE/PE और CLIENT Futures market-wide aggregates हैं; ये index-specific नहीं हैं। News, Google Trends और Search शामिल नहीं हैं। पुराने PDMP Main Score और Production Final Score इससे नहीं बदलते। यह trade signal नहीं है।</div>' +
     (e.reason ? '<div class="stock-basket-modal-note">अलग रखने का कारण: ' + esc(e.reason) + '</div>' : '');
   modal.hidden = false;
   document.body.classList.add("stock-basket-modal-open");
