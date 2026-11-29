@@ -23,6 +23,17 @@ class WalkForwardTests(unittest.TestCase):
         self.assertEqual(group["rows"][0]["policy"], "CROWD_FOLLOW")
         self.assertEqual(group["rows"][0]["selected_correct"], 0)
 
+    def test_forward_rows_accumulate_when_cutoff_history_is_shorter_than_lookback(self):
+        rows = [(f"2026-11-{i:02d}", "BULLISH", "UP") for i in range(1, 6)]
+        rows += [(f"2026-12-{i:02d}", "BULLISH", "UP") for i in range(1, 16)]
+        rows += [("2026-12-16", "BEARISH", "UP")]
+        result = evaluate(make_report(rows), "2026-11-27", 20)
+        group = result["by_asset"]["NIFTY"]["atm_plus_minus_5"]
+        self.assertEqual(group["forward_observations_after_warmup"], 1)
+        self.assertEqual(group["rows"][0]["signal_date"], "2026-12-16")
+        self.assertEqual(group["rows"][0]["prior20_follow_hits"], 20)
+        self.assertEqual(group["rows"][0]["policy"], "CROWD_FOLLOW")
+
     def test_tie_abstains_and_is_not_counted_as_selected_trade(self):
         rows = [(f"2026-11-{i:02d}", "BULLISH", "UP" if i % 2 else "DOWN") for i in range(1, 21)]
         rows += [("2026-11-28", "BULLISH", "UP")]
@@ -42,6 +53,7 @@ class WalkForwardTests(unittest.TestCase):
     def test_requires_positive_lookback(self):
         with self.assertRaises(ValueError):
             evaluate(make_report([]), lookback=0)
+
 
 if __name__ == "__main__":
     unittest.main()
