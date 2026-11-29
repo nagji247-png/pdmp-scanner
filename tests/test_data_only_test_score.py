@@ -77,6 +77,36 @@ class DataOnlyTestScoreTests(unittest.TestCase):
         self.assertIn("atm_ce_pe", result["withheld_components"])
         self.assertIn("client_ce_pe", result["withheld_components"])
 
+    def test_equal_base_weights_produce_equal_contribution(self):
+        from data_only_test_score import DATA_ONLY_WEIGHTS
+        self.assertEqual(set(DATA_ONLY_WEIGHTS), set(DATA_ONLY_COMPONENTS))
+        self.assertEqual(set(DATA_ONLY_WEIGHTS.values()), {1.0})
+        result = build_data_only_test_score(
+            {
+                "client_ce_pe": valid_component(6),
+                "client_futures": valid_component(-2),
+                "index_futures": valid_component(2),
+            },
+            DATA_ONLY_WEIGHTS,
+            "2026-11-29",
+        )
+        self.assertEqual(result["score"], 2.0)
+        self.assertEqual(result["normalized_weights_pct"], {
+            "client_ce_pe": 33.33,
+            "client_futures": 33.33,
+            "index_futures": 33.33,
+        })
+
+    def test_eligibility_requires_explicit_upstream_validation_flag(self):
+        item = {**valid_component(5), "eligible": False}
+        result = build_data_only_test_score(
+            {"client_ce_pe": item},
+            {"client_ce_pe": 1},
+            "2026-11-29",
+        )
+        self.assertIsNone(result["score"])
+        self.assertEqual(result["status"], "not_yet_eligible")
+
     def test_missing_components_renormalize_only_eligible_weights(self):
         result = build_data_only_test_score(
             {"eod_option_oi": valid_component(4), "index_futures": valid_component(-2)},

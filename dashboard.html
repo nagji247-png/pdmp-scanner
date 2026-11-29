@@ -1343,12 +1343,19 @@ function openStockBasketDetails(key) {
     ["all", "मिले हुए शेयर", c.matched]
   ] : [];
   const combined = item.combined || {};
-  const combinedRows = Object.entries(item.combinedComponents || {}).map(([key, value]) =>
-    [key.toUpperCase(), (value && value.score != null ? ((Number(value.score) > 0 ? "+" : "") + Number(value.score).toFixed(2) + "/10") : "स्कोर रोका गया") +
+  const weightValidation = item.weightValidation || {};
+  const validationComponents = weightValidation.components || {};
+  const combinedRows = Object.entries(item.combinedComponents || {}).map(([key, value]) => {
+    const test = validationComponents[key] || {};
+    const performance = test.sample_sessions != null
+      ? (" · " + test.sample_sessions + " सत्र · hit " + (test.hit_rate_pct == null ? "—" : Number(test.hit_rate_pct).toFixed(1) + "%") +
+         " · Wilson " + (test.wilson_95_lower_pct == null ? "—" : Number(test.wilson_95_lower_pct).toFixed(1) + "%"))
+      : "";
+    return [key.toUpperCase(), (value && value.score != null ? ((Number(value.score) > 0 ? "+" : "") + Number(value.score).toFixed(2) + "/10") : "स्कोर रोका गया") +
       " · " + (value && value.source_date ? value.source_date : "तारीख़ नहीं") +
       " · " + (value && value.source ? value.source : "स्रोत नहीं") +
-      " · " + (value && value.withheld_reason ? value.withheld_reason : (value && value.validation_status ? value.validation_status : "validation बाकी"))]
-  );
+      " · " + (test.status || (value && value.validation_status) || "validation बाकी") + performance];
+  });
   const categoryHtml = categories.map(([id, label, count]) =>
     '<div class="stock-basket-category"><span class="stock-basket-category-label">' + label + '</span>' +
     '<div class="stock-basket-category-actions"><b>' + val(count) + '</b>' +
@@ -1366,6 +1373,9 @@ function openStockBasketDetails(key) {
     ["गणना", c.combined_formula || c.formula || "10 × (बढ़े − गिरे) ÷ आधिकारिक constituent संख्या; सीमा −10 से +10"],
     ["शामिल हिस्से", Array.isArray(combined.included_components) && combined.included_components.length ? combined.included_components.join(", ") : "कोई eligible component नहीं"],
     ["Normalized Weightage", combined.normalized_weights_pct ? Object.entries(combined.normalized_weights_pct).map(([k,v]) => k.toUpperCase() + " " + Number(v).toFixed(1) + "%").join(" · ") : "डेटा नहीं"],
+    ["Weight Formula", weightValidation.status === "adaptive_weights_ready" ? "Backtest से adaptive weights अपडेट · " + (weightValidation.as_of_date || "तारीख़ नहीं") : "समान आधार वेटेज 16.67% प्रत्येक · validation पूरा होने तक सुरक्षित fallback"],
+    ["Adaptive Multipliers", Object.entries(item.adaptiveWeights || {}).map(([k,v]) => k.toUpperCase() + " ×" + Number(v).toFixed(2)).join(" · ") || "समान ×1.00"],
+    ["Backtest Gate", "60+ EOD सत्र · हर दिशा में 15+ संकेत · accuracy ≥55% · Wilson lower >50%"],
     ["चेतावनी", combined.status === "not_yet_eligible" ? "छह market-data घटकों में कोई भी validation + approved weight gate पास नहीं करता; News/Google Trends/Search शामिल नहीं हैं।" : (c.combined_validation || "Cash Basket diagnostic")],
     ["Validation", c.validation && c.validation.passed === true ? "पास" : "अभी पूर्ण सत्यापन नहीं"]
   ];
@@ -1375,7 +1385,7 @@ function openStockBasketDetails(key) {
     '<div id="stockBasketConstituentList" aria-live="polite"></div>' +
     '<div class="stock-basket-detail-grid">' + rows.map(([k,v]) => '<div class="stock-basket-detail-cell"><span>' + esc(k) + '</span><b>' + esc(String(v)) + '</b></div>').join("") +
       combinedRows.map(([k,v]) => '<div class="stock-basket-detail-cell"><span>' + esc(k) + '</span><b>' + esc(String(v)) + '</b></div>').join("") + '</div>' +
-    '<div class="stock-basket-modal-note">यह TRINETRA का experimental संयुक्त TEST score है; उपलब्ध ताज़ा inputs से गणना होती है। CLIENT CE/PE और CLIENT Futures market-wide aggregates हैं; Futures unvalidated है। पुराने PDMP Main Score और Production Final Score इससे नहीं बदलते। Cash Basket उपलब्ध न हो तो उसे शून्य नहीं माना जाता।</div>' +
+    '<div class="stock-basket-modal-note">यह TRINETRA का experimental संयुक्त TEST score है। Weight बदलाव केवल prospective EOD next-session backtest के बाद होते हैं; डेटा/नमूना कम होने पर 16.67% समान आधार वेटेज fallback रहता है। CLIENT CE/PE और CLIENT Futures market-wide aggregates हैं; ये index-specific नहीं हैं। News, Google Trends और Search शामिल नहीं हैं। पुराने PDMP Main Score और Production Final Score इससे नहीं बदलते। यह trade signal नहीं है।</div>' +
     (e.reason ? '<div class="stock-basket-modal-note">अलग रखने का कारण: ' + esc(e.reason) + '</div>' : '');
   modal.hidden = false;
   document.body.classList.add("stock-basket-modal-open");
@@ -1472,23 +1482,22 @@ function renderStandaloneStockBasket(b, assetName) {
     : (combinedAvailable ? {
         status: "combined_test_only",
         score: Number(combined.score),
-        source: "TRINETRA · उपलब्ध ताज़ा components का संयुक्त TEST score",
+        source: "TRINETRA · छह market-data घटकों का validated TEST score",
         source_date: null,
         matched: null, expected: null, coverage_pct: null,
         combined_included_components: combined.included_components || [],
         combined_normalized_weights_pct: combined.normalized_weights_pct || {},
-        combined_formula: "उपलब्ध ताज़ा components का weighted average; अनुपलब्ध inputs हटाकर शेष weights normalize किए गए।",
-        combined_validation: "EXPERIMENTAL TEST ONLY · CLIENT CE/PE और CLIENT Futures market-wide aggregates हैं; Futures unvalidated है। यह trade signal नहीं है।"
+        combined_formula: "शुरुआती समान आधार वजन; 60+ prospective EOD backtest पास होने पर component multipliers auto-update; उपलब्ध validated घटकों पर वजन normalize होता है।",
+        combined_validation: "TEST ONLY · NEWS, Google Trends, Search और sentiment शामिल नहीं हैं। यह trade signal नहीं है।"
       } : null);
   const excluded = b && b.excluded_components && b.excluded_components.stock_basket;
   const key = String(assetName || "INDEX").replace(/[^A-Za-z0-9_-]/g, "_");
-  stockBasketDetailStore[key] = { component: component || null, excluded: excluded || null, combined: combined || null, combinedComponents: (b && b.experimental_combined_components) || {}, name: assetName || "INDEX" };
-  // The existing TRINETRA row displays the combined test score independently
-  // of cash-basket availability; missing breadth is never fabricated as zero.
-  const validScore = combinedAvailable;
-  const score = validScore ? Number(combined.score) : null;
+  stockBasketDetailStore[key] = { component: component || null, excluded: excluded || null, combined: combined || null, combinedComponents: (b && b.experimental_combined_components) || {}, weightValidation: (combined && combined.weight_validation) || (b && b.data_only_weight_validation) || {}, adaptiveWeights: (b && b.experimental_combined_weights) || {}, name: assetName || "INDEX" };
+  // Only the six-category data-only TEST score may populate this card.
+  // Legacy provisional scores can contain News/Search and are deliberately excluded.
+  const score = combinedAvailable ? Number(combined.score) : null;
   const cls = score > 0 ? "pos" : score < 0 ? "neg" : "zero";
-  const label = validScore
+  const label = combinedAvailable
     ? ((score > 0 ? "+" : score < 0 ? "−" : "") + Math.abs(score).toFixed(2) + "/10")
     : (combined && combined.status === "not_yet_eligible" ? "NOT YET ELIGIBLE" : "डेटा जमा / जाँच जारी");
   const eodRaw = component && component.source_date ? String(component.source_date) : "";
@@ -1500,6 +1509,7 @@ function renderStandaloneStockBasket(b, assetName) {
       '<span class="stock-basket-compact-title">TRINETRA 🔱</span>' +
       '<div class="stock-basket-compact-score-row"><b class="' + cls + '">' + label + '</b>' +
       '<button type="button" class="stock-basket-eye" aria-label="' + esc(assetName || "Index") + ' विस्तृत Component विवरण देखें" onclick="openStockBasketDetails(&quot;' + key + '&quot;)">👁️ <span>विवरण</span></button></div>' +
+      (combinedAvailable ? '<small>VALIDATED DATA · ' + (combined.included_components || []).length + '/6 घटक</small>' : '') +
       (eodDate ? '<small>EOD डेटा: ' + esc(eodDate) + '</small>' : '') +
     '</div>' +
     '</div>';

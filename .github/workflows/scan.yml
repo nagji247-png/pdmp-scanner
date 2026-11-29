@@ -6,6 +6,8 @@ on:
   pull_request:
     paths:
       - "fetch_and_score.py"
+      - "data_only_test_score.py"
+      - "data_only_weight_validation.py"
       - "tests/test_trends_slot_grace.py"
       - "signal_performance.py"
       - "signal-performance.js"
@@ -33,6 +35,8 @@ on:
     branches: [main]
     paths:
       - "fetch_and_score.py"
+      - "data_only_test_score.py"
+      - "data_only_weight_validation.py"
       - "tests/test_trends_slot_grace.py"
       - "signal_performance.py"
       - "signal-performance.js"

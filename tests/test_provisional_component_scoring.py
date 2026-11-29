@@ -6,10 +6,38 @@ from provisional_component_scoring import (
     client_marketwide_components,
     index_oi_balance_component,
     source_date_is_fresh,
+    validated_components_only,
 )
 
 
 class ProvisionalComponentScoringTests(unittest.TestCase):
+    def test_validated_components_only_excludes_unvalidated_and_incomplete_rows(self):
+        rows = {
+            "news": {"score": 2, "source": "RSS", "source_date": "2026-11-27", "validation_status": "VALIDATED"},
+            "stock_basket": {"score": 4, "source": "NSE", "source_date": "2026-11-27", "validation_status": "PENDING"},
+            "eod_oi": {"score": 1, "source": "NSE", "source_date": "2026-11-27"},
+            "client_ce_pe": {"score": -2, "source": "NSE", "source_date": "2026-11-27", "validation_status": "VALIDATED"},
+            "client_futures": {"score": 3, "source": "", "source_date": "2026-11-27", "validation_status": "VALIDATED"},
+            "search": {"score": 5, "source": "Google Trends", "source_date": "2026-11-27", "validation_status": "validated"},
+        }
+        result = validated_components_only(rows)
+        self.assertEqual(list(result), ["news", "client_ce_pe", "search"])
+
+    def test_validated_only_score_renormalizes_weights_as_validation_arrives(self):
+        rows = {
+            "news": build_component(2, "RSS", "2026-11-27", PROVISIONAL_WEIGHTS["news"],
+                                    validation_status="VALIDATED"),
+            "eod_oi": build_component(6, "NSE", "2026-11-27", PROVISIONAL_WEIGHTS["eod_oi"],
+                                      validation_status="PENDING"),
+            "search": build_component(-4, "Google Trends", "2026-11-27", PROVISIONAL_WEIGHTS["search"],
+                                      validation_status="VALIDATED"),
+        }
+        validated = validated_components_only(rows)
+        result = combine_components(validated, PROVISIONAL_WEIGHTS)
+        self.assertEqual(result["included_components"], ["news", "search"])
+        self.assertEqual(result["normalized_weights_pct"], {"news": 42.86, "search": 57.14})
+        self.assertEqual(result["score"], -1.43)
+
     def test_source_date_freshness_rejects_stale_future_and_missing_dates(self):
         self.assertTrue(source_date_is_fresh("2026-11-08", "2026-11-11"))
         self.assertTrue(source_date_is_fresh("2026-11-11", "2026-11-11"))
