@@ -1344,9 +1344,10 @@ function openStockBasketDetails(key) {
   ] : [];
   const combined = item.combined || {};
   const combinedRows = Object.entries(item.combinedComponents || {}).map(([key, value]) =>
-    [key.toUpperCase(), (value && value.score != null ? ((Number(value.score) > 0 ? "+" : "") + Number(value.score).toFixed(2) + "/10") : "डेटा नहीं") +
+    [key.toUpperCase(), (value && value.score != null ? ((Number(value.score) > 0 ? "+" : "") + Number(value.score).toFixed(2) + "/10") : "स्कोर रोका गया") +
       " · " + (value && value.source_date ? value.source_date : "तारीख़ नहीं") +
-      " · " + (value && value.source ? value.source : "स्रोत नहीं")]
+      " · " + (value && value.source ? value.source : "स्रोत नहीं") +
+      " · " + (value && value.withheld_reason ? value.withheld_reason : (value && value.validation_status ? value.validation_status : "validation बाकी"))]
   );
   const categoryHtml = categories.map(([id, label, count]) =>
     '<div class="stock-basket-category"><span class="stock-basket-category-label">' + label + '</span>' +
@@ -1365,7 +1366,7 @@ function openStockBasketDetails(key) {
     ["गणना", c.combined_formula || c.formula || "10 × (बढ़े − गिरे) ÷ आधिकारिक constituent संख्या; सीमा −10 से +10"],
     ["शामिल हिस्से", Array.isArray(combined.included_components) && combined.included_components.length ? combined.included_components.join(", ") : "कोई eligible component नहीं"],
     ["Normalized Weightage", combined.normalized_weights_pct ? Object.entries(combined.normalized_weights_pct).map(([k,v]) => k.toUpperCase() + " " + Number(v).toFixed(1) + "%").join(" · ") : "डेटा नहीं"],
-    ["चेतावनी", c.combined_validation || "Cash Basket diagnostic"],
+    ["चेतावनी", combined.status === "not_yet_eligible" ? "छह market-data घटकों में कोई भी validation + approved weight gate पास नहीं करता; News/Google Trends/Search शामिल नहीं हैं।" : (c.combined_validation || "Cash Basket diagnostic")],
     ["Validation", c.validation && c.validation.passed === true ? "पास" : "अभी पूर्ण सत्यापन नहीं"]
   ];
   content.innerHTML = '<div class="stock-basket-modal-head"><div><div class="stock-basket-eyebrow">TRINETRA · INDEX BREADTH</div><h2>' + esc(item.name) + ' — TRINETRA 🔱</h2></div><button class="stock-basket-close" type="button" aria-label="बंद करें" onclick="closeStockBasketDetails()">✕</button></div>' +
