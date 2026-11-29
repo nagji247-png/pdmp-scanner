@@ -1376,7 +1376,7 @@ function openStockBasketDetails(key) {
     ["Weight Formula", weightValidation.status === "adaptive_weights_ready" ? "Backtest से adaptive weights अपडेट · " + (weightValidation.as_of_date || "तारीख़ नहीं") : "समान आधार वेटेज 16.67% प्रत्येक · validation पूरा होने तक सुरक्षित fallback"],
     ["Adaptive Multipliers", Object.entries(item.adaptiveWeights || {}).map(([k,v]) => k.toUpperCase() + " ×" + Number(v).toFixed(2)).join(" · ") || "समान ×1.00"],
     ["Backtest Gate", "60+ EOD सत्र · हर दिशा में 15+ संकेत · accuracy ≥55% · Wilson lower >50%"],
-    ["चेतावनी", combined.status === "not_yet_eligible" ? "छह market-data घटकों में कोई भी validation + approved weight gate पास नहीं करता; News/Google Trends/Search शामिल नहीं हैं।" : (c.combined_validation || "Cash Basket diagnostic")],
+    ["चेतावनी", combined.research_only ? "EXPLORATORY · UNVALIDATED · केवल उपलब्ध NSE market-data snapshots; prospective next-session validation जारी।" : (combined.status === "not_yet_eligible" ? "छह market-data घटकों में कोई भी validation + approved weight gate पास नहीं करता; News/Google Trends/Search शामिल नहीं हैं।" : (c.combined_validation || "Cash Basket diagnostic"))],
     ["Validation", c.validation && c.validation.passed === true ? "पास" : "अभी पूर्ण सत्यापन नहीं"]
   ];
   content.innerHTML = '<div class="stock-basket-modal-head"><div><div class="stock-basket-eyebrow">TRINETRA · INDEX BREADTH</div><h2>' + esc(item.name) + ' — TRINETRA 🔱</h2></div><button class="stock-basket-close" type="button" aria-label="बंद करें" onclick="closeStockBasketDetails()">✕</button></div>' +
