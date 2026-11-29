@@ -7,7 +7,7 @@ from component_scoring import (
     parse_utc_timestamp,
     compare_mcx_bhavcopy_contract_oi, compare_nse_udiff_index_futures_oi,
 )
-from data_only_test_score import DATA_ONLY_COMPONENTS, build_data_only_test_score
+from data_only_test_score import DATA_ONLY_COMPONENTS, DATA_ONLY_WEIGHTS, build_data_only_test_score
 from client_futures_promotion import (
     build_client_futures_component, load_client_futures_promotion,
 )
