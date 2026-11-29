@@ -106,10 +106,21 @@ jobs:
               stock_ok = isinstance(row.get("stock_futures"), dict) and bool(row["stock_futures"])
               if not (options_ok and stock_ok):
                   incomplete.append(str(row.get("date", "")))
-          repair_dates = [day for day in incomplete if len(day) == 10][:5]
+          # Reconcile archive holes against the already-verified NSE close-date ledger.
+          # This catches missing sessions inside the archive (for example Muhurat),
+          # not only dates older than the current oldest OI record.
+          close_archive = json.loads(Path("nse_index_close_archive.json").read_text(encoding="utf-8"))
+          close_dates = sorted({
+              str(row.get("date")) for row in close_archive.get("records", [])
+              if isinstance(row, dict) and len(str(row.get("date") or "")) == 10
+          })
+          missing_close_dates = [day for day in close_dates if day not in set(dates)]
+          repair_dates = list(dict.fromkeys(
+              [day for day in incomplete + missing_close_dates if len(day) == 10]
+          ))[:5]
           print("REPAIR_DATES=" + ",".join(repair_dates))
           if repair_dates:
-              print("HISTORY_MODE=repair_legacy_records")
+              print("HISTORY_MODE=repair_legacy_or_close_archive_gaps")
           elif len(dates) >= 260:
               print("HISTORY_MODE=target_reached")
           elif not dates:
@@ -129,7 +140,7 @@ jobs:
           PY
           source "$RUNNER_TEMP/nse_oi_history_window.env"
           if [ -n "$REPAIR_DATES" ]; then
-            echo "Repairing up to five legacy OI-only sessions before extending history: $REPAIR_DATES"
+            echo "Repairing up to five legacy OI-only sessions or missing close-archive dates: $REPAIR_DATES"
             IFS=',' read -ra DAYS <<< "$REPAIR_DATES"
             for index in "${!DAYS[@]}"; do
               day="${DAYS[$index]}"
