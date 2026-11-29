@@ -17,6 +17,12 @@ def _direction(value):
     return "UP" if value > 0 else "DOWN" if value < 0 else "FLAT"
 
 
+def _normalize_atm_signal(value):
+    """Map the ATM backtest vocabulary onto the common UP/DOWN metric scale."""
+    normalized = str(value or "").strip().upper()
+    return {"BULLISH": "UP", "BEARISH": "DOWN"}.get(normalized)
+
+
 def _metrics(rows, signal_key):
     valid = [r for r in rows if r.get("actual") in ("UP", "DOWN")
              and r.get(signal_key) in ("UP", "DOWN")]
@@ -61,7 +67,7 @@ def evaluate(oi_archive, close_archive, min_holdout=30):
                 "signal_date": signal_date, "next_session_date": row["next_session_date"],
                 "actual": actual, "eod_oi_score": eod_score,
                 "eod_oi_signal": eod_signal,
-                "atm_5_signal": (str(atm_signal).upper() if atm_signal else None),
+                "atm_5_signal": _normalize_atm_signal(atm_signal),
             })
         split = max(1, int(len(candidates) * 0.60))
         train, holdout = candidates[:split], candidates[split:]
