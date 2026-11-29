@@ -24,9 +24,9 @@ class DataOnlyTestScoreTests(unittest.TestCase):
     def test_news_and_google_trends_cannot_change_the_score(self):
         components = {
             "eod_option_oi": valid_component(4),
-            "atm_ce_pe": valid_component(2),
+            "client_ce_pe": valid_component(2),
         }
-        weights = {"eod_option_oi": 1, "atm_ce_pe": 1}
+        weights = {"eod_option_oi": 1, "client_ce_pe": 1}
         baseline = build_data_only_test_score(components, weights, "2026-11-29")
         contaminated = dict(components)
         contaminated.update({
@@ -38,7 +38,7 @@ class DataOnlyTestScoreTests(unittest.TestCase):
         changed = build_data_only_test_score(contaminated, weights, "2026-11-29")
         self.assertEqual(baseline, changed)
         self.assertEqual(baseline["score"], 3.0)
-        self.assertEqual(baseline["included_components"], ["eod_option_oi", "atm_ce_pe"])
+        self.assertEqual(baseline["included_components"], ["eod_option_oi", "client_ce_pe"])
 
     def test_overlapping_eod_oi_and_atm_components_are_not_double_counted(self):
         result = build_data_only_test_score(
