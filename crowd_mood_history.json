@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Daily extreme crowd events and scan-time index quote evidence; research only",
-  "updated_at": "2026-11-29T20:23:00+00:00",
+  "updated_at": "2026-11-29T21:24:00+00:00",
   "events": [
     {
       "event_key": "2026-10-20|legacy|EXTREME_BEARISH",
@@ -813,6 +813,46 @@
         "SENSEX",
         "BANKNIFTY"
       ],
+      "outcomes": {},
+      "research_only": true
+    },
+    {
+      "event_key": "2026-11-30|EXTREME_BEARISH",
+      "market_date": "2026-11-30",
+      "captured_at_utc": "2026-11-29T21:24:00+00:00",
+      "trends_source_timestamp_utc": "2026-11-29T21:20:00+00:00",
+      "basis": "now_1d_anchor_relative",
+      "bull_pct": 18.1,
+      "bear_pct": 56.7,
+      "neutral_pct": 25.1,
+      "directional_bull_share_pct": 24.2,
+      "mood": "EXTREME_BEARISH",
+      "index_scope": [
+        "NIFTY",
+        "SENSEX",
+        "BANKNIFTY"
+      ],
+      "outcomes": {},
+      "research_only": true
+    },
+    {
+      "event_key": "2026-11-29|legacy|EXTREME_BEARISH",
+      "market_date": "2026-11-29",
+      "captured_at_utc": "2026-11-29T21:24:00+00:00",
+      "trends_source_timestamp_utc": null,
+      "basis": "legacy_daily_crowd_stats",
+      "bull_pct": null,
+      "bear_pct": 24.2,
+      "neutral_pct": null,
+      "directional_bull_share_pct": 24.2,
+      "mood": "EXTREME_BEARISH",
+      "mood_source": "legacy_crowd_stats",
+      "time_precision": "daily_only",
+      "intraday_event_eligible": false,
+      "index_scope": [
+        "NIFTY"
+      ],
+      "legacy_outcome_not_imported": true,
       "outcomes": {},
       "research_only": true
     }
@@ -21419,6 +21459,48 @@
     },
     {
       "captured_at_utc": "2026-11-29T20:23:00+00:00",
+      "scan_market_date": "2026-11-30",
+      "market_date": "2026-11-27",
+      "index": "BANKNIFTY",
+      "price": 63040.9,
+      "price_as_of": "27/11/2026",
+      "price_time": "03:30 PM IST",
+      "quote_market_date": "2026-11-27",
+      "quote_kind": "closing",
+      "price_source": "NSE India allIndices API · पिछला बंद भाव",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-11-29T21:24:00+00:00",
+      "scan_market_date": "2026-11-30",
+      "market_date": "2026-11-27",
+      "index": "NIFTY",
+      "price": 25607.2,
+      "price_as_of": "27/11/2026",
+      "price_time": "03:30 PM IST",
+      "quote_market_date": "2026-11-27",
+      "quote_kind": "closing",
+      "price_source": "NSE India allIndices API · पिछला बंद भाव",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-11-29T21:24:00+00:00",
+      "scan_market_date": "2026-11-30",
+      "market_date": "2026-11-27",
+      "index": "SENSEX",
+      "price": 83339.26,
+      "price_as_of": "2026-11-27",
+      "price_time": "03:32 PM IST · पिछला बंद भाव",
+      "quote_market_date": "2026-11-27",
+      "quote_kind": "closing",
+      "price_source": "Google Finance direct SENSEX quote · पिछला बंद भाव",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-11-29T21:24:00+00:00",
       "scan_market_date": "2026-11-30",
       "market_date": "2026-11-27",
       "index": "BANKNIFTY",
