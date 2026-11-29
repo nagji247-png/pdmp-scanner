@@ -247,7 +247,7 @@ def build_report(oi_archive, close_archive):
     for symbol in ("NIFTY", "BANKNIFTY"):
         observations, skipped, date_index_ledger = [], {
             "missing_previous_OI": 0, "missing_current_OI": 0,
-            "missing_spot_close": 0, "missing_next_session_close": 0}
+            "missing_spot_close": 0, "missing_next_session_close": 0}, []
         for index in range(1, len(close_dates)-1):
             prev_date, signal_date, next_date = close_dates[index-1:index+2]
             previous_record, signal_record = oi_by_date.get(prev_date), oi_by_date.get(signal_date)
