@@ -1362,8 +1362,8 @@ function openStockBasketDetails(key) {
     '<button type="button" class="stock-basket-list-eye" data-stock-basket-key="' + key + '" data-stock-basket-category="' + id + '" onclick="showStockBasketConstituentList(this.dataset.stockBasketKey,this.dataset.stockBasketCategory)">👁️ सूची</button></div></div>'
   ).join("");
   const rows = [
-    ["TRINETRA संयुक्त TEST Score", combined.status === "available" && Number.isFinite(Number(combined.score)) ? ((Number(combined.score) > 0 ? "+" : "") + Number(combined.score).toFixed(2) + "/10") : "NOT YET ELIGIBLE"],
-    ["स्थिति", combined.status === "available" ? "VALIDATED MARKET-DATA TEST ONLY · MAIN स्कोर से अलग" : (combined.status === "not_yet_eligible" ? "NOT YET ELIGIBLE · validation/approved weights बाकी" : "डेटा जाँच जारी · MAIN स्कोर से अलग")],
+    ["TRINETRA संयुक्त TEST Score", combined.status === "available" && Number.isFinite(Number(combined.score)) ? ((Number(combined.score) > 0 ? "+" : "") + Number(combined.score).toFixed(2) + "/10" + (combined.partial ? " · PARTIAL" : "")) : "अभी सत्यापित घटक स्कोर उपलब्ध नहीं"],
+    ["स्थिति", combined.status === "available" ? (combined.partial ? "PARTIAL COMPONENT-VALIDATED TEST SCORE · prospective backtest जारी · MAIN स्कोर से अलग" : "VALIDATED MARKET-DATA TEST ONLY · MAIN स्कोर से अलग") : (combined.status === "not_yet_eligible" ? "डेटा/सत्यापन जमा हो रहा है · अभी कोई component score योग्य नहीं" : "डेटा जाँच जारी · MAIN स्कोर से अलग")],
     ["स्रोत", c.source || "डेटा नहीं"],
     ["डेटा तारीख़", c.source_date || "डेटा नहीं"],
     ["आधिकारिक कुल शेयर", val(c.expected)],
@@ -1473,10 +1473,20 @@ document.addEventListener("keydown", event => {
 // Keep this panel research-only and score-ineligible.
 function renderStandaloneStockBasket(b, assetName) {
   const rawComponent = b && b.stock_basket_diagnostic;
-  const combined = b && b.experimental_combined_final;
-  const combinedAvailable = combined && combined.status === "available"
-    && Number.isFinite(Number(combined.score))
-    && Number(combined.score) >= -10 && Number(combined.score) <= 10;
+  const strictCombined = b && b.experimental_combined_final;
+  const partialCombined = strictCombined && strictCombined.component_validated_partial;
+  const partialAvailable = partialCombined && partialCombined.status === "available"
+    && Number.isFinite(Number(partialCombined.score))
+    && Number(partialCombined.score) >= -10 && Number(partialCombined.score) <= 10;
+  const strictAvailable = strictCombined && strictCombined.status === "available"
+    && Number.isFinite(Number(strictCombined.score))
+    && Number(strictCombined.score) >= -10 && Number(strictCombined.score) <= 10;
+  const combined = partialAvailable && !strictAvailable
+    ? {...strictCombined, ...partialCombined, status: "available",
+       partial: true, strict_status: strictCombined.status,
+       weight_validation: strictCombined.weight_validation}
+    : strictCombined;
+  const combinedAvailable = strictAvailable || partialAvailable;
   const component = rawComponent
     ? {...rawComponent, score: combinedAvailable ? Number(combined.score) : null}
     : (combinedAvailable ? {
@@ -1509,7 +1519,7 @@ function renderStandaloneStockBasket(b, assetName) {
       '<span class="stock-basket-compact-title">TRINETRA 🔱</span>' +
       '<div class="stock-basket-compact-score-row"><b class="' + cls + '">' + label + '</b>' +
       '<button type="button" class="stock-basket-eye" aria-label="' + esc(assetName || "Index") + ' विस्तृत Component विवरण देखें" onclick="openStockBasketDetails(&quot;' + key + '&quot;)">👁️ <span>विवरण</span></button></div>' +
-      (combinedAvailable ? '<small>VALIDATED DATA · ' + (combined.included_components || []).length + '/6 घटक</small>' : '') +
+      (combinedAvailable ? '<small>' + (combined.partial ? 'PARTIAL · COMPONENT DATA VALIDATED · BACKTEST PENDING' : 'VALIDATED DATA') + ' · ' + (combined.included_components || []).length + '/6 घटक</small>' : '') +
       (eodDate ? '<small>EOD डेटा: ' + esc(eodDate) + '</small>' : '') +
     '</div>' +
     '</div>';
