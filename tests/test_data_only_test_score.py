@@ -1,6 +1,6 @@
 import unittest
 
-from data_only_test_score import DATA_ONLY_COMPONENTS, build_data_only_test_score
+from data_only_test_score import DATA_ONLY_COMPONENTS, DATA_ONLY_WEIGHTS, build_data_only_test_score, build_exploratory_data_only_score
 
 
 def valid_component(score, source_date="2026-11-27", observations=81):
