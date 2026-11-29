@@ -40,6 +40,27 @@ class DataOnlyTestScoreTests(unittest.TestCase):
         self.assertEqual(baseline["score"], 3.0)
         self.assertEqual(baseline["included_components"], ["eod_option_oi", "atm_ce_pe"])
 
+    def test_overlapping_eod_oi_and_atm_components_are_not_double_counted(self):
+        result = build_data_only_test_score(
+            {
+                "eod_option_oi": valid_component(4),
+                "atm_ce_pe": valid_component(-8),
+                "client_ce_pe": valid_component(6),
+            },
+            {
+                "eod_option_oi": 15,
+                "atm_ce_pe": 15,
+                "client_ce_pe": 15,
+            },
+            "2026-11-29",
+        )
+        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["score"], 6.0)
+        self.assertEqual(result["included_components"], ["client_ce_pe"])
+        self.assertIn("eod_option_oi", result["withheld_components"])
+        self.assertIn("atm_ce_pe", result["withheld_components"])
+        self.assertIn("same archive", result["withheld_components"]["eod_option_oi"])
+
     def test_unvalidated_or_insufficient_components_are_withheld(self):
         components = {
             "eod_option_oi": valid_component(5),
