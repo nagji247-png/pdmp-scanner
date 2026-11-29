@@ -1504,7 +1504,7 @@ function renderStandaloneStockBasket(b, assetName) {
         matched: null, expected: null, coverage_pct: null,
         combined_included_components: combined.included_components || [],
         combined_normalized_weights_pct: combined.normalized_weights_pct || {},
-        combined_formula: "शुरुआती समान आधार वजन; 60+ prospective EOD backtest पास होने पर component multipliers auto-update; उपलब्ध validated घटकों पर वजन normalize होता है।",
+        combined_formula: "10+ prospective samples और हर दिशा में 3+ संकेत के बाद Research multipliers स्वतः बदलते हैं; 60+ सत्र, दोनों दिशाओं में 15+ संकेत, accuracy और Wilson gate पास होने पर validated adaptive weights लागू होते हैं।",
         combined_validation: "TEST ONLY · NEWS, Google Trends, Search और sentiment शामिल नहीं हैं। यह trade signal नहीं है।"
       } : null);
   const excluded = b && b.excluded_components && b.excluded_components.stock_basket;
