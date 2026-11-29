@@ -1169,7 +1169,11 @@ def build_asset_component_breakdowns(
                 for key, row in experimental_combined_components.items() if isinstance(row, dict)
             }
             experimental_combined_final["exploratory_score"] = build_exploratory_data_only_score(
-                exploratory_component_rows, DATA_ONLY_WEIGHTS, news_source_date
+                exploratory_component_rows,
+                data_only_weight_validation.get("research_weights")
+                if isinstance(data_only_weight_validation.get("research_weights"), dict)
+                else DATA_ONLY_WEIGHTS,
+                news_source_date,
             )
             experimental_combined_final["weight_validation"] = data_only_weight_validation
             experimental_combined_final["withheld_components"] = {
@@ -1219,8 +1223,8 @@ def build_asset_component_breakdowns(
             "experimental_combined_components": experimental_combined_components,
             "experimental_combined_final": experimental_combined_final,
             "experimental_combined_weights": (
-                data_only_weight_validation.get("weights")
-                if isinstance(data_only_weight_validation.get("weights"), dict)
+                data_only_weight_validation.get("research_weights")
+                if isinstance(data_only_weight_validation.get("research_weights"), dict)
                 else DATA_ONLY_WEIGHTS
             ),
             "data_only_weight_validation": data_only_weight_validation,
