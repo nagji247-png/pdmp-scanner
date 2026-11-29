@@ -1467,40 +1467,29 @@ function renderStandaloneStockBasket(b, assetName) {
   const combinedAvailable = combined && combined.status === "available"
     && Number.isFinite(Number(combined.score))
     && Number(combined.score) >= -10 && Number(combined.score) <= 10;
-  const provisional = b && b.provisional_final;
-  const provisionalIncluded = provisional && Array.isArray(provisional.included_components)
-    ? provisional.included_components : [];
-  const partialScoreAvailable = !combinedAvailable && provisional
-    && provisional.status === "available"
-    && Number.isFinite(Number(provisional.score))
-    && provisionalIncluded.length > 0;
   const component = rawComponent
     ? {...rawComponent, score: combinedAvailable ? Number(combined.score) : null}
     : (combinedAvailable ? {
         status: "combined_test_only",
         score: Number(combined.score),
-        source: "TRINETRA · उपलब्ध ताज़ा components का संयुक्त TEST score",
+        source: "TRINETRA · छह market-data घटकों का validated TEST score",
         source_date: null,
         matched: null, expected: null, coverage_pct: null,
         combined_included_components: combined.included_components || [],
         combined_normalized_weights_pct: combined.normalized_weights_pct || {},
-        combined_formula: "उपलब्ध ताज़ा components का weighted average; अनुपलब्ध inputs हटाकर शेष weights normalize किए गए।",
-        combined_validation: "EXPERIMENTAL TEST ONLY · CLIENT CE/PE और CLIENT Futures market-wide aggregates हैं; Futures unvalidated है। यह trade signal नहीं है।"
+        combined_formula: "समान आधार वजन; केवल validated और ताज़ा घटकों पर शेष वजन normalize किया गया।",
+        combined_validation: "TEST ONLY · NEWS, Google Trends, Search और sentiment शामिल नहीं हैं। यह trade signal नहीं है।"
       } : null);
   const excluded = b && b.excluded_components && b.excluded_components.stock_basket;
   const key = String(assetName || "INDEX").replace(/[^A-Za-z0-9_-]/g, "_");
   stockBasketDetailStore[key] = { component: component || null, excluded: excluded || null, combined: combined || null, combinedComponents: (b && b.experimental_combined_components) || {}, name: assetName || "INDEX" };
-  // Show a source-backed partial provisional score while the stricter six-data
-  // TEST score remains gated. Never label the partial score as fully validated.
-  const validScore = combinedAvailable || partialScoreAvailable;
-  const score = combinedAvailable ? Number(combined.score)
-    : (partialScoreAvailable ? Number(provisional.score) : null);
+  // Only the six-category data-only TEST score may populate this card.
+  // Legacy provisional scores can contain News/Search and are deliberately excluded.
+  const score = combinedAvailable ? Number(combined.score) : null;
   const cls = score > 0 ? "pos" : score < 0 ? "neg" : "zero";
   const label = combinedAvailable
     ? ((score > 0 ? "+" : score < 0 ? "−" : "") + Math.abs(score).toFixed(2) + "/10")
-    : (partialScoreAvailable
-      ? ((score > 0 ? "+" : score < 0 ? "−" : "") + Math.abs(score).toFixed(2) + "/10")
-      : (combined && combined.status === "not_yet_eligible" ? "NOT YET ELIGIBLE" : "डेटा जमा / जाँच जारी"));
+    : (combined && combined.status === "not_yet_eligible" ? "NOT YET ELIGIBLE" : "डेटा जमा / जाँच जारी");
   const eodRaw = component && component.source_date ? String(component.source_date) : "";
   const eodMatch = eodRaw.match(/^(\d{4})-(\d{2})-(\d{2})/);
   const eodDate = eodMatch ? eodMatch[3] + "/" + eodMatch[2] + "/" + eodMatch[1] : eodRaw;
@@ -1510,7 +1499,7 @@ function renderStandaloneStockBasket(b, assetName) {
       '<span class="stock-basket-compact-title">TRINETRA 🔱</span>' +
       '<div class="stock-basket-compact-score-row"><b class="' + cls + '">' + label + '</b>' +
       '<button type="button" class="stock-basket-eye" aria-label="' + esc(assetName || "Index") + ' विस्तृत Component विवरण देखें" onclick="openStockBasketDetails(&quot;' + key + '&quot;)">👁️ <span>विवरण</span></button></div>' +
-      (partialScoreAvailable ? '<small>PARTIAL SCORE · ' + provisionalIncluded.length + '/6 घटक · validation जारी</small>' : '') +
+      (combinedAvailable ? '<small>VALIDATED DATA · ' + (combined.included_components || []).length + '/6 घटक</small>' : '') +
       (eodDate ? '<small>EOD डेटा: ' + esc(eodDate) + '</small>' : '') +
     '</div>' +
     '</div>';
