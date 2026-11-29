@@ -37,10 +37,24 @@ def build_p4_audit(report):
         raise ValueError("input report is not marked exploratory_only")
     legs = []
     seen = set()
+    expected_pairs = set()
     for asset in ASSETS:
         observations = (report.get("by_asset", {}).get(asset, {}).get("observations") or [])
         for obs in observations:
             window = (obs.get("windows") or {}).get(WINDOW) or {}
+            # Build the pair universe from the independent expected grid, not
+            # from observed legs. This preserves CE+PE pairs when both are absent.
+            for expected in window.get("expected_contracts") or []:
+                if expected.get("distance_band") != BAND:
+                    continue
+                side = str(expected.get("side") or "").upper()
+                if side not in ("CE", "PE"):
+                    raise ValueError(f"invalid expected option side in P4 grid: {side!r}")
+                expected_pairs.add((
+                    asset, str(obs.get("signal_date") or ""),
+                    str(obs.get("next_session_date") or ""),
+                    str(expected.get("expiry") or ""), float(expected.get("strike")),
+                ))
             for detail in window.get("contract_details") or []:
                 if detail.get("distance_band") != BAND:
                     continue
@@ -76,7 +90,9 @@ def build_p4_audit(report):
                     "unclassified_reason": detail.get("reason"),
                 })
 
-    groups = defaultdict(dict)
+    if not expected_pairs:
+        raise ValueError("P4 expected-contract grid missing; cannot claim pair completeness")
+    groups = {key: {} for key in expected_pairs}
     for leg in legs:
         key = (leg["index"], leg["signal_date"], leg["next_session_date"],
                leg["expiry"], leg["strike"])
@@ -137,6 +153,10 @@ def build_p4_audit(report):
         "classified_leg_count": len(classified_legs),
         "unclassified_leg_count": len(unclassified_legs),
         "pair_count": len(pair_rows),
+        "expected_pair_count": len(expected_pairs),
+        "expected_leg_count": 2 * len(expected_pairs),
+        "observed_leg_count": len(legs),
+        "missing_leg_count": 2 * len(expected_pairs) - len(legs),
         "pair_status_counts": dict(sorted(status_counts.items())),
         "by_asset": {asset: {
             "leg_count": sum(1 for row in legs if row["index"] == asset),
