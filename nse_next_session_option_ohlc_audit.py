@@ -116,17 +116,41 @@ def main():
     closes = json.loads(Path(args.close_archive).read_text(encoding="utf-8"))
     report = build_report(oi, closes)
 
+    # Account for every possible date/index/window, including dates skipped
+    # before an observation could be emitted and windows marked unavailable.
+    close_dates = sorted({str(row.get("date")) for row in closes.get("records", [])
+                          if isinstance(row, dict) and len(str(row.get("date") or "")) == 10})
+    candidate_signal_dates = close_dates[1:-1]
+    requested_date_observations = len(candidate_signal_dates) * len(SYMBOLS)
+    requested_window_count = requested_date_observations * len(WINDOWS)
+    observation_count = available_window_count = unavailable_observed_window_count = 0
+    window_unavailable_reasons = {}
+    window_ledger = []
     # One record per unique next-session date, with exact contracts required by
     # the existing signal report. Window duplicates are retained in output rows.
     requests_by_day = defaultdict(dict)
     expected_rows = []
-    for symbol, asset in report["by_asset"].items():
-        if symbol not in SYMBOLS:
-            continue
-        for obs in asset["observations"]:
+    for symbol in sorted(SYMBOLS):
+        asset = report["by_asset"].get(symbol, {})
+        observations = asset.get("observations", [])
+        observation_count += len(observations)
+        for obs in observations:
             signal_day, next_day = obs["signal_date"], obs["next_session_date"]
             for window in WINDOWS:
                 result = obs["windows"].get(window, {})
+                if result.get("available"):
+                    available_window_count += 1
+                    window_ledger.append({"index": symbol, "signal_date": signal_day,
+                        "next_session_date": next_day, "window": window,
+                        "status": "AVAILABLE", "expected_contract_count": len(result.get("contract_details", []))})
+                else:
+                    unavailable_observed_window_count += 1
+                    reason = result.get("reason") or "unspecified_unavailable"
+                    window_unavailable_reasons[reason] = window_unavailable_reasons.get(reason, 0) + 1
+                    window_ledger.append({"index": symbol, "signal_date": signal_day,
+                        "next_session_date": next_day, "window": window,
+                        "status": "UNAVAILABLE", "reason": reason,
+                        "expected_contract_count": 0})
                 if not result.get("available"):
                     continue
                 signal = result.get("signal")
@@ -183,15 +207,33 @@ def main():
         writer.writeheader()
         writer.writerows(output + missing)
 
+    observed_window_count = observation_count * len(WINDOWS)
+    unobserved_window_count = max(0, requested_window_count - observed_window_count)
     summary = {
         "status": "exploratory_only",
         "source": "NSE official F&O UDiFF Common Bhavcopy Final",
         "method": "Exact same index, expiry, strike and CE/PE contract matched from signal-day OI report to next official session bhavcopy",
         "scope": "NIFTY and BANKNIFTY; ATM +/-5 and +/-10 windows; next-session option daily OHLC",
+        "candidate_signal_dates": len(candidate_signal_dates),
+        "requested_date_index_observations": requested_date_observations,
+        "emitted_date_index_observations": observation_count,
+        "date_observation_coverage_pct": round(100 * observation_count / requested_date_observations, 2) if requested_date_observations else None,
+        "requested_window_count": requested_window_count,
+        "observed_window_count": observed_window_count,
+        "available_window_count": available_window_count,
+        "unavailable_observed_window_count": unavailable_observed_window_count,
+        "unobserved_window_count": unobserved_window_count,
+        "window_availability_pct": round(100 * available_window_count / requested_window_count, 2) if requested_window_count else None,
+        "observed_window_availability_pct": round(100 * available_window_count / observed_window_count, 2) if observed_window_count else None,
+        "window_unavailable_reasons": window_unavailable_reasons,
+        "window_ledger": window_ledger,
         "next_session_dates_requested": len(dates),
         "expected_contract_window_rows": len(expected_rows),
+        "available_window_expected_contract_rows": len(expected_rows),
         "matched_contract_window_rows": len(output),
         "missing_contract_window_rows": len(missing),
+        "contract_match_coverage_scope": "Only contract rows emitted by available ATM windows; unavailable and unobserved windows are counted separately above.",
+        "available_window_contract_match_coverage_pct": round(100 * len(output) / len(expected_rows), 2) if expected_rows else None,
         "match_coverage_pct": round(100 * len(output) / len(expected_rows), 2) if expected_rows else None,
         "daily_high_low_limit": "OHLC gives daily range only; it cannot establish whether a premium target or stop was reached first intraday",
         "production_score_changed": False,
