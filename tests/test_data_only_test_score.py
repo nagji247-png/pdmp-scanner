@@ -235,6 +235,40 @@ class DataOnlyTestScoreTests(unittest.TestCase):
         self.assertEqual(result["validation_status"], "NOT_VALIDATED")
         self.assertFalse(result["adaptive_weights_applied"])
 
+    def test_stock_basket_daily_snapshot_enters_exploratory_score_before_60_session_validation(self):
+        # One dated breadth snapshot is enough for an explicitly unvalidated
+        # research score. The separate prospective validation gate still
+        # requires 60 next-session samples before promotion.
+        rows = {
+            "stock_basket": {
+                "score": 2.5,
+                "source": "Official NSE CM UDiFF · equal-weight breadth",
+                "source_date": "2026-11-29",
+                "observations": 1,
+            }
+        }
+        exploratory = build_exploratory_data_only_score(
+            rows, DATA_ONLY_WEIGHTS, "2026-11-29"
+        )
+        self.assertEqual(exploratory["status"], "exploratory")
+        self.assertEqual(exploratory["included_components"], ["stock_basket"])
+        self.assertEqual(exploratory["score"], 2.5)
+        self.assertEqual(exploratory["validation_status"], "NOT_VALIDATED")
+
+        strict = build_data_only_test_score(
+            {
+                "stock_basket": {
+                    **rows["stock_basket"],
+                    "eligible": False,
+                    "validation_status": "VALIDATION_PENDING",
+                }
+            },
+            DATA_ONLY_WEIGHTS,
+            "2026-11-29",
+        )
+        self.assertIsNone(strict["score"])
+        self.assertEqual(strict["status"], "not_yet_eligible")
+
     def test_exploratory_score_keeps_option_archive_overlap_guard(self):
         rows = {
             "eod_option_oi": {"score": 3, "source": "NSE", "source_date": "2026-11-20", "observations": 5},
