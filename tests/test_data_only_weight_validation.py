@@ -2,6 +2,7 @@ import unittest
 from datetime import date, timedelta
 
 from data_only_test_score import DATA_ONLY_COMPONENTS, DATA_ONLY_WEIGHTS
+from stock_basket_freshness import load_exchange_calendar, is_exchange_session
 from data_only_weight_validation import (
     apply_backtest_validation,
     build_data_only_weight_validation,
@@ -11,13 +12,20 @@ from data_only_weight_validation import (
 def make_archive(days=66, component_names=None, bull_first=True):
     names = component_names or DATA_ONLY_COMPONENTS
     start = date(2026, 1, 5)
+    calendar = load_exchange_calendar()
+    session_days = []
+    candidate = start
+    while len(session_days) < days:
+        if calendar.get("calendar_year") == candidate.year and is_exchange_session(candidate, calendar):
+            session_days.append(candidate)
+        candidate += timedelta(days=1)
     records = []
     prices = {asset: 1000.0 for asset in ("NIFTY", "SENSEX", "BANKNIFTY")}
     directions = []
     for index in range(days):
         direction = 1 if index < days // 2 else -1
         directions.append(direction)
-        market_day = start + timedelta(days=index)
+        market_day = session_days[index]
         indices = {}
         for asset in ("NIFTY", "SENSEX", "BANKNIFTY"):
             breakdown_components = {}
@@ -52,8 +60,9 @@ def make_archive(days=66, component_names=None, bull_first=True):
 
 class DataOnlyWeightValidationTests(unittest.TestCase):
     def test_equal_weights_are_retained_until_component_passes_holdout(self):
+        archive = make_archive(days=25)
         report = build_data_only_weight_validation(
-            make_archive(days=25), "2026-03-11"
+            archive, archive["records"][-1]["date"]
         )
         self.assertEqual(report["status"], "equal_weight_fallback")
         self.assertEqual(report["weights"], DATA_ONLY_WEIGHTS)
