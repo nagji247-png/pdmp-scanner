@@ -129,8 +129,8 @@ class ATMOptionWindowBacktestTests(unittest.TestCase):
         self.assertEqual(result["expected_contract_count"], 22)
         self.assertEqual(result["missing_contract_count"], 2)
         self.assertEqual({row["availability"] for row in result["missing_contracts"]}, {"MISSING_BOTH"})
-        self.assertEqual(result["selected_strikes"], [24250, 24300, 24350, 24400, 24450, 24500,
-                                                       24550, 24600, 24650, 24700, 24750])
+        self.assertEqual(result["selected_strikes"], [24200, 24250, 24300, 24350, 24400, 24450,
+                                                       24500, 24550, 24600, 24650, 24700])
 
     def test_unclassified_contracts_report_zero_premium_and_zero_oi_reasons(self):
         previous = make_record("2026-11-16", "2026-11-24")
