@@ -224,6 +224,32 @@ class DataOnlyTestScoreTests(unittest.TestCase):
         self.assertEqual(result["status"], "not_yet_eligible")
         self.assertEqual(result["included_components"], [])
 
+    def test_component_validated_partial_score_uses_progressive_research_weights(self):
+        # The dashboard may display this partial score ahead of the broader
+        # exploratory score. Its eligible subset must still use adaptive
+        # research multipliers, not silently fall back to equal base weights.
+        components = {
+            "client_ce_pe": valid_component(2),
+            "stock_basket": valid_component(6),
+        }
+        result = build_data_only_test_score(
+            components,
+            {"client_ce_pe": 1.0, "stock_basket": 3.0},
+            "2026-11-29",
+        )
+        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["score"], 5.0)
+        self.assertEqual(result["normalized_weights_pct"], {
+            "client_ce_pe": 25.0, "stock_basket": 75.0
+        })
+        self.assertAlmostEqual(
+            sum(
+                components[name]["score"] * result["normalized_weights_pct"][name] / 100
+                for name in result["included_components"]
+            ),
+            result["score"],
+        )
+
     def test_exploratory_score_is_explicitly_unvalidated(self):
         rows = {
             "client_ce_pe": {"score": 4, "source": "NSE", "source_date": "2026-11-29", "observations": 1},
