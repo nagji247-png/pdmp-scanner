@@ -8,6 +8,9 @@ from component_scoring import (
     compare_mcx_bhavcopy_contract_oi, compare_nse_udiff_index_futures_oi,
 )
 from data_only_test_score import DATA_ONLY_COMPONENTS, DATA_ONLY_WEIGHTS, build_data_only_test_score
+from data_only_weight_validation import (
+    apply_backtest_validation, load_data_only_weight_validation,
+)
 from client_futures_promotion import (
     build_client_futures_component, load_client_futures_promotion,
 )
@@ -664,6 +667,12 @@ def build_asset_component_breakdowns(
     except (TypeError, ValueError):
         news_source_date = str(updated or "")[:10]
 
+    # Recompute component-level prospective validation from the committed
+    # EOD archive. This uses no provider calls and cannot alter production score.
+    data_only_weight_validation = load_data_only_weight_validation(
+        MARKET_SIGNAL_HISTORY_FILE, news_source_date
+    )
+
     # Never fall back to weekday-only assumptions when the official NSE
     # calendar does not explicitly cover the scan year. A missing future-year
     # calendar must make the EOD diagnostic unavailable, not silently fresh.
@@ -1085,8 +1094,10 @@ def build_asset_component_breakdowns(
                     and validation_status == "VALIDATED"
                 )
                 experimental_combined_components[key] = {
-                    "eligible": explicitly_validated,
-                    "validation_status": validation_status,
+                    "eligible": False,
+                    "validation_status": "VALIDATION_PENDING",
+                    "upstream_eligible": explicitly_validated,
+                    "upstream_validation_status": validation_status,
                     "score": row.get("score"),
                     "source": row.get("source") or row.get("source_name"),
                     "source_date": row.get("source_date"),
@@ -1102,11 +1113,21 @@ def build_asset_component_breakdowns(
                     ),
                     "test_only": True,
                 }
-            # Equal 1:1:1:1:1:1 base weights; only explicitly validated,
-            # fresh components contribute and remaining weights renormalize.
-            experimental_combined_final = build_data_only_test_score(
-                experimental_combined_components, DATA_ONLY_WEIGHTS, news_source_date,
+            # Backtest validation is prospective and per component. A component
+            # can contribute only after its own 60-session direction test passes
+            # AND its current source/date/observation evidence passes the score gate.
+            apply_backtest_validation(
+                experimental_combined_components, data_only_weight_validation
             )
+            adaptive_data_only_weights = (
+                data_only_weight_validation.get("weights")
+                if isinstance(data_only_weight_validation.get("weights"), dict)
+                else DATA_ONLY_WEIGHTS
+            )
+            experimental_combined_final = build_data_only_test_score(
+                experimental_combined_components, adaptive_data_only_weights, news_source_date,
+            )
+            experimental_combined_final["weight_validation"] = data_only_weight_validation
             experimental_combined_final["withheld_components"] = {
                 key: row["withheld_reason"]
                 for key, row in experimental_combined_components.items()
@@ -1153,7 +1174,12 @@ def build_asset_component_breakdowns(
             "validation_progress_final": validation_progress_final,
             "experimental_combined_components": experimental_combined_components,
             "experimental_combined_final": experimental_combined_final,
-            "experimental_combined_weights": {},
+            "experimental_combined_weights": (
+                data_only_weight_validation.get("weights")
+                if isinstance(data_only_weight_validation.get("weights"), dict)
+                else DATA_ONLY_WEIGHTS
+            ),
+            "data_only_weight_validation": data_only_weight_validation,
             "experimental_combined_scope": "TEST ONLY · NSE EOD Option OI, ATM ±5/±10 CE-PE, CLIENT CE/PE, CLIENT Futures, symbol-specific Index Futures, Stock Basket; NEWS, Google Trends, Search and sentiment excluded",
             "stock_basket_diagnostic": stock_basket_diagnostics.get(name),
             "option_buildup_diagnostic": (
