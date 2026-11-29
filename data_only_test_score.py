@@ -199,7 +199,16 @@ def build_source_validated_progress_score(
         row = supplied.get(name)
         if not isinstance(row, dict):
             continue
-        if row.get("eligible") is not True or row.get("validation_status") != "VALIDATED":
+        upstream_eligible = (
+            row.get("upstream_eligible") is True
+            if "upstream_eligible" in row else row.get("eligible") is True
+        )
+        upstream_status = (
+            row.get("upstream_validation_status")
+            if "upstream_validation_status" in row
+            else row.get("validation_status")
+        )
+        if not upstream_eligible or upstream_status != "VALIDATED":
             continue
         eligible[name] = {
             "eligible": True,
