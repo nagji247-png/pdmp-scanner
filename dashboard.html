@@ -1362,8 +1362,8 @@ function openStockBasketDetails(key) {
     '<button type="button" class="stock-basket-list-eye" data-stock-basket-key="' + key + '" data-stock-basket-category="' + id + '" onclick="showStockBasketConstituentList(this.dataset.stockBasketKey,this.dataset.stockBasketCategory)">👁️ सूची</button></div></div>'
   ).join("");
   const rows = [
-    ["TRINETRA संयुक्त TEST Score", combined.status === "available" && Number.isFinite(Number(combined.score)) ? ((Number(combined.score) > 0 ? "+" : "") + Number(combined.score).toFixed(2) + "/10") : "NOT YET ELIGIBLE"],
-    ["स्थिति", combined.status === "available" ? "VALIDATED MARKET-DATA TEST ONLY · MAIN स्कोर से अलग" : (combined.status === "not_yet_eligible" ? "NOT YET ELIGIBLE · validation/approved weights बाकी" : "डेटा जाँच जारी · MAIN स्कोर से अलग")],
+    ["TRINETRA संयुक्त TEST Score", Number.isFinite(Number(combined.display_score)) ? ((Number(combined.display_score) > 0 ? "+" : "") + Number(combined.display_score).toFixed(2) + "/10") : (combined.status === "available" ? ((Number(combined.score) > 0 ? "+" : "") + Number(combined.score).toFixed(2) + "/10") : "VALIDATION IN PROGRESS")],
+    ["स्थिति", combined.display_status === "partial" ? "SOURCE-VALIDATED PARTIAL SCORE · predictive backtest जारी · MAIN स्कोर से अलग" : (combined.display_status === "validated" || combined.status === "available" ? "VALIDATED MARKET-DATA TEST ONLY · MAIN स्कोर से अलग" : "VALIDATION IN PROGRESS · MAIN स्कोर से अलग")],
     ["स्रोत", c.source || "डेटा नहीं"],
     ["डेटा तारीख़", c.source_date || "डेटा नहीं"],
     ["आधिकारिक कुल शेयर", val(c.expected)],
@@ -1376,7 +1376,7 @@ function openStockBasketDetails(key) {
     ["Weight Formula", weightValidation.status === "adaptive_weights_ready" ? "Backtest से adaptive weights अपडेट · " + (weightValidation.as_of_date || "तारीख़ नहीं") : "समान आधार वेटेज 16.67% प्रत्येक · validation पूरा होने तक सुरक्षित fallback"],
     ["Adaptive Multipliers", Object.entries(item.adaptiveWeights || {}).map(([k,v]) => k.toUpperCase() + " ×" + Number(v).toFixed(2)).join(" · ") || "समान ×1.00"],
     ["Backtest Gate", "60+ EOD सत्र · हर दिशा में 15+ संकेत · accuracy ≥55% · Wilson lower >50%"],
-    ["चेतावनी", combined.status === "not_yet_eligible" ? "छह market-data घटकों में कोई भी validation + approved weight gate पास नहीं करता; News/Google Trends/Search शामिल नहीं हैं।" : (c.combined_validation || "Cash Basket diagnostic")],
+    ["चेतावनी", combined.display_status === "partial" ? "यह स्कोर केवल explicit source-VALIDATED हिस्सों का है; 60+ EOD next-session predictive backtest अलग जारी है। News/Google Trends/Search शामिल नहीं हैं।" : (combined.status === "not_yet_eligible" ? "अभी कोई component source-validation gate पास नहीं करता; score नहीं गढ़ा गया। News/Google Trends/Search शामिल नहीं हैं।" : (c.combined_validation || "Cash Basket diagnostic"))],
     ["Validation", c.validation && c.validation.passed === true ? "पास" : "अभी पूर्ण सत्यापन नहीं"]
   ];
   content.innerHTML = '<div class="stock-basket-modal-head"><div><div class="stock-basket-eyebrow">TRINETRA · INDEX BREADTH</div><h2>' + esc(item.name) + ' — TRINETRA 🔱</h2></div><button class="stock-basket-close" type="button" aria-label="बंद करें" onclick="closeStockBasketDetails()">✕</button></div>' +
@@ -1474,32 +1474,48 @@ document.addEventListener("keydown", event => {
 function renderStandaloneStockBasket(b, assetName) {
   const rawComponent = b && b.stock_basket_diagnostic;
   const combined = b && b.experimental_combined_final;
-  const combinedAvailable = combined && combined.status === "available"
+  const strictScore = combined && combined.status === "available"
     && Number.isFinite(Number(combined.score))
-    && Number(combined.score) >= -10 && Number(combined.score) <= 10;
+    && Number(combined.score) >= -10 && Number(combined.score) <= 10
+    ? Number(combined.score) : null;
+  const progress = combined && combined.validation_progress_score;
+  const progressAvailable = progress && progress.status === "available"
+    && Number.isFinite(Number(progress.score))
+    && Number(progress.score) >= -10 && Number(progress.score) <= 10;
+  const score = strictScore != null ? strictScore
+    : progressAvailable ? Number(progress.score) : null;
+  const shownComponents = strictScore != null
+    ? (combined.included_components || [])
+    : progressAvailable ? (progress.included_components || []) : [];
   const component = rawComponent
-    ? {...rawComponent, score: combinedAvailable ? Number(combined.score) : null}
-    : (combinedAvailable ? {
-        status: "combined_test_only",
-        score: Number(combined.score),
-        source: "TRINETRA · छह market-data घटकों का validated TEST score",
+    ? {...rawComponent, score}
+    : (score != null ? {
+        status: strictScore != null ? "combined_test_only" : "source_validated_partial",
+        score,
+        source: strictScore != null
+          ? "TRINETRA · validated six-category market-data TEST score"
+          : "TRINETRA · source-validated partial market-data score",
         source_date: null,
         matched: null, expected: null, coverage_pct: null,
-        combined_included_components: combined.included_components || [],
-        combined_normalized_weights_pct: combined.normalized_weights_pct || {},
-        combined_formula: "शुरुआती समान आधार वजन; 60+ prospective EOD backtest पास होने पर component multipliers auto-update; उपलब्ध validated घटकों पर वजन normalize होता है।",
+        combined_included_components: shownComponents,
+        combined_normalized_weights_pct: strictScore != null
+          ? (combined.normalized_weights_pct || {})
+          : (progress.normalized_weights_pct || {}),
+        combined_formula: "केवल explicit source-VALIDATED components; उपलब्ध हिस्सों पर समान आधार वजन normalize। 60+ prospective EOD backtest अलग predictive gate है।",
         combined_validation: "TEST ONLY · NEWS, Google Trends, Search और sentiment शामिल नहीं हैं। यह trade signal नहीं है।"
       } : null);
   const excluded = b && b.excluded_components && b.excluded_components.stock_basket;
   const key = String(assetName || "INDEX").replace(/[^A-Za-z0-9_-]/g, "_");
   stockBasketDetailStore[key] = { component: component || null, excluded: excluded || null, combined: combined || null, combinedComponents: (b && b.experimental_combined_components) || {}, weightValidation: (combined && combined.weight_validation) || (b && b.data_only_weight_validation) || {}, adaptiveWeights: (b && b.experimental_combined_weights) || {}, name: assetName || "INDEX" };
-  // Only the six-category data-only TEST score may populate this card.
-  // Legacy provisional scores can contain News/Search and are deliberately excluded.
-  const score = combinedAvailable ? Number(combined.score) : null;
   const cls = score > 0 ? "pos" : score < 0 ? "neg" : "zero";
-  const label = combinedAvailable
+  const label = score != null
     ? ((score > 0 ? "+" : score < 0 ? "−" : "") + Math.abs(score).toFixed(2) + "/10")
-    : (combined && combined.status === "not_yet_eligible" ? "NOT YET ELIGIBLE" : "डेटा जमा / जाँच जारी");
+    : "VALIDATION IN PROGRESS";
+  const scoreStatus = strictScore != null
+    ? "VALIDATED DATA · " + shownComponents.length + "/6 घटक"
+    : progressAvailable
+      ? "SOURCE-VALIDATED PARTIAL · " + shownComponents.length + "/6 घटक"
+      : "अभी कोई component source-validation gate पास नहीं";
   const eodRaw = component && component.source_date ? String(component.source_date) : "";
   const eodMatch = eodRaw.match(/^(\d{4})-(\d{2})-(\d{2})/);
   const eodDate = eodMatch ? eodMatch[3] + "/" + eodMatch[2] + "/" + eodMatch[1] : eodRaw;
@@ -1509,12 +1525,11 @@ function renderStandaloneStockBasket(b, assetName) {
       '<span class="stock-basket-compact-title">TRINETRA 🔱</span>' +
       '<div class="stock-basket-compact-score-row"><b class="' + cls + '">' + label + '</b>' +
       '<button type="button" class="stock-basket-eye" aria-label="' + esc(assetName || "Index") + ' विस्तृत Component विवरण देखें" onclick="openStockBasketDetails(&quot;' + key + '&quot;)">👁️ <span>विवरण</span></button></div>' +
-      (combinedAvailable ? '<small>VALIDATED DATA · ' + (combined.included_components || []).length + '/6 घटक</small>' : '') +
+      '<small>' + scoreStatus + '</small>' +
       (eodDate ? '<small>EOD डेटा: ' + esc(eodDate) + '</small>' : '') +
     '</div>' +
     '</div>';
 }
-
 function card(name, d, participantOI, observedAt) {
   const crudeFinal = name === "CRUDEOIL" && d.component_breakdown
     ? d.component_breakdown.final : null;
