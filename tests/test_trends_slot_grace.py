@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 
-from fetch_and_score import trends_slot_is_on_time
+from fetch_and_score import compact_trends_slot_evidence, trends_slot_is_on_time
 
 
 class TrendsSlotGraceTests(unittest.TestCase):
@@ -27,6 +27,29 @@ class TrendsSlotGraceTests(unittest.TestCase):
     def test_unknown_slot_is_rejected(self):
         now = dt.datetime(2026, 11, 30, 9, 15, tzinfo=self.IST)
         self.assertFalse(trends_slot_is_on_time("1234", now, self.LABELS))
+
+    def test_missed_slot_is_preserved_in_compact_archive(self):
+        checked_at = "2026-11-30T10:02:00+05:30"
+        reason = "निर्धारित समय के 45 मिनट बाद रन शुरू हुआ; यह स्लॉट दैनिक औसत में शामिल नहीं होगा"
+        result = compact_trends_slot_evidence({
+            "daily_slots": {
+                "date": "2026-11-30",
+                "slots": {
+                    "0915": {"time": "09:15", "status": "missed", "checked_at": checked_at, "error": reason}
+                }
+            }
+        })
+        slot = next(item for item in result["slots"] if item["id"] == "0915")
+        self.assertEqual(slot["status"], "missed")
+        self.assertEqual(slot["checked_at"], checked_at)
+        self.assertEqual(slot["error"], reason)
+
+    def test_pending_slot_remains_pending_in_compact_archive(self):
+        result = compact_trends_slot_evidence({
+            "daily_slots": {"date": "2026-11-30", "slots": {"0915": {"status": "pending"}}}
+        })
+        slot = next(item for item in result["slots"] if item["id"] == "0915")
+        self.assertEqual(slot["status"], "pending")
 
 
 if __name__ == "__main__":
