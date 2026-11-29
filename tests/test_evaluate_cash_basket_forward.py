@@ -17,18 +17,18 @@ class CashBasketForwardEvaluationTests(unittest.TestCase):
                 key: {"close": 100, "close_as_of": "06/11/2026"}
                 for key in ("NIFTY", "BANKNIFTY", "SENSEX")
             }},
-            {"date": "2026-11-09", "indices": {
-                key: {"close": 102, "close_as_of": "2026-11-09"}
+            {"date": "2026-11-08", "indices": {
+                key: {"close": 102, "close_as_of": "2026-11-08"}
                 for key in ("NIFTY", "BANKNIFTY", "SENSEX")
             }},
         ]}
 
-    def test_pairs_breadth_with_next_captured_close_and_stays_research_only(self):
+    def test_pairs_breadth_with_next_scheduled_session_and_stays_research_only(self):
         result = evaluate_cash_basket(self.diagnostics, self.history, min_samples=2)
         nifty = result["indices"]["NIFTY"]
         self.assertEqual(nifty["sample_count"], 1)
-        self.assertEqual(nifty["samples"][0]["next_session_date"], "2026-11-09")
-        self.assertEqual(nifty["samples"][0]["next_session_close_date"], "2026-11-09")
+        self.assertEqual(nifty["samples"][0]["next_session_date"], "2026-11-08")
+        self.assertEqual(nifty["samples"][0]["next_session_close_date"], "2026-11-08")
         self.assertEqual(nifty["samples"][0]["next_session_return_pct"], 2.0)
         self.assertEqual(nifty["status"], "insufficient_sample")
         self.assertFalse(result["score_eligible"])
