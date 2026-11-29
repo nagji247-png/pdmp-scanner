@@ -135,7 +135,7 @@ def main():
     report = build_report(source, min_holdout_samples=args.min_holdout_samples)
     target = Path(args.out)
     temp = target.with_suffix(target.suffix + ".tmp")
-    temp.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\\n", encoding="utf-8")
+    temp.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     temp.replace(target)
     for asset, block in report["by_asset"].items():
         for window, result in block["windows"].items():
