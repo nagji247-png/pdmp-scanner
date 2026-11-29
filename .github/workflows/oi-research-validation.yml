@@ -175,7 +175,7 @@ jobs:
           report = json.loads(Path("eod_oi_atm_incremental_report.json").read_text())
           print("## EOD OI vs ATM incremental holdout — Research Only")
           print(f"- NSE OI archive: **{report['source_archive_sessions']} sessions ({report['source_archive_first_date']} to {report['source_archive_last_date']})**")
-          print("- EOD signal: nearest unexpired expiry PE change in OI minus CE change in OI.")
+          print("- EOD signal: exact same expiry as ATM: PE change in OI minus CE change in OI.")
           print("- Combined signal: directional call only when EOD and ATM independently agree; disagreement is NO CALL.")
           print("| Index | Method | Holdout calls | Accuracy | Wilson 95% CI | Coverage |")
           print("|---|---|---:|---:|---:|---:|")
