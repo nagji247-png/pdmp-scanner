@@ -1,10 +1,8 @@
 """Research-only data-only TEST score gate.
 
-This module deliberately accepts only six market-data component names.
-NEWS and Google Trends are not inputs to this scoring path. A component is
-eligible only after an explicit validation pass, sufficient observations,
-a dated source, and an explicit positive weight supplied by the caller.
-No default weights are invented here.
+Only six market-data component names are accepted. NEWS, Google Trends,
+Search, headlines and sentiment are never score inputs. No default weights
+are invented and no component is eligible without explicit validation.
 """
 from datetime import date
 from math import isfinite
@@ -33,9 +31,19 @@ def _valid_iso_date(value):
     if not isinstance(value, str):
         return None
     try:
-        return date.fromisoformat(value[:10])
+        parsed = date.fromisoformat(value)
     except ValueError:
         return None
+    return parsed if parsed.isoformat() == value else None
+
+
+def _positive_integer(value):
+    if isinstance(value, bool):
+        return None
+    number = _finite_number(value)
+    if number is None or number < 1 or not number.is_integer():
+        return None
+    return int(number)
 
 
 def build_data_only_test_score(
@@ -47,19 +55,28 @@ def build_data_only_test_score(
 ):
     """Build a weighted score from validated market-data components only.
 
-    Each component must explicitly set eligible=True and
-    validation_status='VALIDATED'. Its observation count must meet the
-    minimum, and its source date must be fresh and not future-dated.
-    Weights are caller-supplied; this function does not invent weight shares.
+    Every included component must have an exact ISO source date, explicit
+    VALIDATED status, a positive caller-supplied weight, an integer observation
+    count meeting the threshold, and a finite score in -10..+10.
     """
     supplied = components if isinstance(components, dict) else {}
     configured = weights if isinstance(weights, dict) else {}
     scanned = _valid_iso_date(scan_date)
+    min_obs = _positive_integer(minimum_observations)
+    max_age = _finite_number(max_age_days)
     if scanned is None:
+        reason = "scan_date must be an exact YYYY-MM-DD date"
+    elif min_obs is None:
+        reason = "minimum_observations must be a positive integer"
+    elif max_age is None or max_age < 0 or not max_age.is_integer():
+        reason = "max_age_days must be a non-negative integer"
+    else:
+        reason = None
+    if reason:
         return {
             "status": "unavailable",
             "score": None,
-            "reason": "scan_date must be a valid YYYY-MM-DD date",
+            "reason": reason,
             "included_components": [],
             "normalized_weights_pct": {},
             "withheld_components": list(DATA_ONLY_COMPONENTS),
@@ -70,40 +87,40 @@ def build_data_only_test_score(
     for name in DATA_ONLY_COMPONENTS:
         item = supplied.get(name)
         weight = _finite_number(configured.get(name))
-        reason = None
+        why = None
         if not isinstance(item, dict):
-            reason = "component data missing"
+            why = "component data missing"
         elif item.get("eligible") is not True or item.get("validation_status") != "VALIDATED":
-            reason = "component has not passed explicit validation"
+            why = "component has not passed explicit validation"
         elif weight is None or weight <= 0:
-            reason = "positive configured weight missing"
+            why = "positive configured weight missing"
         else:
             score = _finite_number(item.get("score"))
-            observations = _finite_number(item.get("observations"))
+            observations = _positive_integer(item.get("observations"))
             source = item.get("source")
             source_date = _valid_iso_date(item.get("source_date"))
             if score is None or not -10.0 <= score <= 10.0:
-                reason = "score missing or outside -10..+10"
-            elif observations is None or observations < minimum_observations:
-                reason = "insufficient validated observations"
+                why = "score missing or outside -10..+10"
+            elif observations is None or observations < min_obs:
+                why = "observations must be an integer meeting the minimum"
             elif not isinstance(source, str) or not source.strip():
-                reason = "source missing"
+                why = "source missing"
             elif source_date is None:
-                reason = "valid source_date missing"
+                why = "source_date must be an exact YYYY-MM-DD date"
             else:
                 age = (scanned - source_date).days
-                if age < 0 or age > max_age_days:
-                    reason = "source date is future-dated or stale"
+                if age < 0 or age > int(max_age):
+                    why = "source date is future-dated or stale"
                 else:
                     eligible[name] = {
                         "score": score,
                         "weight": weight,
                         "source": source.strip(),
                         "source_date": source_date.isoformat(),
-                        "observations": int(observations),
+                        "observations": observations,
                     }
-        if reason:
-            withheld[name] = reason
+        if why:
+            withheld[name] = why
 
     total_weight = sum(row["weight"] for row in eligible.values())
     if total_weight <= 0:
@@ -130,6 +147,6 @@ def build_data_only_test_score(
         "withheld_components": withheld,
         "component_evidence": eligible,
         "weight_total": round(total_weight, 4),
-        "minimum_observations": int(minimum_observations),
+        "minimum_observations": min_obs,
         "scan_date": scanned.isoformat(),
     }
