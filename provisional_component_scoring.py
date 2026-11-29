@@ -32,6 +32,29 @@ PROVISIONAL_WEIGHTS = {
 }
 
 
+def validated_components_only(components):
+    """Return only components with an explicit VALIDATED status and usable provenance.
+
+    Availability alone is not validation. Missing/unknown status stays excluded.
+    """
+    supplied = components if isinstance(components, dict) else {}
+    validated = {}
+    for name in PROVISIONAL_WEIGHTS:
+        item = supplied.get(name)
+        if not isinstance(item, dict):
+            continue
+        if str(item.get("validation_status") or "").strip().upper() != "VALIDATED":
+            continue
+        if finite_number(item.get("score")) is None:
+            continue
+        if not str(item.get("source") or "").strip():
+            continue
+        if not str(item.get("source_date") or "").strip():
+            continue
+        validated[name] = dict(item)
+    return validated
+
+
 def index_oi_balance_component(archive, asset, scan_date, weight=20.0, sessions=5, max_age_days=3):
     """Average the nearest-unexpired-expiry PE/CE OI balance over recent sessions."""
     if not isinstance(archive, dict):
