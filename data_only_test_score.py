@@ -122,8 +122,15 @@ def build_data_only_test_score(
         if why:
             withheld[name] = why
 
-    total_weight = sum(row["weight"] for row in eligible.values())
-    if total_weight <= 0:
+    # Scale weights before summing so very large but finite caller-supplied
+    # weights cannot overflow the denominator or corrupt normalization.
+    max_weight = max((row["weight"] for row in eligible.values()), default=0.0)
+    scaled_weights = {
+        name: row["weight"] / max_weight
+        for name, row in eligible.items()
+    } if max_weight > 0 else {}
+    scaled_total = sum(scaled_weights.values())
+    if scaled_total <= 0:
         return {
             "status": "not_yet_eligible",
             "score": None,
@@ -135,10 +142,14 @@ def build_data_only_test_score(
         }
 
     normalized = {
-        name: round(row["weight"] * 100.0 / total_weight, 2)
-        for name, row in eligible.items()
+        name: round(scaled_weights[name] * 100.0 / scaled_total, 2)
+        for name in eligible
     }
-    score = sum(row["score"] * row["weight"] for row in eligible.values()) / total_weight
+    score = sum(
+        row["score"] * scaled_weights[name]
+        for name, row in eligible.items()
+    ) / scaled_total
+    raw_weight_total = sum(row["weight"] for row in eligible.values())
     return {
         "status": "available",
         "score": round(max(-10.0, min(10.0, score)), 2),
@@ -146,7 +157,7 @@ def build_data_only_test_score(
         "normalized_weights_pct": normalized,
         "withheld_components": withheld,
         "component_evidence": eligible,
-        "weight_total": round(total_weight, 4),
+        "weight_total": round(raw_weight_total, 4) if isfinite(raw_weight_total) else None,
         "minimum_observations": min_obs,
         "scan_date": scanned.isoformat(),
     }
