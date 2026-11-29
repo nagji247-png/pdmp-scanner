@@ -1163,14 +1163,30 @@ def build_asset_component_breakdowns(
                         "eligible": True,
                         "validation_status": "VALIDATED",
                     }
+            # Keep the upstream component-validation gate, but apply the
+            # current research multipliers to the eligible subset. This keeps
+            # the visible partial score moving with prospective evidence
+            # instead of silently reverting to equal weights whenever the
+            # partial score takes display precedence over the exploratory score.
+            partial_research_weights = (
+                data_only_weight_validation.get("research_weights")
+                if isinstance(data_only_weight_validation.get("research_weights"), dict)
+                else DATA_ONLY_WEIGHTS
+            )
             component_validated_partial = build_data_only_test_score(
-                partial_component_rows, DATA_ONLY_WEIGHTS, news_source_date,
+                partial_component_rows, partial_research_weights, news_source_date,
             )
             component_validated_partial["partial"] = True
             component_validated_partial["label"] = (
-                "PARTIAL · COMPONENT DATA VALIDATED · PROSPECTIVE BACKTEST PENDING"
+                "PARTIAL · COMPONENT DATA VALIDATED · RESEARCH WEIGHTS · PROSPECTIVE BACKTEST PENDING"
             )
-            component_validated_partial["adaptive_weights_applied"] = False
+            component_validated_partial["adaptive_weights_applied"] = (
+                data_only_weight_validation.get("research_status")
+                in ("progressive_research_weights", "validated_weights")
+            )
+            component_validated_partial["weight_status"] = data_only_weight_validation.get(
+                "research_status", "equal_base_weights"
+            )
             experimental_combined_final["component_validated_partial"] = (
                 component_validated_partial
             )
