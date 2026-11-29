@@ -509,6 +509,19 @@
   .stock-basket-detail-cell{min-width:0;padding:12px;border:1px solid #1e426b;border-radius:10px;background:#0a1a32}
   .stock-basket-detail-cell span{display:block;font-size:11px;color:#87a9cc;margin-bottom:5px}
   .stock-basket-detail-cell b{display:block;font-size:14px;line-height:1.45;overflow-wrap:anywhere;color:#e8f5ff}
+  .component-score-cell{border-left-width:4px}
+  .component-score-cell.score-positive{border-color:#258b58;background:#092b22}
+  .component-score-cell.score-negative{border-color:#b94747;background:#321b25}
+  .component-score-cell.score-zero{border-color:#a8872d;background:#302916}
+  .component-score-cell.score-blocked{border-color:#65748a;background:#202b3b}
+  .component-score-pill{display:inline-flex;align-items:center;gap:5px;margin:0 0 7px;padding:5px 9px;border-radius:7px;font-size:16px;font-weight:900;letter-spacing:.2px}
+  .component-score-pill.score-positive{color:#7dffb0;background:#104b31}
+  .component-score-pill.score-negative{color:#ff9696;background:#612832}
+  .component-score-pill.score-zero{color:#ffe08a;background:#594719}
+  .component-score-pill.score-blocked{color:#d0d8e4;background:#39475a}
+  .component-score-meta{display:block;font-size:12px;line-height:1.55;color:#c4d4e7}
+  .component-score-status{display:inline-block;margin-top:5px;padding:3px 7px;border-radius:5px;background:#60491a;color:#ffe09a;font-size:10px;font-weight:800}
+
   .stock-basket-modal-note{margin-top:14px;padding:12px;border-left:3px solid #36e7ff;border-radius:7px;background:#102442;color:#b9d2ed;font-size:12px;line-height:1.55}
   body.stock-basket-modal-open{overflow:hidden}
   @media(max-width:560px){#stockBasketModal{padding:8px}.stock-basket-modal-panel{max-height:96vh;padding:15px;border-radius:14px}.stock-basket-detail-grid{grid-template-columns:1fr}.stock-basket-detail-cell{padding:10px}}
@@ -1347,15 +1360,19 @@ function openStockBasketDetails(key) {
   const validationComponents = weightValidation.components || {};
   const combinedRows = Object.entries(item.combinedComponents || {}).map(([key, value]) => {
     const test = validationComponents[key] || {};
+    const hasScore = value && value.score != null && Number.isFinite(Number(value.score));
+    const score = hasScore ? Number(value.score) : null;
+    const tone = !hasScore ? "score-blocked" : score > 0 ? "score-positive" : score < 0 ? "score-negative" : "score-zero";
+    const scoreLabel = hasScore ? ((score > 0 ? "+" : "") + score.toFixed(2) + "/10") : "स्कोर रोका गया";
     const performance = test.sample_sessions != null
       ? (" · " + test.sample_sessions + " सत्र · hit " + (test.hit_rate_pct == null ? "—" : Number(test.hit_rate_pct).toFixed(1) + "%") +
          " · Wilson " + (test.wilson_95_lower_pct == null ? "—" : Number(test.wilson_95_lower_pct).toFixed(1) + "%") +
          " · Research weight ×" + Number(test.research_weight_multiplier == null ? 1 : test.research_weight_multiplier).toFixed(2))
       : "";
-    return [key.toUpperCase(), (value && value.score != null ? ((Number(value.score) > 0 ? "+" : "") + Number(value.score).toFixed(2) + "/10") : "स्कोर रोका गया") +
-      " · " + (value && value.source_date ? value.source_date : "तारीख़ नहीं") +
-      " · " + (value && value.source ? value.source : "स्रोत नहीं") +
-      " · " + (test.status || (value && value.validation_status) || "validation बाकी") + performance];
+    return { key: key.toUpperCase(), scoreLabel, tone,
+      meta: (value && value.source_date ? value.source_date : "तारीख़ नहीं") +
+        " · " + (value && value.source ? value.source : "स्रोत नहीं"),
+      status: (test.status || (value && value.validation_status) || "validation बाकी") + performance };
   });
   const categoryHtml = categories.map(([id, label, count]) =>
     '<div class="stock-basket-category"><span class="stock-basket-category-label">' + label + '</span>' +
@@ -1385,7 +1402,7 @@ function openStockBasketDetails(key) {
     (categoryHtml ? '<div class="stock-basket-category-grid">' + categoryHtml + '</div>' : '') +
     '<div id="stockBasketConstituentList" aria-live="polite"></div>' +
     '<div class="stock-basket-detail-grid">' + rows.map(([k,v]) => '<div class="stock-basket-detail-cell"><span>' + esc(k) + '</span><b>' + esc(String(v)) + '</b></div>').join("") +
-      combinedRows.map(([k,v]) => '<div class="stock-basket-detail-cell"><span>' + esc(k) + '</span><b>' + esc(String(v)) + '</b></div>').join("") + '</div>' +
+      combinedRows.map(row => '<div class="stock-basket-detail-cell component-score-cell ' + row.tone + '"><span>' + esc(row.key) + '</span><strong class="component-score-pill ' + row.tone + '">' + esc(row.scoreLabel) + '</strong><small class="component-score-meta">' + esc(row.meta) + '</small><small class="component-score-status">' + esc(row.status) + '</small></div>').join("") + '</div>' +
     '<div class="stock-basket-modal-note">यह TRINETRA का experimental संयुक्त Research Score है। सभी उपलब्ध छह market-data Components के स्कोर/स्रोत/तारीख़ दिखते हैं; डेटा न होने पर कोई अंक नहीं गढ़ा जाएगा। 10+ forward samples और हर दिशा में 3+ संकेत के बाद Research weights प्रत्येक नए EOD परिणाम पर सीमित दायरे में स्वतः बदलते हैं। 60-session, दोनों दिशाओं में 15+ संकेत, accuracy ≥55% और Wilson lower >50% पास होने पर ही validated adaptive weight लागू होगा। CLIENT CE/PE और CLIENT Futures market-wide aggregates हैं; ये index-specific नहीं हैं। News, Google Trends और Search शामिल नहीं हैं। पुराने PDMP Main Score और Production Final Score इससे नहीं बदलते। यह trade signal नहीं है।</div>' +
     (e.reason ? '<div class="stock-basket-modal-note">अलग रखने का कारण: ' + esc(e.reason) + '</div>' : '');
   modal.hidden = false;
