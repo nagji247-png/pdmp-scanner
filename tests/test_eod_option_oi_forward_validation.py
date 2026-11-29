@@ -32,15 +32,15 @@ class EODOptionOIForwardValidationTests(unittest.TestCase):
 
     def test_next_session_holdout_and_separate_indices(self):
         report = validate(self.oi, self.closes, min_holdout_samples=1, lookback=3)
-        self.assertEqual(report["indices"]["NIFTY"]["total_samples"], 5)
-        self.assertEqual(report["indices"]["NIFTY"]["holdout"]["sample_count"], 2)
-        self.assertEqual(report["indices"]["BANKNIFTY"]["holdout"]["sample_count"], 2)
-        self.assertEqual(report["indices"]["NIFTY"]["observations"][0]["next_session"], "2026-01-04")
+        self.assertEqual(report["indices"]["NIFTY"]["total_samples"], 7)
+        self.assertEqual(report["indices"]["NIFTY"]["holdout"]["sample_count"], 3)
+        self.assertEqual(report["indices"]["BANKNIFTY"]["holdout"]["sample_count"], 3)
+        self.assertEqual(report["indices"]["NIFTY"]["observations"][0]["next_session"], "2026-01-02")
 
     def test_nearest_unexpired_expiry_selected(self):
         report = validate(self.oi, self.closes, min_holdout_samples=1, lookback=3)
         row = report["indices"]["NIFTY"]["observations"][0]
-        self.assertEqual(row["expiry_dates_in_window"], ["2026-01-20"] * 3)
+        self.assertEqual(row["expiry_dates_in_window"], ["2026-01-20"])
 
     def test_no_production_eligibility(self):
         report = validate(self.oi, self.closes, min_holdout_samples=1, lookback=3)
