@@ -14,6 +14,7 @@ from client_futures_promotion import (
 from provisional_component_scoring import (
     PROVISIONAL_WEIGHTS, index_oi_balance_component,
     client_marketwide_components, source_date_is_fresh,
+    validated_components_only,
 )
 from validate_market_signal_history import market_snapshot_completeness
 from crowd_mood_intraday import update_archive as update_crowd_mood_archive
@@ -1017,6 +1018,23 @@ def build_asset_component_breakdowns(
         provisional_final = combine_components(
             provisional_components, PROVISIONAL_WEIGHTS
         )
+        # Separate validation-confirmed contribution from the broader
+        # available-data provisional score. Only explicit VALIDATED rows count.
+        validation_confirmed_components = validated_components_only(
+            provisional_components
+        )
+        validation_progress_final = combine_components(
+            validation_confirmed_components, PROVISIONAL_WEIGHTS
+        )
+        validation_progress_final["included_count"] = len(
+            validation_progress_final.get("included_components", [])
+        )
+        validation_progress_final["applicable_count"] = len(PROVISIONAL_WEIGHTS)
+        validation_progress_final["validation_label"] = (
+            "VALIDATED CONTRIBUTION · explicit VALIDATED components only"
+            if validation_progress_final.get("status") == "available"
+            else "अभी कोई component explicit VALIDATED नहीं"
+        )
 
         # Strict TEST TRINETRA: market-data categories only. The old experimental
         # blend admitted News/Search and unvalidated diagnostic scores. Replace it
@@ -1112,6 +1130,8 @@ def build_asset_component_breakdowns(
             "components": components,
             "provisional_components": provisional_components,
             "provisional_final": provisional_final,
+            "validation_progress_components": validation_confirmed_components,
+            "validation_progress_final": validation_progress_final,
             "experimental_combined_components": experimental_combined_components,
             "experimental_combined_final": experimental_combined_final,
             "experimental_combined_weights": {},
