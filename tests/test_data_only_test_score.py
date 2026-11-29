@@ -27,31 +27,23 @@ class DataOnlyTestScoreTests(unittest.TestCase):
             "atm_ce_pe": valid_component(2),
         }
         weights = {"eod_option_oi": 1, "atm_ce_pe": 1}
-        baseline = build_data_only_test_score(
-            components, weights, "2026-11-29"
-        )
+        baseline = build_data_only_test_score(components, weights, "2026-11-29")
         contaminated = dict(components)
         contaminated.update({
             "news": valid_component(-10),
             "search": valid_component(10),
             "google_trends": valid_component(-10),
+            "sentiment": valid_component(10),
         })
-        changed = build_data_only_test_score(
-            contaminated, weights, "2026-11-29"
-        )
+        changed = build_data_only_test_score(contaminated, weights, "2026-11-29")
         self.assertEqual(baseline, changed)
         self.assertEqual(baseline["score"], 3.0)
-        self.assertEqual(baseline["included_components"], [
-            "eod_option_oi", "atm_ce_pe"
-        ])
+        self.assertEqual(baseline["included_components"], ["eod_option_oi", "atm_ce_pe"])
 
     def test_unvalidated_or_insufficient_components_are_withheld(self):
         components = {
             "eod_option_oi": valid_component(5),
-            "atm_ce_pe": {
-                **valid_component(8),
-                "validation_status": "DIAGNOSTIC_ONLY",
-            },
+            "atm_ce_pe": {**valid_component(8), "validation_status": "DIAGNOSTIC_ONLY"},
             "client_ce_pe": valid_component(7, observations=14),
         }
         result = build_data_only_test_score(
@@ -66,10 +58,7 @@ class DataOnlyTestScoreTests(unittest.TestCase):
 
     def test_missing_components_renormalize_only_eligible_weights(self):
         result = build_data_only_test_score(
-            {
-                "eod_option_oi": valid_component(4),
-                "index_futures": valid_component(-2),
-            },
+            {"eod_option_oi": valid_component(4), "index_futures": valid_component(-2)},
             {"eod_option_oi": 15, "index_futures": 15},
             "2026-11-29",
         )
@@ -87,6 +76,38 @@ class DataOnlyTestScoreTests(unittest.TestCase):
             )
             self.assertIsNone(result["score"])
             self.assertEqual(result["status"], "not_yet_eligible")
+
+    def test_date_with_trailing_garbage_is_rejected(self):
+        for source_date in ("2026-11-27garbage", "2026-11-27T00:00:00", "2026-2-7"):
+            result = build_data_only_test_score(
+                {"eod_option_oi": valid_component(3, source_date=source_date)},
+                {"eod_option_oi": 15},
+                "2026-11-29",
+            )
+            self.assertIsNone(result["score"])
+            self.assertIn("eod_option_oi", result["withheld_components"])
+
+    def test_fractional_observation_counts_are_rejected(self):
+        for observations in (60.5, 59, True, 0):
+            result = build_data_only_test_score(
+                {"eod_option_oi": valid_component(3, observations=observations)},
+                {"eod_option_oi": 15},
+                "2026-11-29",
+            )
+            self.assertIsNone(result["score"])
+            self.assertIn("eod_option_oi", result["withheld_components"])
+
+    def test_invalid_global_thresholds_fail_closed(self):
+        for minimum, max_age in ((0, 3), (60.5, 3), (60, -1), (60, 3.5), (True, 3)):
+            result = build_data_only_test_score(
+                {"eod_option_oi": valid_component(3)},
+                {"eod_option_oi": 15},
+                "2026-11-29",
+                minimum_observations=minimum,
+                max_age_days=max_age,
+            )
+            self.assertIsNone(result["score"])
+            self.assertEqual(result["status"], "unavailable")
 
     def test_no_default_weights_or_fake_score(self):
         result = build_data_only_test_score(
