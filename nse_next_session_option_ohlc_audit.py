@@ -125,7 +125,9 @@ def main():
     requested_window_count = requested_date_observations * len(WINDOWS)
     observation_count = available_window_count = unavailable_observed_window_count = 0
     window_unavailable_reasons = {}
+    date_index_skip_reasons = {}
     window_ledger = []
+    skipped_date_index_count = 0
     # One record per unique next-session date, with exact contracts required by
     # the existing signal report. Window duplicates are retained in output rows.
     requests_by_day = defaultdict(dict)
@@ -134,6 +136,20 @@ def main():
         asset = report["by_asset"].get(symbol, {})
         observations = asset.get("observations", [])
         observation_count += len(observations)
+        date_ledger = asset.get("date_index_ledger", [])
+        for entry in date_ledger:
+            if entry.get("status") != "SKIPPED":
+                continue
+            skipped_date_index_count += 1
+            reasons = entry.get("reasons") or ["unspecified_date_skip"]
+            for reason in reasons:
+                date_index_skip_reasons[reason] = date_index_skip_reasons.get(reason, 0) + 1
+            for window in WINDOWS:
+                window_ledger.append({"index": symbol,
+                    "signal_date": entry.get("signal_date"),
+                    "next_session_date": entry.get("next_session_date"),
+                    "window": window, "status": "UNOBSERVED",
+                    "reason": reasons, "expected_contract_count": None})
         for obs in observations:
             signal_day, next_day = obs["signal_date"], obs["next_session_date"]
             for window in WINDOWS:
@@ -208,7 +224,7 @@ def main():
         writer.writerows(output + missing)
 
     observed_window_count = observation_count * len(WINDOWS)
-    unobserved_window_count = max(0, requested_window_count - observed_window_count)
+    unobserved_window_count = skipped_date_index_count * len(WINDOWS)
     summary = {
         "status": "exploratory_only",
         "source": "NSE official F&O UDiFF Common Bhavcopy Final",
@@ -223,6 +239,8 @@ def main():
         "available_window_count": available_window_count,
         "unavailable_observed_window_count": unavailable_observed_window_count,
         "unobserved_window_count": unobserved_window_count,
+        "skipped_date_index_observation_count": skipped_date_index_count,
+        "date_index_skip_reasons": date_index_skip_reasons,
         "window_availability_pct": round(100 * available_window_count / requested_window_count, 2) if requested_window_count else None,
         "observed_window_availability_pct": round(100 * available_window_count / observed_window_count, 2) if observed_window_count else None,
         "window_unavailable_reasons": window_unavailable_reasons,
