@@ -18,8 +18,8 @@ class EODOptionOIForwardValidationTests(unittest.TestCase):
                 "option_contracts": {"NIFTY": {"contracts": [
                     contract("2026-02-26", "CE", 100 + i),
                     contract("2026-02-26", "PE", 200 + i * 3),
-                    contract("2026-01-08", "CE", 500),
-                    contract("2026-01-08", "PE", 500),
+                    contract("2026-01-20", "CE", 300 + i),
+                    contract("2026-01-20", "PE", 600 + i * 2),
                 ]}, "BANKNIFTY": {"contracts": [
                     contract("2026-02-26", "CE", 200 + i * 2),
                     contract("2026-02-26", "PE", 100 + i),
@@ -40,7 +40,7 @@ class EODOptionOIForwardValidationTests(unittest.TestCase):
     def test_nearest_unexpired_expiry_selected(self):
         report = validate(self.oi, self.closes, min_holdout_samples=1, lookback=3)
         row = report["indices"]["NIFTY"]["observations"][0]
-        self.assertEqual(row["expiry_dates_in_window"], ["2026-02-26"] * 3)
+        self.assertEqual(row["expiry_dates_in_window"], ["2026-01-20"] * 3)
 
     def test_no_production_eligibility(self):
         report = validate(self.oi, self.closes, min_holdout_samples=1, lookback=3)
