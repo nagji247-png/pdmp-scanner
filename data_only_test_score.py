@@ -122,6 +122,18 @@ def build_data_only_test_score(
         if why:
             withheld[name] = why
 
+    # NSE EOD option OI and ATM CE/PE are currently derived from the same
+    # underlying option-chain archive. Until a non-overlapping feature split
+    # is explicitly validated, never count both as independent score inputs.
+    overlapping_pair = ("eod_option_oi", "atm_ce_pe")
+    if all(name in eligible for name in overlapping_pair):
+        for name in overlapping_pair:
+            eligible.pop(name)
+            withheld[name] = (
+                "withheld with the other option-OI component: both currently "
+                "derive from the same archive and independence is not validated"
+            )
+
     # Scale weights before summing so very large but finite caller-supplied
     # weights cannot overflow the denominator or corrupt normalization.
     max_weight = max((row["weight"] for row in eligible.values()), default=0.0)
