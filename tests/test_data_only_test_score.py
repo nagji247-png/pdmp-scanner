@@ -67,6 +67,22 @@ class DataOnlyTestScoreTests(unittest.TestCase):
             "eod_option_oi": 50.0, "index_futures": 50.0
         })
 
+    def test_extremely_large_finite_weights_normalize_without_overflow(self):
+        result = build_data_only_test_score(
+            {
+                "eod_option_oi": valid_component(4),
+                "index_futures": valid_component(-2),
+            },
+            {"eod_option_oi": 1e308, "index_futures": 1e308},
+            "2026-11-29",
+        )
+        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["score"], 1.0)
+        self.assertEqual(result["normalized_weights_pct"], {
+            "eod_option_oi": 50.0, "index_futures": 50.0
+        })
+        self.assertIsNone(result["weight_total"])
+
     def test_stale_future_and_missing_dates_are_rejected(self):
         for source_date in ("2026-11-20", "2026-11-30", None):
             result = build_data_only_test_score(
