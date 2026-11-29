@@ -46,6 +46,15 @@ jobs:
             --close-archive nse_index_close_archive.json \
             --out atm_index_direction_backtest_report.json
 
+      - name: Run frozen forward validation (post-2026-11-27 only)
+        run: |
+          python atm_walk_forward_validation.py \\
+            --report atm_index_direction_backtest_report.json \\
+            --start-after 2026-11-27 \\
+            --lookback 20 \\
+            --out atm_forward_validation_report.json \\
+            --csv atm_forward_validation_rows.csv
+
       - name: Fetch official next-session option OHLC
         run: |
           python nse_next_session_option_ohlc_audit.py \
@@ -59,6 +68,8 @@ jobs:
           name: atm-81-session-next-session-option-eod-audit
           path: |
             atm_index_direction_backtest_report.json
+            atm_forward_validation_report.json
+            atm_forward_validation_rows.csv
             nse_next_session_option_ohlc_rows.csv
             nse_next_session_option_ohlc_summary.json
           if-no-files-found: error
