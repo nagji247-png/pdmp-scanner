@@ -2880,8 +2880,8 @@
     "instrument": "NIFTY",
     "score": 7.2,
     "event_time_utc": "2026-11-27T03:10:48Z",
-    "outcome": null,
-    "next_change": null,
+    "outcome": "continued",
+    "next_change": 2.12,
     "baseline_price": null,
     "baseline_time": null,
     "baseline_attempted": true,
@@ -2901,8 +2901,8 @@
     "instrument": "BANKNIFTY",
     "score": 7.7,
     "event_time_utc": "2026-11-27T03:10:51Z",
-    "outcome": null,
-    "next_change": null,
+    "outcome": "continued",
+    "next_change": 2.77,
     "baseline_price": null,
     "baseline_time": null,
     "baseline_attempted": true,
@@ -2964,8 +2964,8 @@
     "instrument": "RELIANCE",
     "score": 6.9,
     "event_time_utc": "2026-11-27T04:55:34Z",
-    "outcome": null,
-    "next_change": null,
+    "outcome": "continued",
+    "next_change": 0.06,
     "baseline_price": 1384.1,
     "baseline_time": "2026-11-27T04:55:00Z",
     "baseline_attempted": true,
@@ -3015,8 +3015,8 @@
     "instrument": "SBIN",
     "score": 7.2,
     "event_time_utc": "2026-11-27T17:36:27Z",
-    "outcome": null,
-    "next_change": null,
+    "outcome": "continued",
+    "next_change": 3.61,
     "baseline_price": null,
     "baseline_time": null,
     "baseline_attempted": true,
@@ -3106,10 +3106,17 @@
     "baseline_attempted": true,
     "intraday_source": "Yahoo Finance",
     "after_30m": {
-      "status": "pending"
+      "status": "complete",
+      "price": 25971.5508,
+      "time": "2026-11-30T09:55:00Z",
+      "source": "Yahoo Finance",
+      "change_pct": 0.08,
+      "outcome": "continued"
     },
     "after_60m": {
-      "status": "pending"
+      "status": "unavailable",
+      "reason": "लक्ष्य candle 60 मिनट की retry अवधि में भी स्रोत से नहीं मिली",
+      "last_checked_at": "2026-11-30T12:10:59Z"
     },
     "baseline_source": "Yahoo Finance"
   },
@@ -3126,10 +3133,17 @@
     "baseline_attempted": true,
     "intraday_source": "Yahoo Finance",
     "after_30m": {
-      "status": "pending"
+      "status": "complete",
+      "price": 874.3,
+      "time": "2026-11-30T10:00:00Z",
+      "source": "Yahoo Finance",
+      "change_pct": 0.06,
+      "outcome": "continued"
     },
     "after_60m": {
-      "status": "pending"
+      "status": "unavailable",
+      "reason": "लक्ष्य candle 60 मिनट की retry अवधि में भी स्रोत से नहीं मिली",
+      "last_checked_at": "2026-11-30T12:11:10Z"
     },
     "baseline_source": "Yahoo Finance"
   }
