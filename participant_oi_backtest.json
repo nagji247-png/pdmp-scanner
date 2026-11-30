@@ -1,6 +1,6 @@
 {
   "status": "exploratory_only",
-  "generated_at_utc": "2026-11-30T15:20:15+00:00",
+  "generated_at_utc": "2026-11-30T15:37:33+00:00",
   "oi_source": "NSE official participant-wise EOD OI CSV archive",
   "oi_scope_warning": "NSE participant-wise OI is aggregate Index F&O participant totals, not separate NIFTY/SENSEX/BANKNIFTY participant OI. The same aggregate OI features are tested independently against each index price series.",
   "oi_first_date": "2025-08-18",
@@ -4079,7 +4079,7 @@
             "bull": {
               "n": 32,
               "pearson_r": -0.1089,
-              "spearman_r": -0.0,
+              "spearman_r": 0.0,
               "avg_forward_return_pct": 0.4755,
               "positive_return_rate_pct": 53.12,
               "signal_coverage_pct": null,
@@ -56450,7 +56450,7 @@
             "sideways": {
               "n": 24,
               "pearson_r": 0.1072,
-              "spearman_r": 0.0,
+              "spearman_r": -0.0,
               "avg_forward_return_pct": -0.1089,
               "positive_return_rate_pct": 37.5,
               "signal_coverage_pct": null,
@@ -78742,7 +78742,7 @@
         "bull": {
           "n": 32,
           "pearson_r": -0.1089,
-          "spearman_r": -0.0,
+          "spearman_r": 0.0,
           "avg_forward_return_pct": 0.4755,
           "positive_return_rate_pct": 53.12,
           "signal_coverage_pct": null,
