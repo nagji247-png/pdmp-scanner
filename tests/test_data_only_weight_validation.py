@@ -124,11 +124,16 @@ class DataOnlyWeightValidationTests(unittest.TestCase):
 
     def test_stock_basket_uses_next_session_constituent_returns_not_index_closes(self):
         archive = make_archive(days=66)
-        for record in archive["records"]:
+        for index in range(1, len(archive["records"])):
+            previous = archive["records"][index - 1]
+            target = archive["records"][index]
             for asset in ("NIFTY", "SENSEX", "BANKNIFTY"):
-                diagnostic = record["indices"][asset]["component_breakdown"]["stock_basket_diagnostic"]
-                for constituent in diagnostic["constituents"]:
-                    constituent["change_pct"] *= -1
+                previous_score = previous["indices"][asset]["component_breakdown"]["experimental_combined_components"]["stock_basket"]["score"]
+                actual_direction = -1 if previous_score > 0 else 1
+                diagnostic = target["indices"][asset]["component_breakdown"]["stock_basket_diagnostic"]
+                diagnostic["constituents"][0]["change_pct"] = 1.0 * actual_direction
+                diagnostic["constituents"][1]["change_pct"] = 1.0 * actual_direction
+                diagnostic["constituents"][2]["change_pct"] = -1.0 * actual_direction
 
         report = build_data_only_weight_validation(
             archive, archive["records"][-1]["date"]
