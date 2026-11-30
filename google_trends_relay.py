@@ -75,7 +75,7 @@ class CloudflareRelayTrendReq(TrendReq):
         )
         response.raise_for_status()
         cookie_headers = response.headers.get("x-upstream-set-cookie", "")
-        match = re.search(r"(?:^|[,;\\s])NID=([^;,\\s]+)", cookie_headers)
+        match = re.search(r"(?:^|[,;\s])NID=([^;,\s]+)", cookie_headers)
         return {"NID": match.group(1)} if match else {}
 
     def _get_data(self, url, method="get", trim_chars=0, **kwargs):
