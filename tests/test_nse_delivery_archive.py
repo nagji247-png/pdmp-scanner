@@ -27,4 +27,20 @@ class DeliveryArchiveTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_delivery_csv((head+"ABC,EQ,18-Nov-2026,100000,60000,30\n").encode(), "2026-11-18", min_rows=1)
 
+
+    def test_archive_keeps_all_sessions_beyond_260(self):
+        from datetime import date, timedelta
+        from nse_delivery_archive import append_archive_record
+        start = date(2020, 1, 1)
+        archive = {"records": [
+            {"date": (start + timedelta(days=i)).isoformat(), "rows": {}}
+            for i in range(260)
+        ]}
+        record = {"date": "2026-11-18", "rows": {"ABC": {"delivery_qty": 10}},
+                  "symbol_count": 1}
+        self.assertTrue(append_archive_record(archive, record))
+        self.assertEqual(len(archive["records"]), 261)
+        self.assertEqual(archive["records"][0]["date"], "2020-01-01")
+        self.assertEqual(archive["records"][-1]["date"], "2026-11-18")
+
 if __name__ == "__main__": unittest.main()
