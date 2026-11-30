@@ -80,6 +80,45 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     data_fresh = data_age is not None and 0 <= data_age <= 45
     if not data_fresh:
         blockers.append("data.json freshness")
+
+    # The watchdog runs every 5 minutes during the Indian market session
+    # and every 30 minutes outside it on weekdays. When data is stale,
+    # explicitly verify that the recovery mechanism itself is alive.
+    local_now = now.astimezone(IST)
+    weekday = local_now.weekday() < 5
+    in_market_watch_window = (
+        local_now.time().replace(tzinfo=None) >= dt.time(8, 30)
+        and local_now.time().replace(tzinfo=None) <= dt.time(16, 55)
+    )
+    watchdog_required = (not data_fresh) and weekday
+    watchdog_limit = 15 if in_market_watch_window else 40
+    watchdog_run = latest.get("PDMP Scan Watchdog")
+    watchdog_age = (
+        age_minutes(watchdog_run["created_at"], now)
+        if watchdog_run and watchdog_run.get("created_at") else None
+    )
+    watchdog_passed = (
+        not watchdog_required
+        or bool(
+            watchdog_run
+            and watchdog_run.get("status") == "completed"
+            and watchdog_run.get("conclusion") == "success"
+            and watchdog_age is not None
+            and 0 <= watchdog_age <= watchdog_limit
+        )
+    )
+    checks["PDMP Scan Watchdog"] = {
+        "status": watchdog_run.get("status") if watchdog_run else "missing",
+        "conclusion": watchdog_run.get("conclusion") if watchdog_run else None,
+        "age_minutes": round(watchdog_age, 1) if watchdog_age is not None else None,
+        "max_age_minutes": watchdog_limit,
+        "required": watchdog_required,
+        "passed": watchdog_passed,
+        "url": watchdog_run.get("html_url") if watchdog_run else None,
+    }
+    if watchdog_required and not watchdog_passed:
+        blockers.append("PDMP Scan Watchdog")
+
     ready = not blockers
     cloudflare = cloudflare or {"status": "NOT_CONFIGURED", "kv": "NOT_CHECKED", "blocks_score": False}
     return {
