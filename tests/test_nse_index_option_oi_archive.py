@@ -441,5 +441,21 @@ class ExistingNSEIndexOIComponentAggregationTests(unittest.TestCase):
 
 
 
+
+    def test_archive_keeps_all_sessions_beyond_260(self):
+        from datetime import date, timedelta
+        start = date(2020, 1, 1)
+        archive = {"records": [
+            {"date": (start + timedelta(days=i)).isoformat(), "sha256": f"legacy-{i}"}
+            for i in range(260)
+        ]}
+        symbols = aggregate_udiff_rows(self.rows(), "2026-11-06")
+        self.assertTrue(append_archive(
+            archive, "2026-11-06", "https://archives.nseindia.com/test.zip",
+            b"new official bytes", symbols, "2026-11-06T14:00:00Z"
+        ))
+        self.assertEqual(len(archive["records"]), 261)
+        self.assertEqual(archive["records"][0]["date"], "2020-01-01")
+
 if __name__ == "__main__":
     unittest.main()
