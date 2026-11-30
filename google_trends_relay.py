@@ -54,7 +54,7 @@ class CloudflareRelayTrendReq(pytrends_request.TrendReq):
         # Log only the upstream path and status; never log credentials or query terms.
         print(
             "GOOGLE_TRENDS_RELAY_HTTP "
-            f"method={method.upper()} path={urljoin(target, '/').split('://', 1)[-1].split('/', 1)[-1].split('?', 1)[0]} "
+            f"method={method.upper()} path={urlsplit(target).path} "
             f"status={response.status_code}"
         )
         # Worker deliberately preserves upstream status for accurate 429 detection.
