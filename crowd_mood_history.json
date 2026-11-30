@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Daily extreme crowd events and scan-time index quote evidence; research only",
-  "updated_at": "2026-11-30T06:13:00+00:00",
+  "updated_at": "2026-11-30T09:29:00+00:00",
   "events": [
     {
       "event_key": "2026-10-20|legacy|EXTREME_BEARISH",
@@ -21846,6 +21846,48 @@
       "price_source": "NSE India allIndices API",
       "quote_timestamp_utc": null,
       "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-11-30T09:29:00+00:00",
+      "scan_market_date": "2026-11-30",
+      "market_date": "2026-11-30",
+      "index": "NIFTY",
+      "price": 25952.05,
+      "price_as_of": "30/11/2026",
+      "price_time": "02:59 PM IST",
+      "quote_market_date": "2026-11-30",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-11-30T09:29:00+00:00",
+      "scan_market_date": "2026-11-30",
+      "market_date": "2026-11-30",
+      "index": "SENSEX",
+      "price": 84603.34,
+      "price_as_of": "30/11/2026",
+      "price_time": "02:55 PM IST",
+      "quote_market_date": "2026-11-30",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "Google Finance direct SENSEX quote",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-11-30T09:29:00+00:00",
+      "scan_market_date": "2026-11-30",
+      "market_date": "2026-11-30",
+      "index": "BANKNIFTY",
+      "price": 64105.1,
+      "price_as_of": "30/11/2026",
+      "price_time": "02:59 PM IST",
+      "quote_market_date": "2026-11-30",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
     }
   ],
   "intraday_30m_bars": [
@@ -24247,6 +24289,90 @@
       "close": 25856.6504,
       "volume": 0.0,
       "change_pct": 0.0559,
+      "direction": 1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-11-30T06:00:00Z",
+      "end": "2026-11-30T06:30:00Z",
+      "open": 25856.6992,
+      "high": 25860.5,
+      "low": 25833.3496,
+      "close": 25843.3008,
+      "volume": 0.0,
+      "change_pct": -0.0518,
+      "direction": -1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-11-30T06:30:00Z",
+      "end": "2026-11-30T07:00:00Z",
+      "open": 25843.3008,
+      "high": 25900.0,
+      "low": 25843.3008,
+      "close": 25895.8008,
+      "volume": 0.0,
+      "change_pct": 0.2031,
+      "direction": 1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-11-30T07:00:00Z",
+      "end": "2026-11-30T07:30:00Z",
+      "open": 25894.5996,
+      "high": 25928.5,
+      "low": 25879.5508,
+      "close": 25915.0508,
+      "volume": 0.0,
+      "change_pct": 0.079,
+      "direction": 1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-11-30T07:30:00Z",
+      "end": "2026-11-30T08:00:00Z",
+      "open": 25914.5508,
+      "high": 25964.0,
+      "low": 25912.6992,
+      "close": 25949.6992,
+      "volume": 0.0,
+      "change_pct": 0.1356,
+      "direction": 1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-11-30T08:00:00Z",
+      "end": "2026-11-30T08:30:00Z",
+      "open": 25949.5508,
+      "high": 25964.9004,
+      "low": 25937.1992,
+      "close": 25947.6504,
+      "volume": 0.0,
+      "change_pct": -0.0073,
+      "direction": -1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-11-30T08:30:00Z",
+      "end": "2026-11-30T09:00:00Z",
+      "open": 25947.6992,
+      "high": 25962.9004,
+      "low": 25919.25,
+      "close": 25927.9004,
+      "volume": 0.0,
+      "change_pct": -0.0763,
+      "direction": -1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-11-30T09:00:00Z",
+      "end": "2026-11-30T09:30:00Z",
+      "open": 25927.9004,
+      "high": 25957.25,
+      "low": 25914.5508,
+      "close": 25955.5,
+      "volume": 0.0,
+      "change_pct": 0.1064,
       "direction": 1
     }
   ]

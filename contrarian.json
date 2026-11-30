@@ -3092,5 +3092,45 @@
       "status": "unavailable",
       "reason": "सिग्नल समय के आसपास की पूरी 5-मिनट candle 30 मिनट में नहीं मिली"
     }
+  },
+  {
+    "key": "2026-11-30|NIFTY",
+    "date": "2026-11-30",
+    "instrument": "NIFTY",
+    "score": 6.3,
+    "event_time_utc": "2026-11-30T09:29:52Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": 25951.6992,
+    "baseline_time": "2026-11-30T09:25:00Z",
+    "baseline_attempted": true,
+    "intraday_source": "Yahoo Finance",
+    "after_30m": {
+      "status": "pending"
+    },
+    "after_60m": {
+      "status": "pending"
+    },
+    "baseline_source": "Yahoo Finance"
+  },
+  {
+    "key": "2026-11-30|HDFCBANK",
+    "date": "2026-11-30",
+    "instrument": "HDFCBANK",
+    "score": 6.1,
+    "event_time_utc": "2026-11-30T09:30:01Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": 873.75,
+    "baseline_time": "2026-11-30T09:30:00Z",
+    "baseline_attempted": true,
+    "intraday_source": "Yahoo Finance",
+    "after_30m": {
+      "status": "pending"
+    },
+    "after_60m": {
+      "status": "pending"
+    },
+    "baseline_source": "Yahoo Finance"
   }
 ]
