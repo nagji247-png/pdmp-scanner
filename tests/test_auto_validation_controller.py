@@ -1,7 +1,8 @@
 import datetime as dt
 import unittest
+from unittest.mock import patch
 
-from auto_validation_controller import build_report, check_cloudflare_health
+from auto_validation_controller import build_report, check_cloudflare_health, fetch_main_data
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 11, 30, 3, 30, tzinfo=UTC)
@@ -36,6 +37,16 @@ class AutoValidationControllerTests(unittest.TestCase):
     def test_missing_required_workflow_blocks_readiness(self):
         report = build_report({"updated": NOW.isoformat()}, [run("PDMP Scan")], NOW)
         self.assertIn("Verify Published Pages Data Freshness", report["blockers"])
+
+    def test_fetch_main_data_uses_live_main_snapshot_not_checkout_file(self):
+        expected = {"updated": "2026-11-30T14:29:00Z"}
+        with patch("auto_validation_controller.github_get", return_value=expected) as get:
+            actual = fetch_main_data("nagji247-png/pdmp-scanner", "token")
+        self.assertEqual(actual, expected)
+        get.assert_called_once_with(
+            "https://raw.githubusercontent.com/nagji247-png/pdmp-scanner/main/data.json",
+            "token",
+        )
 
     def test_cloudflare_missing_configuration_is_not_reported_healthy(self):
         status = check_cloudflare_health(None)
