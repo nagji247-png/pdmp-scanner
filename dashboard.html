@@ -2205,7 +2205,7 @@ function renderCrowd(data) {
       ${directionalHtml}
       <div class="sub" style="margin-top:8px">मूड बुलिश बनाम बियरिश दिशात्मक खोजों के अनुपात से तय होता है; NEUTRAL जानकारी वाली खोजें अलग दिखाई गई हैं। यह वास्तविक खरीद/बिक्री या लोगों की संख्या नहीं है।</div>`;
   } else {
-    const why = !t.ok ? (t.error || "Google Trends डेटा उपलब्ध नहीं") :
+    const why = !t.ok ? "Google Trends का नया सत्यापित डेटा अभी उपलब्ध नहीं।" :
       t.stale ? "Google Trends का डेटा पुराना/fallback है" :
       "आज/पिछले 24 घंटे का अलग डेटा उपलब्ध नहीं; 7-दिन के आँकड़े से आज का मूड तय नहीं किया जाएगा।";
     moodHtml = `<div class="warn" style="font-size:20px;font-weight:900">NO TRADE — DATA UNAVAILABLE</div><div class="sub">${esc(why)}</div>`;
