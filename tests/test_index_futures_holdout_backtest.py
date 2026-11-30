@@ -108,6 +108,22 @@ class IndexFuturesHoldoutTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate exact FUTIDX"):
             build_report({"records": [duplicate]}, self.calendar)
 
+    def test_non_session_archive_date_is_rejected(self):
+        archive = {"records": [{"date": "2026-11-26", "contracts": []}]}
+        with self.assertRaisesRegex(ValueError, "not listed as an NSE session"):
+            build_report(archive, self.calendar)
+
+    def test_duplicate_archive_session_date_is_rejected(self):
+        record = {"date": "2026-11-25", "contracts": []}
+        archive = {"records": [record, record]}
+        with self.assertRaisesRegex(ValueError, "duplicate NSE archive session date"):
+            build_report(archive, self.calendar)
+
+    def test_invalid_archive_session_record_is_rejected(self):
+        archive = {"records": ["2026-11-25"]}
+        with self.assertRaisesRegex(ValueError, "must be an object"):
+            build_report(archive, self.calendar)
+
 
 if __name__ == "__main__":
     unittest.main()
