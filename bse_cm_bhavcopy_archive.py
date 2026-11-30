@@ -18,7 +18,6 @@ import requests
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 ARCHIVE_PATH = Path("bse_cm_bhavcopy_archive.json")
-KEEP_SESSIONS = 260
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; Trinetra-EOD-Research/1.0)",
     "Accept": "text/csv,application/octet-stream,*/*",
@@ -158,10 +157,11 @@ def append_session(archive, trade_date, source_url, payload, rows, fetched_at):
         "included_in_asset_final": False,
     })
     records.sort(key=lambda item: item["date"])
-    archive["records"] = records[-KEEP_SESSIONS:]
+    # Append-only history: retain every previously verified session.
+    archive["records"] = records
     archive["schema_version"] = 1
     archive["source"] = "BSE official CM UDiFF Common Bhavcopy Final"
-    archive["retention_sessions"] = KEEP_SESSIONS
+    archive["retention_policy"] = "append_only"
     archive["scope"] = "BSE cash-market scrip code, ISIN, OHLC, previous close and volume"
     archive["research_only"] = True
     archive["included_in_asset_final"] = False
