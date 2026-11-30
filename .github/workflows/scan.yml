@@ -36,6 +36,8 @@ on:
       - "tests/test_client_futures_forward_validation.py"
       - ".github/workflows/scan.yml"
       - "cloudflare/google-trends-relay/**"
+      - "google_trends_relay.py"
+      - "tests/test_google_trends_relay.py"
   push:
     branches: [main]
     paths:
@@ -60,6 +62,8 @@ on:
       - ".github/workflows/scan.yml"
       - ".github/workflows/scan-watchdog.yml"
       - "cloudflare/google-trends-relay/**"
+      - "google_trends_relay.py"
+      - "tests/test_google_trends_relay.py"
   schedule:
     # सामान्य PDMP स्कैन हर 30 मिनट; Trends केवल अलग तय चार स्लॉट पर।
     - cron: "7,37 * * * *"
@@ -117,7 +121,7 @@ jobs:
         run: |
           node --check signal-performance.js
           node --check cloudflare/google-trends-relay/worker.js
-          python -m py_compile nifty_chart_data.py fetch_and_score.py signal_performance.py provisional_component_scoring.py client_futures_promotion.py crowd_mood_intraday.py crowd_trap_detector.py backtest_participant_oi.py summarize_participant_oi_backtest.py stock_basket_freshness.py
+          python -m py_compile google_trends_relay.py nifty_chart_data.py fetch_and_score.py signal_performance.py provisional_component_scoring.py client_futures_promotion.py crowd_mood_intraday.py crowd_trap_detector.py backtest_participant_oi.py summarize_participant_oi_backtest.py stock_basket_freshness.py
           python -m unittest discover -s tests -p 'test_auto_validation_controller.py' -v
           python -m unittest discover -s tests -p 'test_watchdog_schedule.py' -v
           python -m unittest discover -s tests -p 'test_stock_basket_loader_freshness.py' -v
@@ -129,6 +133,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_client_futures_forward_validation.py' -v
           python -m unittest discover -s tests -p 'test_client_futures_promotion.py' -v
           python -m unittest discover -s tests -p 'test_trends_slot_grace.py' -v
+          python -m unittest discover -s tests -p 'test_google_trends_relay.py' -v
       - name: Report Google Trends slot selection
         if: github.event_name != 'pull_request'
         env:
