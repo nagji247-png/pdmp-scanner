@@ -132,17 +132,7 @@ class CloudflareRelayTrendReq(pytrends_request.TrendReq):
 
 
 def build_trend_req(*args, **kwargs):
-    """Create a relay-backed client when both GitHub Actions settings are present."""
-    relay_url = os.getenv("GOOGLE_TRENDS_PROXY_URL", "").strip()
-    relay_token = os.getenv("GOOGLE_TRENDS_PROXY_TOKEN", "").strip()
-    if relay_url and relay_token:
-        if not relay_url.startswith("https://"):
-            raise ValueError("GOOGLE_TRENDS_PROXY_URL must use HTTPS")
-        print("GOOGLE_TRENDS_TRANSPORT=cloudflare_relay")
-        return CloudflareRelayTrendReq(
-            *args, relay_url=relay_url, relay_token=relay_token, **kwargs
-        )
-    # Resolve at call time so tests that inject pytrends.request.TrendReq remain isolated.
+    """Use the original direct pytrends transport; relay is disabled after proxy 404s."""
     print("GOOGLE_TRENDS_TRANSPORT=direct_pytrends")
     request_module = importlib.import_module("pytrends.request")
     return request_module.TrendReq(*args, **kwargs)
