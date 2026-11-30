@@ -26,7 +26,6 @@ CALENDAR_PATH = Path("exchange_calendar.json")
 BASE_URL = "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_{date}_F_0000.csv.zip"
 SOURCE = "NSE official F&O UDiFF Common Bhavcopy Final · FUTIDX"
 SYMBOLS = ("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "NIFTYNXT50")
-KEEP_SESSIONS = 260
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36",
     "Accept": "application/zip,application/octet-stream,*/*",
@@ -150,7 +149,8 @@ def append_session(archive, day, source_url, payload, rows, captured_at=None):
         "contracts": rows, "research_only": True, "score_eligible": False,
     })
     records.sort(key=lambda row: row["date"])
-    archive["records"] = records[-KEEP_SESSIONS:]
+    # Historical archive is append-only: never discard earlier verified sessions.
+    archive["records"] = records
     return True
 
 
