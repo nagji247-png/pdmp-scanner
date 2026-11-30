@@ -92,6 +92,20 @@ class NSEIndexFuturesArchiveTests(unittest.TestCase):
             self.assertEqual(json.loads(path.read_text())["records"][0]["contract_count"], 3)
             self.assertFalse(Path(str(path) + ".tmp").exists())
 
+    def test_archive_retains_more_than_260_sessions(self):
+        old_records = [
+            {"date": (dt.date(2025, 1, 1) + dt.timedelta(days=i)).isoformat(),
+             "sha256": f"old-{i}"}
+            for i in range(260)
+        ]
+        data = {"records": old_records}
+        payload = self.zip_payload()
+        rows = archive.parse_udiff_zip(payload, "2026-11-27")
+        archive.append_session(data, "2026-11-27", "https://nse.test/file.zip", payload, rows)
+        self.assertEqual(len(data["records"]), 261)
+        self.assertEqual(data["records"][0]["date"], old_records[0]["date"])
+        self.assertEqual(data["records"][-1]["date"], "2026-11-27")
+
 
 if __name__ == "__main__":
     unittest.main()
