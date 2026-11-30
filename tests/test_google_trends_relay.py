@@ -1,5 +1,7 @@
 import os
 import unittest
+from types import SimpleNamespace
+from unittest.mock import Mock
 from unittest.mock import patch
 
 from google_trends_relay import build_trend_req, CloudflareRelayTrendReq
@@ -31,6 +33,23 @@ class GoogleTrendsRelayConfigTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "HTTPS"):
             build_trend_req()
 
+
+
+class GoogleTrendsRelayCookieTests(unittest.TestCase):
+    def test_cookie_bootstrap_uses_pytrends_explore_endpoint(self):
+        client = CloudflareRelayTrendReq.__new__(CloudflareRelayTrendReq)
+        client.hl = "en-IN"
+        response = SimpleNamespace(
+            headers={"x-upstream-set-cookie": "NID=test-cookie; Path=/; Secure"},
+            raise_for_status=Mock(),
+        )
+        client._relay_request = Mock(return_value=response)
+
+        self.assertEqual(client.GetGoogleCookie(), {"NID": "test-cookie"})
+        client._relay_request.assert_called_once_with(
+            "https://trends.google.com/trends/explore/?geo=IN",
+            method="GET",
+        )
 
 if __name__ == "__main__":
     unittest.main()
