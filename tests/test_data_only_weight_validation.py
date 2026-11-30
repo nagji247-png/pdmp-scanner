@@ -59,6 +59,27 @@ def make_archive(days=66, component_names=None, bull_first=True):
 
 
 class DataOnlyWeightValidationTests(unittest.TestCase):
+    def test_nse_slash_form_index_close_dates_count_as_next_session_outcomes(self):
+        archive = make_archive(days=16)
+        for record in archive["records"]:
+            for asset in ("NIFTY", "BANKNIFTY"):
+                close_as_of = record["indices"][asset]["close_as_of"]
+                record["indices"][asset]["close_as_of"] = date.fromisoformat(
+                    close_as_of
+                ).strftime("%d/%m/%Y")
+
+        report = build_data_only_weight_validation(
+            archive, archive["records"][-1]["date"]
+        )
+        self.assertEqual(report["status"], "progressive_research_weights")
+        self.assertNotEqual(report["research_weights"], DATA_ONLY_WEIGHTS)
+        for name in DATA_ONLY_COMPONENTS:
+            item = report["components"][name]
+            self.assertGreaterEqual(item["sample_sessions"], 10)
+            self.assertGreaterEqual(item["bullish_sessions"], 3)
+            self.assertGreaterEqual(item["bearish_sessions"], 3)
+            self.assertEqual(item["status"], "VALIDATION_PENDING")
+
     def test_equal_weights_are_retained_until_component_passes_holdout(self):
         archive = make_archive(days=25)
         report = build_data_only_weight_validation(

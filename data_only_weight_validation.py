@@ -81,6 +81,20 @@ def _asset_row(record, asset):
     return (record.get("indices") or {}).get(asset)
 
 
+def _close_day(value):
+    """Parse index close dates from both ISO and NSE-style DD/MM/YYYY fields."""
+    day = _iso_day(value)
+    if day is not None:
+        return day
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.strptime(value, "%d/%m/%Y").date()
+    except ValueError:
+        return None
+    return parsed if parsed.strftime("%d/%m/%Y") == value else None
+
+
 def _next_session_returns(records, calendar):
     closes = {asset: [] for asset in INDEX_ASSETS}
     for record in records:
@@ -92,7 +106,7 @@ def _next_session_returns(records, calendar):
             if not isinstance(row, dict):
                 continue
             close = _number(row.get("close"))
-            close_day = _iso_day(row.get("close_as_of"))
+            close_day = _close_day(row.get("close_as_of"))
             if (row.get("close_valid") is True and close is not None and close > 0
                     and close_day == market_day):
                 closes[asset].append((market_day, close))
