@@ -4865,7 +4865,7 @@ def _trends_related_queries(timeframe="now 1-d"):
     हर seed की अपनी 0-100 scale होती है, इसलिए पहले हर seed के भीतर प्रतिशत
     निकालकर फिर seed percentages का औसत लिया जाता है; अलग scales को सीधे नहीं जोड़ते।
     """
-    from pytrends.request import TrendReq
+    from google_trends_relay import build_trend_req
 
     # पाँच व्यापक भारतीय बाजार seed: Nifty, Sensex, Bank Nifty, Share Market, Stock Market.
     # एक ही payload/related-query pass; प्रत्येक seed से मिले वास्तविक queries को
@@ -5444,7 +5444,7 @@ def fetch_asset_trends_shadow(include_directional_diagnostics=False, include_cru
     the manual diagnostic requested by the operator. A diagnostic 429 is a hard
     stop and suppresses all subsequent related-query requests for this scan.
     """
-    from pytrends.request import TrendReq
+    from google_trends_relay import build_trend_req
 
     seeds = {
         "NIFTY": "nifty",
