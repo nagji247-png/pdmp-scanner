@@ -13,7 +13,10 @@ on:
     paths:
       - ".github/workflows/nse-index-futures-archive.yml"
       - "nse_index_futures_archive.py"
+      - "index_futures_holdout_backtest.py"
+      - "exchange_calendar.json"
       - "tests/test_nse_index_futures_archive.py"
+      - "tests/test_index_futures_holdout_backtest.py"
   schedule:
     # NSE UDiFF FO EOD file retries: 19:30–21:30 IST, every 15 minutes.
     - cron: "0,15,30,45 14 * * 1-5"
@@ -69,7 +72,7 @@ jobs:
         # PRs safely produce VALIDATION_PENDING when no official archive is present.
         run: python index_futures_holdout_backtest.py --archive nse_index_futures_archive.json --calendar exchange_calendar.json --out index_futures_holdout_report.json
       - name: Upload research-only holdout report
-        if: always() && github.event_name != 'pull_request' && hashFiles('index_futures_holdout_report.json') != ''
+        if: always() && hashFiles('index_futures_holdout_report.json') != ''
         uses: actions/upload-artifact@v4
         with:
           name: index-futures-holdout-report
