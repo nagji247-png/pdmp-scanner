@@ -25,6 +25,14 @@ class GoogleTrendsRelayAdapterTests(unittest.TestCase):
         fake_response.status_code = 200
         fake_response.headers["x-upstream-set-cookie"] = "NID=updated; Path=/"
         fake_response.headers["x-upstream-location"] = "https://trends.google.com/trends/explore/"
+        class FakeRawHeaders(dict):
+            def add(self, key, value):
+                self[key] = value
+
+        class FakeRaw:
+            headers = FakeRawHeaders()
+
+        fake_response.raw = FakeRaw()
         fake_response._content = b"ok"
 
         def fake_send(_self, prepared, **_kwargs):
@@ -40,6 +48,7 @@ class GoogleTrendsRelayAdapterTests(unittest.TestCase):
             response = adapter.send(request, timeout=5)
 
         self.assertEqual(response.headers["Set-Cookie"], "NID=updated; Path=/")
+        self.assertEqual(response.raw.headers["Set-Cookie"], "NID=updated; Path=/")
         self.assertEqual(
             response.headers["Location"],
             "https://trends.google.com/trends/explore/",
