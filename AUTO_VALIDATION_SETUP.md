@@ -1,0 +1,28 @@
+# TRINETRA Auto Validation setup
+
+## GitHub Actions
+The master controller runs every 15 minutes, on manual dispatch, and after the listed production workflows complete. Its report is uploaded as the `trinetra-auto-validation-report` artifact for 90 days.
+
+Readiness requires:
+- A successful PDMP Scan no older than 45 minutes.
+- A successful Verify Published Pages Data Freshness run no older than 45 minutes.
+- Repository `data.json` updated within 45 minutes.
+
+A BLOCKED report does not modify or replace the last published production score. Experimental research workflows are monitored separately and do not automatically promote experimental components.
+
+## Cloudflare Worker health check
+The repository does not contain the Worker source or its deployment configuration. Do not add account tokens or KV credentials to source files.
+
+After the existing `trinetra-drawing-api` Worker exposes a public, read-only health endpoint that verifies both the Worker and its `DRAWINGS` KV binding, add this GitHub Actions repository variable:
+
+- Name: `CLOUDFLARE_HEALTH_URL`
+- Value: the exact HTTPS URL of that health endpoint.
+
+The endpoint must return HTTP 200 and JSON:
+```json
+{"status":"ok","kv":"ok"}
+```
+
+The controller reports `NOT_CONFIGURED` until the variable is set. It reports `HEALTHY` only when both Worker and KV checks pass. Cloudflare drawing storage is ancillary to market-data scoring, so its outage is reported but does not by itself authorize or block a market score update.
+
+Never place a Cloudflare API token in this variable. If a future deployment workflow needs an API token, store it as a GitHub Actions secret and use the minimum required permissions.
