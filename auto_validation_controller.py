@@ -95,15 +95,19 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     # Prefer the workflow-specific Actions endpoint. The repository-wide
     # first 100 runs can be crowded out by frequent unrelated workflows.
     watchdog_source_runs = watchdog_runs if watchdog_runs is not None else runs
-    watchdog_latest = latest_runs_by_name(watchdog_source_runs)
-    watchdog_run = (
-        watchdog_latest.get("PDMP Scan Watchdog")
-        if watchdog_runs is None
-        else max(
-            watchdog_source_runs,
-            key=lambda item: item.get("created_at") or "",
-            default=None,
-        )
+    # Heartbeat age/status must come from the latest cron-triggered run;
+    # a recent manual dispatch must never mask a stale or failed schedule.
+    scheduled_watchdog_history = [
+        item for item in watchdog_source_runs
+        if (watchdog_runs is not None or item.get("name") == "PDMP Scan Watchdog")
+        and item.get("event") == "schedule"
+        and item.get("created_at")
+        and parse_time(item["created_at"]) <= now.astimezone(UTC)
+    ]
+    watchdog_run = max(
+        scheduled_watchdog_history,
+        key=lambda item: item.get("created_at") or "",
+        default=None,
     )
     # One recent run does not prove the scheduled watchdog is recurring.
     watchdog_window_minutes = 60
