@@ -7,7 +7,7 @@ Readiness requires:
 - A successful PDMP Scan no older than 45 minutes.
 - A successful Verify Published Pages Data Freshness run no older than 45 minutes.
 - Repository `data.json` updated within 45 minutes.
-- When `data.json` is stale on a weekday, the PDMP Scan Watchdog must also have a recent successful run. The controller uses a 15-minute freshness window during 08:30–16:55 IST and a 40-minute window outside that period, matching the watchdog's 5-minute / 30-minute schedule. On weekends, the weekday watchdog gate is not required.
+- On weekdays, the PDMP Scan Watchdog must have a recent successful heartbeat even when `data.json` is fresh. This catches a silently inactive schedule before a recovery is needed. The controller uses a 15-minute freshness window during 08:30–16:55 IST and a 40-minute window outside that period, matching the watchdog's 5-minute / 30-minute schedule. On weekends, the weekday watchdog gate is not required.
 
 The watchdog check is diagnostic and read-only: it reports a missing or stale recovery run as a blocker but does not dispatch workflows or change production data.
 
