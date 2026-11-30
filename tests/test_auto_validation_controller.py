@@ -15,8 +15,9 @@ class AutoValidationControllerTests(unittest.TestCase):
     def test_ready_requires_fresh_scan_pages_and_data(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
         report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat()}, runs, NOW)
-        self.assertEqual(report["overall"], "READY")
-        self.assertTrue(report["score_update_allowed"])
+        self.assertEqual(report["overall"], "READY_FOR_REVIEW")
+        self.assertTrue(report["pipeline_checks_passed"])
+        self.assertFalse(report["score_update_allowed"])
         self.assertFalse(report["production_score_changed"])
 
     def test_failed_pages_check_blocks_readiness(self):
