@@ -5,6 +5,9 @@ on:
     paths:
       - "evaluate_cash_basket_forward.py"
       - "tests/test_evaluate_cash_basket_forward.py"
+      - "exchange_calendar.json"
+      - "index_cash_basket_diagnostics.json"
+      - "market_signal_history.json"
       - ".github/workflows/cash-basket-forward-evaluation.yml"
   workflow_dispatch:
 
@@ -28,3 +31,12 @@ jobs:
         run: python -m py_compile evaluate_cash_basket_forward.py
       - name: Run isolated offline tests
         run: python -m unittest discover -s tests -p 'test_evaluate_cash_basket_forward.py' -v
+      - name: Run strict next-NSE-session cash basket evaluation
+        run: python evaluate_cash_basket_forward.py --calendar exchange_calendar.json --output cash_basket_forward_evaluation.json
+      - name: Upload research-only forward evaluation
+        uses: actions/upload-artifact@v4
+        with:
+          name: cash-basket-next-session-forward-evaluation
+          path: cash_basket_forward_evaluation.json
+          if-no-files-found: error
+          retention-days: 30
