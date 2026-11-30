@@ -63,6 +63,16 @@ class AutoValidationControllerTests(unittest.TestCase):
         self.assertIn("PDMP Scan Watchdog", report["blockers"])
         self.assertFalse(report["checks"]["PDMP Scan Watchdog"]["cadence_passed"])
 
+    def test_large_gap_between_scheduled_watchdog_runs_blocks_cadence(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        runs += [run("PDMP Scan Watchdog", minutes=m) for m in (5, 10, 15, 20, 25, 30, 35, 55)]
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW)
+        check = report["checks"]["PDMP Scan Watchdog"]
+        self.assertEqual(check["scheduled_successes_last_60m"], 8)
+        self.assertEqual(check["max_interval_gap_minutes"], 20.0)
+        self.assertFalse(check["cadence_passed"])
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+
     def test_manual_watchdog_runs_do_not_count_as_cron_cadence(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
         runs += [run("PDMP Scan Watchdog", minutes=m, event="workflow_dispatch")
