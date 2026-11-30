@@ -40,7 +40,7 @@ class NSEIndexOptionOIArchiveTests(unittest.TestCase):
         ]
 
     def test_exact_symbol_date_expiry_and_both_sides_are_aggregated(self):
-        result = aggregate_udiff_rows(self.rows(), "2026-11-06")
+        result = aggregate_udiff_rows(NSEIndexOptionOIArchiveTests().rows(), "2026-11-06")
         self.assertEqual(result["NIFTY"]["contract_rows"], 2)
         self.assertEqual(result["NIFTY"]["by_expiry"]["2026-11-26"]["CE"]["open_interest"], 1000)
         self.assertEqual(result["NIFTY"]["by_expiry"]["2026-11-26"]["PE"]["change_in_oi"], -50)
