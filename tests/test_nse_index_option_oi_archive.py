@@ -449,7 +449,7 @@ class ExistingNSEIndexOIComponentAggregationTests(unittest.TestCase):
             {"date": (start + timedelta(days=i)).isoformat(), "sha256": f"legacy-{i}"}
             for i in range(260)
         ]}
-        symbols = aggregate_udiff_rows(self.rows(), "2026-11-06")
+        symbols = aggregate_udiff_rows(NSEIndexOptionOIArchiveTests().rows(), "2026-11-06")
         self.assertTrue(append_archive(
             archive, "2026-11-06", "https://archives.nseindia.com/test.zip",
             b"new official bytes", symbols, "2026-11-06T14:00:00Z"
