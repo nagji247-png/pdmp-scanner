@@ -218,9 +218,20 @@ def main():
     parser.add_argument("--calendar", default=str(CALENDAR_PATH))
     parser.add_argument("--out", default="index_futures_holdout_report.json")
     args = parser.parse_args()
-    archive = json.loads(Path(args.archive).read_text(encoding="utf-8"))
+    archive_path = Path(args.archive)
     calendar = json.loads(Path(args.calendar).read_text(encoding="utf-8"))
+    if archive_path.is_file():
+        archive = json.loads(archive_path.read_text(encoding="utf-8"))
+        archive_available = True
+    else:
+        # PR validation must not require the scheduled NSE archive workflow to
+        # have already committed its first live snapshot.
+        archive = {"records": []}
+        archive_available = False
     report = build_report(archive, calendar)
+    report["archive_available"] = archive_available
+    if not archive_available:
+        report["withheld_reason"] = "Official NSE Index Futures archive file is not present in this checkout yet; no samples inferred"
     Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: report[key] for key in (
         "component", "status", "archive_sessions", "sample_sessions",
