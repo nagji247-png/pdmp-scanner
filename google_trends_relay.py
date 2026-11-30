@@ -12,7 +12,7 @@ import re
 from urllib.parse import urljoin
 
 import requests
-from pytrends.request import TrendReq
+from pytrends import request as pytrends_request
 
 
 class CloudflareRelayTrendReq(TrendReq):
@@ -110,4 +110,4 @@ def build_trend_req(*args, **kwargs):
         return CloudflareRelayTrendReq(
             *args, relay_url=relay_url, relay_token=relay_token, **kwargs
         )
-    return TrendReq(*args, **kwargs)
+    return pytrends_request.TrendReq(*args, **kwargs)
