@@ -7,7 +7,7 @@ from google_trends_relay import build_trend_req, CloudflareRelayTrendReq
 
 class GoogleTrendsRelayConfigTests(unittest.TestCase):
     @patch.dict(os.environ, {}, clear=True)
-    @patch("google_trends_relay.TrendReq")
+    @patch("google_trends_relay.pytrends_request.TrendReq")
     def test_falls_back_to_standard_pytrends_without_both_settings(self, trend_req):
         build_trend_req(hl="en-IN")
         trend_req.assert_called_once_with(hl="en-IN")
