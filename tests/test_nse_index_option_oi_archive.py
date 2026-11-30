@@ -239,7 +239,7 @@ class NSEIndexOptionOIArchiveTests(unittest.TestCase):
 
     def test_archive_append_is_idempotent_and_rejects_changed_file(self):
         archive = {"records": []}
-        symbols = aggregate_udiff_rows(self.rows(), "2026-11-06")
+        symbols = aggregate_udiff_rows(NSEIndexOptionOIArchiveTests().rows(), "2026-11-06")
         payload = b"official test zip bytes"
         self.assertTrue(append_archive(
             archive, "2026-11-06", "https://archives.nseindia.com/test.zip",
