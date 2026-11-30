@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Read-only TRINETRA master validation report; never changes production scores."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import urllib.request
+
+UTC = dt.timezone.utc
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+REQUIRED = {
+    "PDMP Scan": 45,
+    "Verify Published Pages Data Freshness": 45,
+}
+OBSERVED = {
+    "NSE CM Cash Bhavcopy EOD Archive": 36 * 60,
+    "NSE Index Option OI EOD Archive": 36 * 60,
+    "NSE Index Futures UDiFF EOD Archive": 36 * 60,
+    "OI Research Validation": 7 * 24 * 60,
+    "Stock Basket EOD Recovery": 36 * 60,
+}
+
+def parse_time(value: str) -> dt.datetime:
+    parsed = dt.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=UTC)
+    return parsed.astimezone(UTC)
+
+def age_minutes(value: str, now: dt.datetime) -> float:
+    return (now.astimezone(UTC) - parse_time(value)).total_seconds() / 60
+
+def latest_runs_by_name(runs: list[dict]) -> dict:
+    result = {}
+    for run in runs:
+        name = run.get("name")
+        if not name:
+            continue
+        stamp = run.get("created_at") or ""
+        if name not in result or stamp > (result[name].get("created_at") or ""):
+            result[name] = run
+    return result
+
+def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None) -> dict:
+    now = now or dt.datetime.now(UTC)
+    latest = latest_runs_by_name(runs)
+    updated = data.get("updated")
+    data_age = age_minutes(updated, now) if updated else None
+    checks = {}
+    blockers = []
+    for name, limit in REQUIRED.items():
+        run = latest.get(name)
+        age = age_minutes(run["created_at"], now) if run and run.get("created_at") else None
+        passed = bool(run and run.get("status") == "completed"
+                      and run.get("conclusion") == "success"
+                      and age is not None and 0 <= age <= limit)
+        checks[name] = {
+            "status": run.get("status") if run else "missing",
+            "conclusion": run.get("conclusion") if run else None,
+            "age_minutes": round(age, 1) if age is not None else None,
+            "max_age_minutes": limit,
+            "passed": passed,
+            "url": run.get("html_url") if run else None,
+        }
+        if not passed:
+            blockers.append(name)
+
+    for name, limit in OBSERVED.items():
+        run = latest.get(name)
+        age = age_minutes(run["created_at"], now) if run and run.get("created_at") else None
+        checks[name] = {
+            "status": run.get("status") if run else "missing",
+            "conclusion": run.get("conclusion") if run else None,
+            "age_minutes": round(age, 1) if age is not None else None,
+            "max_age_minutes": limit,
+            "within_window": bool(run and age is not None and 0 <= age <= limit),
+            "url": run.get("html_url") if run else None,
+        }
+
+    data_fresh = data_age is not None and 0 <= data_age <= 45
+    if not data_fresh:
+        blockers.append("data.json freshness")
+    ready = not blockers
+    return {
+        "generated_at": now.astimezone(UTC).isoformat(),
+        "generated_at_ist": now.astimezone(IST).isoformat(),
+        "overall": "READY" if ready else "BLOCKED",
+        "score_update_allowed": ready,
+        "production_score_changed": False,
+        "data_json": {
+            "updated": updated,
+            "age_minutes": round(data_age, 1) if data_age is not None else None,
+            "max_age_minutes": 45,
+            "fresh": data_fresh,
+        },
+        "checks": checks,
+        "blockers": blockers,
+        "policy": "Read-only audit. This controller never fabricates data, changes component weights, or writes production scores.",
+    }
+
+def github_get(url: str, token: str) -> dict:
+    request = urllib.request.Request(url, headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": "Bearer " + token,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "trinetra-auto-validation-controller",
+    })
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+def main() -> None:
+    repo = os.environ["GITHUB_REPOSITORY"]
+    token = os.environ["GH_TOKEN"]
+    with open("data.json", encoding="utf-8") as handle:
+        data = json.load(handle)
+    payload = github_get(f"https://api.github.com/repos/{repo}/actions/runs?branch=main&per_page=100", token)
+    report = build_report(data, payload.get("workflow_runs", []))
+    with open("auto_validation_report.json", "w", encoding="utf-8") as handle:
+        json.dump(report, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if report["overall"] != "READY":
+        print("Validation is BLOCKED; existing published score is left untouched.")
+
+if __name__ == "__main__":
+    main()
