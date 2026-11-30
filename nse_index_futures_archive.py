@@ -26,7 +26,6 @@ CALENDAR_PATH = Path("exchange_calendar.json")
 BASE_URL = "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_{date}_F_0000.csv.zip"
 SOURCE = "NSE official F&O UDiFF Common Bhavcopy Final · FUTIDX"
 SYMBOLS = ("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "NIFTYNXT50")
-KEEP_SESSIONS = 260
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36",
     "Accept": "application/zip,application/octet-stream,*/*",
@@ -150,7 +149,7 @@ def append_session(archive, day, source_url, payload, rows, captured_at=None):
         "contracts": rows, "research_only": True, "score_eligible": False,
     })
     records.sort(key=lambda row: row["date"])
-    archive["records"] = records[-KEEP_SESSIONS:]
+    archive["records"] = records
     return True
 
 
@@ -172,6 +171,20 @@ def write_archive(path, archive):
     temp.replace(target)
 
 
+
+def is_exchange_session(day, calendar):
+    """Return True only for dates confirmed as sessions by the supplied NSE calendar."""
+    if not isinstance(calendar, dict) or calendar.get("calendar_year") != day.year:
+        return False
+    special = calendar.get("special_sessions") or {}
+    if day.isoformat() in special:
+        return True
+    holidays = {
+        str(row.get("date")) for row in calendar.get("holidays", [])
+        if isinstance(row, dict)
+    }
+    return day.weekday() < 5 and day.isoformat() not in holidays
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date", help="NSE trade date YYYY-MM-DD; defaults to current IST date")
@@ -179,12 +192,9 @@ def main():
     args = parser.parse_args()
     day = parse_date(args.date) if args.date else dt.datetime.now(IST).date()
     calendar = load_json(CALENDAR_PATH, {})
-    holidays = {str(x.get("date")) for x in calendar.get("holidays", []) if isinstance(x, dict)}
-    if day.weekday() >= 5 and day.isoformat() not in (calendar.get("special_sessions") or {}):
-        print(json.dumps({"date": day.isoformat(), "status": "skipped_non_session"}))
-        return
-    if day.isoformat() in holidays:
-        print(json.dumps({"date": day.isoformat(), "status": "skipped_holiday"}))
+    if not is_exchange_session(day, calendar):
+        status = "skipped_non_session" if day.weekday() >= 5 else "skipped_holiday"
+        print(json.dumps({"date": day.isoformat(), "status": status}))
         return
     archive = load_json(args.archive, {"version": 1, "records": []})
     payload, url = fetch_official_bhavcopy(day)
