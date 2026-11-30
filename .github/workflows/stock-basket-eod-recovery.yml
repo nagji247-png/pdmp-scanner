@@ -2,8 +2,20 @@ name: Stock Basket EOD Recovery
 
 on:
   schedule:
-    # Second, lightweight recovery pass at 22:00 IST if the 20:00 EOD run missed an exchange file.
-    - cron: "30 16 * * 1-5"
+    # Retry official cash files several times after the 20:00 IST EOD publication window.
+    # These are bounded recovery attempts, not intraday or fabricated prices.
+    - cron: "15 15 * * 1-5" # 20:45 IST
+    - cron: "0 16 * * 1-5"  # 21:30 IST
+    - cron: "30 16 * * 1-5" # 22:00 IST (existing recovery slot)
+    - cron: "0 17 * * 1-5"  # 22:30 IST
+    - cron: "0 18 * * 1-5"  # 23:30 IST
+  workflow_run:
+    # Recheck immediately after the primary official cash archive workflow finishes,
+    # including unsuccessful runs, so a missed/late file gets another bounded attempt.
+    workflows:
+      - "NSE CM Cash Bhavcopy EOD Archive"
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   pull_request:
     paths:
@@ -44,6 +56,7 @@ concurrency:
 
 jobs:
   recover:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
