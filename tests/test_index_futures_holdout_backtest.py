@@ -58,6 +58,39 @@ class IndexFuturesHoldoutTests(unittest.TestCase):
         report = build_report(archive, self.calendar)
         self.assertEqual(report["sample_sessions"], 0)
 
+    def test_sixty_prospective_sessions_and_both_directions_can_pass_research_gate(self):
+        from datetime import date, timedelta
+        trading_days = []
+        day = date(2026, 1, 5)
+        while len(trading_days) < 62:
+            if day.weekday() < 5:
+                trading_days.append(day)
+            day += timedelta(days=1)
+        records = []
+        close_by_symbol = {"NIFTY": 1000.0, "BANKNIFTY": 2000.0}
+        for index, session in enumerate(trading_days):
+            block = (index // 4) % 2
+            daily_return = 1.0 if block == 0 else -1.0
+            for symbol in close_by_symbol:
+                close_by_symbol[symbol] *= 1.0 + daily_return / 100.0
+            records.append({
+                "date": session.isoformat(),
+                "contracts": [
+                    {"symbol": symbol, "instrument_type": "FUTIDX",
+                     "expiry": "2027-12-30", "open_interest": 100000,
+                     "change_in_oi": 500, "close": close_by_symbol[symbol]}
+                    for symbol in close_by_symbol
+                ],
+            })
+        calendar = {"calendar_year": 2026, "holidays": [], "special_sessions": {}}
+        report = build_report({"records": records}, calendar)
+        self.assertEqual(report["sample_sessions"], 60)
+        self.assertGreaterEqual(report["bullish_samples"], 15)
+        self.assertGreaterEqual(report["bearish_samples"], 15)
+        self.assertEqual(report["status"], "VALIDATED")
+        self.assertFalse(report["score_eligible"])
+        self.assertFalse(report["production_score_changed"])
+
     def test_duplicate_exact_contract_fails_closed(self):
         duplicate = {"date": "2026-11-25", "contracts": [
             {"symbol": "NIFTY", "instrument_type": "FUTIDX", "expiry": "2026-12-29",
