@@ -10,7 +10,7 @@ import importlib
 import json
 import os
 import re
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import requests
 from pytrends import request as pytrends_request
