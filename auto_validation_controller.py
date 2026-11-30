@@ -41,7 +41,7 @@ def latest_runs_by_name(runs: list[dict]) -> dict:
             result[name] = run
     return result
 
-def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None) -> dict:
+def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, cloudflare: dict | None = None) -> dict:
     now = now or dt.datetime.now(UTC)
     latest = latest_runs_by_name(runs)
     updated = data.get("updated")
@@ -81,6 +81,7 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None) -
     if not data_fresh:
         blockers.append("data.json freshness")
     ready = not blockers
+    cloudflare = cloudflare or {"status": "NOT_CONFIGURED", "kv": "NOT_CHECKED", "blocks_score": False}
     return {
         "generated_at": now.astimezone(UTC).isoformat(),
         "generated_at_ist": now.astimezone(IST).isoformat(),
@@ -94,6 +95,7 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None) -
             "fresh": data_fresh,
         },
         "checks": checks,
+        "cloudflare": cloudflare,
         "blockers": blockers,
         "policy": "Read-only audit. This controller never fabricates data, changes component weights, or writes production scores.",
     }
@@ -108,13 +110,38 @@ def github_get(url: str, token: str) -> dict:
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.loads(response.read().decode("utf-8"))
 
+def check_cloudflare_health(url: str | None) -> dict:
+    if not url:
+        return {"status": "NOT_CONFIGURED", "kv": "NOT_CHECKED", "blocks_score": False}
+    request = urllib.request.Request(url, headers={
+        "Accept": "application/json",
+        "Cache-Control": "no-cache",
+        "User-Agent": "trinetra-auto-validation-controller",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            if response.status != 200:
+                return {"status": "FAILED", "http_status": response.status, "kv": "UNKNOWN", "blocks_score": False}
+            payload = json.loads(response.read().decode("utf-8"))
+        worker_ok = payload.get("status") == "ok"
+        kv_ok = payload.get("kv") == "ok"
+        return {
+            "status": "HEALTHY" if worker_ok and kv_ok else "FAILED",
+            "http_status": 200,
+            "kv": "HEALTHY" if kv_ok else "FAILED_OR_UNVERIFIED",
+            "blocks_score": False,
+        }
+    except Exception as exc:
+        return {"status": "FAILED", "error": f"{type(exc).__name__}: {str(exc)[:160]}", "kv": "UNKNOWN", "blocks_score": False}
+
 def main() -> None:
     repo = os.environ["GITHUB_REPOSITORY"]
     token = os.environ["GH_TOKEN"]
     with open("data.json", encoding="utf-8") as handle:
         data = json.load(handle)
     payload = github_get(f"https://api.github.com/repos/{repo}/actions/runs?branch=main&per_page=100", token)
-    report = build_report(data, payload.get("workflow_runs", []))
+    cloudflare = check_cloudflare_health(os.environ.get("CLOUDFLARE_HEALTH_URL"))
+    report = build_report(data, payload.get("workflow_runs", []), cloudflare=cloudflare)
     with open("auto_validation_report.json", "w", encoding="utf-8") as handle:
         json.dump(report, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
