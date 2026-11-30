@@ -14,7 +14,7 @@ def run(name, minutes=5, conclusion="success", status="completed", event="schedu
 
 class AutoValidationControllerTests(unittest.TestCase):
     def test_ready_requires_fresh_scan_pages_and_data(self):
-        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness"), run("PDMP Scan Watchdog")]
         report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat()}, runs, NOW)
         self.assertEqual(report["overall"], "READY_FOR_REVIEW")
         self.assertTrue(report["pipeline_checks_passed"])
@@ -69,13 +69,13 @@ class AutoValidationControllerTests(unittest.TestCase):
         report = build_report({"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW)
         self.assertIn("PDMP Scan Watchdog", report["blockers"])
         self.assertEqual(report["checks"]["PDMP Scan Watchdog"]["scheduled_successes_last_60m"], 0)
-    def test_fresh_data_does_not_require_recovery_watchdog(self):
+    def test_fresh_data_still_requires_weekday_watchdog_heartbeat(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
         report = build_report({"updated": NOW.isoformat()}, runs, NOW)
-        self.assertNotIn("PDMP Scan Watchdog", report["blockers"])
-        self.assertFalse(report["checks"]["PDMP Scan Watchdog"]["required"])
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertTrue(report["checks"]["PDMP Scan Watchdog"]["required"])
 
-    def test_recent_successful_watchdog_passes_recovery_gate(self):
+    def test_recent_successful_watchdog_passes_weekday_heartbeat_gate(self):
         runs = [
             run("PDMP Scan"),
             run("Verify Published Pages Data Freshness"),
