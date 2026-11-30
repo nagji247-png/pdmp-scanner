@@ -92,6 +92,24 @@ class AutoValidationControllerTests(unittest.TestCase):
         report = build_report({"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW)
         self.assertIn("PDMP Scan Watchdog", report["blockers"])
         self.assertEqual(report["checks"]["PDMP Scan Watchdog"]["scheduled_successes_last_60m"], 0)
+    def test_recent_manual_run_cannot_mask_stale_scheduled_heartbeat(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        runs += [run("PDMP Scan Watchdog", minutes=m) for m in (50, 55)]
+        runs += [run("PDMP Scan Watchdog", minutes=1, event="workflow_dispatch")]
+        report = build_report({"updated": NOW.isoformat()}, runs, NOW)
+        check = report["checks"]["PDMP Scan Watchdog"]
+        self.assertEqual(check["age_minutes"], 55.0)
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+
+    def test_latest_failed_scheduled_run_blocks_heartbeat(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        runs += [run("PDMP Scan Watchdog", minutes=m) for m in (5, 10, 15, 20, 25, 30, 35)]
+        runs += [run("PDMP Scan Watchdog", minutes=1, conclusion="failure")]
+        report = build_report({"updated": NOW.isoformat()}, runs, NOW)
+        check = report["checks"]["PDMP Scan Watchdog"]
+        self.assertEqual(check["conclusion"], "failure")
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+
     def test_fresh_data_still_requires_weekday_watchdog_heartbeat(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
         report = build_report({"updated": NOW.isoformat()}, runs, NOW)
