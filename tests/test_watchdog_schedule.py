@@ -20,6 +20,12 @@ class WatchdogScheduleTests(unittest.TestCase):
         # 05:33–08:03 IST Monday = 00:03–02:33 UTC Monday.
         self.assertIn('- cron: "3,33 11-23,0-2 * * 1-5"', text)
 
+    def test_outside_market_hours_have_staggered_backup_heartbeat(self):
+        text = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn('- cron: "4 18 * * 0"', text)
+        self.assertIn('- cron: "4,34 19-23 * * 0"', text)
+        self.assertIn('- cron: "4,34 11-23,0-2 * * 1-5"', text)
+
     def test_watchdog_remains_manual_dispatchable(self):
         text = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("workflow_dispatch:", text)
