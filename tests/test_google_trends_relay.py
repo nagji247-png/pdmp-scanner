@@ -18,20 +18,11 @@ class GoogleTrendsRelayConfigTests(unittest.TestCase):
         "GOOGLE_TRENDS_PROXY_URL": "https://relay.example.workers.dev",
         "GOOGLE_TRENDS_PROXY_TOKEN": "test-token",
     }, clear=True)
-    @patch("google_trends_relay.CloudflareRelayTrendReq")
-    def test_uses_relay_when_both_settings_exist(self, relay_req):
+    @patch("google_trends_relay.importlib.import_module")
+    def test_keeps_direct_pytrends_even_when_relay_settings_exist(self, import_module):
         build_trend_req(hl="en-IN", tz=-330)
-        relay_req.assert_called_once()
-        self.assertEqual(relay_req.call_args.kwargs["relay_url"], "https://relay.example.workers.dev")
-        self.assertEqual(relay_req.call_args.kwargs["relay_token"], "test-token")
-
-    @patch.dict(os.environ, {
-        "GOOGLE_TRENDS_PROXY_URL": "http://relay.example.workers.dev",
-        "GOOGLE_TRENDS_PROXY_TOKEN": "test-token",
-    }, clear=True)
-    def test_rejects_non_https_relay(self):
-        with self.assertRaisesRegex(ValueError, "HTTPS"):
-            build_trend_req()
+        import_module.assert_called_once_with("pytrends.request")
+        import_module.return_value.TrendReq.assert_called_once_with(hl="en-IN", tz=-330)
 
 
 
