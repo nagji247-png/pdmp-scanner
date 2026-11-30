@@ -1,0 +1,144 @@
+import datetime as dt
+import unittest
+from unittest.mock import patch
+
+from auto_validation_controller import build_report, check_cloudflare_health, fetch_main_data
+
+UTC = dt.timezone.utc
+NOW = dt.datetime(2026, 11, 30, 3, 30, tzinfo=UTC)
+
+def run(name, minutes=5, conclusion="success", status="completed", event="schedule"):
+    stamp = (NOW - dt.timedelta(minutes=minutes)).isoformat()
+    return {"name": name, "created_at": stamp, "status": status,
+            "conclusion": conclusion, "event": event,
+            "html_url": "https://example.test/run"}
+
+class AutoValidationControllerTests(unittest.TestCase):
+    def test_ready_requires_fresh_scan_pages_and_data(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        runs += [run("PDMP Scan Watchdog", minutes=m) for m in (5, 10, 15, 20, 25, 30, 35, 40)]
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat()}, runs, NOW)
+        self.assertEqual(report["overall"], "READY_FOR_REVIEW")
+        self.assertTrue(report["pipeline_checks_passed"])
+        self.assertFalse(report["score_update_allowed"])
+        self.assertFalse(report["production_score_changed"])
+
+    def test_failed_pages_check_blocks_readiness(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness", conclusion="failure")]
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat()}, runs, NOW)
+        self.assertEqual(report["overall"], "BLOCKED")
+        self.assertIn("Verify Published Pages Data Freshness", report["blockers"])
+
+    def test_stale_data_blocks_readiness(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=46)).isoformat()}, runs, NOW)
+        self.assertIn("data.json freshness", report["blockers"])
+
+    def test_missing_required_workflow_blocks_readiness(self):
+        report = build_report({"updated": NOW.isoformat()}, [run("PDMP Scan")], NOW)
+        self.assertIn("Verify Published Pages Data Freshness", report["blockers"])
+
+    def test_fetch_main_data_uses_live_main_snapshot_not_checkout_file(self):
+        expected = {"updated": "2026-11-30T14:29:00Z"}
+        with patch("auto_validation_controller.github_get", return_value=expected) as get:
+            actual = fetch_main_data("nagji247-png/pdmp-scanner", "token")
+        self.assertEqual(actual, expected)
+        get.assert_called_once_with(
+            "https://raw.githubusercontent.com/nagji247-png/pdmp-scanner/main/data.json",
+            "token",
+        )
+
+    def test_cloudflare_missing_configuration_is_not_reported_healthy(self):
+        status = check_cloudflare_health(None)
+        self.assertEqual(status["status"], "NOT_CONFIGURED")
+        self.assertEqual(status["kv"], "NOT_CHECKED")
+
+    def test_pending_run_does_not_pass(self):
+        runs = [run("PDMP Scan", status="in_progress"), run("Verify Published Pages Data Freshness")]
+        report = build_report({"updated": NOW.isoformat()}, runs, NOW)
+        self.assertEqual(report["overall"], "BLOCKED")
+
+    def test_stale_data_requires_recent_recovery_watchdog(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        report = build_report(
+            {"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW
+        )
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertTrue(report["checks"]["PDMP Scan Watchdog"]["required"])
+        self.assertEqual(report["checks"]["PDMP Scan Watchdog"]["status"], "missing")
+
+    def test_one_recent_watchdog_run_does_not_prove_recurring_schedule(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness"),
+                run("PDMP Scan Watchdog", minutes=5)]
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW)
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertFalse(report["checks"]["PDMP Scan Watchdog"]["cadence_passed"])
+
+    def test_workflow_specific_watchdog_runs_are_used_when_provided(self):
+        unrelated = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        dedicated = [run("PDMP Scan Watchdog", minutes=m) for m in (5, 10, 15, 20, 25, 30, 35, 40)]
+        report = build_report(
+            {"updated": (NOW - dt.timedelta(minutes=60)).isoformat()},
+            unrelated,
+            NOW,
+            watchdog_runs=dedicated,
+        )
+        self.assertTrue(report["checks"]["PDMP Scan Watchdog"]["cadence_passed"])
+        self.assertEqual(report["checks"]["PDMP Scan Watchdog"]["scheduled_successes_last_60m"], 8)
+
+    def test_large_gap_between_scheduled_watchdog_runs_blocks_cadence(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        runs += [run("PDMP Scan Watchdog", minutes=m) for m in (5, 10, 15, 20, 25, 30, 35, 55)]
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW)
+        check = report["checks"]["PDMP Scan Watchdog"]
+        self.assertEqual(check["scheduled_successes_last_60m"], 8)
+        self.assertEqual(check["max_interval_gap_minutes"], 20.0)
+        self.assertFalse(check["cadence_passed"])
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+
+    def test_manual_watchdog_runs_do_not_count_as_cron_cadence(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        runs += [run("PDMP Scan Watchdog", minutes=m, event="workflow_dispatch")
+                 for m in (5, 10, 15, 20, 25, 30, 35, 40)]
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW)
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertEqual(report["checks"]["PDMP Scan Watchdog"]["scheduled_successes_last_60m"], 0)
+    def test_recent_manual_run_cannot_mask_stale_scheduled_heartbeat(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        runs += [run("PDMP Scan Watchdog", minutes=m) for m in (50, 55)]
+        runs += [run("PDMP Scan Watchdog", minutes=1, event="workflow_dispatch")]
+        report = build_report({"updated": NOW.isoformat()}, runs, NOW)
+        check = report["checks"]["PDMP Scan Watchdog"]
+        self.assertEqual(check["age_minutes"], 50.0)
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+
+    def test_latest_failed_scheduled_run_blocks_heartbeat(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        runs += [run("PDMP Scan Watchdog", minutes=m) for m in (5, 10, 15, 20, 25, 30, 35)]
+        runs += [run("PDMP Scan Watchdog", minutes=1, conclusion="failure")]
+        report = build_report({"updated": NOW.isoformat()}, runs, NOW)
+        check = report["checks"]["PDMP Scan Watchdog"]
+        self.assertEqual(check["conclusion"], "failure")
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+
+    def test_fresh_data_still_requires_weekday_watchdog_heartbeat(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        report = build_report({"updated": NOW.isoformat()}, runs, NOW)
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertTrue(report["checks"]["PDMP Scan Watchdog"]["required"])
+
+    def test_recent_successful_watchdog_passes_weekday_heartbeat_gate(self):
+        runs = [
+            run("PDMP Scan"),
+            run("Verify Published Pages Data Freshness"),
+            *[run("PDMP Scan Watchdog", minutes=minute) for minute in (5, 10, 15, 20, 25, 30, 35, 40)],
+        ]
+        report = build_report(
+            {"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW
+        )
+        self.assertNotIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertTrue(report["checks"]["PDMP Scan Watchdog"]["passed"])
+        self.assertEqual(report["checks"]["PDMP Scan Watchdog"]["scheduled_successes_last_60m"], 8)
+
+if __name__ == "__main__":
+    unittest.main()

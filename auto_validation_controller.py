@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Read-only TRINETRA master validation report; never changes production scores."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import urllib.request
+
+UTC = dt.timezone.utc
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+REQUIRED = {
+    "PDMP Scan": 45,
+    "Verify Published Pages Data Freshness": 45,
+}
+OBSERVED = {
+    "NSE CM Cash Bhavcopy EOD Archive": 36 * 60,
+    "NSE Index Option OI EOD Archive": 36 * 60,
+    "NSE Index Futures UDiFF EOD Archive": 36 * 60,
+    "OI Research Validation": 7 * 24 * 60,
+    "Stock Basket EOD Recovery": 36 * 60,
+}
+
+def parse_time(value: str) -> dt.datetime:
+    parsed = dt.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=UTC)
+    return parsed.astimezone(UTC)
+
+def age_minutes(value: str, now: dt.datetime) -> float:
+    return (now.astimezone(UTC) - parse_time(value)).total_seconds() / 60
+
+def latest_runs_by_name(runs: list[dict]) -> dict:
+    result = {}
+    for run in runs:
+        name = run.get("name")
+        if not name:
+            continue
+        stamp = run.get("created_at") or ""
+        if name not in result or stamp > (result[name].get("created_at") or ""):
+            result[name] = run
+    return result
+
+def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, cloudflare: dict | None = None, watchdog_runs: list[dict] | None = None) -> dict:
+    now = now or dt.datetime.now(UTC)
+    latest = latest_runs_by_name(runs)
+    updated = data.get("updated")
+    data_age = age_minutes(updated, now) if updated else None
+    checks = {}
+    blockers = []
+    for name, limit in REQUIRED.items():
+        run = latest.get(name)
+        age = age_minutes(run["created_at"], now) if run and run.get("created_at") else None
+        passed = bool(run and run.get("status") == "completed"
+                      and run.get("conclusion") == "success"
+                      and age is not None and 0 <= age <= limit)
+        checks[name] = {
+            "status": run.get("status") if run else "missing",
+            "conclusion": run.get("conclusion") if run else None,
+            "age_minutes": round(age, 1) if age is not None else None,
+            "max_age_minutes": limit,
+            "passed": passed,
+            "url": run.get("html_url") if run else None,
+        }
+        if not passed:
+            blockers.append(name)
+
+    for name, limit in OBSERVED.items():
+        run = latest.get(name)
+        age = age_minutes(run["created_at"], now) if run and run.get("created_at") else None
+        checks[name] = {
+            "status": run.get("status") if run else "missing",
+            "conclusion": run.get("conclusion") if run else None,
+            "age_minutes": round(age, 1) if age is not None else None,
+            "max_age_minutes": limit,
+            "within_window": bool(run and age is not None and 0 <= age <= limit),
+            "url": run.get("html_url") if run else None,
+        }
+
+    data_fresh = data_age is not None and 0 <= data_age <= 45
+    if not data_fresh:
+        blockers.append("data.json freshness")
+
+    # Verify the watchdog heartbeat every weekday, even while published
+    # data is fresh. This detects a silently inactive schedule before
+    # stale data makes a recovery necessary.
+    local_now = now.astimezone(IST)
+    weekday = local_now.weekday() < 5
+    in_market_watch_window = (
+        local_now.time().replace(tzinfo=None) >= dt.time(8, 30)
+        and local_now.time().replace(tzinfo=None) <= dt.time(16, 55)
+    )
+    watchdog_required = weekday
+    watchdog_limit = 15 if in_market_watch_window else 40
+    # Prefer the workflow-specific Actions endpoint. The repository-wide
+    # first 100 runs can be crowded out by frequent unrelated workflows.
+    watchdog_source_runs = watchdog_runs if watchdog_runs is not None else runs
+    # Heartbeat age/status must come from the latest cron-triggered run;
+    # a recent manual dispatch must never mask a stale or failed schedule.
+    scheduled_watchdog_history = [
+        item for item in watchdog_source_runs
+        if (watchdog_runs is not None or item.get("name") == "PDMP Scan Watchdog")
+        and item.get("event") == "schedule"
+        and item.get("created_at")
+        and parse_time(item["created_at"]) <= now.astimezone(UTC)
+    ]
+    watchdog_run = max(
+        scheduled_watchdog_history,
+        key=lambda item: item.get("created_at") or "",
+        default=None,
+    )
+    # One recent run does not prove the scheduled watchdog is recurring.
+    watchdog_window_minutes = 60
+    watchdog_min_runs = 8 if in_market_watch_window else 2
+    watchdog_cutoff = now.astimezone(UTC) - dt.timedelta(minutes=watchdog_window_minutes)
+    scheduled_watchdog_runs = [
+        item for item in watchdog_source_runs
+        if (watchdog_runs is not None or item.get("name") == "PDMP Scan Watchdog")
+        and item.get("event") == "schedule"
+        and item.get("created_at")
+        and watchdog_cutoff <= parse_time(item["created_at"]) <= now.astimezone(UTC)
+        and item.get("status") == "completed"
+        and item.get("conclusion") == "success"
+    ]
+    scheduled_watchdog_times = sorted(
+        parse_time(item["created_at"]) for item in scheduled_watchdog_runs
+    )
+    watchdog_interval_gaps = [
+        (right - left).total_seconds() / 60
+        for left, right in zip(scheduled_watchdog_times, scheduled_watchdog_times[1:])
+    ]
+    max_watchdog_interval_gap = max(watchdog_interval_gaps) if watchdog_interval_gaps else None
+    max_allowed_watchdog_gap = 10 if in_market_watch_window else 40
+    watchdog_cadence_passed = (
+        len(scheduled_watchdog_runs) >= watchdog_min_runs
+        and max_watchdog_interval_gap is not None
+        and max_watchdog_interval_gap <= max_allowed_watchdog_gap
+    )
+    watchdog_age = (
+        age_minutes(watchdog_run["created_at"], now)
+        if watchdog_run and watchdog_run.get("created_at") else None
+    )
+    watchdog_passed = (
+        not watchdog_required
+        or bool(
+            watchdog_run
+            and watchdog_run.get("status") == "completed"
+            and watchdog_run.get("conclusion") == "success"
+            and watchdog_age is not None
+            and 0 <= watchdog_age <= watchdog_limit
+            and watchdog_cadence_passed
+        )
+    )
+    checks["PDMP Scan Watchdog"] = {
+        "status": watchdog_run.get("status") if watchdog_run else "missing",
+        "conclusion": watchdog_run.get("conclusion") if watchdog_run else None,
+        "age_minutes": round(watchdog_age, 1) if watchdog_age is not None else None,
+        "max_age_minutes": watchdog_limit,
+        "scheduled_successes_last_60m": len(scheduled_watchdog_runs),
+        "minimum_scheduled_successes_last_60m": watchdog_min_runs,
+        "cadence_window_minutes": watchdog_window_minutes,
+        "max_interval_gap_minutes": round(max_watchdog_interval_gap, 1) if max_watchdog_interval_gap is not None else None,
+        "max_allowed_interval_gap_minutes": max_allowed_watchdog_gap,
+        "cadence_passed": watchdog_cadence_passed if watchdog_required else None,
+        "required": watchdog_required,
+        "passed": watchdog_passed,
+        "url": watchdog_run.get("html_url") if watchdog_run else None,
+    }
+    if watchdog_required and not watchdog_passed:
+        blockers.append("PDMP Scan Watchdog")
+
+    ready = not blockers
+    cloudflare = cloudflare or {"status": "NOT_CONFIGURED", "kv": "NOT_CHECKED", "blocks_score": False}
+    return {
+        "generated_at": now.astimezone(UTC).isoformat(),
+        "generated_at_ist": now.astimezone(IST).isoformat(),
+        "overall": "READY_FOR_REVIEW" if ready else "BLOCKED",
+        "pipeline_checks_passed": ready,
+        "score_update_allowed": False,
+        "production_score_changed": False,
+        "data_json": {
+            "updated": updated,
+            "age_minutes": round(data_age, 1) if data_age is not None else None,
+            "max_age_minutes": 45,
+            "fresh": data_fresh,
+        },
+        "checks": checks,
+        "cloudflare": cloudflare,
+        "blockers": blockers,
+        "policy": "Read-only audit only. READY_FOR_REVIEW means freshness gates passed; it is not permission to update scores. This controller never fabricates data, changes component weights, or writes production scores.",
+    }
+
+def github_get(url: str, token: str) -> dict:
+    request = urllib.request.Request(url, headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": "Bearer " + token,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "trinetra-auto-validation-controller",
+    })
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+def fetch_main_data(repo: str, token: str) -> dict:
+    """Read the current main-branch snapshot, never the PR checkout's stale copy."""
+    url = f"https://raw.githubusercontent.com/{repo}/main/data.json"
+    return github_get(url, token)
+
+def check_cloudflare_health(url: str | None) -> dict:
+    if not url:
+        return {"status": "NOT_CONFIGURED", "kv": "NOT_CHECKED", "blocks_score": False}
+    request = urllib.request.Request(url, headers={
+        "Accept": "application/json",
+        "Cache-Control": "no-cache",
+        "User-Agent": "trinetra-auto-validation-controller",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            if response.status != 200:
+                return {"status": "FAILED", "http_status": response.status, "kv": "UNKNOWN", "blocks_score": False}
+            payload = json.loads(response.read().decode("utf-8"))
+        worker_ok = payload.get("status") == "ok"
+        kv_ok = payload.get("kv") == "ok"
+        return {
+            "status": "HEALTHY" if worker_ok and kv_ok else "FAILED",
+            "http_status": 200,
+            "kv": "HEALTHY" if kv_ok else "FAILED_OR_UNVERIFIED",
+            "blocks_score": False,
+        }
+    except Exception as exc:
+        return {"status": "FAILED", "error": f"{type(exc).__name__}: {str(exc)[:160]}", "kv": "UNKNOWN", "blocks_score": False}
+
+def main() -> None:
+    repo = os.environ["GITHUB_REPOSITORY"]
+    token = os.environ["GH_TOKEN"]
+    # PR validation checks current production data, not the PR branch snapshot.
+    data = fetch_main_data(repo, token)
+    payload = github_get(f"https://api.github.com/repos/{repo}/actions/runs?branch=main&per_page=100", token)
+    # Query Watchdog runs independently so unrelated high-volume workflows
+    # cannot evict scheduled heartbeat records from the repository-wide page.
+    watchdog_payload = github_get(
+        f"https://api.github.com/repos/{repo}/actions/workflows/scan-watchdog.yml/runs?branch=main&per_page=100",
+        token,
+    )
+    cloudflare = check_cloudflare_health(os.environ.get("CLOUDFLARE_HEALTH_URL"))
+    report = build_report(
+        data,
+        payload.get("workflow_runs", []),
+        cloudflare=cloudflare,
+        watchdog_runs=watchdog_payload.get("workflow_runs", []),
+    )
+    with open("auto_validation_report.json", "w", encoding="utf-8") as handle:
+        json.dump(report, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if report["overall"] != "READY_FOR_REVIEW":
+        print("Validation is BLOCKED; existing published score is left untouched.")
+    else:
+        print("Freshness gates passed; score update remains disabled in this read-only controller.")
+
+if __name__ == "__main__":
+    main()

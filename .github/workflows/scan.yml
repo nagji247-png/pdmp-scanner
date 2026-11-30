@@ -5,6 +5,10 @@ on:
   # data.json के ऑटो-कमिट इस फ़िल्टर से ट्रिगर नहीं होंगे।
   pull_request:
     paths:
+      - "auto_validation_controller.py"
+      - "tests/test_auto_validation_controller.py"
+      - "tests/test_watchdog_schedule.py"
+      - ".github/workflows/auto-validation-master.yml"
       - "fetch_and_score.py"
       - "data_only_test_score.py"
       - "data_only_weight_validation.py"
@@ -111,6 +115,8 @@ jobs:
         run: |
           node --check signal-performance.js
           python -m py_compile nifty_chart_data.py fetch_and_score.py signal_performance.py provisional_component_scoring.py client_futures_promotion.py crowd_mood_intraday.py crowd_trap_detector.py backtest_participant_oi.py summarize_participant_oi_backtest.py stock_basket_freshness.py
+          python -m unittest discover -s tests -p 'test_auto_validation_controller.py' -v
+          python -m unittest discover -s tests -p 'test_watchdog_schedule.py' -v
           python -m unittest discover -s tests -p 'test_stock_basket_loader_freshness.py' -v
           python -m unittest discover -s tests -p 'test_market_activity_bulk_quotes.py' -v
           python -m unittest discover -s tests -p 'test_news_fetch_cache.py' -v
