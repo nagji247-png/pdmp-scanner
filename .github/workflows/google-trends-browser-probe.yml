@@ -1,15 +1,23 @@
 name: Google Trends Browser CSV Probe
 
 on:
+  # रोज़ 09:15 IST पर Google Trends वेबसाइट से वास्तविक CSV export की जाँच।
+  # Manual Run भी उपलब्ध रहे।
+  schedule:
+    - cron: "45 3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: google-trends-browser-probe
+  cancel-in-progress: false
+
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
