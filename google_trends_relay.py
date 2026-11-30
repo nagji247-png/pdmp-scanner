@@ -38,6 +38,13 @@ class GoogleTrendsRelayAdapter(HTTPAdapter):
         upstream_cookie = response.headers.get("x-upstream-set-cookie")
         if upstream_cookie:
             response.headers["Set-Cookie"] = upstream_cookie
+            raw_headers = getattr(getattr(response, "raw", None), "headers", None)
+            if raw_headers is not None:
+                add_header = getattr(raw_headers, "add", None)
+                if callable(add_header):
+                    add_header("Set-Cookie", upstream_cookie)
+                else:
+                    raw_headers["Set-Cookie"] = upstream_cookie
         upstream_location = response.headers.get("x-upstream-location")
         if upstream_location:
             response.headers["Location"] = upstream_location
