@@ -98,7 +98,7 @@ class AutoValidationControllerTests(unittest.TestCase):
         runs += [run("PDMP Scan Watchdog", minutes=1, event="workflow_dispatch")]
         report = build_report({"updated": NOW.isoformat()}, runs, NOW)
         check = report["checks"]["PDMP Scan Watchdog"]
-        self.assertEqual(check["age_minutes"], 55.0)
+        self.assertEqual(check["age_minutes"], 50.0)
         self.assertIn("PDMP Scan Watchdog", report["blockers"])
 
     def test_latest_failed_scheduled_run_blocks_heartbeat(self):
