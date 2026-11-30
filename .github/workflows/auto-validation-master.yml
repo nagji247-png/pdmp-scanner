@@ -1,6 +1,11 @@
 name: TRINETRA Auto Validation Master Controller
 
 on:
+  pull_request:
+    paths:
+      - "auto_validation_controller.py"
+      - "tests/test_auto_validation_controller.py"
+      - ".github/workflows/auto-validation-master.yml"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
