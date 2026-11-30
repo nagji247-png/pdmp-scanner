@@ -94,5 +94,24 @@ class BseCashArchiveTests(unittest.TestCase):
         self.assertEqual(session.get.call_count, 1)
 
 
+
+    def test_bse_archive_keeps_all_sessions_beyond_260(self):
+        from datetime import date, timedelta
+        from bse_cm_bhavcopy_archive import append_session
+        start = date(2020, 1, 1)
+        archive = {"records": [
+            {"date": (start + timedelta(days=i)).isoformat(), "sha256": f"legacy-{i}"}
+            for i in range(260)
+        ]}
+        rows = parse_bse_cm_csv(payload([
+            row(str(500000 + i), f"SYM{i}", f"IN{i:09d}0") for i in range(500)
+        ]), "2026-11-06")
+        self.assertTrue(append_session(
+            archive, "2026-11-06", "https://bse.test/bhavcopy.csv",
+            b"new bse bytes", rows, "2026-11-06T14:30:00Z"
+        ))
+        self.assertEqual(len(archive["records"]), 261)
+        self.assertEqual(archive["records"][0]["date"], "2020-01-01")
+
 if __name__ == "__main__":
     unittest.main()
