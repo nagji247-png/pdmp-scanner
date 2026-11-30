@@ -48,14 +48,14 @@ def result(status: str, reason: str, **extra):
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as summary:
             summary.write(
-                "## Google Trends Browser CSV Probe\\n\\n"
-                f"- Data availability: **{status.upper()}**\\n"
-                f"- Reason: {reason}\\n"
-                f"- Retrieved at (UTC): {payload['retrieved_at_utc']}\\n"
-                "- Dashboard data and production scores were not changed.\\n"
+                "## Google Trends Browser CSV Probe\n\n"
+                f"- Data availability: **{status.upper()}**\n"
+                f"- Reason: {reason}\n"
+                f"- Retrieved at (UTC): {payload['retrieved_at_utc']}\n"
+                "- Dashboard data and production scores were not changed.\n"
             )
     if status != "available":
-        safe_reason = str(reason).replace("\\r", " ").replace("\\n", " ")
+        safe_reason = str(reason).replace("\r", " ").replace("\n", " ")
         print(f"::warning title=Google Trends data unavailable::{safe_reason}")
 
     # Exit successfully when the diagnostic ran and recorded its result.
