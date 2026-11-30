@@ -157,6 +157,8 @@ jobs:
           fi
       - name: Run PDMP scan
         env:
+          GOOGLE_TRENDS_PROXY_URL: ${{ vars.GOOGLE_TRENDS_PROXY_URL }}
+          GOOGLE_TRENDS_PROXY_TOKEN: ${{ secrets.GOOGLE_TRENDS_PROXY_TOKEN }}
           # Manual dispatch, तय चार schedule स्लॉट और allowlisted Trends recovery पर ही Trends चलेगा।
           # सामान्य 30-मिनट schedule, scan-watchdog, PR और code push पर Trends कॉल नहीं होंगे।
           TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '45 3 * * *' || github.event.schedule == '30 5 * * *' || github.event.schedule == '30 7 * * *' || github.event.schedule == '30 13 * * *')) || (github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery' && contains(fromJSON('["0915","1100","1300","1900"]'), github.event.client_payload.trends_slot)) }}
