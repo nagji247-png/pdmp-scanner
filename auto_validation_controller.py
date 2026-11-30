@@ -92,6 +92,9 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     )
     watchdog_required = weekday
     watchdog_limit = 15 if in_market_watch_window else 40
+    # Prefer the workflow-specific Actions endpoint. The repository-wide
+    # first 100 runs can be crowded out by frequent unrelated workflows.
+    watchdog_source_runs = watchdog_runs if watchdog_runs is not None else runs
     watchdog_latest = latest_runs_by_name(watchdog_source_runs)
     watchdog_run = (
         watchdog_latest.get("PDMP Scan Watchdog")
@@ -106,9 +109,6 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     watchdog_window_minutes = 60
     watchdog_min_runs = 8 if in_market_watch_window else 2
     watchdog_cutoff = now.astimezone(UTC) - dt.timedelta(minutes=watchdog_window_minutes)
-    # Prefer the workflow-specific Actions endpoint. The repository-wide
-    # first 100 runs can be crowded out by frequent unrelated workflows.
-    watchdog_source_runs = watchdog_runs if watchdog_runs is not None else runs
     scheduled_watchdog_runs = [
         item for item in watchdog_source_runs
         if (watchdog_runs is not None or item.get("name") == "PDMP Scan Watchdog")
