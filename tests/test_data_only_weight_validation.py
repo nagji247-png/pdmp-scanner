@@ -59,16 +59,14 @@ def make_archive(days=66, component_names=None, bull_first=True):
 
 
 class DataOnlyWeightValidationTests(unittest.TestCase):
-    def test_compact_market_history_schema_contributes_prospective_samples(self):
+    def test_nse_slash_form_index_close_dates_count_as_next_session_outcomes(self):
         archive = make_archive(days=16)
         for record in archive["records"]:
-            for row in record["indices"].values():
-                components = row["component_breakdown"]["experimental_combined_components"]
-                row["comp"] = {
-                    ("eod_oi" if name == "eod_option_oi" else name): component
-                    for name, component in components.items()
-                }
-                del row["component_breakdown"]
+            for asset in ("NIFTY", "BANKNIFTY"):
+                close_as_of = record["indices"][asset]["close_as_of"]
+                record["indices"][asset]["close_as_of"] = date.fromisoformat(
+                    close_as_of
+                ).strftime("%d/%m/%Y")
 
         report = build_data_only_weight_validation(
             archive, archive["records"][-1]["date"]
