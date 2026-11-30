@@ -71,7 +71,7 @@ class CloudflareRelayTrendReq(pytrends_request.TrendReq):
 
     def GetGoogleCookie(self):
         response = self._relay_request(
-            "https://trends.google.com/trends/api/explore/?geo=" + self.hl[-2:],
+            "https://trends.google.com/trends/explore/?geo=" + self.hl[-2:],
             method="GET",
         )
         response.raise_for_status()
