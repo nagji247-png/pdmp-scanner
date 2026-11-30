@@ -4762,7 +4762,8 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     """Google Trends: anchor के साथ संतुलित bull/bear शब्दों की सापेक्ष रुचि।
     7-दिन डेटा अपर्याप्त हो तो caller 3-महीने के दैनिक डेटा पर fallback करता है।"""
     from pytrends.request import TrendReq
-
+    from google_trends_relay import install_google_trends_relay_transport
+    install_google_trends_relay_transport()
     py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
     py.build_payload(TQ_BASE_TERMS, timeframe=timeframe, geo="IN")
     base_df = py.interest_over_time()
@@ -4866,7 +4867,8 @@ def _trends_related_queries(timeframe="now 1-d"):
     निकालकर फिर seed percentages का औसत लिया जाता है; अलग scales को सीधे नहीं जोड़ते।
     """
     from pytrends.request import TrendReq
-
+    from google_trends_relay import install_google_trends_relay_transport
+    install_google_trends_relay_transport()
     # पाँच व्यापक भारतीय बाजार seed: Nifty, Sensex, Bank Nifty, Share Market, Stock Market.
     # एक ही payload/related-query pass; प्रत्येक seed से मिले वास्तविक queries को
     # तेजी/मंदी/सामान्य में वर्गीकृत किया जाता है। कोई काल्पनिक प्रतिशत नहीं।
@@ -5211,7 +5213,8 @@ def _summarize_asset_directional_trends(df, asset, spec):
 def fetch_asset_directional_trends_diagnostics():
     """One fresh, asset-scoped phrase batch per asset; scheduled slots only in production."""
     from pytrends.request import TrendReq
-
+    from google_trends_relay import install_google_trends_relay_transport
+    install_google_trends_relay_transport()
     output = {}
     try:
         py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
@@ -5408,7 +5411,8 @@ def fetch_crude_trends_shadow():
     and is never used by ordinary 30-minute scans.
     """
     from pytrends.request import TrendReq
-
+    from google_trends_relay import install_google_trends_relay_transport
+    install_google_trends_relay_transport()
     seed = "crude oil"
     source = "Google Trends related_queries · India"
     try:
@@ -5445,7 +5449,8 @@ def fetch_asset_trends_shadow(include_directional_diagnostics=False, include_cru
     stop and suppresses all subsequent related-query requests for this scan.
     """
     from pytrends.request import TrendReq
-
+    from google_trends_relay import install_google_trends_relay_transport
+    install_google_trends_relay_transport()
     seeds = {
         "NIFTY": "nifty",
         "SENSEX": "sensex",
