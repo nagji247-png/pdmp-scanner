@@ -21,7 +21,6 @@ import requests
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 ARCHIVE_PATH = Path("nse_index_option_oi.json")
 SYMBOLS = ("NIFTY", "BANKNIFTY")
-KEEP_SESSIONS = 260
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; PDMP-Research-Archive/1.0)",
     "Accept": "application/zip,application/octet-stream,*/*",
@@ -425,7 +424,8 @@ def append_archive(archive, trade_date, source_url, payload, symbols, fetched_at
         "stock_futures": stock_futures or {},
     })
     records.sort(key=lambda item: item["date"])
-    archive["records"] = records[-KEEP_SESSIONS:]
+    # Append-only history: retain every previously verified session.
+    archive["records"] = records
     archive["schema_version"] = 2
     archive["source"] = "NSE India official F&O UDiFF Common Bhavcopy Final"
     archive["symbols"] = list(SYMBOLS)

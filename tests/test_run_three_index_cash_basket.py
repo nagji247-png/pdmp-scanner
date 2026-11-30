@@ -137,5 +137,14 @@ class ThreeIndexDiagnosticArchiveTests(unittest.TestCase):
             self.assertTrue(load_json(path, {})["records"][0]["all_three_complete"])
 
 
+    def test_future_requested_date_compares_iso_string_to_date_safely(self):
+        from run_three_index_cash_basket import is_after_latest_completed_session
+        latest = dt.date(2026, 11, 27)
+        self.assertTrue(is_after_latest_completed_session("2026-11-30", latest))
+        self.assertFalse(is_after_latest_completed_session("2026-11-27", latest))
+        self.assertFalse(is_after_latest_completed_session("bad-date", latest))
+
+
+
 if __name__ == "__main__":
     unittest.main()

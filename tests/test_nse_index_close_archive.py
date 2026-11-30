@@ -159,5 +159,22 @@ class NSEIndexCloseArchiveTests(unittest.TestCase):
             self.assertFalse(Path(str(path) + ".tmp").exists())
 
 
+
+    def test_archive_keeps_all_sessions_beyond_260(self):
+        from datetime import date, timedelta
+        start = date(2020, 1, 1)
+        target = {"records": [
+            {"date": (start + timedelta(days=i)).isoformat(), "sha256": f"legacy-{i}"}
+            for i in range(260)
+        ]}
+        payload = self.csv_payload().encode()
+        indices = archive.parse_index_snapshot_csv(payload, "2026-11-16", min_rows=3)
+        self.assertTrue(archive.append_session(
+            target, "2026-11-16", "https://nsearchives.nseindia.com/test.csv",
+            payload, indices, "2026-11-16T14:30:00Z"
+        ))
+        self.assertEqual(len(target["records"]), 261)
+        self.assertEqual(target["records"][0]["date"], "2020-01-01")
+
 if __name__ == "__main__":
     unittest.main()

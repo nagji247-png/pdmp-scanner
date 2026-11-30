@@ -2,8 +2,9 @@
 """Incrementally archive official NSE daily index close snapshots.
 
 Each CSV contains the full index universe for one trading date. The archive
-backfills a bounded number of calendar days per run and retains 260 sessions.
-No retry loop; missing, stale or malformed source files fail closed.
+backfills a bounded number of calendar days per run and retains every verified
+session in append-only history. No retry loop; missing, stale or malformed
+source files fail closed.
 """
 from __future__ import annotations
 
@@ -24,7 +25,6 @@ ARCHIVE_PATH = Path("nse_index_close_archive.json")
 CALENDAR_PATH = Path("exchange_calendar.json")
 BASE_URL = "https://nsearchives.nseindia.com/content/indices/ind_close_all_{date}.csv"
 SOURCE = "NSE official Daily Snapshot (ind_close_all)"
-KEEP_SESSIONS = 260
 DEFAULT_BACKFILL_DAYS = 14
 MAX_BACKFILL_DAYS = 31
 HISTORY_DAYS = 365
@@ -167,7 +167,8 @@ def append_session(archive, day, source_url, payload, indices, captured_at=None)
         "score_eligible": False,
     })
     records.sort(key=lambda row: row["date"])
-    archive["records"] = records[-KEEP_SESSIONS:]
+    # Append-only history: retain every previously verified session.
+    archive["records"] = records
     return True
 
 
@@ -308,7 +309,7 @@ def main():
 
     if not args.date or changed:
         archive["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-        archive["retention_sessions"] = KEEP_SESSIONS
+        archive["retention_policy"] = "append_only"
         archive["backfill_target_start"] = (today - dt.timedelta(days=HISTORY_DAYS)).isoformat()
         write_archive(args.archive, archive)
 
@@ -322,7 +323,7 @@ def main():
         "unavailable": sum(row["status"] == "unavailable" for row in results),
         "backfill_cursor": archive.get("backfill_cursor"),
         "backfill_complete": bool(archive.get("backfill_complete")),
-        "retention_sessions": KEEP_SESSIONS,
+        "retention_policy": "append_only",
         "date_results": [
             {"date": row["date"], "status": row["status"], "detail": row.get("detail")}
             for row in results

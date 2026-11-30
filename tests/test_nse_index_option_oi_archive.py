@@ -40,7 +40,7 @@ class NSEIndexOptionOIArchiveTests(unittest.TestCase):
         ]
 
     def test_exact_symbol_date_expiry_and_both_sides_are_aggregated(self):
-        result = aggregate_udiff_rows(self.rows(), "2026-11-06")
+        result = aggregate_udiff_rows(NSEIndexOptionOIArchiveTests().rows(), "2026-11-06")
         self.assertEqual(result["NIFTY"]["contract_rows"], 2)
         self.assertEqual(result["NIFTY"]["by_expiry"]["2026-11-26"]["CE"]["open_interest"], 1000)
         self.assertEqual(result["NIFTY"]["by_expiry"]["2026-11-26"]["PE"]["change_in_oi"], -50)
@@ -239,7 +239,7 @@ class NSEIndexOptionOIArchiveTests(unittest.TestCase):
 
     def test_archive_append_is_idempotent_and_rejects_changed_file(self):
         archive = {"records": []}
-        symbols = aggregate_udiff_rows(self.rows(), "2026-11-06")
+        symbols = aggregate_udiff_rows(NSEIndexOptionOIArchiveTests().rows(), "2026-11-06")
         payload = b"official test zip bytes"
         self.assertTrue(append_archive(
             archive, "2026-11-06", "https://archives.nseindia.com/test.zip",
@@ -440,6 +440,22 @@ class ExistingNSEIndexOIComponentAggregationTests(unittest.TestCase):
             self.assertEqual(raised.exception.code, 1)
 
 
+
+
+    def test_archive_keeps_all_sessions_beyond_260(self):
+        from datetime import date, timedelta
+        start = date(2020, 1, 1)
+        archive = {"records": [
+            {"date": (start + timedelta(days=i)).isoformat(), "sha256": f"legacy-{i}"}
+            for i in range(260)
+        ]}
+        symbols = aggregate_udiff_rows(NSEIndexOptionOIArchiveTests().rows(), "2026-11-06")
+        self.assertTrue(append_archive(
+            archive, "2026-11-06", "https://archives.nseindia.com/test.zip",
+            b"new official bytes", symbols, "2026-11-06T14:00:00Z"
+        ))
+        self.assertEqual(len(archive["records"]), 261)
+        self.assertEqual(archive["records"][0]["date"], "2020-01-01")
 
 if __name__ == "__main__":
     unittest.main()

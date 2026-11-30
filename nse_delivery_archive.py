@@ -79,6 +79,18 @@ def build_archive_record(trade_date, payload, source_url):
             "source_url": source_url, "rows": rows, "symbol_count": len(rows),
             "research_only": True, "included_in_asset_final": False}
 
+def append_archive_record(archive, record):
+    """Upsert one dated delivery snapshot without trimming older sessions."""
+    records = archive.setdefault("records", [])
+    existing = next((row for row in records if row.get("date") == record["date"]), None)
+    if existing and existing.get("rows") == record["rows"]:
+        return False
+    if existing:
+        records.remove(existing)
+    records.append(record)
+    records.sort(key=lambda row: row["date"])
+    return True
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date")
@@ -96,13 +108,10 @@ def main():
     archive = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"schema_version": 1, "records": []}
     payload, url = fetch_delivery(day)
     record = build_archive_record(day, payload, url)
-    existing = next((x for x in archive["records"] if x.get("date") == record["date"]), None)
-    if existing and existing.get("rows") == record["rows"]:
+    changed = append_archive_record(archive, record)
+    if not changed:
         print(json.dumps({"date": record["date"], "status": "unchanged", "symbols": record["symbol_count"]}))
         return
-    if existing: archive["records"].remove(existing)
-    archive["records"].append(record)
-    archive["records"] = sorted(archive["records"], key=lambda x:x["date"])[-260:]
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(archive, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     tmp.replace(path)

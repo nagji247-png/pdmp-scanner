@@ -102,6 +102,15 @@ def latest_completed_session_date(now=None):
     return current.date()
 
 
+def is_after_latest_completed_session(requested_day, latest_completed):
+    """Compare an ISO YYYY-MM-DD request with the completed NSE session date."""
+    try:
+        requested = dt.date.fromisoformat(requested_day)
+    except (TypeError, ValueError):
+        return False
+    return isinstance(latest_completed, dt.date) and requested > latest_completed
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", help="One cash session date YYYY-MM-DD")
@@ -133,7 +142,7 @@ def main():
     if args.date:
         requested_day = dt.date.fromisoformat(args.date).isoformat()
         days = [] if (
-            requested_day > latest_completed
+            is_after_latest_completed_session(requested_day, latest_completed)
             or requested_day in completed_days
             or not is_exchange_session(requested_day, calendar)
         ) else [requested_day]

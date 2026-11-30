@@ -20,7 +20,6 @@ import requests
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 ARCHIVE_PATH = Path("nse_cm_bhavcopy_archive.json")
-KEEP_SESSIONS = 260
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; Trinetra-EOD-Research/1.0)",
     "Accept": "application/zip,application/octet-stream,*/*",
@@ -170,10 +169,11 @@ def append_session(archive, trade_date, source_url, payload, rows, fetched_at):
         "included_in_asset_final": False,
     })
     records.sort(key=lambda item: item["date"])
-    archive["records"] = records[-KEEP_SESSIONS:]
+    # Append-only history: retain every previously verified session.
+    archive["records"] = records
     archive["schema_version"] = 1
     archive["source"] = "NSE India official CM-UDiFF Common Bhavcopy Final"
-    archive["retention_sessions"] = KEEP_SESSIONS
+    archive["retention_policy"] = "append_only"
     archive["scope"] = "NSE EQ-series cash-market EOD OHLC, previous close, volume and ISIN"
     archive["research_only"] = True
     archive["included_in_asset_final"] = False
