@@ -14,7 +14,8 @@ def run(name, minutes=5, conclusion="success", status="completed", event="schedu
 
 class AutoValidationControllerTests(unittest.TestCase):
     def test_ready_requires_fresh_scan_pages_and_data(self):
-        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness"), run("PDMP Scan Watchdog")]
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        runs += [run("PDMP Scan Watchdog", minutes=m) for m in (5, 10, 15, 20, 25, 30, 35, 40)]
         report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat()}, runs, NOW)
         self.assertEqual(report["overall"], "READY_FOR_REVIEW")
         self.assertTrue(report["pipeline_checks_passed"])
