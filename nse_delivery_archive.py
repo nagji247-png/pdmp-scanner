@@ -102,7 +102,8 @@ def main():
         return
     if existing: archive["records"].remove(existing)
     archive["records"].append(record)
-    archive["records"] = sorted(archive["records"], key=lambda x:x["date"])[-260:]
+    # Keep the complete dated history; do not trim old trading sessions.
+    archive["records"] = sorted(archive["records"], key=lambda x:x["date"])
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(archive, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     tmp.replace(path)
