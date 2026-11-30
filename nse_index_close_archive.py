@@ -2,8 +2,9 @@
 """Incrementally archive official NSE daily index close snapshots.
 
 Each CSV contains the full index universe for one trading date. The archive
-backfills a bounded number of calendar days per run and retains 260 sessions.
-No retry loop; missing, stale or malformed source files fail closed.
+backfills a bounded number of calendar days per run and retains every verified
+session in append-only history. No retry loop; missing, stale or malformed
+source files fail closed.
 """
 from __future__ import annotations
 
