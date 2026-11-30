@@ -57,12 +57,13 @@ on:
   schedule:
     # सामान्य PDMP स्कैन हर 30 मिनट; Trends केवल अलग तय चार स्लॉट पर।
     - cron: "7,37 * * * *"
-    # अतिरिक्त dashboard refresh slots (IST): 10:00, 12:00, 14:00, 15:15.
+    # अतिरिक्त dashboard refresh slots (IST): 09:20, 11:30, 13:30, 15:20.
     # ये स्लॉट data.json / Market Activity refresh करते हैं; Google Trends नहीं चलाते।
-    - cron: "30 4 * * 1-5"
-    - cron: "30 6 * * 1-5"
-    - cron: "30 8 * * 1-5"
-    - cron: "45 9 * * 1-5"
+    # GitHub Actions cron UTC: IST minus 5 hours 30 minutes.
+    - cron: "50 3 * * 1-5"
+    - cron: "0 6 * * 1-5"
+    - cron: "0 8 * * 1-5"
+    - cron: "50 9 * * 1-5"
     # Google Trends के मौजूदा चार स्लॉट (IST): 09:15, 11:00, 13:00, 19:00।
   # Google Trends requests run only in the four scheduled slots.
     - cron: "45 3 * * *"
