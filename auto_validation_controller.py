@@ -200,6 +200,11 @@ def github_get(url: str, token: str) -> dict:
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.loads(response.read().decode("utf-8"))
 
+def fetch_main_data(repo: str, token: str) -> dict:
+    """Read the current main-branch snapshot, never the PR checkout's stale copy."""
+    url = f"https://raw.githubusercontent.com/{repo}/main/data.json"
+    return github_get(url, token)
+
 def check_cloudflare_health(url: str | None) -> dict:
     if not url:
         return {"status": "NOT_CONFIGURED", "kv": "NOT_CHECKED", "blocks_score": False}
@@ -227,8 +232,8 @@ def check_cloudflare_health(url: str | None) -> dict:
 def main() -> None:
     repo = os.environ["GITHUB_REPOSITORY"]
     token = os.environ["GH_TOKEN"]
-    with open("data.json", encoding="utf-8") as handle:
-        data = json.load(handle)
+    # PR validation checks current production data, not the PR branch snapshot.
+    data = fetch_main_data(repo, token)
     payload = github_get(f"https://api.github.com/repos/{repo}/actions/runs?branch=main&per_page=100", token)
     # Query Watchdog runs independently so unrelated high-volume workflows
     # cannot evict scheduled heartbeat records from the repository-wide page.
