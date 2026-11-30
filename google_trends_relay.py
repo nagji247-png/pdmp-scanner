@@ -51,6 +51,12 @@ class CloudflareRelayTrendReq(pytrends_request.TrendReq):
             timeout=self.timeout,
             allow_redirects=False,
         )
+        # Log only the upstream path and status; never log credentials or query terms.
+        print(
+            "GOOGLE_TRENDS_RELAY_HTTP "
+            f"method={method.upper()} path={urljoin(target, '/').split('://', 1)[-1].split('/', 1)[-1].split('?', 1)[0]} "
+            f"status={response.status_code}"
+        )
         # Worker deliberately preserves upstream status for accurate 429 detection.
         if response.status_code in (301, 302, 303, 307, 308):
             location = response.headers.get("x-upstream-location")
@@ -108,9 +114,11 @@ def build_trend_req(*args, **kwargs):
     if relay_url and relay_token:
         if not relay_url.startswith("https://"):
             raise ValueError("GOOGLE_TRENDS_PROXY_URL must use HTTPS")
+        print("GOOGLE_TRENDS_TRANSPORT=cloudflare_relay")
         return CloudflareRelayTrendReq(
             *args, relay_url=relay_url, relay_token=relay_token, **kwargs
         )
     # Resolve at call time so tests that inject pytrends.request.TrendReq remain isolated.
+    print("GOOGLE_TRENDS_TRANSPORT=direct_pytrends")
     request_module = importlib.import_module("pytrends.request")
     return request_module.TrendReq(*args, **kwargs)
