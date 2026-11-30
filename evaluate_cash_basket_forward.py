@@ -61,12 +61,36 @@ def _pearson(xs, ys):
     return round(sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / math.sqrt(vx * vy), 4)
 
 
-def evaluate_cash_basket(diagnostics, market_history, min_samples=60):
-    """Pair each complete breadth signal with the next captured close per index."""
+def _next_nse_session(signal_date, calendar):
+    """Return the next scheduled NSE cash session using the dated official calendar."""
+    try:
+        day = dt.date.fromisoformat(signal_date)
+        if day.year != int(calendar["calendar_year"]):
+            return None
+        holidays = {
+            str(item.get("date")) for item in calendar.get("holidays", [])
+            if isinstance(item, dict) and item.get("date")
+        }
+        special = calendar.get("special_sessions", {})
+        for offset in range(1, 15):
+            candidate = day + dt.timedelta(days=offset)
+            key = candidate.isoformat()
+            if key in special or (candidate.weekday() < 5 and key not in holidays):
+                return key
+    except (KeyError, TypeError, ValueError):
+        return None
+    return None
+
+
+def evaluate_cash_basket(diagnostics, market_history, min_samples=60, exchange_calendar=None):
+    """Pair each complete breadth signal only with the immediately next scheduled NSE session."""
     if min_samples < 2:
         raise ValueError("min_samples must be at least 2")
     diagnostic_rows = diagnostics.get("records", []) if isinstance(diagnostics, dict) else []
     history_rows = market_history.get("records", []) if isinstance(market_history, dict) else []
+    if exchange_calendar is None:
+        calendar_path = Path("exchange_calendar.json")
+        exchange_calendar = json.loads(calendar_path.read_text(encoding="utf-8")) if calendar_path.is_file() else {}
     history = sorted(
         (row for row in history_rows if isinstance(row, dict)),
         key=lambda row: str(row.get("date") or ""),
@@ -75,6 +99,7 @@ def evaluate_cash_basket(diagnostics, market_history, min_samples=60):
     output = {}
     for index_key in INDEX_KEYS:
         samples = []
+        missing_next_session_close = 0
         for diagnostic in diagnostic_rows:
             if not isinstance(diagnostic, dict):
                 continue
@@ -92,28 +117,33 @@ def evaluate_cash_basket(diagnostics, market_history, min_samples=60):
             signal_close = _dated_close(signal_row, index_key)
             if signal_close is None:
                 continue
-            future_row = next((row for row in history if str(row.get("date") or "") > signal_date
-                               and _dated_close(row, index_key) is not None), None)
-            if future_row is None:
+            expected_next_date = _next_nse_session(signal_date, exchange_calendar)
+            if expected_next_date is None:
                 continue
+            future_row = by_date.get(expected_next_date)
             future_close = _dated_close(future_row, index_key)
+            if future_close is None:
+                missing_next_session_close += 1
+                continue
             forward_return = (future_close / signal_close - 1.0) * 100.0
             if not math.isfinite(forward_return):
                 continue
             samples.append({
                 "signal_date": signal_date,
-                "next_captured_date": future_row["date"],
+                "next_session_date": expected_next_date,
+                "next_session_close_date": future_row["date"],
                 "breadth_score": round(breadth_score, 2),
-                "next_captured_return_pct": round(forward_return, 4),
+                "next_session_return_pct": round(forward_return, 4),
             })
         scores = [row["breadth_score"] for row in samples]
-        returns = [row["next_captured_return_pct"] for row in samples]
+        returns = [row["next_session_return_pct"] for row in samples]
         directional = [(s, r) for s, r in zip(scores, returns) if s != 0 and r != 0]
         continuation_hits = sum((s > 0) == (r > 0) for s, r in directional)
         contrarian_hits = len(directional) - continuation_hits
         n = len(samples)
         output[index_key] = {
             "sample_count": n,
+            "missing_next_session_close_count": missing_next_session_close,
             "minimum_samples_required": min_samples,
             "status": "ready_for_research_review" if n >= min_samples else "insufficient_sample",
             "pearson_correlation": _pearson(scores, returns),
@@ -133,7 +163,8 @@ def evaluate_cash_basket(diagnostics, market_history, min_samples=60):
         "research_only": True,
         "score_eligible": False,
         "production_mutation": False,
-        "note": "Next captured EOD close, not guaranteed to be the immediately following exchange session; review gaps before interpreting. Correlation and hit rates are descriptive, not proof of predictive power.",
+        "exchange_calendar_year": exchange_calendar.get("calendar_year"),
+        "note": "Only the immediately next scheduled NSE cash session is paired; if its dated close is missing the observation is excluded rather than skipping ahead. Correlation and hit rates are descriptive, not proof of predictive power.",
     }
 
 
@@ -142,11 +173,13 @@ def main():
     parser.add_argument("--diagnostics", default="index_cash_basket_diagnostics.json")
     parser.add_argument("--history", default="market_signal_history.json")
     parser.add_argument("--min-samples", type=int, default=60)
+    parser.add_argument("--calendar", default="exchange_calendar.json")
     parser.add_argument("--output", default="cash_basket_forward_evaluation.json")
     args = parser.parse_args()
     diagnostics = json.loads(Path(args.diagnostics).read_text(encoding="utf-8"))
     history = json.loads(Path(args.history).read_text(encoding="utf-8"))
-    result = evaluate_cash_basket(diagnostics, history, args.min_samples)
+    calendar = json.loads(Path(args.calendar).read_text(encoding="utf-8"))
+    result = evaluate_cash_basket(diagnostics, history, args.min_samples, calendar)
     target = Path(args.output)
     temporary = target.with_suffix(target.suffix + ".tmp")
     temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
