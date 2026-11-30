@@ -62,6 +62,46 @@ class GoogleTrendsRelayRequestTests(unittest.TestCase):
         self.assertIn("/trends/api/widgetdata/relatedqueries", str(log.call_args))
 
     @patch("google_trends_relay.requests.request")
+    def test_sorry_redirect_is_classified_and_not_forwarded_to_worker(self, request):
+        client = CloudflareRelayTrendReq.__new__(CloudflareRelayTrendReq)
+        client._relay_url = "https://relay.example.workers.dev"
+        client._relay_token = "private-token"
+        client.hl = "en-IN"
+        client.timeout = (10, 25)
+        original = SimpleNamespace(
+            status_code=302,
+            headers={"x-upstream-location": "https://www.google.com/sorry/index?continue=trends"},
+        )
+        request.return_value = original
+
+        with patch("builtins.print") as log:
+            result = client._relay_request("https://trends.google.com/trends/explore/")
+
+        self.assertIs(result, original)
+        request.assert_called_once()
+        self.assertIn("GOOGLE_TRENDS_BLOCKED reason=google_sorry_redirect", str(log.call_args))
+
+
+    @patch("google_trends_relay.requests.request")
+    def test_unapproved_redirect_host_is_not_forwarded_to_worker(self, request):
+        client = CloudflareRelayTrendReq.__new__(CloudflareRelayTrendReq)
+        client._relay_url = "https://relay.example.workers.dev"
+        client._relay_token = "private-token"
+        client.hl = "en-IN"
+        client.timeout = (10, 25)
+        original = SimpleNamespace(
+            status_code=302,
+            headers={"x-upstream-location": "https://example.com/redirect"},
+        )
+        request.return_value = original
+
+        result = client._relay_request("https://trends.google.com/trends/explore/")
+
+        self.assertIs(result, original)
+        request.assert_called_once()
+
+
+    @patch("google_trends_relay.requests.request")
     def test_relay_request_follows_google_redirect_through_worker(self, request):
         client = CloudflareRelayTrendReq.__new__(CloudflareRelayTrendReq)
         client._relay_url = "https://relay.example.workers.dev"
