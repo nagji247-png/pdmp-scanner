@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -39,7 +40,27 @@ def result(status: str, reason: str, **extra):
     }
     JSON_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(payload, ensure_ascii=False))
-    return 0 if status == "available" else 2
+
+    # This workflow is a diagnostic probe. A provider-side 403/429 or CAPTCHA
+    # is a completed diagnosis, not a broken GitHub Actions runner. Keep the
+    # unavailable state explicit in the job summary and warning annotation.
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as summary:
+            summary.write(
+                "## Google Trends Browser CSV Probe\n\n"
+                f"- Data availability: **{status.upper()}**\n"
+                f"- Reason: {reason}\n"
+                f"- Retrieved at (UTC): {payload['retrieved_at_utc']}\n"
+                "- Dashboard data and production scores were not changed.\n"
+            )
+    if status != "available":
+        safe_reason = str(reason).replace("\r", " ").replace("\n", " ")
+        print(f"::warning title=Google Trends data unavailable::{safe_reason}")
+
+    # Exit successfully when the diagnostic ran and recorded its result.
+    # The JSON artifact and summary remain the source of truth for availability.
+    return 0
 
 
 def parse_export(path: Path):
