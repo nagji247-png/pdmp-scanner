@@ -66,7 +66,7 @@ jobs:
           git commit -m "archive NSE index futures UDiFF EOD"
           git push origin HEAD:main
       - name: Generate exact-expiry prospective holdout report
-        if: github.event_name != 'pull_request'
+        # PRs safely produce VALIDATION_PENDING when no official archive is present.
         run: python index_futures_holdout_backtest.py --archive nse_index_futures_archive.json --calendar exchange_calendar.json --out index_futures_holdout_report.json
       - name: Upload research-only holdout report
         if: always() && github.event_name != 'pull_request' && hashFiles('index_futures_holdout_report.json') != ''
