@@ -33,7 +33,7 @@ jobs:
       - name: Checkout latest main snapshot
         uses: actions/checkout@v5
         with:
-          ref: main
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
