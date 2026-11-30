@@ -120,6 +120,23 @@ jobs:
           python -m unittest discover -s tests -p 'test_client_futures_forward_validation.py' -v
           python -m unittest discover -s tests -p 'test_client_futures_promotion.py' -v
           python -m unittest discover -s tests -p 'test_trends_slot_grace.py' -v
+      - name: Report Google Trends slot selection
+        if: github.event_name != 'pull_request'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '45 3 * * *' || github.event.schedule == '30 5 * * *' || github.event.schedule == '30 7 * * *' || github.event.schedule == '30 13 * * *')) || (github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery' && contains(fromJSON('["0915","1100","1300","1900"]'), github.event.client_payload.trends_slot)) }}
+          TRENDS_SLOT: ${{ (github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery' && contains(fromJSON('["0915","1100","1300","1900"]'), github.event.client_payload.trends_slot) && github.event.client_payload.trends_slot) || (github.event.schedule == '45 3 * * *' && '0915') || (github.event.schedule == '30 5 * * *' && '1100') || (github.event.schedule == '30 7 * * *' && '1300') || (github.event.schedule == '30 13 * * *' && '1900') || '' }}
+        run: |
+          echo "PDMP_EVENT=$EVENT_NAME"
+          echo "SCHEDULE_CRON=${SCHEDULE_CRON:-manual-or-dispatch}"
+          echo "TRENDS_SCAN=$TRENDS_SCAN"
+          echo "TRENDS_SLOT=${TRENDS_SLOT:-none}"
+          if [ "$TRENDS_SCAN" = "true" ]; then
+            echo "Google Trends requests are enabled for this run."
+          else
+            echo "Google Trends requests are intentionally skipped for this run."
+          fi
       - name: Run PDMP scan
         env:
           # Manual dispatch, तय चार schedule स्लॉट और allowlisted Trends recovery पर ही Trends चलेगा।
