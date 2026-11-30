@@ -141322,10 +141322,10 @@
     },
     {
       "date": "2026-11-30",
-      "captured_at_utc": "2026-11-30T14:59Z",
-      "captured_at_ist": "2026-11-30T20:29+05:30",
+      "captured_at_utc": "2026-11-30T15:19Z",
+      "captured_at_ist": "2026-11-30T20:50+05:30",
       "price_source_note": "Index close must be dated to this trading session",
-      "news_capture_time_utc": "2026-11-30T14:59Z",
+      "news_capture_time_utc": "2026-11-30T15:19Z",
       "trends": {
         "valid": false,
         "reason": "नई Google Trends reading उपलब्ध नहीं; अगला तय स्कैन आने पर जाँच होगी",
@@ -141366,91 +141366,91 @@
       },
       "market_news_context": {
         "ok": true,
-        "as_of": "2026-11-30T14:59Z",
+        "as_of": "2026-11-30T15:19Z",
         "items": [
           {
             "topic": "अमेरिकी Fed और ब्याज दर",
             "title": "Billionaire Bill Ackman Makes Bold Year-End Market Call",
             "source": "TradingView",
             "score": 0,
-            "age_hours": 1.1
+            "age_hours": 1.4
           },
           {
             "topic": "कच्चा तेल",
             "title": "Crude Oil Prices Face 20% Monthly Loss as Supply Concerns Grow",
             "source": "FXEmpire",
             "score": -1,
-            "age_hours": 1.3
+            "age_hours": 1.7
           },
           {
             "topic": "कच्चा तेल",
             "title": "Current price of oil as of Nov. 30, 2026",
             "source": "Fortune",
             "score": 0,
-            "age_hours": 1.7
+            "age_hours": 2.1
           },
           {
             "topic": "RBI नीति",
             "title": "India’s GDP grows 7.9% in September quarter as rate decision looms",
             "source": "PRESS Insider",
             "score": 0,
-            "age_hours": 2.1
+            "age_hours": 2.5
           },
           {
             "topic": "RBI नीति",
             "title": "Quote on RBI Monetary Policy Expectations by Mr. Ajitabh Bharti, Co-founder and Executive Director of CapitalXB",
             "source": "Investment Guru India",
             "score": 0,
-            "age_hours": 2.6
+            "age_hours": 3.0
           },
           {
             "topic": "RBI नीति",
             "title": "RBI December Monetary Policy: What the Real Estate Sector Expects from the Repo Rate Decision",
             "source": "The Realty Today",
             "score": 0,
-            "age_hours": 3.4
+            "age_hours": 3.8
           },
           {
             "topic": "RBI नीति",
             "title": "RBI Monetary Policy: Rate hike likely, economists divided between 25 and 50 bps",
             "source": "Fortune India",
             "score": 0,
-            "age_hours": 3.8
+            "age_hours": 4.1
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Stock Market Today Highlights, Nov 30: Sensex rallies 1,200 pts, Nifty up 1.3% led by IT stocks, Banks",
             "source": "BusinessLine",
             "score": 2,
-            "age_hours": 3.9
+            "age_hours": 4.2
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Stock Market Today: Sensex climbs 1,261 points; Nifty nears 26,000",
             "source": "Multibagg AI",
             "score": 1,
-            "age_hours": 4.0
-          },
-          {
-            "topic": "भारतीय बाज़ार",
-            "title": "Stock Market Today Highlights: BSE Sensex jumps over 1600 points; Nifty50 tops 25,950",
-            "source": "The Times of India",
-            "score": 1,
-            "age_hours": 4.1
+            "age_hours": 4.3
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Sensex Today Rallies 1,682 Points | Nifty Above 26,100 | 4 Reasons Why Indian Share Markets Are Rising",
             "source": "Equitymaster",
             "score": 2,
-            "age_hours": 4.1
+            "age_hours": 4.4
+          },
+          {
+            "topic": "भारतीय बाज़ार",
+            "title": "Stock Market Today Highlights: BSE Sensex jumps over 1600 points; Nifty50 tops 25,950",
+            "source": "The Times of India",
+            "score": 1,
+            "age_hours": 4.5
           },
           {
             "topic": "RBI नीति",
             "title": "Indian Rupee rebounds strongly, India's Q3 GDP growth remains unexpectedly stronger",
             "source": "FXStreet",
             "score": 1,
-            "age_hours": 4.2
+            "age_hours": 4.5
           }
         ]
       },
@@ -141483,52 +141483,52 @@
             },
             "components": {
               "news": {
-                "score": 0.09,
+                "score": 0.67,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-11-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-11-30T14:59Z",
+                "observed_at": "2026-11-30T15:19Z",
                 "newest_headline_published_at": "2026-11-30T13:14:42Z",
-                "oldest_headline_published_at": "2026-11-30T08:24:23Z",
+                "oldest_headline_published_at": "2026-11-30T09:17:10Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 7,
                 "publishers": [
-                  "Business Standard",
                   "HDFC Sky",
+                  "India Infoline",
                   "Investing.com",
                   "Kotak Neo",
                   "Reuters",
                   "Upstox"
                 ],
                 "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-                "newest_headline_age_h": 1.75,
+                "newest_headline_age_h": 2.08,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
             },
             "provisional_components": {
               "news": {
-                "score": 0.09,
+                "score": 0.67,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-11-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-11-30T14:59Z",
+                "observed_at": "2026-11-30T15:19Z",
                 "newest_headline_published_at": "2026-11-30T13:14:42Z",
-                "oldest_headline_published_at": "2026-11-30T08:24:23Z",
+                "oldest_headline_published_at": "2026-11-30T09:17:10Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 7,
                 "publishers": [
-                  "Business Standard",
                   "HDFC Sky",
+                  "India Infoline",
                   "Investing.com",
                   "Kotak Neo",
                   "Reuters",
                   "Upstox"
                 ],
                 "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-                "newest_headline_age_h": 1.75,
+                "newest_headline_age_h": 2.08,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               },
@@ -141560,7 +141560,7 @@
             },
             "provisional_final": {
               "status": "available",
-              "score": -0.14,
+              "score": 0.15,
               "included_components": [
                 "news",
                 "eod_oi"
@@ -147528,7 +147528,7 @@
             },
             "final": {
               "status": "available",
-              "score": 0.09,
+              "score": 0.67,
               "included_components": [
                 "news"
               ],
@@ -147539,9 +147539,9 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": 0.4,
-          "experimental_news_score": 0.1,
-          "experimental_score": 0.1,
+          "headline_score": 2.8,
+          "experimental_news_score": 0.7,
+          "experimental_score": 0.7,
           "experimental_score_mode": "shadow_news24h_dedup_only",
           "experimental_headline_count": 7,
           "experimental_excluded_old_or_unknown": 0,
@@ -147549,56 +147549,56 @@
           "headline_count": 8,
           "headlines": [
             {
-              "title": "Why mutual funds cut Nifty 50 allocation to a 21-Year low: 4 reasons and what it means for investors",
-              "source": "Upstox",
-              "score": 0,
-              "age_hours": 1.7
-            },
-            {
               "title": "Nifty Bulls Hedge Bets as India Rate Hike, AI Trade Revival Risks Loom",
               "source": "Bloomberg.com",
               "score": 0,
-              "age_hours": 1.9
+              "age_hours": 0.7
             },
             {
-              "title": "Institutional dissent at Nifty 50 firms falls sharply in April-September",
-              "source": "Business Standard",
-              "score": -1,
-              "age_hours": 2.2
+              "title": "Why mutual funds cut Nifty 50 allocation to a 21-Year low: 4 reasons and what it means for investors",
+              "source": "Upstox",
+              "score": 0,
+              "age_hours": 2.1
             },
             {
               "title": "Gift Nifty Signals Gap-Down Opening for Sensex, Nifty",
               "source": "HDFC Sky",
               "score": 0,
-              "age_hours": 2.9
+              "age_hours": 3.2
             },
             {
               "title": "India stocks roar back as foreign cash, earnings revive Nifty",
               "source": "Reuters",
               "score": 0,
-              "age_hours": 3.3
+              "age_hours": 3.6
             },
             {
               "title": "Sensex Soars 1,682 Points; Nifty Jumps to 26,150",
               "source": "HDFC Sky",
               "score": 1,
-              "age_hours": 3.5
+              "age_hours": 3.9
+            },
+            {
+              "title": "Closing Bell, 30 November 2026: Bulls Power Their Way Back as Sensex and Nifty Close on a High",
+              "source": "Kotak Neo",
+              "score": 0,
+              "age_hours": 4.6
             },
             {
               "title": "India stocks higher at close of trade; Nifty 50 up 2.12%",
               "source": "Investing.com",
               "score": 1,
-              "age_hours": 4.4
+              "age_hours": 4.8
             },
             {
-              "title": "NIFTY Option Chain: Live NSE Option Chain Data, OI & Price",
-              "source": "Kotak Neo",
-              "score": 0,
-              "age_hours": 6.6
+              "title": "Stock Market Today: Sensex Surges 1188 Points, Nifty Nears 26,000; Infosys and Adani Enterprises Lead Gains",
+              "source": "India Infoline",
+              "score": 3,
+              "age_hours": 6.0
             }
           ],
           "client_retail_adjustment": 0.16,
-          "published_score": 0.8,
+          "published_score": 5.6,
           "published_score_mode": "news_only"
         },
         "SENSEX": {
@@ -147634,7 +147634,7 @@
                 "source_date": "2026-11-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-11-30T14:59Z",
+                "observed_at": "2026-11-30T15:19Z",
                 "newest_headline_published_at": "2026-11-30T10:55:06Z",
                 "oldest_headline_published_at": "2026-11-30T04:13:55Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -147645,7 +147645,7 @@
                   "The Times of India"
                 ],
                 "query": "\"BSE Sensex\" OR Sensex index India",
-                "newest_headline_age_h": 4.07,
+                "newest_headline_age_h": 4.41,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -147657,7 +147657,7 @@
                 "source_date": "2026-11-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-11-30T14:59Z",
+                "observed_at": "2026-11-30T15:19Z",
                 "newest_headline_published_at": "2026-11-30T10:55:06Z",
                 "oldest_headline_published_at": "2026-11-30T04:13:55Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -147668,7 +147668,7 @@
                   "The Times of India"
                 ],
                 "query": "\"BSE Sensex\" OR Sensex index India",
-                "newest_headline_age_h": 4.07,
+                "newest_headline_age_h": 4.41,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -148666,7 +148666,7 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": 8.6,
+          "headline_score": 5.3,
           "experimental_news_score": 2.3,
           "experimental_score": 2.3,
           "experimental_score_mode": "shadow_news24h_dedup_only",
@@ -148679,49 +148679,49 @@
               "title": "Sensex Today Rallies 1,682 Points | Nifty Above 26,100 | 4 Reasons Why Indian Share Markets Are Rising",
               "source": "Equitymaster",
               "score": 2,
-              "age_hours": 4.1
+              "age_hours": 4.4
             },
             {
               "title": "Stock market today: BSE Sensex jumps over 1,300 points, Nifty50 tops 25,950; key reasons behind rally",
               "source": "The Times of India",
               "score": 3,
-              "age_hours": 6.6
+              "age_hours": 6.9
             },
             {
               "title": "Share Market News: Sensex Soars 1,000 Points: 5 Reasons Behind Stock Market Rally Today",
               "source": "NDTV",
               "score": 2,
-              "age_hours": 8.6
+              "age_hours": 9.0
             },
             {
               "title": "Today's Market: Sensex Today Rallies 700 Points | Nifty Above 25,800 | Realty Stocks Shine - Indian Stock Market News",
               "source": "Equitymaster",
               "score": 2,
-              "age_hours": 10.8
+              "age_hours": 11.1
             },
             {
-              "title": "Bulls take a breather! Sensex dives 1,500 pts intraday; a short-term blip?",
-              "source": "Business Standard",
+              "title": "NSE - National Stock Exchange of India Ltd: Live Share/Stock Market News & Updates, Quotes- Nseindia.com",
+              "source": "NSE",
               "score": 0,
-              "age_hours": 175.6
+              "age_hours": 79.3
             },
             {
-              "title": "Shriram Finance Replaces Trent in BSE Sensex: Check All Stock Additions and Exits Across BSE 100, Sensex 50 and Other Indices",
-              "source": "Kotak Neo",
-              "score": 0,
-              "age_hours": 247.0
+              "title": "‘Flash Crash’ Hits Sensex Index During Unpopular Closing Auction",
+              "source": "Bloomberg.com",
+              "score": -2,
+              "age_hours": 2288.3
             },
             {
-              "title": "Sensex rejig: Shriram Finance replaces Trent; Vedanta Aluminium, MCX enters BSE 100",
-              "source": "Upstox",
+              "title": "India's Nifty and Sensex diverge following launch of new auction mechanism",
+              "source": "Reuters",
               "score": 0,
-              "age_hours": 247.0
+              "age_hours": 2864.3
             },
             {
-              "title": "India deserves re-rating; Sensex may hit 95,000 by Dec 2027: Morgan Stanley",
-              "source": "Business Standard",
+              "title": "Invesco India BSE Sensex Index Fund Direct Growth",
+              "source": "Groww",
               "score": 0,
-              "age_hours": 343.0
+              "age_hours": 5299.5
             }
           ],
           "client_retail_adjustment": 0.16,
@@ -148756,50 +148756,50 @@
             },
             "components": {
               "news": {
-                "score": 3.0,
+                "score": 2.33,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-11-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-11-30T14:59Z",
-                "newest_headline_published_at": "2026-11-30T11:08:15Z",
-                "oldest_headline_published_at": "2026-11-30T07:36:50Z",
+                "observed_at": "2026-11-30T15:19Z",
+                "newest_headline_published_at": "2026-11-30T14:49:10Z",
+                "oldest_headline_published_at": "2026-11-30T06:14:07Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 7,
                 "publishers": [
                   "APAC Media",
+                  "Business Standard",
                   "Fortune India",
-                  "INDIA New England News",
                   "Kotak Neo",
                   "Upstox"
                 ],
                 "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-                "newest_headline_age_h": 3.85,
+                "newest_headline_age_h": 0.51,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
             },
             "provisional_components": {
               "news": {
-                "score": 3.0,
+                "score": 2.33,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-11-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-11-30T14:59Z",
-                "newest_headline_published_at": "2026-11-30T11:08:15Z",
-                "oldest_headline_published_at": "2026-11-30T07:36:50Z",
+                "observed_at": "2026-11-30T15:19Z",
+                "newest_headline_published_at": "2026-11-30T14:49:10Z",
+                "oldest_headline_published_at": "2026-11-30T06:14:07Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 7,
                 "publishers": [
                   "APAC Media",
+                  "Business Standard",
                   "Fortune India",
-                  "INDIA New England News",
                   "Kotak Neo",
                   "Upstox"
                 ],
                 "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-                "newest_headline_age_h": 3.85,
+                "newest_headline_age_h": 0.51,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               },
@@ -148831,7 +148831,7 @@
             },
             "provisional_final": {
               "status": "available",
-              "score": 1.3,
+              "score": 0.96,
               "included_components": [
                 "news",
                 "eod_oi"
@@ -154530,7 +154530,7 @@
             },
             "final": {
               "status": "available",
-              "score": 3.0,
+              "score": 2.33,
               "included_components": [
                 "news"
               ],
@@ -154541,9 +154541,9 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": 12.4,
-          "experimental_news_score": 3.0,
-          "experimental_score": 3.0,
+          "headline_score": 8.5,
+          "experimental_news_score": 2.3,
+          "experimental_score": 2.3,
           "experimental_score_mode": "shadow_news24h_dedup_only",
           "experimental_headline_count": 7,
           "experimental_excluded_old_or_unknown": 0,
@@ -154551,52 +154551,52 @@
           "headline_count": 8,
           "headlines": [
             {
+              "title": "NIFTY Realty leads sectoral gains in November 2026; Bank rallies 18.5%, Capital Market index follows",
+              "source": "Upstox",
+              "score": 3,
+              "age_hours": 0.5
+            },
+            {
               "title": "Nifty Bulls Hedge Bets as India Rate Hike, AI Trade Revival Risks Loom",
               "source": "Bloomberg.com",
               "score": 0,
-              "age_hours": 1.9
+              "age_hours": 0.7
             },
             {
               "title": "Top gainers and losers, Nov 30: ICICI Bank rallies 6%, Eternal, NTPC jump 5%, Tata Consumer Products falls 4%; check list",
               "source": "Upstox",
               "score": 3,
-              "age_hours": 3.9
+              "age_hours": 4.2
             },
             {
               "title": "Nifty posts best November in 21 years; Sensex logs strongest monthly gain since April 2020",
               "source": "Fortune India",
               "score": 1,
-              "age_hours": 4.3
+              "age_hours": 4.6
             },
             {
               "title": "Stock Market Today: Sensex Jumps 1,682 Points, Nifty Surges Above 26,150; Banking, IT Stocks Lead Rally",
               "source": "APAC Media",
               "score": 5,
-              "age_hours": 4.4
+              "age_hours": 4.7
             },
             {
               "title": "SBI, Kotak Mahindra Bank: NIFTY Bank, PSU Bank jump 2% on PSB profit update; what investors should know",
               "source": "Upstox",
               "score": 2,
-              "age_hours": 5.4
+              "age_hours": 5.8
             },
             {
               "title": "Bank Shares Rebound Up to 3% as Bank Nifty Reclaims 64,000; 3 Factors Behind Monday’s Rally",
               "source": "Kotak Neo",
               "score": 3,
-              "age_hours": 7.0
+              "age_hours": 7.3
             },
             {
-              "title": "Indian Stocks Rally as Sensex Jumps 773 Points, Nifty Closes Above 25,250",
-              "source": "INDIA New England News",
-              "score": 3,
-              "age_hours": 7.2
-            },
-            {
-              "title": "NIFTY50 jumps 12% in November, best monthly gain in six years; what makes this rally special?",
-              "source": "Upstox",
-              "score": 4,
-              "age_hours": 7.4
+              "title": "Gold, ICICI Bank, India exposure: Chris Wood's market playbook",
+              "source": "Business Standard",
+              "score": 0,
+              "age_hours": 9.1
             }
           ],
           "client_retail_adjustment": 0.16,
@@ -154606,13 +154606,13 @@
       },
       "other_assets": {
         "GOLD": {
-          "close": 128340.06,
+          "close": 127879.65,
           "close_as_of": "2026-11-30",
           "close_valid": true,
           "price_source": "MCX live quote × 3% GST",
-          "day_change_pct": -0.48,
-          "headline_score": -0.7,
-          "published_score": -0.7,
+          "day_change_pct": -0.83,
+          "headline_score": -1.0,
+          "published_score": -1.0,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -154639,23 +154639,23 @@
                 "source_date": "2026-11-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-11-30T14:59Z",
-                "newest_headline_published_at": "2026-11-30T13:21:41Z",
+                "observed_at": "2026-11-30T15:19Z",
+                "newest_headline_published_at": "2026-11-30T14:44:42Z",
                 "oldest_headline_published_at": "2026-11-30T06:12:33Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 8,
                 "publishers": [
                   "APAC Media",
                   "BusinessLine",
+                  "FXEmpire",
                   "India Infoline",
                   "Kotak Neo",
                   "Livemint",
                   "The Times of India",
-                  "Upstox",
                   "www.tmgm.com"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 1.63,
+                "newest_headline_age_h": 0.58,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -154667,23 +154667,23 @@
                 "source_date": "2026-11-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-11-30T14:59Z",
-                "newest_headline_published_at": "2026-11-30T13:21:41Z",
+                "observed_at": "2026-11-30T15:19Z",
+                "newest_headline_published_at": "2026-11-30T14:44:42Z",
                 "oldest_headline_published_at": "2026-11-30T06:12:33Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 8,
                 "publishers": [
                   "APAC Media",
                   "BusinessLine",
+                  "FXEmpire",
                   "India Infoline",
                   "Kotak Neo",
                   "Livemint",
                   "The Times of India",
-                  "Upstox",
                   "www.tmgm.com"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 1.63,
+                "newest_headline_age_h": 0.58,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -154910,10 +154910,10 @@
           "headline_count": 8,
           "headlines": [
             {
-              "title": "Gold price tracker, Nov 30: MCX gold and silver prices decline; all you need to know",
-              "source": "Upstox",
+              "title": "Gold Price Forecast: Why I Remain Bearish as Fed Hike Bets Rise",
+              "source": "FXEmpire",
               "score": -1,
-              "age_hours": 1.6
+              "age_hours": 0.6
             },
             {
               "title": "Gold Rate Today, Nov 30: Precious Metal Near ₹1.28 Lakh",
@@ -154925,48 +154925,48 @@
               "title": "Gold, Silver Rate Today Live Updates: Gold poised for third monthly decline as focus shifts to US jobs data",
               "source": "The Times of India",
               "score": -1,
-              "age_hours": 2.1
+              "age_hours": 2.4
             },
             {
               "title": "Gold Rate Today in India, 30 Nov 2026 - Live 18K, 22K & 24K Gold Prices",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 5.0
+              "age_hours": 5.3
             },
             {
               "title": "Gold Rate Today November 30: Check latest Gold prices in Coimbatore, Nagpur, Visakhapatnam, Surat, Jaipur, Lucknow, Chandigarh & Other Cities",
               "source": "BusinessLine",
               "score": 0,
-              "age_hours": 7.0
+              "age_hours": 7.3
             },
             {
               "title": "Gold prices to recover 30% YoY to around ₹425,891 per 28 grams by Q4 2027, says JPMorgan strategist — Here's why",
               "source": "Livemint",
               "score": 0,
-              "age_hours": 8.1
+              "age_hours": 8.4
             },
             {
               "title": "Gold Price Today: Gold rises to ₹1.27 Lakh, Silver 1.39%",
               "source": "India Infoline",
               "score": 1,
-              "age_hours": 8.5
+              "age_hours": 8.9
             },
             {
               "title": "India Gold price today: FXStreet data shows Gold prices rising",
               "source": "www.tmgm.com",
               "score": 0,
-              "age_hours": 8.8
+              "age_hours": 9.1
             }
           ]
         },
         "SILVER": {
-          "close": 158317.18,
+          "close": 157805.27,
           "close_as_of": "2026-11-30",
           "close_valid": true,
           "price_source": "MCX live quote + 3% GST Estimate",
-          "day_change_pct": -1.95,
-          "headline_score": 0.0,
-          "published_score": 0.0,
+          "day_change_pct": -2.26,
+          "headline_score": 0.8,
+          "published_score": 0.8,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -154988,59 +154988,61 @@
             },
             "components": {
               "news": {
-                "score": 0.0,
+                "score": 0.23,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-11-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-11-30T14:59Z",
-                "newest_headline_published_at": "2026-11-30T13:21:41Z",
-                "oldest_headline_published_at": "2026-11-30T03:52:35Z",
+                "observed_at": "2026-11-30T15:19Z",
+                "newest_headline_published_at": "2026-11-30T13:58:50Z",
+                "oldest_headline_published_at": "2026-11-30T06:32:56Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 8,
                 "publishers": [
-                  "CNBC TV18",
-                  "HDFC Sky",
-                  "India Infoline",
+                  "Analytics Insight",
+                  "FXEmpire",
+                  "FXStreet",
                   "Kotak Neo",
-                  "Livemint",
-                  "Upstox"
+                  "The Times of India",
+                  "TradingView",
+                  "www.tmgm.com"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 1.63,
+                "newest_headline_age_h": 1.35,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
             },
             "provisional_components": {
               "news": {
-                "score": 0.0,
+                "score": 0.23,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-11-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-11-30T14:59Z",
-                "newest_headline_published_at": "2026-11-30T13:21:41Z",
-                "oldest_headline_published_at": "2026-11-30T03:52:35Z",
+                "observed_at": "2026-11-30T15:19Z",
+                "newest_headline_published_at": "2026-11-30T13:58:50Z",
+                "oldest_headline_published_at": "2026-11-30T06:32:56Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 8,
                 "publishers": [
-                  "CNBC TV18",
-                  "HDFC Sky",
-                  "India Infoline",
+                  "Analytics Insight",
+                  "FXEmpire",
+                  "FXStreet",
                   "Kotak Neo",
-                  "Livemint",
-                  "Upstox"
+                  "The Times of India",
+                  "TradingView",
+                  "www.tmgm.com"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 1.63,
+                "newest_headline_age_h": 1.35,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
             },
             "provisional_final": {
               "status": "available",
-              "score": 0.0,
+              "score": 0.23,
               "included_components": [
                 "news"
               ],
@@ -155239,7 +155241,7 @@
             "client_market_context": null,
             "final": {
               "status": "available",
-              "score": 0.0,
+              "score": 0.23,
               "included_components": [
                 "news"
               ],
@@ -155260,52 +155262,52 @@
           "headline_count": 8,
           "headlines": [
             {
-              "title": "Gold price tracker, Nov 30: MCX gold and silver prices decline; all you need to know",
-              "source": "Upstox",
-              "score": -1,
-              "age_hours": 1.6
-            },
-            {
-              "title": "Silver Rate Today in Kolkata, 30 Nov 2026 - Live Silver Prices Per 10gm & kg",
-              "source": "Kotak Neo",
-              "score": 0,
-              "age_hours": 4.8
-            },
-            {
               "title": "Silver Rate Today in Uttar Pradesh (30 Nov 2026)",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 7.1
+              "age_hours": 1.4
             },
             {
-              "title": "Gold vs silver: Which metal investors should prefer amid renewed price volatility",
-              "source": "CNBC TV18",
-              "score": 0,
-              "age_hours": 7.8
+              "title": "Gold, Silver Rate Today Live Updates: Gold poised for third monthly decline as focus shifts to US jobs data",
+              "source": "The Times of India",
+              "score": -1,
+              "age_hours": 2.4
             },
             {
-              "title": "Gold Price Today: Gold rises to ₹1.27 Lakh, Silver 1.39%",
-              "source": "India Infoline",
-              "score": 1,
-              "age_hours": 8.5
-            },
-            {
-              "title": "Silver Prices Today, November 30, 2026: Rate Rises Rs 50 to Rs 1,750 per 10 gm on Monday; Senco Gold Slips 1.30%",
-              "source": "HDFC Sky",
-              "score": 0,
-              "age_hours": 9.2
-            },
-            {
-              "title": "Silver Price Forecast 2026: Predictions & Target Rates for India",
+              "title": "Silver Rate Today 30 Nov 2026 - Live Silver Prices Per 10gm & kg",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 9.7
+              "age_hours": 2.6
             },
             {
-              "title": "Gold, silver prices today, 30 November: Check retail rates of 24K, 22K gold, 999 silver in Delhi, Mumbai and Kolkata",
-              "source": "Livemint",
+              "title": "Silver price today: rises on November 30",
+              "source": "FXStreet",
+              "score": 1,
+              "age_hours": 5.8
+            },
+            {
+              "title": "Silver Price Forecast: Rejection at $45.00 sends XAG/USD lower from one-week high",
+              "source": "www.tmgm.com",
+              "score": -1,
+              "age_hours": 5.9
+            },
+            {
+              "title": "News by CNBC TV18 on TradingView, 2026-11-30 — cnbctv:ffe1d207a094b:0",
+              "source": "TradingView",
               "score": 0,
-              "age_hours": 11.1
+              "age_hours": 8.1
+            },
+            {
+              "title": "Gold (XAUUSD) & Silver Price Forecast: China Keeps Buying, Can Gold Clear $3,697?",
+              "source": "FXEmpire",
+              "score": 1,
+              "age_hours": 8.7
+            },
+            {
+              "title": "Silver Rate Today: MCX Prices Surge, Check City-Wise Rates as November Ends",
+              "source": "Analytics Insight",
+              "score": 2,
+              "age_hours": 8.8
             }
           ]
         }
@@ -155449,5 +155451,5 @@
       }
     }
   ],
-  "updated_at": "2026-11-30T14:59Z"
+  "updated_at": "2026-11-30T15:19Z"
 }
