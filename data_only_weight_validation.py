@@ -81,6 +81,20 @@ def _asset_row(record, asset):
     return (record.get("indices") or {}).get(asset)
 
 
+def _close_day(value):
+    """Parse index close dates from both ISO and NSE-style DD/MM/YYYY fields."""
+    day = _iso_day(value)
+    if day is not None:
+        return day
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.strptime(value, "%d/%m/%Y").date()
+    except ValueError:
+        return None
+    return parsed if parsed.strftime("%d/%m/%Y") == value else None
+
+
 def _next_session_returns(records, calendar):
     closes = {asset: [] for asset in INDEX_ASSETS}
     for record in records:
@@ -92,7 +106,7 @@ def _next_session_returns(records, calendar):
             if not isinstance(row, dict):
                 continue
             close = _number(row.get("close"))
-            close_day = _iso_day(row.get("close_as_of"))
+            close_day = _close_day(row.get("close_as_of"))
             if (row.get("close_valid") is True and close is not None and close > 0
                     and close_day == market_day):
                 closes[asset].append((market_day, close))
@@ -128,31 +142,14 @@ def _component_sample(record, component_name):
     scores = []
     sources = []
     source_days = []
-    # market_signal_history.json stores compact historical rows under
-    # indices[asset]["comp"], while current data.json snapshots use the
-    # expanded component_breakdown.experimental_combined_components shape.
-    # Read both schemas so prospective validation can use committed history.
-    component_key = {
-        "eod_option_oi": "eod_oi",
-    }.get(component_name, component_name)
     for asset in INDEX_ASSETS:
         row = _asset_row(record, asset)
-        if not isinstance(row, dict):
-            continue
-        breakdown = row.get("component_breakdown")
-        if not isinstance(breakdown, dict):
-            breakdown = row.get("comp")
-        if not isinstance(breakdown, dict):
-            continue
-        components = breakdown.get("experimental_combined_components")
-        if not isinstance(components, dict):
-            components = breakdown.get("components")
-        if not isinstance(components, dict):
-            # Compact archive records store component rows directly in "comp".
-            components = breakdown
-        component = components.get(component_name)
-        if not isinstance(component, dict):
-            component = components.get(component_key)
+        breakdown = row.get("component_breakdown") if isinstance(row, dict) else None
+        components = (
+            breakdown.get("experimental_combined_components")
+            if isinstance(breakdown, dict) else None
+        )
+        component = components.get(component_name) if isinstance(components, dict) else None
         if not isinstance(component, dict):
             continue
         score = _number(component.get("score"))
@@ -175,6 +172,7 @@ def _component_sample(record, component_name):
         "source_count": len(set(sources)),
         "source_date": max(source_days).isoformat(),
     }
+
 
 def _evaluate_component(records, next_returns, component_name):
     samples = []
