@@ -62,6 +62,30 @@ class CloudflareRelayTrendReq(pytrends_request.TrendReq):
             location = response.headers.get("x-upstream-location")
             if location:
                 redirected = urljoin(target, location)
+                redirect_parts = urlsplit(redirected)
+                if (
+                    redirect_parts.hostname == "www.google.com"
+                    and redirect_parts.path.startswith("/sorry")
+                ):
+                    print(
+                        "GOOGLE_TRENDS_BLOCKED reason=google_sorry_redirect "
+                        f"status={response.status_code}"
+                    )
+                    return response
+                # Keep the Worker allowlist narrow. Do not forward CAPTCHA,
+                # unrelated-host, or otherwise unapproved redirects.
+                if (
+                    redirect_parts.scheme != "https"
+                    or redirect_parts.hostname != "trends.google.com"
+                    or redirect_parts.port
+                    or redirect_parts.username
+                    or redirect_parts.password
+                ):
+                    print(
+                        "GOOGLE_TRENDS_REDIRECT_REJECTED "
+                        f"host={redirect_parts.hostname or 'unknown'}"
+                    )
+                    return response
                 response = requests.request(
                     "GET" if response.status_code == 303 else method.upper(),
                     self._relay_url + "/proxy",
