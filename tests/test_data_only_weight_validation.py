@@ -45,6 +45,18 @@ def make_archive(days=66, component_names=None, bull_first=True):
                 "close_valid": True,
                 "component_breakdown": {
                     "experimental_combined_components": breakdown_components,
+                    "stock_basket_diagnostic": {
+                        "status": "complete_diagnostic",
+                        "source_date": market_day.isoformat(),
+                        "expected": 3,
+                        "matched": 3,
+                        "coverage_pct": 100.0,
+                        "constituents": [
+                            {"symbol": f"{asset}-A", "change_pct": 1.0 * direction},
+                            {"symbol": f"{asset}-B", "change_pct": 1.2 * direction},
+                            {"symbol": f"{asset}-C", "change_pct": 0.8 * direction},
+                        ],
+                    },
                 },
             }
         records.append({
@@ -110,6 +122,36 @@ class DataOnlyWeightValidationTests(unittest.TestCase):
             self.assertGreaterEqual(report["weights"][name], 1.0)
             self.assertLessEqual(report["weights"][name], 1.5)
 
+    def test_stock_basket_uses_next_session_constituent_returns_not_index_closes(self):
+        archive = make_archive(days=66)
+        for record in archive["records"]:
+            for asset in ("NIFTY", "SENSEX", "BANKNIFTY"):
+                diagnostic = record["indices"][asset]["component_breakdown"]["stock_basket_diagnostic"]
+                for constituent in diagnostic["constituents"]:
+                    constituent["change_pct"] *= -1
+
+        report = build_data_only_weight_validation(
+            archive, archive["records"][-1]["date"]
+        )
+        basket = report["components"]["stock_basket"]
+        index_component = report["components"]["eod_option_oi"]
+        self.assertEqual(basket["sample_sessions"], 65)
+        self.assertEqual(basket["hits"], 0)
+        self.assertEqual(basket["status"], "VALIDATION_PENDING")
+        self.assertEqual(index_component["hits"], 65)
+        self.assertEqual(index_component["status"], "VALIDATED")
+
+    def test_stock_basket_missing_next_session_constituent_data_is_not_counted(self):
+        archive = make_archive(days=66)
+        for asset in ("NIFTY", "SENSEX", "BANKNIFTY"):
+            for record in archive["records"][1:]:
+                record["indices"][asset]["component_breakdown"]["stock_basket_diagnostic"] = None
+        report = build_data_only_weight_validation(
+            archive, archive["records"][-1]["date"]
+        )
+        self.assertEqual(report["components"]["stock_basket"]["sample_sessions"], 0)
+        self.assertEqual(report["components"]["stock_basket"]["status"], "VALIDATION_PENDING")
+
     def test_research_weights_change_progressively_before_60_session_validation(self):
         archive = make_archive(days=16)
         report = build_data_only_weight_validation(
@@ -134,6 +176,7 @@ class DataOnlyWeightValidationTests(unittest.TestCase):
             for row in record["indices"].values():
                 row["close_valid"] = False
                 row["close"] = None
+                row["component_breakdown"]["stock_basket_diagnostic"] = None
         report = build_data_only_weight_validation(
             archive, archive["records"][-1]["date"]
         )
