@@ -8,7 +8,7 @@ Readiness requires:
 - A successful Verify Published Pages Data Freshness run no older than 45 minutes.
 - Repository `data.json` updated within 45 minutes.
 
-A BLOCKED report does not modify or replace the last published production score. Experimental research workflows are monitored separately and do not automatically promote experimental components.
+A BLOCKED report does not modify or replace the last published production score. Even READY_FOR_REVIEW is only a freshness-gate result; this read-only controller always sets `score_update_allowed` to false. The existing production scoring and publication pipeline remains separate and unchanged. Experimental research workflows are monitored separately and do not automatically promote experimental components.
 
 ## Cloudflare Worker health check
 The repository does not contain the Worker source or its deployment configuration. Do not add account tokens or KV credentials to source files.
