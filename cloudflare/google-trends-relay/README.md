@@ -1,38 +1,18 @@
 # Google Trends Cloudflare relay
 
-This is an optional, authenticated edge relay for the existing real Google Trends
-requests. It is **not** a data provider and cannot guarantee that Google will
-accept requests from Cloudflare. The scanner must continue to validate Google
-source timestamps and show unavailable when Google returns 429 or unusable data.
+Dedicated optional relay for real Google Trends requests. Keep `trinetra-drawing-api` unchanged.
 
 ## Deploy
+1. Open the dedicated `trinetra-google-trends` Worker.
+2. Replace its code with `worker.js`, then Save and Deploy.
+3. Under Settings → Variables and Secrets, add secret `GOOGLE_TRENDS_PROXY_TOKEN`.
+4. Store the same token in GitHub Actions repository secrets under that name.
+5. Store the Worker origin in repository variable `GOOGLE_TRENDS_PROXY_URL`.
 
-1. In Cloudflare, create or open the Worker intended for TRINETRA.
-2. Replace its Hello World source with `worker.js` from this folder.
-3. Add a Worker secret named `GOOGLE_TRENDS_PROXY_TOKEN` with a long random value.
-4. Deploy and verify `https://<worker-host>/health` returns
-   `{"ok":true,"service":"trinetra-google-trends-relay"}`.
-5. Keep the token private. It will later be stored as a GitHub Actions secret named
-   `GOOGLE_TRENDS_PROXY_TOKEN`; the Worker URL will be a repository variable named
-   `GOOGLE_TRENDS_PROXY_URL`.
+## Endpoints
+- `GET /health`: confirms Worker deployment only.
+- `GET|POST /proxy?url=<URL-encoded Google Trends URL>`: authenticated with `X-Proxy-Token` or `Authorization: Bearer <token>`.
+- Target must be HTTPS on `trends.google.com` and under `/trends/`.
+- Standard upstream headers/cookies are forwarded using `x-upstream-*` headers; upstream status is preserved and exposed as `x-upstream-status`. Response cookies are returned as `x-upstream-set-cookie`.
 
-## Relay contract
-
-- `GET /proxy?url=<URL-encoded-https://trends.google.com/trends/...>`
-- `POST /proxy?url=<URL-encoded-https://trends.google.com/trends/...>`
-- Caller authentication: `Authorization: Bearer <token>`
-- Optional upstream headers are passed as `x-upstream-accept`,
-  `x-upstream-content-type`, `x-upstream-user-agent`,
-  `x-upstream-referer`, and `x-upstream-cookie`.
-- Upstream status is returned in `x-upstream-status`; upstream cookies, when
-  present, are relayed in `x-upstream-set-cookie`.
-- Only HTTPS requests to `trends.google.com` under `/trends/` are allowed.
-- Responses are never cached by this Worker.
-
-## Important
-
-This relay alone does not change the production scanner. The Python transport
-must be integrated and tested against live Google responses before the scanner
-uses it. Do not add the GitHub token or Worker URL to source code. A successful
-health check proves only that the Worker is deployed—not that Google Trends
-requests are accepted.
+No caching, no synthetic readings. Google may still return HTTP 429. Python pytrends transport integration and live acceptance testing are separate required steps; do not claim the Trends problem is fixed from a successful /health response.
