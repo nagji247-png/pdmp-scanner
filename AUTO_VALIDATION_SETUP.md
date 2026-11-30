@@ -29,3 +29,8 @@ The endpoint must return HTTP 200 and JSON:
 The controller reports `NOT_CONFIGURED` until the variable is set. It reports `HEALTHY` only when both Worker and KV checks pass. Cloudflare drawing storage is ancillary to market-data scoring, so its outage is reported but does not by itself authorize or block a market score update.
 
 Never place a Cloudflare API token in this variable. If a future deployment workflow needs an API token, store it as a GitHub Actions secret and use the minimum required permissions.
+
+
+### Watchdog cadence audit
+
+When published data is stale on a weekday, the controller checks both the latest successful Watchdog run and the number of successful scheduled-event Watchdog runs in the preceding 60 minutes. The rolling-hour minimum is 8 during the 08:30–16:55 IST market window and 2 outside it. Manual dispatches and recovery-triggered runs do not count as proof of cron cadence. A single recent run therefore cannot make the watchdog gate pass. This remains read-only and never dispatches workflows or changes production scores.
