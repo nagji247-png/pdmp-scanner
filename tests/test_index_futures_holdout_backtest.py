@@ -91,6 +91,13 @@ class IndexFuturesHoldoutTests(unittest.TestCase):
         self.assertFalse(report["score_eligible"])
         self.assertFalse(report["production_score_changed"])
 
+    def test_empty_archive_is_pending_and_never_score_eligible(self):
+        report = build_report({"records": []}, self.calendar)
+        self.assertEqual(report["status"], "VALIDATION_PENDING")
+        self.assertEqual(report["sample_sessions"], 0)
+        self.assertFalse(report["score_eligible"])
+        self.assertFalse(report["production_score_changed"])
+
     def test_duplicate_exact_contract_fails_closed(self):
         duplicate = {"date": "2026-11-25", "contracts": [
             {"symbol": "NIFTY", "instrument_type": "FUTIDX", "expiry": "2026-12-29",
