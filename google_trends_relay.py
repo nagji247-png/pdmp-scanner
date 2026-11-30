@@ -6,6 +6,7 @@ the normal pytrends client is preserved for local/manual compatibility.
 """
 from __future__ import annotations
 
+import importlib
 import json
 import os
 import re
@@ -110,4 +111,6 @@ def build_trend_req(*args, **kwargs):
         return CloudflareRelayTrendReq(
             *args, relay_url=relay_url, relay_token=relay_token, **kwargs
         )
-    return pytrends_request.TrendReq(*args, **kwargs)
+    # Resolve at call time so tests that inject pytrends.request.TrendReq remain isolated.
+    request_module = importlib.import_module("pytrends.request")
+    return request_module.TrendReq(*args, **kwargs)
