@@ -93,6 +93,20 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     watchdog_required = (not data_fresh) and weekday
     watchdog_limit = 15 if in_market_watch_window else 40
     watchdog_run = latest.get("PDMP Scan Watchdog")
+    # One recent run does not prove the scheduled watchdog is recurring.
+    watchdog_window_minutes = 60
+    watchdog_min_runs = 8 if in_market_watch_window else 2
+    watchdog_cutoff = now.astimezone(UTC) - dt.timedelta(minutes=watchdog_window_minutes)
+    scheduled_watchdog_runs = [
+        item for item in runs
+        if item.get("name") == "PDMP Scan Watchdog"
+        and item.get("event") == "schedule"
+        and item.get("created_at")
+        and watchdog_cutoff <= parse_time(item["created_at"]) <= now.astimezone(UTC)
+        and item.get("status") == "completed"
+        and item.get("conclusion") == "success"
+    ]
+    watchdog_cadence_passed = len(scheduled_watchdog_runs) >= watchdog_min_runs
     watchdog_age = (
         age_minutes(watchdog_run["created_at"], now)
         if watchdog_run and watchdog_run.get("created_at") else None
@@ -105,6 +119,7 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
             and watchdog_run.get("conclusion") == "success"
             and watchdog_age is not None
             and 0 <= watchdog_age <= watchdog_limit
+            and watchdog_cadence_passed
         )
     )
     checks["PDMP Scan Watchdog"] = {
@@ -112,6 +127,10 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
         "conclusion": watchdog_run.get("conclusion") if watchdog_run else None,
         "age_minutes": round(watchdog_age, 1) if watchdog_age is not None else None,
         "max_age_minutes": watchdog_limit,
+        "scheduled_successes_last_60m": len(scheduled_watchdog_runs),
+        "minimum_scheduled_successes_last_60m": watchdog_min_runs,
+        "cadence_window_minutes": watchdog_window_minutes,
+        "cadence_passed": watchdog_cadence_passed if watchdog_required else None,
         "required": watchdog_required,
         "passed": watchdog_passed,
         "url": watchdog_run.get("html_url") if watchdog_run else None,
