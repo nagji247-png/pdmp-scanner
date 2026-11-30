@@ -118,6 +118,10 @@ jobs:
           python-version: "3.11"
       - run: pip install yfinance feedparser requests pytrends curl_cffi
       - name: Validate Python syntax and market-data tests
+        env:
+          # Unit tests must use their injected fake TrendReq; live relay credentials are for the production scan step only.
+          GOOGLE_TRENDS_PROXY_URL: ""
+          GOOGLE_TRENDS_PROXY_TOKEN: ""
         run: |
           node --check signal-performance.js
           node --check cloudflare/google-trends-relay/worker.js
