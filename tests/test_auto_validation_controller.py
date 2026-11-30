@@ -6,10 +6,11 @@ from auto_validation_controller import build_report, check_cloudflare_health
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 11, 30, 3, 30, tzinfo=UTC)
 
-def run(name, minutes=5, conclusion="success", status="completed"):
+def run(name, minutes=5, conclusion="success", status="completed", event="schedule"):
     stamp = (NOW - dt.timedelta(minutes=minutes)).isoformat()
     return {"name": name, "created_at": stamp, "status": status,
-            "conclusion": conclusion, "html_url": "https://example.test/run"}
+            "conclusion": conclusion, "event": event,
+            "html_url": "https://example.test/run"}
 
 class AutoValidationControllerTests(unittest.TestCase):
     def test_ready_requires_fresh_scan_pages_and_data(self):
@@ -54,6 +55,20 @@ class AutoValidationControllerTests(unittest.TestCase):
         self.assertTrue(report["checks"]["PDMP Scan Watchdog"]["required"])
         self.assertEqual(report["checks"]["PDMP Scan Watchdog"]["status"], "missing")
 
+    def test_one_recent_watchdog_run_does_not_prove_recurring_schedule(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness"),
+                run("PDMP Scan Watchdog", minutes=5)]
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW)
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertFalse(report["checks"]["PDMP Scan Watchdog"]["cadence_passed"])
+
+    def test_manual_watchdog_runs_do_not_count_as_cron_cadence(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        runs += [run("PDMP Scan Watchdog", minutes=m, event="workflow_dispatch")
+                 for m in (5, 10, 15, 20, 25, 30, 35, 40)]
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW)
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertEqual(report["checks"]["PDMP Scan Watchdog"]["scheduled_successes_last_60m"], 0)
     def test_fresh_data_does_not_require_recovery_watchdog(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
         report = build_report({"updated": NOW.isoformat()}, runs, NOW)
@@ -64,13 +79,14 @@ class AutoValidationControllerTests(unittest.TestCase):
         runs = [
             run("PDMP Scan"),
             run("Verify Published Pages Data Freshness"),
-            run("PDMP Scan Watchdog", minutes=5),
+            *[run("PDMP Scan Watchdog", minutes=minute) for minute in (5, 10, 15, 20, 25, 30, 35, 40)],
         ]
         report = build_report(
             {"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW
         )
         self.assertNotIn("PDMP Scan Watchdog", report["blockers"])
         self.assertTrue(report["checks"]["PDMP Scan Watchdog"]["passed"])
+        self.assertEqual(report["checks"]["PDMP Scan Watchdog"]["scheduled_successes_last_60m"], 8)
 
 if __name__ == "__main__":
     unittest.main()
