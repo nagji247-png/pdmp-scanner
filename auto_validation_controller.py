@@ -106,7 +106,20 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
         and item.get("status") == "completed"
         and item.get("conclusion") == "success"
     ]
-    watchdog_cadence_passed = len(scheduled_watchdog_runs) >= watchdog_min_runs
+    scheduled_watchdog_times = sorted(
+        parse_time(item["created_at"]) for item in scheduled_watchdog_runs
+    )
+    watchdog_interval_gaps = [
+        (right - left).total_seconds() / 60
+        for left, right in zip(scheduled_watchdog_times, scheduled_watchdog_times[1:])
+    ]
+    max_watchdog_interval_gap = max(watchdog_interval_gaps) if watchdog_interval_gaps else None
+    max_allowed_watchdog_gap = 10 if in_market_watch_window else 40
+    watchdog_cadence_passed = (
+        len(scheduled_watchdog_runs) >= watchdog_min_runs
+        and max_watchdog_interval_gap is not None
+        and max_watchdog_interval_gap <= max_allowed_watchdog_gap
+    )
     watchdog_age = (
         age_minutes(watchdog_run["created_at"], now)
         if watchdog_run and watchdog_run.get("created_at") else None
@@ -130,6 +143,8 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
         "scheduled_successes_last_60m": len(scheduled_watchdog_runs),
         "minimum_scheduled_successes_last_60m": watchdog_min_runs,
         "cadence_window_minutes": watchdog_window_minutes,
+        "max_interval_gap_minutes": round(max_watchdog_interval_gap, 1) if max_watchdog_interval_gap is not None else None,
+        "max_allowed_interval_gap_minutes": max_allowed_watchdog_gap,
         "cadence_passed": watchdog_cadence_passed if watchdog_required else None,
         "required": watchdog_required,
         "passed": watchdog_passed,
