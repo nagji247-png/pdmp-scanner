@@ -1,0 +1,43 @@
+import datetime as dt
+import unittest
+
+from auto_validation_controller import build_report
+
+UTC = dt.timezone.utc
+NOW = dt.datetime(2026, 11, 30, 3, 30, tzinfo=UTC)
+
+def run(name, minutes=5, conclusion="success", status="completed"):
+    stamp = (NOW - dt.timedelta(minutes=minutes)).isoformat()
+    return {"name": name, "created_at": stamp, "status": status,
+            "conclusion": conclusion, "html_url": "https://example.test/run"}
+
+class AutoValidationControllerTests(unittest.TestCase):
+    def test_ready_requires_fresh_scan_pages_and_data(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat()}, runs, NOW)
+        self.assertEqual(report["overall"], "READY")
+        self.assertTrue(report["score_update_allowed"])
+        self.assertFalse(report["production_score_changed"])
+
+    def test_failed_pages_check_blocks_readiness(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness", conclusion="failure")]
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat()}, runs, NOW)
+        self.assertEqual(report["overall"], "BLOCKED")
+        self.assertIn("Verify Published Pages Data Freshness", report["blockers"])
+
+    def test_stale_data_blocks_readiness(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=46)).isoformat()}, runs, NOW)
+        self.assertIn("data.json freshness", report["blockers"])
+
+    def test_missing_required_workflow_blocks_readiness(self):
+        report = build_report({"updated": NOW.isoformat()}, [run("PDMP Scan")], NOW)
+        self.assertIn("Verify Published Pages Data Freshness", report["blockers"])
+
+    def test_pending_run_does_not_pass(self):
+        runs = [run("PDMP Scan", status="in_progress"), run("Verify Published Pages Data Freshness")]
+        report = build_report({"updated": NOW.isoformat()}, runs, NOW)
+        self.assertEqual(report["overall"], "BLOCKED")
+
+if __name__ == "__main__":
+    unittest.main()
