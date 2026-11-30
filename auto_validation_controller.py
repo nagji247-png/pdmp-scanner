@@ -41,7 +41,7 @@ def latest_runs_by_name(runs: list[dict]) -> dict:
             result[name] = run
     return result
 
-def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, cloudflare: dict | None = None) -> dict:
+def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, cloudflare: dict | None = None, watchdog_runs: list[dict] | None = None) -> dict:
     now = now or dt.datetime.now(UTC)
     latest = latest_runs_by_name(runs)
     updated = data.get("updated")
@@ -92,14 +92,26 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     )
     watchdog_required = weekday
     watchdog_limit = 15 if in_market_watch_window else 40
-    watchdog_run = latest.get("PDMP Scan Watchdog")
+    watchdog_latest = latest_runs_by_name(watchdog_source_runs)
+    watchdog_run = (
+        watchdog_latest.get("PDMP Scan Watchdog")
+        if watchdog_runs is None
+        else max(
+            watchdog_source_runs,
+            key=lambda item: item.get("created_at") or "",
+            default=None,
+        )
+    )
     # One recent run does not prove the scheduled watchdog is recurring.
     watchdog_window_minutes = 60
     watchdog_min_runs = 8 if in_market_watch_window else 2
     watchdog_cutoff = now.astimezone(UTC) - dt.timedelta(minutes=watchdog_window_minutes)
+    # Prefer the workflow-specific Actions endpoint. The repository-wide
+    # first 100 runs can be crowded out by frequent unrelated workflows.
+    watchdog_source_runs = watchdog_runs if watchdog_runs is not None else runs
     scheduled_watchdog_runs = [
-        item for item in runs
-        if item.get("name") == "PDMP Scan Watchdog"
+        item for item in watchdog_source_runs
+        if (watchdog_runs is not None or item.get("name") == "PDMP Scan Watchdog")
         and item.get("event") == "schedule"
         and item.get("created_at")
         and watchdog_cutoff <= parse_time(item["created_at"]) <= now.astimezone(UTC)
@@ -214,8 +226,19 @@ def main() -> None:
     with open("data.json", encoding="utf-8") as handle:
         data = json.load(handle)
     payload = github_get(f"https://api.github.com/repos/{repo}/actions/runs?branch=main&per_page=100", token)
+    # Query Watchdog runs independently so unrelated high-volume workflows
+    # cannot evict scheduled heartbeat records from the repository-wide page.
+    watchdog_payload = github_get(
+        f"https://api.github.com/repos/{repo}/actions/workflows/scan-watchdog.yml/runs?branch=main&per_page=100",
+        token,
+    )
     cloudflare = check_cloudflare_health(os.environ.get("CLOUDFLARE_HEALTH_URL"))
-    report = build_report(data, payload.get("workflow_runs", []), cloudflare=cloudflare)
+    report = build_report(
+        data,
+        payload.get("workflow_runs", []),
+        cloudflare=cloudflare,
+        watchdog_runs=watchdog_payload.get("workflow_runs", []),
+    )
     with open("auto_validation_report.json", "w", encoding="utf-8") as handle:
         json.dump(report, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
