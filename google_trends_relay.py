@@ -15,7 +15,7 @@ import requests
 from pytrends import request as pytrends_request
 
 
-class CloudflareRelayTrendReq(TrendReq):
+class CloudflareRelayTrendReq(pytrends_request.TrendReq):
     """TrendReq-compatible client that transports Google requests via a Worker."""
 
     def __init__(self, *args, relay_url: str, relay_token: str, **kwargs):
