@@ -85,8 +85,9 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     return {
         "generated_at": now.astimezone(UTC).isoformat(),
         "generated_at_ist": now.astimezone(IST).isoformat(),
-        "overall": "READY" if ready else "BLOCKED",
-        "score_update_allowed": ready,
+        "overall": "READY_FOR_REVIEW" if ready else "BLOCKED",
+        "pipeline_checks_passed": ready,
+        "score_update_allowed": False,
         "production_score_changed": False,
         "data_json": {
             "updated": updated,
@@ -97,7 +98,7 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
         "checks": checks,
         "cloudflare": cloudflare,
         "blockers": blockers,
-        "policy": "Read-only audit. This controller never fabricates data, changes component weights, or writes production scores.",
+        "policy": "Read-only audit only. READY_FOR_REVIEW means freshness gates passed; it is not permission to update scores. This controller never fabricates data, changes component weights, or writes production scores.",
     }
 
 def github_get(url: str, token: str) -> dict:
@@ -146,8 +147,10 @@ def main() -> None:
         json.dump(report, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    if report["overall"] != "READY":
+    if report["overall"] != "READY_FOR_REVIEW":
         print("Validation is BLOCKED; existing published score is left untouched.")
+    else:
+        print("Freshness gates passed; score update remains disabled in this read-only controller.")
 
 if __name__ == "__main__":
     main()
