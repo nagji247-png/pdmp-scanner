@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Daily extreme crowd events and scan-time index quote evidence; research only",
-  "updated_at": "2026-11-30T04:14:00+00:00",
+  "updated_at": "2026-11-30T06:13:00+00:00",
   "events": [
     {
       "event_key": "2026-10-20|legacy|EXTREME_BEARISH",
@@ -21804,6 +21804,48 @@
       "price_source": "NSE India allIndices API",
       "quote_timestamp_utc": null,
       "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-11-30T06:13:00+00:00",
+      "scan_market_date": "2026-11-30",
+      "market_date": "2026-11-30",
+      "index": "NIFTY",
+      "price": 25845.35,
+      "price_as_of": "30/11/2026",
+      "price_time": "11:43 AM IST",
+      "quote_market_date": "2026-11-30",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-11-30T06:13:00+00:00",
+      "scan_market_date": "2026-11-30",
+      "market_date": "2026-11-30",
+      "index": "SENSEX",
+      "price": 84231.54,
+      "price_as_of": "30/11/2026",
+      "price_time": "11:42 AM IST",
+      "quote_market_date": "2026-11-30",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "Google Finance direct SENSEX quote",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-11-30T06:13:00+00:00",
+      "scan_market_date": "2026-11-30",
+      "market_date": "2026-11-30",
+      "index": "BANKNIFTY",
+      "price": 63857.75,
+      "price_as_of": "30/11/2026",
+      "price_time": "11:43 AM IST",
+      "quote_market_date": "2026-11-30",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
     }
   ],
   "intraday_30m_bars": [
@@ -24157,6 +24199,54 @@
       "close": 25819.8496,
       "volume": 0.0,
       "change_pct": 0.2092,
+      "direction": 1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-11-30T04:00:00Z",
+      "end": "2026-11-30T04:30:00Z",
+      "open": 25820.5,
+      "high": 25864.6992,
+      "low": 25801.1504,
+      "close": 25805.5996,
+      "volume": 0.0,
+      "change_pct": -0.0577,
+      "direction": -1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-11-30T04:30:00Z",
+      "end": "2026-11-30T05:00:00Z",
+      "open": 25805.5508,
+      "high": 25839.8496,
+      "low": 25751.0508,
+      "close": 25838.5508,
+      "volume": 0.0,
+      "change_pct": 0.1279,
+      "direction": 1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-11-30T05:00:00Z",
+      "end": "2026-11-30T05:30:00Z",
+      "open": 25838.1504,
+      "high": 25852.6992,
+      "low": 25821.3008,
+      "close": 25841.9492,
+      "volume": 0.0,
+      "change_pct": 0.0147,
+      "direction": 1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-11-30T05:30:00Z",
+      "end": "2026-11-30T06:00:00Z",
+      "open": 25842.1992,
+      "high": 25864.3008,
+      "low": 25828.9492,
+      "close": 25856.6504,
+      "volume": 0.0,
+      "change_pct": 0.0559,
       "direction": 1
     }
   ]
