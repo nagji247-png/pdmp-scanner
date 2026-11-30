@@ -81,16 +81,16 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     if not data_fresh:
         blockers.append("data.json freshness")
 
-    # The watchdog runs every 5 minutes during the Indian market session
-    # and every 30 minutes outside it on weekdays. When data is stale,
-    # explicitly verify that the recovery mechanism itself is alive.
+    # Verify the watchdog heartbeat every weekday, even while published
+    # data is fresh. This detects a silently inactive schedule before
+    # stale data makes a recovery necessary.
     local_now = now.astimezone(IST)
     weekday = local_now.weekday() < 5
     in_market_watch_window = (
         local_now.time().replace(tzinfo=None) >= dt.time(8, 30)
         and local_now.time().replace(tzinfo=None) <= dt.time(16, 55)
     )
-    watchdog_required = (not data_fresh) and weekday
+    watchdog_required = weekday
     watchdog_limit = 15 if in_market_watch_window else 40
     watchdog_run = latest.get("PDMP Scan Watchdog")
     # One recent run does not prove the scheduled watchdog is recurring.
