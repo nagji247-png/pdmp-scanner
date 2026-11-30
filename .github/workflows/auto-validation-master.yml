@@ -51,6 +51,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          CLOUDFLARE_HEALTH_URL: ${{ vars.CLOUDFLARE_HEALTH_URL }}
         run: python auto_validation_controller.py
       - name: Upload master validation report
         if: always() && hashFiles('auto_validation_report.json') != ''
