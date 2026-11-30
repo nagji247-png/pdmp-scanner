@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 
-from auto_validation_controller import build_report
+from auto_validation_controller import build_report, check_cloudflare_health
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 11, 30, 3, 30, tzinfo=UTC)
@@ -33,6 +33,11 @@ class AutoValidationControllerTests(unittest.TestCase):
     def test_missing_required_workflow_blocks_readiness(self):
         report = build_report({"updated": NOW.isoformat()}, [run("PDMP Scan")], NOW)
         self.assertIn("Verify Published Pages Data Freshness", report["blockers"])
+
+    def test_cloudflare_missing_configuration_is_not_reported_healthy(self):
+        status = check_cloudflare_health(None)
+        self.assertEqual(status["status"], "NOT_CONFIGURED")
+        self.assertEqual(status["kv"], "NOT_CHECKED")
 
     def test_pending_run_does_not_pass(self):
         runs = [run("PDMP Scan", status="in_progress"), run("Verify Published Pages Data Freshness")]
