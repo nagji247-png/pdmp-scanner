@@ -73,12 +73,18 @@ def wilson_lower_bound(successes, trials):
     return max(0.0, (center - margin) / denominator * 100.0)
 
 
-def _contracts_by_day(records):
+def _contracts_by_day(records, calendar):
     by_day = {}
     for record in records:
+        if not isinstance(record, dict):
+            raise ValueError("archive session record must be an object")
         day = _day(record.get("date"))
         if day is None:
-            continue
+            raise ValueError("archive session has an invalid date")
+        if not is_exchange_session(day, calendar):
+            raise ValueError(f"archive contains a date not listed as an NSE session: {day}")
+        if day in by_day:
+            raise ValueError(f"duplicate NSE archive session date: {day}")
         contracts = {}
         for row in record.get("contracts") or []:
             if not isinstance(row, dict) or row.get("instrument_type") != "FUTIDX":
@@ -106,7 +112,7 @@ def build_report(archive, calendar):
     records = archive.get("records") if isinstance(archive, dict) else None
     if not isinstance(records, list):
         records = []
-    by_day = _contracts_by_day(records)
+    by_day = _contracts_by_day(records, calendar)
     days = sorted(by_day)
     observations = []
     for signal_day in days:
