@@ -1,0 +1,57 @@
+name: TRINETRA Auto Validation Master Controller
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - "PDMP Scan"
+      - "Verify Published Pages Data Freshness"
+      - "NSE CM Cash Bhavcopy EOD Archive"
+      - "NSE Index Option OI EOD Archive"
+      - "NSE Index Futures UDiFF EOD Archive"
+      - "OI Research Validation"
+      - "Stock Basket EOD Recovery"
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: trinetra-auto-validation-master
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout latest main snapshot
+        uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Test master validation rules
+        run: |
+          python -m py_compile auto_validation_controller.py
+          python -m unittest discover -s tests -p 'test_auto_validation_controller.py' -v
+      - name: Build integrated validation report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python auto_validation_controller.py
+      - name: Upload master validation report
+        if: always() && hashFiles('auto_validation_report.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: trinetra-auto-validation-report
+          path: auto_validation_report.json
+          if-no-files-found: error
+          retention-days: 90
