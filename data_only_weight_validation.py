@@ -95,8 +95,40 @@ def _close_day(value):
     return parsed if parsed.strftime("%d/%m/%Y") == value else None
 
 
+def _basket_diagnostic(row):
+    breakdown = row.get("component_breakdown") if isinstance(row, dict) else None
+    diagnostic = breakdown.get("stock_basket_diagnostic") if isinstance(breakdown, dict) else None
+    if not isinstance(diagnostic, dict):
+        return None
+    try:
+        expected = int(diagnostic.get("expected"))
+        matched = int(diagnostic.get("matched"))
+        coverage = float(diagnostic.get("coverage_pct"))
+    except (TypeError, ValueError, OverflowError):
+        return None
+    details = diagnostic.get("constituents")
+    if (
+        diagnostic.get("status") != "complete_diagnostic"
+        or expected <= 0 or matched != expected
+        or not isinstance(details, list) or len(details) != expected
+        or not math.isfinite(coverage) or abs(coverage - 100.0) > 0.01
+    ):
+        return None
+    returns = {}
+    for item in details:
+        if not isinstance(item, dict):
+            return None
+        symbol = str(item.get("symbol") or item.get("instrument_id") or "").strip().upper()
+        change = _number(item.get("change_pct"))
+        if not symbol or symbol in returns or change is None:
+            return None
+        returns[symbol] = change
+    return returns if len(returns) == expected else None
+
+
 def _next_session_returns(records, calendar):
     closes = {asset: [] for asset in INDEX_ASSETS}
+    basket_rows = {asset: [] for asset in INDEX_ASSETS}
     for record in records:
         market_day = _iso_day(record.get("date"))
         if market_day is None:
@@ -110,28 +142,50 @@ def _next_session_returns(records, calendar):
             if (row.get("close_valid") is True and close is not None and close > 0
                     and close_day == market_day):
                 closes[asset].append((market_day, close))
+            diagnostic = _basket_diagnostic(row)
+            breakdown = row.get("component_breakdown")
+            basket = breakdown.get("stock_basket_diagnostic") if isinstance(breakdown, dict) else None
+            if diagnostic is not None and isinstance(basket, dict) and _iso_day(
+                basket.get("source_date")
+            ) == market_day:
+                basket_rows[asset].append((market_day, diagnostic))
+
     result = {}
     if not isinstance(calendar, dict):
         return result
+
+    def is_immediately_next_session(signal_day, target_day):
+        if calendar.get("calendar_year") != signal_day.year:
+            return False
+        expected_day = signal_day
+        for _ in range(10):
+            expected_day = date.fromordinal(expected_day.toordinal() + 1)
+            if is_exchange_session(expected_day, calendar):
+                return target_day == expected_day
+        return False
+
     for asset, rows in closes.items():
         rows.sort(key=lambda item: item[0])
         for index in range(len(rows) - 1):
             signal_day, base = rows[index]
             target_day, target = rows[index + 1]
-            # The official exchange calendar must confirm the immediately
-            # following session. Missing archive days are skipped, never
-            # silently treated as a multi-session "next day" outcome.
-            if calendar.get("calendar_year") != signal_day.year:
-                continue
-            expected_day = signal_day
-            for _ in range(10):
-                expected_day = date.fromordinal(expected_day.toordinal() + 1)
-                if is_exchange_session(expected_day, calendar):
-                    break
-            else:
-                continue
-            if target_day == expected_day and base > 0:
+            if is_immediately_next_session(signal_day, target_day) and base > 0:
                 result[(asset, signal_day)] = (target / base - 1.0) * 100.0
+
+    # Score Stock Basket against next-session constituent cash returns, not
+    # against the broad index close used by the other five components.
+    for asset, rows in basket_rows.items():
+        rows.sort(key=lambda item: item[0])
+        for index in range(len(rows) - 1):
+            signal_day, signal_constituents = rows[index]
+            target_day, target_constituents = rows[index + 1]
+            if not is_immediately_next_session(signal_day, target_day):
+                continue
+            if set(signal_constituents) != set(target_constituents) or not target_constituents:
+                continue
+            result[("stock_basket", asset, signal_day)] = (
+                sum(target_constituents.values()) / len(target_constituents)
+            )
     return result
 
 
@@ -183,11 +237,18 @@ def _evaluate_component(records, next_returns, component_name):
         signal = _component_sample(record, component_name)
         if signal is None:
             continue
-        outcomes = [
-            next_returns[(asset, market_day)]
-            for asset in INDEX_ASSETS
-            if (asset, market_day) in next_returns
-        ]
+        if component_name == "stock_basket":
+            outcomes = [
+                next_returns[("stock_basket", asset, market_day)]
+                for asset in INDEX_ASSETS
+                if ("stock_basket", asset, market_day) in next_returns
+            ]
+        else:
+            outcomes = [
+                next_returns[(asset, market_day)]
+                for asset in INDEX_ASSETS
+                if (asset, market_day) in next_returns
+            ]
         if len(outcomes) < 2:
             continue
         actual_return = sum(outcomes) / len(outcomes)
