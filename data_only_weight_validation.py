@@ -128,14 +128,31 @@ def _component_sample(record, component_name):
     scores = []
     sources = []
     source_days = []
+    # market_signal_history.json stores compact historical rows under
+    # indices[asset]["comp"], while current data.json snapshots use the
+    # expanded component_breakdown.experimental_combined_components shape.
+    # Read both schemas so prospective validation can use committed history.
+    component_key = {
+        "eod_option_oi": "eod_oi",
+    }.get(component_name, component_name)
     for asset in INDEX_ASSETS:
         row = _asset_row(record, asset)
-        breakdown = row.get("component_breakdown") if isinstance(row, dict) else None
-        components = (
-            breakdown.get("experimental_combined_components")
-            if isinstance(breakdown, dict) else None
-        )
-        component = components.get(component_name) if isinstance(components, dict) else None
+        if not isinstance(row, dict):
+            continue
+        breakdown = row.get("component_breakdown")
+        if not isinstance(breakdown, dict):
+            breakdown = row.get("comp")
+        if not isinstance(breakdown, dict):
+            continue
+        components = breakdown.get("experimental_combined_components")
+        if not isinstance(components, dict):
+            components = breakdown.get("components")
+        if not isinstance(components, dict):
+            # Compact archive records store component rows directly in "comp".
+            components = breakdown
+        component = components.get(component_name)
+        if not isinstance(component, dict):
+            component = components.get(component_key)
         if not isinstance(component, dict):
             continue
         score = _number(component.get("score"))
@@ -158,7 +175,6 @@ def _component_sample(record, component_name):
         "source_count": len(set(sources)),
         "source_date": max(source_days).isoformat(),
     }
-
 
 def _evaluate_component(records, next_returns, component_name):
     samples = []
