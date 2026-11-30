@@ -15,6 +15,11 @@ on:
     - cron: "33 18 * * 0"
     - cron: "3,33 19-23 * * 0"
     - cron: "3,33 11-23,0-2 * * 1-5"
+    # Staggered duplicate heartbeat one minute later. This provides a second
+    # independent scheduled attempt if GitHub delays or drops one cron event.
+    - cron: "4 18 * * 0"
+    - cron: "4,34 19-23 * * 0"
+    - cron: "4,34 11-23,0-2 * * 1-5"
   workflow_dispatch:
 
 permissions:
