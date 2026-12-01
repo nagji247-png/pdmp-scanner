@@ -19,6 +19,12 @@ OBSERVED = {
     "NSE Index Futures UDiFF EOD Archive": 36 * 60,
     "OI Research Validation": 7 * 24 * 60,
     "Stock Basket EOD Recovery": 36 * 60,
+    "Refresh Daily Stock Buying Activity after OI Archive": 36 * 60,
+    "Refresh FPI fortnightly sector tilt": 14 * 24 * 60,
+    "Refresh independent sector analysis": 7 * 24 * 60,
+    "Official Index Constituent Roster Refresh": 8 * 24 * 60,
+    "Build TRINETRA company data": 36 * 60,
+    "MCX EOD Archive": 36 * 60,
 }
 
 def parse_time(value: str) -> dt.datetime:
