@@ -166,8 +166,13 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
         "passed": watchdog_passed,
         "url": watchdog_run.get("html_url") if watchdog_run else None,
     }
+    # The watchdog is an operational/recovery monitor, not a data-validity gate.
+    # A delayed cron remains visible as a warning, but does not hold Auto
+    # Validation in BLOCKED when published data and required pipelines are healthy.
+    # Stale data and failed required checks remain hard blockers above.
+    warnings = []
     if watchdog_required and not watchdog_passed:
-        blockers.append("PDMP Scan Watchdog")
+        warnings.append("PDMP Scan Watchdog heartbeat/cadence needs attention")
 
     ready = not blockers
     cloudflare = cloudflare or {"status": "NOT_CONFIGURED", "kv": "NOT_CHECKED", "blocks_score": False}
@@ -176,6 +181,7 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
         "generated_at_ist": now.astimezone(IST).isoformat(),
         "overall": "READY_FOR_REVIEW" if ready else "BLOCKED",
         "pipeline_checks_passed": ready,
+        "warnings": warnings,
         "score_update_allowed": False,
         "production_score_changed": False,
         "data_json": {
@@ -252,8 +258,10 @@ def main() -> None:
         json.dump(report, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    if report["overall"] != "READY_FOR_REVIEW":
-        print("Validation is BLOCKED; existing published score is left untouched.")
+    if report["overall"] == "BLOCKED":
+        print("Validation is BLOCKED by a required data/pipeline gate; existing published score is left untouched.")
+    elif report.get("warnings"):
+        print("Required data/pipeline gates passed with operational warnings; score update remains disabled.")
     else:
         print("Freshness gates passed; score update remains disabled in this read-only controller.")
 
