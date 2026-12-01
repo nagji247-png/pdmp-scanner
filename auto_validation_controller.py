@@ -74,7 +74,7 @@ def validate_snapshot_files(files: dict, now: dt.datetime | None = None) -> dict
     result = {}
     for filename, spec in SNAPSHOT_FILES.items():
         payload = files.get(filename)
-        status, reason, record_date, age_days, row_count = "MISSING", "file_missing_or_unreadable", None, None, None
+        status, reason, record_date, age_days, row_count = "MISSING", "file_missing_or_unreadable", None, None, None\n        valid_rows = None
         if isinstance(payload, dict):
             if "rosters" in spec:
                 rosters = payload.get("rosters")
@@ -134,7 +134,7 @@ def validate_snapshot_files(files: dict, now: dt.datetime | None = None) -> dict
             "status": status, "reason": reason,
             "source_date": record_date.isoformat() if record_date else None,
             "age_days": age_days, "max_age_days": spec["max_age_days"],
-            "row_count": row_count,\n            "valid_row_count": locals().get("valid_rows", row_count),
+            "row_count": row_count,\n            "valid_row_count": valid_rows if valid_rows is not None else row_count,
         }
     return result
 
