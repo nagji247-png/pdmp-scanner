@@ -2712,6 +2712,7 @@ function renderTrends(t) {
       ${daySummary}
     </details>` : "";
 
+  const averageLabel = t.average_label || (String(t.source_timeframe || "").includes("7-d") ? "7-दिन औसत" : "अवधि औसत");
   const allRows = ct.map(p => {
     const isBull = p.dir === "bull";
     const isBear = p.dir === "bear";
@@ -2720,7 +2721,7 @@ function renderTrends(t) {
       : isBear
         ? '<span class="tag t-rev">बियरिश</span>'
         : '<span class="tag">न्यूट्रल</span>';
-    return `<div class="ev"><div>${esc(p.term)} ${tag}<div class="sub">आज ${pctText(p.today_pct)} · कल ${pctText(p.yesterday_pct)} · पिछले 24 घंटे ${pctText(p.now)} · 7-दिन औसत ${pctText(p.avg)} (Nifty खोज के सापेक्ष)</div></div></div>`;
+    return `<div class="ev"><div>${esc(p.term)} ${tag}<div class="sub">${esc(t.today_date_ist || "आज")} (IST) ${pctText(p.today_pct)} · ${esc(t.yesterday_date_ist || "कल")} ${pctText(p.yesterday_pct)} · पिछले 24 घंटे ${pctText(p.now)} · ${esc(averageLabel)} ${pctText(p.avg)} (Nifty खोज के सापेक्ष)</div></div></div>`;
   }).join("");
 
   const spikes = (failed ? [] : (t.spikes || [])).slice(0, 3).map(s => {

@@ -4781,6 +4781,9 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     recent = float(base_df.tail(recent_points).mean(axis=1).mean())
     attention = round(recent - base, 1)
 
+    ist_tz = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    today_date_ist = dt.datetime.now(ist_tz).date()
+    yesterday_date_ist = today_date_ist - dt.timedelta(days=1)
     queries = {}
     for direction, terms in (("bull", BULL_TERMS), ("bear", BEAR_TERMS), ("neutral", NEUTRAL_TERMS)):
         for chunk in _chunks(terms, TERM_CHUNK):
@@ -4796,6 +4799,8 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
                 queries[term.lower()] = {
                     "term": term, "weight": round(max(0.0, recent_ratio) * 100, 2),
                     "avg_weight": round(max(0.0, average_ratio) * 100, 2),
+                    "today_pct": _period_ratio(df, term, today_date_ist.isoformat()),
+                    "yesterday_pct": _period_ratio(df, term, yesterday_date_ist.isoformat()),
                     "rising": False, "direction": direction
                 }
 
@@ -4811,6 +4816,13 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     if total < TQ_MIN_WEIGHT:
         raise ValueError("Google Trends के classified समूहों का वास्तविक कुल डेटा शून्य/अपर्याप्त है")
     directional_total = bull_total + bear_total
+    # बहुत छोटे raw anchor-relative samples को 100% दिशा में normalize न करें।
+    # 1.0 point से कम directional interest को crowd mood तय करने के लिए अपर्याप्त मानें।
+    if directional_total < 1.0:
+        raise ValueError(
+            f"Google Trends की दिशात्मक खोज-रुचि अपर्याप्त है "
+            f"(bull+bear={directional_total:.2f} anchor-relative points; न्यूनतम 1.00)"
+        )
     bull_pct = bull_total / total * 100
     bear_pct = bear_total / total * 100
     neutral_pct = neutral_total / total * 100
@@ -4826,7 +4838,8 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
 
     crowd_terms = [{
         "term": x["term"], "dir": x["direction"], "now": x["weight"],
-        "avg": x["avg_weight"], "today_pct": None, "yesterday_pct": None
+        "avg": x["avg_weight"], "today_pct": x["today_pct"],
+        "yesterday_pct": x["yesterday_pct"]
     } for x in queries.values()]
     crowd_terms.sort(key=lambda x: x["now"], reverse=True)
     crowd_direction_label = (
@@ -4852,6 +4865,9 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
         "today_label": "पिछले 24 घंटे में तेजी बनाम मंदी खोज-रुचि" if timeframe == "now 1-d" else "डेटा उपलब्ध नहीं",
         "today_basis": "now_1d_anchor_relative" if timeframe == "now 1-d" else timeframe + "_anchor_relative",
         "source_timeframe": timeframe,
+        "average_label": "7-दिन औसत" if timeframe == "now 7-d" else "24-घंटे औसत",
+        "today_date_ist": today_date_ist.isoformat(),
+        "yesterday_date_ist": yesterday_date_ist.isoformat(),
         "source_data_time": source_data_time if timestamp_basis == "source_observation" else None,
             "retrieved_at": source_data_time if timestamp_basis == "retrieval_time" else None,
             "timestamp_basis": timestamp_basis,
