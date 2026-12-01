@@ -2,7 +2,7 @@ import datetime as dt
 import unittest
 from unittest.mock import patch
 
-from auto_validation_controller import OBSERVED, build_report, check_cloudflare_health, fetch_main_data
+from auto_validation_controller import OBSERVED, build_report, check_cloudflare_health, fetch_main_data, validate_google_trends
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 11, 30, 3, 30, tzinfo=UTC)
@@ -29,7 +29,7 @@ class AutoValidationControllerTests(unittest.TestCase):
     def test_ready_requires_fresh_scan_pages_and_data(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
         runs += [run("PDMP Scan Watchdog", minutes=m) for m in (5, 10, 15, 20, 25, 30, 35, 40)]
-        report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat()}, runs, NOW)
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat(), "trends": {"ok": True, "stale": False, "as_of": (NOW - dt.timedelta(minutes=20)).isoformat(), "bull_score_pct": 45, "bear_score_pct": 35, "neutral_score_pct": 20, "crowd_terms": [{"now": 1, "avg": 1}]}}, runs, NOW)
         self.assertEqual(report["overall"], "READY_FOR_REVIEW")
         self.assertTrue(report["pipeline_checks_passed"])
         self.assertFalse(report["score_update_allowed"])
