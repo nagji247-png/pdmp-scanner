@@ -165,6 +165,44 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
             result["NIFTY"]["directional_query_diagnostic"], expected["NIFTY"]
         )
 
+    def test_asset_phrase_history_is_daily_bounded_and_flags_repeated_zero_only(self):
+        previous = {
+            "phrase_history": [
+                {"date": f"2026-11-{day:02d}", "interest_pct": {
+                    "nifty rally": 0.0, "nifty crash": 12.0,
+                }}
+                for day in range(18, 23)
+            ]
+        }
+        fresh = {
+            "available": True,
+            "source_data_time": "2026-12-02T12:00:00+00:00",
+            "phrase_interest_pct": {
+                "nifty rally": 0.0, "nifty crash": 15.0,
+            },
+        }
+        result = fetch_and_score.append_asset_phrase_history(previous, fresh)
+        self.assertEqual(result["phrase_history_days"], 6)
+        self.assertEqual(result["phrase_quality"]["nifty rally"]["observations"], 6)
+        self.assertEqual(result["phrase_quality"]["nifty rally"]["zero_observations_pct"], 100.0)
+        self.assertTrue(result["phrase_quality"]["nifty rally"]["weak_zero_frequency"])
+        self.assertFalse(result["phrase_quality"]["nifty crash"]["weak_zero_frequency"])
+
+        # Same-day refresh replaces, rather than duplicates, the daily record.
+        result["phrase_interest_pct"]["nifty rally"] = 4.0
+        result = fetch_and_score.append_asset_phrase_history(result, result)
+        self.assertEqual(result["phrase_history_days"], 6)
+        self.assertEqual(
+            sum(row["date"] == "2026-12-02" for row in result["phrase_history"]), 1
+        )
+
+    def test_asset_phrase_history_rejects_unavailable_snapshot(self):
+        previous = {"phrase_history": [{"date": "2026-12-01", "interest_pct": {"nifty rally": 0}}]}
+        fresh = {"available": False, "reason": "429"}
+        result = fetch_and_score.append_asset_phrase_history(previous, fresh)
+        self.assertEqual(result, fresh)
+        self.assertNotIn("phrase_history", result)
+
     def test_directional_phrase_diagnostics_return_three_way_mix_for_each_asset(self):
         import pandas as pd
         from fetch_and_score import fetch_asset_directional_trends_diagnostics
