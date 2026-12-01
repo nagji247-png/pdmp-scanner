@@ -39,7 +39,7 @@ def choose_recovery_target(snapshot_checks: dict, run_history: dict,
     """Select at most one eligible target; active runs and six-hour cooldowns are respected."""
     now = (now or dt.datetime.now(UTC)).astimezone(UTC)
     candidates = []
-    for filename, target in TARGETS.items():
+    for priority, (filename, target) in enumerate(TARGETS.items()):
         check = snapshot_checks.get(filename) or {}
         if check.get("status") not in {"MISSING", "INCOMPLETE", "STALE", "INVALID"}:
             continue
@@ -52,10 +52,10 @@ def choose_recovery_target(snapshot_checks: dict, run_history: dict,
         if latest_dispatch and (now - latest_dispatch).total_seconds() < COOLDOWN_MINUTES * 60:
             continue
         candidates.append((latest_dispatch or dt.datetime.min.replace(tzinfo=UTC),
-                           filename, target["workflow"]))
+                           priority, filename, target["workflow"]))
     if not candidates:
         return None, "no eligible target: all snapshots fresh, active, or inside cooldown"
-    _, filename, workflow = min(candidates, key=lambda item: (item[0], item[1]))
+    _, _, filename, workflow = min(candidates, key=lambda item: (item[0], item[1]))
     return workflow, filename
 
 
