@@ -5200,7 +5200,7 @@ ASSET_DIRECTIONAL_TRENDS_QUERIES = {
 
 
 def _summarize_asset_directional_trends(df, asset, spec):
-    """Summarize asset-specific directional phrase interest; diagnostic only, never a crowd score."""
+    """Summarize asset-scoped phrase interest; diagnostics only, never a crowd score."""
     if df is None or getattr(df, "empty", True):
         raise ValueError("Google Trends hourly directional-query data is empty")
     stamp = _trends_observation_time(df, f"Google Trends {asset} directional-query timestamp")
@@ -5232,14 +5232,26 @@ def _summarize_asset_directional_trends(df, asset, spec):
         ratios["ath"] = round((sum(ath_values) / len(ath_values) / anchor_recent) * 100.0, 2)
     total = sum(ratios[key] for key in ("bull", "bear", "neutral"))
     if not math.isfinite(total) or total <= 0:
-        raise ValueError("तीनों asset-specific directional phrases का ताज़ा search-interest शून्य है")
+        raise ValueError("तीनों asset-specific phrase groups का ताज़ा search-interest शून्य है")
     mix = {key: round(ratios[key] / total * 100.0, 1) for key in ("bull", "bear", "neutral")}
     query_terms = {key: terms for key, terms in grouped.items()}
     if ath_terms:
         query_terms["ath"] = ath_terms
+    return {
+        "available": True,
+        "diagnostic_only": True,
+        "asset": asset,
+        "seed": seed,
+        "source": "Google Trends interest_over_time · India",
+        "timeframe": "now 1-d",
+        "source_data_time": stamp.isoformat(),
+        "anchor_relative_interest_pct": ratios,
+        "query_interest_mix_pct": mix,
+        "query_terms": query_terms,
         "interpretation": (
-            "ये तीन चुने हुए search phrases की seed-relative खोज-रुचि है; "
+            "ये चुने हुए search phrases की seed-relative खोज-रुचि है; "
             "यह सभी traders/खोजों का प्रतिशत या वास्तविक position नहीं है। "
+            "ATH खोज अलग दिखाई जाती है और bull/bear mix में नहीं जोड़ी जाती। "
             "इसे component Final में शामिल नहीं किया जाता।"
         ),
     }
