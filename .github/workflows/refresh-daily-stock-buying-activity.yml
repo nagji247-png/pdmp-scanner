@@ -8,6 +8,7 @@ on:
   workflow_run:
     workflows:
       - "NSE Index Option OI EOD Archive"
+      - "NSE CM Cash Bhavcopy EOD Archive"
     types: [completed]
     branches: [main]
   workflow_dispatch:
