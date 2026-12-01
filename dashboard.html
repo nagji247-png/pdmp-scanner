@@ -2655,8 +2655,8 @@ function renderTrends(t) {
     .every(value => value != null && Number.isFinite(Number(value)));
   // Backend bull_sum_pct / bear_sum_pct are anchor-relative interest points,
   // not shares of a total and not percentages of people.
-  const fearPoints = Number(t.bear_sum_pct);
-  const greedPoints = Number(t.bull_sum_pct);
+  const fearPoints = t.bear_sum_pct == null ? NaN : Number(t.bear_sum_pct);
+  const greedPoints = t.bull_sum_pct == null ? NaN : Number(t.bull_sum_pct);
   const hasFearGreed = hasDisplayMood && Number.isFinite(fearPoints) && Number.isFinite(greedPoints);
   const totalPoints = hasFearGreed ? fearPoints + greedPoints : 0;
   const fearGreedBlock = hasFearGreed ? `
@@ -2719,7 +2719,7 @@ function renderTrends(t) {
       ${daySummary}
     </details>` : "";
 
-  const averageLabel = t.average_label || (String(t.source_timeframe || "").includes("7-d") ? "7-दिन औसत" : "अवधि औसत");
+  const averageLabel = t.average_label || "";
   const allRows = ct.map(p => {
     const isBull = p.dir === "bull";
     const isBear = p.dir === "bear";
@@ -2728,7 +2728,7 @@ function renderTrends(t) {
       : isBear
         ? '<span class="tag t-rev">बियरिश</span>'
         : '<span class="tag">न्यूट्रल</span>';
-    return `<div class="ev"><div>${esc(p.term)} ${tag}<div class="sub">${esc(t.today_date_ist || "आज")} (IST) ${pctText(p.today_pct)} · ${esc(t.yesterday_date_ist || "कल")} ${pctText(p.yesterday_pct)} · पिछले 24 घंटे ${pctText(p.now)} · ${esc(averageLabel)} ${pctText(p.avg)} (Nifty खोज के सापेक्ष)</div></div></div>`;
+    return `<div class="ev"><div>${esc(p.term)} ${tag}<div class="sub">${esc(t.today_date_ist || "आज")} (IST) ${pctText(p.today_pct)} · ${esc(t.yesterday_date_ist || "कल")} ${pctText(p.yesterday_pct)} · पिछले 24 घंटे ${pctText(p.now)}${averageLabel && p.avg != null ? " · " + esc(averageLabel) + " " + pctText(p.avg) : ""} (Nifty खोज के सापेक्ष)</div></div></div>`;
   }).join("");
 
   const spikes = (failed ? [] : (t.spikes || [])).slice(0, 3).map(s => {
