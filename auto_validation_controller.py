@@ -47,7 +47,95 @@ def latest_runs_by_name(runs: list[dict]) -> dict:
             result[name] = run
     return result
 
-def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, cloudflare: dict | None = None, watchdog_runs: list[dict] | None = None) -> dict:
+
+SNAPSHOT_FILES = {
+    "fpi-sector-data.json": {"date_path": ("history", 0, "end_date"), "list_path": ("history",), "min_rows": 1, "max_age_days": 35},
+    "sector-analysis.json": {"date_path": ("expected_market_date",), "list_path": ("companies",), "min_rows": 5, "max_age_days": 7},
+    "index_constituent_rosters.json": {"date_path": ("captured_at",), "rosters": {"NIFTY": 50, "BANKNIFTY": 14, "SENSEX": 30}, "max_age_days": 14},
+    "mcx_bhavcopy_archive.json": {"date_path": ("records", 0, "date"), "list_path": ("records",), "min_rows": 1, "max_age_days": 4},
+}
+
+def _nested_value(payload: dict, path: tuple):
+    value = payload
+    for part in path:
+        if isinstance(part, int):
+            if not isinstance(value, list) or len(value) <= part:
+                return None
+            value = value[part]
+        else:
+            if not isinstance(value, dict):
+                return None
+            value = value.get(part)
+    return value
+
+def validate_snapshot_files(files: dict, now: dt.datetime | None = None) -> dict:
+    """Validate actual committed JSON payloads, not merely the workflow run timestamps."""
+    now = now or dt.datetime.now(UTC)
+    result = {}
+    for filename, spec in SNAPSHOT_FILES.items():
+        payload = files.get(filename)
+        status, reason, record_date, age_days, row_count = "MISSING", "file_missing_or_unreadable", None, None, None
+        if isinstance(payload, dict):
+            if "rosters" in spec:
+                rosters = payload.get("rosters")
+                row_count = sum(len(v.get("members", [])) for v in rosters.values() if isinstance(v, dict)) if isinstance(rosters, dict) else 0
+                bad = []
+                if isinstance(rosters, dict):
+                    for key, expected in spec["rosters"].items():
+                        roster = rosters.get(key)
+                        members = roster.get("members") if isinstance(roster, dict) else None
+                        if not isinstance(members, list) or len(members) != expected:
+                            bad.append(key)
+                else:
+                    bad = list(spec["rosters"])
+                stamp = _nested_value(payload, spec["date_path"])
+                if stamp:
+                    try:
+                        record_date = parse_time(stamp).date()
+                    except (TypeError, ValueError):
+                        record_date = None
+                reason = "roster_count_mismatch:" + ",".join(bad) if bad else "valid_roster_bundle"
+                valid_shape = not bad and record_date is not None
+            else:
+                rows = _nested_value(payload, spec["list_path"])
+                row_count = len(rows) if isinstance(rows, list) else 0
+                stamp = _nested_value(payload, spec["date_path"])
+                try:
+                    record_date = dt.date.fromisoformat(str(stamp)[:10]) if stamp else None
+                except ValueError:
+                    record_date = None
+                valid_shape = row_count >= spec["min_rows"] and record_date is not None
+                reason = "valid_payload" if valid_shape else "missing_date_or_insufficient_rows"
+            if valid_shape and record_date:
+                age_days = (now.astimezone(UTC).date() - record_date).days
+                if age_days < 0:
+                    status, reason = "INVALID", "future_source_date"
+                elif age_days <= spec["max_age_days"]:
+                    status, reason = "FRESH", "source_date_and_structure_valid"
+                else:
+                    status, reason = "STALE", "source_date_exceeds_limit"
+            elif not valid_shape:
+                status = "INCOMPLETE"
+        result[filename] = {
+            "status": status, "reason": reason,
+            "source_date": record_date.isoformat() if record_date else None,
+            "age_days": age_days, "max_age_days": spec["max_age_days"],
+            "row_count": row_count,
+        }
+    return result
+
+def fetch_main_snapshot_files(repo: str, token: str) -> dict:
+    """Fetch small, schema-known production snapshots from main; large files are phased separately."""
+    files = {}
+    for filename in SNAPSHOT_FILES:
+        try:
+            files[filename] = github_get(f"https://raw.githubusercontent.com/{repo}/main/{filename}", token)
+        except Exception as exc:
+            files[filename] = None
+            print(f"Snapshot read failed for {filename}: {type(exc).__name__}")
+    return files
+
+def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, cloudflare: dict | None = None, watchdog_runs: list[dict] | None = None, snapshot_files: dict | None = None) -> dict:
     now = now or dt.datetime.now(UTC)
     latest = latest_runs_by_name(runs)
     updated = data.get("updated")
