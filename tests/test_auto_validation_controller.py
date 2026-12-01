@@ -231,6 +231,8 @@ class AutoValidationControllerTests(unittest.TestCase):
         self.assertEqual(checks["sector-analysis.json"]["status"], "INCOMPLETE")
         self.assertEqual(checks["index_constituent_rosters.json"]["status"], "INCOMPLETE")
         self.assertEqual(checks["mcx_bhavcopy_archive.json"]["status"], "INCOMPLETE")
+        old_mcx = {"mcx_bhavcopy_archive.json": {"records": [{"date": "2026-11-26", "contract_count": 10}]}}
+        self.assertEqual(validate_snapshot_files(old_mcx, NOW)["mcx_bhavcopy_archive.json"]["status"], "STALE")
 
 if __name__ == "__main__":
     unittest.main()
