@@ -53,7 +53,7 @@ SNAPSHOT_FILES = {
     "fpi-sector-data.json": {"date_path": ("history", 0, "end_date"), "list_path": ("history",), "min_rows": 1, "max_age_days": 35},
     "sector-analysis.json": {"date_path": ("expected_market_date",), "list_path": ("companies",), "min_rows": 5, "max_age_days": 7},
     "index_constituent_rosters.json": {"date_path": ("captured_at",), "rosters": {"NIFTY": 50, "BANKNIFTY": 14, "SENSEX": 30}, "max_age_days": 14},
-    "mcx_bhavcopy_archive.json": {"date_path": ("records", -1, "date"), "list_path": ("records",), "min_rows": 1, "max_age_days": 4},
+    "mcx_bhavcopy_archive.json": {"date_path": ("records", -1, "date"), "list_path": ("records",), "min_rows": 1, "max_age_days": 3},
 }
 
 def _nested_value(payload: dict, path: tuple):
