@@ -482,10 +482,18 @@ def main() -> None:
         f"https://api.github.com/repos/{repo}/actions/workflows/scan-watchdog.yml/runs?branch=main&per_page=100",
         token,
     )
-    external_watchdog_payload = github_get(
-        f"https://api.github.com/repos/{repo}/actions/workflows/external-watchdog-heartbeat.yml/runs?branch=main&per_page=100",
-        token,
-    )
+    try:
+        external_watchdog_payload = github_get(
+            f"https://api.github.com/repos/{repo}/actions/workflows/external-watchdog-heartbeat.yml/runs?branch=main&per_page=100",
+            token,
+        )
+        external_watchdog_runs = external_watchdog_payload.get("workflow_runs", [])
+    except Exception as exc:
+        # Before this feature is merged, the workflow file is absent from main.
+        # Keep PR validation report generation alive; the heartbeat gate remains
+        # BLOCKED until the external relay is actually deployed and producing runs.
+        print(f"External Watchdog history unavailable: {type(exc).__name__}")
+        external_watchdog_runs = []
     cloudflare = check_cloudflare_health(os.environ.get("CLOUDFLARE_HEALTH_URL"))
     report = build_report(
         data,
@@ -493,7 +501,7 @@ def main() -> None:
         cloudflare=cloudflare,
         watchdog_runs=watchdog_payload.get("workflow_runs", []),
         snapshot_files=fetch_main_snapshot_files(repo, token),
-        external_watchdog_runs=external_watchdog_payload.get("workflow_runs", []),
+        external_watchdog_runs=external_watchdog_runs,
     )
     with open("auto_validation_report.json", "w", encoding="utf-8") as handle:
         json.dump(report, handle, ensure_ascii=False, indent=2)
