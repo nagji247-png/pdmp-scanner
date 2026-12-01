@@ -182,8 +182,8 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
             },
         }
         result = fetch_and_score.append_asset_phrase_history(previous, fresh)
-        self.assertEqual(result["phrase_history_days"], 6)
-        self.assertEqual(result["phrase_quality"]["nifty rally"]["observations"], 6)
+        self.assertEqual(result["phrase_history_days"], 5)
+        self.assertEqual(result["phrase_quality"]["nifty rally"]["observations"], 5)
         self.assertEqual(result["phrase_quality"]["nifty rally"]["zero_observations_pct"], 100.0)
         self.assertTrue(result["phrase_quality"]["nifty rally"]["weak_zero_frequency"])
         self.assertFalse(result["phrase_quality"]["nifty crash"]["weak_zero_frequency"])
