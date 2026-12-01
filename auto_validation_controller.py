@@ -60,7 +60,11 @@ def _nested_value(payload: dict, path: tuple):
     value = payload
     for part in path:
         if isinstance(part, int):
-            if not isinstance(value, list) or len(value) <= part:
+            if not isinstance(value, list):
+                return None
+            # Support negative indexes such as -1, but treat an empty list
+            # as missing data instead of raising IndexError.
+            if not value or (part >= 0 and len(value) <= part) or (part < 0 and len(value) < abs(part)):
                 return None
             value = value[part]
         else:
