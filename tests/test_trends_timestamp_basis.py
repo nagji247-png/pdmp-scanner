@@ -126,6 +126,42 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         self.assertEqual(result["bear_sum_pct"], 0.01)
 
 
+    def test_index_asset_summary_keeps_ath_separate_from_bull_bear_mix(self):
+        observed_at = pd.Timestamp("2026-11-11T04:00:00Z")
+        spec = fetch_and_score.ASSET_DIRECTIONAL_TRENDS_QUERIES["NIFTY"]
+        frame = pd.DataFrame(
+            {
+                "nifty": [100] * 24,
+                "nifty rally": [20] * 24,
+                "nifty 50 rally": [40] * 24,
+                "nifty crash": [10] * 24,
+                "nifty 50 crash": [30] * 24,
+                "nifty all time high": [50] * 24,
+                "nifty 50 all time high": [70] * 24,
+                "nifty sideways": [20] * 24,
+            },
+            index=pd.date_range(observed_at, periods=24, freq="h"),
+        )
+        with patch(
+            "fetch_and_score._trends_observation_time",
+            return_value=observed_at.to_pydatetime(),
+        ):
+            result = fetch_and_score._summarize_asset_directional_trends(
+                frame, "NIFTY", spec
+            )
+
+        self.assertTrue(result["available"])
+        self.assertTrue(result["diagnostic_only"])
+        self.assertEqual(result["anchor_relative_interest_pct"]["bull"], 30.0)
+        self.assertEqual(result["anchor_relative_interest_pct"]["bear"], 20.0)
+        self.assertEqual(result["anchor_relative_interest_pct"]["ath"], 60.0)
+        self.assertEqual(result["query_terms"]["ath"], spec["ath_terms"])
+        self.assertAlmostEqual(
+            sum(result["query_interest_mix_pct"].values()), 100.0, places=1
+        )
+        self.assertNotIn("ath", result["query_interest_mix_pct"])
+
+
 
 if __name__ == "__main__":
     unittest.main()
