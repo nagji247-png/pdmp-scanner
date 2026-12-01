@@ -220,11 +220,9 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
                 self.terms = list(terms)
             def interest_over_time(self):
                 stamp = pd.Timestamp.now(tz="UTC")
+                values = [100, 60, 60, 30, 30] if len(self.terms) == 5 else [100, 60, 30, 10]
                 return pd.DataFrame(
-                    {self.terms[0]: [100] * 24,
-                     self.terms[1]: [60] * 24,
-                     self.terms[2]: [30] * 24,
-                     self.terms[3]: [10] * 24},
+                    {term: [value] * 24 for term, value in zip(self.terms, values)},
                     index=pd.date_range(end=stamp, periods=24, freq="h"),
                 )
 
