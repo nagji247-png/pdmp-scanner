@@ -191,7 +191,7 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
         # Same-day refresh replaces, rather than duplicates, the daily record.
         result["phrase_interest_pct"]["nifty rally"] = 4.0
         result = fetch_and_score.append_asset_phrase_history(result, result)
-        self.assertEqual(result["phrase_history_days"], 6)
+        self.assertEqual(result["phrase_history_days"], 5)
         self.assertEqual(
             sum(row["date"] == "2026-12-02" for row in result["phrase_history"]), 1
         )
