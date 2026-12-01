@@ -5180,9 +5180,19 @@ def _asset_rising_diagnostics(rising, asset):
 
 ASSET_DIRECTIONAL_TRENDS_QUERIES = {
     # Search-interest diagnostics only. Query volume is not proof of trader positioning.
-    "NIFTY": {"seed": "nifty", "bull": "nifty breakout", "bear": "nifty crash", "neutral": "nifty sideways"},
-    "SENSEX": {"seed": "sensex", "bull": "sensex rally", "bear": "sensex crash", "neutral": "sensex sideways"},
-    "BANKNIFTY": {"seed": "bank nifty", "bull": "bank nifty breakout", "bear": "bank nifty crash", "neutral": "bank nifty sideways"},
+    # Index batches stay within Google's five-term request limit, including the anchor.
+    "NIFTY": {"seed": "nifty", "bull_terms": ["nifty rally", "nifty 50 rally"],
+              "bear_terms": ["nifty crash", "nifty 50 crash"],
+              "ath_terms": ["nifty all time high", "nifty 50 all time high"],
+              "neutral_terms": ["nifty sideways"]},
+    "SENSEX": {"seed": "sensex", "bull_terms": ["sensex rally", "bse sensex rally"],
+               "bear_terms": ["sensex crash", "bse sensex crash"],
+               "ath_terms": ["sensex all time high", "bse sensex all time high"],
+               "neutral_terms": ["sensex sideways"]},
+    "BANKNIFTY": {"seed": "bank nifty", "bull_terms": ["bank nifty rally", "banknifty rally"],
+                  "bear_terms": ["bank nifty crash", "banknifty crash"],
+                  "ath_terms": ["bank nifty all time high", "banknifty all time high"],
+                  "neutral_terms": ["bank nifty sideways"]},
     "GOLD": {"seed": "gold price", "bull": "gold price rise", "bear": "gold price fall", "neutral": "gold price stable"},
     "SILVER": {"seed": "silver price", "bull": "silver price rise", "bear": "silver price fall", "neutral": "silver price stable"},
     "CRUDEOIL": {"seed": "crude oil", "bull": "crude oil price rise", "bear": "crude oil price fall", "neutral": "crude oil price stable"},
@@ -5195,7 +5205,14 @@ def _summarize_asset_directional_trends(df, asset, spec):
         raise ValueError("Google Trends hourly directional-query data is empty")
     stamp = _trends_observation_time(df, f"Google Trends {asset} directional-query timestamp")
     seed = spec["seed"]
-    required = (seed, spec["bull"], spec["bear"], spec["neutral"])
+    grouped = {
+        "bull": spec.get("bull_terms", [spec.get("bull")]),
+        "bear": spec.get("bear_terms", [spec.get("bear")]),
+        "neutral": spec.get("neutral_terms", [spec.get("neutral")]),
+    }
+    grouped = {key: [term for term in terms if term] for key, terms in grouped.items()}
+    ath_terms = [term for term in spec.get("ath_terms", []) if term]
+    required = [seed] + [term for terms in grouped.values() for term in terms] + ath_terms
     missing = [term for term in required if term not in df.columns]
     if missing:
         raise ValueError("Google Trends columns missing: " + ", ".join(missing))
@@ -5203,26 +5220,23 @@ def _summarize_asset_directional_trends(df, asset, spec):
     if not math.isfinite(anchor_recent) or anchor_recent <= 0:
         raise ValueError(f"Google Trends {asset} anchor का ताज़ा search-interest शून्य है")
     ratios = {}
-    for direction in ("bull", "bear", "neutral"):
-        term_recent = float(df[spec[direction]].tail(24).mean())
-        if not math.isfinite(term_recent) or term_recent < 0:
+    for direction, terms in grouped.items():
+        values = [float(df[term].tail(24).mean()) for term in terms]
+        if not values or any(not math.isfinite(value) or value < 0 for value in values):
             raise ValueError(f"Google Trends {asset} {direction} phrase का डेटा अमान्य है")
-        ratios[direction] = round((term_recent / anchor_recent) * 100.0, 2)
-    total = sum(ratios.values())
+        ratios[direction] = round((sum(values) / len(values) / anchor_recent) * 100.0, 2)
+    if ath_terms:
+        ath_values = [float(df[term].tail(24).mean()) for term in ath_terms]
+        if any(not math.isfinite(value) or value < 0 for value in ath_values):
+            raise ValueError(f"Google Trends {asset} ATH phrase का डेटा अमान्य है")
+        ratios["ath"] = round((sum(ath_values) / len(ath_values) / anchor_recent) * 100.0, 2)
+    total = sum(ratios[key] for key in ("bull", "bear", "neutral"))
     if not math.isfinite(total) or total <= 0:
         raise ValueError("तीनों asset-specific directional phrases का ताज़ा search-interest शून्य है")
-    mix = {key: round(value / total * 100.0, 1) for key, value in ratios.items()}
-    return {
-        "available": True,
-        "diagnostic_only": True,
-        "asset": asset,
-        "seed": seed,
-        "source": "Google Trends interest_over_time · India",
-        "timeframe": "now 1-d",
-        "source_data_time": stamp.isoformat(),
-        "anchor_relative_interest_pct": ratios,
-        "query_interest_mix_pct": mix,
-        "query_terms": {key: spec[key] for key in ("bull", "bear", "neutral")},
+    mix = {key: round(ratios[key] / total * 100.0, 1) for key in ("bull", "bear", "neutral")}
+    query_terms = {key: terms for key, terms in grouped.items()}
+    if ath_terms:
+        query_terms["ath"] = ath_terms
         "interpretation": (
             "ये तीन चुने हुए search phrases की seed-relative खोज-रुचि है; "
             "यह सभी traders/खोजों का प्रतिशत या वास्तविक position नहीं है। "
@@ -5251,9 +5265,26 @@ def fetch_asset_directional_trends_diagnostics():
             # Space independent asset payloads to reduce burst pressure.
             if position:
                 time.sleep(2)
-            terms = [spec["seed"], spec["bull"], spec["bear"], spec["neutral"]]
-            py.build_payload(terms, timeframe="now 1-d", geo="IN")
-            frame = py.interest_over_time()
+            if "bull_terms" in spec:
+                # Two small batches: max five terms each, with the same seed anchor.
+                first_terms = [spec["seed"]] + spec["bull_terms"] + spec["bear_terms"]
+                second_terms = [spec["seed"]] + spec["ath_terms"] + spec["neutral_terms"]
+                py.build_payload(first_terms, timeframe="now 1-d", geo="IN")
+                first_frame = py.interest_over_time()
+                first_stamp = _trends_observation_time(first_frame, f"Google Trends {asset} batch 1")
+                time.sleep(2)
+                py.build_payload(second_terms, timeframe="now 1-d", geo="IN")
+                second_frame = py.interest_over_time()
+                second_stamp = _trends_observation_time(second_frame, f"Google Trends {asset} batch 2")
+                if abs((second_stamp - first_stamp).total_seconds()) > TRENDS_MAX_AGE_MINUTES * 60:
+                    raise ValueError("Google Trends index phrase batches के timestamps में बहुत अंतर है")
+                frame = first_frame.join(second_frame.drop(columns=[spec["seed"]]), how="inner")
+                if frame.empty:
+                    raise ValueError("Google Trends index phrase batches में समान timestamps नहीं मिले")
+            else:
+                terms = [spec["seed"], spec["bull"], spec["bear"], spec["neutral"]]
+                py.build_payload(terms, timeframe="now 1-d", geo="IN")
+                frame = py.interest_over_time()
             output[asset] = _summarize_asset_directional_trends(frame, asset, spec)
             diagnostic = output[asset]
             ratios = diagnostic.get("anchor_relative_interest_pct") or {}
