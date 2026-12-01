@@ -6084,6 +6084,21 @@ def update_participant_oi_history(*snapshots):
 
 
 
+def trends_slot_average_compatible(slot_records, required_slots):
+    """Return whether all successful daily slots share one basis and timeframe."""
+    records = [slot_records.get(key) for key in required_slots]
+    if not records or any(
+        not isinstance(record, dict) or record.get("status") != "success"
+        for record in records
+    ):
+        return False
+    signatures = {
+        (str(record.get("basis") or ""), str(record.get("timeframe") or ""))
+        for record in records
+    }
+    return len(signatures) == 1 and all(next(iter(signatures)))
+
+
 def compact_trends_slot_evidence(trends):
     """Keep compact, point-in-time proof for each scheduled Google Trends slot."""
     labels = {"0915": "09:15", "1100": "11:00", "1300": "13:00", "1900": "19:00"}
@@ -6693,14 +6708,8 @@ def main():
     # Daily averages are valid only when every slot uses the same source basis
     # and the same observation window. Never mix hourly anchor-relative and
     # related-query/fallback samples into one average.
-    _slot_signatures = {
-        (str(slot_records[key].get("basis") or ""),
-         str(slot_records[key].get("timeframe") or ""))
-        for key in required_slots
-    } if all_slots_ok else set()
-    _slot_average_compatible = (
-        all_slots_ok and len(_slot_signatures) == 1
-        and all(next(iter(_slot_signatures)))
+    _slot_average_compatible = trends_slot_average_compatible(
+        slot_records, required_slots
     )
     if all_slots_ok and not _slot_average_compatible:
         all_slots_ok = False
