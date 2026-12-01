@@ -2622,9 +2622,17 @@ function renderInstruments(instruments, participantOI, observedAt) {
 function renderTrends(t) {
   const box = document.getElementById("trends");
   if (!t) t = { ok: false, error: "अभी कोई Trends डेटा नहीं" };
-  const failed = !t.ok || !!t.stale;
-  const stale = t.stale
-    ? `<div class="warn">यह reading तय सीमा से पुरानी है; पुराना मूड छिपाया गया है।</div>`
+  const failed = !t.ok;
+  const stale = !!t.stale;
+  const sourceStamp = t.source_data_time || t.as_of;
+  const sourceDate = sourceStamp ? new Date(sourceStamp) : null;
+  const ageMinutes = sourceDate && Number.isFinite(sourceDate.getTime())
+    ? Math.max(0, Math.floor((Date.now() - sourceDate.getTime()) / 60000)) : null;
+  const ageLabel = ageMinutes == null ? "उम्र उपलब्ध नहीं"
+    : ageMinutes < 60 ? ageMinutes + " मिनट पुरानी"
+    : Math.floor(ageMinutes / 60) + " घंटे " + (ageMinutes % 60) + " मिनट पुरानी";
+  const staleNotice = stale
+    ? `<div class="warn">आख़िरी सफल reading ${esc(ageLabel)} है · स्रोत समय: ${sourceStamp ? esc(istTime(sourceStamp)) + " IST" : "उपलब्ध नहीं"}। यह केवल जानकारी के लिए है; TRINETRA मुख्य स्कोर में शामिल नहीं है।</div>`
     : (t.cached
       ? `<div class="sub">हाल की सफल Google Trends reading · स्रोत समय: ${esc(istTime(t.as_of))}</div>`
       : "");
@@ -2639,27 +2647,26 @@ function renderTrends(t) {
   ].reduce((best, item) => item.value > best.value ? item : best,
     { label: "NEUTRAL", value: neutralScore, className: "neutral-score" });
   // 7-दिन related-query sample को आज का live crowd mood न दिखाएँ।
-  const hasCurrentMood = !failed && t.today_bull_pct != null
+  const hasDisplayMood = (t.ok || stale) && t.today_bull_pct != null
     && t.today_basis !== "related_queries_7d"
     && Number.isFinite(Number(t.today_bull_pct));
+  const hasCurrentMood = hasDisplayMood && !stale;
   const hasScores = hasCurrentMood && [t.bull_score_pct, t.bear_score_pct, t.neutral_score_pct]
     .every(value => value != null && Number.isFinite(Number(value)));
-  const fearValue = Number(t.bear_sum_pct);
-  const greedValue = Number(t.bull_sum_pct);
-  const hasFearGreed = hasCurrentMood && Number.isFinite(fearValue) && Number.isFinite(greedValue) && (fearValue + greedValue) > 0;
-  const fearShare = hasFearGreed ? fearValue / (fearValue + greedValue) * 100 : null;
-  const greedShare = hasFearGreed ? 100 - fearShare : null;
+  // Backend bull_sum_pct / bear_sum_pct are anchor-relative interest points,
+  // not shares of a total and not percentages of people.
+  const fearPoints = Number(t.bear_sum_pct);
+  const greedPoints = Number(t.bull_sum_pct);
+  const hasFearGreed = hasDisplayMood && Number.isFinite(fearPoints) && Number.isFinite(greedPoints);
+  const totalPoints = hasFearGreed ? fearPoints + greedPoints : 0;
   const fearGreedBlock = hasFearGreed ? `
     <div class="panel" style="padding:14px;margin-top:12px;background:#1b263b;border-color:#2a3b58">
-      <div style="font-weight:800;margin-bottom:10px">Fear vs greed search interest right now</div>
+      <div style="font-weight:800;margin-bottom:10px">Fear vs greed · Google खोज-रुचि</div>
       <div style="display:flex;justify-content:space-between;gap:8px;font-weight:800;margin-bottom:7px">
-        <span class="neg">Fear ${fearShare.toFixed(1)}%</span><span class="pos">Greed ${greedShare.toFixed(1)}%</span>
+        <span class="neg">Fear ${fearPoints.toFixed(2)} बिंदु</span><span class="pos">Greed ${greedPoints.toFixed(2)} बिंदु</span>
       </div>
-      <div style="height:12px;border-radius:99px;overflow:hidden;display:flex;background:#29364d">
-        <div style="width:${fearShare}%;background:#f04452"></div><div style="width:${greedShare}%;background:#16b364"></div>
-      </div>
-      <div style="font-weight:800;margin-top:9px">${Math.abs(fearShare-greedShare)<5 ? "BALANCED" : fearShare>greedShare ? "FEAR-LEANING" : "GREED-LEANING"}</div>
-      <div class="sub" style="margin-top:6px">Crash/fall खोज बनाम rally/rise खोज की आपसी सापेक्ष रुचि। यह वास्तविक खरीद/बिक्री या लोगों की संख्या नहीं है।</div>
+      <div style="font-weight:800;margin-top:9px">${totalPoints < 1 ? "बहुत कम खोज-रुचि" : Math.abs(fearPoints-greedPoints)<0.05 ? "BALANCED" : fearPoints>greedPoints ? "FEAR-LEANING" : "GREED-LEANING"}</div>
+      <div class="sub" style="margin-top:6px">ये Nifty anchor के मुकाबले सापेक्ष खोज-रुचि के बिंदु हैं; वास्तविक लोगों की संख्या या खरीद/बिक्री का प्रतिशत नहीं। ${stale ? "यह पुरानी reading है।" : ""}</div>
     </div>` : "";
   const scoreBlock = hasScores ? `
     <div class="trends-score-layout">
@@ -2685,7 +2692,7 @@ function renderTrends(t) {
       <div class="sub" style="margin-top:5px">Crowd Bull % का आधार अलग है: केवल BULLISH + BEARISH। इसलिए Crowd Bull % और इस तीन-भाग विभाजन की सीधे तुलना न करें।</div>
       <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${t.as_of ? "स्रोत समय: "+esc(istTime(t.as_of))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
     </details>`;
-  const ct = failed ? [] : (t.crowd_terms || []);
+  const ct = (failed && !stale) ? [] : (t.crowd_terms || []);
   const topOf = (dir) => {
     const xs = ct.filter(p => p.dir === dir && p.today_pct != null);
     if (!xs.length) return null;
@@ -2730,7 +2737,7 @@ function renderTrends(t) {
   }).join("");
 
   box.innerHTML = `
-    ${stale}
+    ${staleNotice}
     ${scoreBlock}
     ${hasScores ? scoreDetails : ""}
     ${fearGreedBlock}
