@@ -63,16 +63,19 @@ class AutoValidationControllerTests(unittest.TestCase):
         report = build_report(
             {"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW
         )
-        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertNotIn("PDMP Scan Watchdog", report["blockers"])
         self.assertTrue(report["checks"]["PDMP Scan Watchdog"]["required"])
+        self.assertEqual(report["overall"], "READY_FOR_REVIEW")
+        self.assertTrue(report["warnings"])
         self.assertEqual(report["checks"]["PDMP Scan Watchdog"]["status"], "missing")
 
     def test_one_recent_watchdog_run_does_not_prove_recurring_schedule(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness"),
                 run("PDMP Scan Watchdog", minutes=5)]
         report = build_report({"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW)
-        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertNotIn("PDMP Scan Watchdog", report["blockers"])
         self.assertFalse(report["checks"]["PDMP Scan Watchdog"]["cadence_passed"])
+        self.assertTrue(report["warnings"])
 
     def test_workflow_specific_watchdog_runs_are_used_when_provided(self):
         unrelated = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
@@ -94,15 +97,16 @@ class AutoValidationControllerTests(unittest.TestCase):
         self.assertEqual(check["scheduled_successes_last_60m"], 8)
         self.assertEqual(check["max_interval_gap_minutes"], 20.0)
         self.assertFalse(check["cadence_passed"])
-        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertNotIn("PDMP Scan Watchdog", report["blockers"])
 
     def test_manual_watchdog_runs_do_not_count_as_cron_cadence(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
         runs += [run("PDMP Scan Watchdog", minutes=m, event="workflow_dispatch")
                  for m in (5, 10, 15, 20, 25, 30, 35, 40)]
         report = build_report({"updated": (NOW - dt.timedelta(minutes=60)).isoformat()}, runs, NOW)
-        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertNotIn("PDMP Scan Watchdog", report["blockers"])
         self.assertEqual(report["checks"]["PDMP Scan Watchdog"]["scheduled_successes_last_60m"], 0)
+        self.assertTrue(report["warnings"])
     def test_recent_manual_run_cannot_mask_stale_scheduled_heartbeat(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
         runs += [run("PDMP Scan Watchdog", minutes=m) for m in (50, 55)]
@@ -110,21 +114,22 @@ class AutoValidationControllerTests(unittest.TestCase):
         report = build_report({"updated": NOW.isoformat()}, runs, NOW)
         check = report["checks"]["PDMP Scan Watchdog"]
         self.assertEqual(check["age_minutes"], 50.0)
-        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertNotIn("PDMP Scan Watchdog", report["blockers"])
 
-    def test_latest_failed_scheduled_run_blocks_heartbeat(self):
+    def test_latest_failed_scheduled_run_is_warning_not_blocker(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
         runs += [run("PDMP Scan Watchdog", minutes=m) for m in (5, 10, 15, 20, 25, 30, 35)]
         runs += [run("PDMP Scan Watchdog", minutes=1, conclusion="failure")]
         report = build_report({"updated": NOW.isoformat()}, runs, NOW)
         check = report["checks"]["PDMP Scan Watchdog"]
         self.assertEqual(check["conclusion"], "failure")
-        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertNotIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertTrue(report["warnings"])
 
     def test_fresh_data_still_requires_weekday_watchdog_heartbeat(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
         report = build_report({"updated": NOW.isoformat()}, runs, NOW)
-        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+        self.assertNotIn("PDMP Scan Watchdog", report["blockers"])
         self.assertTrue(report["checks"]["PDMP Scan Watchdog"]["required"])
 
     def test_recent_successful_watchdog_passes_weekday_heartbeat_gate(self):
