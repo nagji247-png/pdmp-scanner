@@ -6690,6 +6690,23 @@ def main():
         isinstance(slot_records.get(key), dict) and slot_records[key].get("status") == "success"
         for key in required_slots
     )
+    # Daily averages are valid only when every slot uses the same source basis
+    # and the same observation window. Never mix hourly anchor-relative and
+    # related-query/fallback samples into one average.
+    _slot_signatures = {
+        (str(slot_records[key].get("basis") or ""),
+         str(slot_records[key].get("timeframe") or ""))
+        for key in required_slots
+    } if all_slots_ok else set()
+    _slot_average_compatible = (
+        all_slots_ok and len(_slot_signatures) == 1
+        and all(next(iter(_slot_signatures)))
+    )
+    if all_slots_ok and not _slot_average_compatible:
+        all_slots_ok = False
+        trends["daily_status_note"] = (
+            "दैनिक औसत रोका गया: चारों स्लॉट का डेटा-आधार या अवधि समान नहीं है"
+        )
     # अगर इस रन में नई reading नहीं मिली, तो आज के slots में सबसे नई
     # सफल reading को 6 घंटे तक दिखाएँ; पुरानी/दूसरे दिन की reading नहीं।
     if not trends.get("ok"):
@@ -6707,7 +6724,9 @@ def main():
             _stamp, _key, _record = max(_valid_slots, key=lambda item: item[0])
             _crowd = _record.get("crowd_pct")
             trends = {
-                "ok": True, "stale": False, "cached": True,
+                # A prior slot reused after the current fetch failed is display-only.
+                # It must never pass the main Crowd Score freshness gate.
+                "ok": True, "stale": True, "cached": True,
                 "source_data_time": _stamp.isoformat(),
                 "as_of": _stamp.isoformat(),
                 "source_timeframe": _record.get("timeframe"),
@@ -6733,7 +6752,7 @@ def main():
          "status": slot_records.get(key, {}).get("status", "pending")}
         for key in required_slots
     ]
-    if all_slots_ok and trends_scan and slot_id in slot_labels:
+    if _slot_average_compatible and trends_scan and slot_id in slot_labels:
         for field, output_key in (
             ("bull_pct", "bull_score_pct"),
             ("bear_pct", "bear_score_pct"),
@@ -6821,7 +6840,22 @@ def main():
 
     # अंतिम इंडेक्स स्कोर: केवल सत्यापित News और Google Trends; दोनों उपलब्ध हों तो 50/50.
     # NSE participant OI और CLIENT adjustment अलग diagnostic हैं, final score में शामिल नहीं।
-    fresh_trends = bool(trends.get("ok") and not trends.get("stale"))
+    _trend_source_stamp = _parse_slot_time(trends.get("source_data_time"))
+    _trend_source_age_minutes = (
+        (now_utc - _trend_source_stamp.astimezone(dt.timezone.utc)).total_seconds() / 60
+        if _trend_source_stamp else None
+    )
+    fresh_trends = bool(
+        trends.get("ok") and not trends.get("stale")
+        and _trend_source_age_minutes is not None
+        and -5 <= _trend_source_age_minutes <= TRENDS_MAX_AGE_MINUTES
+    )
+    if trends.get("ok") and not fresh_trends:
+        trends["stale"] = True
+        trends["freshness_error"] = (
+            "Google Trends source observation is missing or older than "
+            f"{TRENDS_MAX_AGE_MINUTES} minutes"
+        )
     crowd_bull = trends.get("crowd_bull_pct") if fresh_trends else None
     crowd_total_bull = trends.get("bull_score_pct") if fresh_trends else None
     crowd_bear = trends.get("bear_score_pct") if fresh_trends else None
