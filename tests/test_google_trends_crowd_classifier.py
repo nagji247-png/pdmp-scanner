@@ -18,11 +18,11 @@ class GoogleTrendsCrowdClassifierTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertEqual(tq_dir(phrase), "informational")
 
-    def test_market_check_phrases_are_informational(self):
+    def test_market_check_phrases_are_neutral(self):
         for phrase in ("nifty today", "sensex live", "share market aaj",
                        "nifty aaj", "nifty option chain"):
             with self.subTest(phrase=phrase):
-                self.assertEqual(tq_dir(phrase), "informational")
+                self.assertEqual(tq_dir(phrase), "neutral")
 
     def test_explicit_flat_phrases_are_neutral(self):
         self.assertEqual(tq_dir("nifty sideways"), "neutral")
