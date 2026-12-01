@@ -25294,8 +25294,87 @@
           "future_stock_net": 295706
         }
       }
+    },
+    {
+      "date": "2026-12-01",
+      "source": "NSE official participant-wise OI",
+      "scope": "F&O participant totals; stock F&O is aggregate, not per individual stock",
+      "participants": {
+        "CLIENT": {
+          "future_index_long": 153379,
+          "future_index_short": 81334,
+          "index_call_long": 2217099,
+          "index_call_short": 2187213,
+          "index_put_long": 1928561,
+          "index_put_short": 2329371,
+          "future_stock_long": 3087169,
+          "future_stock_short": 243110,
+          "stock_call_long": 1640330,
+          "stock_call_short": 924675,
+          "stock_put_long": 672649,
+          "stock_put_short": 803709,
+          "future_index_net": 72045,
+          "index_call_net": 29886,
+          "index_put_net": -400810,
+          "future_stock_net": 2844059
+        },
+        "DII": {
+          "future_index_long": 52886,
+          "future_index_short": 38483,
+          "index_call_long": 4475,
+          "index_call_short": 846,
+          "index_put_long": 46542,
+          "index_put_short": 1764,
+          "future_stock_long": 311236,
+          "future_stock_short": 4340668,
+          "stock_call_long": 2327,
+          "stock_call_short": 322739,
+          "stock_put_long": 42262,
+          "stock_put_short": 14966,
+          "future_index_net": 14403,
+          "index_call_net": 3629,
+          "index_put_net": 44778,
+          "future_stock_net": -4029432
+        },
+        "FII": {
+          "future_index_long": 39078,
+          "future_index_short": 124195,
+          "index_call_long": 436149,
+          "index_call_short": 500292,
+          "index_put_long": 662702,
+          "index_put_short": 395362,
+          "future_stock_long": 3442841,
+          "future_stock_short": 2550372,
+          "stock_call_long": 192562,
+          "stock_call_short": 241262,
+          "stock_put_long": 220958,
+          "stock_put_short": 185089,
+          "future_index_net": -85117,
+          "index_call_net": -64143,
+          "index_put_net": 267340,
+          "future_stock_net": 892469
+        },
+        "PRO": {
+          "future_index_long": 32382,
+          "future_index_short": 33713,
+          "index_call_long": 691449,
+          "index_call_short": 660821,
+          "index_put_long": 729941,
+          "index_put_short": 641248,
+          "future_stock_long": 678803,
+          "future_stock_short": 385899,
+          "stock_call_long": 814560,
+          "stock_call_short": 1161103,
+          "stock_put_long": 793717,
+          "stock_put_short": 725822,
+          "future_index_net": -1331,
+          "index_call_net": 30628,
+          "index_put_net": 88693,
+          "future_stock_net": 292904
+        }
+      }
     }
   ],
-  "updated_at": "2026-12-01T12:07Z",
-  "added_this_run": 0
+  "updated_at": "2026-12-01T17:57Z",
+  "added_this_run": 1
 }
