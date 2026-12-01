@@ -209,6 +209,9 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     data_fresh = data_age is not None and 0 <= data_age <= 45
     if not data_fresh:
         blockers.append("data.json freshness")
+    trends_check = validate_google_trends(data, now)
+    if trends_check["status"] != "FRESH":
+        blockers.append("Google Trends source data")
 
     # Verify the watchdog heartbeat every weekday, even while published
     # data is fresh. This detects a silently inactive schedule before
@@ -314,6 +317,8 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
             "fresh": data_fresh,
         },
         "checks": checks,
+        "snapshot_file_checks": validate_snapshot_files(snapshot_files or {}, now),
+        "google_trends": trends_check,
         "cloudflare": cloudflare,
         "blockers": blockers,
         "policy": "Read-only audit only. READY_FOR_REVIEW means freshness gates passed; it is not permission to update scores. This controller never fabricates data, changes component weights, or writes production scores.",
@@ -376,6 +381,7 @@ def main() -> None:
         payload.get("workflow_runs", []),
         cloudflare=cloudflare,
         watchdog_runs=watchdog_payload.get("workflow_runs", []),
+        snapshot_files=fetch_main_snapshot_files(repo, token),
     )
     with open("auto_validation_report.json", "w", encoding="utf-8") as handle:
         json.dump(report, handle, ensure_ascii=False, indent=2)
