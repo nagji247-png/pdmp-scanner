@@ -44,7 +44,7 @@ jobs:
       - name: Live official NSE and BSE cash-source validation (latest completed session)
         if: github.event_name == 'pull_request'
         run: |
-          CASH_DATE="2026-11-06"
+          CASH_DATE="$(python -c 'from run_three_index_cash_basket import latest_completed_session_date; print(latest_completed_session_date().isoformat())')"
           python nse_cm_bhavcopy_archive.py --date "$CASH_DATE"
           python bse_cm_bhavcopy_archive.py --date "$CASH_DATE"
           python index_constituent_rosters.py --date "$CASH_DATE"
