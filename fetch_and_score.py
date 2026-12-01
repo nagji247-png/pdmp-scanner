@@ -4628,7 +4628,7 @@ TQ_INFORMATION_WORDS = ["news", "chart", "index", "market", "stock", "share",
                         "target", "targets", "buy", "sell", "high", "low", "up", "down",
                         "आज", "भाव", "समाचार", "चार्ट", "शेयर", "बाजार", "बाज़ार",
                         "निफ्टी", "सेंसेक्स", "बैंक", "ऑप्शन", "चेन", "भविष्यवाणी", "लाइव"]
-TQ_MARKET_CHECK_WORDS = ["today", "live", "price", "option", "options", "chain", "current",
+TQ_MARKET_CHECK_WORDS = ["today", "aaj", "live", "price", "option", "options", "chain", "current",
                          "आज", "लाइव", "भाव", "कीमत", "ऑप्शन", "चेन", "वर्तमान"]
 TQ_MIN_WEIGHT = 0.01  # कोई भी वास्तविक non-zero reading स्वीकार; शून्य/अनुपलब्ध डेटा अस्वीकार
 
@@ -5258,7 +5258,7 @@ def _summarize_asset_directional_trends(df, asset, spec):
 
 
 def fetch_asset_directional_trends_diagnostics():
-    """One fresh, asset-scoped phrase batch per asset; scheduled slots only in production."""
+    """Fresh asset-scoped phrase batches; index diagnostics use two batches, scheduled slots only in production."""
     from google_trends_relay import build_trend_req
 
     output = {}
@@ -5309,6 +5309,7 @@ def fetch_asset_directional_trends_diagnostics():
                 f"bullish_anchor_interest={ratios.get('bull')} "
                 f"bearish_anchor_interest={ratios.get('bear')} "
                 f"neutral_anchor_interest={ratios.get('neutral')} "
+                f"ath_anchor_interest={ratios.get('ath')} "
                 f"source_data_time={diagnostic.get('source_data_time')} "
                 f"denominator=three_phrase_interest_mix"
             )
