@@ -181,5 +181,45 @@ class AutoValidationControllerTests(unittest.TestCase):
         report = build_report({"updated": NOW.isoformat()}, runs, NOW)
         self.assertIn("Google Trends source data", report["blockers"])
 
+
+    def test_snapshot_file_checks_validate_source_dates_and_real_coverage(self):
+        files = {
+            "fpi-sector-data.json": {"history": [{"end_date": "2026-11-15", "sectors": [{} for _ in range(22)]}]},
+            "sector-analysis.json": {"expected_market_date": "2026-11-30", "companies": [
+                {"ok": True, "date": "2026-11-30"} for _ in range(8)
+            ]},
+            "index_constituent_rosters.json": {
+                "captured_at": "2026-11-30T03:00:00Z",
+                "rosters": {
+                    "NIFTY": {"members": [{} for _ in range(50)]},
+                    "BANKNIFTY": {"members": [{} for _ in range(14)]},
+                    "SENSEX": {"members": [{} for _ in range(30)]},
+                },
+            },
+            "mcx_bhavcopy_archive.json": {"records": [
+                {"date": "2026-11-26", "contract_count": 10},
+                {"date": "2026-11-27", "contract_count": 11},
+            ]},
+        }
+        checks = validate_snapshot_files(files, NOW)
+        for filename in files:
+            self.assertEqual(checks[filename]["status"], "FRESH", filename)
+        self.assertEqual(checks["sector-analysis.json"]["valid_row_count"], 8)
+
+    def test_snapshot_file_checks_reject_stale_and_incomplete_payloads(self):
+        files = {
+            "fpi-sector-data.json": {"history": [{"end_date": "2026-09-01", "sectors": [{} for _ in range(22)]}]},
+            "sector-analysis.json": {"expected_market_date": "2026-11-30", "companies": [
+                {"ok": True, "date": "2026-11-30"}, {"ok": False, "date": "2026-11-30"}
+            ]},
+            "index_constituent_rosters.json": {"captured_at": "2026-11-30T03:00:00Z", "rosters": {}},
+            "mcx_bhavcopy_archive.json": {"records": [{"date": "2026-11-27", "contract_count": 0}]},
+        }
+        checks = validate_snapshot_files(files, NOW)
+        self.assertEqual(checks["fpi-sector-data.json"]["status"], "STALE")
+        self.assertEqual(checks["sector-analysis.json"]["status"], "INCOMPLETE")
+        self.assertEqual(checks["index_constituent_rosters.json"]["status"], "INCOMPLETE")
+        self.assertEqual(checks["mcx_bhavcopy_archive.json"]["status"], "INCOMPLETE")
+
 if __name__ == "__main__":
     unittest.main()
