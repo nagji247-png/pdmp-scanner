@@ -2,7 +2,7 @@ import datetime as dt
 import unittest
 from unittest.mock import patch
 
-from auto_validation_controller import OBSERVED, build_report, check_cloudflare_health, fetch_main_data, validate_google_trends
+from auto_validation_controller import OBSERVED, build_report, check_cloudflare_health, fetch_main_data, validate_google_trends, validate_snapshot_files
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 11, 30, 3, 30, tzinfo=UTC)
