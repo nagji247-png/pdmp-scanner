@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Archive official NSE UDiFF FUTIDX rows for index-futures research.
+"""Archive official NSE UDiFF IDF rows for index-futures research.
 
 The archive is deliberately diagnostic-only. It never creates a trading signal
 or marks the Index Futures score component as validated.
@@ -24,7 +24,7 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 ARCHIVE_PATH = Path("nse_index_futures_archive.json")
 CALENDAR_PATH = Path("exchange_calendar.json")
 BASE_URL = "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_{date}_F_0000.csv.zip"
-SOURCE = "NSE official F&O UDiFF Common Bhavcopy Final · FUTIDX"
+SOURCE = "NSE official F&O UDiFF Common Bhavcopy Final · IDF"
 SYMBOLS = ("NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY", "NIFTYNXT50")
 KEEP_SESSIONS = 260
 HEADERS = {
@@ -89,7 +89,7 @@ def parse_udiff_zip(payload, expected_date, symbols=SYMBOLS):
             continue
         if str(get("src") or "").strip().upper() != "NSE":
             continue
-        if str(get("fininstrmtp") or "").strip().upper() != "FUTIDX":
+        if str(get("fininstrmtp") or "").strip().upper() != "IDF":
             continue
         symbol = str(get("tckrsymb") or "").strip().upper()
         if symbol not in selected:
@@ -102,23 +102,23 @@ def parse_udiff_zip(payload, expected_date, symbols=SYMBOLS):
         oi_change = parse_number(get("chnginopnintrst"), integer=True)
         close = parse_number(get("clspric"))
         if oi is None or oi < 0 or oi_change is None or close is None or close <= 0:
-            raise ValueError(f"invalid FUTIDX OI/change/close for {symbol} {expiry}")
+            raise ValueError(f"invalid IDF OI/change/close for {symbol} {expiry}")
         key = (symbol, expiry.isoformat())
         if key in seen:
-            raise ValueError(f"duplicate FUTIDX contract row: {key}")
+            raise ValueError(f"duplicate IDF contract row: {key}")
         seen.add(key)
         records.append({
-            "symbol": symbol, "instrument_type": "FUTIDX",
+            "symbol": symbol, "instrument_type": "IDF",
             "expiry": expiry.isoformat(), "open_interest": oi,
             "change_in_oi": oi_change, "close": round(close, 6),
         })
     if not records:
-        raise ValueError("no NSE FUTIDX rows found for configured index symbols")
+        raise ValueError("no NSE IDF rows found for configured index symbols")
     counts = {symbol: sum(1 for row in records if row["symbol"] == symbol) for symbol in selected}
     # NIFTY and BANKNIFTY are mandatory for the requested index-futures pipeline.
     absent = [symbol for symbol in ("NIFTY", "BANKNIFTY") if counts.get(symbol, 0) == 0]
     if absent:
-        raise ValueError("required index FUTIDX symbols absent: " + ", ".join(absent))
+        raise ValueError("required index IDF symbols absent: " + ", ".join(absent))
     return sorted(records, key=lambda row: (row["symbol"], row["expiry"]))
 
 

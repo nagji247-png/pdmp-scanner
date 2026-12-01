@@ -14,9 +14,9 @@ import nse_index_futures_archive as archive
 class NSEIndexFuturesArchiveTests(unittest.TestCase):
     def zip_payload(self, rows=None):
         rows = rows or [
-            ["2026-11-27", "FO", "NSE", "FUTIDX", "NIFTY", "2026-12-29", "100000", "1200", "26100"],
-            ["2026-11-27", "FO", "NSE", "FUTIDX", "BANKNIFTY", "2026-12-29", "50000", "-300", "59000"],
-            ["2026-11-27", "FO", "NSE", "FUTIDX", "NIFTY", "2027-01-28", "25000", "500", "26200"],
+            ["2026-11-27", "FO", "NSE", "IDF", "NIFTY", "2026-12-29", "100000", "1200", "26100"],
+            ["2026-11-27", "FO", "NSE", "IDF", "BANKNIFTY", "2026-12-29", "50000", "-300", "59000"],
+            ["2026-11-27", "FO", "NSE", "IDF", "NIFTY", "2027-01-28", "25000", "500", "26200"],
         ]
         output = io.StringIO()
         writer = csv.writer(output)
@@ -33,34 +33,34 @@ class NSEIndexFuturesArchiveTests(unittest.TestCase):
         self.assertEqual(len(rows), 3)
         self.assertEqual(rows[0]["symbol"], "BANKNIFTY")
         self.assertEqual(rows[1]["expiry"], "2026-12-29")
-        self.assertTrue(all(row["instrument_type"] == "FUTIDX" for row in rows))
+        self.assertTrue(all(row["instrument_type"] == "IDF" for row in rows))
 
     def test_parser_fails_closed_for_bad_zip_missing_symbol_duplicate_and_bad_values(self):
         with self.assertRaisesRegex(ValueError, "valid ZIP"):
             archive.parse_udiff_zip(b"not a zip", "2026-11-27")
-        with self.assertRaisesRegex(ValueError, "required index FUTIDX symbols absent"):
+        with self.assertRaisesRegex(ValueError, "required index IDF symbols absent"):
             archive.parse_udiff_zip(self.zip_payload([
-                ["2026-11-27", "FO", "NSE", "FUTIDX", "NIFTY", "2026-12-29", "1", "1", "100"]
+                ["2026-11-27", "FO", "NSE", "IDF", "NIFTY", "2026-12-29", "1", "1", "100"]
             ]), "2026-11-27")
         duplicate = [
-            ["2026-11-27", "FO", "NSE", "FUTIDX", "NIFTY", "2026-12-29", "1", "1", "100"],
-            ["2026-11-27", "FO", "NSE", "FUTIDX", "BANKNIFTY", "2026-12-29", "1", "1", "100"],
-            ["2026-11-27", "FO", "NSE", "FUTIDX", "NIFTY", "2026-12-29", "1", "1", "100"],
+            ["2026-11-27", "FO", "NSE", "IDF", "NIFTY", "2026-12-29", "1", "1", "100"],
+            ["2026-11-27", "FO", "NSE", "IDF", "BANKNIFTY", "2026-12-29", "1", "1", "100"],
+            ["2026-11-27", "FO", "NSE", "IDF", "NIFTY", "2026-12-29", "1", "1", "100"],
         ]
-        with self.assertRaisesRegex(ValueError, "duplicate FUTIDX"):
+        with self.assertRaisesRegex(ValueError, "duplicate IDF"):
             archive.parse_udiff_zip(self.zip_payload(duplicate), "2026-11-27")
         invalid = [
-            ["2026-11-27", "FO", "NSE", "FUTIDX", "NIFTY", "2026-12-29", "bad", "1", "100"],
-            ["2026-11-27", "FO", "NSE", "FUTIDX", "BANKNIFTY", "2026-12-29", "1", "1", "100"],
+            ["2026-11-27", "FO", "NSE", "IDF", "NIFTY", "2026-12-29", "bad", "1", "100"],
+            ["2026-11-27", "FO", "NSE", "IDF", "BANKNIFTY", "2026-12-29", "1", "1", "100"],
         ]
-        with self.assertRaisesRegex(ValueError, "invalid FUTIDX"):
+        with self.assertRaisesRegex(ValueError, "invalid IDF"):
             archive.parse_udiff_zip(self.zip_payload(invalid), "2026-11-27")
 
     def test_parser_rejects_date_mismatch_and_non_index_instruments_are_ignored(self):
         rows = [
-            ["2026-11-26", "FO", "NSE", "FUTIDX", "NIFTY", "2026-12-29", "1", "1", "100"],
-            ["2026-11-27", "FO", "NSE", "FUTSTK", "RELIANCE", "2026-12-29", "1", "1", "100"],
-            ["2026-11-27", "FO", "NSE", "FUTIDX", "BANKNIFTY", "2026-12-29", "1", "1", "100"],
+            ["2026-11-26", "FO", "NSE", "IDF", "NIFTY", "2026-12-29", "1", "1", "100"],
+            ["2026-11-27", "FO", "NSE", "STF", "RELIANCE", "2026-12-29", "1", "1", "100"],
+            ["2026-11-27", "FO", "NSE", "IDF", "BANKNIFTY", "2026-12-29", "1", "1", "100"],
         ]
         with self.assertRaisesRegex(ValueError, "BizDt mismatch"):
             archive.parse_udiff_zip(self.zip_payload(rows), "2026-11-27")
