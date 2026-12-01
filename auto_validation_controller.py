@@ -24,7 +24,7 @@ OBSERVED = {
     "Refresh independent sector analysis": 7 * 24 * 60,
     "Official Index Constituent Roster Refresh": 8 * 24 * 60,
     "Build TRINETRA company data": 36 * 60,
-    "MCX EOD Archive": 36 * 60,
+    "MCX EOD Bhavcopy Archive": 36 * 60,
 }
 
 def parse_time(value: str) -> dt.datetime:
