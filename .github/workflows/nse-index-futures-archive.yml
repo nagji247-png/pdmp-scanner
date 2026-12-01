@@ -2,6 +2,11 @@ name: NSE Index Futures UDiFF EOD Archive
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - "NSE Index Option OI EOD Archive"
+    types: [completed]
+    branches: [main]
   pull_request:
     paths:
       - ".github/workflows/nse-index-futures-archive.yml"
@@ -28,6 +33,7 @@ concurrency:
 
 jobs:
   archive:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -41,9 +47,45 @@ jobs:
         run: |
           python -m py_compile nse_index_futures_archive.py
           python -m unittest discover -s tests -p 'test_nse_index_futures_archive.py' -v
-      - name: Capture official NSE UDiFF FUTIDX snapshot
+      - name: Resolve latest verified NSE OI session
         if: github.event_name != 'pull_request'
-        run: python nse_index_futures_archive.py
+        id: target
+        shell: bash
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          path = Path("nse_index_option_oi.json")
+          if not path.is_file():
+              raise SystemExit("NSE_INDEX_OPTION_OI_ARCHIVE_MISSING")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          dates = [str(row.get("date")) for row in data.get("records", [])
+                   if isinstance(row, dict) and row.get("date")]
+          if not dates:
+              raise SystemExit("NSE_INDEX_OPTION_OI_HAS_NO_DATED_RECORDS")
+          print("trade_date=" + max(dates))
+          PY
+      - name: Check whether this session is already archived
+        if: github.event_name != 'pull_request'
+        id: freshness
+        shell: bash
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          path = Path("nse_index_futures_archive.json")
+          dates = set()
+          if path.is_file():
+              data = json.loads(path.read_text(encoding="utf-8"))
+              dates = {str(row.get("date")) for row in data.get("records", [])
+                       if isinstance(row, dict) and row.get("date")}
+          target = "${{ steps.target.outputs.trade_date }}"
+          print("capture=" + ("false" if target in dates else "true"))
+          print("target_date=" + target)
+          PY
+      - name: Capture official NSE UDiFF FUTIDX snapshot
+        if: github.event_name != 'pull_request' && steps.freshness.outputs.capture == 'true'
+        run: python nse_index_futures_archive.py --date "${{ steps.target.outputs.trade_date }}"
       - name: Commit verified archive
         if: github.event_name != 'pull_request'
         shell: bash
