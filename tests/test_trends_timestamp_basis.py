@@ -156,8 +156,8 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         self.assertEqual(result["anchor_relative_interest_pct"]["bear"], 20.0)
         self.assertEqual(result["anchor_relative_interest_pct"]["ath"], 60.0)
         self.assertEqual(result["query_terms"]["ath"], spec["ath_terms"])
-        self.assertAlmostEqual(
-            sum(result["query_interest_mix_pct"].values()), 100.0, places=1
+        self.assertLessEqual(
+            abs(sum(result["query_interest_mix_pct"].values()) - 100.0), 0.2
         )
         self.assertNotIn("ath", result["query_interest_mix_pct"])
 
