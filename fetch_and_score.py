@@ -4628,6 +4628,8 @@ TQ_INFORMATION_WORDS = ["news", "chart", "index", "market", "stock", "share",
                         "target", "targets", "buy", "sell", "high", "low", "up", "down",
                         "आज", "भाव", "समाचार", "चार्ट", "शेयर", "बाजार", "बाज़ार",
                         "निफ्टी", "सेंसेक्स", "बैंक", "ऑप्शन", "चेन", "भविष्यवाणी", "लाइव"]
+TQ_MARKET_CHECK_WORDS = ["today", "live", "price", "option", "options", "chain", "current",
+                         "आज", "लाइव", "भाव", "कीमत", "ऑप्शन", "चेन", "वर्तमान"]
 TQ_MIN_WEIGHT = 0.01  # कोई भी वास्तविक non-zero reading स्वीकार; शून्य/अनुपलब्ध डेटा अस्वीकार
 
 
@@ -4642,6 +4644,10 @@ def tq_dir(q):
     if bear and not bull:
         return "bear"
     if not bull and not bear and any(w.lower() in tk for w in TQ_NEUTRAL_WORDS):
+        return "neutral"
+    # Common market-check searches (today/live/price/option chain) describe
+    # looking up the market, not sentiment; preserve them as neutral context.
+    if not bull and not bear and any(w.lower() in tk for w in TQ_MARKET_CHECK_WORDS):
         return "neutral"
     if not bull and not bear and any(w.lower() in tk for w in TQ_INFORMATION_WORDS):
         return "informational"
