@@ -329,6 +329,14 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     if watchdog_required and not watchdog_passed:
         blockers.append("PDMP Scan Watchdog")
 
+    # Snapshot checks are enforced in production runs. Unit callers may omit
+    # snapshot_files to test the workflow gates independently.
+    snapshot_checks = validate_snapshot_files(snapshot_files or {}, now)
+    if snapshot_files is not None:
+        for filename, result in snapshot_checks.items():
+            if result["status"] != "FRESH":
+                blockers.append(f"source snapshot: {filename} ({result['status']})")
+
     ready = not blockers
     cloudflare = cloudflare or {"status": "NOT_CONFIGURED", "kv": "NOT_CHECKED", "blocks_score": False}
     return {
@@ -345,7 +353,7 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
             "fresh": data_fresh,
         },
         "checks": checks,
-        "snapshot_file_checks": validate_snapshot_files(snapshot_files or {}, now),
+        "snapshot_file_checks": snapshot_checks,
         "google_trends": trends_check,
         "cloudflare": cloudflare,
         "blockers": blockers,
