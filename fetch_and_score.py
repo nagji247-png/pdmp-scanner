@@ -4816,25 +4816,26 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     if total < TQ_MIN_WEIGHT:
         raise ValueError("Google Trends के classified समूहों का वास्तविक कुल डेटा शून्य/अपर्याप्त है")
     directional_total = bull_total + bear_total
-    # बहुत छोटे raw anchor-relative samples को 100% दिशा में normalize न करें।
-    # 1.0 point से कम directional interest को crowd mood तय करने के लिए अपर्याप्त मानें।
-    if directional_total < 1.0:
-        raise ValueError(
-            f"Google Trends की दिशात्मक खोज-रुचि अपर्याप्त है "
-            f"(bull+bear={directional_total:.2f} anchor-relative points; न्यूनतम 1.00)"
-        )
+    # कम raw directional interest को display करें, लेकिन mood/score तय न करें।
+    # 1.0 anchor-relative point से कम bull+bear पर प्रतिशत normalization भ्रामक होगा।
     bull_pct = bull_total / total * 100
     bear_pct = bear_total / total * 100
     neutral_pct = neutral_total / total * 100
     bull_score = round(bull_pct, 1)
     bear_score = round(bear_pct, 1)
     neutral_score = round(neutral_pct, 1)
-    # केवल एक directional side उपलब्ध हो तो observed ratio दिखाएँ; 50/50 न गढ़ें।
     crowd_direction_pct = (
         bull_total / directional_total * 100
-        if directional_total >= TQ_MIN_WEIGHT else None
+        if directional_total >= 1.0 else None
     )
-    sentiment, label = three_way_crowd_mood(bull_score, bear_score, neutral_score)
+    if directional_total < 1.0:
+        sentiment = "NO DATA"
+        label = (
+            f"दिशात्मक खोज-रुचि अपर्याप्त "
+            f"({directional_total:.2f} anchor-relative points; न्यूनतम 1.00)"
+        )
+    else:
+        sentiment, label = three_way_crowd_mood(bull_score, bear_score, neutral_score)
 
     crowd_terms = [{
         "term": x["term"], "dir": x["direction"], "now": x["weight"],
