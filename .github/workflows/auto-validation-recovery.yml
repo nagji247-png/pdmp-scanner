@@ -1,0 +1,41 @@
+name: TRINETRA Auto Validation Guarded Recovery
+
+on:
+  workflow_run:
+    workflows:
+      - "TRINETRA Auto Validation Master Controller"
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: trinetra-auto-validation-recovery
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout trusted default-branch recovery code
+        uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Download completed validation report
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: trinetra-auto-validation-report
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: .
+      - name: Dispatch one guarded source recovery
+        if: hashFiles('auto_validation_report.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python auto_validation_recovery.py
