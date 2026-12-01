@@ -178,11 +178,11 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
                 self.terms = list(terms)
             def interest_over_time(self):
                 stamp = pd.Timestamp.now(tz="UTC")
+                values = ([100, 60, 60, 30, 30] if len(self.terms) == 5
+                          else [100, 20, 20, 10] if len(self.terms) == 4 and "all time high" in self.terms[1]
+                          else [100, 60, 30, 10])
                 return pd.DataFrame(
-                    {self.terms[0]: [100] * 24,
-                     self.terms[1]: [60] * 24,
-                     self.terms[2]: [30] * 24,
-                     self.terms[3]: [10] * 24},
+                    {term: [value] * 24 for term, value in zip(self.terms, values)},
                     index=pd.date_range(end=stamp, periods=24, freq="h"),
                 )
 
@@ -195,7 +195,7 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
         }):
             result = fetch_asset_directional_trends_diagnostics()
 
-        self.assertEqual(len(FakeTrendReq.calls), 6)
+        self.assertEqual(len(FakeTrendReq.calls), 9)
         self.assertEqual(set(result), {"NIFTY", "SENSEX", "BANKNIFTY", "GOLD", "SILVER", "CRUDEOIL"})
         for asset, item in result.items():
             with self.subTest(asset=asset):
@@ -238,7 +238,7 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
             result = fetch_asset_directional_trends_diagnostics()
 
         self.assertEqual(FakeTrendReq.calls, 2)
-        self.assertTrue(result["NIFTY"]["available"])
+        self.assertFalse(result["NIFTY"]["available"])
         self.assertFalse(result["SENSEX"]["available"])
         self.assertIn("rate limit", result["BANKNIFTY"]["reason"].lower())
         self.assertIn("rate limit", result["GOLD"]["reason"].lower())
@@ -601,15 +601,15 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
 
     def test_asset_directional_trends_are_scoped_to_each_asset(self):
         expected = {
-            "NIFTY": "nifty breakout",
-            "SENSEX": "sensex rally",
-            "BANKNIFTY": "bank nifty breakout",
+            "NIFTY": ["nifty rally", "nifty 50 rally"],
+            "SENSEX": ["sensex rally", "bse sensex rally"],
+            "BANKNIFTY": ["bank nifty rally", "banknifty rally"],
             "GOLD": "gold price rise",
             "SILVER": "silver price rise",
             "CRUDEOIL": "crude oil price rise",
         }
         self.assertEqual(
-            {asset: spec["bull"] for asset, spec in
+            {asset: spec.get("bull_terms", spec.get("bull")) for asset, spec in
              fetch_and_score.ASSET_DIRECTIONAL_TRENDS_QUERIES.items()},
             expected,
         )
