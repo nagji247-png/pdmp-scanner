@@ -116,8 +116,14 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         ), patch.object(fetch_and_score, "BULL_TERMS", ["nifty rally"]), patch.object(
             fetch_and_score, "BEAR_TERMS", ["nifty fall"]
         ), patch.object(fetch_and_score, "NEUTRAL_TERMS", []):
-            with self.assertRaisesRegex(ValueError, "दिशात्मक खोज-रुचि अपर्याप्त"):
-                fetch_and_score._trends_once(timeframe="now 1-d", recent_points=24)
+            result = fetch_and_score._trends_once(timeframe="now 1-d", recent_points=24)
+
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["sentiment_label"], "NO DATA")
+        self.assertIsNone(result["crowd_bull_pct"])
+        self.assertIn("दिशात्मक खोज-रुचि अपर्याप्त", result["crowd_label"])
+        self.assertEqual(result["bull_sum_pct"], 0.01)
+        self.assertEqual(result["bear_sum_pct"], 0.01)
 
 
 
