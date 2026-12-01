@@ -14,6 +14,12 @@ def run(name, minutes=5, conclusion="success", status="completed", event="schedu
             "html_url": "https://example.test/run"}
 
 class AutoValidationControllerTests(unittest.TestCase):
+    def test_empty_mcx_records_are_reported_incomplete_not_crash(self):
+        checks = validate_snapshot_files(
+            {"mcx_bhavcopy_archive.json": {"records": []}}, NOW
+        )
+        self.assertEqual(checks["mcx_bhavcopy_archive.json"]["status"], "INCOMPLETE")
+        self.assertIsNone(checks["mcx_bhavcopy_archive.json"]["source_date"])
     def test_production_data_workflows_are_in_observed_inventory(self):
         expected = {
             "Refresh Daily Stock Buying Activity after OI Archive",
