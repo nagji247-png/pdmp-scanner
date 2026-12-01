@@ -9,17 +9,16 @@ on:
     # 08:30–16:55 IST (03:00–11:25 UTC), every 5 minutes.
     - cron: "*/5 3-10 * * 1-5"
     - cron: "0,5,10,15,20,25 11 * * 1-5"
-    # Outside the market session, check every 30 minutes on IST weekdays.
-    # Monday 00:03–05:33 IST maps to Sunday 18:33–23:33 UTC, so include
-    # Sunday UTC explicitly; otherwise Monday's early-morning heartbeat is missed.
-    - cron: "33 18 * * 0"
-    - cron: "3,33 19-23 * * 0"
-    - cron: "3,33 11-23,0-2 * * 1-5"
-    # Staggered duplicate heartbeat one minute later. This provides a second
-    # independent scheduled attempt if GitHub delays or drops one cron event.
-    - cron: "4 18 * * 0"
-    - cron: "4,34 19-23 * * 0"
-    - cron: "4,34 11-23,0-2 * * 1-5"
+    # Off-hours heartbeat: 15-minute primary checks plus a 5-minute-staggered
+    # backup. Split UTC hour ranges explicitly to avoid a wrapped hour-list.
+    # Monday 00:03–05:33 IST begins Sunday 18:33 UTC.
+    - cron: "3,18,33,48 18-23 * * 0"
+    - cron: "3,18,33,48 0-2 * * 1-5"
+    - cron: "3,18,33,48 11-23 * * 1-5"
+    # Independent backup checks at +5 minutes; total off-hours cadence ~7.5 min.
+    - cron: "8,23,38,53 18-23 * * 0"
+    - cron: "8,23,38,53 0-2 * * 1-5"
+    - cron: "8,23,38,53 11-23 * * 1-5"
   workflow_dispatch:
 
 permissions:

@@ -27,7 +27,12 @@ class WatchdogWorkflowConfigTests(unittest.TestCase):
         watchdog = Path(".github/workflows/scan-watchdog.yml").read_text(encoding="utf-8")
         self.assertIn('cron: "*/5 3-10 * * 1-5"', watchdog)
         self.assertIn('cron: "0,5,10,15,20,25 11 * * 1-5"', watchdog)
-        self.assertIn('cron: "3,33 11-23,0-2 * * 1-5"', watchdog)
+        self.assertIn('cron: "3,18,33,48 18-23 * * 0"', watchdog)
+        self.assertIn('cron: "3,18,33,48 0-2 * * 1-5"', watchdog)
+        self.assertIn('cron: "3,18,33,48 11-23 * * 1-5"', watchdog)
+        self.assertIn('cron: "8,23,38,53 18-23 * * 0"', watchdog)
+        self.assertIn('cron: "8,23,38,53 0-2 * * 1-5"', watchdog)
+        self.assertIn('cron: "8,23,38,53 11-23 * * 1-5"', watchdog)
         self.assertIn("age_minutes <= 35", watchdog)
 
 
