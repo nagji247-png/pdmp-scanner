@@ -135,6 +135,41 @@ def fetch_main_snapshot_files(repo: str, token: str) -> dict:
             print(f"Snapshot read failed for {filename}: {type(exc).__name__}")
     return files
 
+
+def validate_google_trends(data: dict, now: dt.datetime | None = None) -> dict:
+    """Check the actual Google Trends reading embedded in the published data.json."""
+    now = now or dt.datetime.now(UTC)
+    trends = data.get("trends") if isinstance(data, dict) else None
+    if not isinstance(trends, dict):
+        return {"status": "MISSING", "reason": "trends_object_missing", "source_date": None}
+    stamp = trends.get("as_of")
+    scores = ("bull_score_pct", "bear_score_pct", "neutral_score_pct")
+    terms = trends.get("crowd_terms")
+    if not trends.get("ok") or trends.get("stale"):
+        return {"status": "STALE" if trends.get("stale") else "INCOMPLETE",
+                "reason": trends.get("error") or "trends_not_successful",
+                "source_date": stamp}
+    if not stamp or not all(trends.get(key) is not None for key in scores):
+        return {"status": "INCOMPLETE", "reason": "missing_timestamp_or_sentiment_scores",
+                "source_date": stamp}
+    if not isinstance(terms, list) or not terms:
+        return {"status": "INCOMPLETE", "reason": "crowd_terms_missing",
+                "source_date": stamp}
+    try:
+        age = age_minutes(stamp, now)
+    except (TypeError, ValueError):
+        return {"status": "INVALID", "reason": "invalid_trends_timestamp",
+                "source_date": stamp}
+    if age < -5:
+        status, reason = "INVALID", "future_trends_timestamp"
+    elif age > 150:
+        status, reason = "STALE", "google_trends_reading_exceeds_150_minutes"
+    else:
+        status, reason = "FRESH", "successful_timestamped_trends_reading"
+    return {"status": status, "reason": reason, "source_date": stamp,
+            "age_minutes": round(age, 1), "max_age_minutes": 150,
+            "crowd_term_count": len(terms)}
+
 def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, cloudflare: dict | None = None, watchdog_runs: list[dict] | None = None, snapshot_files: dict | None = None) -> dict:
     now = now or dt.datetime.now(UTC)
     latest = latest_runs_by_name(runs)
