@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T14:11:00+05:30",
+  "updated_at": "2026-12-01T17:36:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -50443,6 +50443,29 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-01|HINDALCO|BEARISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "HINDALCO",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-01",
+      "signal_time_ist": "2026-12-01T17:36:00+05:30",
+      "entry_price": 910.3,
+      "member_prices": {},
+      "source": "NSE India direct quote API · पिछला बंद भाव",
+      "details": {
+        "kind": "watch",
+        "change_pct": -1.83,
+        "positive_news": 0,
+        "negative_news": 0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -50461,12 +50484,12 @@
       "sample_size": 35
     },
     "LATEST ACTIVITY ALERTS": {
-      "total": 99,
+      "total": 100,
       "correct": 13,
       "incorrect": 15,
       "flat": 1,
       "unverified": 38,
-      "pending": 32,
+      "pending": 33,
       "accuracy_pct": 46.43,
       "average_profit_pct": 5.3631,
       "average_loss_pct": 3.1449,
