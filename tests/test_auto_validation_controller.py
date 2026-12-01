@@ -182,6 +182,17 @@ class AutoValidationControllerTests(unittest.TestCase):
         self.assertIn("Google Trends source data", report["blockers"])
 
 
+    def test_daily_stock_activity_requires_cash_coverage_and_matching_oi_date(self):
+        valid = {"as_of": "2026-11-30", "rows": [],
+                 "universe": {"nse_eq_symbols_scanned": 2500},
+                 "coverage_counts": {"cash_quote_valid_symbols": 2450},
+                 "strong_diagnostics": {"current_fo_record_date": "2026-11-30"}}
+        checks = validate_snapshot_files({"daily_stock_buying_activity.json": valid}, NOW)
+        self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "FRESH")
+        valid["strong_diagnostics"]["current_fo_record_date"] = "2026-11-27"
+        checks = validate_snapshot_files({"daily_stock_buying_activity.json": valid}, NOW)
+        self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "INCOMPLETE")
+
     def test_snapshot_file_checks_validate_source_dates_and_real_coverage(self):
         files = {
             "fpi-sector-data.json": {"history": [{"end_date": "2026-11-15", "sectors": [{} for _ in range(22)]}]},
