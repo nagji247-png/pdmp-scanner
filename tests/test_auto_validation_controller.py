@@ -21,7 +21,7 @@ class AutoValidationControllerTests(unittest.TestCase):
             "Refresh independent sector analysis",
             "Official Index Constituent Roster Refresh",
             "Build TRINETRA company data",
-            "MCX EOD Archive",
+            "MCX EOD Bhavcopy Archive",
         }
         self.assertTrue(expected.issubset(OBSERVED))
         self.assertTrue(all(OBSERVED[name] > 0 for name in expected))
