@@ -2,7 +2,7 @@ import datetime as dt
 import unittest
 from unittest.mock import patch
 
-from auto_validation_controller import build_report, check_cloudflare_health, fetch_main_data
+from auto_validation_controller import OBSERVED, build_report, check_cloudflare_health, fetch_main_data, validate_google_trends, validate_snapshot_files
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 11, 30, 3, 30, tzinfo=UTC)
@@ -14,10 +14,22 @@ def run(name, minutes=5, conclusion="success", status="completed", event="schedu
             "html_url": "https://example.test/run"}
 
 class AutoValidationControllerTests(unittest.TestCase):
+    def test_production_data_workflows_are_in_observed_inventory(self):
+        expected = {
+            "Refresh Daily Stock Buying Activity after OI Archive",
+            "Refresh FPI fortnightly sector tilt",
+            "Refresh independent sector analysis",
+            "Official Index Constituent Roster Refresh",
+            "Build TRINETRA company data",
+            "MCX EOD Bhavcopy Archive",
+        }
+        self.assertTrue(expected.issubset(OBSERVED))
+        self.assertTrue(all(OBSERVED[name] > 0 for name in expected))
+
     def test_ready_requires_fresh_scan_pages_and_data(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
         runs += [run("PDMP Scan Watchdog", minutes=m) for m in (5, 10, 15, 20, 25, 30, 35, 40)]
-        report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat()}, runs, NOW)
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat(), "trends": {"ok": True, "stale": False, "as_of": (NOW - dt.timedelta(minutes=20)).isoformat(), "bull_score_pct": 45, "bear_score_pct": 35, "neutral_score_pct": 20, "crowd_terms": [{"now": 1, "avg": 1}]}}, runs, NOW)
         self.assertEqual(report["overall"], "READY_FOR_REVIEW")
         self.assertTrue(report["pipeline_checks_passed"])
         self.assertFalse(report["score_update_allowed"])
@@ -25,7 +37,7 @@ class AutoValidationControllerTests(unittest.TestCase):
 
     def test_failed_pages_check_blocks_readiness(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness", conclusion="failure")]
-        report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat()}, runs, NOW)
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat(), "trends": {"ok": True, "stale": False, "as_of": (NOW - dt.timedelta(minutes=20)).isoformat(), "bull_score_pct": 45, "bear_score_pct": 35, "neutral_score_pct": 20, "crowd_terms": [{"now": 1, "avg": 1}]}}, runs, NOW)
         self.assertEqual(report["overall"], "BLOCKED")
         self.assertIn("Verify Published Pages Data Freshness", report["blockers"])
 
@@ -139,6 +151,102 @@ class AutoValidationControllerTests(unittest.TestCase):
         self.assertNotIn("PDMP Scan Watchdog", report["blockers"])
         self.assertTrue(report["checks"]["PDMP Scan Watchdog"]["passed"])
         self.assertEqual(report["checks"]["PDMP Scan Watchdog"]["scheduled_successes_last_60m"], 8)
+
+
+    def test_google_trends_requires_success_timestamp_scores_and_terms(self):
+        good = {"trends": {"ok": True, "stale": False,
+                "as_of": (NOW - dt.timedelta(minutes=30)).isoformat(),
+                "bull_score_pct": 45, "bear_score_pct": 35,
+                "neutral_score_pct": 20, "crowd_terms": [{"now": 5, "avg": 4}]}}
+        self.assertEqual(validate_google_trends(good, NOW)["status"], "FRESH")
+        self.assertEqual(validate_google_trends({"trends": {"ok": False}}, NOW)["status"], "INCOMPLETE")
+        missing_scores = {"trends": {"ok": True, "stale": False,
+                         "as_of": NOW.isoformat(), "crowd_terms": [{"now": 1}]}}
+        self.assertEqual(validate_google_trends(missing_scores, NOW)["status"], "INCOMPLETE")
+
+    def test_google_trends_stale_and_future_readings_are_not_accepted(self):
+        stale = {"trends": {"ok": True, "stale": False,
+                 "as_of": (NOW - dt.timedelta(minutes=151)).isoformat(),
+                 "bull_score_pct": 45, "bear_score_pct": 35,
+                 "neutral_score_pct": 20, "crowd_terms": [{"now": 5}]}}
+        future = {"trends": {"ok": True, "stale": False,
+                  "as_of": (NOW + dt.timedelta(minutes=10)).isoformat(),
+                  "bull_score_pct": 45, "bear_score_pct": 35,
+                  "neutral_score_pct": 20, "crowd_terms": [{"now": 5}]}}
+        self.assertEqual(validate_google_trends(stale, NOW)["status"], "STALE")
+        self.assertEqual(validate_google_trends(future, NOW)["status"], "INVALID")
+
+    def test_missing_google_trends_blocks_readiness(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        report = build_report({"updated": NOW.isoformat()}, runs, NOW)
+        self.assertIn("Google Trends source data", report["blockers"])
+
+
+    def test_daily_stock_activity_requires_cash_coverage_and_matching_oi_date(self):
+        valid = {"as_of": "2026-11-30", "rows": [],
+                 "universe": {"nse_eq_symbols_scanned": 2500},
+                 "coverage_counts": {"cash_quote_valid_symbols": 2450},
+                 "strong_diagnostics": {"current_fo_record_date": "2026-11-30"}}
+        checks = validate_snapshot_files({"daily_stock_buying_activity.json": valid}, NOW)
+        self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "FRESH")
+        valid["strong_diagnostics"]["current_fo_record_date"] = "2026-11-27"
+        checks = validate_snapshot_files({"daily_stock_buying_activity.json": valid}, NOW)
+        self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "INCOMPLETE")
+
+    def test_snapshot_file_checks_validate_source_dates_and_real_coverage(self):
+        files = {
+            "fpi-sector-data.json": {"history": [{"end_date": "2026-11-15", "sectors": [{} for _ in range(22)]}]},
+            "sector-analysis.json": {"expected_market_date": "2026-11-30", "companies": [
+                {"ok": True, "date": "2026-11-30"} for _ in range(8)
+            ]},
+            "index_constituent_rosters.json": {
+                "captured_at": "2026-11-30T03:00:00Z",
+                "rosters": {
+                    "NIFTY": {"members": [{} for _ in range(50)]},
+                    "BANKNIFTY": {"members": [{} for _ in range(14)]},
+                    "SENSEX": {"members": [{} for _ in range(30)]},
+                },
+            },
+            "mcx_bhavcopy_archive.json": {"records": [
+                {"date": "2026-11-26", "contract_count": 10},
+                {"date": "2026-11-27", "contract_count": 11},
+            ]},
+        }
+        checks = validate_snapshot_files(files, NOW)
+        for filename in files:
+            self.assertEqual(checks[filename]["status"], "FRESH", filename)
+        self.assertEqual(checks["sector-analysis.json"]["valid_row_count"], 8)
+
+    def test_snapshot_file_checks_reject_stale_and_incomplete_payloads(self):
+        files = {
+            "fpi-sector-data.json": {"history": [{"end_date": "2026-09-01", "sectors": [{} for _ in range(22)]}]},
+            "sector-analysis.json": {"expected_market_date": "2026-11-30", "companies": [
+                {"ok": True, "date": "2026-11-30"}, {"ok": False, "date": "2026-11-30"}
+            ]},
+            "index_constituent_rosters.json": {"captured_at": "2026-11-30T03:00:00Z", "rosters": {}},
+            "mcx_bhavcopy_archive.json": {"records": [{"date": "2026-11-27", "contract_count": 0}]},
+        }
+        checks = validate_snapshot_files(files, NOW)
+        self.assertEqual(checks["fpi-sector-data.json"]["status"], "STALE")
+        self.assertEqual(checks["sector-analysis.json"]["status"], "INCOMPLETE")
+        self.assertEqual(checks["index_constituent_rosters.json"]["status"], "INCOMPLETE")
+        self.assertEqual(checks["mcx_bhavcopy_archive.json"]["status"], "INCOMPLETE")
+        old_mcx = {"mcx_bhavcopy_archive.json": {"records": [{"date": "2026-11-26", "contract_count": 10}]}}
+        self.assertEqual(validate_snapshot_files(old_mcx, NOW)["mcx_bhavcopy_archive.json"]["status"], "STALE")
+
+    def test_missing_production_snapshots_block_readiness_when_snapshot_fetch_is_enabled(self):
+        report = build_report(
+            {"updated": NOW.isoformat()},
+            [run("PDMP Scan"), run("Verify Published Pages Data Freshness")],
+            NOW,
+            snapshot_files={},
+        )
+        self.assertEqual(report["overall"], "BLOCKED")
+        self.assertTrue(any(item.startswith("source snapshot:") for item in report["blockers"]))
+        self.assertEqual(
+            report["snapshot_file_checks"]["daily_stock_buying_activity.json"]["status"],
+            "MISSING",
+        )
 
 if __name__ == "__main__":
     unittest.main()

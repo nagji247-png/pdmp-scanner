@@ -19,6 +19,12 @@ OBSERVED = {
     "NSE Index Futures UDiFF EOD Archive": 36 * 60,
     "OI Research Validation": 7 * 24 * 60,
     "Stock Basket EOD Recovery": 36 * 60,
+    "Refresh Daily Stock Buying Activity after OI Archive": 36 * 60,
+    "Refresh FPI fortnightly sector tilt": 14 * 24 * 60,
+    "Refresh independent sector analysis": 7 * 24 * 60,
+    "Official Index Constituent Roster Refresh": 8 * 24 * 60,
+    "Build TRINETRA company data": 36 * 60,
+    "MCX EOD Bhavcopy Archive": 36 * 60,
 }
 
 def parse_time(value: str) -> dt.datetime:
@@ -41,7 +47,158 @@ def latest_runs_by_name(runs: list[dict]) -> dict:
             result[name] = run
     return result
 
-def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, cloudflare: dict | None = None, watchdog_runs: list[dict] | None = None) -> dict:
+
+SNAPSHOT_FILES = {
+    "daily_stock_buying_activity.json": {"date_path": ("as_of",), "list_path": ("rows",), "min_rows": 0, "max_age_days": 4},
+    "fpi-sector-data.json": {"date_path": ("history", 0, "end_date"), "list_path": ("history",), "min_rows": 1, "max_age_days": 35},
+    "sector-analysis.json": {"date_path": ("expected_market_date",), "list_path": ("companies",), "min_rows": 5, "max_age_days": 7},
+    "index_constituent_rosters.json": {"date_path": ("captured_at",), "rosters": {"NIFTY": 50, "BANKNIFTY": 14, "SENSEX": 30}, "max_age_days": 14},
+    "mcx_bhavcopy_archive.json": {"date_path": ("records", -1, "date"), "list_path": ("records",), "min_rows": 1, "max_age_days": 3},
+}
+
+def _nested_value(payload: dict, path: tuple):
+    value = payload
+    for part in path:
+        if isinstance(part, int):
+            if not isinstance(value, list) or len(value) <= part:
+                return None
+            value = value[part]
+        else:
+            if not isinstance(value, dict):
+                return None
+            value = value.get(part)
+    return value
+
+def validate_snapshot_files(files: dict, now: dt.datetime | None = None) -> dict:
+    """Validate actual committed JSON payloads, not merely the workflow run timestamps."""
+    now = now or dt.datetime.now(UTC)
+    result = {}
+    for filename, spec in SNAPSHOT_FILES.items():
+        payload = files.get(filename)
+        status, reason, record_date, age_days, row_count = "MISSING", "file_missing_or_unreadable", None, None, None
+        valid_rows = None
+        if isinstance(payload, dict):
+            if "rosters" in spec:
+                rosters = payload.get("rosters")
+                row_count = sum(len(v.get("members", [])) for v in rosters.values() if isinstance(v, dict)) if isinstance(rosters, dict) else 0
+                bad = []
+                if isinstance(rosters, dict):
+                    for key, expected in spec["rosters"].items():
+                        roster = rosters.get(key)
+                        members = roster.get("members") if isinstance(roster, dict) else None
+                        if not isinstance(members, list) or len(members) != expected:
+                            bad.append(key)
+                else:
+                    bad = list(spec["rosters"])
+                stamp = _nested_value(payload, spec["date_path"])
+                if stamp:
+                    try:
+                        record_date = parse_time(stamp).date()
+                    except (TypeError, ValueError):
+                        record_date = None
+                reason = "roster_count_mismatch:" + ",".join(bad) if bad else "valid_roster_bundle"
+                valid_shape = not bad and record_date is not None
+            else:
+                rows = _nested_value(payload, spec["list_path"])
+                row_count = len(rows) if isinstance(rows, list) else 0
+                stamp = _nested_value(payload, spec["date_path"])
+                try:
+                    record_date = dt.date.fromisoformat(str(stamp)[:10]) if stamp else None
+                except ValueError:
+                    record_date = None
+                valid_shape = row_count >= spec["min_rows"] and record_date is not None
+                valid_rows = row_count
+                if filename == "fpi-sector-data.json":
+                    sectors = _nested_value(payload, ("history", 0, "sectors"))
+                    valid_rows = len(sectors) if isinstance(sectors, list) else 0
+                    valid_shape = valid_shape and valid_rows >= 18
+                elif filename == "sector-analysis.json":
+                    companies = rows if isinstance(rows, list) else []
+                    valid_rows = sum(1 for item in companies
+                                     if isinstance(item, dict) and item.get("ok") is True
+                                     and item.get("date") == str(stamp)[:10])
+                    valid_shape = valid_shape and valid_rows == row_count
+                elif filename == "daily_stock_buying_activity.json":
+                    universe = payload.get("universe") or {}
+                    coverage = payload.get("coverage_counts") or {}
+                    diagnostics = payload.get("strong_diagnostics") or {}
+                    valid_shape = (
+                        record_date is not None
+                        and int(universe.get("nse_eq_symbols_scanned") or 0) > 0
+                        and int(coverage.get("cash_quote_valid_symbols") or 0) > 0
+                        and diagnostics.get("current_fo_record_date") == str(stamp)[:10]
+                    )
+                    valid_rows = int(universe.get("nse_eq_symbols_scanned") or 0)
+                elif filename == "mcx_bhavcopy_archive.json":
+                    latest_record = _nested_value(payload, ("records", -1))
+                    valid_shape = valid_shape and isinstance(latest_record, dict) and int(latest_record.get("contract_count") or 0) > 0
+                reason = "valid_payload" if valid_shape else "date_or_record_coverage_incomplete"
+            if valid_shape and record_date:
+                age_days = (now.astimezone(UTC).date() - record_date).days
+                if age_days < 0:
+                    status, reason = "INVALID", "future_source_date"
+                elif age_days <= spec["max_age_days"]:
+                    status, reason = "FRESH", "source_date_and_structure_valid"
+                else:
+                    status, reason = "STALE", "source_date_exceeds_limit"
+            elif not valid_shape:
+                status = "INCOMPLETE"
+        result[filename] = {
+            "status": status, "reason": reason,
+            "source_date": record_date.isoformat() if record_date else None,
+            "age_days": age_days, "max_age_days": spec["max_age_days"],
+            "row_count": row_count,
+            "valid_row_count": valid_rows if valid_rows is not None else row_count,
+        }
+    return result
+
+def fetch_main_snapshot_files(repo: str, token: str) -> dict:
+    """Fetch small, schema-known production snapshots from main; large files are phased separately."""
+    files = {}
+    for filename in SNAPSHOT_FILES:
+        try:
+            files[filename] = github_get(f"https://raw.githubusercontent.com/{repo}/main/{filename}", token)
+        except Exception as exc:
+            files[filename] = None
+            print(f"Snapshot read failed for {filename}: {type(exc).__name__}")
+    return files
+
+
+def validate_google_trends(data: dict, now: dt.datetime | None = None) -> dict:
+    """Check the actual Google Trends reading embedded in the published data.json."""
+    now = now or dt.datetime.now(UTC)
+    trends = data.get("trends") if isinstance(data, dict) else None
+    if not isinstance(trends, dict):
+        return {"status": "MISSING", "reason": "trends_object_missing", "source_date": None}
+    stamp = trends.get("as_of")
+    scores = ("bull_score_pct", "bear_score_pct", "neutral_score_pct")
+    terms = trends.get("crowd_terms")
+    if not trends.get("ok") or trends.get("stale"):
+        return {"status": "STALE" if trends.get("stale") else "INCOMPLETE",
+                "reason": trends.get("error") or "trends_not_successful",
+                "source_date": stamp}
+    if not stamp or not all(trends.get(key) is not None for key in scores):
+        return {"status": "INCOMPLETE", "reason": "missing_timestamp_or_sentiment_scores",
+                "source_date": stamp}
+    if not isinstance(terms, list) or not terms:
+        return {"status": "INCOMPLETE", "reason": "crowd_terms_missing",
+                "source_date": stamp}
+    try:
+        age = age_minutes(stamp, now)
+    except (TypeError, ValueError):
+        return {"status": "INVALID", "reason": "invalid_trends_timestamp",
+                "source_date": stamp}
+    if age < -5:
+        status, reason = "INVALID", "future_trends_timestamp"
+    elif age > 150:
+        status, reason = "STALE", "google_trends_reading_exceeds_150_minutes"
+    else:
+        status, reason = "FRESH", "successful_timestamped_trends_reading"
+    return {"status": status, "reason": reason, "source_date": stamp,
+            "age_minutes": round(age, 1), "max_age_minutes": 150,
+            "crowd_term_count": len(terms)}
+
+def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, cloudflare: dict | None = None, watchdog_runs: list[dict] | None = None, snapshot_files: dict | None = None) -> dict:
     now = now or dt.datetime.now(UTC)
     latest = latest_runs_by_name(runs)
     updated = data.get("updated")
@@ -80,6 +237,9 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     data_fresh = data_age is not None and 0 <= data_age <= 45
     if not data_fresh:
         blockers.append("data.json freshness")
+    trends_check = validate_google_trends(data, now)
+    if trends_check["status"] != "FRESH":
+        blockers.append("Google Trends source data")
 
     # Verify the watchdog heartbeat every weekday, even while published
     # data is fresh. This detects a silently inactive schedule before
@@ -169,6 +329,14 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     if watchdog_required and not watchdog_passed:
         blockers.append("PDMP Scan Watchdog")
 
+    # Snapshot checks are enforced in production runs. Unit callers may omit
+    # snapshot_files to test the workflow gates independently.
+    snapshot_checks = validate_snapshot_files(snapshot_files or {}, now)
+    if snapshot_files is not None:
+        for filename, result in snapshot_checks.items():
+            if result["status"] != "FRESH":
+                blockers.append(f"source snapshot: {filename} ({result['status']})")
+
     ready = not blockers
     cloudflare = cloudflare or {"status": "NOT_CONFIGURED", "kv": "NOT_CHECKED", "blocks_score": False}
     return {
@@ -185,6 +353,8 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
             "fresh": data_fresh,
         },
         "checks": checks,
+        "snapshot_file_checks": snapshot_checks,
+        "google_trends": trends_check,
         "cloudflare": cloudflare,
         "blockers": blockers,
         "policy": "Read-only audit only. READY_FOR_REVIEW means freshness gates passed; it is not permission to update scores. This controller never fabricates data, changes component weights, or writes production scores.",
@@ -247,6 +417,7 @@ def main() -> None:
         payload.get("workflow_runs", []),
         cloudflare=cloudflare,
         watchdog_runs=watchdog_payload.get("workflow_runs", []),
+        snapshot_files=fetch_main_snapshot_files(repo, token),
     )
     with open("auto_validation_report.json", "w", encoding="utf-8") as handle:
         json.dump(report, handle, ensure_ascii=False, indent=2)
