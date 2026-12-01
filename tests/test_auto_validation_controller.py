@@ -2,7 +2,7 @@ import datetime as dt
 import unittest
 from unittest.mock import patch
 
-from auto_validation_controller import build_report, check_cloudflare_health, fetch_main_data
+from auto_validation_controller import OBSERVED, build_report, check_cloudflare_health, fetch_main_data
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 11, 30, 3, 30, tzinfo=UTC)
@@ -14,6 +14,18 @@ def run(name, minutes=5, conclusion="success", status="completed", event="schedu
             "html_url": "https://example.test/run"}
 
 class AutoValidationControllerTests(unittest.TestCase):
+    def test_production_data_workflows_are_in_observed_inventory(self):
+        expected = {
+            "Refresh Daily Stock Buying Activity after OI Archive",
+            "Refresh FPI fortnightly sector tilt",
+            "Refresh independent sector analysis",
+            "Official Index Constituent Roster Refresh",
+            "Build TRINETRA company data",
+            "MCX EOD Archive",
+        }
+        self.assertTrue(expected.issubset(OBSERVED))
+        self.assertTrue(all(OBSERVED[name] > 0 for name in expected))
+
     def test_ready_requires_fresh_scan_pages_and_data(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
         runs += [run("PDMP Scan Watchdog", minutes=m) for m in (5, 10, 15, 20, 25, 30, 35, 40)]
