@@ -248,5 +248,44 @@ class AutoValidationControllerTests(unittest.TestCase):
             "MISSING",
         )
 
+
+    def test_external_cloudflare_heartbeat_replaces_missing_github_cron(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        external = [run("TRINETRA External Watchdog Heartbeat Relay", minutes=m,
+                        event="repository_dispatch") for m in (5, 10, 15, 20, 25, 30, 35, 40)]
+        data = {
+            "updated": (NOW - dt.timedelta(minutes=10)).isoformat(),
+            "trends": {"ok": True, "stale": False,
+                       "as_of": (NOW - dt.timedelta(minutes=20)).isoformat(),
+                       "bull_score_pct": 45, "bear_score_pct": 35,
+                       "neutral_score_pct": 20, "crowd_terms": [{"now": 1}]},
+        }
+        report = build_report(data, runs, NOW, watchdog_runs=[],
+                              external_watchdog_runs=external)
+        self.assertTrue(report["checks"]["External Watchdog Heartbeat"]["passed"])
+        self.assertTrue(report["checks"]["PDMP Scan Watchdog"]["external_fallback_passed"])
+        self.assertNotIn("PDMP Scan Watchdog", report["blockers"])
+
+    def test_missing_external_heartbeat_does_not_mask_missing_github_cron(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        data = {
+            "updated": NOW.isoformat(),
+            "trends": {"ok": True, "stale": False, "as_of": NOW.isoformat(),
+                       "bull_score_pct": 45, "bear_score_pct": 35,
+                       "neutral_score_pct": 20, "crowd_terms": [{"now": 1}]},
+        }
+        report = build_report(data, runs, NOW, watchdog_runs=[],
+                              external_watchdog_runs=[])
+        self.assertEqual(report["checks"]["External Watchdog Heartbeat"]["status"], "MISSING")
+        self.assertIn("PDMP Scan Watchdog", report["blockers"])
+
+    def test_manual_external_workflow_dispatches_do_not_count_as_heartbeat(self):
+        external = [run("TRINETRA External Watchdog Heartbeat Relay", minutes=m,
+                        event="workflow_dispatch") for m in (5, 10, 15, 20, 25, 30, 35, 40)]
+        from auto_validation_controller import validate_external_watchdog_heartbeat
+        result = validate_external_watchdog_heartbeat(external, NOW, True)
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["successful_heartbeats_last_60m"], 0)
+
 if __name__ == "__main__":
     unittest.main()

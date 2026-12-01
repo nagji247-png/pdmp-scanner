@@ -1,0 +1,9 @@
+name = "trinetra-external-watchdog"
+main = "worker.js"
+compatibility_date = "2026-11-30"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+GITHUB_REPOSITORY = "nagji247-png/pdmp-scanner"

@@ -9,6 +9,8 @@ on:
       - "tests/test_auto_validation_recovery.py"
       - ".github/workflows/auto-validation-master.yml"
       - ".github/workflows/auto-validation-recovery.yml"
+      - ".github/workflows/external-watchdog-heartbeat.yml"
+      - "cloudflare/external-watchdog/**"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
@@ -27,6 +29,7 @@ on:
       - "Official Index Constituent Roster Refresh"
       - "Build TRINETRA company data"
       - "MCX EOD Bhavcopy Archive"
+      - "TRINETRA External Watchdog Heartbeat Relay"
     types: [completed]
     branches: [main]
 
