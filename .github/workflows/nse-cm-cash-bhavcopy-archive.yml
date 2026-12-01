@@ -69,8 +69,13 @@ on:
       - "exchange_calendar.json"
       - ".github/workflows/nse-cm-cash-bhavcopy-archive.yml"
   schedule:
-    # One scheduled run after official EOD files publish (20:00 IST).
-    - cron: "30 14 * * 1-5"
+    # Primary official EOD capture plus bounded recovery checks if NSE publishes late.
+    - cron: "30 14 * * 1-5" # 20:00 IST
+    - cron: "15 15 * * 1-5" # 20:45 IST
+    - cron: "0 16 * * 1-5"  # 21:30 IST
+    - cron: "30 16 * * 1-5" # 22:00 IST
+    - cron: "0 17 * * 1-5"  # 22:30 IST
+    - cron: "0 18 * * 1-5"  # 23:30 IST
   workflow_dispatch:
 
 permissions:
