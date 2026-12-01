@@ -135,7 +135,8 @@ def validate_snapshot_files(files: dict, now: dt.datetime | None = None) -> dict
             "status": status, "reason": reason,
             "source_date": record_date.isoformat() if record_date else None,
             "age_days": age_days, "max_age_days": spec["max_age_days"],
-            "row_count": row_count,\n            "valid_row_count": valid_rows if valid_rows is not None else row_count,
+            "row_count": row_count,
+            "valid_row_count": valid_rows if valid_rows is not None else row_count,
         }
     return result
 
