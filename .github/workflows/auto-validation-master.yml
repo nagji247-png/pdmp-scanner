@@ -8,6 +8,7 @@ on:
       - "tests/test_auto_validation_controller.py"
       - "tests/test_auto_validation_recovery.py"
       - ".github/workflows/auto-validation-master.yml"
+      - ".github/workflows/auto-validation-recovery.yml"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
@@ -30,7 +31,7 @@ on:
     branches: [main]
 
 permissions:
-  actions: write
+  actions: read
   contents: read
 
 concurrency:
@@ -41,7 +42,7 @@ jobs:
   validate:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 5
     steps:
       - name: Checkout latest main snapshot
         uses: actions/checkout@v5
@@ -62,12 +63,6 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           CLOUDFLARE_HEALTH_URL: ${{ vars.CLOUDFLARE_HEALTH_URL }}
         run: python auto_validation_controller.py
-      - name: Dispatch one safe production snapshot recovery
-        if: github.event_name != 'pull_request' && hashFiles('auto_validation_report.json') != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python auto_validation_recovery.py
       - name: Upload master validation report
         if: always() && hashFiles('auto_validation_report.json') != ''
         uses: actions/upload-artifact@v4
