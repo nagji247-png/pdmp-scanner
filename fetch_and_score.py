@@ -473,7 +473,7 @@ def attach_asset_search_snapshots(instruments, previous_instruments, now_utc, fr
                     )
                     item[field] = cached
                     continue
-            item[field] = fresh or {
+            snapshot = fresh or {
                 "valid": False,
                 "seed": {
                     "NIFTY": "nifty",
@@ -487,6 +487,14 @@ def attach_asset_search_snapshots(instruments, previous_instruments, now_utc, fr
                 "reason": "इस निर्धारित Trends स्लॉट में asset-specific reading नहीं मिली",
                 "production_score_used": False,
             }
+            if isinstance(snapshot, dict) and snapshot.get("valid"):
+                old_diagnostic = old.get("directional_query_diagnostic") if isinstance(old, dict) else None
+                new_diagnostic = snapshot.get("directional_query_diagnostic")
+                if isinstance(new_diagnostic, dict) and new_diagnostic.get("available"):
+                    snapshot["directional_query_diagnostic"] = append_asset_phrase_history(
+                        old_diagnostic, new_diagnostic
+                    )
+            item[field] = snapshot
             continue
 
         if isinstance(old, dict) and old.get("valid"):
@@ -5220,15 +5228,20 @@ def _summarize_asset_directional_trends(df, asset, spec):
     if not math.isfinite(anchor_recent) or anchor_recent <= 0:
         raise ValueError(f"Google Trends {asset} anchor का ताज़ा search-interest शून्य है")
     ratios = {}
+    phrase_interest_pct = {}
     for direction, terms in grouped.items():
         values = [float(df[term].tail(24).mean()) for term in terms]
         if not values or any(not math.isfinite(value) or value < 0 for value in values):
             raise ValueError(f"Google Trends {asset} {direction} phrase का डेटा अमान्य है")
+        for term, value in zip(terms, values):
+            phrase_interest_pct[term] = round((value / anchor_recent) * 100.0, 2)
         ratios[direction] = round((sum(values) / len(values) / anchor_recent) * 100.0, 2)
     if ath_terms:
         ath_values = [float(df[term].tail(24).mean()) for term in ath_terms]
         if any(not math.isfinite(value) or value < 0 for value in ath_values):
             raise ValueError(f"Google Trends {asset} ATH phrase का डेटा अमान्य है")
+        for term, value in zip(ath_terms, ath_values):
+            phrase_interest_pct[term] = round((value / anchor_recent) * 100.0, 2)
         ratios["ath"] = round((sum(ath_values) / len(ath_values) / anchor_recent) * 100.0, 2)
     total = sum(ratios[key] for key in ("bull", "bear", "neutral"))
     if not math.isfinite(total) or total <= 0:
@@ -5246,6 +5259,7 @@ def _summarize_asset_directional_trends(df, asset, spec):
         "timeframe": "now 1-d",
         "source_data_time": stamp.isoformat(),
         "anchor_relative_interest_pct": ratios,
+        "phrase_interest_pct": phrase_interest_pct,
         "query_interest_mix_pct": mix,
         "query_terms": query_terms,
         "interpretation": (
@@ -5255,6 +5269,70 @@ def _summarize_asset_directional_trends(df, asset, spec):
             "इसे component Final में शामिल नहीं किया जाता।"
         ),
     }
+
+
+def append_asset_phrase_history(previous_snapshot, fresh_snapshot, max_days=14, weak_zero_pct=70.0, min_observations=5):
+    """Keep a bounded daily phrase-interest history; diagnostics only."""
+    if not isinstance(fresh_snapshot, dict) or not fresh_snapshot.get("available"):
+        return fresh_snapshot
+    stamp = fresh_snapshot.get("source_data_time")
+    try:
+        observation_date = _parse_slot_time(stamp).date().isoformat()
+    except Exception:
+        return fresh_snapshot
+    old_history = (
+        previous_snapshot.get("phrase_history")
+        if isinstance(previous_snapshot, dict) else None
+    )
+    history = [dict(row) for row in old_history or [] if isinstance(row, dict)]
+    values = fresh_snapshot.get("phrase_interest_pct") or {}
+    if not isinstance(values, dict) or not values:
+        return fresh_snapshot
+    daily = {"date": observation_date, "interest_pct": {
+        str(term): round(float(value), 2)
+        for term, value in values.items()
+        if isinstance(value, (int, float)) and math.isfinite(float(value)) and float(value) >= 0
+    }}
+    # Keep one observation per phrase per calendar date; same-day refresh replaces it.
+    history = [row for row in history if row.get("date") != observation_date]
+    history.append(daily)
+    history.sort(key=lambda row: str(row.get("date", "")))
+    try:
+        newest = dt.date.fromisoformat(observation_date)
+        cutoff = newest - dt.timedelta(days=max_days - 1)
+        history = [
+            row for row in history
+            if cutoff <= dt.date.fromisoformat(str(row.get("date", ""))) <= newest
+        ]
+    except (TypeError, ValueError):
+        history = history[-max_days:]
+    phrase_names = sorted({term for row in history for term in (row.get("interest_pct") or {})})
+    quality = {}
+    for term in phrase_names:
+        observations = [
+            row["interest_pct"][term] for row in history
+            if isinstance(row.get("interest_pct"), dict)
+            and isinstance(row["interest_pct"].get(term), (int, float))
+        ]
+        zero_pct = round(
+            sum(1 for value in observations if float(value) == 0.0) / len(observations) * 100.0, 1
+        ) if observations else None
+        quality[term] = {
+            "observations": len(observations),
+            "zero_observations_pct": zero_pct,
+            "weak_zero_frequency": bool(
+                len(observations) >= min_observations and zero_pct is not None
+                and zero_pct > weak_zero_pct
+            ),
+        }
+    fresh_snapshot["phrase_history"] = history
+    fresh_snapshot["phrase_history_days"] = len(history)
+    fresh_snapshot["phrase_quality"] = quality
+    fresh_snapshot["phrase_history_note"] = (
+        "14-दिन का दैनिक phrase इतिहास; >70% शून्य केवल कमज़ोर phrase की पहचान है, "
+        "अपने-आप phrase हटाने या score बदलने का आदेश नहीं।"
+    )
+    return fresh_snapshot
 
 
 def fetch_asset_directional_trends_diagnostics():
