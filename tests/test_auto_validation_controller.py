@@ -234,5 +234,19 @@ class AutoValidationControllerTests(unittest.TestCase):
         old_mcx = {"mcx_bhavcopy_archive.json": {"records": [{"date": "2026-11-26", "contract_count": 10}]}}
         self.assertEqual(validate_snapshot_files(old_mcx, NOW)["mcx_bhavcopy_archive.json"]["status"], "STALE")
 
+    def test_missing_production_snapshots_block_readiness_when_snapshot_fetch_is_enabled(self):
+        report = build_report(
+            {"updated": NOW.isoformat()},
+            [run("PDMP Scan"), run("Verify Published Pages Data Freshness")],
+            NOW,
+            snapshot_files={},
+        )
+        self.assertEqual(report["overall"], "BLOCKED")
+        self.assertTrue(any(item.startswith("source snapshot:") for item in report["blockers"]))
+        self.assertEqual(
+            report["snapshot_file_checks"]["daily_stock_buying_activity.json"]["status"],
+            "MISSING",
+        )
+
 if __name__ == "__main__":
     unittest.main()
