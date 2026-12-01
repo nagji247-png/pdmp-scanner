@@ -49,6 +49,7 @@ def latest_runs_by_name(runs: list[dict]) -> dict:
 
 
 SNAPSHOT_FILES = {
+    "daily_stock_buying_activity.json": {"date_path": ("as_of",), "list_path": ("rows",), "min_rows": 0, "max_age_days": 4},
     "fpi-sector-data.json": {"date_path": ("history", 0, "end_date"), "list_path": ("history",), "min_rows": 1, "max_age_days": 35},
     "sector-analysis.json": {"date_path": ("expected_market_date",), "list_path": ("companies",), "min_rows": 5, "max_age_days": 7},
     "index_constituent_rosters.json": {"date_path": ("captured_at",), "rosters": {"NIFTY": 50, "BANKNIFTY": 14, "SENSEX": 30}, "max_age_days": 14},
@@ -117,6 +118,17 @@ def validate_snapshot_files(files: dict, now: dt.datetime | None = None) -> dict
                                      if isinstance(item, dict) and item.get("ok") is True
                                      and item.get("date") == str(stamp)[:10])
                     valid_shape = valid_shape and valid_rows == row_count
+                elif filename == "daily_stock_buying_activity.json":
+                    universe = payload.get("universe") or {}
+                    coverage = payload.get("coverage_counts") or {}
+                    diagnostics = payload.get("strong_diagnostics") or {}
+                    valid_shape = (
+                        record_date is not None
+                        and int(universe.get("nse_eq_symbols_scanned") or 0) > 0
+                        and int(coverage.get("cash_quote_valid_symbols") or 0) > 0
+                        and diagnostics.get("current_fo_record_date") == str(stamp)[:10]
+                    )
+                    valid_rows = int(universe.get("nse_eq_symbols_scanned") or 0)
                 elif filename == "mcx_bhavcopy_archive.json":
                     latest_record = _nested_value(payload, ("records", -1))
                     valid_shape = valid_shape and isinstance(latest_record, dict) and int(latest_record.get("contract_count") or 0) > 0
