@@ -1055,13 +1055,20 @@ function renderComponentBreakdown(b, observedAt, assetName) {
           : reason));
     const mix = directional.query_interest_mix_pct || {};
     const terms = directional.query_terms || {};
+    const anchorInterest = directional.anchor_relative_interest_pct || {};
+    const phraseText = value => Array.isArray(value) ? value.join(", ") : (value || "");
     const directionalDetail = directionalAvailable
       ? '<div class="hl-meta">Google Trends Search Interest Mix (चयनित शब्द): तेजी ' +
         Number(mix.bull || 0).toFixed(1) + '% · मंदी ' +
         Number(mix.bear || 0).toFixed(1) + '% · स्थिर ' +
         Number(mix.neutral || 0).toFixed(1) + '%</div>' +
-        '<div class="hl-meta">शब्द: ' + esc([terms.bull, terms.bear, terms.neutral].filter(Boolean).join(" · ")) + '</div>' +
-        '<div class="hl-meta">यह चयनित phrase-set का relative search-interest mix है, पूरे बाजार की crowd percentage नहीं।</div>'
+        '<div class="hl-meta">ATH खोज-रुचि: ' +
+        (anchorInterest.ath == null ? 'उपलब्ध नहीं' : Number(anchorInterest.ath).toFixed(2) + '% anchor-relative') + '</div>' +
+        '<div class="hl-meta">शब्द: तेजी ' + esc(phraseText(terms.bull)) +
+        ' · मंदी ' + esc(phraseText(terms.bear)) +
+        (terms.ath ? ' · ATH ' + esc(phraseText(terms.ath)) : '') +
+        ' · स्थिर ' + esc(phraseText(terms.neutral)) + '</div>' +
+        '<div class="hl-meta">यह चयनित phrase-set का relative search-interest mix है, पूरे बाजार की crowd percentage नहीं। ATH अलग है और तेजी/मंदी mix में शामिल नहीं।</div>'
       : "";
     const searchDiagnostic = key === "search" && b.search_diagnostic
       ? b.search_diagnostic : null;
