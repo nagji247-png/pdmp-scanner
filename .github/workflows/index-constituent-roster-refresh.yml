@@ -11,6 +11,11 @@ on:
   schedule:
     # Weekly after Monday cash EOD archives have been published.
     - cron: "0 14 * * 1"
+  workflow_run:
+    # Recheck official constituents after the latest NSE/BSE cash archive is committed.
+    workflows: ["NSE CM Cash Bhavcopy EOD Archive"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,6 +27,7 @@ concurrency:
 
 jobs:
   roster:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
