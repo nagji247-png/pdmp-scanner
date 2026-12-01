@@ -31,6 +31,9 @@ on:
       - "tests/test_provisional_component_scoring.py"
       - "tests/test_component_breakdown_integration.py"
       - ".github/workflows/scan-watchdog.yml"
+      - ".github/workflows/external-watchdog-heartbeat.yml"
+      - ".github/workflows/deploy-external-watchdog.yml"
+      - "cloudflare/external-watchdog/**"
       - "backtest_participant_oi.py"
       - "client_futures_promotion.py"
       - "tests/test_client_futures_promotion.py"
@@ -126,6 +129,7 @@ jobs:
         run: |
           node --check signal-performance.js
           node --check cloudflare/google-trends-relay/worker.js
+          node --check cloudflare/external-watchdog/worker.js
           python -m py_compile google_trends_relay.py nifty_chart_data.py fetch_and_score.py signal_performance.py provisional_component_scoring.py client_futures_promotion.py crowd_mood_intraday.py crowd_trap_detector.py backtest_participant_oi.py summarize_participant_oi_backtest.py stock_basket_freshness.py
           python -m unittest discover -s tests -p 'test_auto_validation_controller.py' -v
           python -m unittest discover -s tests -p 'test_watchdog_schedule.py' -v
