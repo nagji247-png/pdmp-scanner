@@ -2922,8 +2922,8 @@
     "instrument": "DJI",
     "score": 6.7,
     "event_time_utc": "2026-11-27T03:10:53Z",
-    "outcome": null,
-    "next_change": null,
+    "outcome": "continued",
+    "next_change": 0.1,
     "baseline_price": null,
     "baseline_time": null,
     "baseline_attempted": true,
@@ -2994,8 +2994,8 @@
     "instrument": "NASDAQ",
     "score": 6.6,
     "event_time_utc": "2026-11-27T15:28:08Z",
-    "outcome": null,
-    "next_change": null,
+    "outcome": "continued",
+    "next_change": 1.45,
     "baseline_price": null,
     "baseline_time": null,
     "baseline_attempted": true,
@@ -3187,6 +3187,48 @@
     "after_60m": {
       "status": "unavailable",
       "reason": "सिग्नल समय के आसपास की पूरी 5-मिनट candle 30 मिनट में नहीं मिली"
+    }
+  },
+  {
+    "key": "2026-12-01|BANKNIFTY",
+    "date": "2026-12-01",
+    "instrument": "BANKNIFTY",
+    "score": 6.6,
+    "event_time_utc": "2026-12-01T01:30:14Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": null,
+    "baseline_time": null,
+    "baseline_attempted": false,
+    "intraday_source": "Awaiting verified 5-minute candle source",
+    "after_30m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
+    },
+    "after_60m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
+    }
+  },
+  {
+    "key": "2026-12-01|HDFCBANK",
+    "date": "2026-12-01",
+    "instrument": "HDFCBANK",
+    "score": 6.3,
+    "event_time_utc": "2026-12-01T01:30:24Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": null,
+    "baseline_time": null,
+    "baseline_attempted": false,
+    "intraday_source": "Awaiting verified 5-minute candle source",
+    "after_30m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
+    },
+    "after_60m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
     }
   }
 ]

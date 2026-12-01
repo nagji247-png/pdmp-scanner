@@ -15060,8 +15060,8 @@
         "score": 0
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "sentiment",
+    "next_change": -0.13
   },
   {
     "key": "2026-11-30|BITCOIN|div",
@@ -15438,8 +15438,8 @@
         "score": 2
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "price",
+    "next_change": -7.74
   },
   {
     "key": "2026-11-30|SENSEX|div",
@@ -15562,6 +15562,132 @@
         "source": "Kotak Neo",
         "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWEd1MkNSWTlDeWtzVVoxQld1Z085anhSRUQtUUhmMWxBREk2a2s1dm5JLV90dlRKNmUtdk5MR1dORFFyY3BoQ1l1Mkx0Q2plc3hEUlU3NWtoYlVNRFlvanVlUE5QZzdGdzBELVMtMkFtMENHYjQyTEo3X0VlMFQtMQ?oc=5",
         "score": 0
+      }
+    ],
+    "outcome": "price",
+    "next_change": 0.19
+  },
+  {
+    "key": "2026-12-01|TATAMOTORS|div",
+    "date": "2026-12-01",
+    "instrument": "TATAMOTORS",
+    "score": -2.2,
+    "price_change": 1.1,
+    "sentiment_up": false,
+    "headlines": [
+      {
+        "title": "Tata Motors PV Q2FY27: JLR wholesales up 25%, UVC domestic sales surge",
+        "source": "scanx.trade",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNEdyLUE4Qlpic0o0R2VBajBLdE1FUWdiWVZyUWRyQ1lwem5Tay1TRzhuQjUxUVRIN0lHQm1Yd2NlbVM5NEc3TGR1Q0hyY3c5OEExdC1MTS04QnVUUEhpVXJWdE9sQnVBcWphZWN5bkN5SzVBZFhnVHpOM2QxZFRkejFpWjlSVHpOUWRtaUMwaEhJNVNmTHc1ZXQyM0ZqeExpenhKMm52b0ZoaDFSbjZjWHZ4VUJKMWJ6X3pr?oc=5",
+        "score": 2
+      },
+      {
+        "title": "Tata Motors Passenger Vehicles Ltd. Share Price Live Today",
+        "source": "CNBC TV18",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZ01LTjhOVm9RNkp2RlNfMng1cDdYZXJrVmpHTThSQ29NX1U3cnlxWkRwUHhSbDBIaEJJNkVOY3U5UGZMOHpkLTJOLVNyOHFwVnFWRkNJalN3cVJPSFBES0E5OWFnMTlJUGdLemFHVnFJMUV0R3Q5RzBSY2FGNlZTekl0cHNQUGZkY3RJdWtzdXdzbk1GbVE?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Tata Trusts Challenge Chandrasekaran’s Reappointment as Tata Sons Chairman Amid Leadership Dispute",
+        "source": "Kotak Neo",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWU9sMEV0eDNha0JoZi1LY0Y4dlZDM1JCdHJDOEJmSFBEa3BYZ0lQbmJNV0o2cWxjNjZfaVdLeDJ2cjdGNGNqalZ0QTN5aUNPdlhjdDNzYTNHMkFZM3I3aTkweXlwQTM1VU1ja1pOMk1hc0pUQWdFR3hfYlBJSjlBR1lETkdCRzdISFBkX0trNWlPblljVnhEb0ZmZ0dJV3MwNmRyeEEtQ1Item01TGpfV0RhWjA5UDEwZGxZ?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Tata Motors To Hike Passenger Vehicle Prices By 0.5% From Dec 1",
+        "source": "Sarkaritel.com",
+        "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbFluQ1o0YWd1akFEUV9mZHl4Vnh6S3BLaVFIaGRrMU5OT3g0Q1ZlM3l5YzdkWjktSlJRX09DWjVNOG1zQnB4RDFQWlJJT1c1MTY5c1dDclc4M1BKYU1qVzYyWm5RVTRDZHRlSWszUEpHQ2hhcTUxM2hZeVdOVERBd3I5bG1FVTRXTVFYWg?oc=5",
+        "score": 0
+      },
+      {
+        "title": "What Should Investors Do About The Stock of Tata Motors Passenger Vehicles?",
+        "source": "BusinessLine",
+        "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQLXI5b010b2xzLWVYdEEzZzVqWnJ1OVRnWlV2QldiZWw1czgydFhGUnBnUW5veHY5ZEMwRWozNGlkYkNOVGszNkk0UGpnUEFWcTJwVEJvcmdkT1NEbmlOSndYMzI5OGx3QU9pNDFHQWF1SkhDc1V0d0hVZVNUT1RWdkhBbXhjNTFHV3JjLXZtc0NQclM5dkEtZk03Zjdjb3k3OU5OeFBmeUpuYkpTRzV3aTlGZ09jbzZxQnBQSUFrd0VueFF5YlJsckdXamxSRTlvZHFCN3BVdU10QWZOWGJzOFU0WmJsekFoYThTVEFMWmpJeS1ZNlJHb2Fnek10ZlRMYk5TVtIBiwJBVV95cUxNS2tuRGUxTDdFTF83aGlxTXgxdWxpSkxFWjBSWVdsT1ZvMEIxazFodnFuaUpqcUd3WVBQWnFDeHBuRUNnaW1IRzl0bW1YTWJESjlNSkNEZUFoVUoxb1hkR3BSZERtSFFwczdXdTA0WXlLRUh0SDRmU3dxaFR1YXhLakRiMG1BbGtyNHFkaTgxRHJqd1ptVjl1MnVrSkI5cktTVDVtbHZCRTd2a09QTXctb3l0b3RCTm9QeGpzTmJtN0JQaHIwRG1ueXVpSWI0V3RMWFU3MkpFWjUydWxmSlVEejFSaDdldjZqWEN3aXdtbXZfV1VVYUJDdjgyb3h4WEdsU2s3Rl9XN2NDUkE?oc=5",
+        "score": 0
+      }
+    ],
+    "outcome": null,
+    "next_change": null
+  },
+  {
+    "key": "2026-12-01|ADANIPORTS|div",
+    "date": "2026-12-01",
+    "instrument": "ADANIPORTS",
+    "score": 2.6,
+    "price_change": -1.38,
+    "sentiment_up": true,
+    "headlines": [
+      {
+        "title": "Adani Ports Share Price drops in second straight session",
+        "source": "Univest",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTEUtNmZYYVBVb0VrVG5LT3MySzlJcjFxY1pEakRJN2tLc0d1WHhnOVM4Y3BLd1VWczhuV2hCQlNJdDBHYU9LazhibUVMODlPRnAwUHZ2QlFORGRPUUs3bjJnRWVUSFZHZ0Y0ZktUakdnM1ZaNm5rdTBJdVZUdW1uXzk4ajNObXpTOExueHZfZGphMXo0VnJqakNsVExJY2FEa2c?oc=5",
+        "score": -1
+      },
+      {
+        "title": "Adani Ports Jumps 6% After Q2 Profit Rises to ₹3,682 Crore",
+        "source": "HDFC Sky",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNcGNybmtBb0lxdzQ1LS1VNTYtckZSdGk1bkV4SmQtUmVDaDJqa3pMWHlkOGRmeTVSa0pWOE5PcnhTaEluRUZhOFpRQlgzTTQ1MGhTQnMzSEs1UE1EcDRQS2owNTgxQkJ1dVlOWjdRU3UxVE1LT2F3cko4MW9USW1UYkY3XzgxV3ZZVkRtcXNaR1JJa1RLRXc?oc=5",
+        "score": 3
+      },
+      {
+        "title": "Adani Ports block deal: Shares worth ₹1,234 crore change hands",
+        "source": "CNBC TV18",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTnFzakJWQWE1d3BKZkptRExSX1E5dnktTnUxTnBKaW1SOEVfY2c0Qm1GVTJscEpQVGdpWVNzMXhKZW5OaGVGdE5zdE00RFhhZmFpUF91d1B4elZYSHdrcDhIMkJiVm5USnBNNE1nWksxOEJVYlJUQmlVNjZWTjZTZEhzNDNTTkQ3MWJwdFYwMnRocDhXTnpFMEhPUUNESGZ6RHVNVGphQ0Y3ZWvSAbABQVVfeXFMUHVNdDlQLUVxT2FLaVluUGFLR1VRaU9FN1J6clQtZWdEVXg4ZGtnLWROeVhwcTZRLWZ1TEprQWpOeERON1gxQVU5c1kxMGpJRy1EdEh1ZDRnTkNBX0hmNEE4OGNhU21Penc1YnlpSm9ZdHZNOS1oVjVJY0I5Y3V3aWE0VWg5NGZLcGVhcHVQQ1R4dzkxb0VjeG1CdU5UTzJJekVSOHZRSHU4Wmo5Yzl1SUQ?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Adani Ports Share Price Fall: Valuation and Sector View",
+        "source": "Univest",
+        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPdm9yaTR0cE5YZzNjMGY4endtRVI0ZHhNLXBQNUpxOGNWT25kWmhNdUFYN0ZhTzUzaktuRUVWLWlsLXFMM3J5dnQ5OFZlNXZkZFBxd0hoeGlzcFNGYUo4T3QzRk9zaDNfQjB5Y19Zek5BZUxtOG13QWNnQ3FVZ1dDRFFYcTZMbzlHakVCanp1WXIzZGNVTkp2X293?oc=5",
+        "score": -1
+      },
+      {
+        "title": "Adani Ports shares gain 2%: Record August cargo volumes drive stock up",
+        "source": "BusinessLine",
+        "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNTWNMa1ZPaHY3LUs2bExWaXh6MlhMYkVkdXZJMmk5akl2UGV2N0RUVnhjc01aT3Q1MFE1eU1vQk5IeXItUzA1QVVGRHFhQmpPY2NOdGM2TDViaVM4eUFQNllsQmhhZUsxYWVmWEJKNW44ZzR5RDkxTVQ2aDgyNXFONHNyZDRmNEFzbmVkdVgwc1RaQnBzTy1TVW5TOGRqZVJmMWdXaUZFckFBQ2hOa3V4R2V3QUUtRTcxVHdGZ0dDbFNKVGZmbmZORHBGcUJSYmhjQWo3NlN1NNIB3gFBVV95cUxPV051eldMWU9tVmJhamwtZjhYbnpUcW1qc0tXTGh1a2ZRVUk3NzJGYlFTelhhUGhucmo0VDJ4VTAxME80a0NxaVBsbGt4WE1tZGZ2YmU4X1FULXJ4TFZvUndZWUpMWmhEVmJjaHZpczNMUmRqZUwxeXdxX3JmaDNqOUNxbC1Dcng0YUxYSW81WDRIOEg2LXZlZ0hLWGdrZGFRTVZJb3M0ZUltOU80d0NYV0JUblBDby1pbHpzcmtoMldZeW9rWVltTGhkQW9qZ0E1c1FxaFRwclBKbTI1c0E?oc=5",
+        "score": 1
+      }
+    ],
+    "outcome": null,
+    "next_change": null
+  },
+  {
+    "key": "2026-12-01|APOLLOHOSP|div",
+    "date": "2026-12-01",
+    "instrument": "APOLLOHOSP",
+    "score": 2.2,
+    "price_change": -0.37,
+    "sentiment_up": true,
+    "headlines": [
+      {
+        "title": "Apollo Hospitals secures creditor nod for composite scheme",
+        "source": "scanx.trade",
+        "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOalZSUHgtZ3pWVXI1SzNJQ3oyaER0NE1EWUZILTF3bVBsc0RzNnNTMHRRaXBvOWdfQ0ZDVlN5UnVIdE5rQ1BYcE9RSVdmcXI2ZXd6OTMzUXBKTTRVQ2o1eXkwNWNwQS0tZjJHOXFuZHFuMUhxZlIzdkJQSFRxUnVkWkhidVJDVE1EM1g1NjNvLV9NemQ1YzNjQXhVYVBlOThqaXNvVDhCaFE3c3ZLQnFzcWN4bzRoeERCSE1oVEpFX2JRcFg4ampUSWVaYXJ5M1FtNTdhUnU4WDhFWTRTV0ZyaXBSbW9RVXJTb05QN082a2hpS2xOeWxGOVJPclBGVjVJLVBCak93?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Apollo Hospitals Share Price Falling 24%: Price Target",
+        "source": "Univest",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPdF9pR1N4TWhjLVUxZ2dDNXJqWmxCdGxiaENCaFp2a0lQclVuZE5UUXR5MWNVdHloZm13ZGdQZjNaWXFQYlUtMjBzbzRYeEdYbWM5NWdzT2czbUp5UjNYMzU1OUdpaWpHX0pNLXdLR1FIaDBuMkZ3SmFSQTZlZzFoaGhyR1JISHk0V0ZwSVpKa0ktb2w3VHFIUkd0TEpFcFUyNU5MSzVaMXoyMDA0?oc=5",
+        "score": -1
+      },
+      {
+        "title": "Max Healthcare, Apollo Hospitals shares rally up to 5% as Macquarie double upgrades",
+        "source": "BusinessLine",
+        "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxObnZMdzFSc0dPOHFSUC1aTVRzQlBFS2luSFk5cnZQSG00TVpucTB5akQyZXplcU4xMUYtRkIyR3pGQVhyVVVlV0szLUFtQ2dBMlNkYU1VR09CQzFzUmtzTUU5eWRLamRiRmFSa0ZhQUoyTXphNU1ZZTlvMGxLbWI5ejRkSlkxSHFSMzBPbm9haVZpOHNTUUZEUFVJTHNud04wclFyLS13V1c3MU5TWEk2aERJT1ZqZGc1OHZmNGNndXpBQXdnNG01a3dwTE1KLWtaMjRrRDVaTXJ6cHVybmVzUFNHbFhGaU1hTGg2NmNhcWFKQdIB-AFBVV95cUxNdFZQWTBOS0NHcUMzcVByUng2cUQ2UDV5Vmo4VFRJYUJ4dkdNcTQ3bVFJRkpCYS01TlBqVkRTRjRnTWZUS3ZrUjJlanVxSWowdzRPQ05PVERUNU10YnJrV01qZGFROHRmc0NDVk42REZyTm14YkRhenVIT05QaUIzSGlUbVJ6ay1taXdsWkhHdVRsOW5GeVdZOWV6SDJoSGZzZEZ3djdaZXhTNGE3R0hqbU1QemdEN0lWdEp6eDJGS01zUGNHQ3Y2aDU2T1BZSFVBbVZpRHduNzNpTTVrdjRwM0h3VDQzd2ZXWWpFQjVlbmZVdlRFUFB5dQ?oc=5",
+        "score": 4
+      },
+      {
+        "title": "Why Apollo Hospitals and Max Healthcare stocks are up today?",
+        "source": "India Infoline",
+        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNM1REUC03SEh2UzIwLU9yNmp5VUJVTmlzMGtNZGphczZxUVZvTTlOcjdPajZuMTZqX05sa016aUVqb1JjaXpKdURfeWFSc2lhdk5RcjVDN1dpWnRCZGFweXQxalhJd2dfSGNzZ2MtMDljTWlxUlVveFJQOEhDcjBzanNRVFpuYU1uNnZSaTJUaEJNU21GSjRTM0VSLXc5ZVlOVkZNV04ydw?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Apollo Hospitals shares hit record high after Macquarie double upgrade, projects 20% upside - CNBC TV18",
+        "source": "LinkedIn",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOQ1Q3V2FWUGwtNEstWDJfc0dQR0plQUQydm9lY0FRWW4yWjVzUnRmU01sWmNYaEZOTFFwZWVtVlh0RjljU2JnQWk0TkNaN3NycnBTcWNUSWl4Vkhva2FLSGY4WmJaZGw0QnNsVEtITDlaeVhmcjVlM0ZVWTZreEFrOTRvLXhZSThhLXFTVHFZNUNRak15X2dtU1p0Ymt1OWdCU0hyNWJsZFlnTzZqdDRvYmY5T3J1MlpRcUh0Xw?oc=5",
+        "score": 4
       }
     ],
     "outcome": null,
