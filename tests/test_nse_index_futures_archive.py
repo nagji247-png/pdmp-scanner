@@ -74,6 +74,14 @@ class NSEIndexFuturesArchiveTests(unittest.TestCase):
         self.assertEqual(session.get.call_count, 1)
         self.assertIn("BhavCopy_NSE_FO_0_0_0_20261127_F_0000.csv.zip", url)
 
+    def test_workflow_runs_after_option_oi_archive_and_skips_duplicate_session_requests(self):
+        workflow = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "nse-index-futures-archive.yml"
+        source = workflow.read_text(encoding="utf-8")
+        self.assertIn('"NSE Index Option OI EOD Archive"', source)
+        self.assertIn("workflow_run:", source)
+        self.assertIn("steps.target.outputs.trade_date", source)
+        self.assertIn("steps.freshness.outputs.capture == 'true'", source)
+        self.assertIn("nse_index_futures_archive.py --date", source)
     def test_archive_idempotency_and_atomic_write(self):
         payload = self.zip_payload()
         rows = archive.parse_udiff_zip(payload, "2026-11-27")
