@@ -104,15 +104,15 @@ ANCHOR = "nifty"
 # 4 शब्द + nifty anchor प्रति अनुरोध; अतिरिक्त शब्दों से कुल 4 अतिरिक्त Trends requests होंगे।
 BULL_TERMS = [
     "market rally", "market recovery", "nifty breakout", "stock market gains",
-    "बाजार में तेजी", "शेयर बाजार में तेजी", "निफ्टी में तेजी", "बाजार में चढ़ाव",
-    "nifty rally", "sensex rally", "bank nifty breakout", "stocks to buy",
-    "सेंसेक्स में तेजी", "बैंक निफ्टी में तेजी", "निफ्टी ऊपर जाएगा", "शेयर खरीदने चाहिए",
+    "nifty teji", "sensex teji", "bank nifty badhega", "nifty upar jayega",
+    "बाजार में तेजी", "शेयर बाजार में तेजी", "निफ्टी में तेजी", "बैंक निफ्टी में तेजी",
+    "gold price rise", "silver price rise", "crude oil price rise", "bitcoin rally",
 ]
 BEAR_TERMS = [
-    "market fall", "market crash", "market correction", "market sell-off",
-    "बाजार में गिरावट", "शेयर बाजार में गिरावट", "निफ्टी में गिरावट", "बाजार में बिकवाली",
-    "nifty correction", "sensex correction", "nifty sell on rise", "sensex crash",
-    "निफ्टी में करेक्शन", "सेंसेक्स में करेक्शन", "तेजी पर बिकवाली", "सेंसेक्स में भारी गिरावट",
+    "market crash", "market correction", "market sell-off", "nifty decline",
+    "nifty girawat", "sensex girawat", "bank nifty girega", "nifty neeche jayega",
+    "बाजार में गिरावट", "शेयर बाजार में गिरावट", "निफ्टी में गिरावट", "बैंक निफ्टी में गिरावट",
+    "gold price fall", "silver price fall", "crude oil price fall", "bitcoin crash",
 ]
 NEUTRAL_TERMS = [
     "nifty sideways", "sensex sideways", "market flat", "nifty rangebound",
@@ -4608,26 +4608,26 @@ def _period_ratio(df, term, day_str):
 
 
 TQ_BASE_TERMS = ["nifty", "sensex"]
-TQ_BULL_WORDS = ["target", "rally", "rise", "up", "high", "record", "buy", "bull", "bullish",
-                 "jump", "surge", "gain", "breakout", "recovery", "recover", "bounce", "uptrend",
+TQ_BULL_WORDS = ["rally", "rise", "bull", "bullish", "jump", "surge", "gain",
+                 "breakout", "recovery", "recover", "bounce", "uptrend",
                  "teji", "tez", "badhega", "badhegi", "upar", "chadhega", "chadhav",
-                 "टारगेट", "रैली", "तेज़ी", "तेजी", "उछाल", "ऊपर", "बुलिश", "खरीद", "बढ़ेगा", "बढ़ेगी", "रिकवरी", "ब्रेकआउट"]
-TQ_BEAR_WORDS = ["fall", "crash", "down", "drop", "low", "sell", "bear", "bearish", "slump",
+                 "रैली", "तेज़ी", "तेजी", "उछाल", "बुलिश", "बढ़ेगा", "बढ़ेगी", "रिकवरी", "ब्रेकआउट"]
+TQ_BEAR_WORDS = ["fall", "crash", "drop", "bear", "bearish", "slump",
                  "decline", "sell-off", "selloff", "correction", "correct", "downtrend", "weakness",
-                 "girawat", "girega", "giregi", "neeche", "mandi", "tutega", "girawat",
-                 "गिरावट", "गिरेगा", "गिरेगी", "नीचे", "मंदी", "बेयरिश", "बिकवाली", "टूटेगा", "करेक्शन"]
-# Explicit flat queries और सामान्य market-check intent NEUTRAL में गिने जाते हैं।
+                 "girawat", "girega", "giregi", "neeche", "mandi", "tutega",
+                 "गिरावट", "गिरेगा", "गिरेगी", "मंदी", "बेयरिश", "बिकवाली", "टूटेगा", "करेक्शन"]
+# केवल स्पष्ट flat/range-bound वाक्यांश NEUTRAL हैं; सामान्य market-check खोजें informational हैं।
 TQ_NEUTRAL_WORDS = ["sideways", "sideway", "flat", "stable", "stability", "rangebound",
                     "range-bound", "consolidation", "consolidating", "unchanged", "steady",
-                    "today", "live", "price", "option", "chain", "prediction", "current",
-                    "आज", "लाइव", "भाव", "कीमत", "ऑप्शन", "चेन", "भविष्यवाणी", "वर्तमान",
                     "सपाट", "स्थिर", "बिना बदलाव", "सीमित दायरा", "दायरे में", "एक ही स्तर"]
-# अन्य navigation/information intent अलग diagnostic में रहे।
-TQ_INFORMATION_WORDS = ["news", "chart", "index", "market", "stock",
-                        "share", "sensex", "nifty", "bank", "expiry",
-                        "what", "meaning", "history", "hours", "volume", "oi", "fii", "dii",
-                        "आज", "भाव", "समाचार", "चार्ट", "शेयर", "बाजार", "बाज़ार", "निफ्टी", "सेंसेक्स",
-                        "बैंक", "ऑप्शन", "चेन", "भविष्यवाणी"]
+# Navigation, lookup और अस्पष्ट intent directional/neutral vote नहीं हैं।
+TQ_INFORMATION_WORDS = ["news", "chart", "index", "market", "stock", "share",
+                        "sensex", "nifty", "bank", "expiry", "what", "meaning",
+                        "history", "hours", "volume", "oi", "fii", "dii",
+                        "today", "live", "price", "option", "chain", "prediction", "current",
+                        "target", "targets", "buy", "sell", "high", "low", "up", "down",
+                        "आज", "भाव", "समाचार", "चार्ट", "शेयर", "बाजार", "बाज़ार",
+                        "निफ्टी", "सेंसेक्स", "बैंक", "ऑप्शन", "चेन", "भविष्यवाणी", "लाइव"]
 TQ_MIN_WEIGHT = 0.01  # कोई भी वास्तविक non-zero reading स्वीकार; शून्य/अनुपलब्ध डेटा अस्वीकार
 
 
