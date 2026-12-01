@@ -198,7 +198,64 @@ def validate_google_trends(data: dict, now: dt.datetime | None = None) -> dict:
             "age_minutes": round(age, 1), "max_age_minutes": 150,
             "crowd_term_count": len(terms)}
 
-def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, cloudflare: dict | None = None, watchdog_runs: list[dict] | None = None, snapshot_files: dict | None = None) -> dict:
+def validate_external_watchdog_heartbeat(runs: list[dict], now: dt.datetime, in_market_window: bool) -> dict:
+    """Validate successful Cloudflare-triggered relay runs, separate from GitHub cron."""
+    limit = 15 if in_market_window else 40
+    minimum = 8 if in_market_window else 2
+    max_gap = 10 if in_market_window else 40
+    cutoff = now.astimezone(UTC) - dt.timedelta(minutes=60)
+    current = [
+        item for item in runs
+        if item.get("event") == "repository_dispatch"
+        and item.get("created_at")
+        and parse_time(item["created_at"]) <= now.astimezone(UTC)
+    ]
+    latest = max(current, key=lambda item: item.get("created_at") or "", default=None)
+    successful = [
+        item for item in current
+        if item.get("status") == "completed"
+        and item.get("conclusion") == "success"
+        and cutoff <= parse_time(item["created_at"]) <= now.astimezone(UTC)
+    ]
+    stamps = sorted(parse_time(item["created_at"]) for item in successful)
+    gaps = [(right - left).total_seconds() / 60 for left, right in zip(stamps, stamps[1:])]
+    largest_gap = max(gaps) if gaps else None
+    age = age_minutes(latest["created_at"], now) if latest else None
+    latest_ok = bool(
+        latest
+        and latest.get("status") == "completed"
+        and latest.get("conclusion") == "success"
+        and age is not None
+        and 0 <= age <= limit
+    )
+    cadence_ok = (
+        len(successful) >= minimum
+        and largest_gap is not None
+        and largest_gap <= max_gap
+    )
+    passed = latest_ok and cadence_ok
+    status = "HEALTHY" if passed else (
+        "MISSING" if latest is None else
+        "FAILED" if latest.get("conclusion") == "failure" else
+        "STALE" if age is None or age > limit else "INCOMPLETE"
+    )
+    return {
+        "status": status,
+        "event": latest.get("event") if latest else None,
+        "age_minutes": round(age, 1) if age is not None else None,
+        "max_age_minutes": limit,
+        "successful_heartbeats_last_60m": len(successful),
+        "minimum_successful_heartbeats_last_60m": minimum,
+        "max_interval_gap_minutes": round(largest_gap, 1) if largest_gap is not None else None,
+        "max_allowed_interval_gap_minutes": max_gap,
+        "cadence_passed": cadence_ok,
+        "required": True,
+        "passed": passed,
+        "url": latest.get("html_url") if latest else None,
+    }
+
+
+def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, cloudflare: dict | None = None, watchdog_runs: list[dict] | None = None, snapshot_files: dict | None = None, external_watchdog_runs: list[dict] | None = None) -> dict:
     now = now or dt.datetime.now(UTC)
     latest = latest_runs_by_name(runs)
     updated = data.get("updated")
@@ -300,7 +357,7 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
         age_minutes(watchdog_run["created_at"], now)
         if watchdog_run and watchdog_run.get("created_at") else None
     )
-    watchdog_passed = (
+    internal_watchdog_passed = (
         not watchdog_required
         or bool(
             watchdog_run
@@ -311,6 +368,18 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
             and watchdog_cadence_passed
         )
     )
+    external_watchdog_check = None
+    external_watchdog_passed = False
+    if external_watchdog_runs is not None:
+        external_watchdog_check = validate_external_watchdog_heartbeat(
+            external_watchdog_runs, now, in_market_watch_window
+        )
+        external_watchdog_passed = external_watchdog_check["passed"]
+        checks["External Watchdog Heartbeat"] = external_watchdog_check
+    # Either the original GitHub schedule or the independent Cloudflare
+    # heartbeat must be healthy. A healthy external heartbeat can therefore
+    # cover a missed GitHub cron without treating manual runs as cron evidence.
+    watchdog_passed = not watchdog_required or internal_watchdog_passed or external_watchdog_passed
     checks["PDMP Scan Watchdog"] = {
         "status": watchdog_run.get("status") if watchdog_run else "missing",
         "conclusion": watchdog_run.get("conclusion") if watchdog_run else None,
@@ -324,6 +393,8 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
         "cadence_passed": watchdog_cadence_passed if watchdog_required else None,
         "required": watchdog_required,
         "passed": watchdog_passed,
+        "internal_schedule_passed": internal_watchdog_passed,
+        "external_fallback_passed": external_watchdog_passed if external_watchdog_runs is not None else None,
         "url": watchdog_run.get("html_url") if watchdog_run else None,
     }
     if watchdog_required and not watchdog_passed:
@@ -411,6 +482,10 @@ def main() -> None:
         f"https://api.github.com/repos/{repo}/actions/workflows/scan-watchdog.yml/runs?branch=main&per_page=100",
         token,
     )
+    external_watchdog_payload = github_get(
+        f"https://api.github.com/repos/{repo}/actions/workflows/external-watchdog-heartbeat.yml/runs?branch=main&per_page=100",
+        token,
+    )
     cloudflare = check_cloudflare_health(os.environ.get("CLOUDFLARE_HEALTH_URL"))
     report = build_report(
         data,
@@ -418,6 +493,7 @@ def main() -> None:
         cloudflare=cloudflare,
         watchdog_runs=watchdog_payload.get("workflow_runs", []),
         snapshot_files=fetch_main_snapshot_files(repo, token),
+        external_watchdog_runs=external_watchdog_payload.get("workflow_runs", []),
     )
     with open("auto_validation_report.json", "w", encoding="utf-8") as handle:
         json.dump(report, handle, ensure_ascii=False, indent=2)
