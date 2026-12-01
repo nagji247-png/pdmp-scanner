@@ -106,13 +106,13 @@ BULL_TERMS = [
     "market rally", "market recovery", "nifty breakout", "stock market gains",
     "nifty teji", "sensex teji", "bank nifty badhega", "nifty upar jayega",
     "बाजार में तेजी", "शेयर बाजार में तेजी", "निफ्टी में तेजी", "बैंक निफ्टी में तेजी",
-    "gold price rise", "silver price rise", "crude oil price rise", "bitcoin rally",
+    "sensex upar jayega", "bank nifty teji", "निफ्टी ऊपर जाएगा", "सेंसेक्स में उछाल",
 ]
 BEAR_TERMS = [
     "market crash", "market correction", "market sell-off", "nifty decline",
     "nifty girawat", "sensex girawat", "bank nifty girega", "nifty neeche jayega",
     "बाजार में गिरावट", "शेयर बाजार में गिरावट", "निफ्टी में गिरावट", "बैंक निफ्टी में गिरावट",
-    "gold price fall", "silver price fall", "crude oil price fall", "bitcoin crash",
+    "sensex neeche jayega", "bank nifty girawat", "निफ्टी नीचे जाएगा", "सेंसेक्स में गिरावट",
 ]
 NEUTRAL_TERMS = [
     "nifty sideways", "sensex sideways", "market flat", "nifty rangebound",
