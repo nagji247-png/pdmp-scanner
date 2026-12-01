@@ -105,7 +105,21 @@ def validate_snapshot_files(files: dict, now: dt.datetime | None = None) -> dict
                 except ValueError:
                     record_date = None
                 valid_shape = row_count >= spec["min_rows"] and record_date is not None
-                reason = "valid_payload" if valid_shape else "missing_date_or_insufficient_rows"
+                valid_rows = row_count
+                if filename == "fpi-sector-data.json":
+                    sectors = _nested_value(payload, ("history", 0, "sectors"))
+                    valid_rows = len(sectors) if isinstance(sectors, list) else 0
+                    valid_shape = valid_shape and valid_rows >= 18
+                elif filename == "sector-analysis.json":
+                    companies = rows if isinstance(rows, list) else []
+                    valid_rows = sum(1 for item in companies
+                                     if isinstance(item, dict) and item.get("ok") is True
+                                     and item.get("date") == str(stamp)[:10])
+                    valid_shape = valid_shape and valid_rows == row_count
+                elif filename == "mcx_bhavcopy_archive.json":
+                    latest_record = _nested_value(payload, ("records", -1))
+                    valid_shape = valid_shape and isinstance(latest_record, dict) and int(latest_record.get("contract_count") or 0) > 0
+                reason = "valid_payload" if valid_shape else "date_or_record_coverage_incomplete"
             if valid_shape and record_date:
                 age_days = (now.astimezone(UTC).date() - record_date).days
                 if age_days < 0:
@@ -120,7 +134,7 @@ def validate_snapshot_files(files: dict, now: dt.datetime | None = None) -> dict
             "status": status, "reason": reason,
             "source_date": record_date.isoformat() if record_date else None,
             "age_days": age_days, "max_age_days": spec["max_age_days"],
-            "row_count": row_count,
+            "row_count": row_count,\n            "valid_row_count": locals().get("valid_rows", row_count),
         }
     return result
 
