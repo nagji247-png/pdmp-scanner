@@ -171,13 +171,14 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
 
         class FakeTrendReq:
             calls = []
+            stamp = pd.Timestamp.now(tz="UTC")
             def __init__(self, **kwargs):
                 pass
             def build_payload(self, terms, **kwargs):
                 self.calls.append(list(terms))
                 self.terms = list(terms)
             def interest_over_time(self):
-                stamp = pd.Timestamp.now(tz="UTC")
+                stamp = FakeTrendReq.stamp
                 values = ([100, 60, 60, 30, 30] if len(self.terms) == 5
                           else [100, 20, 20, 10] if len(self.terms) == 4 and "all time high" in self.terms[1]
                           else [100, 60, 30, 10])
