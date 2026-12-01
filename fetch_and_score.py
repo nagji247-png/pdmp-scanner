@@ -4760,7 +4760,7 @@ def tq_aggregate(queries):
 
 def _trends_once(timeframe="now 7-d", recent_points=24):
     """Google Trends: anchor के साथ संतुलित bull/bear शब्दों की सापेक्ष रुचि।
-    7-दिन डेटा अपर्याप्त हो तो caller 3-महीने के दैनिक डेटा पर fallback करता है।"""
+    7-दिन डेटा अपर्याप्त हो तो caller अगला उपलब्ध Google Trends fallback आज़माता है।"""
     from google_trends_relay import build_trend_req
 
     py = build_trend_req(hl="en-IN", tz=-330, timeout=(10, 25))
@@ -4792,7 +4792,7 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
             if abs((chunk_time - last_utc).total_seconds()) > TRENDS_MAX_AGE_MINUTES * 60:
                 raise ValueError(
                     f"Google Trends {direction} keywords का observation base data से "
-                    "6 घंटे से अधिक अलग है"
+                    "3 घंटे से अधिक अलग है"
                 )
             for term in chunk:
                 recent_ratio, average_ratio = _ratio(df, term, recent_points=recent_points)
