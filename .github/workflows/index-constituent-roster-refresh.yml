@@ -11,6 +11,11 @@ on:
   schedule:
     # Weekly after Monday cash EOD archives have been published.
     - cron: "0 14 * * 1"
+  workflow_run:
+    # Recheck official constituents after the latest NSE/BSE cash archive is committed.
+    workflows: ["NSE CM Cash Bhavcopy EOD Archive"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,6 +27,7 @@ concurrency:
 
 jobs:
   roster:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -38,7 +44,7 @@ jobs:
       - name: Live official NSE and BSE cash-source validation (latest completed session)
         if: github.event_name == 'pull_request'
         run: |
-          CASH_DATE="2026-11-06"
+          CASH_DATE="$(python -c 'from run_three_index_cash_basket import latest_completed_session_date; print(latest_completed_session_date().isoformat())')"
           python nse_cm_bhavcopy_archive.py --date "$CASH_DATE"
           python bse_cm_bhavcopy_archive.py --date "$CASH_DATE"
           python index_constituent_rosters.py --date "$CASH_DATE"

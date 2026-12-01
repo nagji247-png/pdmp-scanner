@@ -133,7 +133,7 @@ def main():
     if args.date:
         requested_day = dt.date.fromisoformat(args.date).isoformat()
         days = [] if (
-            requested_day > latest_completed
+            requested_day > latest_completed.isoformat()
             or requested_day in completed_days
             or not is_exchange_session(requested_day, calendar)
         ) else [requested_day]
