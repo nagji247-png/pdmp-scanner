@@ -37,7 +37,7 @@ class AutoValidationControllerTests(unittest.TestCase):
 
     def test_failed_pages_check_blocks_readiness(self):
         runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness", conclusion="failure")]
-        report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat()}, runs, NOW)
+        report = build_report({"updated": (NOW - dt.timedelta(minutes=10)).isoformat(), "trends": {"ok": True, "stale": False, "as_of": (NOW - dt.timedelta(minutes=20)).isoformat(), "bull_score_pct": 45, "bear_score_pct": 35, "neutral_score_pct": 20, "crowd_terms": [{"now": 1, "avg": 1}]}}, runs, NOW)
         self.assertEqual(report["overall"], "BLOCKED")
         self.assertIn("Verify Published Pages Data Freshness", report["blockers"])
 
@@ -151,6 +151,35 @@ class AutoValidationControllerTests(unittest.TestCase):
         self.assertNotIn("PDMP Scan Watchdog", report["blockers"])
         self.assertTrue(report["checks"]["PDMP Scan Watchdog"]["passed"])
         self.assertEqual(report["checks"]["PDMP Scan Watchdog"]["scheduled_successes_last_60m"], 8)
+
+
+    def test_google_trends_requires_success_timestamp_scores_and_terms(self):
+        good = {"trends": {"ok": True, "stale": False,
+                "as_of": (NOW - dt.timedelta(minutes=30)).isoformat(),
+                "bull_score_pct": 45, "bear_score_pct": 35,
+                "neutral_score_pct": 20, "crowd_terms": [{"now": 5, "avg": 4}]}}
+        self.assertEqual(validate_google_trends(good, NOW)["status"], "FRESH")
+        self.assertEqual(validate_google_trends({"trends": {"ok": False}}, NOW)["status"], "INCOMPLETE")
+        missing_scores = {"trends": {"ok": True, "stale": False,
+                         "as_of": NOW.isoformat(), "crowd_terms": [{"now": 1}]}}
+        self.assertEqual(validate_google_trends(missing_scores, NOW)["status"], "INCOMPLETE")
+
+    def test_google_trends_stale_and_future_readings_are_not_accepted(self):
+        stale = {"trends": {"ok": True, "stale": False,
+                 "as_of": (NOW - dt.timedelta(minutes=151)).isoformat(),
+                 "bull_score_pct": 45, "bear_score_pct": 35,
+                 "neutral_score_pct": 20, "crowd_terms": [{"now": 5}]}}
+        future = {"trends": {"ok": True, "stale": False,
+                  "as_of": (NOW + dt.timedelta(minutes=10)).isoformat(),
+                  "bull_score_pct": 45, "bear_score_pct": 35,
+                  "neutral_score_pct": 20, "crowd_terms": [{"now": 5}]}}
+        self.assertEqual(validate_google_trends(stale, NOW)["status"], "STALE")
+        self.assertEqual(validate_google_trends(future, NOW)["status"], "INVALID")
+
+    def test_missing_google_trends_blocks_readiness(self):
+        runs = [run("PDMP Scan"), run("Verify Published Pages Data Freshness")]
+        report = build_report({"updated": NOW.isoformat()}, runs, NOW)
+        self.assertIn("Google Trends source data", report["blockers"])
 
 if __name__ == "__main__":
     unittest.main()
