@@ -2734,10 +2734,10 @@ function renderTrends(t) {
       <div style="margin-top:4px">यह 12-hour reading केवल सहायक जाँच है; Production Crowd Score में शामिल नहीं होती।</div>
     </div>` : "";
 
-  const fearGreedDetails = hasFearGreed ? `
+  const fearGreedDetails = (hasFearGreed || last12hNumbersValid) ? `
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
-      <div class="sub" style="margin-top:8px">स्रोत: Google Trends · आज की सापेक्ष खोज-रुचि · स्रोत समय: ${t.as_of ? esc(istTime(t.as_of))+" IST" : "उपलब्ध नहीं"}</div>
+      <div class="sub" style="margin-top:8px">${hasFearGreed ? "स्रोत: Google Trends · आज की सापेक्ष खोज-रुचि" : "स्रोत: Google Trends · 12 घंटे की hourly diagnostic reading"} · स्रोत समय: ${t.as_of ? esc(istTime(t.as_of))+" IST" : "उपलब्ध नहीं"}</div>
       ${daySummary}
       ${last12hBlock}
     </details>` : "";
