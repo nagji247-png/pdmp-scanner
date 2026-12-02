@@ -487,7 +487,10 @@ def attach_asset_search_snapshots(instruments, previous_instruments, now_utc, fr
                 "reason": "इस निर्धारित Trends स्लॉट में asset-specific reading नहीं मिली",
                 "production_score_used": False,
             }
-            if isinstance(snapshot, dict) and snapshot.get("valid"):
+            # Directional phrase diagnostics are independent of related_queries.
+            # Preserve their daily history even when the related-query snapshot
+            # is unavailable or under-covered.
+            if isinstance(snapshot, dict):
                 old_diagnostic = old.get("directional_query_diagnostic") if isinstance(old, dict) else None
                 new_diagnostic = snapshot.get("directional_query_diagnostic")
                 if isinstance(new_diagnostic, dict) and new_diagnostic.get("available"):
