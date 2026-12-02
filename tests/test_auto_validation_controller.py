@@ -369,6 +369,56 @@ class AutoValidationControllerTests(unittest.TestCase):
         self.assertEqual(nifty["components"]["atm_ce_pe"]["data_status"], "MISSING_OR_INVALID")
         self.assertEqual(nifty["components"]["eod_option_oi"]["sample_sessions"], 5)
 
+    def test_sector_watchlist_ignores_future_partial_candle_when_expected_session_exists(self):
+        from sector_watchlist import completed_session_rows
+        class FakeIndexValue:
+            def __init__(self, value):
+                self.value = dt.date.fromisoformat(value)
+            def date(self):
+                return self.value
+            def __str__(self):
+                return self.value.isoformat()
+        class FakeFrame:
+            def __init__(self, dates):
+                self.index = [FakeIndexValue(x) for x in dates]
+                self.empty = not bool(dates)
+                self.iloc = self
+            def __getitem__(self, key):
+                if isinstance(key, slice):
+                    return FakeFrame([str(x) for x in self.index[key]])
+                raise KeyError(key)
+            def __len__(self):
+                return len(self.index)
+        frame = FakeFrame(["2026-11-30", "2026-12-01", "2026-12-02"])
+        selected, latest = completed_session_rows(frame, dt.date(2026, 12, 1))
+        self.assertEqual(latest, dt.date(2026, 12, 1))
+        self.assertEqual([str(x) for x in selected.index], ["2026-11-30", "2026-12-01"])
+
+    def test_sector_watchlist_does_not_use_future_candle_when_expected_session_missing(self):
+        from sector_watchlist import completed_session_rows
+        class FakeIndexValue:
+            def __init__(self, value):
+                self.value = dt.date.fromisoformat(value)
+            def date(self):
+                return self.value
+            def __str__(self):
+                return self.value.isoformat()
+        class FakeFrame:
+            def __init__(self, dates):
+                self.index = [FakeIndexValue(x) for x in dates]
+                self.empty = not bool(dates)
+                self.iloc = self
+            def __getitem__(self, key):
+                if isinstance(key, slice):
+                    return FakeFrame([str(x) for x in self.index[key]])
+                raise KeyError(key)
+            def __len__(self):
+                return len(self.index)
+        frame = FakeFrame(["2026-11-30", "2026-12-02"])
+        selected, latest = completed_session_rows(frame, dt.date(2026, 12, 1))
+        self.assertEqual(latest, dt.date(2026, 11, 30))
+        self.assertEqual([str(x) for x in selected.index], ["2026-11-30"])
+
     def test_sector_session_date_uses_exchange_holidays(self):
         from sector_watchlist import expected_nse_session
         calendar = {
