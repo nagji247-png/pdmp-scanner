@@ -71,6 +71,118 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         self.assertEqual(result["crowd_terms"][0]["yesterday_pct"], 2.5)
 
 
+    def test_12_hour_evidence_is_derived_from_same_hourly_payload_without_new_requests(self):
+        observed_at = pd.Timestamp.now(tz="UTC").floor("h")
+
+        class FakeTrendReq:
+            def __init__(self, **kwargs):
+                pass
+
+            def build_payload(self, terms, **kwargs):
+                pass
+
+            def interest_over_time(self):
+                return pd.DataFrame(
+                    {"nifty": [100] * 24, "sensex": [100] * 24},
+                    index=pd.date_range(end=observed_at, periods=24, freq="h"),
+                )
+
+        request_module = types.ModuleType("pytrends.request")
+        request_module.TrendReq = FakeTrendReq
+        package_module = types.ModuleType("pytrends")
+        package_module.request = request_module
+
+        request_calls = []
+        def fake_trends_request(_py, terms, timeframe="now 7-d"):
+            request_calls.append((tuple(terms), timeframe))
+            return pd.DataFrame(
+                {fetch_and_score.ANCHOR: [100] * 24, **{term: [20] * 24 for term in terms}},
+                index=pd.date_range(end=observed_at, periods=24, freq="h"),
+            )
+
+        def fake_ratio(_df, _term, recent_points=24):
+            return ((2.0, 1.0) if recent_points == 12 else (0.5, 1.0))
+
+        with patch.dict(sys.modules, {
+            "pytrends": package_module,
+            "pytrends.request": request_module,
+        }), patch(
+            "fetch_and_score._trends_observation_time",
+            return_value=observed_at.to_pydatetime(),
+        ), patch(
+            "fetch_and_score._trends_request",
+            side_effect=fake_trends_request,
+        ), patch(
+            "fetch_and_score._ratio",
+            side_effect=fake_ratio,
+        ), patch(
+            "fetch_and_score._period_ratio",
+            return_value=2.5,
+        ), patch.object(fetch_and_score, "BULL_TERMS", ["market rally"]), patch.object(
+            fetch_and_score, "BEAR_TERMS", ["market fall"]
+        ), patch.object(fetch_and_score, "NEUTRAL_TERMS", ["market today"]):
+            result = fetch_and_score._trends_once(timeframe="now 1-d", recent_points=24)
+
+        self.assertTrue(result["ok"])
+        self.assertEqual(len(request_calls), 3)
+        self.assertEqual(result["source_timeframe"], "now 1-d")
+        self.assertTrue(result["last_12h"]["available"])
+        self.assertTrue(result["last_12h"]["diagnostic_only"])
+        self.assertEqual(result["last_12h"]["basis"], "last_12_hourly_observations")
+        self.assertEqual(result["last_12h"]["bull_points"], 200.0)
+        self.assertEqual(result["last_12h"]["bear_points"], 100.0)
+        self.assertEqual(result["last_12h"]["crowd_bull_pct"], 66.7)
+
+    def test_12_hour_evidence_is_unavailable_when_hourly_window_is_incomplete(self):
+        observed_at = pd.Timestamp.now(tz="UTC").floor("s")
+
+        class FakeTrendReq:
+            def __init__(self, **kwargs):
+                pass
+
+            def build_payload(self, terms, **kwargs):
+                pass
+
+            def interest_over_time(self):
+                return pd.DataFrame(
+                    {"nifty": [100], "sensex": [100]},
+                    index=pd.DatetimeIndex([observed_at]),
+                )
+
+        request_module = types.ModuleType("pytrends.request")
+        request_module.TrendReq = FakeTrendReq
+        package_module = types.ModuleType("pytrends")
+        package_module.request = request_module
+
+        def fake_trends_request(_py, terms, timeframe="now 7-d"):
+            return pd.DataFrame(
+                {fetch_and_score.ANCHOR: [100], **{term: [20] for term in terms}},
+                index=pd.DatetimeIndex([observed_at]),
+            )
+
+        with patch.dict(sys.modules, {
+            "pytrends": package_module,
+            "pytrends.request": request_module,
+        }), patch(
+            "fetch_and_score._trends_observation_time",
+            return_value=observed_at.to_pydatetime(),
+        ), patch(
+            "fetch_and_score._trends_request",
+            side_effect=fake_trends_request,
+        ), patch(
+            "fetch_and_score._ratio",
+            return_value=(1.0, 1.0),
+        ), patch(
+            "fetch_and_score._period_ratio",
+            return_value=2.5,
+        ), patch.object(fetch_and_score, "BULL_TERMS", ["market rally"]), patch.object(
+            fetch_and_score, "BEAR_TERMS", ["market fall"]
+        ), patch.object(fetch_and_score, "NEUTRAL_TERMS", ["market today"]):
+            result = fetch_and_score._trends_once(timeframe="now 1-d", recent_points=24)
+
+        self.assertTrue(result["ok"])
+        self.assertIsNone(result["last_12h"])
+
     def test_tiny_raw_directional_sample_is_rejected_before_percent_normalization(self):
         observed_at = pd.Timestamp("2026-11-11T04:00:00Z")
 
