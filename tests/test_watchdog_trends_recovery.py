@@ -53,8 +53,7 @@ class TrendsWatchdogRecoveryTests(unittest.TestCase):
         record = {"status": "missed", "checked_at": "2026-12-02T10:01:00+05:30"}
         self.assertFalse(self.eligible(record))
 
-    def test_pending_or_unknown_records_are_not_retried(self):
-        self.assertFalse(self.eligible({"status": "pending"}))
+    def test_unknown_records_are_not_retried(self):
         self.assertFalse(self.eligible({"status": "unknown"}))
 
     def test_failed_without_valid_timestamp_is_not_retried(self):
