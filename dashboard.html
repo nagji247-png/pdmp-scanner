@@ -2729,9 +2729,7 @@ function renderTrends(t) {
     && ["bull_points", "bear_points", "neutral_points", "directional_points"]
       .every(key => last12h[key] != null && last12h[key] !== ""
         && Number.isFinite(Number(last12h[key])));
-  const last12hBullPct = last12h && last12h.crowd_bull_pct != null
-    && last12h.crowd_bull_pct !== ""
-    && Number.isFinite(Number(last12h.crowd_bull_pct))
+  const last12hBullPct = last12h && validCrowdPct(last12h.crowd_bull_pct)
     ? Number(last12h.crowd_bull_pct) : null;
   const last12hBlock = last12hNumbersValid ? `
     <div class="sub" style="margin-top:10px;padding-top:9px;border-top:1px solid #2a3b58">
