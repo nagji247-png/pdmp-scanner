@@ -62,14 +62,14 @@ class RecoveryTargetTests(unittest.TestCase):
         self.assertIsNone(workflow)
 
     def test_scheduled_attempt_can_retry_after_short_cooldown(self):
-        checks = {\"daily_stock_buying_activity.json\": {\"status\": \"STALE\"}}
-        history = {\"daily_stock_buying_activity.json\": [{
-            \"status\": \"completed\", \"event\": \"schedule\",
-            \"created_at\": (NOW - dt.timedelta(minutes=AUTO_RETRY_COOLDOWN_MINUTES + 1)).isoformat(),
+        checks = {"daily_stock_buying_activity.json": {"status": "STALE"}}
+        history = {"daily_stock_buying_activity.json": [{
+            "status": "completed", "event": "schedule",
+            "created_at": (NOW - dt.timedelta(minutes=AUTO_RETRY_COOLDOWN_MINUTES + 1)).isoformat(),
         }]}
         workflow, filename = choose_recovery_target(checks, history, NOW)
-        self.assertEqual(workflow, \"refresh-daily-stock-buying-activity.yml\")
-        self.assertEqual(filename, \"daily_stock_buying_activity.json\")
+        self.assertEqual(workflow, "refresh-daily-stock-buying-activity.yml")
+        self.assertEqual(filename, "daily_stock_buying_activity.json")
 
     def test_daily_stock_activity_target_is_recoverable(self):
         checks = {"daily_stock_buying_activity.json": {"status": "INCOMPLETE"}}
