@@ -73,6 +73,26 @@ def _nested_value(payload: dict, path: tuple):
             value = value.get(part)
     return value
 
+def latest_completed_nse_session(now: dt.datetime, calendar: dict | None) -> dt.date | None:
+    """Return the latest completed NSE equity session using the checked-in holiday calendar."""
+    if not isinstance(calendar, dict):
+        return None
+    holidays = {
+        str(item.get("date")) for item in calendar.get("holidays", [])
+        if isinstance(item, dict) and item.get("date")
+    }
+    special = calendar.get("special_sessions") or {}
+    local_date = now.astimezone(IST).date()
+    candidate = local_date - dt.timedelta(days=1)
+    # Walk back across weekends and official holidays; special sessions count as sessions.
+    for _ in range(15):
+        key = candidate.isoformat()
+        if candidate.weekday() < 5 and (key not in holidays or key in special):
+            return candidate
+        candidate -= dt.timedelta(days=1)
+    return None
+
+
 def validate_snapshot_files(files: dict, now: dt.datetime | None = None) -> dict:
     """Validate actual committed JSON payloads, not merely the workflow run timestamps."""
     now = now or dt.datetime.now(UTC)
@@ -145,6 +165,12 @@ def validate_snapshot_files(files: dict, now: dt.datetime | None = None) -> dict
                     status, reason = "FRESH", "source_date_and_structure_valid"
                 else:
                     status, reason = "STALE", "source_date_exceeds_limit"
+                if filename == "daily_stock_buying_activity.json":
+                    expected_session = latest_completed_nse_session(
+                        now, files.get("exchange_calendar.json")
+                    )
+                    if expected_session and record_date < expected_session:
+                        status, reason = "STALE", "source_date_behind_latest_completed_nse_session"
             elif not valid_shape:
                 status = "INCOMPLETE"
         result[filename] = {
@@ -165,6 +191,13 @@ def fetch_main_snapshot_files(repo: str, token: str) -> dict:
         except Exception as exc:
             files[filename] = None
             print(f"Snapshot read failed for {filename}: {type(exc).__name__}")
+    try:
+        files["exchange_calendar.json"] = github_get(
+            f"https://raw.githubusercontent.com/{repo}/main/exchange_calendar.json", token
+        )
+    except Exception as exc:
+        files["exchange_calendar.json"] = None
+        print(f"NSE exchange calendar read failed: {type(exc).__name__}")
     return files
 
 
