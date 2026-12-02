@@ -369,5 +369,27 @@ class AutoValidationControllerTests(unittest.TestCase):
         self.assertEqual(nifty["components"]["atm_ce_pe"]["data_status"], "MISSING_OR_INVALID")
         self.assertEqual(nifty["components"]["eod_option_oi"]["sample_sessions"], 5)
 
+    def test_sector_session_date_uses_exchange_holidays(self):
+        from sector_watchlist import expected_nse_session
+        calendar = {
+            "holidays": [{"date": "2026-12-01", "name": "Test holiday"}],
+            "special_sessions": {},
+        }
+        before_open = dt.datetime(2026, 12, 2, 9, 5)
+        after_close = dt.datetime(2026, 12, 2, 16, 0)
+        self.assertEqual(expected_nse_session(before_open, calendar), dt.date(2026, 11, 30))
+        self.assertEqual(expected_nse_session(after_close, calendar), dt.date(2026, 12, 2))
+
+    def test_sector_session_date_honors_special_trading_session(self):
+        from sector_watchlist import expected_nse_session
+        calendar = {
+            "holidays": [{"date": "2026-11-08", "name": "Muhurat"}],
+            "special_sessions": {"2026-11-08": {"regular_end": "15:40"}},
+        }
+        before_close = dt.datetime(2026, 11, 8, 15, 50)
+        after_close = dt.datetime(2026, 11, 8, 16, 0)
+        self.assertEqual(expected_nse_session(before_close, calendar), dt.date(2026, 11, 6))
+        self.assertEqual(expected_nse_session(after_close, calendar), dt.date(2026, 11, 8))
+
 if __name__ == "__main__":
     unittest.main()
