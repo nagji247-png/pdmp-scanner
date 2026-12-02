@@ -378,17 +378,16 @@ class AutoValidationControllerTests(unittest.TestCase):
                 return self.value
             def __str__(self):
                 return self.value.isoformat()
+        class FakeLoc:
+            def __init__(self, frame):
+                self.frame = frame
+            def __getitem__(self, indexes):
+                return FakeFrame([str(x) for x in indexes])
         class FakeFrame:
             def __init__(self, dates):
                 self.index = [FakeIndexValue(x) for x in dates]
                 self.empty = not bool(dates)
-                self.iloc = self
-            def __getitem__(self, key):
-                if isinstance(key, slice):
-                    return FakeFrame([str(x) for x in self.index[key]])
-                raise KeyError(key)
-            def __len__(self):
-                return len(self.index)
+                self.loc = FakeLoc(self)
         frame = FakeFrame(["2026-11-30", "2026-12-01", "2026-12-02"])
         selected, latest = completed_session_rows(frame, dt.date(2026, 12, 1))
         self.assertEqual(latest, dt.date(2026, 12, 1))
@@ -403,17 +402,16 @@ class AutoValidationControllerTests(unittest.TestCase):
                 return self.value
             def __str__(self):
                 return self.value.isoformat()
+        class FakeLoc:
+            def __init__(self, frame):
+                self.frame = frame
+            def __getitem__(self, indexes):
+                return FakeFrame([str(x) for x in indexes])
         class FakeFrame:
             def __init__(self, dates):
                 self.index = [FakeIndexValue(x) for x in dates]
                 self.empty = not bool(dates)
-                self.iloc = self
-            def __getitem__(self, key):
-                if isinstance(key, slice):
-                    return FakeFrame([str(x) for x in self.index[key]])
-                raise KeyError(key)
-            def __len__(self):
-                return len(self.index)
+                self.loc = FakeLoc(self)
         frame = FakeFrame(["2026-11-30", "2026-12-02"])
         selected, latest = completed_session_rows(frame, dt.date(2026, 12, 1))
         self.assertEqual(latest, dt.date(2026, 11, 30))
