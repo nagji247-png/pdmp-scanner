@@ -73,6 +73,29 @@ def _nested_value(payload: dict, path: tuple):
             value = value.get(part)
     return value
 
+def latest_completed_nse_session(now: dt.datetime, calendar: dict | None) -> dt.date | None:
+    """Return the latest completed NSE equity session using the checked-in holiday calendar."""
+    if not isinstance(calendar, dict):
+        return None
+    holidays = {
+        str(item.get("date")) for item in calendar.get("holidays", [])
+        if isinstance(item, dict) and item.get("date")
+    }
+    special = calendar.get("special_sessions") or {}
+    local_now = now.astimezone(IST)
+    local_date = local_now.date()
+    # Once the regular NSE cash session is complete, today's EOD is the
+    # expected source date; before close, require the previous completed session.
+    candidate = local_date if local_now.time().replace(tzinfo=None) >= dt.time(15, 45) else local_date - dt.timedelta(days=1)
+    # Walk back across weekends and official holidays; special sessions count as sessions.
+    for _ in range(15):
+        key = candidate.isoformat()
+        if candidate.weekday() < 5 and (key not in holidays or key in special):
+            return candidate
+        candidate -= dt.timedelta(days=1)
+    return None
+
+
 def validate_snapshot_files(files: dict, now: dt.datetime | None = None) -> dict:
     """Validate actual committed JSON payloads, not merely the workflow run timestamps."""
     now = now or dt.datetime.now(UTC)
@@ -145,6 +168,14 @@ def validate_snapshot_files(files: dict, now: dt.datetime | None = None) -> dict
                     status, reason = "FRESH", "source_date_and_structure_valid"
                 else:
                     status, reason = "STALE", "source_date_exceeds_limit"
+                if filename == "daily_stock_buying_activity.json":
+                    expected_session = latest_completed_nse_session(
+                        now, files.get("exchange_calendar.json")
+                    )
+                    if expected_session is None:
+                        status, reason = "INCOMPLETE", "nse_exchange_calendar_missing_or_invalid"
+                    elif record_date < expected_session:
+                        status, reason = "STALE", "source_date_behind_latest_completed_nse_session"
             elif not valid_shape:
                 status = "INCOMPLETE"
         result[filename] = {
@@ -165,6 +196,13 @@ def fetch_main_snapshot_files(repo: str, token: str) -> dict:
         except Exception as exc:
             files[filename] = None
             print(f"Snapshot read failed for {filename}: {type(exc).__name__}")
+    try:
+        files["exchange_calendar.json"] = github_get(
+            f"https://raw.githubusercontent.com/{repo}/main/exchange_calendar.json", token
+        )
+    except Exception as exc:
+        files["exchange_calendar.json"] = None
+        print(f"NSE exchange calendar read failed: {type(exc).__name__}")
     return files
 
 
@@ -258,6 +296,46 @@ def validate_external_watchdog_heartbeat(runs: list[dict], now: dt.datetime, in_
         "url": latest.get("html_url") if latest else None,
     }
 
+
+def build_score_component_progress(data: dict) -> dict:
+    """Separate source-data availability from the prospective validation gate."""
+    labels = {"eod_option_oi": "EOD Option OI", "atm_ce_pe": "ATM CE/PE",
+              "client_ce_pe": "CLIENT CE/PE", "client_futures": "CLIENT Futures",
+              "index_futures": "Index Futures", "stock_basket": "Stock Basket"}
+    instruments = data.get("instruments") if isinstance(data.get("instruments"), dict) else {}
+    indices = {}
+    for index in ("NIFTY", "BANKNIFTY", "SENSEX"):
+        breakdown = (instruments.get(index) or {}).get("component_breakdown") or {}
+        experimental = breakdown.get("experimental_combined_final") or {}
+        exploratory = experimental.get("exploratory_score") or {}
+        evidence = exploratory.get("component_evidence") or {}
+        withheld = exploratory.get("withheld_components") or {}
+        validation = breakdown.get("data_only_weight_validation") or {}
+        validation_rows = validation.get("components") or {}
+        rows = {}
+        for key, label in labels.items():
+            item = evidence.get(key) if isinstance(evidence.get(key), dict) else {}
+            score = item.get("score")
+            available = isinstance(score, (int, float)) and not isinstance(score, bool) and -10 <= score <= 10
+            gate = validation_rows.get(key) or {}
+            rows[key] = {
+                "label": label, "data_status": "AVAILABLE" if available else "MISSING_OR_INVALID",
+                "score": score if available else None, "source_date": item.get("source_date"),
+                "source": item.get("source"),
+                "validation_status": gate.get("status") or item.get("validation_status") or "NOT_REPORTED",
+                "sample_sessions": gate.get("sample_sessions", 0),
+                "minimum_sessions": validation.get("minimum_sessions", 60),
+                "reason": gate.get("reason") or withheld.get(key) or "उपयुक्त source score उपलब्ध नहीं; upstream evidence की जाँच आवश्यक।",
+            }
+        indices[index] = {
+            "available_count": sum(row["data_status"] == "AVAILABLE" for row in rows.values()),
+            "applicable_count": len(labels),
+            "validation_pending_count": sum(row["validation_status"] != "VALIDATED" for row in rows.values()),
+            "exploratory_score": exploratory.get("score"),
+            "exploratory_status": exploratory.get("validation_status") or exploratory.get("status"),
+            "components": rows,
+        }
+    return {"scope": "TEST ONLY · diagnostic progress; does not authorize score promotion", "indices": indices}
 
 def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, cloudflare: dict | None = None, watchdog_runs: list[dict] | None = None, snapshot_files: dict | None = None, external_watchdog_runs: list[dict] | None = None) -> dict:
     now = now or dt.datetime.now(UTC)
@@ -407,6 +485,8 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     # Snapshot checks are enforced in production runs. Unit callers may omit
     # snapshot_files to test the workflow gates independently.
     snapshot_checks = validate_snapshot_files(snapshot_files or {}, now)
+    # Trends is a first-class recoverable source, not merely a report blocker.
+    snapshot_checks["google_trends"] = trends_check
     if snapshot_files is not None:
         for filename, result in snapshot_checks.items():
             if result["status"] != "FRESH":
@@ -430,6 +510,7 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
         "checks": checks,
         "snapshot_file_checks": snapshot_checks,
         "google_trends": trends_check,
+        "score_component_progress": build_score_component_progress(data),
         "cloudflare": cloudflare,
         "blockers": blockers,
         "policy": "Read-only audit only. READY_FOR_REVIEW means freshness gates passed; it is not permission to update scores. This controller never fabricates data, changes component weights, or writes production scores.",

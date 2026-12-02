@@ -2,7 +2,7 @@ import datetime as dt
 import unittest
 from unittest.mock import patch
 
-from auto_validation_controller import OBSERVED, build_report, check_cloudflare_health, fetch_main_data, validate_google_trends, validate_snapshot_files
+from auto_validation_controller import OBSERVED, build_score_component_progress, build_report, check_cloudflare_health, fetch_main_data, validate_google_trends, validate_snapshot_files
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 11, 30, 3, 30, tzinfo=UTC)
@@ -193,11 +193,68 @@ class AutoValidationControllerTests(unittest.TestCase):
                  "universe": {"nse_eq_symbols_scanned": 2500},
                  "coverage_counts": {"cash_quote_valid_symbols": 2450},
                  "strong_diagnostics": {"current_fo_record_date": "2026-11-30"}}
-        checks = validate_snapshot_files({"daily_stock_buying_activity.json": valid}, NOW)
+        # The source date is later than the last completed session at this
+        # pre-open test timestamp; provide the required official calendar.
+        files = {
+            "daily_stock_buying_activity.json": valid,
+            "exchange_calendar.json": {"holidays": [], "special_sessions": {}},
+        }
+        checks = validate_snapshot_files(files, NOW)
         self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "FRESH")
         valid["strong_diagnostics"]["current_fo_record_date"] = "2026-11-27"
-        checks = validate_snapshot_files({"daily_stock_buying_activity.json": valid}, NOW)
+        checks = validate_snapshot_files(files, NOW)
         self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "INCOMPLETE")
+
+    def test_daily_activity_stale_when_latest_nse_session_was_missed(self):
+        now = dt.datetime(2026, 12, 2, 3, 40, tzinfo=UTC)  # 09:10 IST
+        payload = {"as_of": "2026-11-30", "rows": [],
+                   "universe": {"nse_eq_symbols_scanned": 2500},
+                   "coverage_counts": {"cash_quote_valid_symbols": 2450},
+                   "strong_diagnostics": {"current_fo_record_date": "2026-11-30"}}
+        calendar = {"holidays": [], "special_sessions": {}}
+        checks = validate_snapshot_files({
+            "daily_stock_buying_activity.json": payload,
+            "exchange_calendar.json": calendar,
+        }, now)
+        self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "STALE")
+        self.assertEqual(
+            checks["daily_stock_buying_activity.json"]["reason"],
+            "source_date_behind_latest_completed_nse_session",
+        )
+
+    def test_daily_activity_expects_today_after_nse_eod_close(self):
+        now = dt.datetime(2026, 12, 2, 13, 30, tzinfo=UTC)  # 19:00 IST
+        payload = {"as_of": "2026-12-01", "rows": [],
+                   "universe": {"nse_eq_symbols_scanned": 2500},
+                   "coverage_counts": {"cash_quote_valid_symbols": 2450},
+                   "strong_diagnostics": {"current_fo_record_date": "2026-12-01"}}
+        calendar = {"holidays": [], "special_sessions": {}}
+        checks = validate_snapshot_files({
+            "daily_stock_buying_activity.json": payload,
+            "exchange_calendar.json": calendar,
+        }, now)
+        self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "STALE")
+        payload["as_of"] = "2026-12-02"
+        payload["strong_diagnostics"]["current_fo_record_date"] = "2026-12-02"
+        checks = validate_snapshot_files({
+            "daily_stock_buying_activity.json": payload,
+            "exchange_calendar.json": calendar,
+        }, now)
+        self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "FRESH")
+
+    def test_daily_activity_respects_weekends_and_nse_holidays(self):
+        now = dt.datetime(2026, 12, 28, 3, 40, tzinfo=UTC)  # Monday 09:10 IST
+        payload = {"as_of": "2026-12-24", "rows": [],
+                   "universe": {"nse_eq_symbols_scanned": 2500},
+                   "coverage_counts": {"cash_quote_valid_symbols": 2450},
+                   "strong_diagnostics": {"current_fo_record_date": "2026-12-24"}}
+        calendar = {"holidays": [{"date": "2026-12-25", "name": "Christmas"}],
+                    "special_sessions": {}}
+        checks = validate_snapshot_files({
+            "daily_stock_buying_activity.json": payload,
+            "exchange_calendar.json": calendar,
+        }, now)
+        self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "FRESH")
 
     def test_snapshot_file_checks_validate_source_dates_and_real_coverage(self):
         files = {
@@ -292,6 +349,95 @@ class AutoValidationControllerTests(unittest.TestCase):
         result = validate_external_watchdog_heartbeat(external, NOW, True)
         self.assertFalse(result["passed"])
         self.assertEqual(result["successful_heartbeats_last_60m"], 0)
+
+    def test_report_separates_component_data_availability_from_validation(self):
+        data = {"instruments": {"NIFTY": {"component_breakdown": {
+            "experimental_combined_final": {"exploratory_score": {
+                "score": 1.5, "status": "exploratory",
+                "component_evidence": {"eod_option_oi": {"score": 2.0, "source_date": "2026-11-30", "validation_status": "NOT_VALIDATED"}},
+                "withheld_components": {"atm_ce_pe": "score missing"},
+            }},
+            "data_only_weight_validation": {"minimum_sessions": 60, "components": {
+                "eod_option_oi": {"status": "VALIDATION_PENDING", "sample_sessions": 5, "reason": "60 samples required"},
+            }},
+        }}}}
+        progress = build_score_component_progress(data)
+        nifty = progress["indices"]["NIFTY"]
+        self.assertEqual(nifty["available_count"], 1)
+        self.assertEqual(nifty["components"]["eod_option_oi"]["data_status"], "AVAILABLE")
+        self.assertEqual(nifty["components"]["eod_option_oi"]["validation_status"], "VALIDATION_PENDING")
+        self.assertEqual(nifty["components"]["atm_ce_pe"]["data_status"], "MISSING_OR_INVALID")
+        self.assertEqual(nifty["components"]["eod_option_oi"]["sample_sessions"], 5)
+
+    def test_sector_watchlist_ignores_future_partial_candle_when_expected_session_exists(self):
+        from sector_watchlist import completed_session_rows
+        class FakeIndexValue:
+            def __init__(self, value):
+                self.value = dt.date.fromisoformat(value)
+            def date(self):
+                return self.value
+            def __str__(self):
+                return self.value.isoformat()
+        class FakeLoc:
+            def __init__(self, frame):
+                self.frame = frame
+            def __getitem__(self, indexes):
+                return FakeFrame([str(x) for x in indexes])
+        class FakeFrame:
+            def __init__(self, dates):
+                self.index = [FakeIndexValue(x) for x in dates]
+                self.empty = not bool(dates)
+                self.loc = FakeLoc(self)
+        frame = FakeFrame(["2026-11-30", "2026-12-01", "2026-12-02"])
+        selected, latest = completed_session_rows(frame, dt.date(2026, 12, 1))
+        self.assertEqual(latest, dt.date(2026, 12, 1))
+        self.assertEqual([str(x) for x in selected.index], ["2026-11-30", "2026-12-01"])
+
+    def test_sector_watchlist_does_not_use_future_candle_when_expected_session_missing(self):
+        from sector_watchlist import completed_session_rows
+        class FakeIndexValue:
+            def __init__(self, value):
+                self.value = dt.date.fromisoformat(value)
+            def date(self):
+                return self.value
+            def __str__(self):
+                return self.value.isoformat()
+        class FakeLoc:
+            def __init__(self, frame):
+                self.frame = frame
+            def __getitem__(self, indexes):
+                return FakeFrame([str(x) for x in indexes])
+        class FakeFrame:
+            def __init__(self, dates):
+                self.index = [FakeIndexValue(x) for x in dates]
+                self.empty = not bool(dates)
+                self.loc = FakeLoc(self)
+        frame = FakeFrame(["2026-11-30", "2026-12-02"])
+        selected, latest = completed_session_rows(frame, dt.date(2026, 12, 1))
+        self.assertEqual(latest, dt.date(2026, 11, 30))
+        self.assertEqual([str(x) for x in selected.index], ["2026-11-30"])
+
+    def test_sector_session_date_uses_exchange_holidays(self):
+        from sector_watchlist import expected_nse_session
+        calendar = {
+            "holidays": [{"date": "2026-12-01", "name": "Test holiday"}],
+            "special_sessions": {},
+        }
+        before_open = dt.datetime(2026, 12, 2, 9, 5)
+        after_close = dt.datetime(2026, 12, 2, 16, 0)
+        self.assertEqual(expected_nse_session(before_open, calendar), dt.date(2026, 11, 30))
+        self.assertEqual(expected_nse_session(after_close, calendar), dt.date(2026, 12, 2))
+
+    def test_sector_session_date_honors_special_trading_session(self):
+        from sector_watchlist import expected_nse_session
+        calendar = {
+            "holidays": [{"date": "2026-11-08", "name": "Muhurat"}],
+            "special_sessions": {"2026-11-08": {"regular_end": "15:40"}},
+        }
+        before_close = dt.datetime(2026, 11, 8, 15, 50)
+        after_close = dt.datetime(2026, 11, 8, 16, 0)
+        self.assertEqual(expected_nse_session(before_close, calendar), dt.date(2026, 11, 6))
+        self.assertEqual(expected_nse_session(after_close, calendar), dt.date(2026, 11, 8))
 
 if __name__ == "__main__":
     unittest.main()

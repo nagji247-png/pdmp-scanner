@@ -4,11 +4,15 @@ import time
 import datetime as dt
 from pathlib import Path
 
-import yfinance as yf
+try:
+    import yfinance as yf
+except ImportError:  # Calendar helpers and their tests do not need the data client.
+    yf = None
 
 ROOT = Path(__file__).resolve().parent
 INPUT = ROOT / "sector-analysis.json"
 OUTPUT = ROOT / "sector-analysis.json"
+CALENDAR = ROOT / "exchange_calendar.json"
 MAX_ATTEMPTS = 2
 SYMBOL_OVERRIDES = {
     "APOLLOMICRO": "APOLLO.NS",
@@ -22,16 +26,33 @@ def symbol_for(company):
     return SYMBOL_OVERRIDES.get(name, company.get("symbol"))
 
 
-def expected_nse_session(now_ist):
-    day = now_ist.date()
-    if now_ist.weekday() >= 5:
-        while day.weekday() >= 5:
-            day -= dt.timedelta(days=1)
-    elif (now_ist.hour, now_ist.minute) < (15, 45):
-        day -= dt.timedelta(days=1)
-        while day.weekday() >= 5:
-            day -= dt.timedelta(days=1)
-    return day
+def is_nse_session(day, calendar):
+    special = (calendar.get("special_sessions") or {}).get(day.isoformat())
+    if special:
+        return True
+    if day.weekday() >= 5:
+        return False
+    holidays = {
+        item.get("date") for item in calendar.get("holidays", [])
+        if isinstance(item, dict)
+    }
+    return day.isoformat() not in holidays
+
+
+def expected_nse_session(now_ist, calendar):
+    if not isinstance(calendar, dict) or not calendar.get("holidays"):
+        raise ValueError("NSE exchange calendar missing or invalid; refusing to guess session date")
+    today = now_ist.date()
+    special = (calendar.get("special_sessions") or {}).get(today.isoformat())
+    close_text = special.get("regular_end") if special else "15:30"
+    close_hour, close_minute = (int(part) for part in close_text.split(":"))
+    after_close = (now_ist.hour, now_ist.minute) >= (close_hour, close_minute + 15)
+    candidate = today if after_close else today - dt.timedelta(days=1)
+    for _ in range(15):
+        if is_nse_session(candidate, calendar):
+            return candidate
+        candidate -= dt.timedelta(days=1)
+    raise ValueError("No completed NSE session found in previous 15 calendar days")
 
 
 def number(value):
@@ -89,6 +110,24 @@ def unavailable(old, reason, date=None):
     }
 
 
+def index_session_date(value):
+    try:
+        return value.date()
+    except Exception:
+        return dt.date.fromisoformat(str(value)[:10])
+
+
+def completed_session_rows(hist, expected_date):
+    """Exclude today's partial/future candle but retain the expected full session."""
+    eligible = [idx for idx in hist.index if index_session_date(idx) <= expected_date]
+    if not eligible:
+        return hist.iloc[0:0], None
+    latest_eligible = index_session_date(eligible[-1])
+    if latest_eligible != expected_date:
+        return hist.loc[eligible], latest_eligible
+    return hist.loc[eligible], latest_eligible
+
+
 def fetch_company(old, expected_date):
     name, symbol = old.get("name"), symbol_for(old)
     last_error = "ताज़ा दैनिक भाव उपलब्ध नहीं"
@@ -111,16 +150,13 @@ def fetch_company(old, expected_date):
     if hist is None or hist.empty:
         return unavailable(old, last_error)
 
-    last_index = hist.index[-1]
-    try:
-        latest_date = last_index.date()
-    except Exception:
-        latest_date = dt.date.fromisoformat(str(last_index)[:10])
-    if latest_date != expected_date:
+    hist, latest_date = completed_session_rows(hist, expected_date)
+    if latest_date != expected_date or hist.empty:
+        last_available = latest_date.isoformat() if latest_date else "कोई नहीं"
         return unavailable(
             old,
-            f"ताज़ा NSE सत्र {expected_date.isoformat()} की candle नहीं मिली; आख़िरी उपलब्ध तारीख {latest_date.isoformat()}",
-            latest_date.isoformat(),
+            f"ताज़ा NSE सत्र {expected_date.isoformat()} की candle नहीं मिली; उस तारीख तक आख़िरी उपलब्ध तारीख {last_available}",
+            last_available if latest_date else None,
         )
 
     closes = [number(x) for x in hist["Close"].tolist()]
@@ -188,6 +224,8 @@ def fetch_company(old, expected_date):
 
 
 def main():
+    if yf is None:
+        raise RuntimeError("yfinance is required to build the sector watchlist")
     if not INPUT.exists():
         raise SystemExit("sector-analysis.json missing; cannot recover watchlist")
     previous = json.loads(INPUT.read_text(encoding="utf-8"))
@@ -195,9 +233,15 @@ def main():
     if not companies:
         raise SystemExit("No companies in existing sector watchlist")
 
+    if not CALENDAR.exists():
+        raise SystemExit("exchange_calendar.json missing; refusing to publish guessed sector freshness")
+    calendar = json.loads(CALENDAR.read_text(encoding="utf-8"))
     now_utc = dt.datetime.now(dt.timezone.utc)
     now_ist = now_utc + dt.timedelta(hours=5, minutes=30)
-    expected_date = expected_nse_session(now_ist)
+    try:
+        expected_date = expected_nse_session(now_ist, calendar)
+    except ValueError as exc:
+        raise SystemExit(str(exc))
     output = []
     for index, company in enumerate(companies, 1):
         result = fetch_company(company, expected_date)
