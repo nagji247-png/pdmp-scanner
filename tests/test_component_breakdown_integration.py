@@ -668,9 +668,15 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
 
     def test_asset_directional_trends_are_scoped_to_each_asset(self):
         expected = {
-            "NIFTY": ["nifty rally", "nifty 50 rally"],
-            "SENSEX": ["sensex rally", "bse sensex rally"],
-            "BANKNIFTY": ["bank nifty rally", "banknifty rally"],
+            "NIFTY": [
+                "nifty rally", "nifty 50 rally", "nifty gains", "nifty market rally",
+            ],
+            "SENSEX": [
+                "sensex rally", "bse sensex rally", "sensex gains", "sensex market rally",
+            ],
+            "BANKNIFTY": [
+                "bank nifty rally", "banknifty rally", "bank nifty gains", "banknifty gains",
+            ],
             "GOLD": "gold price rise",
             "SILVER": "silver price rise",
             "CRUDEOIL": "crude oil price rise",
