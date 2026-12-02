@@ -509,7 +509,7 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
         },
         "checks": checks,
         "snapshot_file_checks": snapshot_checks,
-        "google_trends": trends_check,
+        "google_trends": {**trends_check, "daily_slots": (data.get("trends") or {}).get("daily_slots")},
         "score_component_progress": build_score_component_progress(data),
         "cloudflare": cloudflare,
         "blockers": blockers,
