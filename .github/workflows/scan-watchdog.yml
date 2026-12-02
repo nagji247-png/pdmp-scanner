@@ -101,33 +101,33 @@ jobs:
               daily_slots = trends.get("daily_slots") if isinstance(trends.get("daily_slots"), dict) else {}
               slot_records = daily_slots.get("slots") if daily_slots.get("date") == now_ist.date().isoformat() else {}
               # Read scan history once so cooldown and active-scan checks share
-          # the same authoritative run list.
-          scan_workflow = api(f"/repos/{repo}/actions/workflows/scan.yml")
-          scan_workflow_id = scan_workflow.get("id")
-          if not scan_workflow_id:
-              raise RuntimeError("PDMP Scan workflow ID could not be resolved")
-          runs = api(f"/repos/{repo}/actions/workflows/{scan_workflow_id}/runs?per_page=50")
-          run_history = runs.get("workflow_runs", [])
-          active = [
-              run for run in run_history
-              if run.get("status") in ("queued", "in_progress", "waiting", "requested", "pending")
-          ]
-          last_trends_dispatch = None
-          for run in run_history:
-              if (run.get("event") != "repository_dispatch"
-                      or run.get("display_title") != "trends-slot-recovery"):
-                  continue
-              created = run.get("created_at")
-              if not created:
-                  continue
-              try:
-                  stamp = dt.datetime.fromisoformat(created.replace("Z", "+00:00")).astimezone(ist)
-              except (TypeError, ValueError):
-                  continue
-              if last_trends_dispatch is None or stamp > last_trends_dispatch:
-                  last_trends_dispatch = stamp
-
-          for slot_id, slot_time in slot_times.items():
+              # the same authoritative run list.
+              scan_workflow = api(f"/repos/{repo}/actions/workflows/scan.yml")
+              scan_workflow_id = scan_workflow.get("id")
+              if not scan_workflow_id:
+                  raise RuntimeError("PDMP Scan workflow ID could not be resolved")
+              runs = api(f"/repos/{repo}/actions/workflows/{scan_workflow_id}/runs?per_page=50")
+              run_history = runs.get("workflow_runs", [])
+              active = [
+                  run for run in run_history
+                  if run.get("status") in ("queued", "in_progress", "waiting", "requested", "pending")
+              ]
+              last_trends_dispatch = None
+              for run in run_history:
+                  if (run.get("event") != "repository_dispatch"
+                          or run.get("display_title") != "trends-slot-recovery"):
+                      continue
+                  created = run.get("created_at")
+                  if not created:
+                      continue
+                  try:
+                      stamp = dt.datetime.fromisoformat(created.replace("Z", "+00:00")).astimezone(ist)
+                  except (TypeError, ValueError):
+                      continue
+                  if last_trends_dispatch is None or stamp > last_trends_dispatch:
+                      last_trends_dispatch = stamp
+    
+              for slot_id, slot_time in slot_times.items():
                   scheduled = dt.datetime.combine(now_ist.date(), slot_time, tzinfo=ist)
                   minutes_late = (now_ist - scheduled).total_seconds() / 60
                   record = slot_records.get(slot_id) if isinstance(slot_records, dict) else None
