@@ -129,7 +129,7 @@ def choose_trends_recovery_slot(daily_slots: dict, now: dt.datetime | None = Non
         if local_now < scheduled:
             continue
         record = records.get(slot_id)
-        if isinstance(record, dict) and record.get("status") == "success":
+        if isinstance(record, dict) and str(record.get("status", "")).lower() == "success":
             source_stamp = record.get("source_data_time")
             try:
                 source_age = (now - parse_time(source_stamp)).total_seconds() / 60
@@ -137,6 +137,9 @@ def choose_trends_recovery_slot(daily_slots: dict, now: dt.datetime | None = Non
                 source_age = float("inf")
             if 0 <= source_age <= 150:
                 continue
+            # A nominal success with a missing, malformed, future, or stale
+            # source timestamp is not valid evidence; retry this exact slot.
+            return slot_id
         if record is None or (isinstance(record, dict) and
                               str(record.get("status", "")).lower() in {"missed", "failed", "pending"}):
             return slot_id
