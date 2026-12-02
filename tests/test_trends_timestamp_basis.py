@@ -418,7 +418,8 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         dashboard = (Path(__file__).resolve().parents[1] / "dashboard.html").read_text(
             encoding="utf-8"
         )
-        self.assertIn("Number.isFinite(Number(last12h.crowd_bull_pct))", dashboard)
+        self.assertIn("last12h && validCrowdPct(last12h.crowd_bull_pct)", dashboard)
+        self.assertIn("Number(value) >= 0 && Number(value) <= 100", dashboard)
         self.assertIn("last12hBullPct.toFixed(1)", dashboard)
         self.assertIn("last12hBullPct == null ? \"\" :", dashboard)
 
