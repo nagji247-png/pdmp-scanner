@@ -11,6 +11,10 @@ import urllib.request
 UTC = dt.timezone.utc
 COOLDOWN_MINUTES = 6 * 60
 TARGETS = {
+    "daily_stock_buying_activity.json": {
+        "workflow": "refresh-daily-stock-buying-activity.yml",
+        "name": "Refresh Daily Stock Buying Activity after OI Archive",
+    },
     "sector-analysis.json": {
         "workflow": "sector-analysis.yml",
         "name": "Refresh independent sector analysis",
@@ -46,12 +50,11 @@ def choose_recovery_target(snapshot_checks: dict, run_history: dict,
         history = run_history.get(filename) or []
         if any(item.get("status") in ACTIVE_STATUSES for item in history):
             continue
-        manual = [item for item in history if item.get("event") == "workflow_dispatch"
-                  and item.get("created_at")]
-        latest_dispatch = max((parse_time(item["created_at"]) for item in manual), default=None)
-        if latest_dispatch and (now - latest_dispatch).total_seconds() < COOLDOWN_MINUTES * 60:
+        attempts = [item for item in history if item.get("created_at")]
+        latest_attempt = max((parse_time(item["created_at"]) for item in attempts), default=None)
+        if latest_attempt and (now - latest_attempt).total_seconds() < COOLDOWN_MINUTES * 60:
             continue
-        candidates.append((latest_dispatch or dt.datetime.min.replace(tzinfo=UTC),
+        candidates.append((latest_attempt or dt.datetime.min.replace(tzinfo=UTC),
                            priority, filename, target["workflow"]))
     if not candidates:
         return None, "no eligible target: all snapshots fresh, active, or inside cooldown"
