@@ -73,6 +73,8 @@ jobs:
                   return json.loads(raw.decode("utf-8")) if raw else {}
 
           try:
+              from watchdog_trends_recovery import trends_slot_recovery_eligible
+
               # Read and validate the complete public data.json; reader retries transient failures.
               from watchdog_data_reader import read_json_object
 
@@ -98,7 +100,14 @@ jobs:
                   scheduled = dt.datetime.combine(now_ist.date(), slot_time, tzinfo=ist)
                   minutes_late = (now_ist - scheduled).total_seconds() / 60
                   record = slot_records.get(slot_id) if isinstance(slot_records, dict) else None
-                  if not (0 <= minutes_late <= 45) or isinstance(record, dict):
+                  if not trends_slot_recovery_eligible(
+                      slot_id=slot_id,
+                      now_ist=now_ist,
+                      scheduled_ist=scheduled,
+                      record=record,
+                      grace_minutes=45,
+                      retry_cooldown_minutes=10,
+                  ):
                       continue
 
                   scan_workflow = api(f"/repos/{repo}/actions/workflows/scan.yml")
