@@ -5413,7 +5413,7 @@ def _rotate_trends_terms(terms, rotation_key, count=2):
 
 
 def fetch_asset_directional_trends_diagnostics():
-    """Fresh asset-scoped phrase batches; index diagnostics use two batches, scheduled slots only in production."""
+    """Fetch one quota-bounded Google Trends payload per asset; diagnostics only."""
     from google_trends_relay import build_trend_req
 
     output = {}
@@ -5431,35 +5431,29 @@ def fetch_asset_directional_trends_diagnostics():
     rotation_key = rotation_now.date().toordinal()
     for position, (asset, spec) in enumerate(assets):
         try:
-            # Space independent asset payloads to reduce burst pressure.
             if position:
                 time.sleep(2)
             if "bull_terms" in spec:
-                # Rotate two phrases per direction; each payload remains <= five terms incl. anchor.
+                # One payload per index: anchor + one rotating phrase per group.
                 active_spec = dict(spec)
-                active_spec["bull_terms"] = _rotate_trends_terms(spec["bull_terms"], rotation_key, 2)
-                active_spec["bear_terms"] = _rotate_trends_terms(spec["bear_terms"], rotation_key + 1, 2)
-                active_spec["ath_terms"] = _rotate_trends_terms(spec["ath_terms"], rotation_key + 2, 2)
+                active_spec["bull_terms"] = _rotate_trends_terms(spec["bull_terms"], rotation_key, 1)
+                active_spec["bear_terms"] = _rotate_trends_terms(spec["bear_terms"], rotation_key + 1, 1)
+                active_spec["ath_terms"] = _rotate_trends_terms(spec["ath_terms"], rotation_key + 2, 1)
                 active_spec["neutral_terms"] = _rotate_trends_terms(spec["neutral_terms"], rotation_key + 3, 1)
-                first_terms = [spec["seed"]] + active_spec["bull_terms"] + active_spec["bear_terms"]
-                second_terms = [spec["seed"]] + active_spec["ath_terms"] + active_spec["neutral_terms"]
-                py.build_payload(first_terms, timeframe="now 1-d", geo="IN")
-                first_frame = py.interest_over_time()
-                first_stamp = _trends_observation_time(first_frame, f"Google Trends {asset} batch 1")
-                time.sleep(2)
-                py.build_payload(second_terms, timeframe="now 1-d", geo="IN")
-                second_frame = py.interest_over_time()
-                second_stamp = _trends_observation_time(second_frame, f"Google Trends {asset} batch 2")
-                if abs((second_stamp - first_stamp).total_seconds()) > TRENDS_MAX_AGE_MINUTES * 60:
-                    raise ValueError("Google Trends index phrase batches के timestamps में बहुत अंतर है")
-                frame = first_frame.join(second_frame.drop(columns=[spec["seed"]]), how="inner")
-                if frame.empty:
-                    raise ValueError("Google Trends index phrase batches में समान timestamps नहीं मिले")
+                terms = (
+                    [spec["seed"]] + active_spec["bull_terms"] + active_spec["bear_terms"]
+                    + active_spec["ath_terms"] + active_spec["neutral_terms"]
+                )
+                if len(terms) > 5:
+                    raise ValueError("Google Trends asset payload पाँच terms की सीमा से अधिक है")
+                py.build_payload(terms, timeframe="now 1-d", geo="IN")
+                frame = py.interest_over_time()
+                output[asset] = _summarize_asset_directional_trends(frame, asset, active_spec)
             else:
                 terms = [spec["seed"], spec["bull"], spec["bear"], spec["neutral"]]
                 py.build_payload(terms, timeframe="now 1-d", geo="IN")
                 frame = py.interest_over_time()
-            output[asset] = _summarize_asset_directional_trends(frame, asset, active_spec if "bull_terms" in spec else spec)
+                output[asset] = _summarize_asset_directional_trends(frame, asset, spec)
             diagnostic = output[asset]
             ratios = diagnostic.get("anchor_relative_interest_pct") or {}
             mix = diagnostic.get("query_interest_mix_pct") or {}
@@ -5488,11 +5482,8 @@ def fetch_asset_directional_trends_diagnostics():
             }
             print(
                 "ASSET_DIRECTIONAL_TRENDS_RESULT: "
-                f"asset={asset} available=False "
-                f"reason={reason[:180]}"
+                f"asset={asset} available=False reason={reason[:180]}"
             )
-            # Google Trends throttling is a hard stop. Do not continue with
-            # the remaining four-phrase batches after a 429/rate-limit response.
             lowered = reason.lower()
             if "429" in lowered or "too many requests" in lowered or "rate limit" in lowered:
                 for pending_asset, pending_spec in assets[position + 1:]:
@@ -5507,8 +5498,7 @@ def fetch_asset_directional_trends_diagnostics():
                     }
                     print(
                         "ASSET_DIRECTIONAL_TRENDS_RESULT: "
-                        f"asset={pending_asset} available=False "
-                        "reason=skipped_after_google_trends_rate_limit"
+                        f"asset={pending_asset} available=False reason=skipped_after_google_trends_rate_limit"
                     )
                 break
     return output
