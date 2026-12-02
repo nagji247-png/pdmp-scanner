@@ -45,12 +45,12 @@ jobs:
 
           oi_path = Path("nse_index_option_oi.json")
           report_path = Path("daily_stock_buying_activity.json")
-          if not oi_path.is_file() or not report_path.is_file():
+          if not oi_path.is_file():
               print("refresh=false")
-              print("reason=required archive or report file is missing")
+              print("reason=latest NSE option OI archive is missing; wait for the archive workflow")
           else:
               oi = json.loads(oi_path.read_text(encoding="utf-8"))
-              report = json.loads(report_path.read_text(encoding="utf-8"))
+              report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
               dates = [
                   str(row.get("date"))
                   for row in oi.get("records", [])
@@ -61,7 +61,8 @@ jobs:
               report_oi_date = diagnostics.get("current_fo_record_date")
               report_cash_date = report.get("as_of")
               fresh = bool(
-                  latest_oi_date
+                  report_path.is_file()
+                  and latest_oi_date
                   and report_cash_date == latest_oi_date
                   and report_oi_date == latest_oi_date
               )
