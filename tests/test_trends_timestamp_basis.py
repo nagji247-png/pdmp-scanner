@@ -396,6 +396,16 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         )
 
 
+    def test_dashboard_rejects_invalid_daily_crowd_percentages(self):
+        dashboard = (Path(__file__).resolve().parents[1] / "dashboard.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("const validCrowdPct = value => value != null && value !== \"\"", dashboard)
+        self.assertIn("Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 100", dashboard)
+        self.assertIn("failed || !validCrowdPct(t.today_bull_pct)", dashboard)
+        self.assertIn("failed || !validCrowdPct(t.yesterday_bull_pct)", dashboard)
+
+
     def test_dashboard_rejects_null_12_hour_numeric_fields(self):
         dashboard = (Path(__file__).resolve().parents[1] / "dashboard.html").read_text(
             encoding="utf-8"
