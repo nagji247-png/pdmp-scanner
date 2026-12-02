@@ -193,10 +193,16 @@ class AutoValidationControllerTests(unittest.TestCase):
                  "universe": {"nse_eq_symbols_scanned": 2500},
                  "coverage_counts": {"cash_quote_valid_symbols": 2450},
                  "strong_diagnostics": {"current_fo_record_date": "2026-11-30"}}
-        checks = validate_snapshot_files({"daily_stock_buying_activity.json": valid}, NOW)
+        # The source date is later than the last completed session at this
+        # pre-open test timestamp; provide the required official calendar.
+        files = {
+            "daily_stock_buying_activity.json": valid,
+            "exchange_calendar.json": {"holidays": [], "special_sessions": {}},
+        }
+        checks = validate_snapshot_files(files, NOW)
         self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "FRESH")
         valid["strong_diagnostics"]["current_fo_record_date"] = "2026-11-27"
-        checks = validate_snapshot_files({"daily_stock_buying_activity.json": valid}, NOW)
+        checks = validate_snapshot_files(files, NOW)
         self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "INCOMPLETE")
 
     def test_daily_activity_stale_when_latest_nse_session_was_missed(self):
