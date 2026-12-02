@@ -582,7 +582,7 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
         # Bare price/rate queries remain unclassified; information lookup intent is not mood.
         self.assertIsNone(classify("gold price", "GOLD"))
         self.assertIsNone(classify("silver rate", "SILVER"))
-        self.assertEqual(classify("gold price today", "GOLD"), "neutral")
+        self.assertEqual(classify("gold price today", "GOLD"), "informational")
         self.assertEqual(classify("Nifty live", "NIFTY"), "neutral")
         self.assertEqual(classify("Nifty share price", "NIFTY"), "informational")
         self.assertEqual(classify("Nifty sideways today", "NIFTY"), "neutral")
