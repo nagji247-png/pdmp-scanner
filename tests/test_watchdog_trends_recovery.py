@@ -32,6 +32,23 @@ class TrendsWatchdogRecoveryTests(unittest.TestCase):
         record = {"status": "success", "source_data_time": "2026-12-02T09:20:00+05:30"}
         self.assertFalse(self.eligible(record))
 
+    def test_pending_slot_is_recovered_when_no_recent_dispatch_exists(self):
+        self.assertTrue(self.eligible({"status": "pending"}))
+
+    def test_pending_slot_respects_ten_minute_dispatch_cooldown(self):
+        recent = self.NOW - dt.timedelta(minutes=5)
+        self.assertFalse(trends_slot_recovery_eligible(
+            slot_id="0915", now_ist=self.NOW, scheduled_ist=self.SCHEDULED,
+            record={"status": "pending"}, last_recovery_dispatch_ist=recent,
+        ))
+
+    def test_pending_slot_retries_after_dispatch_cooldown(self):
+        prior = self.NOW - dt.timedelta(minutes=11)
+        self.assertTrue(trends_slot_recovery_eligible(
+            slot_id="0915", now_ist=self.NOW, scheduled_ist=self.SCHEDULED,
+            record={"status": "pending"}, last_recovery_dispatch_ist=prior,
+        ))
+
     def test_missed_slot_is_not_retried(self):
         record = {"status": "missed", "checked_at": "2026-12-02T10:01:00+05:30"}
         self.assertFalse(self.eligible(record))
