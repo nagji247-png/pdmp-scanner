@@ -139,7 +139,7 @@ jobs:
                       continue
                   if isinstance(record, dict) and str(record.get("status", "")).strip().lower() not in {"pending", "failed"}:
                       continue
-                  if run_history is None and (record is None or str(record.get("status", "")).strip().lower() == "pending"):
+                  if run_history is None:
                       run_history, active, last_trends_dispatch = load_scan_history()
                   if not trends_slot_recovery_eligible(
                       slot_id=slot_id,
