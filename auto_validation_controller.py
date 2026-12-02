@@ -169,7 +169,9 @@ def validate_snapshot_files(files: dict, now: dt.datetime | None = None) -> dict
                     expected_session = latest_completed_nse_session(
                         now, files.get("exchange_calendar.json")
                     )
-                    if expected_session and record_date < expected_session:
+                    if expected_session is None:
+                        status, reason = "INCOMPLETE", "nse_exchange_calendar_missing_or_invalid"
+                    elif record_date < expected_session:
                         status, reason = "STALE", "source_date_behind_latest_completed_nse_session"
             elif not valid_shape:
                 status = "INCOMPLETE"
