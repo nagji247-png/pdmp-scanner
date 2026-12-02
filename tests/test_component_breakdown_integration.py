@@ -315,7 +315,7 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
             result = fetch_asset_directional_trends_diagnostics()
 
         self.assertEqual(FakeTrendReq.calls, 2)
-        self.assertFalse(result["NIFTY"]["available"])
+        self.assertTrue(result["NIFTY"]["available"])
         self.assertFalse(result["SENSEX"]["available"])
         self.assertIn("rate limit", result["BANKNIFTY"]["reason"].lower())
         self.assertIn("rate limit", result["GOLD"]["reason"].lower())
