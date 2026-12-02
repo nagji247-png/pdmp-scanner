@@ -583,7 +583,7 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
         self.assertIsNone(classify("gold price", "GOLD"))
         self.assertIsNone(classify("silver rate", "SILVER"))
         self.assertEqual(classify("gold price today", "GOLD"), "informational")
-        self.assertEqual(classify("Nifty live", "NIFTY"), "neutral")
+        self.assertEqual(classify("Nifty live", "NIFTY"), "informational")
         self.assertEqual(classify("Nifty share price", "NIFTY"), "informational")
         self.assertEqual(classify("Nifty sideways today", "NIFTY"), "neutral")
         self.assertEqual(classify("Nifty rangebound", "NIFTY"), "neutral")
