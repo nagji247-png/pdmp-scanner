@@ -2,7 +2,7 @@ import datetime as dt
 import unittest
 from unittest.mock import patch
 
-from auto_validation_controller import OBSERVED, build_report, check_cloudflare_health, fetch_main_data, validate_google_trends, validate_snapshot_files
+from auto_validation_controller import OBSERVED, build_score_component_progress, build_report, check_cloudflare_health, fetch_main_data, validate_google_trends, validate_snapshot_files
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 11, 30, 3, 30, tzinfo=UTC)
@@ -292,6 +292,25 @@ class AutoValidationControllerTests(unittest.TestCase):
         result = validate_external_watchdog_heartbeat(external, NOW, True)
         self.assertFalse(result["passed"])
         self.assertEqual(result["successful_heartbeats_last_60m"], 0)
+
+    def test_report_separates_component_data_availability_from_validation(self):
+        data = {"instruments": {"NIFTY": {"component_breakdown": {
+            "experimental_combined_final": {"exploratory_score": {
+                "score": 1.5, "status": "exploratory",
+                "component_evidence": {"eod_option_oi": {"score": 2.0, "source_date": "2026-11-30", "validation_status": "NOT_VALIDATED"}},
+                "withheld_components": {"atm_ce_pe": "score missing"},
+            }},
+            "data_only_weight_validation": {"minimum_sessions": 60, "components": {
+                "eod_option_oi": {"status": "VALIDATION_PENDING", "sample_sessions": 5, "reason": "60 samples required"},
+            }},
+        }}}}
+        progress = build_score_component_progress(data)
+        nifty = progress["indices"]["NIFTY"]
+        self.assertEqual(nifty["available_count"], 1)
+        self.assertEqual(nifty["components"]["eod_option_oi"]["data_status"], "AVAILABLE")
+        self.assertEqual(nifty["components"]["eod_option_oi"]["validation_status"], "VALIDATION_PENDING")
+        self.assertEqual(nifty["components"]["atm_ce_pe"]["data_status"], "MISSING_OR_INVALID")
+        self.assertEqual(nifty["components"]["eod_option_oi"]["sample_sessions"], 5)
 
 if __name__ == "__main__":
     unittest.main()
