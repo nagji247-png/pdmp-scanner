@@ -32,15 +32,9 @@ def trends_slot_recovery_eligible(
     if delay < 0 or delay > grace_minutes:
         return False
 
-    if record is None:
-        return True
-    if not isinstance(record, dict):
-        return False
-
-    status = str(record.get("status", "")).strip().lower()
-    if status == "pending":
-        if last_recovery_dispatch_ist is None:
-            return True
+    # Apply the dispatch cooldown to every retryable state, including a
+    # missing slot whose ledger has not yet recorded "pending".
+    if last_recovery_dispatch_ist is not None:
         if not isinstance(last_recovery_dispatch_ist, dt.datetime):
             return False
         if last_recovery_dispatch_ist.tzinfo is None:
@@ -48,7 +42,17 @@ def trends_slot_recovery_eligible(
         last_dispatch = last_recovery_dispatch_ist.astimezone(now.tzinfo)
         if last_dispatch.date() != now.date() or last_dispatch > now:
             return False
-        return (now - last_dispatch).total_seconds() >= retry_cooldown_minutes * 60
+        if (now - last_dispatch).total_seconds() < retry_cooldown_minutes * 60:
+            return False
+
+    if record is None:
+        return True
+    if not isinstance(record, dict):
+        return False
+
+    status = str(record.get("status", "")).strip().lower()
+    if status == "pending":
+        return True
 
     if status != "failed":
         return False
