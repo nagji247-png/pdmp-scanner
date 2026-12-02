@@ -104,15 +104,15 @@ ANCHOR = "nifty"
 # 4 शब्द + nifty anchor प्रति अनुरोध; अतिरिक्त शब्दों से कुल 4 अतिरिक्त Trends requests होंगे।
 BULL_TERMS = [
     "market rally", "market recovery", "nifty breakout", "stock market gains",
-    "बाजार में तेजी", "शेयर बाजार में तेजी", "निफ्टी में तेजी", "बाजार में चढ़ाव",
-    "nifty rally", "sensex rally", "bank nifty breakout", "stocks to buy",
-    "सेंसेक्स में तेजी", "बैंक निफ्टी में तेजी", "निफ्टी ऊपर जाएगा", "शेयर खरीदने चाहिए",
+    "nifty teji", "sensex teji", "bank nifty badhega", "nifty upar jayega",
+    "बाजार में तेजी", "शेयर बाजार में तेजी", "निफ्टी में तेजी", "बैंक निफ्टी में तेजी",
+    "sensex upar jayega", "bank nifty teji", "निफ्टी ऊपर जाएगा", "सेंसेक्स में उछाल",
 ]
 BEAR_TERMS = [
-    "market fall", "market crash", "market correction", "market sell-off",
-    "बाजार में गिरावट", "शेयर बाजार में गिरावट", "निफ्टी में गिरावट", "बाजार में बिकवाली",
-    "nifty correction", "sensex correction", "nifty sell on rise", "sensex crash",
-    "निफ्टी में करेक्शन", "सेंसेक्स में करेक्शन", "तेजी पर बिकवाली", "सेंसेक्स में भारी गिरावट",
+    "market crash", "market correction", "market sell-off", "nifty decline",
+    "nifty girawat", "sensex girawat", "bank nifty girega", "nifty neeche jayega",
+    "बाजार में गिरावट", "शेयर बाजार में गिरावट", "निफ्टी में गिरावट", "बैंक निफ्टी में गिरावट",
+    "sensex neeche jayega", "bank nifty girawat", "निफ्टी नीचे जाएगा", "सेंसेक्स में गिरावट",
 ]
 NEUTRAL_TERMS = [
     "nifty sideways", "sensex sideways", "market flat", "nifty rangebound",
@@ -473,7 +473,7 @@ def attach_asset_search_snapshots(instruments, previous_instruments, now_utc, fr
                     )
                     item[field] = cached
                     continue
-            item[field] = fresh or {
+            snapshot = fresh or {
                 "valid": False,
                 "seed": {
                     "NIFTY": "nifty",
@@ -487,6 +487,17 @@ def attach_asset_search_snapshots(instruments, previous_instruments, now_utc, fr
                 "reason": "इस निर्धारित Trends स्लॉट में asset-specific reading नहीं मिली",
                 "production_score_used": False,
             }
+            # Directional phrase diagnostics are independent of related_queries.
+            # Preserve their daily history even when the related-query snapshot
+            # is unavailable or under-covered.
+            if isinstance(snapshot, dict):
+                old_diagnostic = old.get("directional_query_diagnostic") if isinstance(old, dict) else None
+                new_diagnostic = snapshot.get("directional_query_diagnostic")
+                if isinstance(new_diagnostic, dict) and new_diagnostic.get("available"):
+                    snapshot["directional_query_diagnostic"] = append_asset_phrase_history(
+                        old_diagnostic, new_diagnostic
+                    )
+            item[field] = snapshot
             continue
 
         if isinstance(old, dict) and old.get("valid"):
@@ -4608,26 +4619,28 @@ def _period_ratio(df, term, day_str):
 
 
 TQ_BASE_TERMS = ["nifty", "sensex"]
-TQ_BULL_WORDS = ["target", "rally", "rise", "up", "high", "record", "buy", "bull", "bullish",
-                 "jump", "surge", "gain", "breakout", "recovery", "recover", "bounce", "uptrend",
+TQ_BULL_WORDS = ["rally", "rise", "bull", "bullish", "jump", "surge", "gain",
+                 "breakout", "recovery", "recover", "bounce", "uptrend",
                  "teji", "tez", "badhega", "badhegi", "upar", "chadhega", "chadhav",
-                 "टारगेट", "रैली", "तेज़ी", "तेजी", "उछाल", "ऊपर", "बुलिश", "खरीद", "बढ़ेगा", "बढ़ेगी", "रिकवरी", "ब्रेकआउट"]
-TQ_BEAR_WORDS = ["fall", "crash", "down", "drop", "low", "sell", "bear", "bearish", "slump",
+                 "रैली", "तेज़ी", "तेजी", "उछाल", "बुलिश", "बढ़ेगा", "बढ़ेगी", "रिकवरी", "ब्रेकआउट"]
+TQ_BEAR_WORDS = ["fall", "crash", "drop", "bear", "bearish", "slump",
                  "decline", "sell-off", "selloff", "correction", "correct", "downtrend", "weakness",
-                 "girawat", "girega", "giregi", "neeche", "mandi", "tutega", "girawat",
-                 "गिरावट", "गिरेगा", "गिरेगी", "नीचे", "मंदी", "बेयरिश", "बिकवाली", "टूटेगा", "करेक्शन"]
-# Explicit flat queries और सामान्य market-check intent NEUTRAL में गिने जाते हैं।
+                 "girawat", "girega", "giregi", "neeche", "mandi", "tutega",
+                 "गिरावट", "गिरेगा", "गिरेगी", "मंदी", "बेयरिश", "बिकवाली", "टूटेगा", "करेक्शन"]
+# केवल स्पष्ट flat/range-bound वाक्यांश NEUTRAL हैं; सामान्य market-check खोजें informational हैं।
 TQ_NEUTRAL_WORDS = ["sideways", "sideway", "flat", "stable", "stability", "rangebound",
                     "range-bound", "consolidation", "consolidating", "unchanged", "steady",
-                    "today", "live", "price", "option", "chain", "prediction", "current",
-                    "आज", "लाइव", "भाव", "कीमत", "ऑप्शन", "चेन", "भविष्यवाणी", "वर्तमान",
                     "सपाट", "स्थिर", "बिना बदलाव", "सीमित दायरा", "दायरे में", "एक ही स्तर"]
-# अन्य navigation/information intent अलग diagnostic में रहे।
-TQ_INFORMATION_WORDS = ["news", "chart", "index", "market", "stock",
-                        "share", "sensex", "nifty", "bank", "expiry",
-                        "what", "meaning", "history", "hours", "volume", "oi", "fii", "dii",
-                        "आज", "भाव", "समाचार", "चार्ट", "शेयर", "बाजार", "बाज़ार", "निफ्टी", "सेंसेक्स",
-                        "बैंक", "ऑप्शन", "चेन", "भविष्यवाणी"]
+# Navigation, lookup और अस्पष्ट intent directional/neutral vote नहीं हैं।
+TQ_INFORMATION_WORDS = ["news", "chart", "index", "market", "stock", "share",
+                        "sensex", "nifty", "bank", "expiry", "what", "meaning",
+                        "history", "hours", "volume", "oi", "fii", "dii",
+                        "today", "live", "price", "option", "chain", "prediction", "current",
+                        "target", "targets", "buy", "sell", "high", "low", "up", "down",
+                        "आज", "भाव", "समाचार", "चार्ट", "शेयर", "बाजार", "बाज़ार",
+                        "निफ्टी", "सेंसेक्स", "बैंक", "ऑप्शन", "चेन", "भविष्यवाणी", "लाइव"]
+TQ_MARKET_CHECK_WORDS = ["today", "aaj", "live", "price", "option", "options", "chain", "current",
+                         "आज", "लाइव", "भाव", "कीमत", "ऑप्शन", "चेन", "वर्तमान"]
 TQ_MIN_WEIGHT = 0.01  # कोई भी वास्तविक non-zero reading स्वीकार; शून्य/अनुपलब्ध डेटा अस्वीकार
 
 
@@ -4642,6 +4655,10 @@ def tq_dir(q):
     if bear and not bull:
         return "bear"
     if not bull and not bear and any(w.lower() in tk for w in TQ_NEUTRAL_WORDS):
+        return "neutral"
+    # Common market-check searches (today/live/price/option chain) describe
+    # looking up the market, not sentiment; preserve them as neutral context.
+    if not bull and not bear and any(w.lower() in tk for w in TQ_MARKET_CHECK_WORDS):
         return "neutral"
     if not bull and not bear and any(w.lower() in tk for w in TQ_INFORMATION_WORDS):
         return "informational"
@@ -4760,7 +4777,7 @@ def tq_aggregate(queries):
 
 def _trends_once(timeframe="now 7-d", recent_points=24):
     """Google Trends: anchor के साथ संतुलित bull/bear शब्दों की सापेक्ष रुचि।
-    7-दिन डेटा अपर्याप्त हो तो caller 3-महीने के दैनिक डेटा पर fallback करता है।"""
+    7-दिन डेटा अपर्याप्त हो तो caller अगला उपलब्ध Google Trends fallback आज़माता है।"""
     from google_trends_relay import build_trend_req
 
     py = build_trend_req(hl="en-IN", tz=-330, timeout=(10, 25))
@@ -4792,12 +4809,36 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
             if abs((chunk_time - last_utc).total_seconds()) > TRENDS_MAX_AGE_MINUTES * 60:
                 raise ValueError(
                     f"Google Trends {direction} keywords का observation base data से "
-                    "6 घंटे से अधिक अलग है"
+                    "3 घंटे से अधिक अलग है"
                 )
             for term in chunk:
                 recent_ratio, average_ratio = _ratio(df, term, recent_points=recent_points)
+                # Derive a separate 12-observation diagnostic from the same hourly
+                # payload. This adds no Google Trends request and never replaces
+                # the established 24-hour production score.
+                recent_12h_ratio = None
+                if timeframe == "now 1-d" and len(df.index) >= 12:
+                    window_12h = df.tail(12)
+                    span_hours = (
+                        window_12h.index[-1] - window_12h.index[0]
+                    ).total_seconds() / 3600
+                    interval_hours = [
+                        (window_12h.index[i] - window_12h.index[i - 1]).total_seconds() / 3600
+                        for i in range(1, len(window_12h.index))
+                    ]
+                    # A 12-row window with large timestamp gaps is not a valid
+                    # 12-hour sample. Require near-hourly spacing throughout.
+                    hourly_cadence_valid = all(
+                        0.75 <= interval <= 1.25 for interval in interval_hours
+                    )
+                    if 9.0 <= span_hours <= 13.0 and hourly_cadence_valid:
+                        recent_12h_ratio, _ = _ratio(df, term, recent_points=12)
                 queries[term.lower()] = {
                     "term": term, "weight": round(max(0.0, recent_ratio) * 100, 2),
+                    "weight_12h": (
+                        round(max(0.0, recent_12h_ratio) * 100, 2)
+                        if recent_12h_ratio is not None else None
+                    ),
                     "avg_weight": round(max(0.0, average_ratio) * 100, 2),
                     "today_pct": _period_ratio(df, term, today_date_ist.isoformat()),
                     "yesterday_pct": _period_ratio(df, term, yesterday_date_ist.isoformat()),
@@ -4812,29 +4853,63 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     neutral_total = sum(x["weight"] for x in queries.values() if x["direction"] == "neutral")
     informational_items = [x for x in queries.values() if x["direction"] == "informational"]
     informational_total = sum(x["weight"] for x in informational_items)
+    # 12-hour evidence is diagnostic-only. Require a complete 12-observation
+    # hourly window for every requested phrase; do not fill missing values with zero.
+    last_12h = None
+    if timeframe == "now 1-d" and queries and all(
+        item.get("weight_12h") is not None for item in queries.values()
+    ):
+        bull_12h = sum(x["weight_12h"] for x in queries.values() if x["direction"] == "bull")
+        bear_12h = sum(x["weight_12h"] for x in queries.values() if x["direction"] == "bear")
+        neutral_12h = sum(x["weight_12h"] for x in queries.values() if x["direction"] == "neutral")
+        directional_12h = bull_12h + bear_12h
+        total_12h = bull_12h + bear_12h + neutral_12h
+        last_12h = {
+            "available": total_12h >= TQ_MIN_WEIGHT,
+            "diagnostic_only": True,
+            "basis": "last_12_hourly_observations",
+            "bull_points": round(bull_12h, 2),
+            "bear_points": round(bear_12h, 2),
+            "neutral_points": round(neutral_12h, 2),
+            "directional_points": round(directional_12h, 2),
+            "crowd_bull_pct": (
+                round(bull_12h / directional_12h * 100, 1)
+                if directional_12h >= 1.0 else None
+            ),
+            "sentiment": (
+                three_way_crowd_mood(
+                    round(bull_12h / total_12h * 100, 1),
+                    round(bear_12h / total_12h * 100, 1),
+                    round(neutral_12h / total_12h * 100, 1),
+                )[0]
+                if total_12h >= TQ_MIN_WEIGHT and directional_12h >= 1.0
+                else "NO DATA"
+            ),
+        }
     total = bull_total + bear_total + neutral_total
     if total < TQ_MIN_WEIGHT:
         raise ValueError("Google Trends के classified समूहों का वास्तविक कुल डेटा शून्य/अपर्याप्त है")
     directional_total = bull_total + bear_total
-    # बहुत छोटे raw anchor-relative samples को 100% दिशा में normalize न करें।
-    # 1.0 point से कम directional interest को crowd mood तय करने के लिए अपर्याप्त मानें।
-    if directional_total < 1.0:
-        raise ValueError(
-            f"Google Trends की दिशात्मक खोज-रुचि अपर्याप्त है "
-            f"(bull+bear={directional_total:.2f} anchor-relative points; न्यूनतम 1.00)"
-        )
+    # कम raw directional interest को display करें, लेकिन mood/score तय न करें।
+    # 1.0 anchor-relative point से कम bull+bear पर प्रतिशत normalization भ्रामक होगा।
     bull_pct = bull_total / total * 100
     bear_pct = bear_total / total * 100
     neutral_pct = neutral_total / total * 100
     bull_score = round(bull_pct, 1)
     bear_score = round(bear_pct, 1)
     neutral_score = round(neutral_pct, 1)
-    # केवल एक directional side उपलब्ध हो तो observed ratio दिखाएँ; 50/50 न गढ़ें।
     crowd_direction_pct = (
         bull_total / directional_total * 100
-        if directional_total >= TQ_MIN_WEIGHT else None
+        if directional_total >= 1.0 else None
     )
-    sentiment, label = three_way_crowd_mood(bull_score, bear_score, neutral_score)
+    if directional_total < 1.0:
+        sentiment = "NO DATA"
+        label = (
+            f"दिशात्मक खोज-रुचि अपर्याप्त "
+            f"({directional_total:.2f} anchor-relative points; न्यूनतम 1.00)"
+        )
+    else:
+        sentiment, label = three_way_crowd_mood(bull_score, bear_score, neutral_score)
 
     crowd_terms = [{
         "term": x["term"], "dir": x["direction"], "now": x["weight"],
@@ -4872,6 +4947,7 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
             "retrieved_at": source_data_time if timestamp_basis == "retrieval_time" else None,
             "timestamp_basis": timestamp_basis,
         "yesterday_label": "कल का डेटा उपलब्ध नहीं",
+        "last_12h": last_12h,
         "queries_total": len(queries)
     }
 
@@ -5100,12 +5176,12 @@ def _asset_search_direction(term, asset):
     explicit_neutral = {
         "sideways", "sideway", "rangebound", "range-bound", "flat",
         "unchanged", "steady", "stable", "consolidation", "consolidating",
-        "today", "live", "option", "options", "chain", "prediction", "current",
-        "आज", "लाइव", "भाव", "कीमत", "ऑप्शन", "चेन", "भविष्यवाणी", "वर्तमान",
         "स्थिर", "स्थिरता", "सपाट", "सीमित", "दायरे", "दायरेबंद", "रेंज", "साइडवेज",
     }
     informational = {
-        # अन्य navigation/analysis intent अलग रहे; market-check शब्द neutral हैं।
+        # Lookup/navigation intent is not a crowd mood vote.
+        "today", "live", "option", "options", "chain", "prediction", "current",
+        "आज", "लाइव", "ऑप्शन", "चेन", "भविष्यवाणी", "वर्तमान",
         "chart", "index", "market", "forecast", "forecasts",
         "expiry", "weekly", "monthly", "analysis", "technical", "support",
         "resistance", "level", "levels", "news", "tomorrow", "trading",
@@ -5126,11 +5202,13 @@ def _asset_search_direction(term, asset):
         return None
     if tokens & explicit_neutral:
         return "neutral"
+    # A query with an explicit lookup/timeframe intent is informational even
+    # when it also contains "price" (for example, "nifty live price").
+    if tokens & informational:
+        return "informational"
     if ("price" in tokens and asset in {"NIFTY", "SENSEX", "BANKNIFTY"}
             and not tokens & {"share", "stock"}):
         return "neutral"
-    if tokens & informational:
-        return "informational"
     return None
 
 
@@ -5173,9 +5251,19 @@ def _asset_rising_diagnostics(rising, asset):
 
 ASSET_DIRECTIONAL_TRENDS_QUERIES = {
     # Search-interest diagnostics only. Query volume is not proof of trader positioning.
-    "NIFTY": {"seed": "nifty", "bull": "nifty breakout", "bear": "nifty crash", "neutral": "nifty sideways"},
-    "SENSEX": {"seed": "sensex", "bull": "sensex rally", "bear": "sensex crash", "neutral": "sensex sideways"},
-    "BANKNIFTY": {"seed": "bank nifty", "bull": "bank nifty breakout", "bear": "bank nifty crash", "neutral": "bank nifty sideways"},
+    # Index batches stay within Google's five-term request limit, including the anchor.
+    "NIFTY": {"seed": "nifty", "bull_terms": ["nifty rally", "nifty 50 rally", "nifty gains", "nifty market rally"],
+              "bear_terms": ["nifty crash", "nifty 50 crash", "nifty selloff", "nifty falls"],
+              "ath_terms": ["nifty all time high", "nifty 50 all time high", "nifty record high", "nifty new high"],
+              "neutral_terms": ["nifty sideways", "nifty rangebound", "nifty market sideways"]},
+    "SENSEX": {"seed": "sensex", "bull_terms": ["sensex rally", "bse sensex rally", "sensex gains", "sensex market rally"],
+               "bear_terms": ["sensex crash", "bse sensex crash", "sensex selloff", "sensex falls"],
+               "ath_terms": ["sensex all time high", "bse sensex all time high", "sensex record high", "sensex new high"],
+               "neutral_terms": ["sensex sideways", "sensex rangebound", "sensex market sideways"]},
+    "BANKNIFTY": {"seed": "bank nifty", "bull_terms": ["bank nifty rally", "banknifty rally", "bank nifty gains", "banknifty gains"],
+                  "bear_terms": ["bank nifty crash", "banknifty crash", "bank nifty selloff", "banknifty falls"],
+                  "ath_terms": ["bank nifty all time high", "banknifty all time high", "bank nifty record high", "banknifty new high"],
+                  "neutral_terms": ["bank nifty sideways", "banknifty rangebound", "bank nifty market sideways"]},
     "GOLD": {"seed": "gold price", "bull": "gold price rise", "bear": "gold price fall", "neutral": "gold price stable"},
     "SILVER": {"seed": "silver price", "bull": "silver price rise", "bear": "silver price fall", "neutral": "silver price stable"},
     "CRUDEOIL": {"seed": "crude oil", "bull": "crude oil price rise", "bear": "crude oil price fall", "neutral": "crude oil price stable"},
@@ -5183,12 +5271,19 @@ ASSET_DIRECTIONAL_TRENDS_QUERIES = {
 
 
 def _summarize_asset_directional_trends(df, asset, spec):
-    """Summarize asset-specific directional phrase interest; diagnostic only, never a crowd score."""
+    """Summarize asset-scoped phrase interest; diagnostics only, never a crowd score."""
     if df is None or getattr(df, "empty", True):
         raise ValueError("Google Trends hourly directional-query data is empty")
     stamp = _trends_observation_time(df, f"Google Trends {asset} directional-query timestamp")
     seed = spec["seed"]
-    required = (seed, spec["bull"], spec["bear"], spec["neutral"])
+    grouped = {
+        "bull": spec.get("bull_terms", [spec.get("bull")]),
+        "bear": spec.get("bear_terms", [spec.get("bear")]),
+        "neutral": spec.get("neutral_terms", [spec.get("neutral")]),
+    }
+    grouped = {key: [term for term in terms if term] for key, terms in grouped.items()}
+    ath_terms = [term for term in spec.get("ath_terms", []) if term]
+    required = [seed] + [term for terms in grouped.values() for term in terms] + ath_terms
     missing = [term for term in required if term not in df.columns]
     if missing:
         raise ValueError("Google Trends columns missing: " + ", ".join(missing))
@@ -5196,15 +5291,28 @@ def _summarize_asset_directional_trends(df, asset, spec):
     if not math.isfinite(anchor_recent) or anchor_recent <= 0:
         raise ValueError(f"Google Trends {asset} anchor का ताज़ा search-interest शून्य है")
     ratios = {}
-    for direction in ("bull", "bear", "neutral"):
-        term_recent = float(df[spec[direction]].tail(24).mean())
-        if not math.isfinite(term_recent) or term_recent < 0:
+    phrase_interest_pct = {}
+    for direction, terms in grouped.items():
+        values = [float(df[term].tail(24).mean()) for term in terms]
+        if not values or any(not math.isfinite(value) or value < 0 for value in values):
             raise ValueError(f"Google Trends {asset} {direction} phrase का डेटा अमान्य है")
-        ratios[direction] = round((term_recent / anchor_recent) * 100.0, 2)
-    total = sum(ratios.values())
+        for term, value in zip(terms, values):
+            phrase_interest_pct[term] = round((value / anchor_recent) * 100.0, 2)
+        ratios[direction] = round((sum(values) / len(values) / anchor_recent) * 100.0, 2)
+    if ath_terms:
+        ath_values = [float(df[term].tail(24).mean()) for term in ath_terms]
+        if any(not math.isfinite(value) or value < 0 for value in ath_values):
+            raise ValueError(f"Google Trends {asset} ATH phrase का डेटा अमान्य है")
+        for term, value in zip(ath_terms, ath_values):
+            phrase_interest_pct[term] = round((value / anchor_recent) * 100.0, 2)
+        ratios["ath"] = round((sum(ath_values) / len(ath_values) / anchor_recent) * 100.0, 2)
+    total = sum(ratios[key] for key in ("bull", "bear", "neutral"))
     if not math.isfinite(total) or total <= 0:
-        raise ValueError("तीनों asset-specific directional phrases का ताज़ा search-interest शून्य है")
-    mix = {key: round(value / total * 100.0, 1) for key, value in ratios.items()}
+        raise ValueError("तीनों asset-specific phrase groups का ताज़ा search-interest शून्य है")
+    mix = {key: round(ratios[key] / total * 100.0, 1) for key in ("bull", "bear", "neutral")}
+    query_terms = {key: terms for key, terms in grouped.items()}
+    if ath_terms:
+        query_terms["ath"] = ath_terms
     return {
         "available": True,
         "diagnostic_only": True,
@@ -5214,18 +5322,100 @@ def _summarize_asset_directional_trends(df, asset, spec):
         "timeframe": "now 1-d",
         "source_data_time": stamp.isoformat(),
         "anchor_relative_interest_pct": ratios,
+        "phrase_interest_pct": phrase_interest_pct,
         "query_interest_mix_pct": mix,
-        "query_terms": {key: spec[key] for key in ("bull", "bear", "neutral")},
+        "query_terms": query_terms,
         "interpretation": (
-            "ये तीन चुने हुए search phrases की seed-relative खोज-रुचि है; "
+            "ये चुने हुए search phrases की seed-relative खोज-रुचि है; "
             "यह सभी traders/खोजों का प्रतिशत या वास्तविक position नहीं है। "
+            "ATH खोज अलग दिखाई जाती है और bull/bear mix में नहीं जोड़ी जाती। "
             "इसे component Final में शामिल नहीं किया जाता।"
         ),
     }
 
 
+def append_asset_phrase_history(previous_snapshot, fresh_snapshot, max_days=14, weak_zero_pct=70.0, min_observations=5):
+    """Keep a bounded daily phrase-interest history; diagnostics only."""
+    if not isinstance(fresh_snapshot, dict) or not fresh_snapshot.get("available"):
+        return fresh_snapshot
+    stamp = fresh_snapshot.get("source_data_time")
+    try:
+        observed_at = dt.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+        ist_tz = dt.timezone(dt.timedelta(hours=5, minutes=30))
+        observation_date = observed_at.astimezone(ist_tz).date().isoformat()
+    except Exception:
+        return fresh_snapshot
+    old_history = (
+        previous_snapshot.get("phrase_history")
+        if isinstance(previous_snapshot, dict) else None
+    )
+    history = [dict(row) for row in old_history or [] if isinstance(row, dict)]
+    values = fresh_snapshot.get("phrase_interest_pct") or {}
+    if not isinstance(values, dict) or not values:
+        return fresh_snapshot
+    daily = {"date": observation_date, "interest_pct": {
+        str(term): round(float(value), 2)
+        for term, value in values.items()
+        if isinstance(value, (int, float)) and math.isfinite(float(value)) and float(value) >= 0
+    }}
+    # Merge phrase observations across same-day rotations; latest value wins per phrase.
+    same_day = next((row for row in history if row.get("date") == observation_date), None)
+    if isinstance(same_day, dict) and isinstance(same_day.get("interest_pct"), dict):
+        merged_values = dict(same_day["interest_pct"])
+        merged_values.update(daily["interest_pct"])
+        daily["interest_pct"] = merged_values
+    history = [row for row in history if row.get("date") != observation_date]
+    history.append(daily)
+    history.sort(key=lambda row: str(row.get("date", "")))
+    try:
+        newest = dt.date.fromisoformat(observation_date)
+        cutoff = newest - dt.timedelta(days=max_days - 1)
+        history = [
+            row for row in history
+            if cutoff <= dt.date.fromisoformat(str(row.get("date", ""))) <= newest
+        ]
+    except (TypeError, ValueError):
+        history = history[-max_days:]
+    phrase_names = sorted({term for row in history for term in (row.get("interest_pct") or {})})
+    quality = {}
+    for term in phrase_names:
+        observations = [
+            row["interest_pct"][term] for row in history
+            if isinstance(row.get("interest_pct"), dict)
+            and isinstance(row["interest_pct"].get(term), (int, float))
+        ]
+        zero_pct = round(
+            sum(1 for value in observations if float(value) == 0.0) / len(observations) * 100.0, 1
+        ) if observations else None
+        quality[term] = {
+            "observations": len(observations),
+            "zero_observations_pct": zero_pct,
+            "weak_zero_frequency": bool(
+                len(observations) >= min_observations and zero_pct is not None
+                and zero_pct > weak_zero_pct
+            ),
+        }
+    fresh_snapshot["phrase_history"] = history
+    fresh_snapshot["phrase_history_days"] = len(history)
+    fresh_snapshot["phrase_quality"] = quality
+    fresh_snapshot["phrase_history_note"] = (
+        "14-दिन का दैनिक phrase इतिहास; >70% शून्य केवल कमज़ोर phrase की पहचान है, "
+        "अपने-आप phrase हटाने या score बदलने का आदेश नहीं।"
+    )
+    return fresh_snapshot
+
+
+def _rotate_trends_terms(terms, rotation_key, count=2):
+    """Select a deterministic cyclic phrase window without increasing request count."""
+    terms = [term for term in terms if term]
+    if not terms:
+        return []
+    start = int(rotation_key) % len(terms)
+    return [terms[(start + offset) % len(terms)] for offset in range(min(count, len(terms)))]
+
+
 def fetch_asset_directional_trends_diagnostics():
-    """One fresh, asset-scoped phrase batch per asset; scheduled slots only in production."""
+    """Fetch one quota-bounded Google Trends payload per asset; diagnostics only."""
     from google_trends_relay import build_trend_req
 
     output = {}
@@ -5239,15 +5429,33 @@ def fetch_asset_directional_trends_diagnostics():
         }
 
     assets = list(ASSET_DIRECTIONAL_TRENDS_QUERIES.items())
+    rotation_now = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+    rotation_key = rotation_now.date().toordinal()
     for position, (asset, spec) in enumerate(assets):
         try:
-            # Space independent asset payloads to reduce burst pressure.
             if position:
                 time.sleep(2)
-            terms = [spec["seed"], spec["bull"], spec["bear"], spec["neutral"]]
-            py.build_payload(terms, timeframe="now 1-d", geo="IN")
-            frame = py.interest_over_time()
-            output[asset] = _summarize_asset_directional_trends(frame, asset, spec)
+            if "bull_terms" in spec:
+                # One payload per index: anchor + one rotating phrase per group.
+                active_spec = dict(spec)
+                active_spec["bull_terms"] = _rotate_trends_terms(spec["bull_terms"], rotation_key, 1)
+                active_spec["bear_terms"] = _rotate_trends_terms(spec["bear_terms"], rotation_key + 1, 1)
+                active_spec["ath_terms"] = _rotate_trends_terms(spec["ath_terms"], rotation_key + 2, 1)
+                active_spec["neutral_terms"] = _rotate_trends_terms(spec["neutral_terms"], rotation_key + 3, 1)
+                terms = (
+                    [spec["seed"]] + active_spec["bull_terms"] + active_spec["bear_terms"]
+                    + active_spec["ath_terms"] + active_spec["neutral_terms"]
+                )
+                if len(terms) > 5:
+                    raise ValueError("Google Trends asset payload पाँच terms की सीमा से अधिक है")
+                py.build_payload(terms, timeframe="now 1-d", geo="IN")
+                frame = py.interest_over_time()
+                output[asset] = _summarize_asset_directional_trends(frame, asset, active_spec)
+            else:
+                terms = [spec["seed"], spec["bull"], spec["bear"], spec["neutral"]]
+                py.build_payload(terms, timeframe="now 1-d", geo="IN")
+                frame = py.interest_over_time()
+                output[asset] = _summarize_asset_directional_trends(frame, asset, spec)
             diagnostic = output[asset]
             ratios = diagnostic.get("anchor_relative_interest_pct") or {}
             mix = diagnostic.get("query_interest_mix_pct") or {}
@@ -5259,6 +5467,7 @@ def fetch_asset_directional_trends_diagnostics():
                 f"bullish_anchor_interest={ratios.get('bull')} "
                 f"bearish_anchor_interest={ratios.get('bear')} "
                 f"neutral_anchor_interest={ratios.get('neutral')} "
+                f"ath_anchor_interest={ratios.get('ath')} "
                 f"source_data_time={diagnostic.get('source_data_time')} "
                 f"denominator=three_phrase_interest_mix"
             )
@@ -5275,11 +5484,8 @@ def fetch_asset_directional_trends_diagnostics():
             }
             print(
                 "ASSET_DIRECTIONAL_TRENDS_RESULT: "
-                f"asset={asset} available=False "
-                f"reason={reason[:180]}"
+                f"asset={asset} available=False reason={reason[:180]}"
             )
-            # Google Trends throttling is a hard stop. Do not continue with
-            # the remaining four-phrase batches after a 429/rate-limit response.
             lowered = reason.lower()
             if "429" in lowered or "too many requests" in lowered or "rate limit" in lowered:
                 for pending_asset, pending_spec in assets[position + 1:]:
@@ -5294,8 +5500,7 @@ def fetch_asset_directional_trends_diagnostics():
                     }
                     print(
                         "ASSET_DIRECTIONAL_TRENDS_RESULT: "
-                        f"asset={pending_asset} available=False "
-                        "reason=skipped_after_google_trends_rate_limit"
+                        f"asset={pending_asset} available=False reason=skipped_after_google_trends_rate_limit"
                     )
                 break
     return output
@@ -5667,7 +5872,7 @@ def is_google_trends_rate_limited(message):
 
 def should_run_asset_directional_diagnostics(slot_id):
     """Run the six extra phrase batches once daily, in the final scheduled slot."""
-    return str(slot_id or "").strip() == "1900"
+    return str(slot_id or "").strip() == "1520"
 
 
 def fetch_trends():
@@ -6084,9 +6289,24 @@ def update_participant_oi_history(*snapshots):
 
 
 
+def trends_slot_average_compatible(slot_records, required_slots):
+    """Return whether all successful daily slots share one basis and timeframe."""
+    records = [slot_records.get(key) for key in required_slots]
+    if not records or any(
+        not isinstance(record, dict) or record.get("status") != "success"
+        for record in records
+    ):
+        return False
+    signatures = {
+        (str(record.get("basis") or ""), str(record.get("timeframe") or ""))
+        for record in records
+    }
+    return len(signatures) == 1 and all(next(iter(signatures)))
+
+
 def compact_trends_slot_evidence(trends):
     """Keep compact, point-in-time proof for each scheduled Google Trends slot."""
-    labels = {"0915": "09:15", "1100": "11:00", "1300": "13:00", "1900": "19:00"}
+    labels = {"0920": "09:20", "1130": "11:30", "1330": "13:30", "1520": "15:20"}
     daily = trends.get("daily_slots") if isinstance(trends, dict) else {}
     daily = daily if isinstance(daily, dict) else {}
     records = daily.get("slots") if isinstance(daily.get("slots"), dict) else {}
@@ -6544,7 +6764,7 @@ def main():
         market_news["as_of"] = updated
     result["market_news"] = market_news
 
-    # Google Trends केवल workflow के चार तय स्लॉट पर चलाएँ: 09:15, 11:00, 13:00 और 19:00 IST.
+    # Google Trends केवल workflow के चार तय स्लॉट पर चलाएँ: 09:20, 11:30, 13:30 और 15:20 IST.
     # बाकी हर 30-मिनट वाले PDMP रन में पिछली रीडिंग को दोबारा fetch न करें।
     previous_trends = previous.get("trends") or {}
     previous_crowd_terms = previous_trends.get("crowd_terms") or []
@@ -6597,7 +6817,7 @@ def main():
         }
     # चारों निर्धारित IST स्लॉट का दैनिक हिसाब; किसी एक स्लॉट की विफलता पर Crowd प्रतिशत नहीं दिखेंगे।
     slot_id = os.getenv("TRENDS_SLOT", "").strip()
-    slot_labels = {"0915": "09:15", "1100": "11:00", "1300": "13:00", "1900": "19:00"}
+    slot_labels = {"0920": "09:20", "1130": "11:30", "1330": "13:30", "1520": "15:20"}
     slot_date = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
     prior_slot_state = previous_trends.get("daily_slots") or {}
     if prior_slot_state.get("date") != slot_date:
@@ -6684,12 +6904,23 @@ def main():
                 "error": trends.get("error", "इस स्लॉट में वैध Google Trends डेटा नहीं मिला"),
             }
 
-    required_slots = ("0915", "1100", "1300", "1900")
+    required_slots = ("0920", "1130", "1330", "1520")
     slot_records = slot_state["slots"]
     all_slots_ok = all(
         isinstance(slot_records.get(key), dict) and slot_records[key].get("status") == "success"
         for key in required_slots
     )
+    # Daily averages are valid only when every slot uses the same source basis
+    # and the same observation window. Never mix hourly anchor-relative and
+    # related-query/fallback samples into one average.
+    _slot_average_compatible = trends_slot_average_compatible(
+        slot_records, required_slots
+    )
+    if all_slots_ok and not _slot_average_compatible:
+        all_slots_ok = False
+        trends["daily_status_note"] = (
+            "दैनिक औसत रोका गया: चारों स्लॉट का डेटा-आधार या अवधि समान नहीं है"
+        )
     # अगर इस रन में नई reading नहीं मिली, तो आज के slots में सबसे नई
     # सफल reading को 6 घंटे तक दिखाएँ; पुरानी/दूसरे दिन की reading नहीं।
     if not trends.get("ok"):
@@ -6707,7 +6938,9 @@ def main():
             _stamp, _key, _record = max(_valid_slots, key=lambda item: item[0])
             _crowd = _record.get("crowd_pct")
             trends = {
-                "ok": True, "stale": False, "cached": True,
+                # A prior slot reused after the current fetch failed is display-only.
+                # It must never pass the main Crowd Score freshness gate.
+                "ok": True, "stale": True, "cached": True,
                 "source_data_time": _stamp.isoformat(),
                 "as_of": _stamp.isoformat(),
                 "source_timeframe": _record.get("timeframe"),
@@ -6733,7 +6966,7 @@ def main():
          "status": slot_records.get(key, {}).get("status", "pending")}
         for key in required_slots
     ]
-    if all_slots_ok and trends_scan and slot_id in slot_labels:
+    if _slot_average_compatible and trends_scan and slot_id in slot_labels:
         for field, output_key in (
             ("bull_pct", "bull_score_pct"),
             ("bear_pct", "bear_score_pct"),
@@ -6748,7 +6981,7 @@ def main():
         trends["ok"] = True
         trends["stale"] = False
         trends["daily_label"] = "चारों निर्धारित स्लॉट का औसत"
-        trends["as_of"] = slot_records["1900"].get("source_data_time")
+        trends["as_of"] = slot_records["1520"].get("source_data_time")
     elif not all_slots_ok:
         # निर्धारित स्लॉट का दैनिक औसत अधूरा हो तो भी इसी रन की ताज़ा,
         # timestamp-validated reading को Crowd Score से न हटाएँ।
@@ -6780,13 +7013,13 @@ def main():
     _fresh_asset_search = None
     if component_shadow_scan:
         _fresh_asset_search = fetch_asset_trends_shadow()
-    elif trends_scan and slot_id in {"0915", "1100", "1300", "1900"}:
+    elif trends_scan and slot_id in {"0920", "1130", "1330", "1520"}:
         if trends.get("ok"):
             run_phrase_diagnostics = should_run_asset_directional_diagnostics(slot_id)
             print(
                 "ASSET_TRENDS_REFRESH: scheduled five asset seeds + CRUDEOIL; "
                 + ("daily six-asset phrase diagnostics enabled" if run_phrase_diagnostics
-                   else "extra phrase diagnostics deferred to 19:00 IST to protect quota")
+                   else "extra phrase diagnostics deferred to 15:20 IST to protect quota")
             )
             _fresh_asset_search = fetch_asset_trends_shadow(
                 include_directional_diagnostics=run_phrase_diagnostics,
@@ -6821,7 +7054,22 @@ def main():
 
     # अंतिम इंडेक्स स्कोर: केवल सत्यापित News और Google Trends; दोनों उपलब्ध हों तो 50/50.
     # NSE participant OI और CLIENT adjustment अलग diagnostic हैं, final score में शामिल नहीं।
-    fresh_trends = bool(trends.get("ok") and not trends.get("stale"))
+    _trend_source_stamp = _parse_slot_time(trends.get("source_data_time"))
+    _trend_source_age_minutes = (
+        (now_utc - _trend_source_stamp.astimezone(dt.timezone.utc)).total_seconds() / 60
+        if _trend_source_stamp else None
+    )
+    fresh_trends = bool(
+        trends.get("ok") and not trends.get("stale")
+        and _trend_source_age_minutes is not None
+        and -5 <= _trend_source_age_minutes <= TRENDS_MAX_AGE_MINUTES
+    )
+    if trends.get("ok") and not fresh_trends:
+        trends["stale"] = True
+        trends["freshness_error"] = (
+            "Google Trends source observation is missing or older than "
+            f"{TRENDS_MAX_AGE_MINUTES} minutes"
+        )
     crowd_bull = trends.get("crowd_bull_pct") if fresh_trends else None
     crowd_total_bull = trends.get("bull_score_pct") if fresh_trends else None
     crowd_bear = trends.get("bear_score_pct") if fresh_trends else None
