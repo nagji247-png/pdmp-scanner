@@ -222,6 +222,26 @@ class AutoValidationControllerTests(unittest.TestCase):
             "source_date_behind_latest_completed_nse_session",
         )
 
+    def test_daily_activity_expects_today_after_nse_eod_close(self):
+        now = dt.datetime(2026, 12, 2, 13, 30, tzinfo=UTC)  # 19:00 IST
+        payload = {"as_of": "2026-12-01", "rows": [],
+                   "universe": {"nse_eq_symbols_scanned": 2500},
+                   "coverage_counts": {"cash_quote_valid_symbols": 2450},
+                   "strong_diagnostics": {"current_fo_record_date": "2026-12-01"}}
+        calendar = {"holidays": [], "special_sessions": {}}
+        checks = validate_snapshot_files({
+            "daily_stock_buying_activity.json": payload,
+            "exchange_calendar.json": calendar,
+        }, now)
+        self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "STALE")
+        payload["as_of"] = "2026-12-02"
+        payload["strong_diagnostics"]["current_fo_record_date"] = "2026-12-02"
+        checks = validate_snapshot_files({
+            "daily_stock_buying_activity.json": payload,
+            "exchange_calendar.json": calendar,
+        }, now)
+        self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "FRESH")
+
     def test_daily_activity_respects_weekends_and_nse_holidays(self):
         now = dt.datetime(2026, 12, 28, 3, 40, tzinfo=UTC)  # Monday 09:10 IST
         payload = {"as_of": "2026-12-24", "rows": [],
