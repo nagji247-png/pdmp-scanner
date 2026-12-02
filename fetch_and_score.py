@@ -5277,7 +5277,9 @@ def append_asset_phrase_history(previous_snapshot, fresh_snapshot, max_days=14, 
         return fresh_snapshot
     stamp = fresh_snapshot.get("source_data_time")
     try:
-        observation_date = dt.datetime.fromisoformat(str(stamp).replace("Z", "+00:00")).date().isoformat()
+        observed_at = dt.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+        ist_tz = dt.timezone(dt.timedelta(hours=5, minutes=30))
+        observation_date = observed_at.astimezone(ist_tz).date().isoformat()
     except Exception:
         return fresh_snapshot
     old_history = (
