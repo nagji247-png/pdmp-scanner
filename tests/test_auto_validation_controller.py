@@ -199,6 +199,37 @@ class AutoValidationControllerTests(unittest.TestCase):
         checks = validate_snapshot_files({"daily_stock_buying_activity.json": valid}, NOW)
         self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "INCOMPLETE")
 
+    def test_daily_activity_stale_when_latest_nse_session_was_missed(self):
+        now = dt.datetime(2026, 12, 2, 3, 40, tzinfo=UTC)  # 09:10 IST
+        payload = {"as_of": "2026-11-30", "rows": [],
+                   "universe": {"nse_eq_symbols_scanned": 2500},
+                   "coverage_counts": {"cash_quote_valid_symbols": 2450},
+                   "strong_diagnostics": {"current_fo_record_date": "2026-11-30"}}
+        calendar = {"holidays": [], "special_sessions": {}}
+        checks = validate_snapshot_files({
+            "daily_stock_buying_activity.json": payload,
+            "exchange_calendar.json": calendar,
+        }, now)
+        self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "STALE")
+        self.assertEqual(
+            checks["daily_stock_buying_activity.json"]["reason"],
+            "source_date_behind_latest_completed_nse_session",
+        )
+
+    def test_daily_activity_respects_weekends_and_nse_holidays(self):
+        now = dt.datetime(2026, 12, 28, 3, 40, tzinfo=UTC)  # Monday 09:10 IST
+        payload = {"as_of": "2026-12-24", "rows": [],
+                   "universe": {"nse_eq_symbols_scanned": 2500},
+                   "coverage_counts": {"cash_quote_valid_symbols": 2450},
+                   "strong_diagnostics": {"current_fo_record_date": "2026-12-24"}}
+        calendar = {"holidays": [{"date": "2026-12-25", "name": "Christmas"}],
+                    "special_sessions": {}}
+        checks = validate_snapshot_files({
+            "daily_stock_buying_activity.json": payload,
+            "exchange_calendar.json": calendar,
+        }, now)
+        self.assertEqual(checks["daily_stock_buying_activity.json"]["status"], "FRESH")
+
     def test_snapshot_file_checks_validate_source_dates_and_real_coverage(self):
         files = {
             "fpi-sector-data.json": {"history": [{"end_date": "2026-11-15", "sectors": [{} for _ in range(22)]}]},
