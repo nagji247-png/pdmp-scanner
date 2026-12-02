@@ -24,11 +24,11 @@ def symbol_for(company):
 
 
 def is_nse_session(day, calendar):
-    if day.weekday() >= 5:
-        return False
     special = (calendar.get("special_sessions") or {}).get(day.isoformat())
     if special:
         return True
+    if day.weekday() >= 5:
+        return False
     holidays = {
         item.get("date") for item in calendar.get("holidays", [])
         if isinstance(item, dict)
