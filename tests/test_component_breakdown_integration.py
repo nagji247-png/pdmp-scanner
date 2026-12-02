@@ -203,6 +203,35 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
         self.assertEqual(result, fresh)
         self.assertNotIn("phrase_history", result)
 
+    def test_google_trends_phrase_rotation_covers_pool_without_exceeding_payload_limit(self):
+        from fetch_and_score import _rotate_trends_terms
+
+        pool = ["phrase a", "phrase b", "phrase c", "phrase d"]
+        rotations = [_rotate_trends_terms(pool, day, 2) for day in range(4)]
+        self.assertTrue(all(len(batch) == 2 for batch in rotations))
+        self.assertEqual({term for batch in rotations for term in batch}, set(pool))
+        for batch in rotations:
+            self.assertLessEqual(1 + len(batch) * 2, 5)
+
+    def test_phrase_history_merges_distinct_same_day_rotation_terms(self):
+        previous = {"phrase_history": []}
+        first = {
+            "available": True,
+            "source_data_time": "2026-12-02T10:00:00+05:30",
+            "phrase_interest_pct": {"nifty rally": 12.0},
+        }
+        fetch_and_score.append_asset_phrase_history(previous, first)
+        second = {
+            "available": True,
+            "source_data_time": "2026-12-02T19:00:00+05:30",
+            "phrase_interest_pct": {"nifty gains": 8.0},
+        }
+        result = fetch_and_score.append_asset_phrase_history(first, second)
+        self.assertEqual(result["phrase_history_days"], 1)
+        self.assertEqual(result["phrase_history"][0]["interest_pct"], {
+            "nifty rally": 12.0, "nifty gains": 8.0,
+        })
+
     def test_directional_phrase_diagnostics_return_three_way_mix_for_each_asset(self):
         import pandas as pd
         from fetch_and_score import fetch_asset_directional_trends_diagnostics
@@ -235,6 +264,7 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
             result = fetch_asset_directional_trends_diagnostics()
 
         self.assertEqual(len(FakeTrendReq.calls), 9)
+        self.assertTrue(all(len(payload) <= 5 for payload in FakeTrendReq.calls))
         self.assertEqual(set(result), {"NIFTY", "SENSEX", "BANKNIFTY", "GOLD", "SILVER", "CRUDEOIL"})
         for asset, item in result.items():
             with self.subTest(asset=asset):
