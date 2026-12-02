@@ -42,6 +42,7 @@ on:
       - "cloudflare/google-trends-relay/**"
       - "google_trends_relay.py"
       - "tests/test_google_trends_relay.py"
+      - "tests/test_trends_fetch_priority.py"
   push:
     branches: [main]
     paths:
@@ -68,6 +69,7 @@ on:
       - "cloudflare/google-trends-relay/**"
       - "google_trends_relay.py"
       - "tests/test_google_trends_relay.py"
+      - "tests/test_trends_fetch_priority.py"
   schedule:
     # सामान्य PDMP स्कैन हर 30 मिनट; Trends केवल अलग तय चार स्लॉट पर।
     - cron: "7,37 * * * *"
@@ -144,6 +146,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_trends_slot_grace.py' -v
           python -m unittest discover -s tests -p 'test_trends_timestamp_basis.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_relay.py' -v
+          python -m unittest discover -s tests -p 'test_trends_fetch_priority.py' -v
       - name: Report Google Trends slot selection
         if: github.event_name != 'pull_request'
         env:
