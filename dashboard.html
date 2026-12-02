@@ -2725,10 +2725,14 @@ function renderTrends(t) {
     && t.last_12h.diagnostic_only === true
     && t.last_12h.basis === "last_12_hourly_observations"
     ? t.last_12h : null;
-  const last12hNumbersValid = last12h
+  const last12hValues = last12h
+    ? ["bull_points", "bear_points", "neutral_points", "directional_points"]
+      .map(key => Number(last12h[key])) : [];
+  const last12hNumbersValid = !!last12h
     && ["bull_points", "bear_points", "neutral_points", "directional_points"]
       .every(key => last12h[key] != null && last12h[key] !== ""
-        && Number.isFinite(Number(last12h[key])));
+        && Number.isFinite(Number(last12h[key])) && Number(last12h[key]) >= 0)
+    && Math.abs(last12hValues[3] - last12hValues[0] - last12hValues[1]) < 0.02;
   const last12hBullPct = last12h && validCrowdPct(last12h.crowd_bull_pct)
     ? Number(last12h.crowd_bull_pct) : null;
   const last12hBlock = last12hNumbersValid ? `
