@@ -4,7 +4,10 @@ import time
 import datetime as dt
 from pathlib import Path
 
-import yfinance as yf
+try:
+    import yfinance as yf
+except ImportError:  # Calendar helpers and their tests do not need the data client.
+    yf = None
 
 ROOT = Path(__file__).resolve().parent
 INPUT = ROOT / "sector-analysis.json"
@@ -206,6 +209,8 @@ def fetch_company(old, expected_date):
 
 
 def main():
+    if yf is None:
+        raise RuntimeError("yfinance is required to build the sector watchlist")
     if not INPUT.exists():
         raise SystemExit("sector-analysis.json missing; cannot recover watchlist")
     previous = json.loads(INPUT.read_text(encoding="utf-8"))
