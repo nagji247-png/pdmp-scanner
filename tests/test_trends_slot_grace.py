@@ -9,7 +9,7 @@ class TrendsSlotGraceTests(unittest.TestCase):
     LABELS = {"0920": "09:20", "1130": "11:30", "1330": "13:30", "1520": "15:20"}
 
     def test_slot_at_scheduled_time_is_accepted(self):
-        now = dt.datetime(2026, 11, 30, 9, 15, tzinfo=self.IST)
+        now = dt.datetime(2026, 11, 30, 9, 20, tzinfo=self.IST)
         self.assertTrue(trends_slot_is_on_time("0920", now, self.LABELS))
 
     def test_slot_within_45_minute_grace_is_accepted(self):
