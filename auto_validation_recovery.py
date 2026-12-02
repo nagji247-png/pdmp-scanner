@@ -140,8 +140,12 @@ def choose_trends_recovery_slot(daily_slots: dict, now: dt.datetime | None = Non
             # A nominal success with a missing, malformed, future, or stale
             # source timestamp is not valid evidence; retry this exact slot.
             return slot_id
-        if record is None or (isinstance(record, dict) and
-                              str(record.get("status", "")).lower() in {"missed", "failed", "pending"}):
+        # Late recovery must be based on an explicit same-day ledger entry.
+        # An absent later slot is not proof it was missed; do not leap over a
+        # known stale/successful sample by inferring a missing record.
+        if isinstance(record, dict) and str(record.get("status", "")).lower() in {
+            "missed", "failed", "pending"
+        }:
             return slot_id
     return None
 
