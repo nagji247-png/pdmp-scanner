@@ -5710,7 +5710,7 @@ def fetch_trends():
             "error": "नया Google Trends डेटा नहीं मिला। " + " | ".join(errors)
         }
 
-    used_fallback = selected != "hourly_1d"
+    used_fallback = selected != "related_1d"
     if selected == "hourly_1d":
         result["today_label"] = "पिछले 24 घंटे की Google Trends खोज-रुचि"
         result["today_basis"] = result.get("today_basis", "now_1d_anchor_relative")
@@ -5731,12 +5731,16 @@ def fetch_trends():
     result.setdefault("fear_vs_avg", None)
     result.setdefault("per_term", [])
     result["fallback_used"] = used_fallback
-    if selected.startswith("related_"):
-        result["fallback_source"] = "Google Trends related_queries"
+    if used_fallback:
+        result["fallback_source"] = (
+            "Google Trends related_queries"
+            if selected.startswith("related_")
+            else "Google Trends hourly interest_over_time"
+        )
         result["fallback_attempts_failed"] = errors
     else:
-        result["fallback_source"] = "Google Trends hourly interest_over_time"
-        result["fallback_attempts_failed"] = errors
+        result["fallback_source"] = None
+        result["fallback_attempts_failed"] = []
     result["today_bull_pct"] = result.get("crowd_bull_pct") if selected.endswith("1d") else None
     result["search_groups"] = {
         "bullish": BULL_TERMS, "bearish": BEAR_TERMS, "neutral": NEUTRAL_TERMS
