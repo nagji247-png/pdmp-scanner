@@ -82,8 +82,11 @@ def latest_completed_nse_session(now: dt.datetime, calendar: dict | None) -> dt.
         if isinstance(item, dict) and item.get("date")
     }
     special = calendar.get("special_sessions") or {}
-    local_date = now.astimezone(IST).date()
-    candidate = local_date - dt.timedelta(days=1)
+    local_now = now.astimezone(IST)
+    local_date = local_now.date()
+    # Once the regular NSE cash session is complete, today's EOD is the
+    # expected source date; before close, require the previous completed session.
+    candidate = local_date if local_now.time().replace(tzinfo=None) >= dt.time(15, 45) else local_date - dt.timedelta(days=1)
     # Walk back across weekends and official holidays; special sessions count as sessions.
     for _ in range(15):
         key = candidate.isoformat()
