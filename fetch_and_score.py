@@ -5872,7 +5872,7 @@ def is_google_trends_rate_limited(message):
 
 def should_run_asset_directional_diagnostics(slot_id):
     """Run the six extra phrase batches once daily, in the final scheduled slot."""
-    return str(slot_id or "").strip() == "1900"
+    return str(slot_id or "").strip() == "1520"
 
 
 def fetch_trends():
@@ -6306,7 +6306,7 @@ def trends_slot_average_compatible(slot_records, required_slots):
 
 def compact_trends_slot_evidence(trends):
     """Keep compact, point-in-time proof for each scheduled Google Trends slot."""
-    labels = {"0915": "09:15", "1100": "11:00", "1300": "13:00", "1900": "19:00"}
+    labels = {"0920": "09:20", "1130": "11:30", "1330": "13:30", "1520": "15:20"}
     daily = trends.get("daily_slots") if isinstance(trends, dict) else {}
     daily = daily if isinstance(daily, dict) else {}
     records = daily.get("slots") if isinstance(daily.get("slots"), dict) else {}
@@ -6764,7 +6764,7 @@ def main():
         market_news["as_of"] = updated
     result["market_news"] = market_news
 
-    # Google Trends केवल workflow के चार तय स्लॉट पर चलाएँ: 09:15, 11:00, 13:00 और 19:00 IST.
+    # Google Trends केवल workflow के चार तय स्लॉट पर चलाएँ: 09:20, 11:30, 13:30 और 15:20 IST.
     # बाकी हर 30-मिनट वाले PDMP रन में पिछली रीडिंग को दोबारा fetch न करें।
     previous_trends = previous.get("trends") or {}
     previous_crowd_terms = previous_trends.get("crowd_terms") or []
@@ -6817,7 +6817,7 @@ def main():
         }
     # चारों निर्धारित IST स्लॉट का दैनिक हिसाब; किसी एक स्लॉट की विफलता पर Crowd प्रतिशत नहीं दिखेंगे।
     slot_id = os.getenv("TRENDS_SLOT", "").strip()
-    slot_labels = {"0915": "09:15", "1100": "11:00", "1300": "13:00", "1900": "19:00"}
+    slot_labels = {"0920": "09:20", "1130": "11:30", "1330": "13:30", "1520": "15:20"}
     slot_date = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
     prior_slot_state = previous_trends.get("daily_slots") or {}
     if prior_slot_state.get("date") != slot_date:
@@ -6904,7 +6904,7 @@ def main():
                 "error": trends.get("error", "इस स्लॉट में वैध Google Trends डेटा नहीं मिला"),
             }
 
-    required_slots = ("0915", "1100", "1300", "1900")
+    required_slots = ("0920", "1130", "1330", "1520")
     slot_records = slot_state["slots"]
     all_slots_ok = all(
         isinstance(slot_records.get(key), dict) and slot_records[key].get("status") == "success"
@@ -6981,7 +6981,7 @@ def main():
         trends["ok"] = True
         trends["stale"] = False
         trends["daily_label"] = "चारों निर्धारित स्लॉट का औसत"
-        trends["as_of"] = slot_records["1900"].get("source_data_time")
+        trends["as_of"] = slot_records["1520"].get("source_data_time")
     elif not all_slots_ok:
         # निर्धारित स्लॉट का दैनिक औसत अधूरा हो तो भी इसी रन की ताज़ा,
         # timestamp-validated reading को Crowd Score से न हटाएँ।
@@ -7013,13 +7013,13 @@ def main():
     _fresh_asset_search = None
     if component_shadow_scan:
         _fresh_asset_search = fetch_asset_trends_shadow()
-    elif trends_scan and slot_id in {"0915", "1100", "1300", "1900"}:
+    elif trends_scan and slot_id in {"0920", "1130", "1330", "1520"}:
         if trends.get("ok"):
             run_phrase_diagnostics = should_run_asset_directional_diagnostics(slot_id)
             print(
                 "ASSET_TRENDS_REFRESH: scheduled five asset seeds + CRUDEOIL; "
                 + ("daily six-asset phrase diagnostics enabled" if run_phrase_diagnostics
-                   else "extra phrase diagnostics deferred to 19:00 IST to protect quota")
+                   else "extra phrase diagnostics deferred to 15:20 IST to protect quota")
             )
             _fresh_asset_search = fetch_asset_trends_shadow(
                 include_directional_diagnostics=run_phrase_diagnostics,
