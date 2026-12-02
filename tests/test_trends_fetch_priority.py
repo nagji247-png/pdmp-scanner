@@ -26,6 +26,8 @@ class TrendsFetchPriorityTests(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertEqual(result["source_timeframe"], "now 1-d related queries")
         self.assertEqual(result["today_basis"], "now_1d_related_queries")
+        self.assertFalse(result["fallback_used"])
+        self.assertIsNone(result["fallback_source"])
 
     def test_hourly_one_day_remains_fallback_when_related_is_insufficient(self):
         hourly_result = {
@@ -46,6 +48,8 @@ class TrendsFetchPriorityTests(unittest.TestCase):
         hourly.assert_called_once_with(timeframe="now 1-d", recent_points=24)
         self.assertTrue(result["ok"])
         self.assertEqual(result["source_timeframe"], "now 1-d")
+        self.assertTrue(result["fallback_used"])
+        self.assertEqual(result["fallback_source"], "Google Trends hourly interest_over_time")
 
     def test_rate_limit_on_first_source_stops_all_fallback_requests(self):
         with patch.dict(sys.modules, {"pytrends": ModuleType("pytrends")}):
