@@ -2713,12 +2713,14 @@ function renderTrends(t) {
   };
   const topRows = rowFor(topOf("bull")) + rowFor(topOf("bear"));
 
-  const todayBull = failed ? null : t.today_bull_pct;
-  const yesterdayBull = failed ? null : t.yesterday_bull_pct;
+  const validCrowdPct = value => value != null && value !== ""
+    && Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 100;
+  const todayBull = failed || !validCrowdPct(t.today_bull_pct) ? null : Number(t.today_bull_pct);
+  const yesterdayBull = failed || !validCrowdPct(t.yesterday_bull_pct) ? null : Number(t.yesterday_bull_pct);
   // 7-दिन का related-search डेटा आज/कल की दिशा नहीं है; आज का अलग डेटा न हो तो प्रतिशत वाली लाइन छिपाएँ।
   const daySummary = todayBull == null ? "" : `
-    <div class="sub" style="margin-top:12px">आज (${esc(t.today_date_ist || "IST")}) की दिशा: <b>बुलिश ${Number(todayBull).toFixed(1)}% · बियरिश ${(100 - Number(todayBull)).toFixed(1)}%</b> — ${esc(t.today_label || "")}</div>
-    <div class="sub" style="margin-top:6px">कल (${esc(t.yesterday_date_ist || "IST")}) की दिशा: <b>${yesterdayBull == null ? "डेटा उपलब्ध नहीं" : "बुलिश " + yesterdayBull + "% · बियरिश " + (100 - yesterdayBull).toFixed(1) + "%"}</b> — ${esc(t.yesterday_label || "")}</div>`;
+    <div class="sub" style="margin-top:12px">आज (${esc(t.today_date_ist || "IST")}) की दिशा: <b>बुलिश ${todayBull.toFixed(1)}% · बियरिश ${(100 - todayBull).toFixed(1)}%</b> — ${esc(t.today_label || "")}</div>
+    <div class="sub" style="margin-top:6px">कल (${esc(t.yesterday_date_ist || "IST")}) की दिशा: <b>${yesterdayBull == null ? "डेटा उपलब्ध नहीं" : "बुलिश " + yesterdayBull.toFixed(1) + "% · बियरिश " + (100 - yesterdayBull).toFixed(1) + "%"}</b> — ${esc(t.yesterday_label || "")}</div>`;
   const last12h = t.last_12h && t.last_12h.available === true
     && t.last_12h.diagnostic_only === true
     && t.last_12h.basis === "last_12_hourly_observations"
