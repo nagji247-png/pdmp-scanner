@@ -255,7 +255,7 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
                 self.terms = list(terms)
             def interest_over_time(self):
                 stamp = FakeTrendReq.stamp
-                values = ([100, 60, 60, 30, 30] if len(self.terms) == 5
+                values = ([100, 60, 30, 50, 10] if len(self.terms) == 5
                           else [100, 20, 20, 10] if len(self.terms) == 4 and "all time high" in self.terms[1]
                           else [100, 60, 30, 10])
                 return pd.DataFrame(
