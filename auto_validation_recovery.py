@@ -16,6 +16,10 @@ TARGETS = {
         "workflow": "refresh-daily-stock-buying-activity.yml",
         "name": "Refresh Daily Stock Buying Activity after OI Archive",
     },
+    "google_trends": {
+        "workflow": "repository_dispatch:trends-slot-recovery",
+        "name": "PDMP Scan Google Trends slot recovery",
+    },
     "sector-analysis.json": {
         "workflow": "sector-analysis.yml",
         "name": "Refresh independent sector analysis",
@@ -117,13 +121,34 @@ def run_recovery(repo: str, token: str, report: dict) -> dict:
     if not workflow:
         return {"status": "SKIPPED", "reason": reason}
     target_filename = reason
-    endpoint = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow}/dispatches"
-    github_request(endpoint, token, method="POST", body={"ref": "main"})
+    if workflow == "repository_dispatch:trends-slot-recovery":
+        now_ist = dt.datetime.now(UTC).astimezone(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+        slots = (("0915", dt.time(9, 15)), ("1100", dt.time(11, 0)),
+                 ("1300", dt.time(13, 0)), ("1900", dt.time(19, 0)))
+        eligible = []
+        for slot_id, slot_time in slots:
+            expected = dt.datetime.combine(now_ist.date(), slot_time, tzinfo=now_ist.tzinfo)
+            delay = (now_ist - expected).total_seconds() / 60
+            if 0 <= delay <= 45:
+                eligible.append((delay, slot_id))
+        if not eligible:
+            return {"status": "SKIPPED", "reason": "no Google Trends slot is inside its 45-minute recovery window"}
+        slot_id = min(eligible)[1]
+        endpoint = f"https://api.github.com/repos/{repo}/dispatches"
+        github_request(endpoint, token, method="POST", body={
+            "event_type": "trends-slot-recovery",
+            "client_payload": {"trends_slot": slot_id},
+        })
+        target_filename = f"google_trends:{slot_id}"
+        workflow = "scan.yml (repository_dispatch)"
+    else:
+        endpoint = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow}/dispatches"
+        github_request(endpoint, token, method="POST", body={"ref": "main"})
     return {
         "status": "DISPATCHED",
         "workflow_file": workflow,
         "snapshot_file": target_filename,
-        "cooldown_minutes": COOLDOWN_MINUTES,
+        "cooldown_minutes": AUTO_RETRY_COOLDOWN_MINUTES if target_filename.startswith("google_trends:") else COOLDOWN_MINUTES,
         "max_dispatches_per_validation": 1,
         "reason": "snapshot is not fresh; no active run and cooldown elapsed",
     }
