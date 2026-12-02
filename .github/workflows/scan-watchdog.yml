@@ -100,37 +100,47 @@ jobs:
               trends = data.get("trends") if isinstance(data.get("trends"), dict) else {}
               daily_slots = trends.get("daily_slots") if isinstance(trends.get("daily_slots"), dict) else {}
               slot_records = daily_slots.get("slots") if daily_slots.get("date") == now_ist.date().isoformat() else {}
-              # Read scan history once so cooldown and active-scan checks share
-              # the same authoritative run list.
-              scan_workflow = api(f"/repos/{repo}/actions/workflows/scan.yml")
-              scan_workflow_id = scan_workflow.get("id")
-              if not scan_workflow_id:
-                  raise RuntimeError("PDMP Scan workflow ID could not be resolved")
-              runs = api(f"/repos/{repo}/actions/workflows/{scan_workflow_id}/runs?per_page=50")
-              run_history = runs.get("workflow_runs", [])
-              active = [
-                  run for run in run_history
-                  if run.get("status") in ("queued", "in_progress", "waiting", "requested", "pending")
-              ]
+              run_history = None
+              active = []
               last_trends_dispatch = None
-              for run in run_history:
-                  if (run.get("event") != "repository_dispatch"
-                          or run.get("display_title") != "trends-slot-recovery"):
-                      continue
-                  created = run.get("created_at")
-                  if not created:
-                      continue
-                  try:
-                      stamp = dt.datetime.fromisoformat(created.replace("Z", "+00:00")).astimezone(ist)
-                  except (TypeError, ValueError):
-                      continue
-                  if last_trends_dispatch is None or stamp > last_trends_dispatch:
-                      last_trends_dispatch = stamp
-    
+
+              def load_scan_history():
+                  workflow = api(f"/repos/{repo}/actions/workflows/scan.yml")
+                  workflow_id = workflow.get("id")
+                  if not workflow_id:
+                      raise RuntimeError("PDMP Scan workflow ID could not be resolved")
+                  response = api(f"/repos/{repo}/actions/workflows/{workflow_id}/runs?per_page=50")
+                  history = response.get("workflow_runs", [])
+                  active_runs = [
+                      run for run in history
+                      if run.get("status") in ("queued", "in_progress", "waiting", "requested", "pending")
+                  ]
+                  last_dispatch = None
+                  for run in history:
+                      if (run.get("event") != "repository_dispatch"
+                              or run.get("display_title") != "trends-slot-recovery"):
+                          continue
+                      created = run.get("created_at")
+                      if not created:
+                          continue
+                      try:
+                          stamp = dt.datetime.fromisoformat(created.replace("Z", "+00:00")).astimezone(ist)
+                      except (TypeError, ValueError):
+                          continue
+                      if last_dispatch is None or stamp > last_dispatch:
+                          last_dispatch = stamp
+                  return history, active_runs, last_dispatch
+
               for slot_id, slot_time in slot_times.items():
                   scheduled = dt.datetime.combine(now_ist.date(), slot_time, tzinfo=ist)
                   minutes_late = (now_ist - scheduled).total_seconds() / 60
                   record = slot_records.get(slot_id) if isinstance(slot_records, dict) else None
+                  if not (0 <= minutes_late <= 45):
+                      continue
+                  if isinstance(record, dict) and str(record.get("status", "")).strip().lower() not in {"pending", "failed"}:
+                      continue
+                  if run_history is None and (record is None or str(record.get("status", "")).strip().lower() == "pending"):
+                      run_history, active, last_trends_dispatch = load_scan_history()
                   if not trends_slot_recovery_eligible(
                       slot_id=slot_id,
                       now_ist=now_ist,
@@ -142,6 +152,8 @@ jobs:
                   ):
                       continue
 
+                  if run_history is None:
+                      run_history, active, last_trends_dispatch = load_scan_history()
                   if active:
                       print("A PDMP Scan is already queued or running; Trends slot recovery deferred.")
                       raise SystemExit(0)
@@ -174,7 +186,9 @@ jobs:
                   print(f"Published data is fresh ({age_minutes:.1f} minutes old); no scan needed.")
                   raise SystemExit(0)
 
-              # Reuse the workflow history already checked above.
+              # Load scan history only when a stale-data recovery is actually needed.
+              if run_history is None:
+                  run_history, active, last_trends_dispatch = load_scan_history()
               if active:
                   print("A PDMP Scan is already queued or running; duplicate dispatch skipped.")
                   raise SystemExit(0)
