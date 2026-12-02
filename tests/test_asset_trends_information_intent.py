@@ -4,10 +4,9 @@ import fetch_and_score
 
 
 class AssetTrendsInformationIntentTests(unittest.TestCase):
-    def test_market_check_intent_is_neutral_for_the_matching_asset(self):
+    def test_lookup_and_navigation_intent_is_informational_not_neutral(self):
         cases = [
             ("nifty today", "NIFTY"),
-            ("nifty price", "NIFTY"),
             ("nifty live price", "NIFTY"),
             ("sensex live today", "SENSEX"),
             ("bank nifty option chain", "BANKNIFTY"),
@@ -18,8 +17,14 @@ class AssetTrendsInformationIntentTests(unittest.TestCase):
             with self.subTest(term=term, asset=asset):
                 self.assertEqual(
                     fetch_and_score._asset_search_direction(term, asset),
-                    "neutral",
+                    "informational",
                 )
+
+    def test_price_only_market_check_is_neutral(self):
+        self.assertEqual(
+            fetch_and_score._asset_search_direction("nifty price", "NIFTY"),
+            "neutral",
+        )
 
     def test_directional_terms_take_precedence_over_information_intent(self):
         self.assertEqual(fetch_and_score._asset_search_direction("nifty today breakout", "NIFTY"), "bull")
