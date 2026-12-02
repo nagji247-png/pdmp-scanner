@@ -29,6 +29,24 @@ class WatchdogScheduleTests(unittest.TestCase):
             self.assertIn(f'- cron: "{cron}"', text)
         self.assertNotIn('11-23,0-2', text)
 
+    def test_google_trends_slots_match_primary_and_recovery_schedules(self):
+        scan = WORKFLOW.with_name("scan.yml").read_text(encoding="utf-8")
+        scoring = WORKFLOW.parents[2] / "fetch_and_score.py"
+        scoring_text = scoring.read_text(encoding="utf-8")
+        watchdog = WORKFLOW.read_text(encoding="utf-8")
+        expected = {
+            "0920": ("09:20", "50 3 * * *"),
+            "1130": ("11:30", "0 6 * * *"),
+            "1330": ("13:30", "0 8 * * *"),
+            "1520": ("15:20", "50 9 * * *"),
+        }
+        for slot_id, (label, cron) in expected.items():
+            with self.subTest(slot=slot_id):
+                self.assertIn(f'"{slot_id}": dt.time({int(label[:2])}, {int(label[3:])})', watchdog)
+                self.assertIn(f'"{slot_id}": "{label}"', scoring_text)
+                self.assertIn(f"github.event.schedule == '{cron}'", scan)
+                self.assertIn(f"'{cron}' && '{slot_id}'", scan)
+
     def test_watchdog_remains_manual_dispatchable(self):
         text = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("workflow_dispatch:", text)

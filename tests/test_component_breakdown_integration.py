@@ -64,7 +64,7 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
         self.assertEqual(fetch_and_score.three_way_crowd_mood(60, 20, 20)[0], "BULLISH")
         self.assertEqual(fetch_and_score.three_way_crowd_mood(20, 20, 60)[0], "NEUTRAL")
 
-    def test_market_check_searches_are_neutral_for_the_matching_asset(self):
+    def test_market_lookup_searches_are_informational_for_the_matching_asset(self):
         cases = [
             ("nifty today", "NIFTY"),
             ("nifty live price", "NIFTY"),
@@ -75,7 +75,7 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
         ]
         for term, asset in cases:
             with self.subTest(term=term, asset=asset):
-                self.assertEqual(fetch_and_score._asset_search_direction(term, asset), "neutral")
+                self.assertEqual(fetch_and_score._asset_search_direction(term, asset), "informational")
 
     def test_bare_price_only_searches_remain_unclassified(self):
         self.assertIsNone(fetch_and_score._asset_search_direction("gold price", "GOLD"))
@@ -165,24 +165,101 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
             result["NIFTY"]["directional_query_diagnostic"], expected["NIFTY"]
         )
 
+    def test_asset_phrase_history_is_daily_bounded_and_flags_repeated_zero_only(self):
+        previous = {
+            "phrase_history": [
+                {"date": f"2026-11-{day:02d}", "interest_pct": {
+                    "nifty rally": 0.0, "nifty crash": 12.0,
+                }}
+                for day in range(18, 23)
+            ]
+        }
+        fresh = {
+            "available": True,
+            "source_data_time": "2026-12-02T12:00:00+00:00",
+            "phrase_interest_pct": {
+                "nifty rally": 0.0, "nifty crash": 15.0,
+            },
+        }
+        result = fetch_and_score.append_asset_phrase_history(previous, fresh)
+        self.assertEqual(result["phrase_history_days"], 5)
+        self.assertEqual(result["phrase_quality"]["nifty rally"]["observations"], 5)
+        self.assertEqual(result["phrase_quality"]["nifty rally"]["zero_observations_pct"], 100.0)
+        self.assertTrue(result["phrase_quality"]["nifty rally"]["weak_zero_frequency"])
+        self.assertFalse(result["phrase_quality"]["nifty crash"]["weak_zero_frequency"])
+
+        # Same-day refresh replaces, rather than duplicates, the daily record.
+        result["phrase_interest_pct"]["nifty rally"] = 4.0
+        result = fetch_and_score.append_asset_phrase_history(result, result)
+        self.assertEqual(result["phrase_history_days"], 5)
+        self.assertEqual(
+            sum(row["date"] == "2026-12-02" for row in result["phrase_history"]), 1
+        )
+
+    def test_asset_phrase_history_rejects_unavailable_snapshot(self):
+        previous = {"phrase_history": [{"date": "2026-12-01", "interest_pct": {"nifty rally": 0}}]}
+        fresh = {"available": False, "reason": "429"}
+        result = fetch_and_score.append_asset_phrase_history(previous, fresh)
+        self.assertEqual(result, fresh)
+        self.assertNotIn("phrase_history", result)
+
+    def test_google_trends_phrase_rotation_covers_pool_without_exceeding_payload_limit(self):
+        from fetch_and_score import _rotate_trends_terms
+
+        pool = ["phrase a", "phrase b", "phrase c", "phrase d"]
+        rotations = [_rotate_trends_terms(pool, day, 2) for day in range(4)]
+        self.assertTrue(all(len(batch) == 2 for batch in rotations))
+        self.assertEqual({term for batch in rotations for term in batch}, set(pool))
+        for batch in rotations:
+            self.assertLessEqual(1 + len(batch) * 2, 5)
+
+    def test_phrase_history_uses_ist_calendar_date_for_utc_observations(self):
+        fresh = {
+            "available": True,
+            "source_data_time": "2026-12-02T20:00:00+00:00",
+            "phrase_interest_pct": {"nifty rally": 12.0},
+        }
+        result = fetch_and_score.append_asset_phrase_history({}, fresh)
+        self.assertEqual(result["phrase_history"][0]["date"], "2026-12-03")
+
+    def test_phrase_history_merges_distinct_same_day_rotation_terms(self):
+        previous = {"phrase_history": []}
+        first = {
+            "available": True,
+            "source_data_time": "2026-12-02T10:00:00+05:30",
+            "phrase_interest_pct": {"nifty rally": 12.0},
+        }
+        fetch_and_score.append_asset_phrase_history(previous, first)
+        second = {
+            "available": True,
+            "source_data_time": "2026-12-02T19:00:00+05:30",
+            "phrase_interest_pct": {"nifty gains": 8.0},
+        }
+        result = fetch_and_score.append_asset_phrase_history(first, second)
+        self.assertEqual(result["phrase_history_days"], 1)
+        self.assertEqual(result["phrase_history"][0]["interest_pct"], {
+            "nifty rally": 12.0, "nifty gains": 8.0,
+        })
+
     def test_directional_phrase_diagnostics_return_three_way_mix_for_each_asset(self):
         import pandas as pd
         from fetch_and_score import fetch_asset_directional_trends_diagnostics
 
         class FakeTrendReq:
             calls = []
+            stamp = pd.Timestamp.now(tz="UTC")
             def __init__(self, **kwargs):
                 pass
             def build_payload(self, terms, **kwargs):
                 self.calls.append(list(terms))
                 self.terms = list(terms)
             def interest_over_time(self):
-                stamp = pd.Timestamp.now(tz="UTC")
+                stamp = FakeTrendReq.stamp
+                values = ([100, 60, 30, 50, 10] if len(self.terms) == 5
+                          else [100, 20, 20, 10] if len(self.terms) == 4 and "all time high" in self.terms[1]
+                          else [100, 60, 30, 10])
                 return pd.DataFrame(
-                    {self.terms[0]: [100] * 24,
-                     self.terms[1]: [60] * 24,
-                     self.terms[2]: [30] * 24,
-                     self.terms[3]: [10] * 24},
+                    {term: [value] * 24 for term, value in zip(self.terms, values)},
                     index=pd.date_range(end=stamp, periods=24, freq="h"),
                 )
 
@@ -196,6 +273,8 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
             result = fetch_asset_directional_trends_diagnostics()
 
         self.assertEqual(len(FakeTrendReq.calls), 6)
+        self.assertTrue(all(len(payload) <= 5 for payload in FakeTrendReq.calls))
+        self.assertEqual([len(payload) for payload in FakeTrendReq.calls], [5, 5, 5, 4, 4, 4])
         self.assertEqual(set(result), {"NIFTY", "SENSEX", "BANKNIFTY", "GOLD", "SILVER", "CRUDEOIL"})
         for asset, item in result.items():
             with self.subTest(asset=asset):
@@ -220,11 +299,9 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
                 self.terms = list(terms)
             def interest_over_time(self):
                 stamp = pd.Timestamp.now(tz="UTC")
+                values = [100, 60, 60, 30, 30] if len(self.terms) == 5 else [100, 60, 30, 10]
                 return pd.DataFrame(
-                    {self.terms[0]: [100] * 24,
-                     self.terms[1]: [60] * 24,
-                     self.terms[2]: [30] * 24,
-                     self.terms[3]: [10] * 24},
+                    {term: [value] * 24 for term, value in zip(self.terms, values)},
                     index=pd.date_range(end=stamp, periods=24, freq="h"),
                 )
 
@@ -505,8 +582,8 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
         # Bare price/rate queries remain unclassified; information lookup intent is not mood.
         self.assertIsNone(classify("gold price", "GOLD"))
         self.assertIsNone(classify("silver rate", "SILVER"))
-        self.assertEqual(classify("gold price today", "GOLD"), "neutral")
-        self.assertEqual(classify("Nifty live", "NIFTY"), "neutral")
+        self.assertEqual(classify("gold price today", "GOLD"), "informational")
+        self.assertEqual(classify("Nifty live", "NIFTY"), "informational")
         self.assertEqual(classify("Nifty share price", "NIFTY"), "informational")
         self.assertEqual(classify("Nifty sideways today", "NIFTY"), "neutral")
         self.assertEqual(classify("Nifty rangebound", "NIFTY"), "neutral")
@@ -601,15 +678,21 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
 
     def test_asset_directional_trends_are_scoped_to_each_asset(self):
         expected = {
-            "NIFTY": "nifty breakout",
-            "SENSEX": "sensex rally",
-            "BANKNIFTY": "bank nifty breakout",
+            "NIFTY": [
+                "nifty rally", "nifty 50 rally", "nifty gains", "nifty market rally",
+            ],
+            "SENSEX": [
+                "sensex rally", "bse sensex rally", "sensex gains", "sensex market rally",
+            ],
+            "BANKNIFTY": [
+                "bank nifty rally", "banknifty rally", "bank nifty gains", "banknifty gains",
+            ],
             "GOLD": "gold price rise",
             "SILVER": "silver price rise",
             "CRUDEOIL": "crude oil price rise",
         }
         self.assertEqual(
-            {asset: spec["bull"] for asset, spec in
+            {asset: spec.get("bull_terms", spec.get("bull")) for asset, spec in
              fetch_and_score.ASSET_DIRECTIONAL_TRENDS_QUERIES.items()},
             expected,
         )

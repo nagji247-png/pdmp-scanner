@@ -24,7 +24,11 @@ def summarize_asset_search(asset, instrument, now_utc):
     if not isinstance(snap, dict):
         return {"status": "MISSING", "field": field, "expected_seed": expected, "reason": "asset-specific snapshot missing"}
     actual = str(snap.get("seed") or "").strip().lower()
-    stamp = snap.get("source_data_time") or snap.get("as_of")
+    timestamp_basis = str(snap.get("timestamp_basis") or "source_observation").strip().lower()
+    if timestamp_basis == "retrieval_time":
+        stamp = snap.get("retrieved_at")
+    else:
+        stamp = snap.get("source_data_time") or snap.get("as_of")
     fresh = component_scoring.is_fresh_timestamp(stamp, now_utc, max_age_minutes=360)
     bull = component_scoring.finite_number(snap.get("bull_pct"))
     bear = component_scoring.finite_number(snap.get("bear_pct"))
@@ -40,7 +44,7 @@ def summarize_asset_search(asset, instrument, now_utc):
         status, reason = "NEUTRAL_ONLY", "no directional evidence; excluded from Search Final"
     else:
         status, reason = "DIRECTIONAL_EVIDENCE_PRESENT", "directional evidence exists; score eligibility checked separately"
-    return {"status": status, "field": field, "expected_seed": expected, "actual_seed": actual or None, "source": snap.get("source"), "timeframe": snap.get("timeframe"), "source_data_time": stamp, "fresh": bool(fresh), "classification_coverage_pct": component_scoring.finite_number(snap.get("classification_coverage_pct")), "bull_pct": bull, "bear_pct": bear, "neutral_pct": neutral, "directional_bull_pct": directional, "classified_queries": snap.get("classified_queries"), "raw_queries": snap.get("raw_queries"), "in_scope_queries": snap.get("in_scope_queries"), "out_of_scope_queries": snap.get("out_of_scope_queries"), "out_of_scope_weight": snap.get("out_of_scope_weight"), "reason": reason}
+    return {"status": status, "field": field, "expected_seed": expected, "actual_seed": actual or None, "source": snap.get("source"), "timeframe": snap.get("timeframe"), "source_data_time": snap.get("source_data_time"), "retrieved_at": snap.get("retrieved_at"), "timestamp_basis": timestamp_basis, "freshness_timestamp": stamp, "fresh": bool(fresh), "classification_coverage_pct": component_scoring.finite_number(snap.get("classification_coverage_pct")), "bull_pct": bull, "bear_pct": bear, "neutral_pct": neutral, "directional_bull_pct": directional, "classified_queries": snap.get("classified_queries"), "raw_queries": snap.get("raw_queries"), "in_scope_queries": snap.get("in_scope_queries"), "out_of_scope_queries": snap.get("out_of_scope_queries"), "out_of_scope_weight": snap.get("out_of_scope_weight"), "reason": reason}
 
 
 def main():
