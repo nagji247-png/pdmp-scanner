@@ -15732,8 +15732,8 @@
         "score": 1
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "sentiment",
+    "next_change": -0.64
   },
   {
     "key": "2026-12-01|BITCOIN|div",
@@ -16068,8 +16068,8 @@
         "score": 0
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "sentiment",
+    "next_change": -1.7
   },
   {
     "key": "2026-12-01|CRUDEOIL|div",
@@ -16110,8 +16110,8 @@
         "score": 0
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "price",
+    "next_change": -3.45
   },
   {
     "key": "2026-12-01|RELIANCE|div",
@@ -16196,5 +16196,257 @@
     ],
     "outcome": "sentiment",
     "next_change": 0.0
+  },
+  {
+    "key": "2026-12-02|SENSEX|div",
+    "date": "2026-12-02",
+    "instrument": "SENSEX",
+    "score": 1.7,
+    "price_change": -0.63,
+    "sentiment_up": true,
+    "headlines": [
+      {
+        "title": "Sensex Today Tanks 538 Points | Nifty Below 26,000 | Nifty Auto Index Down 1.96%",
+        "source": "Equitymaster",
+        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNNDZWeF9fb0xyQjVwN2ZlLWJEOFgtUkRIVVBJSk9VQVlNZ2ExMURQc1RwM05PaWtnR2VnTkFtdi16OGZoSzVlNW1PcV9tN29yTFFLTjZ3OURQUXotMlNjY3Fjc19wUjgtR0xMejZFZ3pRdHBZdWc1SVpWQWJJR0VBYXV5ZGJpbWgwUHVXNUp3VHBRMUtRLTZDRURJWklqX3JxVVcxenZoWDVLdGZKdGoxaTdzdldnODBTTy1Pb0JNM0lsLWdYcXYzSHJ3R0ZFOVh5ZEE?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Stock markets decline amid profit-taking after November rally, Sensex falls 538 points",
+        "source": "Rediff.com",
+        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOQzFQeDlxRDBxNGh4V05QRlp0RHdkSG1ySzlnemhPTTkya0N0b1N3T1dHQWxZYmtQTzNhYzBLdXVPUnAzRHhac1QteTZEVDczUjdWbG9DQktlTkJHQ0tJUzZZNmtTeXRDeDV0aFUzc0VyZ0tEWGszQmtUNFo3WjdJNlY3ajZ1b2xpdWRrNkFhdXVldnA4LVczcnJ4QU9BaHZuUkgtX1ZNVVBhNEpsRUpHVXdjaHd2d3NLYnhIRlI0X3lBNHRpY3Q4Tm9obFBpc1Rp0gHTAUFVX3lxTE1uWGtEMUExRGx2YlBLRUFtYmUtVEQ3NTk4UHhvalJQc2twLWx0VEQwaEdCSmZERkNSLU9zLVNFbDA4Nzh6UEFrSFJCVG1iRmk4RUJNMy1MTVI1SmVNbUNZWGU2ak1lMUgzckF6U3BKVkc0Zlp2MjBBdVZWWDh1Sk9NMEg0WWZUZVRSUHd6czhBS0JMdXg5UUsxd29QcEQtWUhTcV92RmFrRlVRM3VaN2xVbTZtN1VqM3BGbmFQbzZsMlRfRnlPM0QwWEJTR0xXalhoaXc?oc=5",
+        "score": 1
+      },
+      {
+        "title": "Sensex up nearly 1.7k pts, tops 85k",
+        "source": "The Times of India",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPVy1veHQtalBMM0RfbnNrQ29iaDNtNHlubTRsWllZNW5UcEtIT3BfN3ZTRTBZX3JPRGFuelhUZXFEQVM2cS10a1djVm5hekFRUFpwQW5VemFSTlFybGh3UXR1VFNxc2xxNkZzSGxlaFdPOVAxcXBmemp4NXZqaGJ6QmktNnVtTDE5aGppQXdoZGVlajNoR1pXaDhjWHk2YlliQlZKRGhpSk1TWFZ6bGNHRkIwSVVZQnpMRkgzMtIBwgFBVV95cUxPZUhRQkxIb3cwc0wxNUs0eXk3NC1fSENkVWhyQ2k1VlRiNzlkamZ1Z3dFLTRwNnpNdjR1UGliUjRNdXZza1FuWE9YTWVsWk9JRmhLaFYyVzA1YUEwM1ZxSXI4WWxuTkNhdjJSb0lwMzdzaXlSajl0YnZCcWd4VDlvaFZFOUUzblNNeTU5blhUTWJER0F5S3d6VVNtRkhIc1oxSzZYWUF2dUxpZnhLYW10ZC1UN0doZ3VOT3d2MHdwMTlDZw?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Sensex Today Rallies 1,682 Points | Nifty Above 26,100 | 4 Reasons Why Indian Share Markets Are Rising",
+        "source": "Equitymaster",
+        "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPZUo0NEl0VWxHM0tEYzh6THBpX25KV2Z5RDJHT0hEYlZLdkFoYnV0bVJpcldvdXFBYnpjeGxtNHh3OG5Damw4ZVdqRXB6TDNKUzlIbWkxczFYMHpfODZlUGp0UHBvZDE0ZmFuaThya1YzN0RLd2xQejZQbUlrZldIektKaG5LeHNiMFUtLWdTUmtSSXRKaW5DOWRwRldNeF9Od0Q0SmdTOFBHcjg2RFFTbmJuWW5DRHlZaG84TUJTenVkZjdLVlVTVW5uX3ZJSVV2d0hDb1NJMGVXcnNkSmtVVUZ2Ym1QLUtHMmZQMUdVYnc?oc=5",
+        "score": 2
+      },
+      {
+        "title": "Nifty posts best November in 21 years; Sensex logs strongest monthly gain since April 2020",
+        "source": "Fortune India",
+        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPTk9NbnZHZl8tend2OFIwOWFHSDJIcjEtcndyOVpudkRpUGNxUzJTamdtWXhpbWI5clNmdExjT3RiX0FvNlBJQjd0dm1CMVRfUHQxekxnUlVmeFBqaW5nRDBiek92ZDNSdk1vdWdWaTZ3N0lnajdfRzRieVdjSlZ1NktYLXptWHZMMmhxOFF6UFVTTU5jSFgyUkpFaTBBeHF1QjNPSWs2WmUzN3FoN2F5NUFPSUNhcS1vTDMxenBRSjdWckRJUzBlZzI5VlMwQdIB2wFBVV95cUxPeW43QXBxZW96cThRWGZ1ZEtKSXU0SVpCVjcxX0daamIydE5DMWQ2bE8yVDdERlhkeWRoYlJ1aENTeUV0RkxTZEhSQ3BkbEtPM2ZjOGNaWEJlZ0RydXVMZUdTSjdwbXVyWi1hdmZZcDFsZy1yNzg4QlBLYmdaZlVLaWlFOWpZNFFSWVZsTTRUUkdxM05vVkJzRHVYdU9RdTZXMjVaV3hVYUVkVlA4ZkV3Y2pXNkt2UTlGRUlPRmxOZGZDY3FwRUFoMWs0Q0xrN0E1WFdRUDFuVmFRa2s?oc=5",
+        "score": 1
+      }
+    ],
+    "outcome": null,
+    "next_change": null
+  },
+  {
+    "key": "2026-12-02|BANKNIFTY|div",
+    "date": "2026-12-02",
+    "instrument": "BANKNIFTY",
+    "score": 4.0,
+    "price_change": -0.96,
+    "sentiment_up": true,
+    "headlines": [
+      {
+        "title": "NSE Nifty 50 Rises 13.4% in Best Month Since 2020",
+        "source": "Multibagg AI",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYmVvcTBZTXNIU19XcTZPek1qdGJyRW9jZkN3aDlwemxFMGNPNGNIMmE2T0M2Yk93WkhGaHpJUlUwRWxnRk1aa0NKVHowd2ZCeFJuUUNtcnluczZIcElRU2VMQnYzRENJRHJIWFlZZFB2TVZmT184V21TNEFoN2I0TGhRT05TYTBLUWlvSVRJTzcwLVJGalRhSV9pSnU0czg0X2tj?oc=5",
+        "score": 1
+      },
+      {
+        "title": "Dalal Street Starts December on Weak Note; Sensex Falls 538 Points, Nifty 50 Down 257",
+        "source": "Dalal Street Investment Journal",
+        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRXBkRkdhWDNYWEVvUFc3UFlGOFFKMjVPd1FUWXN3OF9oSGw2d2pPSmVuX2N6a21CSll3bmZEbkI4NWhsbTFTLV85YV9WUFFZRkhvTzcwaG45RHJwdGQ5dXp6dThPR2RxOVBrSGtQVjV0MTFxQ1E2NkFUVzZDdk9PTnpfcy1Pc0JZaGpEODdjbFlGRkZpTVdWVXRiRXN3UTk1OGdOSDlXaFVaT3ZMbGZBY0tyZDRQOEJJdExBRWxicXJyU25rN1h5Y24yM1c?oc=5",
+        "score": -1
+      },
+      {
+        "title": "Share Market Today: Nifty 50, Bank Nifty | Nov 30, 2026",
+        "source": "Liquide Blog",
+        "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNTGE3TkhXY09ySnNGZWhTSDBtNFlOQ3pCOWJORHJpNGFXNTcxenYtdFFvQTFHcGxBaDJHbkhuWnJJNzFGbTduVVRITFJ5b0txbjQ2Y2l3ZHF1TEpReVRkQV9VRDN2Nl90U1VIaGt6N3hYMm5IR2RLTmE5bnctbUJzRTN2bk1tM1dkdFBpTkM2alpCOEh4LURUYWp5SldjQWZDcGdFVHZzZjhMMk94bVRNLWptWUV2QXBmcWQ1STQ4NzZnUi1pOVVMT2p5aG9feUU4NFpPaA?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Technical View: Consolidation may continue until Nifty 50, Bank Nifty decisively break above Monday's...",
+        "source": "Moneycontrol.com",
+        "link": "https://news.google.com/rss/articles/CBMiugJBVV95cUxNa25LRHp0eC1CZ0lGUXFHbjlyRmtwRXlNaE5ZX3ZOTjQ2a1hlak5aZzZodEpELVloOWJTZEpHVWRVbVZ5OVkzWlduMU96TmIyaGJxd0JnSHREaU9IeTIyYVdwMWVDeEpyR0dFbHhyNG9EaGk3N0o3bWFNMkhaZktSQURRTVpRNmc0bW1ySDdZdjBsZndLc2c4VmRoR29fbnlqazNzZTZuV2JsU1E2dzkydlJVanJnY3cyak5hdjhZalZiMW1EcnYwM1p6eEozY2RGWmJ5OWFOZHhnX2l1aGx2Ri1tRzJBdEZHVmg3Tk1rYnJMNUtaNW5iZ0hsR0FmT0N1UlJhRzAwNzBSNl9xRzR5T0haZXdud3JTOGpMVTAzTnFQcWNHREdxZU93SVUzM1ltTi1ZUXlqRmVJUdIBvwJBVV95cUxNUmYxbkNOSy1KSFV5Q0JIZXhaXzVTNjNuRE55b0RId0hMcUhtbmFaS2RMN3FqX3FORlNBcFY2SW95a0s4QWdpNzBtbklVank1TmV3YWNuVDQ0Nm10VnFPLU1ZOUpSTzhiNU0zTkNRZHZVR1YtTVpWSmdNTVhRbU1qNThZSmlMaXRXUWNzX1N6THFrMWV5My1jUFFxVHlweVNvSHlIcktIYUsyNnB6MERhSzdtVGt5a0pMcko0Qm5xWnlMbU10NzZMbUJCTlY0VjN5aV9VQmxTTlM2cGFTbDJnNm9id2hVSE52U0ZGQ0Myb092RmhPbS0zcFJVSnhUQ0xib3VsOWJIdUt5Z3BpOUliQVZNNXVrYnk1bVh0QzJIOGstNlRMTDhFbUhEMlNlTUU5WWVPeTU2M21NZUhzeXdZ?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Sensex Sheds 538 Points as Profit-Taking Hits Autos, Realty Ahead of RBI Decision",
+        "source": "BigGo Finance",
+        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1XTTYtR1JiRGhrTENvT2UxbkNGR3NNUmlfXzFGRjZXT3FKX1g2Ylh3Y1AxbnVkS0VzU0xfYng0ZXVCUjExVmZPalI5c2NrME5ibnROX1EtemJqZXROZ1AtWWxFTjlsSm53UUQ0cWZSTVNGcFNGOUE?oc=5",
+        "score": 1
+      }
+    ],
+    "outcome": null,
+    "next_change": null
+  },
+  {
+    "key": "2026-12-02|BITCOIN|div",
+    "date": "2026-12-02",
+    "instrument": "BITCOIN",
+    "score": -1.0,
+    "price_change": 0.45,
+    "sentiment_up": false,
+    "headlines": [
+      {
+        "title": "Astera Labs, Inc. Price, ALABc Price, Live Charts, and Marketcap - Coinbase Germany",
+        "source": "Coinbase",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNT3RSZUN6MFdyWjlic0NCQ2ZKM2RxR1RORnRvYlV2TXU0bDdZQy1NbWxKNkc4eGNnSExxdG5Ra3NwU254aHVCc3pYc1FXZmpqeC1SdUVfa2FNRkVDQ2k4cFlHcXh0eTJ4WnpZYVV0WTVwTzRiejlid2kyb3N0dF9TclBWMUR2eG9OZnlCTXpQSEtvRTNqSmJublBrbzFBTnNjYmc?oc=5",
+        "score": 0
+      },
+      {
+        "title": "BTC price range on Dec 1, 2026 at 8pm EST Crypto Prediction Market",
+        "source": "Robinhood",
+        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdlVJLXR1bGxLb1lnZ2VmRzRKYnNLSXAzbjA5dWp6dTAwVGZsbU5DaVFMT2owRnd5R1pnZ1RPX3h4bzZCakc3dWlheFg4NUJWNk1oOEN5b1Myd0FlMVJGVllrZm42cHZMOUlhSm9TUzctQUVncllpZ2dqb2FOa1pVa0VoYXFIQTM3LTBKYTdjSG9OQ21ZNDY4YkxwZ1dRLS1rQXFLN2wxYVhsZXE0dGQyMGxoMC0?oc=5",
+        "score": 0
+      },
+      {
+        "title": "BTC price at 7 PM CST on Dec 1, 2026",
+        "source": "Robinhood",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQUEUxekJUMGpWM2s5YU1FZ0luanBFcnUxSzFrc053Q0RhMHdsM0FzbWE3M0ZJQzdrTkRPNUl3clJUZFJhUkNCY0pBb2xWR25pWVI1dGxMZkIwbTU4Qi14dkxGb05jRkxVWU03VVJKc3JFYmo4WHp1ZUVzQ0hJUGJxOFhYbUpxOE05akRndUpKUVpzQ3p6Yy1XSmdkdjBBZHdBTEx4aFFZQ1JvZU03dEE?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Current price of Bitcoin for Dec. 1, 2026",
+        "source": "Fortune",
+        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4xS0JJcnVkOEFPRUlXUHlZVFlrZnVoY01PTWttUmFXQTNvRlFMVFV4Z0lDOEtKa3pzWV9aU19qNm15bHZMeXc4NUphUXVSVWxDNEtzN2ctWkduWWM0Q3ZTS3lFTS1BOWc?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Bitcoin Price Reclaims $61K Following AI Encryption Scare, November Plunge",
+        "source": "Bitcoin News",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONlhPWDNFbjRzZmlfTnFEUlV6LXFGZ29OZ3ljY2JJMW42VWNXWG1GcF9TM2F2M09CeXBJcUp6aVA5UUdEeVdRLXZaMS1kcWRUSGJJaFpSQkNoUlFyY1R2Ql9XVlUtWDRoakdXRVJwaUFHZ005ckVOQUppZlA0YnFTcW8xNXk0Vk9qa2xZVXVnZ1BPRElRTFNMNnpqRUJhWndq?oc=5",
+        "score": -2
+      }
+    ],
+    "outcome": null,
+    "next_change": null
+  },
+  {
+    "key": "2026-12-02|RELIANCE|div",
+    "date": "2026-12-02",
+    "instrument": "RELIANCE",
+    "score": 2.3,
+    "price_change": -1.03,
+    "sentiment_up": true,
+    "headlines": [
+      {
+        "title": "Reliance Industries receives ₹1.40 crore GST penalty in Jamnagar",
+        "source": "scanx.trade",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWU0zM2NjMURjN1ZvcXhIMEx4eFI5NXM4QXl6VmdrWFpldEtvc01MdXNMbV9XN1FkSDZrR3FWU0l1MXhNeFBHcVhnaFJDaHFaNHpIS0tmNXBHTUpNMU9jTEJVVTZ6TGp3ZUstZ05nUTFjNGZKQWg2YU15Ty1aR1BoX2FrN09Cb3ZlYXBXMWg4cHk3TE9hczNYSkpLYTU5SW1TR0lQWFN4OWxPc2J1MGFWbE1ZWTBFZ05L?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Reliance Industries Share Price - Live NSE: RELIANCE Stock Price & Chart",
+        "source": "Upstox",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB6bHBYSldaWTEwM0pneWlBUVNlVjM0Njl2NFVCNGR3NTlneGlzM3VRa3Zha1RQWXJDRkxjUjR6V0hPTGsyN2FKTmFtak50X0pjUjNtQmhvMmRCTHJnNXdhYzI4c0lKU3hlVnB4cWRNbw?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Reliance Industries notifies KFin RTA office shift effective December 1",
+        "source": "scanx.trade",
+        "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNVzNFVUxpYm1fUlBZWF9vRDBSZWdrR3hjNFdSM2xPSkhzQjlkWVJGM3drWmhJWXpqZjUyNjI2WFVvYUpLTVJGMFgzUFRyUkNpanprZlJua2JkQm81XzdfbmpEcmp1aWJJTmpHdzNpZlJVbDdhV0xWVzRIS3ZEUjNfa2s3WU1CZ3ZiTXNQSElJekQ5cFFrMXFwc3padXhxTXBTV20wamF1LUt0dElHOWJxQXNYdTFxNlctVnRfZ19nY3NodnRm?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Weekly Review: Reliance Industries, HDFC Bank and TCS Record Significant Market Cap Gains Despite Market Decline",
+        "source": "Hindusthan Samachar English",
+        "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQWW9pYlpvbGhpekprZTJMOEViUHk0TmhvSHJxM0txcTdUMk9BRWxPdkVmM2l0ZGttTEs5S0JvdmYyN1VzZEpRaUdPZnBZcWxVTWs3UGt5MDRMdFVNS3o1OHVsN1pTSWNtS2lkb3VaamxVQ3Y1X211UzVVV1RoVVpNTGRkbnZLU1poNE1ZTF9zWQ?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Reliance Shares Rally 17% in 11 Sessions: What’s Behind the Rs 2.74 Lakh Crore Gain?",
+        "source": "NiftyTrader",
+        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNM2tJOFFoVkNtQlRjWm1SSEI0dlJYYWRIZkNqVWNaQ1REaTFVeVdESU1GTVBxV190YkhGdGdhS0RvUGhDS2xpNXlZd3JHcnRWZzI4cHphZndyLUtQTVpKbFo4MWNlTy1nc1IwVm9HVXpfbnR4N0tockU1SFJZb3d4NQ?oc=5",
+        "score": 3
+      }
+    ],
+    "outcome": null,
+    "next_change": null
+  },
+  {
+    "key": "2026-12-02|HDFCBANK|div",
+    "date": "2026-12-02",
+    "instrument": "HDFCBANK",
+    "score": 4.3,
+    "price_change": -0.71,
+    "sentiment_up": true,
+    "headlines": [
+      {
+        "title": "Who is HDFC Bank’s new CFO? Vaidyanathan retires as shares slip 0.96%",
+        "source": "BusinessLine",
+        "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTnJvSlZnNTh2M2JNY01KdVdObnpldzY3UXl4Qm42bW9YVGJ5RS0yYUpDdUk0MHRKcXI1cDg2Z1dhS0JMVWhabktwblYxc2VTOGdQUlVhemtOSUZpblBhcUtTYVE5M0hPdWhsOVYwNC16RXM5REVERjJnYUdfNUc4ckpDbU5tQ3F0SENQOXh3VGpfdjdzcHpWQ0oxYkZZbWxLNXdWeFNNSjRWVmpKdm04YVpQcUtKZ0pydFBOWXpmUTJkSkgxYm5pSGNMYl9VZmZLdzBRZHI4NNIB3gFBVV95cUxPLUtpMjVoRVBUMUFHWjM2dWNraE1fZDcwZFU5RXlweVpEcWlBaVhmSGpZVnFYQkVBUW5HU0t5TVp1bjdrbzdjTzZfamtpSmg1aTk4V1V0OHdMZWY4RkYwRDFUNTZFMnBUckxQbkhpcGFqSVEtUE9hZVdiVzV1WHJHVGdfdE5hUXNEZEpWN2I5T0lZV0ExOWdtRWNrR2RKNE55QmNMcmJESzF1aVY0aWJhUlFYTUE3dDlMb21mc0tLMXhKVjc3SE5OOUpHSXprQ1ZKTEtVZkRtUTYxQmZhRXc?oc=5",
+        "score": -1
+      },
+      {
+        "title": "HDFC Bank Share Rise 2% Ahead of RBI Monetary Policy Decision",
+        "source": "Equitypandit",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPRmh6cGRveEE5NjAyVjI0bGktT3hLLVRPV1hVcDVlT3dHNWphMUNDZTdUaTJMdzhzbUk4NlYwdUNSanpqVVFFQ0dNRHpBaTAxUXR4R2REOGR1YURfcDRvVHN5NDlnX2NxMzFOTEx3bXJ0RE5MaDdlTHFDM3pkelA4cTN6amlOTVlEcmZsNDVTXzlISzVz?oc=5",
+        "score": 1
+      },
+      {
+        "title": "HDFC Bank shares climbs 1.1% as Bank Nifty rebounds ahead of RBI policy",
+        "source": "TradingView",
+        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQLUt0bkh6LXhaM0RZVEZfQmlDcHBjQll5MlhMb1A2Y1ZTOXNERnZ6di1vZlEzSUZSanctcC1oNXNPR2hHN0VtZ0NQcHN0cGxueTdYVVk3TEFSRFFnYVhTNUZRSF9zQms3TFUtTVFLdkZoRFZBb1VUT19yd1owak82b2g2dEFaWDhQTG1RWmVGdHk2SXhOUkZtWmdmekV4Tm1VdW1BYTJVOGNIMEtSN3B4dG12cDlDUWpBb1o1cmpuUXpmX2x4ZlE?oc=5",
+        "score": 2
+      },
+      {
+        "title": "HDFC Bank Share Price Rallies Nearly 25% in November, Reclaims India's Second-Largest Market Cap Spot",
+        "source": "Kotak Neo",
+        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOOVU2UHZZUXdOVjRVSlZEc2psdzhQX1RtZzd0QmtHSHJJMnZKUWRDU0ctYl82aDZZUVczdlVmSmlKNC05S21qTVlGa2tmd0UxRzRBSWpQaC1UakZMSUhjR2FEWFA1ZUtVc1ZUczcyS1o3Y0ZYV0pRbXhUSGJUZkx6bnpTSUxLWnktT0lTdWFQRVRwZ2c1alNfOW1VSUlNV0RJUWlVdDQxb0daRl9vX3RlMkZQN2c0Ym4zTHQ3cm1OVE9CbTJYZmNwaTBnODc?oc=5",
+        "score": 2
+      },
+      {
+        "title": "HDFC Bank shares tread water as rally loses steam",
+        "source": "TradingView",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWW5kX29uOFh1S3BnUF9TM0Rkb0Y0aXRyVUExb1ZVSnlhNXhEWHZUX1ZyVEZ5Qkl2bWItV1pvZDBqcU5QbU1rVVN2YWllT3JxSTlhT2JvMTd5QTBIY0VEX1F5aWFmcGV6cTFCdE5XOFpjMENFdjgxbzhlSFROU3hzb2FOMTdBWG5XTm1sS19kbV95RExpZ0loenhLMnNZTF8tLXY2REhTSWdBUQ?oc=5",
+        "score": 2
+      }
+    ],
+    "outcome": null,
+    "next_change": null
+  },
+  {
+    "key": "2026-12-02|SBIN|div",
+    "date": "2026-12-02",
+    "instrument": "SBIN",
+    "score": 3.2,
+    "price_change": -2.47,
+    "sentiment_up": true,
+    "headlines": [
+      {
+        "title": "SBIN Outlook for the Week (November 30, 2026 – December 04, 2026)",
+        "source": "Equitypandit",
+        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5RQjVNcXM1Mmp0d0NaT1NMUWh5S1ByaDdEeGlQQkd5TzgwbkpwNTUyOVRZRnVaVHBhSkZYU1VDQmhZLUJ4TkZJNU1SbUFRSTgyUHFQMjBSbzJlUEtvTGptM29QNEdMZw?oc=5",
+        "score": 0
+      },
+      {
+        "title": "State Bank Of India Share Price: Price Fall and Valuation",
+        "source": "Univest",
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPU1ZPTFpBRGIzOE5PSXlmOGVUczZCRnZvWVF0Ul8tS0tCaVJZVUNHQlBrYXRJcmRYYVd3Y0tCZDZCcHZYN3h2SXhrMmFqY0I1NWt4VS1uT2tmOVhkNTlNeE9vcVk5ZXh4b2Etb2xuUXVhRFpPa2pjanZ5TjFSY1VQUmJ3?oc=5",
+        "score": -1
+      },
+      {
+        "title": "SBI trades firm in down market, stock up 16% in Nov; brokerages stay upbeat",
+        "source": "Business Standard",
+        "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOQzFGNFRCYlY3SU5HNWpVZktMMFZMM2pPdW1tWUwxSWFvdnZQa2puNzZUaWZYOTNIc3Z6SDE4TVFzVC15T18zV0NvT1pfeFI4ZGZ5ekJweEEtMzNyZ3MzYWx2STJ5RFFHZC1YWkJEMFhENmxRZ2ZISWJub3NTNzM3T0IwZ3JrVndvbExZSE9XSXA1blNfLUpoS1dFeXNTdG9nOGZVT3hiLUtFV2RteUtpM2I3ZnlTanlKUDVvTjlsUEJCVFVEeDdhVXdqa0d6a1FUMk42VUh30gHbAUFVX3lxTE1nR3VNS1NKS0lSbUNpYzdDY1lrei10WlRleC1QbXVSNlZuSnF2RUdFellTaFhuUmNYU3loSVRJSFRwNnFwaGtJOGF5dzVpLW9hTVlOTmYwVU5nVUNMdlNNbXFTNmQzTjQ3bHpmS0VEbl9MeXBLRTJnWGs3Q3RQdkZiZmZmV2stZmFuVGlKYlZQZjJoUkdiSno4THJvZWZ3aVJSaDJDUlFTMFNSVkhOX2pIbGEtR19RamMycTRnSEhNLTBETTd4SElna3RNZ0VGeGdKamU2ak1tTFVQSQ?oc=5",
+        "score": 0
+      },
+      {
+        "title": "SBI Share Price: Stock Gains 1% as Management Retains 14–15% Loan Growth Guidance",
+        "source": "India Infoline",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQjN4aHVBS3FQVFUyOW9nWDV3djVpZVpYSzVlbWhfRk1BOHZUOUtMRmtoZ3pydFA1N0tRSzBTdTRwZHA2OTlCa0RNY1BWS1IwWkR6dUVwX2syR1pTT0xjVjZyMUNqdE9DcnJzeVVKNm00akxJdVh3QURRWGp4WTZSM2I5dXVxR1pWYWZWR0J4RVhWWllUelFlbDdENVhfZzVIY0lycmxMbXVuRnBOdGdLU0xrSEJ1SldfR00zb2gtVzY?oc=5",
+        "score": 1
+      },
+      {
+        "title": "SBI shares gain 1%, among top Nifty gainers, as brokerages bullish on loan growth, profitability outlook",
+        "source": "Moneycontrol.com",
+        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPRU94b3pxX0MwUm0zMFQ4c0FhMXhadTNERGhMZE9GVE8yazR6N1pyRS1icmFLeElIVU5ZemhZclVkSEpNUVNqdXJRNG1DSWt5YVhzNlZPSUQ1NTlEcjkxWS1rLWtTM2sweDV0dU5pTlR0WGNHSzh5cHhvWGFkd2M0UGRIY0JfVjJiZXFEdzhlZWFKcFlrcXl6NUZFRS1jVm9IMWFCSG9nVWdKMHNYd29SdjVGVk9KcXVuSjU4N3dBeXl4WHJ2YjBLWC1yUGw2dGJoR2pNS3lMQW7SAd4BQVVfeXFMTkJUYmFadmNrZG9mY09ma2ZWLXlRN3ZhaWNYSnFYMzVKcy1IVXBnM3RMMnU5MmpOel9MMk95R1E2dXAxeTVUcjNPQzF1am5IQWhwaEJFTTFpTkQtRUxpOUhVOTJMbUFaT2dUVFBRYy1MWjdUSEtSUTVMN1hxZ1RUODd1aXdBQS1penJ4eHRfUDUwcF9iY1NSRG9yRlY1ZVF5TmVWSzZIVXVVamRvVE1uTENKc1lwVjdMTF9XSFpqeF82OWZkTlZ3Y18za19jMlFVUVJtX3dhU18yM0NFNnVn?oc=5",
+        "score": 5
+      }
+    ],
+    "outcome": null,
+    "next_change": null
   }
 ]
