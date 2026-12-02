@@ -10,7 +10,7 @@ import urllib.request
 
 UTC = dt.timezone.utc
 COOLDOWN_MINUTES = 6 * 60
-AUTO_RETRY_COOLDOWN_MINUTES = 30
+AUTO_RETRY_COOLDOWN_MINUTES = 10
 TARGETS = {
     "daily_stock_buying_activity.json": {
         "workflow": "refresh-daily-stock-buying-activity.yml",
@@ -56,7 +56,7 @@ def choose_recovery_target(snapshot_checks: dict, run_history: dict,
         if any(item.get("status") in ACTIVE_STATUSES for item in history):
             continue
         # Human-triggered runs keep a longer safety cooldown. Scheduled/automatic
-        # attempts use a short retry window so a failed source refresh cannot
+        # attempts use a 10-minute retry window so a failed or skipped source refresh cannot
         # suppress recovery for six hours while the published snapshot stays stale.
         manual_attempts = [
             item for item in history
