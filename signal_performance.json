@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T05:01:00+05:30",
+  "updated_at": "2026-12-02T05:36:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -56670,6 +56670,46 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2026-12-02|DJI|BEARISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "DJI",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-02",
+      "signal_time_ist": "2026-12-02T05:38:14+05:30",
+      "entry_price": null,
+      "member_prices": {},
+      "source": "Google Finance direct DOW JONES quote · पिछला बंद भाव",
+      "details": {
+        "contrarian_score": 9.2
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2026-12-02|TATAMOTORS|BEARISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "TATAMOTORS",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-02",
+      "signal_time_ist": "2026-12-02T05:38:39+05:30",
+      "entry_price": null,
+      "member_prices": {},
+      "source": "NSE India direct quote API · पिछला बंद भाव",
+      "details": {
+        "contrarian_score": 6.1
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -56730,12 +56770,12 @@
       "sample_size": 1023
     },
     "NEXT-SESSION REVERSAL": {
-      "total": 38,
+      "total": 40,
       "correct": 8,
       "incorrect": 8,
       "flat": 0,
       "unverified": 14,
-      "pending": 8,
+      "pending": 10,
       "accuracy_pct": 50.0,
       "average_profit_pct": 1.1658,
       "average_loss_pct": 1.2693,
