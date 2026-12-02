@@ -12,11 +12,14 @@ def trends_slot_recovery_eligible(
     record: dict | None,
     grace_minutes: int = 45,
     retry_cooldown_minutes: int = 10,
+    last_recovery_dispatch_ist: dt.datetime | None = None,
 ) -> bool:
     """Allow a missing slot or a failed slot after cooldown; never repeat success.
 
     A missed slot is terminal because it is normally written only after the
-    grace window. Active PDMP scans are checked separately by the workflow.
+    grace window. Pending means the scheduled scan never completed the slot;
+    allow a bounded retry, with dispatch cooldown enforced from run history.
+    Active PDMP scans are checked separately by the workflow.
     """
     if not slot_id or not isinstance(now_ist, dt.datetime) or not isinstance(scheduled_ist, dt.datetime):
         return False
@@ -35,6 +38,18 @@ def trends_slot_recovery_eligible(
         return False
 
     status = str(record.get("status", "")).strip().lower()
+    if status == "pending":
+        if last_recovery_dispatch_ist is None:
+            return True
+        if not isinstance(last_recovery_dispatch_ist, dt.datetime):
+            return False
+        if last_recovery_dispatch_ist.tzinfo is None:
+            return False
+        last_dispatch = last_recovery_dispatch_ist.astimezone(now.tzinfo)
+        if last_dispatch.date() != now.date() or last_dispatch > now:
+            return False
+        return (now - last_dispatch).total_seconds() >= retry_cooldown_minutes * 60
+
     if status != "failed":
         return False
 
