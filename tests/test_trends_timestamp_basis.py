@@ -1,6 +1,7 @@
 import sys
 import types
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import pandas as pd
@@ -375,6 +376,24 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         )
         self.assertNotIn("ath", result["query_interest_mix_pct"])
 
+
+
+    def test_dashboard_shows_valid_12_hour_diagnostic_without_24_hour_fear_greed(self):
+        dashboard = (Path(__file__).resolve().parents[1] / "dashboard.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(
+            "const fearGreedDetails = (hasFearGreed || last12hNumbersValid)",
+            dashboard,
+        )
+        self.assertIn(
+            't.last_12h.diagnostic_only === true',
+            dashboard,
+        )
+        self.assertIn(
+            "यह 12-hour reading केवल सहायक जाँच है; Production Crowd Score में शामिल नहीं होती।",
+            dashboard,
+        )
 
 
 if __name__ == "__main__":
