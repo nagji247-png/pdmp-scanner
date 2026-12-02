@@ -5189,18 +5189,18 @@ def _asset_rising_diagnostics(rising, asset):
 ASSET_DIRECTIONAL_TRENDS_QUERIES = {
     # Search-interest diagnostics only. Query volume is not proof of trader positioning.
     # Index batches stay within Google's five-term request limit, including the anchor.
-    "NIFTY": {"seed": "nifty", "bull_terms": ["nifty rally", "nifty 50 rally"],
-              "bear_terms": ["nifty crash", "nifty 50 crash"],
-              "ath_terms": ["nifty all time high", "nifty 50 all time high"],
-              "neutral_terms": ["nifty sideways"]},
-    "SENSEX": {"seed": "sensex", "bull_terms": ["sensex rally", "bse sensex rally"],
-               "bear_terms": ["sensex crash", "bse sensex crash"],
-               "ath_terms": ["sensex all time high", "bse sensex all time high"],
-               "neutral_terms": ["sensex sideways"]},
-    "BANKNIFTY": {"seed": "bank nifty", "bull_terms": ["bank nifty rally", "banknifty rally"],
-                  "bear_terms": ["bank nifty crash", "banknifty crash"],
-                  "ath_terms": ["bank nifty all time high", "banknifty all time high"],
-                  "neutral_terms": ["bank nifty sideways"]},
+    "NIFTY": {"seed": "nifty", "bull_terms": ["nifty rally", "nifty 50 rally", "nifty gains", "nifty market rally"],
+              "bear_terms": ["nifty crash", "nifty 50 crash", "nifty selloff", "nifty falls"],
+              "ath_terms": ["nifty all time high", "nifty 50 all time high", "nifty record high", "nifty new high"],
+              "neutral_terms": ["nifty sideways", "nifty rangebound", "nifty market sideways"]},
+    "SENSEX": {"seed": "sensex", "bull_terms": ["sensex rally", "bse sensex rally", "sensex gains", "sensex market rally"],
+               "bear_terms": ["sensex crash", "bse sensex crash", "sensex selloff", "sensex falls"],
+               "ath_terms": ["sensex all time high", "bse sensex all time high", "sensex record high", "sensex new high"],
+               "neutral_terms": ["sensex sideways", "sensex rangebound", "sensex market sideways"]},
+    "BANKNIFTY": {"seed": "bank nifty", "bull_terms": ["bank nifty rally", "banknifty rally", "bank nifty gains", "banknifty gains"],
+                  "bear_terms": ["bank nifty crash", "banknifty crash", "bank nifty selloff", "banknifty falls"],
+                  "ath_terms": ["bank nifty all time high", "banknifty all time high", "bank nifty record high", "banknifty new high"],
+                  "neutral_terms": ["bank nifty sideways", "banknifty rangebound", "bank nifty market sideways"]},
     "GOLD": {"seed": "gold price", "bull": "gold price rise", "bear": "gold price fall", "neutral": "gold price stable"},
     "SILVER": {"seed": "silver price", "bull": "silver price rise", "bear": "silver price fall", "neutral": "silver price stable"},
     "CRUDEOIL": {"seed": "crude oil", "bull": "crude oil price rise", "bear": "crude oil price fall", "neutral": "crude oil price stable"},
@@ -5293,7 +5293,12 @@ def append_asset_phrase_history(previous_snapshot, fresh_snapshot, max_days=14, 
         for term, value in values.items()
         if isinstance(value, (int, float)) and math.isfinite(float(value)) and float(value) >= 0
     }}
-    # Keep one observation per phrase per calendar date; same-day refresh replaces it.
+    # Merge phrase observations across same-day rotations; latest value wins per phrase.
+    same_day = next((row for row in history if row.get("date") == observation_date), None)
+    if isinstance(same_day, dict) and isinstance(same_day.get("interest_pct"), dict):
+        merged_values = dict(same_day["interest_pct"])
+        merged_values.update(daily["interest_pct"])
+        daily["interest_pct"] = merged_values
     history = [row for row in history if row.get("date") != observation_date]
     history.append(daily)
     history.sort(key=lambda row: str(row.get("date", "")))
@@ -5335,6 +5340,15 @@ def append_asset_phrase_history(previous_snapshot, fresh_snapshot, max_days=14, 
     return fresh_snapshot
 
 
+def _rotate_trends_terms(terms, rotation_key, count=2):
+    """Select a deterministic cyclic phrase window without increasing request count."""
+    terms = [term for term in terms if term]
+    if not terms:
+        return []
+    start = int(rotation_key) % len(terms)
+    return [terms[(start + offset) % len(terms)] for offset in range(min(count, len(terms)))]
+
+
 def fetch_asset_directional_trends_diagnostics():
     """Fresh asset-scoped phrase batches; index diagnostics use two batches, scheduled slots only in production."""
     from google_trends_relay import build_trend_req
@@ -5350,15 +5364,22 @@ def fetch_asset_directional_trends_diagnostics():
         }
 
     assets = list(ASSET_DIRECTIONAL_TRENDS_QUERIES.items())
+    rotation_now = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+    rotation_key = rotation_now.date().toordinal()
     for position, (asset, spec) in enumerate(assets):
         try:
             # Space independent asset payloads to reduce burst pressure.
             if position:
                 time.sleep(2)
             if "bull_terms" in spec:
-                # Two small batches: max five terms each, with the same seed anchor.
-                first_terms = [spec["seed"]] + spec["bull_terms"] + spec["bear_terms"]
-                second_terms = [spec["seed"]] + spec["ath_terms"] + spec["neutral_terms"]
+                # Rotate two phrases per direction; each payload remains <= five terms incl. anchor.
+                active_spec = dict(spec)
+                active_spec["bull_terms"] = _rotate_trends_terms(spec["bull_terms"], rotation_key, 2)
+                active_spec["bear_terms"] = _rotate_trends_terms(spec["bear_terms"], rotation_key + 1, 2)
+                active_spec["ath_terms"] = _rotate_trends_terms(spec["ath_terms"], rotation_key + 2, 2)
+                active_spec["neutral_terms"] = _rotate_trends_terms(spec["neutral_terms"], rotation_key + 3, 1)
+                first_terms = [spec["seed"]] + active_spec["bull_terms"] + active_spec["bear_terms"]
+                second_terms = [spec["seed"]] + active_spec["ath_terms"] + active_spec["neutral_terms"]
                 py.build_payload(first_terms, timeframe="now 1-d", geo="IN")
                 first_frame = py.interest_over_time()
                 first_stamp = _trends_observation_time(first_frame, f"Google Trends {asset} batch 1")
@@ -5375,7 +5396,7 @@ def fetch_asset_directional_trends_diagnostics():
                 terms = [spec["seed"], spec["bull"], spec["bear"], spec["neutral"]]
                 py.build_payload(terms, timeframe="now 1-d", geo="IN")
                 frame = py.interest_over_time()
-            output[asset] = _summarize_asset_directional_trends(frame, asset, spec)
+            output[asset] = _summarize_asset_directional_trends(frame, asset, active_spec if "bull_terms" in spec else spec)
             diagnostic = output[asset]
             ratios = diagnostic.get("anchor_relative_interest_pct") or {}
             mix = diagnostic.get("query_interest_mix_pct") or {}
