@@ -110,6 +110,24 @@ def unavailable(old, reason, date=None):
     }
 
 
+def index_session_date(value):
+    try:
+        return value.date()
+    except Exception:
+        return dt.date.fromisoformat(str(value)[:10])
+
+
+def completed_session_rows(hist, expected_date):
+    """Exclude today's partial/future candle but retain the expected full session."""
+    eligible = [idx for idx in hist.index if index_session_date(idx) <= expected_date]
+    if not eligible:
+        return hist.iloc[0:0], None
+    latest_eligible = index_session_date(eligible[-1])
+    if latest_eligible != expected_date:
+        return hist.loc[eligible], latest_eligible
+    return hist.loc[eligible], latest_eligible
+
+
 def fetch_company(old, expected_date):
     name, symbol = old.get("name"), symbol_for(old)
     last_error = "ताज़ा दैनिक भाव उपलब्ध नहीं"
@@ -132,16 +150,13 @@ def fetch_company(old, expected_date):
     if hist is None or hist.empty:
         return unavailable(old, last_error)
 
-    last_index = hist.index[-1]
-    try:
-        latest_date = last_index.date()
-    except Exception:
-        latest_date = dt.date.fromisoformat(str(last_index)[:10])
-    if latest_date != expected_date:
+    hist, latest_date = completed_session_rows(hist, expected_date)
+    if latest_date != expected_date or hist.empty:
+        last_available = latest_date.isoformat() if latest_date else "कोई नहीं"
         return unavailable(
             old,
-            f"ताज़ा NSE सत्र {expected_date.isoformat()} की candle नहीं मिली; आख़िरी उपलब्ध तारीख {latest_date.isoformat()}",
-            latest_date.isoformat(),
+            f"ताज़ा NSE सत्र {expected_date.isoformat()} की candle नहीं मिली; उस तारीख तक आख़िरी उपलब्ध तारीख {last_available}",
+            last_available if latest_date else None,
         )
 
     closes = [number(x) for x in hist["Close"].tolist()]
