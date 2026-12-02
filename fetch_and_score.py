@@ -5680,7 +5680,7 @@ def fetch_trends():
     errors = []
     # Try the compact, seed-batched related-query path first. It uses one
     # Google Trends payload plus its related-query and timestamp endpoints,
-    # instead of immediately issuing the 40-phrase hourly batch (12 payloads).
+    # instead of immediately issuing the 40-phrase hourly batch (11 payloads).
     # Keep the 1-day phrase path as the next fallback so Crowd Mood and the
     # intraday Crowd Trap still require a genuine current-day observation.
     # Preserve the 7-day fallbacks only after both 1-day sources fail.
