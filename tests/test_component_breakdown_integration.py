@@ -272,8 +272,9 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
         }):
             result = fetch_asset_directional_trends_diagnostics()
 
-        self.assertEqual(len(FakeTrendReq.calls), 9)
+        self.assertEqual(len(FakeTrendReq.calls), 6)
         self.assertTrue(all(len(payload) <= 5 for payload in FakeTrendReq.calls))
+        self.assertEqual([len(payload) for payload in FakeTrendReq.calls], [5, 5, 5, 4, 4, 4])
         self.assertEqual(set(result), {"NIFTY", "SENSEX", "BANKNIFTY", "GOLD", "SILVER", "CRUDEOIL"})
         for asset, item in result.items():
             with self.subTest(asset=asset):
