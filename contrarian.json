@@ -3479,5 +3479,45 @@
       "outcome": "reversed"
     },
     "baseline_source": "Yahoo Finance"
+  },
+  {
+    "key": "2026-12-02|NIFTY",
+    "date": "2026-12-02",
+    "instrument": "NIFTY",
+    "score": -6.0,
+    "event_time_utc": "2026-12-02T06:00:57Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": 25617.9004,
+    "baseline_time": "2026-12-02T06:00:00Z",
+    "baseline_attempted": true,
+    "intraday_source": "Yahoo Finance",
+    "after_30m": {
+      "status": "pending"
+    },
+    "after_60m": {
+      "status": "pending"
+    },
+    "baseline_source": "Yahoo Finance"
+  },
+  {
+    "key": "2026-12-02|ADANIPORTS",
+    "date": "2026-12-02",
+    "instrument": "ADANIPORTS",
+    "score": 6.2,
+    "event_time_utc": "2026-12-02T06:01:05Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": 1904.2,
+    "baseline_time": "2026-12-02T06:00:00Z",
+    "baseline_attempted": true,
+    "intraday_source": "Yahoo Finance",
+    "after_30m": {
+      "status": "pending"
+    },
+    "after_60m": {
+      "status": "pending"
+    },
+    "baseline_source": "Yahoo Finance"
   }
 ]
