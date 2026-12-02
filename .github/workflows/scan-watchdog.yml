@@ -9,6 +9,10 @@ on:
     # 08:30–16:55 IST (03:00–11:25 UTC), every 5 minutes.
     - cron: "*/5 3-10 * * 1-5"
     - cron: "0,5,10,15,20,25 11 * * 1-5"
+    # Staggered independent GitHub schedule as a backup if the primary cron is delayed/dropped.
+    # Each backup tick is offset by 2 minutes; duplicate checks are harmless and serialized.
+    - cron: "2,7,12,17,22,27,32,37,42,47,52,57 3-10 * * 1-5"
+    - cron: "2,7,12,17,22,27 11 * * 1-5"
     # Off-hours heartbeat: 15-minute primary checks plus a 5-minute-staggered
     # backup. Split UTC hour ranges explicitly to avoid a wrapped hour-list.
     # Monday 00:03–05:33 IST begins Sunday 18:33 UTC.
