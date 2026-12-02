@@ -112,10 +112,18 @@ def run_recovery(repo: str, token: str, report: dict) -> dict:
     snapshots = report.get("snapshot_file_checks") or {}
     histories = {}
     for filename, target in TARGETS.items():
+        workflow_file = (
+            "scan.yml" if target["workflow"] == "repository_dispatch:trends-slot-recovery"
+            else target["workflow"]
+        )
         url = (f"https://api.github.com/repos/{repo}/actions/workflows/"
-               f"{target['workflow']}/runs?branch=main&per_page=20")
+               f"{workflow_file}/runs?branch=main&per_page=30")
         payload = github_request(url, token)
-        histories[filename] = payload.get("workflow_runs", [])
+        runs = payload.get("workflow_runs", [])
+        if filename == "google_trends":
+            # Only allowlisted repository_dispatch runs count toward Trends retry cooldown.
+            runs = [item for item in runs if item.get("event") == "repository_dispatch"]
+        histories[filename] = runs
 
     workflow, reason = choose_recovery_target(snapshots, histories)
     if not workflow:
