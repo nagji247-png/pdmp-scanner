@@ -126,6 +126,41 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         self.assertEqual(result["bear_sum_pct"], 0.01)
 
 
+    def test_directional_phrase_history_is_kept_when_related_queries_are_invalid(self):
+        observed_at = pd.Timestamp.now(tz="UTC").floor("s")
+        diagnostic = {
+            "available": True,
+            "diagnostic_only": True,
+            "source_data_time": observed_at.isoformat(),
+            "phrase_interest_pct": {"nifty rally": 12.5},
+        }
+        instruments = {"NIFTY": {}}
+        fresh_results = {
+            "NIFTY": {
+                "valid": False,
+                "reason": "related queries under-covered",
+                "directional_query_diagnostic": diagnostic,
+            }
+        }
+
+        fetch_and_score.attach_asset_search_snapshots(
+            instruments,
+            {},
+            observed_at.to_pydatetime(),
+            fresh_results=fresh_results,
+        )
+
+        saved = instruments["NIFTY"]["index_search_shadow"]
+        self.assertFalse(saved["valid"])
+        self.assertEqual(
+            saved["directional_query_diagnostic"]["phrase_history_days"], 1
+        )
+        self.assertEqual(
+            saved["directional_query_diagnostic"]["phrase_history"][0]["interest_pct"],
+            {"nifty rally": 12.5},
+        )
+
+
     def test_index_asset_summary_keeps_ath_separate_from_bull_bear_mix(self):
         observed_at = pd.Timestamp("2026-11-11T04:00:00Z")
         base = fetch_and_score.ASSET_DIRECTIONAL_TRENDS_QUERIES["NIFTY"]
