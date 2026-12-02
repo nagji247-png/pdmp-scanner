@@ -77,12 +77,12 @@ on:
     - cron: "30 6 * * 1-5"
     - cron: "30 8 * * 1-5"
     - cron: "45 9 * * 1-5"
-    # Google Trends के मौजूदा चार स्लॉट (IST): 09:15, 11:00, 13:00, 19:00।
+    # Google Trends के मौजूदा चार स्लॉट (IST): 09:20, 11:30, 13:30, 15:20।
   # Google Trends requests run only in the four scheduled slots.
-    - cron: "45 3 * * *"
-    - cron: "30 5 * * *"
-    - cron: "30 7 * * *"
-    - cron: "30 13 * * *"
+    - cron: "50 3 * * *"
+    - cron: "0 6 * * *"
+    - cron: "0 8 * * *"
+    - cron: "50 9 * * *"
     # Daily participant OI research/backtest after EOD archive refresh (20:45 IST).
     - cron: "15 15 * * *"
   workflow_dispatch:
@@ -149,8 +149,8 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
-          TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '45 3 * * *' || github.event.schedule == '30 5 * * *' || github.event.schedule == '30 7 * * *' || github.event.schedule == '30 13 * * *')) || (github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery' && contains(fromJSON('["0915","1100","1300","1900"]'), github.event.client_payload.trends_slot)) }}
-          TRENDS_SLOT: ${{ (github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery' && contains(fromJSON('["0915","1100","1300","1900"]'), github.event.client_payload.trends_slot) && github.event.client_payload.trends_slot) || (github.event.schedule == '45 3 * * *' && '0915') || (github.event.schedule == '30 5 * * *' && '1100') || (github.event.schedule == '30 7 * * *' && '1300') || (github.event.schedule == '30 13 * * *' && '1900') || '' }}
+          TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '50 3 * * *' || github.event.schedule == '0 6 * * *' || github.event.schedule == '0 8 * * *' || github.event.schedule == '50 9 * * *')) || (github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery' && contains(fromJSON('["0920","1130","1330","1520"]'), github.event.client_payload.trends_slot)) }}
+          TRENDS_SLOT: ${{ (github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery' && contains(fromJSON('["0920","1130","1330","1520"]'), github.event.client_payload.trends_slot) && github.event.client_payload.trends_slot) || (github.event.schedule == '50 3 * * *' && '0920') || (github.event.schedule == '0 6 * * *' && '1130') || (github.event.schedule == '0 8 * * *' && '1330') || (github.event.schedule == '50 9 * * *' && '1520') || '' }}
         run: |
           echo "PDMP_EVENT=$EVENT_NAME"
           echo "SCHEDULE_CRON=${SCHEDULE_CRON:-manual-or-dispatch}"
@@ -167,8 +167,8 @@ jobs:
           GOOGLE_TRENDS_PROXY_TOKEN: ${{ secrets.GOOGLE_TRENDS_PROXY_TOKEN }}
           # Manual dispatch, तय चार schedule स्लॉट और allowlisted Trends recovery पर ही Trends चलेगा।
           # सामान्य 30-मिनट schedule, scan-watchdog, PR और code push पर Trends कॉल नहीं होंगे।
-          TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '45 3 * * *' || github.event.schedule == '30 5 * * *' || github.event.schedule == '30 7 * * *' || github.event.schedule == '30 13 * * *')) || (github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery' && contains(fromJSON('["0915","1100","1300","1900"]'), github.event.client_payload.trends_slot)) }}
-          TRENDS_SLOT: ${{ (github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery' && contains(fromJSON('["0915","1100","1300","1900"]'), github.event.client_payload.trends_slot) && github.event.client_payload.trends_slot) || (github.event.schedule == '45 3 * * *' && '0915') || (github.event.schedule == '30 5 * * *' && '1100') || (github.event.schedule == '30 7 * * *' && '1300') || (github.event.schedule == '30 13 * * *' && '1900') || '' }}
+          TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '50 3 * * *' || github.event.schedule == '0 6 * * *' || github.event.schedule == '0 8 * * *' || github.event.schedule == '50 9 * * *')) || (github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery' && contains(fromJSON('["0920","1130","1330","1520"]'), github.event.client_payload.trends_slot)) }}
+          TRENDS_SLOT: ${{ (github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery' && contains(fromJSON('["0920","1130","1330","1520"]'), github.event.client_payload.trends_slot) && github.event.client_payload.trends_slot) || (github.event.schedule == '50 3 * * *' && '0920') || (github.event.schedule == '0 6 * * *' && '1130') || (github.event.schedule == '0 8 * * *' && '1330') || (github.event.schedule == '50 9 * * *' && '1520') || '' }}
         if: github.event_name != 'pull_request'
         run: python fetch_and_score.py
       - name: Refresh NIFTY 5-minute chart archive
