@@ -17,6 +17,11 @@ on:
     paths:
       - "watchdog_data_reader.py"
       - "tests/test_watchdog_data_reader.py"
+      - "watchdog_trends_recovery.py"
+      - "tests/test_watchdog_trends_recovery.py"
+      - "auto_validation_recovery.py"
+      - "tests/test_auto_validation_recovery.py"
+      - ".github/workflows/auto-validation-recovery.yml"
       - ".github/workflows/scan-watchdog.yml"
       - ".github/workflows/watchdog-validation.yml"
 
