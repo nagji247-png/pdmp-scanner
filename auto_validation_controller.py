@@ -259,6 +259,46 @@ def validate_external_watchdog_heartbeat(runs: list[dict], now: dt.datetime, in_
     }
 
 
+def build_score_component_progress(data: dict) -> dict:
+    """Separate source-data availability from the prospective validation gate."""
+    labels = {"eod_option_oi": "EOD Option OI", "atm_ce_pe": "ATM CE/PE",
+              "client_ce_pe": "CLIENT CE/PE", "client_futures": "CLIENT Futures",
+              "index_futures": "Index Futures", "stock_basket": "Stock Basket"}
+    instruments = data.get("instruments") if isinstance(data.get("instruments"), dict) else {}
+    indices = {}
+    for index in ("NIFTY", "BANKNIFTY", "SENSEX"):
+        breakdown = (instruments.get(index) or {}).get("component_breakdown") or {}
+        experimental = breakdown.get("experimental_combined_final") or {}
+        exploratory = experimental.get("exploratory_score") or {}
+        evidence = exploratory.get("component_evidence") or {}
+        withheld = exploratory.get("withheld_components") or {}
+        validation = breakdown.get("data_only_weight_validation") or {}
+        validation_rows = validation.get("components") or {}
+        rows = {}
+        for key, label in labels.items():
+            item = evidence.get(key) if isinstance(evidence.get(key), dict) else {}
+            score = item.get("score")
+            available = isinstance(score, (int, float)) and not isinstance(score, bool) and -10 <= score <= 10
+            gate = validation_rows.get(key) or {}
+            rows[key] = {
+                "label": label, "data_status": "AVAILABLE" if available else "MISSING_OR_INVALID",
+                "score": score if available else None, "source_date": item.get("source_date"),
+                "source": item.get("source"),
+                "validation_status": gate.get("status") or item.get("validation_status") or "NOT_REPORTED",
+                "sample_sessions": gate.get("sample_sessions", 0),
+                "minimum_sessions": validation.get("minimum_sessions", 60),
+                "reason": gate.get("reason") or withheld.get(key) or "उपयुक्त source score उपलब्ध नहीं; upstream evidence की जाँच आवश्यक।",
+            }
+        indices[index] = {
+            "available_count": sum(row["data_status"] == "AVAILABLE" for row in rows.values()),
+            "applicable_count": len(labels),
+            "validation_pending_count": sum(row["validation_status"] != "VALIDATED" for row in rows.values()),
+            "exploratory_score": exploratory.get("score"),
+            "exploratory_status": exploratory.get("validation_status") or exploratory.get("status"),
+            "components": rows,
+        }
+    return {"scope": "TEST ONLY · diagnostic progress; does not authorize score promotion", "indices": indices}
+
 def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, cloudflare: dict | None = None, watchdog_runs: list[dict] | None = None, snapshot_files: dict | None = None, external_watchdog_runs: list[dict] | None = None) -> dict:
     now = now or dt.datetime.now(UTC)
     latest = latest_runs_by_name(runs)
@@ -430,6 +470,7 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
         "checks": checks,
         "snapshot_file_checks": snapshot_checks,
         "google_trends": trends_check,
+        "score_component_progress": build_score_component_progress(data),
         "cloudflare": cloudflare,
         "blockers": blockers,
         "policy": "Read-only audit only. READY_FOR_REVIEW means freshness gates passed; it is not permission to update scores. This controller never fabricates data, changes component weights, or writes production scores.",
