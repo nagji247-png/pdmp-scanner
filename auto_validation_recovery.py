@@ -121,8 +121,13 @@ def run_recovery(repo: str, token: str, report: dict) -> dict:
         payload = github_request(url, token)
         runs = payload.get("workflow_runs", [])
         if filename == "google_trends":
-            # Only allowlisted repository_dispatch runs count toward Trends retry cooldown.
-            runs = [item for item in runs if item.get("event") == "repository_dispatch"]
+            # Only allowlisted dispatches count toward retry cooldown, but any active
+            # PDMP Scan run blocks a second concurrent Trends request.
+            runs = [
+                item for item in runs
+                if item.get("event") == "repository_dispatch"
+                or item.get("status") in ACTIVE_STATUSES
+            ]
         histories[filename] = runs
 
     workflow, reason = choose_recovery_target(snapshots, histories)
