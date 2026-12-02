@@ -396,5 +396,38 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         )
 
 
+    def test_12_hour_diagnostic_survives_result_json_and_dashboard_data_path(self):
+        import json
+
+        diagnostic = {
+            "available": True,
+            "diagnostic_only": True,
+            "basis": "last_12_hourly_observations",
+            "bull_points": 3.0,
+            "bear_points": 1.0,
+            "neutral_points": 2.0,
+            "directional_points": 4.0,
+            "sentiment": "BULLISH",
+        }
+        result = {"trends": {"ok": True, "last_12h": diagnostic}}
+        persisted = json.loads(json.dumps(result, allow_nan=False))
+        self.assertEqual(
+            persisted["trends"]["last_12h"]["basis"],
+            "last_12_hourly_observations",
+        )
+        self.assertEqual(
+            persisted["trends"]["last_12h"]["bull_points"],
+            3.0,
+        )
+
+        root = Path(__file__).resolve().parents[1]
+        backend = (root / "fetch_and_score.py").read_text(encoding="utf-8")
+        dashboard = (root / "dashboard.html").read_text(encoding="utf-8")
+        self.assertIn('result["trends"] = trends', backend)
+        self.assertIn('json.dump(result, f, ensure_ascii=False, indent=2, allow_nan=False)', backend)
+        self.assertIn("renderTrends(data.trends)", dashboard)
+        self.assertIn("const last12h = t.last_12h", dashboard)
+
+
 if __name__ == "__main__":
     unittest.main()
