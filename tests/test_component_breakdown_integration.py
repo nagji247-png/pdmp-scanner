@@ -64,7 +64,7 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
         self.assertEqual(fetch_and_score.three_way_crowd_mood(60, 20, 20)[0], "BULLISH")
         self.assertEqual(fetch_and_score.three_way_crowd_mood(20, 20, 60)[0], "NEUTRAL")
 
-    def test_market_check_searches_are_neutral_for_the_matching_asset(self):
+    def test_market_lookup_searches_are_informational_for_the_matching_asset(self):
         cases = [
             ("nifty today", "NIFTY"),
             ("nifty live price", "NIFTY"),
@@ -75,7 +75,7 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
         ]
         for term, asset in cases:
             with self.subTest(term=term, asset=asset):
-                self.assertEqual(fetch_and_score._asset_search_direction(term, asset), "neutral")
+                self.assertEqual(fetch_and_score._asset_search_direction(term, asset), "informational")
 
     def test_bare_price_only_searches_remain_unclassified(self):
         self.assertIsNone(fetch_and_score._asset_search_direction("gold price", "GOLD"))
