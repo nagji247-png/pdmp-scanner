@@ -2719,11 +2719,27 @@ function renderTrends(t) {
   const daySummary = todayBull == null ? "" : `
     <div class="sub" style="margin-top:12px">आज (${esc(t.today_date_ist || "IST")}) की दिशा: <b>बुलिश ${Number(todayBull).toFixed(1)}% · बियरिश ${(100 - Number(todayBull)).toFixed(1)}%</b> — ${esc(t.today_label || "")}</div>
     <div class="sub" style="margin-top:6px">कल (${esc(t.yesterday_date_ist || "IST")}) की दिशा: <b>${yesterdayBull == null ? "डेटा उपलब्ध नहीं" : "बुलिश " + yesterdayBull + "% · बियरिश " + (100 - yesterdayBull).toFixed(1) + "%"}</b> — ${esc(t.yesterday_label || "")}</div>`;
+  const last12h = t.last_12h && t.last_12h.available === true
+    && t.last_12h.diagnostic_only === true
+    && t.last_12h.basis === "last_12_hourly_observations"
+    ? t.last_12h : null;
+  const last12hNumbersValid = last12h
+    && ["bull_points", "bear_points", "neutral_points", "directional_points"]
+      .every(key => Number.isFinite(Number(last12h[key])));
+  const last12hBlock = last12hNumbersValid ? `
+    <div class="sub" style="margin-top:10px;padding-top:9px;border-top:1px solid #2a3b58">
+      <b>अंतिम 12 घंटे · केवल Diagnostic</b>
+      <div style="margin-top:5px">Bullish ${Number(last12h.bull_points).toFixed(2)} · Bearish ${Number(last12h.bear_points).toFixed(2)} · Neutral ${Number(last12h.neutral_points).toFixed(2)} बिंदु</div>
+      <div style="margin-top:4px">मूड: <b>${esc(last12h.sentiment || "NO DATA")}</b>${last12h.crowd_bull_pct == null ? "" : " · दिशात्मक Bullish " + Number(last12h.crowd_bull_pct).toFixed(1) + "%"}</div>
+      <div style="margin-top:4px">यह 12-hour reading केवल सहायक जाँच है; Production Crowd Score में शामिल नहीं होती।</div>
+    </div>` : "";
+
   const fearGreedDetails = hasFearGreed ? `
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
       <div class="sub" style="margin-top:8px">स्रोत: Google Trends · आज की सापेक्ष खोज-रुचि · स्रोत समय: ${t.as_of ? esc(istTime(t.as_of))+" IST" : "उपलब्ध नहीं"}</div>
       ${daySummary}
+      ${last12hBlock}
     </details>` : "";
 
   const averageLabel = t.average_label || "";
