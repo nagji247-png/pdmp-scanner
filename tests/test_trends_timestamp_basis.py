@@ -404,6 +404,15 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         self.assertIn('Number.isFinite(Number(last12h[key]))', dashboard)
 
 
+    def test_dashboard_hides_invalid_optional_12_hour_bullish_percentage(self):
+        dashboard = (Path(__file__).resolve().parents[1] / "dashboard.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("Number.isFinite(Number(last12h.crowd_bull_pct))", dashboard)
+        self.assertIn("last12hBullPct.toFixed(1)", dashboard)
+        self.assertIn("last12hBullPct == null ? \"\" :", dashboard)
+
+
     def test_12_hour_diagnostic_survives_result_json_and_dashboard_data_path(self):
         import json
 
