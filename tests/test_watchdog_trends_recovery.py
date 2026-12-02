@@ -20,6 +20,13 @@ class TrendsWatchdogRecoveryTests(unittest.TestCase):
     def test_missing_slot_is_recovered_inside_grace(self):
         self.assertTrue(self.eligible(None))
 
+    def test_missing_slot_respects_recent_dispatch_cooldown(self):
+        recent = self.NOW - dt.timedelta(minutes=5)
+        self.assertFalse(trends_slot_recovery_eligible(
+            slot_id="0915", now_ist=self.NOW, scheduled_ist=self.SCHEDULED,
+            record=None, last_recovery_dispatch_ist=recent,
+        ))
+
     def test_failed_slot_retries_after_ten_minute_cooldown(self):
         record = {"status": "failed", "checked_at": "2026-12-02T03:48:00Z"}
         self.assertTrue(self.eligible(record))
