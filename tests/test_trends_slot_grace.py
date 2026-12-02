@@ -13,11 +13,11 @@ class TrendsSlotGraceTests(unittest.TestCase):
         self.assertTrue(trends_slot_is_on_time("0915", now, self.LABELS))
 
     def test_slot_within_45_minute_grace_is_accepted(self):
-        now = dt.datetime(2026, 11, 30, 10, 0, tzinfo=self.IST)
+        now = dt.datetime(2026, 11, 30, 10, 45, tzinfo=self.IST)
         self.assertTrue(trends_slot_is_on_time("0915", now, self.LABELS))
 
     def test_slot_after_45_minute_grace_is_missed(self):
-        now = dt.datetime(2026, 11, 30, 10, 0, 1, tzinfo=self.IST)
+        now = dt.datetime(2026, 11, 30, 10, 45, 1, tzinfo=self.IST)
         self.assertFalse(trends_slot_is_on_time("0915", now, self.LABELS))
 
     def test_delayed_evening_slot_is_missed(self):
@@ -37,7 +37,7 @@ class TrendsSlotGraceTests(unittest.TestCase):
                 self.assertEqual(result["slots"][slot_id]["status"], "missed")
                 self.assertEqual(result["slots"][slot_id]["time"], label)
                 self.assertTrue(result["slots"][slot_id].get("checked_at"))
-                self.assertIn("45 मिनट", result["slots"][slot_id]["error"])
+                self.assertIn("90 मिनट", result["slots"][slot_id]["error"])
 
     def test_expired_slot_becomes_missed_even_if_record_was_pending(self):
         now = dt.datetime(2026, 11, 30, 10, 1, tzinfo=self.IST)
@@ -71,7 +71,7 @@ class TrendsSlotGraceTests(unittest.TestCase):
 
     def test_missed_slot_is_preserved_in_compact_archive(self):
         checked_at = "2026-11-30T10:02:00+05:30"
-        reason = "निर्धारित समय के 45 मिनट बाद रन शुरू हुआ; यह स्लॉट दैनिक औसत में शामिल नहीं होगा"
+        reason = "निर्धारित समय के 90 मिनट बाद रन शुरू हुआ; यह स्लॉट दैनिक औसत में शामिल नहीं होगा"
         result = compact_trends_slot_evidence({
             "daily_slots": {
                 "date": "2026-11-30",

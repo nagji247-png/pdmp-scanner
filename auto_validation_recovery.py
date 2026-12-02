@@ -10,7 +10,7 @@ import urllib.request
 
 UTC = dt.timezone.utc
 COOLDOWN_MINUTES = 6 * 60
-AUTO_RETRY_COOLDOWN_MINUTES = 30
+AUTO_RETRY_COOLDOWN_MINUTES = 10
 TARGETS = {
     "daily_stock_buying_activity.json": {
         "workflow": "refresh-daily-stock-buying-activity.yml",
@@ -56,7 +56,7 @@ def choose_recovery_target(snapshot_checks: dict, run_history: dict,
         if any(item.get("status") in ACTIVE_STATUSES for item in history):
             continue
         # Human-triggered runs keep a longer safety cooldown. Scheduled/automatic
-        # attempts use a short retry window so a failed source refresh cannot
+        # attempts use a 10-minute retry window so a failed or skipped source refresh cannot
         # suppress recovery for six hours while the published snapshot stays stale.
         manual_attempts = [
             item for item in history
@@ -142,10 +142,10 @@ def run_recovery(repo: str, token: str, report: dict) -> dict:
         for slot_id, slot_time in slots:
             expected = dt.datetime.combine(now_ist.date(), slot_time, tzinfo=now_ist.tzinfo)
             delay = (now_ist - expected).total_seconds() / 60
-            if 0 <= delay <= 45:
+            if 0 <= delay <= 90:
                 eligible.append((delay, slot_id))
         if not eligible:
-            return {"status": "SKIPPED", "reason": "no Google Trends slot is inside its 45-minute recovery window"}
+            return {"status": "SKIPPED", "reason": "no Google Trends slot is inside its 90-minute recovery window"}
         slot_id = min(eligible)[1]
         endpoint = f"https://api.github.com/repos/{repo}/dispatches"
         github_request(endpoint, token, method="POST", body={
