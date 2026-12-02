@@ -184,8 +184,8 @@ HISTORY_FILE = "history.csv"
 MARKET_SIGNAL_HISTORY_FILE = "market_signal_history.json"
 
 
-def trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=45):
-    """Return True only while a scheduled Trends slot is within its IST grace window."""
+def trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=90):
+    """Return True only while a scheduled Trends slot is within its IST recovery window."""
     if slot_id not in slot_labels or not isinstance(now_utc, dt.datetime):
         return False
     ist_tz = dt.timezone(dt.timedelta(hours=5, minutes=30))
@@ -200,7 +200,7 @@ def trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=45):
     return 0 <= delay_minutes <= grace_minutes
 
 
-def expire_pending_trends_slots(slot_state, now_utc, slot_labels, grace_minutes=45):
+def expire_pending_trends_slots(slot_state, now_utc, slot_labels, grace_minutes=90):
     """Mark absent/pending daily slots missed after their IST grace window."""
     if not isinstance(slot_state, dict) or not isinstance(now_utc, dt.datetime):
         return slot_state
@@ -229,7 +229,7 @@ def expire_pending_trends_slots(slot_state, now_utc, slot_labels, grace_minutes=
             "time": label,
             "status": "missed",
             "checked_at": run_time.astimezone(dt.timezone.utc).isoformat(),
-            "error": "निर्धारित समय के 45 मिनट बाद तक स्लॉट रन दर्ज नहीं हुआ; यह स्लॉट दैनिक औसत में शामिल नहीं होगा",
+            "error": "निर्धारित समय के 90 मिनट बाद तक स्लॉट रन दर्ज नहीं हुआ; यह स्लॉट दैनिक औसत में शामिल नहीं होगा",
         }
     return slot_state
 
@@ -6645,10 +6645,10 @@ def main():
                 continue
 
     # सामान्य scan भी expired slots को बंद करे; Trends schedule event न आने पर pending न अटके।
-    slot_state = expire_pending_trends_slots(slot_state, now_utc, slot_labels, grace_minutes=45)
+    slot_state = expire_pending_trends_slots(slot_state, now_utc, slot_labels, grace_minutes=90)
 
     if trends_scan and slot_id in slot_labels:
-        _slot_in_grace = trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=45)
+        _slot_in_grace = trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=90)
         _slot_has_valid_data = (
             trends.get("ok") and trends.get("source_data_time") and all(
                 isinstance(trends.get(k), (int, float))
