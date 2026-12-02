@@ -163,7 +163,7 @@ def run_recovery(repo: str, token: str, report: dict) -> dict:
             # PDMP Scan run blocks a second concurrent Trends request.
             runs = [
                 item for item in runs
-                if item.get("event") == "repository_dispatch"
+                if item.get("event") in {"repository_dispatch", "workflow_dispatch"}
                 or item.get("status") in ACTIVE_STATUSES
             ]
         histories[filename] = runs
@@ -177,15 +177,28 @@ def run_recovery(repo: str, token: str, report: dict) -> dict:
         slot_id = choose_trends_recovery_slot(
             trends_report.get("daily_slots"), dt.datetime.now(UTC)
         )
-        if not slot_id:
-            return {"status": "SKIPPED", "reason": "no elapsed same-day Google Trends slot needs a fresh reading"}
-        endpoint = f"https://api.github.com/repos/{repo}/dispatches"
-        github_request(endpoint, token, method="POST", body={
-            "event_type": "trends-slot-recovery",
-            "client_payload": {"trends_slot": slot_id},
-        })
-        target_filename = f"google_trends:{slot_id}"
-        workflow = "scan.yml (repository_dispatch)"
+        if slot_id:
+            endpoint = f"https://api.github.com/repos/{repo}/dispatches"
+            github_request(endpoint, token, method="POST", body={
+                "event_type": "trends-slot-recovery",
+                "client_payload": {"trends_slot": slot_id},
+            })
+            target_filename = f"google_trends:{slot_id}"
+            workflow = "scan.yml (repository_dispatch)"
+        else:
+            # After midnight, yesterday's missed slot IDs must not be replayed
+            # as today's slots. Use a plain manual scan to refresh the current
+            # timestamped Trends reading; this does not complete any daily slot.
+            daily_slots = trends_report.get("daily_slots")
+            ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+            today = dt.datetime.now(UTC).astimezone(ist).date().isoformat()
+            ledger_date = daily_slots.get("date") if isinstance(daily_slots, dict) else None
+            if ledger_date == today:
+                return {"status": "SKIPPED", "reason": "no elapsed same-day Google Trends slot needs a fresh reading"}
+            endpoint = f"https://api.github.com/repos/{repo}/actions/workflows/scan.yml/dispatches"
+            github_request(endpoint, token, method="POST", body={"ref": "main"})
+            target_filename = "google_trends:latest-refresh"
+            workflow = "scan.yml (workflow_dispatch)"
     else:
         endpoint = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow}/dispatches"
         github_request(endpoint, token, method="POST", body={"ref": "main"})
