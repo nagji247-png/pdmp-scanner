@@ -377,10 +377,6 @@ def build_report(data: dict, runs: list[dict], now: dt.datetime | None = None, c
     if not data_fresh:
         blockers.append("data.json freshness")
     trends_check = validate_google_trends(data, now)
-    # Pass the published same-day slot ledger to guarded recovery. Without this
-    # evidence, the recovery selector cannot distinguish missed, stale, and fresh slots.
-    trends_payload = data.get("trends") if isinstance(data.get("trends"), dict) else {}
-    trends_check["daily_slots"] = trends_payload.get("daily_slots")
     if trends_check["status"] != "FRESH":
         blockers.append("Google Trends source data")
 
