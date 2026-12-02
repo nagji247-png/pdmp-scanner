@@ -77,5 +77,12 @@ class RecoveryTargetTests(unittest.TestCase):
         self.assertEqual(workflow, "refresh-daily-stock-buying-activity.yml")
         self.assertEqual(filename, "daily_stock_buying_activity.json")
 
+
+    def test_google_trends_is_a_recoverable_source(self):
+        checks = {"google_trends": {"status": "INCOMPLETE"}}
+        workflow, filename = choose_recovery_target(checks, {}, NOW)
+        self.assertEqual(workflow, "repository_dispatch:trends-slot-recovery")
+        self.assertEqual(filename, "google_trends")
+
 if __name__ == "__main__":
     unittest.main()
