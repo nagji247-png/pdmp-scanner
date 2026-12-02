@@ -169,7 +169,8 @@ jobs:
               ]
               last_trends_dispatch = None
               for run in run_history:
-                  if run.get("event") != "repository_dispatch":
+                  if (run.get("event") != "repository_dispatch"
+                          or run.get("display_title") != "trends-slot-recovery"):
                       continue
                   created = run.get("created_at")
                   if not created:
