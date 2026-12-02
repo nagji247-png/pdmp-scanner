@@ -10,13 +10,14 @@ NOW = dt.datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
 class RecoveryTargetTests(unittest.TestCase):
     def test_only_one_stale_snapshot_is_selected_per_cycle(self):
         checks = {
+            "daily_stock_buying_activity.json": {"status": "INCOMPLETE"},
             "sector-analysis.json": {"status": "INCOMPLETE"},
             "index_constituent_rosters.json": {"status": "STALE"},
             "mcx_bhavcopy_archive.json": {"status": "STALE"},
         }
         workflow, filename = choose_recovery_target(checks, {}, NOW)
-        self.assertEqual(workflow, "sector-analysis.yml")
-        self.assertEqual(filename, "sector-analysis.json")
+        self.assertEqual(workflow, "refresh-daily-stock-buying-activity.yml")
+        self.assertEqual(filename, "daily_stock_buying_activity.json")
 
     def test_active_workflow_is_never_dispatched_again(self):
         checks = {"sector-analysis.json": {"status": "INCOMPLETE"}}
@@ -51,6 +52,20 @@ class RecoveryTargetTests(unittest.TestCase):
         workflow, _ = choose_recovery_target(checks, {}, NOW)
         self.assertIsNone(workflow)
 
+    def test_recent_scheduled_attempt_also_obeys_cooldown(self):
+        checks = {"daily_stock_buying_activity.json": {"status": "STALE"}}
+        history = {"daily_stock_buying_activity.json": [{
+            "status": "completed", "event": "schedule",
+            "created_at": (NOW - dt.timedelta(minutes=COOLDOWN_MINUTES - 1)).isoformat(),
+        }]}
+        workflow, _ = choose_recovery_target(checks, history, NOW)
+        self.assertIsNone(workflow)
+
+    def test_daily_stock_activity_target_is_recoverable(self):
+        checks = {"daily_stock_buying_activity.json": {"status": "INCOMPLETE"}}
+        workflow, filename = choose_recovery_target(checks, {}, NOW)
+        self.assertEqual(workflow, "refresh-daily-stock-buying-activity.yml")
+        self.assertEqual(filename, "daily_stock_buying_activity.json")
 
 if __name__ == "__main__":
     unittest.main()
