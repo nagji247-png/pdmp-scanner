@@ -135,6 +135,67 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         self.assertEqual(result["last_12h"]["bear_points"], 100.0)
         self.assertEqual(result["last_12h"]["crowd_bull_pct"], 66.7)
 
+    def test_12_hour_evidence_rejects_irregular_hourly_cadence(self):
+        observed_at = pd.Timestamp.now(tz="UTC").floor("h")
+        offsets = [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 10.5, 11.5]
+        irregular_index = pd.DatetimeIndex([
+            observed_at - pd.Timedelta(hours=(11.5 - offset))
+            for offset in offsets
+        ])
+
+        class FakeTrendReq:
+            def __init__(self, **kwargs):
+                pass
+
+            def build_payload(self, terms, **kwargs):
+                pass
+
+            def interest_over_time(self):
+                return pd.DataFrame(
+                    {"nifty": [100] * 12, "sensex": [100] * 12},
+                    index=irregular_index,
+                )
+
+        request_module = types.ModuleType("pytrends.request")
+        request_module.TrendReq = FakeTrendReq
+        package_module = types.ModuleType("pytrends")
+        package_module.request = request_module
+
+        ratio_windows = []
+        def fake_trends_request(_py, terms, timeframe="now 7-d"):
+            return pd.DataFrame(
+                {fetch_and_score.ANCHOR: [100] * 12, **{term: [20] * 12 for term in terms}},
+                index=irregular_index,
+            )
+
+        def fake_ratio(_df, _term, recent_points=24):
+            ratio_windows.append(recent_points)
+            return (1.0, 1.0)
+
+        with patch.dict(sys.modules, {
+            "pytrends": package_module,
+            "pytrends.request": request_module,
+        }), patch(
+            "fetch_and_score._trends_observation_time",
+            return_value=observed_at.to_pydatetime(),
+        ), patch(
+            "fetch_and_score._trends_request",
+            side_effect=fake_trends_request,
+        ), patch(
+            "fetch_and_score._ratio",
+            side_effect=fake_ratio,
+        ), patch(
+            "fetch_and_score._period_ratio",
+            return_value=2.5,
+        ), patch.object(fetch_and_score, "BULL_TERMS", ["market rally"]), patch.object(
+            fetch_and_score, "BEAR_TERMS", ["market fall"]
+        ), patch.object(fetch_and_score, "NEUTRAL_TERMS", ["market today"]):
+            result = fetch_and_score._trends_once(timeframe="now 1-d", recent_points=24)
+
+        self.assertTrue(result["ok"])
+        self.assertIsNone(result["last_12h"])
+        self.assertNotIn(12, ratio_windows)
+
     def test_12_hour_evidence_is_unavailable_when_hourly_window_is_incomplete(self):
         observed_at = pd.Timestamp.now(tz="UTC").floor("s")
 
