@@ -16,10 +16,6 @@ TARGETS = {
         "workflow": "refresh-daily-stock-buying-activity.yml",
         "name": "Refresh Daily Stock Buying Activity after OI Archive",
     },
-    "google_trends": {
-        "workflow": "repository_dispatch:trends-slot-recovery",
-        "name": "PDMP Scan Google Trends slot recovery",
-    },
     "sector-analysis.json": {
         "workflow": "sector-analysis.yml",
         "name": "Refresh independent sector analysis",
@@ -31,6 +27,10 @@ TARGETS = {
     "mcx_bhavcopy_archive.json": {
         "workflow": "mcx-eod-archive.yml",
         "name": "MCX EOD Bhavcopy Archive",
+    },
+    "google_trends": {
+        "workflow": "repository_dispatch:trends-slot-recovery",
+        "name": "PDMP Scan Google Trends slot recovery",
     },
 }
 ACTIVE_STATUSES = {"queued", "in_progress", "waiting", "pending"}
