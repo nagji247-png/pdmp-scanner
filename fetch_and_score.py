@@ -4813,8 +4813,23 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
                 )
             for term in chunk:
                 recent_ratio, average_ratio = _ratio(df, term, recent_points=recent_points)
+                # Derive a separate 12-observation diagnostic from the same hourly
+                # payload. This adds no Google Trends request and never replaces
+                # the established 24-hour production score.
+                recent_12h_ratio = None
+                if timeframe == "now 1-d" and len(df.index) >= 12:
+                    window_12h = df.tail(12)
+                    span_hours = (
+                        window_12h.index[-1] - window_12h.index[0]
+                    ).total_seconds() / 3600
+                    if 9.0 <= span_hours <= 13.0:
+                        recent_12h_ratio, _ = _ratio(df, term, recent_points=12)
                 queries[term.lower()] = {
                     "term": term, "weight": round(max(0.0, recent_ratio) * 100, 2),
+                    "weight_12h": (
+                        round(max(0.0, recent_12h_ratio) * 100, 2)
+                        if recent_12h_ratio is not None else None
+                    ),
                     "avg_weight": round(max(0.0, average_ratio) * 100, 2),
                     "today_pct": _period_ratio(df, term, today_date_ist.isoformat()),
                     "yesterday_pct": _period_ratio(df, term, yesterday_date_ist.isoformat()),
@@ -4829,6 +4844,39 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     neutral_total = sum(x["weight"] for x in queries.values() if x["direction"] == "neutral")
     informational_items = [x for x in queries.values() if x["direction"] == "informational"]
     informational_total = sum(x["weight"] for x in informational_items)
+    # 12-hour evidence is diagnostic-only. Require a complete 12-observation
+    # hourly window for every requested phrase; do not fill missing values with zero.
+    last_12h = None
+    if timeframe == "now 1-d" and queries and all(
+        item.get("weight_12h") is not None for item in queries.values()
+    ):
+        bull_12h = sum(x["weight_12h"] for x in queries.values() if x["direction"] == "bull")
+        bear_12h = sum(x["weight_12h"] for x in queries.values() if x["direction"] == "bear")
+        neutral_12h = sum(x["weight_12h"] for x in queries.values() if x["direction"] == "neutral")
+        directional_12h = bull_12h + bear_12h
+        total_12h = bull_12h + bear_12h + neutral_12h
+        last_12h = {
+            "available": total_12h >= TQ_MIN_WEIGHT,
+            "diagnostic_only": True,
+            "basis": "last_12_hourly_observations",
+            "bull_points": round(bull_12h, 2),
+            "bear_points": round(bear_12h, 2),
+            "neutral_points": round(neutral_12h, 2),
+            "directional_points": round(directional_12h, 2),
+            "crowd_bull_pct": (
+                round(bull_12h / directional_12h * 100, 1)
+                if directional_12h >= 1.0 else None
+            ),
+            "sentiment": (
+                three_way_crowd_mood(
+                    round(bull_12h / total_12h * 100, 1),
+                    round(bear_12h / total_12h * 100, 1),
+                    round(neutral_12h / total_12h * 100, 1),
+                )[0]
+                if total_12h >= TQ_MIN_WEIGHT and directional_12h >= 1.0
+                else "NO DATA"
+            ),
+        }
     total = bull_total + bear_total + neutral_total
     if total < TQ_MIN_WEIGHT:
         raise ValueError("Google Trends के classified समूहों का वास्तविक कुल डेटा शून्य/अपर्याप्त है")
@@ -4890,6 +4938,7 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
             "retrieved_at": source_data_time if timestamp_basis == "retrieval_time" else None,
             "timestamp_basis": timestamp_basis,
         "yesterday_label": "कल का डेटा उपलब्ध नहीं",
+        "last_12h": last_12h,
         "queries_total": len(queries)
     }
 
