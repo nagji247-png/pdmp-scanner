@@ -103,6 +103,23 @@ class RecoveryTargetTests(unittest.TestCase):
         }}
         self.assertEqual(choose_trends_recovery_slot(daily, dt.datetime(2026, 12, 1, 17, 0, tzinfo=UTC)), "1300")
 
+    def test_late_recovery_retries_success_with_stale_source_timestamp(self):
+        now = dt.datetime(2026, 12, 1, 17, 0, tzinfo=UTC)
+        daily = {"date": "2026-12-01", "slots": {
+            "0915": {"status": "missed"},
+            "1100": {"status": "success", "source_data_time": (now - dt.timedelta(minutes=200)).isoformat()},
+            "1300": {"status": "success", "source_data_time": (now - dt.timedelta(minutes=20)).isoformat()},
+        }}
+        self.assertEqual(choose_trends_recovery_slot(daily, now), "1100")
+
+    def test_late_recovery_retries_success_without_valid_source_timestamp(self):
+        now = dt.datetime(2026, 12, 1, 17, 0, tzinfo=UTC)
+        daily = {"date": "2026-12-01", "slots": {
+            "0915": {"status": "missed"},
+            "1100": {"status": "success"},
+        }}
+        self.assertEqual(choose_trends_recovery_slot(daily, now), "1100")
+
     def test_late_recovery_does_not_dispatch_before_first_slot(self):
         early = dt.datetime(2026, 12, 1, 3, 0, tzinfo=UTC)
         daily = {"date": "2026-12-01", "slots": {}}
