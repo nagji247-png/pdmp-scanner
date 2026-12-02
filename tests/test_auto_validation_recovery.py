@@ -92,16 +92,16 @@ class RecoveryTargetTests(unittest.TestCase):
             "1300": {"status": "missed", "checked_at": "2026-12-01T07:45:00Z"},
             "1900": {"status": "missed", "checked_at": "2026-12-01T13:45:00Z"},
         }}
-        self.assertEqual(choose_trends_recovery_slot(daily, NOW), "1900")
+        self.assertEqual(choose_trends_recovery_slot(daily, dt.datetime(2026, 12, 1, 17, 0, tzinfo=UTC)), "1900")
 
     def test_late_recovery_skips_latest_success_and_uses_prior_missed_slot(self):
         daily = {"date": "2026-12-01", "slots": {
             "0915": {"status": "missed"},
             "1100": {"status": "missed"},
             "1300": {"status": "missed"},
-            "1900": {"status": "success", "source_data_time": (NOW - dt.timedelta(minutes=20)).isoformat()},
+            "1900": {"status": "success", "source_data_time": (dt.datetime(2026, 12, 1, 17, 0, tzinfo=UTC) - dt.timedelta(minutes=20)).isoformat()},
         }}
-        self.assertEqual(choose_trends_recovery_slot(daily, NOW), "1300")
+        self.assertEqual(choose_trends_recovery_slot(daily, dt.datetime(2026, 12, 1, 17, 0, tzinfo=UTC)), "1300")
 
     def test_late_recovery_does_not_dispatch_before_first_slot(self):
         early = dt.datetime(2026, 12, 1, 3, 0, tzinfo=UTC)
