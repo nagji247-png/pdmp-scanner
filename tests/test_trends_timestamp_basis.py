@@ -100,8 +100,10 @@ class TrendsTimestampBasisTests(unittest.TestCase):
                 index=pd.date_range(end=observed_at, periods=24, freq="h"),
             )
 
-        def fake_ratio(_df, _term, recent_points=24):
-            return ((2.0, 1.0) if recent_points == 12 else (0.5, 1.0))
+        def fake_ratio(_df, term, recent_points=24):
+            if recent_points == 12:
+                return ((2.0, 1.0) if term == "market rally" else (1.0, 1.0))
+            return (0.5, 1.0)
 
         with patch.dict(sys.modules, {
             "pytrends": package_module,
