@@ -142,10 +142,10 @@ def run_recovery(repo: str, token: str, report: dict) -> dict:
         for slot_id, slot_time in slots:
             expected = dt.datetime.combine(now_ist.date(), slot_time, tzinfo=now_ist.tzinfo)
             delay = (now_ist - expected).total_seconds() / 60
-            if 0 <= delay <= 45:
+            if 0 <= delay <= 90:
                 eligible.append((delay, slot_id))
         if not eligible:
-            return {"status": "SKIPPED", "reason": "no Google Trends slot is inside its 45-minute recovery window"}
+            return {"status": "SKIPPED", "reason": "no Google Trends slot is inside its 90-minute recovery window"}
         slot_id = min(eligible)[1]
         endpoint = f"https://api.github.com/repos/{repo}/dispatches"
         github_request(endpoint, token, method="POST", body={
