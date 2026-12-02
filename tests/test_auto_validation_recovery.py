@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 
-from auto_validation_recovery import choose_recovery_target, COOLDOWN_MINUTES
+from auto_validation_recovery import choose_recovery_target, COOLDOWN_MINUTES, AUTO_RETRY_COOLDOWN_MINUTES
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
@@ -52,14 +52,24 @@ class RecoveryTargetTests(unittest.TestCase):
         workflow, _ = choose_recovery_target(checks, {}, NOW)
         self.assertIsNone(workflow)
 
-    def test_recent_scheduled_attempt_also_obeys_cooldown(self):
+    def test_recent_scheduled_attempt_uses_short_automatic_retry_cooldown(self):
         checks = {"daily_stock_buying_activity.json": {"status": "STALE"}}
         history = {"daily_stock_buying_activity.json": [{
             "status": "completed", "event": "schedule",
-            "created_at": (NOW - dt.timedelta(minutes=COOLDOWN_MINUTES - 1)).isoformat(),
+            "created_at": (NOW - dt.timedelta(minutes=AUTO_RETRY_COOLDOWN_MINUTES - 1)).isoformat(),
         }]}
         workflow, _ = choose_recovery_target(checks, history, NOW)
         self.assertIsNone(workflow)
+
+    def test_scheduled_attempt_can_retry_after_short_cooldown(self):
+        checks = {\"daily_stock_buying_activity.json\": {\"status\": \"STALE\"}}
+        history = {\"daily_stock_buying_activity.json\": [{
+            \"status\": \"completed\", \"event\": \"schedule\",
+            \"created_at\": (NOW - dt.timedelta(minutes=AUTO_RETRY_COOLDOWN_MINUTES + 1)).isoformat(),
+        }]}
+        workflow, filename = choose_recovery_target(checks, history, NOW)
+        self.assertEqual(workflow, \"refresh-daily-stock-buying-activity.yml\")
+        self.assertEqual(filename, \"daily_stock_buying_activity.json\")
 
     def test_daily_stock_activity_target_is_recoverable(self):
         checks = {"daily_stock_buying_activity.json": {"status": "INCOMPLETE"}}
