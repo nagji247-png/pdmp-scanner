@@ -105,8 +105,8 @@ jobs:
               last_trends_dispatch = None
 
               def load_scan_history():
-                  workflow = api(f"/repos/{repo}/actions/workflows/scan.yml")
-                  workflow_id = workflow.get("id")
+                  scan_workflow = api(f"/repos/{repo}/actions/workflows/scan.yml")
+                  workflow_id = scan_workflow.get("id")
                   if not workflow_id:
                       raise RuntimeError("PDMP Scan workflow ID could not be resolved")
                   response = api(f"/repos/{repo}/actions/workflows/{workflow_id}/runs?per_page=50")
