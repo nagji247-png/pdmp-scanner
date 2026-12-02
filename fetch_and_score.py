@@ -5202,11 +5202,13 @@ def _asset_search_direction(term, asset):
         return None
     if tokens & explicit_neutral:
         return "neutral"
+    # A query with an explicit lookup/timeframe intent is informational even
+    # when it also contains "price" (for example, "nifty live price").
+    if tokens & informational:
+        return "informational"
     if ("price" in tokens and asset in {"NIFTY", "SENSEX", "BANKNIFTY"}
             and not tokens & {"share", "stock"}):
         return "neutral"
-    if tokens & informational:
-        return "informational"
     return None
 
 
