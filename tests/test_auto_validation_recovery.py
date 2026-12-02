@@ -152,6 +152,58 @@ class RecoveryTargetTests(unittest.TestCase):
         self.assertEqual(dispatches[0][2]["event_type"], "trends-slot-recovery")
         self.assertEqual(dispatches[0][2]["client_payload"]["trends_slot"], "1900")
 
+    def test_previous_day_missed_slots_trigger_latest_refresh_not_false_slot_completion(self):
+        yesterday = (dt.datetime.now(UTC).date() - dt.timedelta(days=1)).isoformat()
+        report = {
+            "overall": "BLOCKED",
+            "snapshot_file_checks": {"google_trends": {"status": "STALE"}},
+            "google_trends": {
+                "status": "STALE",
+                "daily_slots": {"date": yesterday, "slots": {"1900": {"status": "missed"}}},
+            },
+        }
+        calls = []
+
+        def fake_github_request(url, token, method="GET", body=None):
+            calls.append((url, method, body))
+            return {"workflow_runs": []} if method == "GET" else {}
+
+        with patch("auto_validation_recovery.github_request", side_effect=fake_github_request):
+            with patch("auto_validation_recovery.choose_trends_recovery_slot", return_value=None):
+                result = run_recovery("owner/repo", "token", report)
+
+        self.assertEqual(result["status"], "DISPATCHED")
+        self.assertEqual(result["snapshot_file"], "google_trends:latest-refresh")
+        dispatches = [item for item in calls if item[1] == "POST"]
+        self.assertEqual(len(dispatches), 1)
+        self.assertIn("/actions/workflows/scan.yml/dispatches", dispatches[0][0])
+        self.assertEqual(dispatches[0][2], {"ref": "main"})
+
+    def test_current_day_without_elapsed_slot_does_not_dispatch_latest_refresh(self):
+        today = dt.datetime.now(UTC).astimezone(
+            dt.timezone(dt.timedelta(hours=5, minutes=30))
+        ).date().isoformat()
+        report = {
+            "overall": "BLOCKED",
+            "snapshot_file_checks": {"google_trends": {"status": "STALE"}},
+            "google_trends": {
+                "status": "STALE",
+                "daily_slots": {"date": today, "slots": {}},
+            },
+        }
+        calls = []
+
+        def fake_github_request(url, token, method="GET", body=None):
+            calls.append((url, method, body))
+            return {"workflow_runs": []} if method == "GET" else {}
+
+        with patch("auto_validation_recovery.github_request", side_effect=fake_github_request):
+            with patch("auto_validation_recovery.choose_trends_recovery_slot", return_value=None):
+                result = run_recovery("owner/repo", "token", report)
+
+        self.assertEqual(result["status"], "SKIPPED")
+        self.assertFalse(any(item[1] == "POST" for item in calls))
+
     def test_late_recovery_does_not_dispatch_before_first_slot(self):
         early = dt.datetime(2026, 12, 1, 3, 0, tzinfo=UTC)
         daily = {"date": "2026-12-01", "slots": {}}
