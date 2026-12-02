@@ -424,6 +424,21 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         self.assertIn("last12hBullPct == null ? \"\" :", dashboard)
 
 
+    def test_dashboard_rejects_negative_12_hour_point_counts(self):
+        dashboard = (Path(__file__).resolve().parents[1] / "dashboard.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('Number(last12h[key]) >= 0', dashboard)
+
+    def test_dashboard_rejects_inconsistent_12_hour_directional_total(self):
+        dashboard = (Path(__file__).resolve().parents[1] / "dashboard.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(
+            'Math.abs(last12hValues[3] - last12hValues[0] - last12hValues[1]) < 0.02',
+            dashboard,
+        )
+
     def test_12_hour_diagnostic_survives_result_json_and_dashboard_data_path(self):
         import json
 
