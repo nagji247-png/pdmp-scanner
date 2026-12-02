@@ -1,7 +1,8 @@
 import datetime as dt
 import unittest
+from unittest.mock import patch
 
-from auto_validation_recovery import (choose_recovery_target, choose_trends_recovery_slot, COOLDOWN_MINUTES, AUTO_RETRY_COOLDOWN_MINUTES)
+from auto_validation_recovery import (choose_recovery_target, choose_trends_recovery_slot, run_recovery, COOLDOWN_MINUTES, AUTO_RETRY_COOLDOWN_MINUTES)
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
@@ -119,6 +120,37 @@ class RecoveryTargetTests(unittest.TestCase):
             "1100": {"status": "success"},
         }}
         self.assertEqual(choose_trends_recovery_slot(daily, now), "1100")
+
+
+    def test_run_recovery_passes_published_slot_ledger_and_dispatches_selected_slot(self):
+        daily_slots = {
+            "date": "2026-12-02",
+            "slots": {"1900": {"status": "missed"}},
+        }
+        report = {
+            "overall": "BLOCKED",
+            "snapshot_file_checks": {
+                "google_trends": {"status": "STALE"},
+            },
+            "google_trends": {"status": "STALE", "daily_slots": daily_slots},
+        }
+        calls = []
+
+        def fake_github_request(url, token, method="GET", body=None):
+            calls.append((url, method, body))
+            return {"workflow_runs": []} if method == "GET" else {}
+
+        with patch("auto_validation_recovery.github_request", side_effect=fake_github_request):
+            with patch("auto_validation_recovery.choose_trends_recovery_slot", return_value="1900") as selector:
+                result = run_recovery("owner/repo", "token", report)
+
+        self.assertEqual(selector.call_args.args[0], daily_slots)
+        self.assertEqual(result["status"], "DISPATCHED")
+        self.assertEqual(result["snapshot_file"], "google_trends:1900")
+        dispatches = [item for item in calls if item[1] == "POST"]
+        self.assertEqual(len(dispatches), 1)
+        self.assertEqual(dispatches[0][2]["event_type"], "trends-slot-recovery")
+        self.assertEqual(dispatches[0][2]["client_payload"]["trends_slot"], "1900")
 
     def test_late_recovery_does_not_dispatch_before_first_slot(self):
         early = dt.datetime(2026, 12, 1, 3, 0, tzinfo=UTC)
