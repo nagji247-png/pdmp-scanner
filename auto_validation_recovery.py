@@ -10,6 +10,7 @@ import urllib.request
 
 UTC = dt.timezone.utc
 COOLDOWN_MINUTES = 6 * 60
+AUTO_RETRY_COOLDOWN_MINUTES = 30
 TARGETS = {
     "daily_stock_buying_activity.json": {
         "workflow": "refresh-daily-stock-buying-activity.yml",
@@ -50,10 +51,33 @@ def choose_recovery_target(snapshot_checks: dict, run_history: dict,
         history = run_history.get(filename) or []
         if any(item.get("status") in ACTIVE_STATUSES for item in history):
             continue
-        attempts = [item for item in history if item.get("created_at")]
-        latest_attempt = max((parse_time(item["created_at"]) for item in attempts), default=None)
-        if latest_attempt and (now - latest_attempt).total_seconds() < COOLDOWN_MINUTES * 60:
+        # Human-triggered runs keep a longer safety cooldown. Scheduled/automatic
+        # attempts use a short retry window so a failed source refresh cannot
+        # suppress recovery for six hours while the published snapshot stays stale.
+        manual_attempts = [
+            item for item in history
+            if item.get("event") == "workflow_dispatch" and item.get("created_at")
+        ]
+        automatic_attempts = [
+            item for item in history
+            if item.get("event") != "workflow_dispatch" and item.get("created_at")
+        ]
+        latest_manual = max(
+            (parse_time(item["created_at"]) for item in manual_attempts), default=None
+        )
+        latest_automatic = max(
+            (parse_time(item["created_at"]) for item in automatic_attempts), default=None
+        )
+        if latest_manual and (now - latest_manual).total_seconds() < COOLDOWN_MINUTES * 60:
             continue
+        if latest_automatic and (
+            now - latest_automatic
+        ).total_seconds() < AUTO_RETRY_COOLDOWN_MINUTES * 60:
+            continue
+        latest_attempt = max(
+            (stamp for stamp in (latest_manual, latest_automatic) if stamp is not None),
+            default=None,
+        )
         candidates.append((latest_attempt or dt.datetime.min.replace(tzinfo=UTC),
                            priority, filename, target["workflow"]))
     if not candidates:
