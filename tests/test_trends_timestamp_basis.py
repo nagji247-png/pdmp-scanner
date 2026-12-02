@@ -128,18 +128,22 @@ class TrendsTimestampBasisTests(unittest.TestCase):
 
     def test_index_asset_summary_keeps_ath_separate_from_bull_bear_mix(self):
         observed_at = pd.Timestamp("2026-11-11T04:00:00Z")
-        spec = fetch_and_score.ASSET_DIRECTIONAL_TRENDS_QUERIES["NIFTY"]
+        base = fetch_and_score.ASSET_DIRECTIONAL_TRENDS_QUERIES["NIFTY"]
+        spec = dict(base)
+        spec["bull_terms"] = base["bull_terms"][:2]
+        spec["bear_terms"] = base["bear_terms"][:2]
+        spec["ath_terms"] = base["ath_terms"][:2]
+        spec["neutral_terms"] = base["neutral_terms"][:1]
+        values = {"nifty": [100] * 24}
+        for term, value in zip(spec["bull_terms"], [20, 40]):
+            values[term] = [value] * 24
+        for term, value in zip(spec["bear_terms"], [10, 30]):
+            values[term] = [value] * 24
+        for term, value in zip(spec["ath_terms"], [50, 70]):
+            values[term] = [value] * 24
+        values[spec["neutral_terms"][0]] = [20] * 24
         frame = pd.DataFrame(
-            {
-                "nifty": [100] * 24,
-                "nifty rally": [20] * 24,
-                "nifty 50 rally": [40] * 24,
-                "nifty crash": [10] * 24,
-                "nifty 50 crash": [30] * 24,
-                "nifty all time high": [50] * 24,
-                "nifty 50 all time high": [70] * 24,
-                "nifty sideways": [20] * 24,
-            },
+            values,
             index=pd.date_range(observed_at, periods=24, freq="h"),
         )
         with patch(
