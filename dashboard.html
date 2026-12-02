@@ -2725,7 +2725,8 @@ function renderTrends(t) {
     ? t.last_12h : null;
   const last12hNumbersValid = last12h
     && ["bull_points", "bear_points", "neutral_points", "directional_points"]
-      .every(key => Number.isFinite(Number(last12h[key])));
+      .every(key => last12h[key] != null && last12h[key] !== ""
+        && Number.isFinite(Number(last12h[key])));
   const last12hBlock = last12hNumbersValid ? `
     <div class="sub" style="margin-top:10px;padding-top:9px;border-top:1px solid #2a3b58">
       <b>अंतिम 12 घंटे · केवल Diagnostic</b>
