@@ -4822,7 +4822,16 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
                     span_hours = (
                         window_12h.index[-1] - window_12h.index[0]
                     ).total_seconds() / 3600
-                    if 9.0 <= span_hours <= 13.0:
+                    interval_hours = [
+                        (window_12h.index[i] - window_12h.index[i - 1]).total_seconds() / 3600
+                        for i in range(1, len(window_12h.index))
+                    ]
+                    # A 12-row window with large timestamp gaps is not a valid
+                    # 12-hour sample. Require near-hourly spacing throughout.
+                    hourly_cadence_valid = all(
+                        0.75 <= interval <= 1.25 for interval in interval_hours
+                    )
+                    if 9.0 <= span_hours <= 13.0 and hourly_cadence_valid:
                         recent_12h_ratio, _ = _ratio(df, term, recent_points=12)
                 queries[term.lower()] = {
                     "term": term, "weight": round(max(0.0, recent_ratio) * 100, 2),
