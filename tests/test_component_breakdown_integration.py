@@ -213,6 +213,15 @@ class ComponentBreakdownIntegrationTests(unittest.TestCase):
         for batch in rotations:
             self.assertLessEqual(1 + len(batch) * 2, 5)
 
+    def test_phrase_history_uses_ist_calendar_date_for_utc_observations(self):
+        fresh = {
+            "available": True,
+            "source_data_time": "2026-12-02T20:00:00+00:00",
+            "phrase_interest_pct": {"nifty rally": 12.0},
+        }
+        result = fetch_and_score.append_asset_phrase_history({}, fresh)
+        self.assertEqual(result["phrase_history"][0]["date"], "2026-12-03")
+
     def test_phrase_history_merges_distinct_same_day_rotation_terms(self):
         previous = {"phrase_history": []}
         first = {
