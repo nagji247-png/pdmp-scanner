@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 
-from auto_validation_recovery import choose_recovery_target, COOLDOWN_MINUTES, AUTO_RETRY_COOLDOWN_MINUTES
+from auto_validation_recovery import (choose_recovery_target, choose_trends_recovery_slot, COOLDOWN_MINUTES, AUTO_RETRY_COOLDOWN_MINUTES)
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
@@ -83,6 +83,34 @@ class RecoveryTargetTests(unittest.TestCase):
         workflow, filename = choose_recovery_target(checks, {}, NOW)
         self.assertEqual(workflow, "repository_dispatch:trends-slot-recovery")
         self.assertEqual(filename, "google_trends")
+
+
+    def test_late_recovery_selects_latest_missed_slot_after_all_windows(self):
+        daily = {"date": "2026-12-01", "slots": {
+            "0915": {"status": "missed", "checked_at": "2026-12-01T04:00:00Z"},
+            "1100": {"status": "missed", "checked_at": "2026-12-01T05:45:00Z"},
+            "1300": {"status": "missed", "checked_at": "2026-12-01T07:45:00Z"},
+            "1900": {"status": "missed", "checked_at": "2026-12-01T13:45:00Z"},
+        }}
+        self.assertEqual(choose_trends_recovery_slot(daily, NOW), "1900")
+
+    def test_late_recovery_skips_latest_success_and_uses_prior_missed_slot(self):
+        daily = {"date": "2026-12-01", "slots": {
+            "0915": {"status": "missed"},
+            "1100": {"status": "missed"},
+            "1300": {"status": "missed"},
+            "1900": {"status": "success", "source_data_time": (NOW - dt.timedelta(minutes=20)).isoformat()},
+        }}
+        self.assertEqual(choose_trends_recovery_slot(daily, NOW), "1300")
+
+    def test_late_recovery_does_not_dispatch_before_first_slot(self):
+        early = dt.datetime(2026, 12, 1, 3, 0, tzinfo=UTC)
+        daily = {"date": "2026-12-01", "slots": {}}
+        self.assertIsNone(choose_trends_recovery_slot(daily, early))
+
+    def test_late_recovery_requires_same_ist_day(self):
+        daily = {"date": "2026-11-30", "slots": {"1900": {"status": "missed"}}}
+        self.assertIsNone(choose_trends_recovery_slot(daily, NOW))
 
 if __name__ == "__main__":
     unittest.main()
