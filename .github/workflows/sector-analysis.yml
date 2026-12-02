@@ -7,7 +7,10 @@ on:
       - "sector_watchlist.py"
       - "sector-analysis.json"
   schedule:
+    # Pre-open check (09:05 IST) keeps the prior completed NSE session available.
     - cron: "35 3 * * 1-5"
+    # After-close refresh (15:50 IST) retries once today's NSE EOD candles are published.
+    - cron: "20 10 * * 1-5"
 permissions:
   contents: write
 jobs:
