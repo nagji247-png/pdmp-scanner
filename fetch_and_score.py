@@ -5176,12 +5176,12 @@ def _asset_search_direction(term, asset):
     explicit_neutral = {
         "sideways", "sideway", "rangebound", "range-bound", "flat",
         "unchanged", "steady", "stable", "consolidation", "consolidating",
-        "today", "live", "option", "options", "chain", "prediction", "current",
-        "आज", "लाइव", "भाव", "कीमत", "ऑप्शन", "चेन", "भविष्यवाणी", "वर्तमान",
         "स्थिर", "स्थिरता", "सपाट", "सीमित", "दायरे", "दायरेबंद", "रेंज", "साइडवेज",
     }
     informational = {
-        # अन्य navigation/analysis intent अलग रहे; market-check शब्द neutral हैं।
+        # Lookup/navigation intent is not a crowd mood vote.
+        "today", "live", "option", "options", "chain", "prediction", "current",
+        "आज", "लाइव", "ऑप्शन", "चेन", "भविष्यवाणी", "वर्तमान",
         "chart", "index", "market", "forecast", "forecasts",
         "expiry", "weekly", "monthly", "analysis", "technical", "support",
         "resistance", "level", "levels", "news", "tomorrow", "trading",
