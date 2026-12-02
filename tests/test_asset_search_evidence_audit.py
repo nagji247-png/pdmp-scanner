@@ -42,6 +42,38 @@ class PerAssetSearchEvidenceAuditTests(unittest.TestCase):
         }, self.now)
         self.assertEqual(result["status"], "SEED_MISMATCH")
 
+    def test_retrieval_timestamp_is_used_when_source_observation_is_unavailable(self):
+        result = summarize_asset_search("BANKNIFTY", {
+            "index_search_shadow": {
+                "valid": True, "seed": "bank nifty",
+                "source": "Google Trends related_queries", "timeframe": "now 1-d",
+                "source_data_time": None, "as_of": None,
+                "retrieved_at": "2026-11-09T04:30:00Z",
+                "timestamp_basis": "retrieval_time",
+                "bull_pct": 60, "bear_pct": 40, "neutral_pct": 0,
+                "directional_bull_pct": 60,
+            }
+        }, self.now)
+        self.assertEqual(result["status"], "DIRECTIONAL_EVIDENCE_PRESENT")
+        self.assertTrue(result["fresh"])
+        self.assertEqual(result["timestamp_basis"], "retrieval_time")
+        self.assertEqual(result["source_data_time"], None)
+        self.assertEqual(result["retrieved_at"], "2026-11-09T04:30:00Z")
+        self.assertEqual(result["freshness_timestamp"], "2026-11-09T04:30:00Z")
+
+    def test_retrieval_basis_does_not_fall_back_to_as_of(self):
+        result = summarize_asset_search("BANKNIFTY", {
+            "index_search_shadow": {
+                "valid": True, "seed": "bank nifty",
+                "as_of": "2026-11-09T04:30:00Z",
+                "timestamp_basis": "retrieval_time",
+                "bull_pct": 60, "bear_pct": 40, "neutral_pct": 0,
+                "directional_bull_pct": 60,
+            }
+        }, self.now)
+        self.assertEqual(result["status"], "STALE_OR_INVALID_TIMESTAMP")
+        self.assertFalse(result["fresh"])
+
     def test_stale_snapshot_is_rejected(self):
         result = summarize_asset_search("GOLD", {
             "asset_search_shadow": {
