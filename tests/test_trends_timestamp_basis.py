@@ -396,6 +396,14 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         )
 
 
+    def test_dashboard_rejects_null_12_hour_numeric_fields(self):
+        dashboard = (Path(__file__).resolve().parents[1] / "dashboard.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('last12h[key] != null && last12h[key] !== ""', dashboard)
+        self.assertIn('Number.isFinite(Number(last12h[key]))', dashboard)
+
+
     def test_12_hour_diagnostic_survives_result_json_and_dashboard_data_path(self):
         import json
 
