@@ -2676,7 +2676,7 @@ function renderTrends(t) {
     `<div class="trends-score-layout">
        <div class="trends-donut unavailable"><div class="trends-donut-hole"><strong>डेटा</strong><b>—</b></div></div>
        <div class="trends-score-legend"><div><small>BULLISH</small><strong>उपलब्ध नहीं</strong></div><div><small>BEARISH</small><strong>उपलब्ध नहीं</strong></div><div><small>NEUTRAL</small><strong>उपलब्ध नहीं</strong></div></div>
-     </div><div class="sub">${failed ? "Google Trends डेटा नहीं मिला: " + esc(t.error || "अज्ञात त्रुटि") + ". " : ""}अगली सफल Google Trends गणना में तीनों प्रतिशत दिखाई देंगे। अभी अनुमानित प्रतिशत नहीं दिखाए जा रहे।</div>`;
+     </div><div class="sub">${failed ? "Google Trends डेटा अभी उपलब्ध नहीं — अगली अपडेट की प्रतीक्षा।" : "अगली सफल Google Trends गणना में तीनों प्रतिशत दिखाई देंगे।"}</div>`;
 
   const scoreDetails = `
     <details class="trends-details">
