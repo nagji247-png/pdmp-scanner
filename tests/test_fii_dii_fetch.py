@@ -37,7 +37,7 @@ class FiiDiiFetchTests(unittest.TestCase):
             {"category": "FII/FPI", "netValue": "1,234.50", "date": "03-Dec-2026"},
             {"category": "DII", "netValue": "2,345.60", "date": "03-Dec-2026"},
         ]
-        session = Session([Response(payload)])
+        session = Session([Response(payload)], impersonate="chrome")
         with patch("fetch_and_score.expected_latest_completed_session", return_value="2026-12-03"), patch(
             "fetch_and_score.curl_requests.Session", return_value=session
         ):
