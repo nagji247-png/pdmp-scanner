@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T09:16:00+05:30",
+  "updated_at": "2026-12-03T09:35:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -85519,6 +85519,29 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-03|HDFCBANK|BULLISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "HDFCBANK",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-03",
+      "signal_time_ist": "2026-12-03T09:35:00+05:30",
+      "entry_price": 868.8,
+      "member_prices": {},
+      "source": "NSE India direct quote API",
+      "details": {
+        "kind": "watch",
+        "change_pct": 1.24,
+        "positive_news": 0,
+        "negative_news": 2
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -85537,12 +85560,12 @@
       "sample_size": 56
     },
     "LATEST ACTIVITY ALERTS": {
-      "total": 131,
+      "total": 132,
       "correct": 23,
       "incorrect": 26,
       "flat": 1,
       "unverified": 54,
-      "pending": 27,
+      "pending": 28,
       "accuracy_pct": 46.94,
       "average_profit_pct": 5.3878,
       "average_loss_pct": 2.6856,
