@@ -144,6 +144,20 @@ jobs:
           python -m unittest discover -s tests -p 'test_trends_slot_grace.py' -v
           python -m unittest discover -s tests -p 'test_trends_timestamp_basis.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_relay.py' -v
+      # PR-only live check: validate the FII/DII NSE endpoint without running
+      # the full production scan or changing data.json.
+      - name: Live NSE FII/DII smoke test
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json
+          from fetch_and_score import fetch_fii_dii
+          result = fetch_fii_dii()
+          print("NSE_FII_DII_SMOKE_RESULT=" + json.dumps(result, ensure_ascii=False))
+          if not result.get("ok"):
+              print("NSE FII/DII live check did not return a fresh payload.")
+          PY
       - name: Report Google Trends slot selection
         if: github.event_name != 'pull_request'
         env:
