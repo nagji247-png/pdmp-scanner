@@ -24,6 +24,19 @@ class CloudflareRelayTrendReq(pytrends_request.TrendReq):
         self._relay_token = relay_token
         super().__init__(*args, **kwargs)
 
+    @staticmethod
+    def _log_relay_response(method, target, response):
+        """Log Worker and Google statuses separately without URL query data."""
+        upstream_status = response.headers.get("x-upstream-status", "")
+        if not upstream_status.isdigit():
+            upstream_status = "not_returned"
+        print(
+            "GOOGLE_TRENDS_RELAY_HTTP "
+            f"method={method.upper()} path={urlsplit(target).path} "
+            f"worker_status={response.status_code} "
+            f"google_upstream_status={upstream_status}"
+        )
+
     def _relay_request(self, url, method="GET", params=None, data=None, cookies=None):
         prepared = requests.Request(
             method=method.upper(), url=url, params=params, data=data
@@ -51,13 +64,8 @@ class CloudflareRelayTrendReq(pytrends_request.TrendReq):
             timeout=self.timeout,
             allow_redirects=False,
         )
-        # Log only the upstream path and status; never log credentials or query terms.
-        print(
-            "GOOGLE_TRENDS_RELAY_HTTP "
-            f"method={method.upper()} path={urlsplit(target).path} "
-            f"status={response.status_code}"
-        )
-        # Worker deliberately preserves upstream status for accurate 429 detection.
+        # Never log credentials, cookies, URL query strings, or search terms.
+        self._log_relay_response(method, target, response)
         if response.status_code in (301, 302, 303, 307, 308):
             location = response.headers.get("x-upstream-location")
             if location:
@@ -86,8 +94,9 @@ class CloudflareRelayTrendReq(pytrends_request.TrendReq):
                         f"host={redirect_parts.hostname or 'unknown'}"
                     )
                     return response
+                redirect_method = "GET" if response.status_code == 303 else method.upper()
                 response = requests.request(
-                    "GET" if response.status_code == 303 else method.upper(),
+                    redirect_method,
                     self._relay_url + "/proxy",
                     params={"url": redirected},
                     data=None if response.status_code == 303 else (
@@ -97,6 +106,7 @@ class CloudflareRelayTrendReq(pytrends_request.TrendReq):
                     timeout=self.timeout,
                     allow_redirects=False,
                 )
+                self._log_relay_response(redirect_method, redirected, response)
         return response
 
     def GetGoogleCookie(self):
