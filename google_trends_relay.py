@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 from urllib.parse import urljoin, urlsplit
 
 import requests
@@ -140,4 +141,5 @@ def build_trend_req(*args, **kwargs):
             *args, relay_url=relay_url, relay_token=relay_token, **kwargs
         )
     print("GOOGLE_TRENDS_TRANSPORT=direct_pytrends")
-    return pytrends_request.TrendReq(*args, **kwargs)
+    request_module = sys.modules.get("pytrends.request", pytrends_request)
+    return request_module.TrendReq(*args, **kwargs)
