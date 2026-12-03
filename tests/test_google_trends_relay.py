@@ -18,11 +18,22 @@ class GoogleTrendsRelayConfigTests(unittest.TestCase):
         "GOOGLE_TRENDS_PROXY_URL": "https://relay.example.workers.dev",
         "GOOGLE_TRENDS_PROXY_TOKEN": "test-token",
     }, clear=True)
-    @patch("google_trends_relay.importlib.import_module")
-    def test_keeps_direct_pytrends_even_when_relay_settings_exist(self, import_module):
+    @patch("google_trends_relay.CloudflareRelayTrendReq")
+    def test_uses_relay_when_both_settings_exist(self, relay_req):
         build_trend_req(hl="en-IN", tz=-330)
-        import_module.assert_called_once_with("pytrends.request")
-        import_module.return_value.TrendReq.assert_called_once_with(hl="en-IN", tz=-330)
+        relay_req.assert_called_once_with(
+            hl="en-IN", tz=-330,
+            relay_url="https://relay.example.workers.dev",
+            relay_token="test-token",
+        )
+
+    @patch.dict(os.environ, {
+        "GOOGLE_TRENDS_PROXY_URL": "https://relay.example.workers.dev",
+    }, clear=True)
+    @patch("google_trends_relay.pytrends_request.TrendReq")
+    def test_falls_back_to_direct_when_only_one_relay_setting_exists(self, trend_req):
+        build_trend_req(hl="en-IN", tz=-330)
+        trend_req.assert_called_once_with(hl="en-IN", tz=-330)
 
 
 
