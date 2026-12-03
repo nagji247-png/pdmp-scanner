@@ -6,7 +6,6 @@ the normal pytrends client is preserved for local/manual compatibility.
 """
 from __future__ import annotations
 
-import importlib
 import json
 import os
 import re
@@ -132,7 +131,13 @@ class CloudflareRelayTrendReq(pytrends_request.TrendReq):
 
 
 def build_trend_req(*args, **kwargs):
-    """Use the original direct pytrends transport; relay is disabled after proxy 404s."""
+    """Use the authenticated Cloudflare relay when both settings are configured."""
+    relay_url = os.getenv("GOOGLE_TRENDS_PROXY_URL", "").strip()
+    relay_token = os.getenv("GOOGLE_TRENDS_PROXY_TOKEN", "").strip()
+    if relay_url and relay_token:
+        print("GOOGLE_TRENDS_TRANSPORT=cloudflare_relay")
+        return CloudflareRelayTrendReq(
+            *args, relay_url=relay_url, relay_token=relay_token, **kwargs
+        )
     print("GOOGLE_TRENDS_TRANSPORT=direct_pytrends")
-    request_module = importlib.import_module("pytrends.request")
-    return request_module.TrendReq(*args, **kwargs)
+    return pytrends_request.TrendReq(*args, **kwargs)
