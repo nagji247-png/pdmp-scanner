@@ -28,7 +28,7 @@ global.document = { getElementById() { return box; } };
 global.esc = value => String(value).replace(/[&<>"']/g, ch => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 }[ch]));
-Date.now = () => Date.parse("2026-11-11T10:00:00Z");
+Date.now = () => Date.parse("2026-11-11T09:00:00Z"); // 14:30 IST: inside NSE regular session
 eval(fn);
 const cases = {
   fresh: { updated: "2026-11-11T09:30:00Z", trends: { stale: false } },
