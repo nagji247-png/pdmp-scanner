@@ -127,9 +127,9 @@ class FiiDiiFetchTests(unittest.TestCase):
             Session([Response(status=403)]),
             Session([Response(status=403)]),
         ]
-        with patch("fetch_and_score.requests.Session", side_effect=sessions), patch(
-            "fetch_and_score.time.sleep"
-        ):
+        with patch("fetch_and_score.expected_latest_completed_session", return_value="2026-12-03"), patch(
+            "fetch_and_score.requests.Session", side_effect=sessions
+        ), patch("fetch_and_score.time.sleep"):
             result = fetch_and_score.fetch_fii_dii()
 
         self.assertFalse(result["ok"])
