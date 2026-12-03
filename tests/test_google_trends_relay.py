@@ -62,6 +62,7 @@ class GoogleTrendsRelayRequestTests(unittest.TestCase):
         self.assertIn("private-search-term", kwargs["params"]["url"])
         self.assertNotIn("private-search-term", str(log.call_args))
         self.assertIn("/trends/api/widgetdata/relatedqueries", str(log.call_args))
+        self.assertIn("upstream_status=missing", str(log.call_args))
 
     @patch("google_trends_relay.requests.request")
     def test_sorry_redirect_is_classified_and_not_forwarded_to_worker(self, request):
@@ -93,14 +94,19 @@ class GoogleTrendsRelayRequestTests(unittest.TestCase):
         client.timeout = (10, 25)
         original = SimpleNamespace(
             status_code=302,
-            headers={"x-upstream-location": "https://example.com/redirect"},
+            headers={
+                "x-upstream-location": "https://example.com/redirect",
+                "x-upstream-status": "302",
+            },
         )
         request.return_value = original
 
-        result = client._relay_request("https://trends.google.com/trends/explore/")
+        with patch("builtins.print") as log:
+            result = client._relay_request("https://trends.google.com/trends/explore/")
 
         self.assertIs(result, original)
         request.assert_called_once()
+        self.assertIn("upstream_status=302", str(log.call_args))
 
 
     @patch("google_trends_relay.requests.request")
