@@ -76,8 +76,31 @@ class FiiDiiFetchTests(unittest.TestCase):
         self.assertEqual(result["dii"], 200.0)
         self.assertEqual(sleep.call_count, 1)
 
+    def test_falls_back_to_legacy_nse_host_after_canonical_host_is_blocked(self):
+        payload = [
+            {"category": "FII/FPI", "netValue": "321", "date": "03-Dec-2026"},
+            {"category": "DII", "netValue": "-123", "date": "03-Dec-2026"},
+        ]
+        sessions = [
+            Session([Response(status=403)]),
+            Session([Response(status=403)]),
+            Session([Response(payload)]),
+        ]
+        with patch("fetch_and_score.requests.Session", side_effect=sessions), patch(
+            "fetch_and_score.time.sleep"
+        ):
+            result = fetch_and_score.fetch_fii_dii()
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["fii"], 321.0)
+        self.assertEqual(result["dii"], -123.0)
+        self.assertIn(
+            "https://www.nseindia.com/api/fiidiiTradeReact",
+            [call[0] for call in sessions[2].calls],
+        )
+
     def test_does_not_fabricate_values_after_all_retries_fail(self):
         sessions = [
+            Session([Response(status=403)]),
             Session([Response(status=403)]),
             Session([Response(status=403)]),
             Session([Response(status=403)]),
