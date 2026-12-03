@@ -18,7 +18,8 @@ class Response:
 
 
 class Session:
-    def __init__(self, api_responses):
+    def __init__(self, api_responses, **kwargs):
+        self.impersonate = kwargs.get("impersonate")
         self.headers = {}
         self.api_responses = iter(api_responses)
         self.calls = []
@@ -43,6 +44,7 @@ class FiiDiiFetchTests(unittest.TestCase):
             result = fetch_and_score.fetch_fii_dii()
 
         self.assertTrue(result["ok"])
+        self.assertEqual(session.impersonate, "chrome")
         self.assertEqual(result["as_of"], "03-Dec-2026")
         self.assertEqual(result["fii"], 1234.5)
         self.assertEqual(result["dii"], 2345.6)
