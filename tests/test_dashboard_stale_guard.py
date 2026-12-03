@@ -31,11 +31,11 @@ global.esc = value => String(value).replace(/[&<>"']/g, ch => ({
 Date.now = () => Date.parse("2026-11-11T09:00:00Z"); // 14:30 IST: inside NSE regular session
 eval(fn);
 const cases = {
-  fresh: { updated: "2026-11-11T09:30:00Z", trends: { stale: false } },
-  old: { updated: "2026-11-11T09:14:00Z" },
+  fresh: { updated: "2026-11-11T08:30:00Z", trends: { stale: false } },
+  old: { updated: "2026-11-11T08:14:00Z" },
   invalid: { updated: "not-a-date" },
-  nested_stale: { updated: "2026-11-11T09:50:00Z", market_news: { stale: true } },
-  future: { updated: "2026-11-11T10:10:00Z" }
+  nested_stale: { updated: "2026-11-11T08:50:00Z", market_news: { stale: true } },
+  future: { updated: "2026-11-11T09:10:00Z" }
 };
 const result = {};
 for (const [name, data] of Object.entries(cases)) {
