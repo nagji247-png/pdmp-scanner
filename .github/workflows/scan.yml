@@ -189,6 +189,31 @@ jobs:
                   print("NSE_FII_DII_HOST_PROBE_ERROR=" + json.dumps({
                       "requested_host": host, "error": str(exc)
                   }, ensure_ascii=False))
+          # Compare a real browser TLS/client fingerprint; requests headers alone
+          # cannot reproduce the browser TLS handshake seen by Akamai.
+          from curl_cffi import requests as curl_requests
+          try:
+              browser = curl_requests.Session(impersonate="chrome")
+              browser.headers.update({
+                  "Accept": "application/json, text/plain, */*",
+                  "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8",
+                  "Referer": "https://www.nseindia.in/reports/fii-dii",
+                  "Origin": "https://www.nseindia.in",
+                  "Sec-Fetch-Dest": "empty",
+                  "Sec-Fetch-Mode": "cors",
+                  "Sec-Fetch-Site": "same-origin",
+              })
+              browser.get("https://www.nseindia.in/", timeout=20)
+              browser.get("https://www.nseindia.in/reports/fii-dii", timeout=20)
+              response = browser.get("https://www.nseindia.in/api/fiidiiTradeReact", timeout=20)
+              print("NSE_FII_DII_CHROME_IMPERSONATE=" + json.dumps({
+                  "status": response.status_code,
+                  "content_type": response.headers.get("Content-Type"),
+                  "body_prefix": response.text[:600].replace("\\n", " "),
+                  "cookie_names": sorted(browser.cookies.keys()),
+              }, ensure_ascii=False))
+          except Exception as exc:
+              print("NSE_FII_DII_CHROME_IMPERSONATE_ERROR=" + str(exc))
           if not result.get("ok"):
               print("NSE FII/DII live check did not return a fresh payload.")
           PY
