@@ -39,7 +39,7 @@ class FiiDiiFetchTests(unittest.TestCase):
         ]
         session = Session([Response(payload)])
         with patch("fetch_and_score.expected_latest_completed_session", return_value="2026-12-03"), patch(
-            "fetch_and_score.requests.Session", return_value=session
+            "fetch_and_score.curl_requests.Session", return_value=session
         ):
             result = fetch_and_score.fetch_fii_dii()
 
@@ -75,7 +75,7 @@ class FiiDiiFetchTests(unittest.TestCase):
             Session([Response(payload)]),
         ]
         with patch("fetch_and_score.expected_latest_completed_session", return_value="2026-12-03"), patch(
-            "fetch_and_score.requests.Session", side_effect=sessions
+            "fetch_and_score.curl_requests.Session", side_effect=sessions
         ), patch("fetch_and_score.time.sleep") as sleep:
             result = fetch_and_score.fetch_fii_dii()
 
@@ -95,7 +95,7 @@ class FiiDiiFetchTests(unittest.TestCase):
             Session([Response(payload)]),
         ]
         with patch("fetch_and_score.expected_latest_completed_session", return_value="2026-12-03"), patch(
-            "fetch_and_score.requests.Session", side_effect=sessions
+            "fetch_and_score.curl_requests.Session", side_effect=sessions
         ), patch("fetch_and_score.time.sleep"):
             result = fetch_and_score.fetch_fii_dii()
         self.assertTrue(result["ok"])
@@ -119,7 +119,7 @@ class FiiDiiFetchTests(unittest.TestCase):
             Session([Response(payload)]),
         ]
         with patch("fetch_and_score.expected_latest_completed_session", return_value="2026-12-03"), patch(
-            "fetch_and_score.requests.Session", side_effect=sessions
+            "fetch_and_score.curl_requests.Session", side_effect=sessions
         ), patch("fetch_and_score.time.sleep"):
             result = fetch_and_score.fetch_fii_dii()
 
@@ -134,7 +134,7 @@ class FiiDiiFetchTests(unittest.TestCase):
             Session([Response(status=403)]),
         ]
         with patch("fetch_and_score.expected_latest_completed_session", return_value="2026-12-03"), patch(
-            "fetch_and_score.requests.Session", side_effect=sessions
+            "fetch_and_score.curl_requests.Session", side_effect=sessions
         ), patch("fetch_and_score.time.sleep"):
             result = fetch_and_score.fetch_fii_dii()
 
