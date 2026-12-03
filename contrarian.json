@@ -3622,6 +3622,27 @@
     "next_change": null,
     "baseline_price": null,
     "baseline_time": null,
+    "baseline_attempted": true,
+    "intraday_source": "Awaiting verified 5-minute candle source",
+    "after_30m": {
+      "status": "unavailable",
+      "reason": "सिग्नल समय के आसपास की पूरी 5-मिनट candle 30 मिनट में नहीं मिली"
+    },
+    "after_60m": {
+      "status": "unavailable",
+      "reason": "सिग्नल समय के आसपास की पूरी 5-मिनट candle 30 मिनट में नहीं मिली"
+    }
+  },
+  {
+    "key": "2026-12-03|BANKNIFTY",
+    "date": "2026-12-03",
+    "instrument": "BANKNIFTY",
+    "score": 6.8,
+    "event_time_utc": "2026-12-03T01:11:44Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": null,
+    "baseline_time": null,
     "baseline_attempted": false,
     "intraday_source": "Awaiting verified 5-minute candle source",
     "after_30m": {
