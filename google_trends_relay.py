@@ -51,10 +51,14 @@ class CloudflareRelayTrendReq(pytrends_request.TrendReq):
             allow_redirects=False,
         )
         # Log only the upstream path and status; never log credentials or query terms.
+        # x-upstream-status is set only by the deployed Worker after it receives
+        # Google's response. Missing means the Worker itself (or an intermediary)
+        # generated the response; a value identifies the upstream HTTP status.
+        upstream_status = response.headers.get("x-upstream-status", "missing")
         print(
             "GOOGLE_TRENDS_RELAY_HTTP "
             f"method={method.upper()} path={urlsplit(target).path} "
-            f"status={response.status_code}"
+            f"status={response.status_code} upstream_status={upstream_status}"
         )
         # Worker deliberately preserves upstream status for accurate 429 detection.
         if response.status_code in (301, 302, 303, 307, 308):
