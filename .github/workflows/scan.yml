@@ -180,6 +180,9 @@ jobs:
                           "status": response.status_code,
                           "response_url": response.url,
                           "location": response.headers.get("Location"),
+                          "content_type": response.headers.get("Content-Type"),
+                          "body_prefix": response.text[:600].replace("\\n", " "),
+                          "cookie_names": sorted(session.cookies.keys()),
                       }, ensure_ascii=False)
                   )
               except Exception as exc:
