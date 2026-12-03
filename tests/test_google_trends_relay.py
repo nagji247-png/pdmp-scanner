@@ -38,29 +38,37 @@ class GoogleTrendsRelayConfigTests(unittest.TestCase):
 
 class GoogleTrendsRelayRequestTests(unittest.TestCase):
     @patch("google_trends_relay.requests.request")
-    def test_relay_request_uses_authenticated_worker_and_does_not_log_query(self, request):
+    def test_relay_request_logs_worker_and_upstream_status_without_secrets(self, request):
         client = CloudflareRelayTrendReq.__new__(CloudflareRelayTrendReq)
         client._relay_url = "https://relay.example.workers.dev"
         client._relay_token = "private-token"
         client.hl = "en-IN"
         client.timeout = (10, 25)
-        request.return_value = SimpleNamespace(status_code=200, headers={})
+        request.return_value = SimpleNamespace(
+            status_code=502,
+            headers={"x-upstream-status": "429"},
+        )
 
         with patch("builtins.print") as log:
             client._relay_request(
                 "https://trends.google.com/trends/api/widgetdata/relatedqueries",
                 params={"q": "private-search-term"},
-                cookies={"NID": "cookie-value"},
+                cookies={"NID": "private-cookie"},
             )
 
         kwargs = request.call_args.kwargs
         self.assertEqual(request.call_args.args[0], "GET")
         self.assertEqual(request.call_args.args[1], "https://relay.example.workers.dev/proxy")
         self.assertEqual(kwargs["headers"]["X-Proxy-Token"], "private-token")
-        self.assertEqual(kwargs["headers"]["X-Upstream-Cookie"], "NID=cookie-value")
+        self.assertEqual(kwargs["headers"]["X-Upstream-Cookie"], "NID=private-cookie")
         self.assertIn("private-search-term", kwargs["params"]["url"])
-        self.assertNotIn("private-search-term", str(log.call_args))
-        self.assertIn("/trends/api/widgetdata/relatedqueries", str(log.call_args))
+        log_text = str(log.call_args)
+        self.assertIn("worker_status=502", log_text)
+        self.assertIn("google_upstream_status=429", log_text)
+        self.assertNotIn("private-search-term", log_text)
+        self.assertNotIn("private-token", log_text)
+        self.assertNotIn("private-cookie", log_text)
+        self.assertIn("/trends/api/widgetdata/relatedqueries", log_text)
 
     @patch("google_trends_relay.requests.request")
     def test_sorry_redirect_is_classified_and_not_forwarded_to_worker(self, request):
@@ -108,15 +116,23 @@ class GoogleTrendsRelayRequestTests(unittest.TestCase):
         client.hl = "en-IN"
         client.timeout = (10, 25)
         request.side_effect = [
-            SimpleNamespace(status_code=302, headers={"x-upstream-location": "/trends/explore/"}),
-            SimpleNamespace(status_code=200, headers={}),
+            SimpleNamespace(status_code=302, headers={
+                "x-upstream-status": "302", "x-upstream-location": "/trends/explore/"
+            }),
+            SimpleNamespace(status_code=200, headers={"x-upstream-status": "200"}),
         ]
 
-        result = client._relay_request("https://trends.google.com/trends/explore/")
+        with patch("builtins.print") as log:
+            result = client._relay_request("https://trends.google.com/trends/explore/")
 
         self.assertEqual(result.status_code, 200)
         self.assertEqual(request.call_count, 2)
         self.assertEqual(request.call_args.kwargs["params"]["url"], "https://trends.google.com/trends/explore/")
+        log_text = str(log.call_args_list)
+        self.assertIn("worker_status=302", log_text)
+        self.assertIn("google_upstream_status=302", log_text)
+        self.assertIn("worker_status=200", log_text)
+        self.assertIn("google_upstream_status=200", log_text)
 
 
 class GoogleTrendsRelayCookieTests(unittest.TestCase):
