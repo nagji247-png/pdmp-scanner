@@ -13,9 +13,13 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
             self.assertFalse(should_run_asset_directional_diagnostics(slot))
 
     def test_rate_limit_detection_covers_common_provider_messages(self):
-        self.assertTrue(is_google_trends_rate_limited("HTTP 429"))
-        self.assertTrue(is_google_trends_rate_limited("Too many requests"))
-        self.assertTrue(is_google_trends_rate_limited("rate limit exceeded"))
+        for message in (
+            "HTTP 429", "Too many requests", "rate limit exceeded",
+            "403 Forbidden", "404 Not Found", "Google sorry redirect",
+            "unusual traffic CAPTCHA",
+        ):
+            with self.subTest(message=message):
+                self.assertTrue(is_google_trends_rate_limited(message))
         self.assertFalse(is_google_trends_rate_limited("connection timeout"))
 
     def test_rate_limit_detection_handles_missing_error(self):
