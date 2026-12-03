@@ -4479,20 +4479,18 @@ def fetch_fii_dii(now_utc=None):
         report_url = f"https://{host}/reports/fii-dii"
         for attempt in range(2):
             try:
-                s = requests.Session()
+                # NSE's Akamai edge blocks the standard requests TLS fingerprint
+                # from GitHub Actions. curl_cffi's Chrome impersonation was
+                # verified live in the PR smoke test (HTTP 200 with dated JSON).
+                s = curl_requests.Session(impersonate="chrome")
                 s.headers.update({
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                                  "AppleWebKit/537.36 (KHTML, like Gecko) "
-                                  "Chrome/131.0.0.0 Safari/537.36",
                     "Accept": "application/json, text/plain, */*",
                     "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8",
-                    "Accept-Encoding": "gzip, deflate, br",
                     "Referer": report_url,
                     "Origin": f"https://{host}",
                     "Sec-Fetch-Dest": "empty",
                     "Sec-Fetch-Mode": "cors",
                     "Sec-Fetch-Site": "same-origin",
-                    "Connection": "keep-alive",
                 })
                 # Warm cookies on the same host as the API request.
                 s.get(f"https://{host}/", timeout=15)
