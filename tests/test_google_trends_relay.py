@@ -36,7 +36,6 @@ class GoogleTrendsRelayConfigTests(unittest.TestCase):
         trend_req.assert_called_once_with(hl="en-IN", tz=-330)
 
 
-
 class GoogleTrendsRelayRequestTests(unittest.TestCase):
     @patch("google_trends_relay.requests.request")
     def test_relay_request_uses_authenticated_worker_and_does_not_log_query(self, request):
@@ -83,7 +82,6 @@ class GoogleTrendsRelayRequestTests(unittest.TestCase):
         request.assert_called_once()
         self.assertIn("GOOGLE_TRENDS_BLOCKED reason=google_sorry_redirect", str(log.call_args))
 
-
     @patch("google_trends_relay.requests.request")
     def test_unapproved_redirect_host_is_not_forwarded_to_worker(self, request):
         client = CloudflareRelayTrendReq.__new__(CloudflareRelayTrendReq)
@@ -101,7 +99,6 @@ class GoogleTrendsRelayRequestTests(unittest.TestCase):
 
         self.assertIs(result, original)
         request.assert_called_once()
-
 
     @patch("google_trends_relay.requests.request")
     def test_relay_request_follows_google_redirect_through_worker(self, request):
@@ -134,9 +131,10 @@ class GoogleTrendsRelayCookieTests(unittest.TestCase):
 
         self.assertEqual(client.GetGoogleCookie(), {"NID": "test-cookie"})
         client._relay_request.assert_called_once_with(
-            "https://trends.google.com/trends/explore/?geo=IN",
+            "https://trends.google.com/trends/explore?geo=IN",
             method="GET",
         )
+
 
 if __name__ == "__main__":
     unittest.main()
