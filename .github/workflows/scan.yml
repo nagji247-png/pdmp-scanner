@@ -131,6 +131,7 @@ jobs:
           node --check cloudflare/google-trends-relay/worker.js
           node --check cloudflare/external-watchdog/worker.js
           python -m py_compile google_trends_relay.py nifty_chart_data.py fetch_and_score.py signal_performance.py provisional_component_scoring.py client_futures_promotion.py crowd_mood_intraday.py crowd_trap_detector.py backtest_participant_oi.py summarize_participant_oi_backtest.py stock_basket_freshness.py
+          python -m unittest discover -s tests -p 'test_fii_dii_fetch.py' -v
           python -m unittest discover -s tests -p 'test_auto_validation_controller.py' -v
           python -m unittest discover -s tests -p 'test_watchdog_schedule.py' -v
           python -m unittest discover -s tests -p 'test_stock_basket_loader_freshness.py' -v
@@ -144,6 +145,78 @@ jobs:
           python -m unittest discover -s tests -p 'test_trends_slot_grace.py' -v
           python -m unittest discover -s tests -p 'test_trends_timestamp_basis.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_relay.py' -v
+      # PR-only live check: validate the FII/DII NSE endpoint without running
+      # the full production scan or changing data.json.
+      - name: Live NSE FII/DII smoke test
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json
+          from fetch_and_score import fetch_fii_dii
+          result = fetch_fii_dii()
+          print("NSE_FII_DII_SMOKE_RESULT=" + json.dumps(result, ensure_ascii=False))
+          # Show whether either host redirects the API request to the other host.
+          import requests
+          for host in ("www.nseindia.in", "www.nseindia.com"):
+              session = requests.Session()
+              session.headers.update({
+                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+                  "Accept": "application/json, text/plain, */*",
+                  "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8",
+              })
+              report = f"https://{host}/reports/fii-dii"
+              try:
+                  session.get(f"https://{host}/", timeout=15)
+                  session.get(report, timeout=15)
+                  response = session.get(
+                      f"https://{host}/api/fiidiiTradeReact",
+                      headers={"Referer": report}, timeout=20, allow_redirects=False
+                  )
+                  print(
+                      "NSE_FII_DII_HOST_PROBE="
+                      + json.dumps({
+                          "requested_host": host,
+                          "status": response.status_code,
+                          "response_url": response.url,
+                          "location": response.headers.get("Location"),
+                          "content_type": response.headers.get("Content-Type"),
+                          "body_prefix": response.text[:600].replace("\\n", " "),
+                          "cookie_names": sorted(session.cookies.keys()),
+                      }, ensure_ascii=False)
+                  )
+              except Exception as exc:
+                  print("NSE_FII_DII_HOST_PROBE_ERROR=" + json.dumps({
+                      "requested_host": host, "error": str(exc)
+                  }, ensure_ascii=False))
+          # Compare a real browser TLS/client fingerprint; requests headers alone
+          # cannot reproduce the browser TLS handshake seen by Akamai.
+          from curl_cffi import requests as curl_requests
+          try:
+              browser = curl_requests.Session(impersonate="chrome")
+              browser.headers.update({
+                  "Accept": "application/json, text/plain, */*",
+                  "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8",
+                  "Referer": "https://www.nseindia.in/reports/fii-dii",
+                  "Origin": "https://www.nseindia.in",
+                  "Sec-Fetch-Dest": "empty",
+                  "Sec-Fetch-Mode": "cors",
+                  "Sec-Fetch-Site": "same-origin",
+              })
+              browser.get("https://www.nseindia.in/", timeout=20)
+              browser.get("https://www.nseindia.in/reports/fii-dii", timeout=20)
+              response = browser.get("https://www.nseindia.in/api/fiidiiTradeReact", timeout=20)
+              print("NSE_FII_DII_CHROME_IMPERSONATE=" + json.dumps({
+                  "status": response.status_code,
+                  "content_type": response.headers.get("Content-Type"),
+                  "body_prefix": response.text[:600].replace("\\n", " "),
+                  "cookie_names": sorted(browser.cookies.keys()),
+              }, ensure_ascii=False))
+          except Exception as exc:
+              print("NSE_FII_DII_CHROME_IMPERSONATE_ERROR=" + str(exc))
+          if not result.get("ok"):
+              print("NSE FII/DII live check did not return a fresh payload.")
+          PY
       - name: Report Google Trends slot selection
         if: github.event_name != 'pull_request'
         env:

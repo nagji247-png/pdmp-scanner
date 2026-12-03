@@ -4468,40 +4468,78 @@ def build_levels(range_info):
     return levels
 
 
-def fetch_fii_dii():
-    """NSE से FII/DII नेट फ़्लो। NSE अक्सर क्लाउड सर्वर को ब्लॉक करता है,
-    इसलिए फ़ेल होने पर {"ok": False} लौटता है।"""
-    try:
-        s = requests.Session()
-        s.headers.update({
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                          "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
-            "Accept": "application/json, text/plain, */*",
-            "Referer": "https://www.nseindia.com/",
-        })
-        s.get("https://www.nseindia.com", timeout=15)
-        r = s.get("https://www.nseindia.com/api/fiidiiTradeReact", timeout=15)
-        r.raise_for_status()
-        rows = r.json()
-
-        fii = dii = None
-        date = None
-        for row in rows:
-            cat = str(row.get("category", "")).upper()
-            net_raw = str(row.get("netValue", "0")).replace(",", "").strip()
-            net = float(net_raw) if net_raw not in ("", "-") else 0.0
-            date = row.get("date") or date
-            if "FII" in cat or "FPI" in cat:
-                fii = net
-            elif "DII" in cat:
-                dii = net
-
-        if fii is None or dii is None:
-            raise ValueError("FII या DII की संख्या नहीं मिली")
-        return {"ok": True, "as_of": date, "fii": fii, "dii": dii}
-    except Exception as e:
-        return {"ok": False, "error": f"FII/DII नहीं मिला: {e}"}
-
+def fetch_fii_dii(now_utc=None):
+    """NSE FII/DII API; reject a dated payload until the expected EOD session."""
+    now = now_utc or dt.datetime.now(dt.timezone.utc)
+    expected_date = expected_latest_completed_session(
+        now.isoformat(), load_exchange_calendar()
+    )
+    last_error = None
+    for host in ("www.nseindia.in", "www.nseindia.com"):
+        report_url = f"https://{host}/reports/fii-dii"
+        for attempt in range(2):
+            try:
+                # NSE's Akamai edge blocks the standard requests TLS fingerprint
+                # from GitHub Actions. curl_cffi's Chrome impersonation was
+                # verified live in the PR smoke test (HTTP 200 with dated JSON).
+                s = curl_requests.Session(impersonate="chrome")
+                s.headers.update({
+                    "Accept": "application/json, text/plain, */*",
+                    "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8",
+                    "Referer": report_url,
+                    "Origin": f"https://{host}",
+                    "Sec-Fetch-Dest": "empty",
+                    "Sec-Fetch-Mode": "cors",
+                    "Sec-Fetch-Site": "same-origin",
+                })
+                # Warm cookies on the same host as the API request.
+                s.get(f"https://{host}/", timeout=15)
+                s.get(report_url, timeout=15)
+                r = s.get(
+                    f"https://{host}/api/fiidiiTradeReact",
+                    headers={"Referer": report_url},
+                    timeout=20,
+                )
+                r.raise_for_status()
+                rows = r.json()
+                if not isinstance(rows, list):
+                    raise ValueError("NSE FII/DII response list नहीं है")
+                fii = dii = None
+                date = None
+                for row in rows:
+                    if not isinstance(row, dict):
+                        continue
+                    cat = str(row.get("category", "")).upper()
+                    net_raw = str(row.get("netValue", "")).replace(",", "").strip()
+                    if net_raw in ("", "-"):
+                        continue
+                    net = float(net_raw)
+                    date = row.get("date") or date
+                    if "FII" in cat or "FPI" in cat:
+                        fii = net
+                    elif "DII" in cat:
+                        dii = net
+                if fii is None or dii is None or not date:
+                    raise ValueError("FII/DII के मान या रिपोर्ट तारीख नहीं मिली")
+                try:
+                    report_date = dt.datetime.strptime(
+                        str(date).strip(), "%d-%b-%Y"
+                    ).date().isoformat()
+                except ValueError:
+                    report_date = dt.date.fromisoformat(
+                        str(date).strip()[:10]
+                    ).isoformat()
+                if report_date != expected_date:
+                    raise ValueError(
+                        f"NSE FII/DII report date {report_date} "
+                        f"does not match expected session {expected_date}"
+                    )
+                return {"ok": True, "as_of": date, "fii": fii, "dii": dii}
+            except Exception as e:
+                last_error = e
+                if attempt == 0:
+                    time.sleep(2)
+    return {"ok": False, "error": f"FII/DII नहीं मिला: {last_error}"}
 
 def match_relevant(query):
     """उभरती खोज को तभी स्वीकार करता है जब वह Nifty/Sensex से जुड़ी हो
