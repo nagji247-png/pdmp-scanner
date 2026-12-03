@@ -705,11 +705,9 @@ function updateTradeGuard(data) {
   const isWeekday = !["Sat", "Sun"].includes(istPart("weekday"));
   const inRegularSession = isWeekday && minuteOfDay >= (9 * 60 + 15) && minuteOfDay <= (15 * 60 + 30);
 
-  if (inRegularSession) {
-    if (!validTime) reasons.push("डेटा अपडेट का सही टाइमस्टैम्प नहीं मिला");
-    else if (ageMin < -5) reasons.push("डेटा अपडेट का टाइमस्टैम्प भविष्य में है");
-    else if (ageMin > 45) reasons.push("डेटा " + Math.round(ageMin) + " मिनट पुराना है (सीमा 45 मिनट)");
-  }
+  if (!validTime) reasons.push("डेटा अपडेट का सही टाइमस्टैम्प नहीं मिला");
+  else if (ageMin < -5) reasons.push("डेटा अपडेट का टाइमस्टैम्प भविष्य में है");
+  else if (inRegularSession && ageMin > 45) reasons.push("डेटा " + Math.round(ageMin) + " मिनट पुराना है (सीमा 45 मिनट)");
 
   // FII/DII is a daily EOD report, not an intraday feed; its as_of date remains visible
   // in the data card, but its stale fallback flag must not trigger the 45-minute guard.
