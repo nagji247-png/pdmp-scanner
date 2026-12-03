@@ -4469,52 +4469,57 @@ def build_levels(range_info):
 
 
 def fetch_fii_dii():
-    """NSE से FII/DII नेट फ़्लो; आधिकारिक .in होस्ट पर ब्राउज़र-जैसा सेशन और सीमित retry."""
+    """NSE FII/DII API: canonical .in host, then legacy .com host fallback."""
     last_error = None
-    for attempt in range(3):
-        try:
-            s = requests.Session()
-            s.headers.update({
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                              "AppleWebKit/537.36 (KHTML, like Gecko) "
-                              "Chrome/131.0.0.0 Safari/537.36",
-                "Accept": "application/json, text/plain, */*",
-                "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8",
-                "Referer": "https://www.nseindia.in/reports/fii-dii",
-                "Connection": "keep-alive",
-            })
-            # Cookie उसी आधिकारिक host से लें जिस पर API अब redirect हो रही है।
-            s.get("https://www.nseindia.in/", timeout=15)
-            s.get("https://www.nseindia.in/reports/fii-dii", timeout=15)
-            r = s.get(
-                "https://www.nseindia.in/api/fiidiiTradeReact",
-                headers={"Referer": "https://www.nseindia.in/reports/fii-dii"},
-                timeout=20,
-            )
-            r.raise_for_status()
-            rows = r.json()
-
-            fii = dii = None
-            date = None
-            for row in rows:
-                cat = str(row.get("category", "")).upper()
-                net_raw = str(row.get("netValue", "0")).replace(",", "").strip()
-                net = float(net_raw) if net_raw not in ("", "-") else 0.0
-                date = row.get("date") or date
-                if "FII" in cat or "FPI" in cat:
-                    fii = net
-                elif "DII" in cat:
-                    dii = net
-
-            if fii is None or dii is None:
-                raise ValueError("FII या DII की संख्या नहीं मिली")
-            return {"ok": True, "as_of": date, "fii": fii, "dii": dii}
-        except Exception as e:
-            last_error = e
-            if attempt < 2:
-                time.sleep(2 * (attempt + 1))
+    for host in ("www.nseindia.in", "www.nseindia.com"):
+        report_url = f"https://{host}/reports/fii-dii"
+        for attempt in range(2):
+            try:
+                s = requests.Session()
+                s.headers.update({
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                                  "AppleWebKit/537.36 (KHTML, like Gecko) "
+                                  "Chrome/131.0.0.0 Safari/537.36",
+                    "Accept": "application/json, text/plain, */*",
+                    "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8",
+                    "Referer": report_url,
+                    "Connection": "keep-alive",
+                })
+                # Warm cookies on the same host as the API request.
+                s.get(f"https://{host}/", timeout=15)
+                s.get(report_url, timeout=15)
+                r = s.get(
+                    f"https://{host}/api/fiidiiTradeReact",
+                    headers={"Referer": report_url},
+                    timeout=20,
+                )
+                r.raise_for_status()
+                rows = r.json()
+                if not isinstance(rows, list):
+                    raise ValueError("NSE FII/DII response list नहीं है")
+                fii = dii = None
+                date = None
+                for row in rows:
+                    if not isinstance(row, dict):
+                        continue
+                    cat = str(row.get("category", "")).upper()
+                    net_raw = str(row.get("netValue", "")).replace(",", "").strip()
+                    if net_raw in ("", "-"):
+                        continue
+                    net = float(net_raw)
+                    date = row.get("date") or date
+                    if "FII" in cat or "FPI" in cat:
+                        fii = net
+                    elif "DII" in cat:
+                        dii = net
+                if fii is None or dii is None or not date:
+                    raise ValueError("FII/DII के मान या रिपोर्ट तारीख नहीं मिली")
+                return {"ok": True, "as_of": date, "fii": fii, "dii": dii}
+            except Exception as e:
+                last_error = e
+                if attempt == 0:
+                    time.sleep(2)
     return {"ok": False, "error": f"FII/DII नहीं मिला: {last_error}"}
-
 
 def match_relevant(query):
     """उभरती खोज को तभी स्वीकार करता है जब वह Nifty/Sensex से जुड़ी हो
