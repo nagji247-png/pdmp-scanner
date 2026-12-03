@@ -3704,5 +3704,26 @@
       "outcome": "continued"
     },
     "baseline_source": "Yahoo Finance"
+  },
+  {
+    "key": "2026-12-03|HDFCBANK",
+    "date": "2026-12-03",
+    "instrument": "HDFCBANK",
+    "score": 6.3,
+    "event_time_utc": "2026-12-03T11:27:41Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": null,
+    "baseline_time": null,
+    "baseline_attempted": false,
+    "intraday_source": "Awaiting verified 5-minute candle source",
+    "after_30m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
+    },
+    "after_60m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
+    }
   }
 ]
