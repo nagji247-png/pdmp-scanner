@@ -696,9 +696,13 @@ function updateTradeGuard(data) {
 
   // 45-minute snapshot freshness is an intraday rule: NSE regular session, IST.
   // Outside the session, the last completed scan is not expected to refresh every 45 minutes.
-  const nowIst = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
-  const minuteOfDay = nowIst.getHours() * 60 + nowIst.getMinutes();
-  const isWeekday = nowIst.getDay() >= 1 && nowIst.getDay() <= 5;
+  const istParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata", weekday: "short", hour: "2-digit",
+    minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date());
+  const istPart = type => istParts.find(part => part.type === type)?.value;
+  const minuteOfDay = Number(istPart("hour")) * 60 + Number(istPart("minute"));
+  const isWeekday = !["Sat", "Sun"].includes(istPart("weekday"));
   const inRegularSession = isWeekday && minuteOfDay >= (9 * 60 + 15) && minuteOfDay <= (15 * 60 + 30);
 
   if (inRegularSession) {
