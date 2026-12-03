@@ -42,7 +42,7 @@ export default {
 
     const expected = env.NSE_RELAY_TOKEN || "";
     const supplied = request.headers.get("x-proxy-token") ||
-      (request.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "");
+      (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
     if (!expected || supplied !== expected) return json({ ok: false, error: "unauthorized" }, 401);
 
     const target = allowedTarget(url.searchParams.get("url") || "");
