@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T15:52:00+05:30",
+  "updated_at": "2026-12-03T16:01:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -85931,6 +85931,97 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-03|Financial Services|BEARISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "Financial Services",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-03",
+      "signal_time_ist": "2026-12-03T16:01:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "HDFCBANK": 862.0,
+        "SBIN": 1116.0
+      },
+      "source": "NSDL FPI sector flow change",
+      "details": {
+        "kind": "flow",
+        "net_equity_change_cr": -8856.0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-03|Metals & Mining|BEARISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "Metals & Mining",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-03",
+      "signal_time_ist": "2026-12-03T16:01:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "HINDALCO": 914.25
+      },
+      "source": "NSDL FPI sector flow change",
+      "details": {
+        "kind": "flow",
+        "net_equity_change_cr": -4713.0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-03|Healthcare|BULLISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "Healthcare",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-03",
+      "signal_time_ist": "2026-12-03T16:01:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "APOLLOHOSP": 9384.0
+      },
+      "source": "NSDL FPI sector flow change",
+      "details": {
+        "kind": "flow",
+        "net_equity_change_cr": 2936.0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-03|Construction|BEARISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "Construction",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-03",
+      "signal_time_ist": "2026-12-03T16:01:00+05:30",
+      "entry_price": null,
+      "member_prices": {},
+      "source": "NSDL FPI sector flow change",
+      "details": {
+        "kind": "flow",
+        "net_equity_change_cr": -2236.0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -85949,12 +86040,12 @@
       "sample_size": 56
     },
     "LATEST ACTIVITY ALERTS": {
-      "total": 137,
+      "total": 141,
       "correct": 23,
       "incorrect": 26,
       "flat": 1,
       "unverified": 54,
-      "pending": 33,
+      "pending": 37,
       "accuracy_pct": 46.94,
       "average_profit_pct": 5.3878,
       "average_loss_pct": 2.6856,
