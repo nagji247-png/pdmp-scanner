@@ -37,7 +37,9 @@ class FiiDiiFetchTests(unittest.TestCase):
             {"category": "DII", "netValue": "2,345.60", "date": "03-Dec-2026"},
         ]
         session = Session([Response(payload)])
-        with patch("fetch_and_score.requests.Session", return_value=session):
+        with patch("fetch_and_score.expected_latest_completed_session", return_value="2026-12-03"), patch(
+            "fetch_and_score.requests.Session", return_value=session
+        ):
             result = fetch_and_score.fetch_fii_dii()
 
         self.assertTrue(result["ok"])
@@ -66,9 +68,9 @@ class FiiDiiFetchTests(unittest.TestCase):
             Session([Response(status=403)]),
             Session([Response(payload)]),
         ]
-        with patch("fetch_and_score.requests.Session", side_effect=sessions), patch(
-            "fetch_and_score.time.sleep"
-        ) as sleep:
+        with patch("fetch_and_score.expected_latest_completed_session", return_value="2026-12-03"), patch(
+            "fetch_and_score.requests.Session", side_effect=sessions
+        ), patch("fetch_and_score.time.sleep") as sleep:
             result = fetch_and_score.fetch_fii_dii()
 
         self.assertTrue(result["ok"])
@@ -86,9 +88,9 @@ class FiiDiiFetchTests(unittest.TestCase):
             Session([Response(status=403)]),
             Session([Response(payload)]),
         ]
-        with patch("fetch_and_score.requests.Session", side_effect=sessions), patch(
-            "fetch_and_score.time.sleep"
-        ):
+        with patch("fetch_and_score.expected_latest_completed_session", return_value="2026-12-03"), patch(
+            "fetch_and_score.requests.Session", side_effect=sessions
+        ), patch("fetch_and_score.time.sleep"):
             result = fetch_and_score.fetch_fii_dii()
         self.assertTrue(result["ok"])
         self.assertEqual(result["fii"], 321.0)
@@ -97,6 +99,26 @@ class FiiDiiFetchTests(unittest.TestCase):
             "https://www.nseindia.com/api/fiidiiTradeReact",
             [call[0] for call in sessions[2].calls],
         )
+
+
+    def test_rejects_successful_payload_from_previous_session(self):
+        payload = [
+            {"category": "FII/FPI", "netValue": "-1096.08", "date": "02-Dec-2026"},
+            {"category": "DII", "netValue": "18.03", "date": "02-Dec-2026"},
+        ]
+        sessions = [
+            Session([Response(payload)]),
+            Session([Response(payload)]),
+            Session([Response(payload)]),
+            Session([Response(payload)]),
+        ]
+        with patch("fetch_and_score.expected_latest_completed_session", return_value="2026-12-03"), patch(
+            "fetch_and_score.requests.Session", side_effect=sessions
+        ), patch("fetch_and_score.time.sleep"):
+            result = fetch_and_score.fetch_fii_dii()
+
+        self.assertFalse(result["ok"])
+        self.assertIn("does not match expected session 2026-12-03", result["error"])
 
     def test_does_not_fabricate_values_after_all_retries_fail(self):
         sessions = [
