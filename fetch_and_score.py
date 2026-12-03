@@ -5318,8 +5318,7 @@ def fetch_asset_directional_trends_diagnostics():
             )
             # Google Trends throttling is a hard stop. Do not continue with
             # the remaining four-phrase batches after a 429/rate-limit response.
-            lowered = reason.lower()
-            if "429" in lowered or "too many requests" in lowered or "rate limit" in lowered:
+            if is_google_trends_rate_limited(reason):
                 for pending_asset, pending_spec in assets[position + 1:]:
                     output[pending_asset] = {
                         "available": False,
