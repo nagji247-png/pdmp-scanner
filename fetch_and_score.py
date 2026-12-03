@@ -4486,7 +4486,12 @@ def fetch_fii_dii(now_utc=None):
                                   "Chrome/131.0.0.0 Safari/537.36",
                     "Accept": "application/json, text/plain, */*",
                     "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8",
+                    "Accept-Encoding": "gzip, deflate, br",
                     "Referer": report_url,
+                    "Origin": f"https://{host}",
+                    "Sec-Fetch-Dest": "empty",
+                    "Sec-Fetch-Mode": "cors",
+                    "Sec-Fetch-Site": "same-origin",
                     "Connection": "keep-alive",
                 })
                 # Warm cookies on the same host as the API request.
