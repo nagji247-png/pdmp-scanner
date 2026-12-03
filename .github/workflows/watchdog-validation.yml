@@ -5,6 +5,11 @@ on:
     paths:
       - "watchdog_data_reader.py"
       - "tests/test_watchdog_data_reader.py"
+      - "watchdog_trends_recovery.py"
+      - "tests/test_watchdog_trends_recovery.py"
+      - "auto_validation_recovery.py"
+      - "tests/test_auto_validation_recovery.py"
+      - ".github/workflows/auto-validation-recovery.yml"
       - ".github/workflows/scan-watchdog.yml"
       - ".github/workflows/watchdog-validation.yml"
   push:
@@ -12,6 +17,11 @@ on:
     paths:
       - "watchdog_data_reader.py"
       - "tests/test_watchdog_data_reader.py"
+      - "watchdog_trends_recovery.py"
+      - "tests/test_watchdog_trends_recovery.py"
+      - "auto_validation_recovery.py"
+      - "tests/test_auto_validation_recovery.py"
+      - ".github/workflows/auto-validation-recovery.yml"
       - ".github/workflows/scan-watchdog.yml"
       - ".github/workflows/watchdog-validation.yml"
 
@@ -27,6 +37,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Validate syntax
-        run: python -m py_compile watchdog_data_reader.py
-      - name: Test large, empty, malformed, and retry responses offline
-        run: python -m unittest discover -s tests -p 'test_watchdog_data_reader.py' -v
+        run: python -m py_compile watchdog_data_reader.py watchdog_trends_recovery.py auto_validation_recovery.py
+      - name: Test watchdog data reader and Trends recovery policy offline
+        run: |
+          python -m unittest discover -s tests -p 'test_watchdog_data_reader.py' -v
+          python -m unittest discover -s tests -p 'test_watchdog_trends_recovery.py' -v
+          python -m unittest discover -s tests -p 'test_auto_validation_recovery.py' -v

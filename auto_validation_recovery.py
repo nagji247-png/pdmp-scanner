@@ -108,6 +108,48 @@ def github_request(url: str, token: str, method: str = "GET", body: dict | None 
         raise RuntimeError(f"GitHub API {exc.code}: {detail}") from exc
 
 
+def choose_trends_recovery_slot(daily_slots: dict, now: dt.datetime | None = None) -> str | None:
+    """Choose the latest elapsed, not-yet-valid slot for a bounded late refresh.
+
+    A late refresh may update the current Trends reading, but fetch_and_score
+    keeps the scheduled daily average incomplete when the original 45-minute
+    slot window has passed. This avoids pretending a late sample was on-time.
+    """
+    now = (now or dt.datetime.now(UTC)).astimezone(UTC)
+    ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    local_now = now.astimezone(ist)
+    if not isinstance(daily_slots, dict) or daily_slots.get("date") != local_now.date().isoformat():
+        return None
+    records = daily_slots.get("slots")
+    records = records if isinstance(records, dict) else {}
+    slots = (("1900", dt.time(19, 0)), ("1300", dt.time(13, 0)),
+             ("1100", dt.time(11, 0)), ("0915", dt.time(9, 15)))
+    for slot_id, slot_time in slots:
+        scheduled = dt.datetime.combine(local_now.date(), slot_time, tzinfo=ist)
+        if local_now < scheduled:
+            continue
+        record = records.get(slot_id)
+        if isinstance(record, dict) and str(record.get("status", "")).lower() == "success":
+            source_stamp = record.get("source_data_time")
+            try:
+                source_age = (now - parse_time(source_stamp)).total_seconds() / 60
+            except (TypeError, ValueError):
+                source_age = float("inf")
+            if 0 <= source_age <= 150:
+                continue
+            # A nominal success with a missing, malformed, future, or stale
+            # source timestamp is not valid evidence; retry this exact slot.
+            return slot_id
+        # Late recovery must be based on an explicit same-day ledger entry.
+        # An absent later slot is not proof it was missed; do not leap over a
+        # known stale/successful sample by inferring a missing record.
+        if isinstance(record, dict) and str(record.get("status", "")).lower() in {
+            "missed", "failed", "pending"
+        }:
+            return slot_id
+    return None
+
+
 def run_recovery(repo: str, token: str, report: dict) -> dict:
     snapshots = report.get("snapshot_file_checks") or {}
     histories = {}
@@ -125,7 +167,7 @@ def run_recovery(repo: str, token: str, report: dict) -> dict:
             # PDMP Scan run blocks a second concurrent Trends request.
             runs = [
                 item for item in runs
-                if item.get("event") == "repository_dispatch"
+                if item.get("event") in {"repository_dispatch", "workflow_dispatch"}
                 or item.get("status") in ACTIVE_STATUSES
             ]
         histories[filename] = runs
@@ -135,25 +177,32 @@ def run_recovery(repo: str, token: str, report: dict) -> dict:
         return {"status": "SKIPPED", "reason": reason}
     target_filename = reason
     if workflow == "repository_dispatch:trends-slot-recovery":
-        now_ist = dt.datetime.now(UTC).astimezone(dt.timezone(dt.timedelta(hours=5, minutes=30)))
-        slots = (("0915", dt.time(9, 15)), ("1100", dt.time(11, 0)),
-                 ("1300", dt.time(13, 0)), ("1900", dt.time(19, 0)))
-        eligible = []
-        for slot_id, slot_time in slots:
-            expected = dt.datetime.combine(now_ist.date(), slot_time, tzinfo=now_ist.tzinfo)
-            delay = (now_ist - expected).total_seconds() / 60
-            if 0 <= delay <= 45:
-                eligible.append((delay, slot_id))
-        if not eligible:
-            return {"status": "SKIPPED", "reason": "no Google Trends slot is inside its 45-minute recovery window"}
-        slot_id = min(eligible)[1]
-        endpoint = f"https://api.github.com/repos/{repo}/dispatches"
-        github_request(endpoint, token, method="POST", body={
-            "event_type": "trends-slot-recovery",
-            "client_payload": {"trends_slot": slot_id},
-        })
-        target_filename = f"google_trends:{slot_id}"
-        workflow = "scan.yml (repository_dispatch)"
+        trends_report = report.get("google_trends") or {}
+        slot_id = choose_trends_recovery_slot(
+            trends_report.get("daily_slots"), dt.datetime.now(UTC)
+        )
+        if slot_id:
+            endpoint = f"https://api.github.com/repos/{repo}/dispatches"
+            github_request(endpoint, token, method="POST", body={
+                "event_type": "trends-slot-recovery",
+                "client_payload": {"trends_slot": slot_id},
+            })
+            target_filename = f"google_trends:{slot_id}"
+            workflow = "scan.yml (repository_dispatch)"
+        else:
+            # After midnight, yesterday's missed slot IDs must not be replayed
+            # as today's slots. Use a plain manual scan to refresh the current
+            # timestamped Trends reading; this does not complete any daily slot.
+            daily_slots = trends_report.get("daily_slots")
+            ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+            today = dt.datetime.now(UTC).astimezone(ist).date().isoformat()
+            ledger_date = daily_slots.get("date") if isinstance(daily_slots, dict) else None
+            if ledger_date == today:
+                return {"status": "SKIPPED", "reason": "no elapsed same-day Google Trends slot needs a fresh reading"}
+            endpoint = f"https://api.github.com/repos/{repo}/actions/workflows/scan.yml/dispatches"
+            github_request(endpoint, token, method="POST", body={"ref": "main"})
+            target_filename = "google_trends:latest-refresh"
+            workflow = "scan.yml (workflow_dispatch)"
     else:
         endpoint = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow}/dispatches"
         github_request(endpoint, token, method="POST", body={"ref": "main"})
