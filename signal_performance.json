@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T04:56:00+05:30",
+  "updated_at": "2026-12-03T05:31:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -85164,6 +85164,26 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2026-12-03|SENSEX|BULLISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "SENSEX",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-03",
+      "signal_time_ist": "2026-12-03T05:31:45+05:30",
+      "entry_price": null,
+      "member_prices": {},
+      "source": "Google Finance direct SENSEX quote · पिछला बंद भाव",
+      "details": {
+        "contrarian_score": -8.8
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -85224,12 +85244,12 @@
       "sample_size": 1023
     },
     "NEXT-SESSION REVERSAL": {
-      "total": 46,
+      "total": 47,
       "correct": 9,
       "incorrect": 8,
       "flat": 0,
       "unverified": 19,
-      "pending": 10,
+      "pending": 11,
       "accuracy_pct": 52.94,
       "average_profit_pct": 1.0697,
       "average_loss_pct": 1.2693,
