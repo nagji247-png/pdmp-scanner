@@ -4468,8 +4468,12 @@ def build_levels(range_info):
     return levels
 
 
-def fetch_fii_dii():
-    """NSE FII/DII API: canonical .in host, then legacy .com host fallback."""
+def fetch_fii_dii(now_utc=None):
+    """NSE FII/DII API; reject a dated payload until the expected EOD session."""
+    now = now_utc or dt.datetime.now(dt.timezone.utc)
+    expected_date = expected_latest_completed_session(
+        now.isoformat(), load_exchange_calendar()
+    )
     last_error = None
     for host in ("www.nseindia.in", "www.nseindia.com"):
         report_url = f"https://{host}/reports/fii-dii"
@@ -4514,6 +4518,19 @@ def fetch_fii_dii():
                         dii = net
                 if fii is None or dii is None or not date:
                     raise ValueError("FII/DII के मान या रिपोर्ट तारीख नहीं मिली")
+                try:
+                    report_date = dt.datetime.strptime(
+                        str(date).strip(), "%d-%b-%Y"
+                    ).date().isoformat()
+                except ValueError:
+                    report_date = dt.date.fromisoformat(
+                        str(date).strip()[:10]
+                    ).isoformat()
+                if report_date != expected_date:
+                    raise ValueError(
+                        f"NSE FII/DII report date {report_date} "
+                        f"does not match expected session {expected_date}"
+                    )
                 return {"ok": True, "as_of": date, "fii": fii, "dii": dii}
             except Exception as e:
                 last_error = e
