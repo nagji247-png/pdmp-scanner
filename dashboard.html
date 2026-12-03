@@ -694,17 +694,30 @@ function updateTradeGuard(data) {
   const ageMin = validTime ? (Date.now() - updated.getTime()) / 60000 : Infinity;
   const reasons = [];
 
+  // 45-minute snapshot freshness is an intraday rule: NSE regular session, IST.
+  // Outside the session, the last completed scan is not expected to refresh every 45 minutes.
+  const istParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata", weekday: "short", hour: "2-digit",
+    minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date(Date.now()));
+  const istPart = type => istParts.find(part => part.type === type)?.value;
+  const minuteOfDay = Number(istPart("hour")) * 60 + Number(istPart("minute"));
+  const isWeekday = !["Sat", "Sun"].includes(istPart("weekday"));
+  const inRegularSession = isWeekday && minuteOfDay >= (9 * 60 + 15) && minuteOfDay <= (15 * 60 + 30);
+
   if (!validTime) reasons.push("डेटा अपडेट का सही टाइमस्टैम्प नहीं मिला");
   else if (ageMin < -5) reasons.push("डेटा अपडेट का टाइमस्टैम्प भविष्य में है");
-  else if (ageMin > 45) reasons.push("डेटा " + Math.round(ageMin) + " मिनट पुराना है (सीमा 45 मिनट)");
+  else if (inRegularSession && ageMin > 45) reasons.push("डेटा " + Math.round(ageMin) + " मिनट पुराना है (सीमा 45 मिनट)");
 
-  // किसी भी nested source (Trends/news/FII-DII आदि) का stale flag ट्रेड रोकता है।
-  function hasStaleFlag(value) {
+  // FII/DII is a daily EOD report, not an intraday feed; its as_of date remains visible
+  // in the data card, but its stale fallback flag must not trigger the 45-minute guard.
+  function hasStaleFlag(value, key) {
     if (!value || typeof value !== "object") return false;
+    if (key === "fii_dii") return false;
     if (value.stale === true) return true;
-    return Object.keys(value).some(key => hasStaleFlag(value[key]));
+    return Object.keys(value).some(childKey => hasStaleFlag(value[childKey], childKey));
   }
-  if (hasStaleFlag(data)) reasons.push("कम-से-कम एक डेटा स्रोत पुराना/fallback डेटा दिखा रहा है");
+  if (hasStaleFlag(data, "")) reasons.push("कम-से-कम एक डेटा स्रोत पुराना/fallback डेटा दिखा रहा है");
 
   if (reasons.length) {
     box.className = "block";
