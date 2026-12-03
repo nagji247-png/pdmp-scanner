@@ -58,6 +58,10 @@ class FiiDiiFetchTests(unittest.TestCase):
             session.calls[-1][1]["headers"]["Referer"],
             "https://www.nseindia.in/reports/fii-dii",
         )
+        self.assertEqual(session.headers["Sec-Fetch-Dest"], "empty")
+        self.assertEqual(session.headers["Sec-Fetch-Mode"], "cors")
+        self.assertEqual(session.headers["Sec-Fetch-Site"], "same-origin")
+        self.assertEqual(session.headers["Origin"], "https://www.nseindia.in")
 
     def test_retries_transient_nse_failure_then_returns_fresh_data(self):
         payload = [
