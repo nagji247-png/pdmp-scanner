@@ -155,6 +155,36 @@ jobs:
           from fetch_and_score import fetch_fii_dii
           result = fetch_fii_dii()
           print("NSE_FII_DII_SMOKE_RESULT=" + json.dumps(result, ensure_ascii=False))
+          # Show whether either host redirects the API request to the other host.
+          import requests
+          for host in ("www.nseindia.in", "www.nseindia.com"):
+              session = requests.Session()
+              session.headers.update({
+                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+                  "Accept": "application/json, text/plain, */*",
+                  "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8",
+              })
+              report = f"https://{host}/reports/fii-dii"
+              try:
+                  session.get(f"https://{host}/", timeout=15)
+                  session.get(report, timeout=15)
+                  response = session.get(
+                      f"https://{host}/api/fiidiiTradeReact",
+                      headers={"Referer": report}, timeout=20, allow_redirects=False
+                  )
+                  print(
+                      "NSE_FII_DII_HOST_PROBE="
+                      + json.dumps({
+                          "requested_host": host,
+                          "status": response.status_code,
+                          "response_url": response.url,
+                          "location": response.headers.get("Location"),
+                      }, ensure_ascii=False)
+                  )
+              except Exception as exc:
+                  print("NSE_FII_DII_HOST_PROBE_ERROR=" + json.dumps({
+                      "requested_host": host, "error": str(exc)
+                  }, ensure_ascii=False))
           if not result.get("ok"):
               print("NSE FII/DII live check did not return a fresh payload.")
           PY
