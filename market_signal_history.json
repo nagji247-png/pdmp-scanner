@@ -181991,13 +181991,13 @@
     },
     {
       "date": "2026-12-03",
-      "captured_at_utc": "2026-12-03T16:13Z",
-      "captured_at_ist": "2026-12-03T21:43+05:30",
+      "captured_at_utc": "2026-12-03T16:45Z",
+      "captured_at_ist": "2026-12-03T22:16+05:30",
       "price_source_note": "Index close must be dated to this trading session",
-      "news_capture_time_utc": "2026-12-03T16:13Z",
+      "news_capture_time_utc": "2026-12-03T16:45Z",
       "trends": {
         "valid": false,
-        "reason": "नया Google Trends डेटा नहीं मिला। hourly_1d: 404 Client Error: Not Found for url: https://trinetra-google-trends.suncity247.workers.dev/proxy?url=https%3A%2F%2Ftrends.google.com%2Ftrends%2Fexplore%2F%3Fgeo%3DIN | hourly_7d: 404 Client Error: Not Found for url: https://trinetra-google-trends.suncity247.workers.dev/proxy?url=https%3A%2F%2Ftrends.google.com%2Ftrends%2Fexplore%2F%3Fgeo%3DIN | related_1d: 404 Client Error: Not Found for url: https://trinetra-google-trends.suncity247.workers.dev/proxy?url=https%3A%2F%2Ftrends.google.com%2Ftrends%2Fexplore%2F%3Fgeo%3DIN | related_7d: 404 Client Error: Not Found for url: https://trinetra-google-trends.suncity247.workers.dev/proxy?url=https%3A%2F%2Ftrends.google.com%2Ftrends%2Fexplore%2F%3Fgeo%3DIN",
+        "reason": "नई Google Trends reading उपलब्ध नहीं; अगला तय स्कैन आने पर जाँच होगी",
         "daily_complete": false,
         "daily_slot_evidence": {
           "date": "2026-12-03",
@@ -182035,84 +182035,84 @@
       },
       "market_news_context": {
         "ok": true,
-        "as_of": "2026-12-03T16:13Z",
+        "as_of": "2026-12-03T16:45Z",
         "items": [
           {
             "topic": "RBI नीति",
-            "title": "RBI Repo Rate Decision: Will Your Home And Car Loans Become More Expensive?",
-            "source": "NDTV",
+            "title": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations",
+            "source": "Kotak Neo",
             "score": 0,
-            "age_hours": 1.0
+            "age_hours": 0.2
           },
           {
             "topic": "RBI नीति",
             "title": "RBI MPC December Policy Preview: Repo Rate Hike Expected Amid Inflation Concerns",
             "source": "CNBC TV18",
             "score": 0,
-            "age_hours": 1.0
+            "age_hours": 1.5
+          },
+          {
+            "topic": "RBI नीति",
+            "title": "RBI Repo Rate Decision: Will Your Home And Car Loans Become More Expensive?",
+            "source": "NDTV",
+            "score": 0,
+            "age_hours": 1.6
           },
           {
             "topic": "अमेरिकी Fed और ब्याज दर",
             "title": "Wall Street falls as investors assess labor market data ahead of payrolls report",
             "source": "TradingView",
             "score": -1,
-            "age_hours": 1.7
+            "age_hours": 2.2
           },
           {
             "topic": "अमेरिकी Fed और ब्याज दर",
             "title": "Federal Reserve interest rate decision expected soon",
             "source": "WZZM13.com",
             "score": 0,
-            "age_hours": 1.8
+            "age_hours": 2.3
           },
           {
             "topic": "कच्चा तेल",
             "title": "Oil prices decline",
             "source": "News On AIR",
             "score": -1,
-            "age_hours": 2.2
+            "age_hours": 2.8
           },
           {
             "topic": "अमेरिकी Fed और ब्याज दर",
             "title": "The Fed is ready to raise interest rates. Could the November jobs report throw a curveball?",
             "source": "MarketWatch",
             "score": 0,
-            "age_hours": 2.3
-          },
-          {
-            "topic": "RBI नीति",
-            "title": "RBI Monetary Policy Date and Time: Check December 4 Repo Rate Decision Schedule and Rate Hike Expectations",
-            "source": "Kotak Neo",
-            "score": 0,
-            "age_hours": 2.7
+            "age_hours": 2.9
           },
           {
             "topic": "कच्चा तेल",
             "title": "Oil Prices Fall as Rising U.S. Inventories Offset Middle East Supply Fears",
             "source": "WSJ",
             "score": -1,
-            "age_hours": 3.0
+            "age_hours": 3.5
           },
           {
             "topic": "RBI नीति",
             "title": "RBI likely to hike repo rate by 25 bps to 5.75% in December, retain tightening stance: Union Bank Research",
             "source": "bfsi.economictimes.indiatimes.com",
             "score": 0,
-            "age_hours": 3.0
+            "age_hours": 3.6
           },
           {
             "topic": "कच्चा तेल",
             "title": "Crude Oil Price Forecast: Four Straight Inventory Builds Challenge Bulls",
             "source": "FXEmpire",
             "score": 0,
-            "age_hours": 3.2
+            "age_hours": 3.7
           },
           {
-            "topic": "अमेरिकी Fed और ब्याज दर",
-            "title": "Gold Edges Lower as Markets Await US Jobs Data",
-            "source": "وكالة الأنباء العمانية (العمانية)",
-            "score": -1,
-            "age_hours": 4.1
+            "topic": "RBI नीति",
+            "title": "RBI Rate Hike: How Will Equities React If MPC Surprises With A Bigger 50 Bps Hike",
+            "source": "Outlook Money",
+            "score": 0,
+            "age_hours": 3.8
           },
           {
             "topic": "कच्चा तेल",
@@ -182152,46 +182152,50 @@
             },
             "components": {
               "news": {
-                "score": -0.17,
+                "score": 0.0,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-12-03",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-03T16:13Z",
-                "newest_headline_published_at": "2026-12-03T11:35:47Z",
-                "oldest_headline_published_at": "2026-12-03T04:50:56Z",
+                "observed_at": "2026-12-03T16:45Z",
+                "newest_headline_published_at": "2026-12-03T15:42:59Z",
+                "oldest_headline_published_at": "2026-12-03T07:09:29Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-                "evidence_count": 6,
+                "evidence_count": 7,
                 "publishers": [
                   "HDFC Sky",
                   "Investing.com",
-                  "Kotak Neo"
+                  "Kotak Neo",
+                  "TradingView",
+                  "Upstox"
                 ],
                 "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-                "newest_headline_age_h": 4.62,
+                "newest_headline_age_h": 1.05,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
             },
             "provisional_components": {
               "news": {
-                "score": -0.17,
+                "score": 0.0,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-12-03",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-03T16:13Z",
-                "newest_headline_published_at": "2026-12-03T11:35:47Z",
-                "oldest_headline_published_at": "2026-12-03T04:50:56Z",
+                "observed_at": "2026-12-03T16:45Z",
+                "newest_headline_published_at": "2026-12-03T15:42:59Z",
+                "oldest_headline_published_at": "2026-12-03T07:09:29Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-                "evidence_count": 6,
+                "evidence_count": 7,
                 "publishers": [
                   "HDFC Sky",
                   "Investing.com",
-                  "Kotak Neo"
+                  "Kotak Neo",
+                  "TradingView",
+                  "Upstox"
                 ],
                 "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-                "newest_headline_age_h": 4.62,
+                "newest_headline_age_h": 1.05,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               },
@@ -182223,7 +182227,7 @@
             },
             "provisional_final": {
               "status": "available",
-              "score": -0.69,
+              "score": -0.6,
               "included_components": [
                 "news",
                 "eod_oi"
@@ -182341,9 +182345,9 @@
                 "validation_status": "VALIDATION_PENDING",
                 "upstream_eligible": false,
                 "upstream_validation_status": "NOT_VALIDATED",
-                "score": -5.8,
+                "score": -0.8,
                 "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
-                "source_date": "2026-12-02",
+                "source_date": "2026-12-03",
                 "observations": 1,
                 "withheld_reason": "Stock Basket has insufficient forward observations and methodology validation pending",
                 "display_only": false,
@@ -182392,7 +182396,7 @@
               },
               "exploratory_score": {
                 "status": "exploratory",
-                "score": -2.5,
+                "score": -0.83,
                 "research_only": true,
                 "validation_status": "NOT_VALIDATED",
                 "label": "EXPLORATORY · UNVALIDATED · EDUCATIONAL ONLY",
@@ -182424,10 +182428,10 @@
                     "validation_status": "NOT_VALIDATED"
                   },
                   "stock_basket": {
-                    "score": -5.8,
+                    "score": -0.8,
                     "weight": 1.0,
                     "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
-                    "source_date": "2026-12-02",
+                    "source_date": "2026-12-03",
                     "observations": 1,
                     "validation_status": "NOT_VALIDATED"
                   }
@@ -182713,10 +182717,10 @@
             },
             "experimental_combined_scope": "TEST ONLY · NSE EOD Option OI, ATM ±5/±10 CE-PE, CLIENT CE/PE, CLIENT Futures, symbol-specific Index Futures, Stock Basket; NEWS, Google Trends, Search and sentiment excluded",
             "stock_basket_diagnostic": {
-              "score": -5.8,
+              "score": -0.8,
               "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
-              "source_date": "2026-12-02",
-              "diagnostic_updated_at_utc": "2026-12-02T15:01:33Z",
+              "source_date": "2026-12-03",
+              "diagnostic_updated_at_utc": "2026-12-03T16:45:02Z",
               "research_only": true,
               "score_eligible": false,
               "included": false,
@@ -182725,460 +182729,460 @@
               "expected": 50,
               "matched": 50,
               "coverage_pct": 100.0,
-              "advances": 10,
-              "declines": 39,
-              "unchanged": 1,
+              "advances": 23,
+              "declines": 27,
+              "unchanged": 0,
               "method": "10 * (advances - declines) / verified matched constituent count; equal member count",
               "constituents": [
                 {
                   "symbol": "ADANIENT",
                   "instrument_id": "",
                   "isin": "INE423A01024",
-                  "close": 2610.0,
-                  "previous_close": 2618.0,
-                  "change_pct": -0.3056,
-                  "volume": 1340774
+                  "close": 2601.0,
+                  "previous_close": 2610.0,
+                  "change_pct": -0.3448,
+                  "volume": 1113913
                 },
                 {
                   "symbol": "ADANIPORTS",
                   "instrument_id": "",
                   "isin": "INE742F01042",
-                  "close": 1904.0,
-                  "previous_close": 1867.6,
-                  "change_pct": 1.949,
-                  "volume": 3827906
+                  "close": 1921.9,
+                  "previous_close": 1904.0,
+                  "change_pct": 0.9401,
+                  "volume": 1834585
                 },
                 {
                   "symbol": "APOLLOHOSP",
                   "instrument_id": "",
                   "isin": "INE437A01024",
-                  "close": 9108.0,
-                  "previous_close": 9110.0,
-                  "change_pct": -0.022,
-                  "volume": 464191
+                  "close": 9384.0,
+                  "previous_close": 9108.0,
+                  "change_pct": 3.0303,
+                  "volume": 386989
                 },
                 {
                   "symbol": "ASIANPAINT",
                   "instrument_id": "",
                   "isin": "INE021A01026",
-                  "close": 2573.8,
-                  "previous_close": 2586.4,
-                  "change_pct": -0.4872,
-                  "volume": 1392351
+                  "close": 2586.8,
+                  "previous_close": 2573.8,
+                  "change_pct": 0.5051,
+                  "volume": 668545
                 },
                 {
                   "symbol": "AXISBANK",
                   "instrument_id": "",
                   "isin": "INE238A01034",
-                  "close": 1408.8,
-                  "previous_close": 1410.4,
-                  "change_pct": -0.1134,
-                  "volume": 5102512
+                  "close": 1407.5,
+                  "previous_close": 1408.8,
+                  "change_pct": -0.0923,
+                  "volume": 5497801
                 },
                 {
                   "symbol": "BAJAJ-AUTO",
                   "instrument_id": "",
                   "isin": "INE917I01010",
-                  "close": 10293.0,
-                  "previous_close": 10234.0,
-                  "change_pct": 0.5765,
-                  "volume": 335176
+                  "close": 10170.0,
+                  "previous_close": 10293.0,
+                  "change_pct": -1.195,
+                  "volume": 362738
                 },
                 {
                   "symbol": "BAJAJFINSV",
                   "instrument_id": "",
                   "isin": "INE918I01026",
-                  "close": 1813.0,
-                  "previous_close": 1839.1,
-                  "change_pct": -1.4192,
-                  "volume": 1383377
+                  "close": 1818.0,
+                  "previous_close": 1813.0,
+                  "change_pct": 0.2758,
+                  "volume": 1306778
                 },
                 {
                   "symbol": "BAJFINANCE",
                   "instrument_id": "",
                   "isin": "INE296A01032",
-                  "close": 1084.8,
-                  "previous_close": 1086.0,
-                  "change_pct": -0.1105,
-                  "volume": 7892966
+                  "close": 1091.1,
+                  "previous_close": 1084.8,
+                  "change_pct": 0.5808,
+                  "volume": 9995768
                 },
                 {
                   "symbol": "BEL",
                   "instrument_id": "",
                   "isin": "INE263A01024",
-                  "close": 417.5,
-                  "previous_close": 419.55,
-                  "change_pct": -0.4886,
-                  "volume": 9644189
+                  "close": 424.2,
+                  "previous_close": 417.5,
+                  "change_pct": 1.6048,
+                  "volume": 18408919
                 },
                 {
                   "symbol": "BHARTIARTL",
                   "instrument_id": "",
                   "isin": "INE397D01024",
-                  "close": 2050.0,
-                  "previous_close": 2097.4,
-                  "change_pct": -2.2599,
-                  "volume": 8106374
+                  "close": 2053.9,
+                  "previous_close": 2050.0,
+                  "change_pct": 0.1902,
+                  "volume": 8375891
                 },
                 {
                   "symbol": "BSE",
                   "instrument_id": "",
                   "isin": "INE118H01025",
-                  "close": 3970.0,
-                  "previous_close": 4080.0,
-                  "change_pct": -2.6961,
-                  "volume": 2560547
+                  "close": 4078.6,
+                  "previous_close": 3970.0,
+                  "change_pct": 2.7355,
+                  "volume": 4280006
                 },
                 {
                   "symbol": "CIPLA",
                   "instrument_id": "",
                   "isin": "INE059A01026",
-                  "close": 1433.2,
-                  "previous_close": 1455.6,
-                  "change_pct": -1.5389,
-                  "volume": 1855293
+                  "close": 1464.0,
+                  "previous_close": 1433.2,
+                  "change_pct": 2.149,
+                  "volume": 4544629
                 },
                 {
                   "symbol": "COALINDIA",
                   "instrument_id": "",
                   "isin": "INE522F01014",
-                  "close": 392.1,
-                  "previous_close": 393.8,
-                  "change_pct": -0.4317,
-                  "volume": 5873643
+                  "close": 390.5,
+                  "previous_close": 392.1,
+                  "change_pct": -0.4081,
+                  "volume": 4896515
                 },
                 {
                   "symbol": "DRREDDY",
                   "instrument_id": "",
                   "isin": "INE089A01031",
-                  "close": 1365.8,
-                  "previous_close": 1378.3,
-                  "change_pct": -0.9069,
-                  "volume": 2878982
+                  "close": 1405.0,
+                  "previous_close": 1365.8,
+                  "change_pct": 2.8701,
+                  "volume": 2538489
                 },
                 {
                   "symbol": "EICHERMOT",
                   "instrument_id": "",
                   "isin": "INE066A01021",
-                  "close": 8100.0,
-                  "previous_close": 8070.0,
-                  "change_pct": 0.3717,
-                  "volume": 723174
+                  "close": 8172.0,
+                  "previous_close": 8100.0,
+                  "change_pct": 0.8889,
+                  "volume": 421147
                 },
                 {
                   "symbol": "ETERNAL",
                   "instrument_id": "",
                   "isin": "INE758T01015",
-                  "close": 373.6,
+                  "close": 375.95,
                   "previous_close": 373.6,
-                  "change_pct": 0.0,
-                  "volume": 14283230
+                  "change_pct": 0.629,
+                  "volume": 17459596
                 },
                 {
                   "symbol": "GRASIM",
                   "instrument_id": "",
                   "isin": "INE047A01021",
-                  "close": 3112.0,
-                  "previous_close": 3153.6,
-                  "change_pct": -1.3191,
-                  "volume": 667584
+                  "close": 3037.8,
+                  "previous_close": 3112.0,
+                  "change_pct": -2.3843,
+                  "volume": 722846
                 },
                 {
                   "symbol": "HCLTECH",
                   "instrument_id": "",
                   "isin": "INE860A01027",
-                  "close": 1395.0,
-                  "previous_close": 1433.6,
-                  "change_pct": -2.6925,
-                  "volume": 2060499
+                  "close": 1378.5,
+                  "previous_close": 1395.0,
+                  "change_pct": -1.1828,
+                  "volume": 2079054
                 },
                 {
                   "symbol": "HDFCBANK",
                   "instrument_id": "",
                   "isin": "INE040A01034",
-                  "close": 858.15,
-                  "previous_close": 868.05,
-                  "change_pct": -1.1405,
-                  "volume": 21827984
+                  "close": 862.0,
+                  "previous_close": 858.15,
+                  "change_pct": 0.4486,
+                  "volume": 25079973
                 },
                 {
                   "symbol": "HDFCLIFE",
                   "instrument_id": "",
                   "isin": "INE795G01014",
-                  "close": 585.45,
-                  "previous_close": 592.25,
-                  "change_pct": -1.1482,
-                  "volume": 2054031
+                  "close": 574.4,
+                  "previous_close": 585.45,
+                  "change_pct": -1.8874,
+                  "volume": 2818234
                 },
                 {
                   "symbol": "HINDALCO",
                   "instrument_id": "",
                   "isin": "INE038A01020",
-                  "close": 921.4,
-                  "previous_close": 910.3,
-                  "change_pct": 1.2194,
-                  "volume": 6949082
+                  "close": 914.25,
+                  "previous_close": 921.4,
+                  "change_pct": -0.776,
+                  "volume": 4556613
                 },
                 {
                   "symbol": "HINDUNILVR",
                   "instrument_id": "",
                   "isin": "INE030A01027",
-                  "close": 2150.3,
-                  "previous_close": 2176.0,
-                  "change_pct": -1.1811,
-                  "volume": 1518149
+                  "close": 2167.4,
+                  "previous_close": 2150.3,
+                  "change_pct": 0.7952,
+                  "volume": 1849037
                 },
                 {
                   "symbol": "ICICIBANK",
                   "instrument_id": "",
                   "isin": "INE090A01021",
-                  "close": 1650.0,
-                  "previous_close": 1646.0,
-                  "change_pct": 0.243,
-                  "volume": 12884537
+                  "close": 1643.0,
+                  "previous_close": 1650.0,
+                  "change_pct": -0.4242,
+                  "volume": 14556729
                 },
                 {
                   "symbol": "INDIGO",
                   "instrument_id": "",
                   "isin": "INE646L01027",
-                  "close": 5470.0,
-                  "previous_close": 5644.0,
-                  "change_pct": -3.0829,
-                  "volume": 807021
+                  "close": 5499.0,
+                  "previous_close": 5470.0,
+                  "change_pct": 0.5302,
+                  "volume": 437564
                 },
                 {
                   "symbol": "INFY",
                   "instrument_id": "",
                   "isin": "INE009A01021",
-                  "close": 1156.0,
-                  "previous_close": 1176.7,
-                  "change_pct": -1.7592,
-                  "volume": 7394731
+                  "close": 1151.8,
+                  "previous_close": 1156.0,
+                  "change_pct": -0.3633,
+                  "volume": 7194576
                 },
                 {
                   "symbol": "ITC",
                   "instrument_id": "",
                   "isin": "INE154A01025",
-                  "close": 303.5,
-                  "previous_close": 308.25,
-                  "change_pct": -1.541,
-                  "volume": 12430958
+                  "close": 299.0,
+                  "previous_close": 303.5,
+                  "change_pct": -1.4827,
+                  "volume": 18358231
                 },
                 {
                   "symbol": "JIOFIN",
                   "instrument_id": "",
                   "isin": "INE758E01017",
-                  "close": 219.3,
-                  "previous_close": 223.36,
-                  "change_pct": -1.8177,
-                  "volume": 10530577
+                  "close": 218.1,
+                  "previous_close": 219.3,
+                  "change_pct": -0.5472,
+                  "volume": 6718976
                 },
                 {
                   "symbol": "JSWSTEEL",
                   "instrument_id": "",
                   "isin": "INE019A01038",
-                  "close": 1322.5,
-                  "previous_close": 1333.4,
-                  "change_pct": -0.8175,
-                  "volume": 1741560
+                  "close": 1318.3,
+                  "previous_close": 1322.5,
+                  "change_pct": -0.3176,
+                  "volume": 1353113
                 },
                 {
                   "symbol": "KOTAKBANK",
                   "instrument_id": "",
                   "isin": "INE237A01036",
-                  "close": 519.35,
-                  "previous_close": 519.7,
-                  "change_pct": -0.0673,
-                  "volume": 15274944
+                  "close": 517.35,
+                  "previous_close": 519.35,
+                  "change_pct": -0.3851,
+                  "volume": 10082024
                 },
                 {
                   "symbol": "LT",
                   "instrument_id": "",
                   "isin": "INE018A01030",
-                  "close": 4110.0,
-                  "previous_close": 4132.4,
-                  "change_pct": -0.5421,
-                  "volume": 2060876
+                  "close": 4130.0,
+                  "previous_close": 4110.0,
+                  "change_pct": 0.4866,
+                  "volume": 1605473
                 },
                 {
                   "symbol": "M&M",
                   "instrument_id": "",
                   "isin": "INE101A01026",
-                  "close": 3428.2,
-                  "previous_close": 3422.0,
-                  "change_pct": 0.1812,
-                  "volume": 1834208
+                  "close": 3391.0,
+                  "previous_close": 3428.2,
+                  "change_pct": -1.0851,
+                  "volume": 1598312
                 },
                 {
                   "symbol": "MARUTI",
                   "instrument_id": "",
                   "isin": "INE585B01010",
-                  "close": 13640.0,
-                  "previous_close": 13600.0,
-                  "change_pct": 0.2941,
-                  "volume": 465419
+                  "close": 13590.0,
+                  "previous_close": 13640.0,
+                  "change_pct": -0.3666,
+                  "volume": 355045
                 },
                 {
                   "symbol": "MAXHEALTH",
                   "instrument_id": "",
                   "isin": "INE027H01010",
-                  "close": 1048.0,
-                  "previous_close": 1034.8,
-                  "change_pct": 1.2756,
-                  "volume": 1166090
+                  "close": 1110.0,
+                  "previous_close": 1048.0,
+                  "change_pct": 5.916,
+                  "volume": 3762107
                 },
                 {
                   "symbol": "NESTLEIND",
                   "instrument_id": "",
                   "isin": "INE239A01024",
-                  "close": 1286.6,
-                  "previous_close": 1302.6,
-                  "change_pct": -1.2283,
-                  "volume": 1222172
+                  "close": 1290.0,
+                  "previous_close": 1286.6,
+                  "change_pct": 0.2643,
+                  "volume": 832393
                 },
                 {
                   "symbol": "NTPC",
                   "instrument_id": "",
                   "isin": "INE733E01010",
-                  "close": 325.0,
-                  "previous_close": 327.35,
-                  "change_pct": -0.7179,
-                  "volume": 11905528
+                  "close": 326.3,
+                  "previous_close": 325.0,
+                  "change_pct": 0.4,
+                  "volume": 10530534
                 },
                 {
                   "symbol": "ONGC",
                   "instrument_id": "",
                   "isin": "INE213A01029",
-                  "close": 221.0,
-                  "previous_close": 223.18,
-                  "change_pct": -0.9768,
-                  "volume": 11318687
+                  "close": 223.44,
+                  "previous_close": 221.0,
+                  "change_pct": 1.1041,
+                  "volume": 7890539
                 },
                 {
                   "symbol": "POWERGRID",
                   "instrument_id": "",
                   "isin": "INE752E01010",
-                  "close": 266.0,
-                  "previous_close": 271.55,
-                  "change_pct": -2.0438,
-                  "volume": 10748231
+                  "close": 265.0,
+                  "previous_close": 266.0,
+                  "change_pct": -0.3759,
+                  "volume": 12035357
                 },
                 {
                   "symbol": "RELIANCE",
                   "instrument_id": "",
                   "isin": "INE002A01018",
-                  "close": 1349.1,
-                  "previous_close": 1369.1,
-                  "change_pct": -1.4608,
-                  "volume": 16139138
+                  "close": 1335.7,
+                  "previous_close": 1349.1,
+                  "change_pct": -0.9933,
+                  "volume": 25838580
                 },
                 {
                   "symbol": "SBILIFE",
                   "instrument_id": "",
                   "isin": "INE123W01016",
-                  "close": 1842.4,
-                  "previous_close": 1885.0,
-                  "change_pct": -2.2599,
-                  "volume": 1052561
+                  "close": 1841.2,
+                  "previous_close": 1842.4,
+                  "change_pct": -0.0651,
+                  "volume": 622613
                 },
                 {
                   "symbol": "SBIN",
                   "instrument_id": "",
                   "isin": "INE062A01020",
-                  "close": 1133.5,
-                  "previous_close": 1135.7,
-                  "change_pct": -0.1937,
-                  "volume": 8465046
+                  "close": 1116.0,
+                  "previous_close": 1133.5,
+                  "change_pct": -1.5439,
+                  "volume": 9190334
                 },
                 {
                   "symbol": "SHRIRAMFIN",
                   "instrument_id": "",
                   "isin": "INE721A01047",
-                  "close": 920.9,
-                  "previous_close": 920.6,
-                  "change_pct": 0.0326,
-                  "volume": 6080427
+                  "close": 916.35,
+                  "previous_close": 920.9,
+                  "change_pct": -0.4941,
+                  "volume": 4237859
                 },
                 {
                   "symbol": "SUNPHARMA",
                   "instrument_id": "",
                   "isin": "INE044A01036",
-                  "close": 1895.5,
-                  "previous_close": 1913.4,
-                  "change_pct": -0.9355,
-                  "volume": 2038656
+                  "close": 1900.5,
+                  "previous_close": 1895.5,
+                  "change_pct": 0.2638,
+                  "volume": 1529150
                 },
                 {
                   "symbol": "TATACONSUM",
                   "instrument_id": "",
                   "isin": "INE192A01025",
-                  "close": 1112.0,
-                  "previous_close": 1133.4,
-                  "change_pct": -1.8881,
-                  "volume": 1165826
+                  "close": 1125.8,
+                  "previous_close": 1112.0,
+                  "change_pct": 1.241,
+                  "volume": 939465
                 },
                 {
                   "symbol": "TATASTEEL",
                   "instrument_id": "",
                   "isin": "INE081A01020",
-                  "close": 161.4,
-                  "previous_close": 163.02,
-                  "change_pct": -0.9937,
-                  "volume": 54007136
+                  "close": 161.0,
+                  "previous_close": 161.4,
+                  "change_pct": -0.2478,
+                  "volume": 27027698
                 },
                 {
                   "symbol": "TCS",
                   "instrument_id": "",
                   "isin": "INE467B01029",
-                  "close": 2522.3,
-                  "previous_close": 2625.1,
-                  "change_pct": -3.916,
-                  "volume": 3530115
+                  "close": 2500.0,
+                  "previous_close": 2522.3,
+                  "change_pct": -0.8841,
+                  "volume": 2581082
                 },
                 {
                   "symbol": "TECHM",
                   "instrument_id": "",
                   "isin": "INE669C01036",
-                  "close": 906.5,
-                  "previous_close": 924.45,
-                  "change_pct": -1.9417,
-                  "volume": 3638261
+                  "close": 896.0,
+                  "previous_close": 906.5,
+                  "change_pct": -1.1583,
+                  "volume": 3686659
                 },
                 {
                   "symbol": "TITAN",
                   "instrument_id": "",
                   "isin": "INE280A01028",
-                  "close": 4600.7,
-                  "previous_close": 4710.0,
-                  "change_pct": -2.3206,
-                  "volume": 1328423
+                  "close": 4612.4,
+                  "previous_close": 4600.7,
+                  "change_pct": 0.2543,
+                  "volume": 1333961
                 },
                 {
                   "symbol": "TMPV",
                   "instrument_id": "",
                   "isin": "INE155A01022",
-                  "close": 262.85,
-                  "previous_close": 269.85,
-                  "change_pct": -2.594,
-                  "volume": 7303737
+                  "close": 260.1,
+                  "previous_close": 262.85,
+                  "change_pct": -1.0462,
+                  "volume": 8055563
                 },
                 {
                   "symbol": "TRENT",
                   "instrument_id": "",
                   "isin": "INE849A01020",
-                  "close": 3450.0,
-                  "previous_close": 3325.0,
-                  "change_pct": 3.7594,
-                  "volume": 2459615
+                  "close": 3445.0,
+                  "previous_close": 3450.0,
+                  "change_pct": -0.1449,
+                  "volume": 1054703
                 },
                 {
                   "symbol": "ULTRACEMCO",
                   "instrument_id": "",
                   "isin": "INE481G01011",
-                  "close": 12400.0,
-                  "previous_close": 12606.0,
-                  "change_pct": -1.6341,
-                  "volume": 322575
+                  "close": 12223.0,
+                  "previous_close": 12400.0,
+                  "change_pct": -1.4274,
+                  "volume": 326472
                 }
               ]
             },
@@ -187702,7 +187706,7 @@
                 "applicable": true,
                 "included": false,
                 "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
-                "source_date": "2026-12-02",
+                "source_date": "2026-12-03",
                 "reason": "उपलब्ध daily basket diagnostic (पूर्ण या आंशिक) research-only/equal-weight है या official weighted score eligibility, 100% constituent coverage और 60-session directional validation सत्यापित नहीं; इसलिए Stock Basket केवल diagnostic रहेगा, provisional Final से बाहर।"
               },
               "client_ce_pe": {
@@ -187897,7 +187901,7 @@
             },
             "final": {
               "status": "available",
-              "score": -0.17,
+              "score": 0.0,
               "included_components": [
                 "news"
               ],
@@ -187908,66 +187912,66 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -2.2,
-          "experimental_news_score": -0.2,
-          "experimental_score": -0.2,
+          "headline_score": 0.7,
+          "experimental_news_score": 0.0,
+          "experimental_score": 0.0,
           "experimental_score_mode": "shadow_news24h_dedup_only",
-          "experimental_headline_count": 6,
+          "experimental_headline_count": 7,
           "experimental_excluded_old_or_unknown": 0,
-          "experimental_excluded_cross_index_duplicates": 2,
+          "experimental_excluded_cross_index_duplicates": 1,
           "headline_count": 8,
           "headlines": [
+            {
+              "title": "Why the Nifty’s surge is not reflected in your portfolio",
+              "source": "Upstox",
+              "score": 2,
+              "age_hours": 1.1
+            },
+            {
+              "title": "Sensex, Nifty Extend Losing Streak For Third Session As Selling Pressure Persists; Eyes On RBI Policy",
+              "source": "TradingView",
+              "score": 0,
+              "age_hours": 1.2
+            },
             {
               "title": "Closing Bell, 3 December 2026: Sensex Falls 263 Points, Nifty Slips Below 25,650 Ahead Of RBI Policy",
               "source": "Kotak Neo",
               "score": -2,
-              "age_hours": 4.6
+              "age_hours": 5.2
             },
             {
               "title": "IT surrenders November gains; Sensex, Nifty fall for 3rd day, Bank Nifty sheds 1,500 points so far in December",
               "source": "Fortune India",
               "score": 0,
-              "age_hours": 5.1
+              "age_hours": 5.7
             },
             {
               "title": "Gift Nifty Up 125 Points Ahead of RBI Policy Decision",
               "source": "HDFC Sky",
               "score": 0,
-              "age_hours": 5.2
+              "age_hours": 5.7
             },
             {
               "title": "India stocks lower at close of trade; Nifty 50 down 0.08%",
               "source": "Investing.com",
               "score": -1,
-              "age_hours": 5.6
+              "age_hours": 6.2
             },
             {
               "title": "Market Midday, 3 December 2026: Sensex and Nifty 50 Trade in Red Amid Domestic Concerns",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 8.9
+              "age_hours": 9.4
             },
             {
               "title": "Volume Gainers Today, December 3, 2026 at 12:00 PM IST",
               "source": "HDFC Sky",
               "score": 1,
-              "age_hours": 9.1
-            },
-            {
-              "title": "Stock Market Today: Sensex, Nifty Open Higher",
-              "source": "HDFC Sky",
-              "score": 1,
-              "age_hours": 11.4
-            },
-            {
-              "title": "Sensex settles 800 pts lower from day's high, Nifty below 25,650: Key reasons behind market decline",
-              "source": "Moneycontrol.com",
-              "score": -2,
-              "age_hours": 11.8
+              "age_hours": 9.6
             }
           ],
           "client_retail_adjustment": 0.44,
-          "published_score": -4.4,
+          "published_score": 1.4,
           "published_score_mode": "news_only"
         },
         "SENSEX": {
@@ -187998,51 +188002,51 @@
             },
             "components": {
               "news": {
-                "score": -0.87,
+                "score": -1.28,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-12-03",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-03T16:13Z",
-                "newest_headline_published_at": "2026-12-03T03:08:26Z",
+                "observed_at": "2026-12-03T16:45Z",
+                "newest_headline_published_at": "2026-12-03T04:26:54Z",
                 "oldest_headline_published_at": "2026-12-03T02:59:54Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-                "evidence_count": 2,
+                "evidence_count": 3,
                 "publishers": [
                   "India Today",
                   "Moneycontrol.com"
                 ],
                 "query": "\"BSE Sensex\" OR Sensex index India",
-                "newest_headline_age_h": 13.08,
+                "newest_headline_age_h": 12.32,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
             },
             "provisional_components": {
               "news": {
-                "score": -0.87,
+                "score": -1.28,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-12-03",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-03T16:13Z",
-                "newest_headline_published_at": "2026-12-03T03:08:26Z",
+                "observed_at": "2026-12-03T16:45Z",
+                "newest_headline_published_at": "2026-12-03T04:26:54Z",
                 "oldest_headline_published_at": "2026-12-03T02:59:54Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-                "evidence_count": 2,
+                "evidence_count": 3,
                 "publishers": [
                   "India Today",
                   "Moneycontrol.com"
                 ],
                 "query": "\"BSE Sensex\" OR Sensex index India",
-                "newest_headline_age_h": 13.08,
+                "newest_headline_age_h": 12.32,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
             },
             "provisional_final": {
               "status": "available",
-              "score": -0.87,
+              "score": -1.28,
               "included_components": [
                 "news"
               ],
@@ -188158,9 +188162,9 @@
                 "validation_status": "VALIDATION_PENDING",
                 "upstream_eligible": false,
                 "upstream_validation_status": "NOT_VALIDATED",
-                "score": -7.33,
+                "score": -2.67,
                 "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
-                "source_date": "2026-12-02",
+                "source_date": "2026-12-03",
                 "observations": 1,
                 "withheld_reason": "Stock Basket has insufficient forward observations and methodology validation pending",
                 "display_only": false,
@@ -188209,7 +188213,7 @@
               },
               "exploratory_score": {
                 "status": "exploratory",
-                "score": -3.91,
+                "score": -1.58,
                 "research_only": true,
                 "validation_status": "NOT_VALIDATED",
                 "label": "EXPLORATORY · UNVALIDATED · EDUCATIONAL ONLY",
@@ -188231,10 +188235,10 @@
                     "validation_status": "NOT_VALIDATED"
                   },
                   "stock_basket": {
-                    "score": -7.33,
+                    "score": -2.67,
                     "weight": 1.0,
                     "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
-                    "source_date": "2026-12-02",
+                    "source_date": "2026-12-03",
                     "observations": 1,
                     "validation_status": "NOT_VALIDATED"
                   }
@@ -188521,10 +188525,10 @@
             },
             "experimental_combined_scope": "TEST ONLY · NSE EOD Option OI, ATM ±5/±10 CE-PE, CLIENT CE/PE, CLIENT Futures, symbol-specific Index Futures, Stock Basket; NEWS, Google Trends, Search and sentiment excluded",
             "stock_basket_diagnostic": {
-              "score": -7.33,
+              "score": -2.67,
               "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
-              "source_date": "2026-12-02",
-              "diagnostic_updated_at_utc": "2026-12-02T15:01:33Z",
+              "source_date": "2026-12-03",
+              "diagnostic_updated_at_utc": "2026-12-03T16:45:02Z",
               "research_only": true,
               "score_eligible": false,
               "included": false,
@@ -188533,8 +188537,8 @@
               "expected": 30,
               "matched": 30,
               "coverage_pct": 100.0,
-              "advances": 4,
-              "declines": 26,
+              "advances": 11,
+              "declines": 19,
               "unchanged": 0,
               "method": "10 * (advances - declines) / verified matched constituent count; equal member count",
               "constituents": [
@@ -188542,271 +188546,271 @@
                   "symbol": "ADANIPORTS",
                   "instrument_id": "532921",
                   "isin": "INE742F01042",
-                  "close": 1903.2,
-                  "previous_close": 1869.0,
-                  "change_pct": 1.8299,
-                  "volume": 166922
+                  "close": 1914.6,
+                  "previous_close": 1903.2,
+                  "change_pct": 0.599,
+                  "volume": 1299074
                 },
                 {
                   "symbol": "ASIANPAINT",
                   "instrument_id": "500820",
                   "isin": "INE021A01026",
-                  "close": 2561.5,
-                  "previous_close": 2584.0,
-                  "change_pct": -0.8707,
-                  "volume": 34866
+                  "close": 2579.0,
+                  "previous_close": 2561.5,
+                  "change_pct": 0.6832,
+                  "volume": 27868
                 },
                 {
                   "symbol": "AXISBANK",
                   "instrument_id": "532215",
                   "isin": "INE238A01034",
-                  "close": 1415.0,
-                  "previous_close": 1411.3,
-                  "change_pct": 0.2622,
-                  "volume": 104088
+                  "close": 1405.85,
+                  "previous_close": 1415.0,
+                  "change_pct": -0.6466,
+                  "volume": 236760
                 },
                 {
                   "symbol": "BAJAJFINSV",
                   "instrument_id": "532978",
                   "isin": "INE918I01026",
-                  "close": 1815.0,
-                  "previous_close": 1840.4,
-                  "change_pct": -1.3801,
-                  "volume": 344259
+                  "close": 1806.3,
+                  "previous_close": 1815.0,
+                  "change_pct": -0.4793,
+                  "volume": 67082
                 },
                 {
                   "symbol": "BAJFINANCE",
                   "instrument_id": "500034",
                   "isin": "INE296A01032",
-                  "close": 1085.0,
-                  "previous_close": 1086.5,
-                  "change_pct": -0.1381,
-                  "volume": 189857
+                  "close": 1084.9,
+                  "previous_close": 1085.0,
+                  "change_pct": -0.0092,
+                  "volume": 915377
                 },
                 {
                   "symbol": "BEL",
                   "instrument_id": "500049",
                   "isin": "INE263A01024",
-                  "close": 417.0,
-                  "previous_close": 419.5,
-                  "change_pct": -0.5959,
-                  "volume": 705197
+                  "close": 423.0,
+                  "previous_close": 417.0,
+                  "change_pct": 1.4388,
+                  "volume": 841908
                 },
                 {
                   "symbol": "BHARTIARTL",
                   "instrument_id": "532454",
                   "isin": "INE397D01024",
-                  "close": 2049.95,
-                  "previous_close": 2098.1,
-                  "change_pct": -2.2949,
-                  "volume": 538198
+                  "close": 2047.1,
+                  "previous_close": 2049.95,
+                  "change_pct": -0.139,
+                  "volume": 1521430
                 },
                 {
                   "symbol": "ETERNAL",
                   "instrument_id": "543320",
                   "isin": "INE758T01015",
-                  "close": 373.5,
-                  "previous_close": 374.15,
-                  "change_pct": -0.1737,
-                  "volume": 528481
+                  "close": 374.0,
+                  "previous_close": 373.5,
+                  "change_pct": 0.1339,
+                  "volume": 880025
                 },
                 {
                   "symbol": "HCLTECH",
                   "instrument_id": "532281",
                   "isin": "INE860A01027",
-                  "close": 1394.3,
-                  "previous_close": 1433.7,
-                  "change_pct": -2.7481,
-                  "volume": 78620
+                  "close": 1379.0,
+                  "previous_close": 1394.3,
+                  "change_pct": -1.0973,
+                  "volume": 80517
                 },
                 {
                   "symbol": "HDFCBANK",
                   "instrument_id": "500180",
                   "isin": "INE040A01034",
-                  "close": 857.05,
-                  "previous_close": 868.2,
-                  "change_pct": -1.2843,
-                  "volume": 1031553
+                  "close": 861.5,
+                  "previous_close": 857.05,
+                  "change_pct": 0.5192,
+                  "volume": 2990170
                 },
                 {
                   "symbol": "HINDUNILVR",
                   "instrument_id": "500696",
                   "isin": "INE030A01027",
-                  "close": 2149.9,
-                  "previous_close": 2169.0,
-                  "change_pct": -0.8806,
-                  "volume": 64276
+                  "close": 2157.1,
+                  "previous_close": 2149.9,
+                  "change_pct": 0.3349,
+                  "volume": 1588000
                 },
                 {
                   "symbol": "ICICIBANK",
                   "instrument_id": "532174",
                   "isin": "INE090A01021",
-                  "close": 1647.0,
-                  "previous_close": 1648.6,
-                  "change_pct": -0.0971,
-                  "volume": 561739
+                  "close": 1638.25,
+                  "previous_close": 1647.0,
+                  "change_pct": -0.5313,
+                  "volume": 1407623
                 },
                 {
                   "symbol": "INDIGO",
                   "instrument_id": "539448",
                   "isin": "INE646L01027",
-                  "close": 5470.0,
-                  "previous_close": 5636.7,
-                  "change_pct": -2.9574,
-                  "volume": 72276
+                  "close": 5466.75,
+                  "previous_close": 5470.0,
+                  "change_pct": -0.0594,
+                  "volume": 81666
                 },
                 {
                   "symbol": "INFY",
                   "instrument_id": "500209",
                   "isin": "INE009A01021",
-                  "close": 1156.0,
-                  "previous_close": 1177.6,
-                  "change_pct": -1.8342,
-                  "volume": 311092
+                  "close": 1150.75,
+                  "previous_close": 1156.0,
+                  "change_pct": -0.4542,
+                  "volume": 569236
                 },
                 {
                   "symbol": "ITC",
                   "instrument_id": "500875",
                   "isin": "INE154A01025",
-                  "close": 303.5,
-                  "previous_close": 308.7,
-                  "change_pct": -1.6845,
-                  "volume": 821540
+                  "close": 298.55,
+                  "previous_close": 303.5,
+                  "change_pct": -1.631,
+                  "volume": 1362559
                 },
                 {
                   "symbol": "KOTAKBANK",
                   "instrument_id": "500247",
                   "isin": "INE237A01036",
-                  "close": 519.0,
-                  "previous_close": 521.0,
-                  "change_pct": -0.3839,
-                  "volume": 430100
+                  "close": 516.0,
+                  "previous_close": 519.0,
+                  "change_pct": -0.578,
+                  "volume": 1393812
                 },
                 {
                   "symbol": "LT",
                   "instrument_id": "500510",
                   "isin": "INE018A01030",
-                  "close": 4109.0,
-                  "previous_close": 4139.8,
-                  "change_pct": -0.744,
-                  "volume": 70765
+                  "close": 4127.25,
+                  "previous_close": 4109.0,
+                  "change_pct": 0.4441,
+                  "volume": 175810
                 },
                 {
                   "symbol": "M&M",
                   "instrument_id": "500520",
                   "isin": "INE101A01026",
-                  "close": 3424.6,
-                  "previous_close": 3420.0,
-                  "change_pct": 0.1345,
-                  "volume": 65917
+                  "close": 3392.0,
+                  "previous_close": 3424.6,
+                  "change_pct": -0.9519,
+                  "volume": 52392
                 },
                 {
                   "symbol": "MARUTI",
                   "instrument_id": "532500",
                   "isin": "INE585B01010",
-                  "close": 13570.0,
-                  "previous_close": 13625.0,
-                  "change_pct": -0.4037,
-                  "volume": 15502
+                  "close": 13600.0,
+                  "previous_close": 13570.0,
+                  "change_pct": 0.2211,
+                  "volume": 19425
                 },
                 {
                   "symbol": "NTPC",
                   "instrument_id": "532555",
                   "isin": "INE733E01010",
-                  "close": 324.45,
-                  "previous_close": 327.45,
-                  "change_pct": -0.9162,
-                  "volume": 1846261
+                  "close": 325.85,
+                  "previous_close": 324.45,
+                  "change_pct": 0.4315,
+                  "volume": 681586
                 },
                 {
                   "symbol": "POWERGRID",
                   "instrument_id": "532898",
                   "isin": "INE752E01010",
-                  "close": 266.2,
-                  "previous_close": 271.65,
-                  "change_pct": -2.0063,
-                  "volume": 1640183
+                  "close": 265.25,
+                  "previous_close": 266.2,
+                  "change_pct": -0.3569,
+                  "volume": 900209
                 },
                 {
                   "symbol": "RELIANCE",
                   "instrument_id": "500325",
                   "isin": "INE002A01018",
-                  "close": 1349.0,
-                  "previous_close": 1370.0,
-                  "change_pct": -1.5328,
-                  "volume": 1092831
+                  "close": 1334.85,
+                  "previous_close": 1349.0,
+                  "change_pct": -1.0489,
+                  "volume": 1498358
                 },
                 {
                   "symbol": "SBIN",
                   "instrument_id": "500112",
                   "isin": "INE062A01020",
-                  "close": 1131.0,
-                  "previous_close": 1138.0,
-                  "change_pct": -0.6151,
-                  "volume": 356163
+                  "close": 1115.0,
+                  "previous_close": 1131.0,
+                  "change_pct": -1.4147,
+                  "volume": 913439
                 },
                 {
                   "symbol": "SUNPHARMA",
                   "instrument_id": "524715",
                   "isin": "INE044A01036",
-                  "close": 1885.0,
-                  "previous_close": 1915.0,
-                  "change_pct": -1.5666,
-                  "volume": 32501
+                  "close": 1899.0,
+                  "previous_close": 1885.0,
+                  "change_pct": 0.7427,
+                  "volume": 20621
                 },
                 {
                   "symbol": "TATASTEEL",
                   "instrument_id": "500470",
                   "isin": "INE081A01020",
-                  "close": 161.3,
-                  "previous_close": 163.2,
-                  "change_pct": -1.1642,
-                  "volume": 14698908
+                  "close": 160.9,
+                  "previous_close": 161.3,
+                  "change_pct": -0.248,
+                  "volume": 1988663
                 },
                 {
                   "symbol": "TCS",
                   "instrument_id": "532540",
                   "isin": "INE467B01029",
-                  "close": 2525.0,
-                  "previous_close": 2615.5,
-                  "change_pct": -3.4601,
-                  "volume": 230221
+                  "close": 2500.0,
+                  "previous_close": 2525.0,
+                  "change_pct": -0.9901,
+                  "volume": 368433
                 },
                 {
                   "symbol": "TECHM",
                   "instrument_id": "532755",
                   "isin": "INE669C01036",
-                  "close": 906.5,
-                  "previous_close": 924.0,
-                  "change_pct": -1.8939,
-                  "volume": 114490
+                  "close": 896.0,
+                  "previous_close": 906.5,
+                  "change_pct": -1.1583,
+                  "volume": 97681
                 },
                 {
                   "symbol": "TITAN",
                   "instrument_id": "500114",
                   "isin": "INE280A01028",
-                  "close": 4603.3,
-                  "previous_close": 4720.0,
-                  "change_pct": -2.4725,
-                  "volume": 97947
+                  "close": 4616.1,
+                  "previous_close": 4603.3,
+                  "change_pct": 0.2781,
+                  "volume": 77441
                 },
                 {
                   "symbol": "TRENT",
                   "instrument_id": "500251",
                   "isin": "INE849A01020",
-                  "close": 3445.0,
-                  "previous_close": 3325.0,
-                  "change_pct": 3.609,
-                  "volume": 102347
+                  "close": 3442.0,
+                  "previous_close": 3445.0,
+                  "change_pct": -0.0871,
+                  "volume": 73950
                 },
                 {
                   "symbol": "ULTRACEMCO",
                   "instrument_id": "532538",
                   "isin": "INE481G01011",
-                  "close": 12454.0,
-                  "previous_close": 12626.0,
-                  "change_pct": -1.3623,
-                  "volume": 5242
+                  "close": 12152.85,
+                  "previous_close": 12454.0,
+                  "change_pct": -2.4181,
+                  "volume": 36089
                 }
               ]
             },
@@ -188833,7 +188837,7 @@
                 "applicable": true,
                 "included": false,
                 "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
-                "source_date": "2026-12-02",
+                "source_date": "2026-12-03",
                 "reason": "उपलब्ध daily basket diagnostic (पूर्ण या आंशिक) research-only/equal-weight है या official weighted score eligibility, 100% constituent coverage और 60-session directional validation सत्यापित नहीं; इसलिए Stock Basket केवल diagnostic रहेगा, provisional Final से बाहर।"
               },
               "client_ce_pe": {
@@ -189028,7 +189032,7 @@
             },
             "final": {
               "status": "available",
-              "score": -0.87,
+              "score": -1.28,
               "included_components": [
                 "news"
               ],
@@ -189039,66 +189043,66 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -6.0,
-          "experimental_news_score": -0.9,
-          "experimental_score": -0.9,
+          "headline_score": -3.2,
+          "experimental_news_score": -1.3,
+          "experimental_score": -1.3,
           "experimental_score_mode": "shadow_news24h_dedup_only",
-          "experimental_headline_count": 2,
+          "experimental_headline_count": 3,
           "experimental_excluded_old_or_unknown": 5,
-          "experimental_excluded_cross_index_duplicates": 1,
+          "experimental_excluded_cross_index_duplicates": 0,
           "headline_count": 8,
           "headlines": [
             {
               "title": "Sensex settles 800 pts lower from day's high, Nifty below 25,650: Key reasons behind market decline",
               "source": "Moneycontrol.com",
               "score": -2,
-              "age_hours": 11.8
+              "age_hours": 12.3
             },
             {
               "title": "Stock market fell in last two sessions. Will Sensex, Nifty open lower again today?",
               "source": "India Today",
               "score": -2,
-              "age_hours": 13.1
+              "age_hours": 13.6
             },
             {
               "title": "GIFT Nifty rises 160 pts, signals firm start for Sensex, Nifty after two-day slide; RBI policy, crude oil...",
               "source": "Moneycontrol.com",
               "score": 0,
-              "age_hours": 13.2
+              "age_hours": 13.8
             },
             {
               "title": "Sensex Today Tanks 852 Points | Nifty Below 26,700 | 5 Reasons Why Indian Share Markets Are Falling",
               "source": "Equitymaster",
               "score": -1,
-              "age_hours": 29.8
+              "age_hours": 30.3
             },
             {
               "title": "Sensex Today Tanks 916 Points | Nifty Below 25,700 | Nifty IT Index Down 1.8%",
               "source": "Equitymaster",
               "score": 0,
-              "age_hours": 35.4
+              "age_hours": 35.9
             },
             {
               "title": "NIFTY50 below 26,000, SENSEX slumps over 550 pts; Coal India, MTAR Tech, Indigo Paint among buzzing stocks",
               "source": "Upstox",
               "score": -2,
-              "age_hours": 56.4
+              "age_hours": 56.9
             },
             {
-              "title": "Five reasons India's stock market is sinking even when its economy is growing",
-              "source": "BBC",
+              "title": "Why is the Stock Market Up Today? BSE Sensex Soars Over 750 Points; Nifty 50 Above 25,800",
+              "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 1425.2
+              "age_hours": 80.8
             },
             {
-              "title": "‘Flash Crash’ Hits Sensex Index During Unpopular Closing Auction",
-              "source": "Bloomberg.com",
-              "score": -2,
-              "age_hours": 2361.2
+              "title": "Indian Stock Market Extends 4-Week Rally as Sensex and Nifty Hit 9-Month Highs on Record FII Buying",
+              "source": "Kotak Neo",
+              "score": 3,
+              "age_hours": 296.8
             }
           ],
           "client_retail_adjustment": 0.44,
-          "published_score": -10.0,
+          "published_score": -6.4,
           "published_score_mode": "news_only"
         },
         "BANKNIFTY": {
@@ -189129,50 +189133,52 @@
             },
             "components": {
               "news": {
-                "score": -1.67,
+                "score": -1.25,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-12-03",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-03T16:13Z",
-                "newest_headline_published_at": "2026-12-03T12:41:42Z",
-                "oldest_headline_published_at": "2026-12-02T18:22:07Z",
+                "observed_at": "2026-12-03T16:45Z",
+                "newest_headline_published_at": "2026-12-03T16:23:11Z",
+                "oldest_headline_published_at": "2026-12-03T06:58:05Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-                "evidence_count": 6,
+                "evidence_count": 7,
                 "publishers": [
                   "Business Standard",
-                  "DD News",
                   "Equitypandit",
+                  "INDIA New England News",
+                  "Liquide Blog",
                   "TradingView",
                   "Upstox"
                 ],
                 "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-                "newest_headline_age_h": 3.52,
+                "newest_headline_age_h": 0.38,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
             },
             "provisional_components": {
               "news": {
-                "score": -1.67,
+                "score": -1.25,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-12-03",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-03T16:13Z",
-                "newest_headline_published_at": "2026-12-03T12:41:42Z",
-                "oldest_headline_published_at": "2026-12-02T18:22:07Z",
+                "observed_at": "2026-12-03T16:45Z",
+                "newest_headline_published_at": "2026-12-03T16:23:11Z",
+                "oldest_headline_published_at": "2026-12-03T06:58:05Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-                "evidence_count": 6,
+                "evidence_count": 7,
                 "publishers": [
                   "Business Standard",
-                  "DD News",
                   "Equitypandit",
+                  "INDIA New England News",
+                  "Liquide Blog",
                   "TradingView",
                   "Upstox"
                 ],
                 "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-                "newest_headline_age_h": 3.52,
+                "newest_headline_age_h": 0.38,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               },
@@ -189204,7 +189210,7 @@
             },
             "provisional_final": {
               "status": "available",
-              "score": -1.05,
+              "score": -0.85,
               "included_components": [
                 "news",
                 "eod_oi"
@@ -189322,9 +189328,9 @@
                 "validation_status": "VALIDATION_PENDING",
                 "upstream_eligible": false,
                 "upstream_validation_status": "NOT_VALIDATED",
-                "score": -7.14,
+                "score": -8.57,
                 "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
-                "source_date": "2026-12-02",
+                "source_date": "2026-12-03",
                 "observations": 1,
                 "withheld_reason": "Stock Basket has insufficient forward observations and methodology validation pending",
                 "display_only": false,
@@ -189373,7 +189379,7 @@
               },
               "exploratory_score": {
                 "status": "exploratory",
-                "score": -2.69,
+                "score": -3.17,
                 "research_only": true,
                 "validation_status": "NOT_VALIDATED",
                 "label": "EXPLORATORY · UNVALIDATED · EDUCATIONAL ONLY",
@@ -189405,10 +189411,10 @@
                     "validation_status": "NOT_VALIDATED"
                   },
                   "stock_basket": {
-                    "score": -7.14,
+                    "score": -8.57,
                     "weight": 1.0,
                     "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
-                    "source_date": "2026-12-02",
+                    "source_date": "2026-12-03",
                     "observations": 1,
                     "validation_status": "NOT_VALIDATED"
                   }
@@ -189694,10 +189700,10 @@
             },
             "experimental_combined_scope": "TEST ONLY · NSE EOD Option OI, ATM ±5/±10 CE-PE, CLIENT CE/PE, CLIENT Futures, symbol-specific Index Futures, Stock Basket; NEWS, Google Trends, Search and sentiment excluded",
             "stock_basket_diagnostic": {
-              "score": -7.14,
+              "score": -8.57,
               "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
-              "source_date": "2026-12-02",
-              "diagnostic_updated_at_utc": "2026-12-02T15:01:33Z",
+              "source_date": "2026-12-03",
+              "diagnostic_updated_at_utc": "2026-12-03T16:45:02Z",
               "research_only": true,
               "score_eligible": false,
               "included": false,
@@ -189706,8 +189712,8 @@
               "expected": 14,
               "matched": 14,
               "coverage_pct": 100.0,
-              "advances": 2,
-              "declines": 12,
+              "advances": 1,
+              "declines": 13,
               "unchanged": 0,
               "method": "10 * (advances - declines) / verified matched constituent count; equal member count",
               "constituents": [
@@ -189715,127 +189721,127 @@
                   "symbol": "AUBANK",
                   "instrument_id": "",
                   "isin": "INE949L01017",
-                  "close": 972.9,
-                  "previous_close": 981.5,
-                  "change_pct": -0.8762,
-                  "volume": 1386820
+                  "close": 959.0,
+                  "previous_close": 972.9,
+                  "change_pct": -1.4287,
+                  "volume": 1572959
                 },
                 {
                   "symbol": "AXISBANK",
                   "instrument_id": "",
                   "isin": "INE238A01034",
-                  "close": 1408.8,
-                  "previous_close": 1410.4,
-                  "change_pct": -0.1134,
-                  "volume": 5102512
+                  "close": 1407.5,
+                  "previous_close": 1408.8,
+                  "change_pct": -0.0923,
+                  "volume": 5497801
                 },
                 {
                   "symbol": "BANKBARODA",
                   "instrument_id": "",
                   "isin": "INE028A01039",
-                  "close": 277.95,
-                  "previous_close": 277.5,
-                  "change_pct": 0.1622,
-                  "volume": 10798366
+                  "close": 276.85,
+                  "previous_close": 277.95,
+                  "change_pct": -0.3958,
+                  "volume": 10649486
                 },
                 {
                   "symbol": "CANBK",
                   "instrument_id": "",
                   "isin": "INE476A01022",
-                  "close": 130.85,
-                  "previous_close": 131.99,
-                  "change_pct": -0.8637,
-                  "volume": 21674551
+                  "close": 128.38,
+                  "previous_close": 130.85,
+                  "change_pct": -1.8877,
+                  "volume": 28439984
                 },
                 {
                   "symbol": "FEDERALBNK",
                   "instrument_id": "",
                   "isin": "INE171A01029",
-                  "close": 357.0,
-                  "previous_close": 363.0,
-                  "change_pct": -1.6529,
-                  "volume": 4159433
+                  "close": 349.0,
+                  "previous_close": 357.0,
+                  "change_pct": -2.2409,
+                  "volume": 11352818
                 },
                 {
                   "symbol": "HDFCBANK",
                   "instrument_id": "",
                   "isin": "INE040A01034",
-                  "close": 858.15,
-                  "previous_close": 868.05,
-                  "change_pct": -1.1405,
-                  "volume": 21827984
+                  "close": 862.0,
+                  "previous_close": 858.15,
+                  "change_pct": 0.4486,
+                  "volume": 25079973
                 },
                 {
                   "symbol": "ICICIBANK",
                   "instrument_id": "",
                   "isin": "INE090A01021",
-                  "close": 1650.0,
-                  "previous_close": 1646.0,
-                  "change_pct": 0.243,
-                  "volume": 12884537
+                  "close": 1643.0,
+                  "previous_close": 1650.0,
+                  "change_pct": -0.4242,
+                  "volume": 14556729
                 },
                 {
                   "symbol": "IDFCFIRSTB",
                   "instrument_id": "",
                   "isin": "INE092T01019",
-                  "close": 87.59,
-                  "previous_close": 87.91,
-                  "change_pct": -0.364,
-                  "volume": 17251539
+                  "close": 85.43,
+                  "previous_close": 87.59,
+                  "change_pct": -2.466,
+                  "volume": 20784238
                 },
                 {
                   "symbol": "INDUSINDBK",
                   "instrument_id": "",
                   "isin": "INE095A01012",
-                  "close": 935.0,
-                  "previous_close": 961.05,
-                  "change_pct": -2.7106,
-                  "volume": 2109824
+                  "close": 926.0,
+                  "previous_close": 935.0,
+                  "change_pct": -0.9626,
+                  "volume": 6112043
                 },
                 {
                   "symbol": "KOTAKBANK",
                   "instrument_id": "",
                   "isin": "INE237A01036",
-                  "close": 519.35,
-                  "previous_close": 519.7,
-                  "change_pct": -0.0673,
-                  "volume": 15274944
+                  "close": 517.35,
+                  "previous_close": 519.35,
+                  "change_pct": -0.3851,
+                  "volume": 10082024
                 },
                 {
                   "symbol": "PNB",
                   "instrument_id": "",
                   "isin": "INE160A01022",
-                  "close": 149.83,
-                  "previous_close": 150.14,
-                  "change_pct": -0.2065,
-                  "volume": 25212187
+                  "close": 145.7,
+                  "previous_close": 149.83,
+                  "change_pct": -2.7565,
+                  "volume": 20267442
                 },
                 {
                   "symbol": "SBIN",
                   "instrument_id": "",
                   "isin": "INE062A01020",
-                  "close": 1133.5,
-                  "previous_close": 1135.7,
-                  "change_pct": -0.1937,
-                  "volume": 8465046
+                  "close": 1116.0,
+                  "previous_close": 1133.5,
+                  "change_pct": -1.5439,
+                  "volume": 9190334
                 },
                 {
                   "symbol": "UNIONBANK",
                   "instrument_id": "",
                   "isin": "INE692A01016",
-                  "close": 212.15,
-                  "previous_close": 215.85,
-                  "change_pct": -1.7142,
-                  "volume": 12487679
+                  "close": 207.45,
+                  "previous_close": 212.15,
+                  "change_pct": -2.2154,
+                  "volume": 10229883
                 },
                 {
                   "symbol": "YESBANK",
                   "instrument_id": "",
                   "isin": "INE528G01035",
-                  "close": 17.62,
-                  "previous_close": 17.73,
-                  "change_pct": -0.6204,
-                  "volume": 79014776
+                  "close": 17.4,
+                  "previous_close": 17.62,
+                  "change_pct": -1.2486,
+                  "volume": 70464879
                 }
               ]
             },
@@ -194656,7 +194662,7 @@
                 "applicable": true,
                 "included": false,
                 "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
-                "source_date": "2026-12-02",
+                "source_date": "2026-12-03",
                 "reason": "उपलब्ध daily basket diagnostic (पूर्ण या आंशिक) research-only/equal-weight है या official weighted score eligibility, 100% constituent coverage और 60-session directional validation सत्यापित नहीं; इसलिए Stock Basket केवल diagnostic रहेगा, provisional Final से बाहर।"
               },
               "client_ce_pe": {
@@ -194851,7 +194857,7 @@
             },
             "final": {
               "status": "available",
-              "score": -1.67,
+              "score": -1.25,
               "included_components": [
                 "news"
               ],
@@ -194862,78 +194868,78 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -6.9,
-          "experimental_news_score": -1.7,
-          "experimental_score": -1.7,
+          "headline_score": -4.3,
+          "experimental_news_score": -1.2,
+          "experimental_score": -1.2,
           "experimental_score_mode": "shadow_news24h_dedup_only",
-          "experimental_headline_count": 6,
-          "experimental_excluded_old_or_unknown": 1,
+          "experimental_headline_count": 7,
+          "experimental_excluded_old_or_unknown": 0,
           "experimental_excluded_cross_index_duplicates": 1,
           "headline_count": 8,
           "headlines": [
             {
+              "title": "Sensex, Nifty Extend Losing Streak Ahead of RBI Policy Decision",
+              "source": "INDIA New England News",
+              "score": 0,
+              "age_hours": 0.4
+            },
+            {
               "title": "Sensex, Nifty slip for third day as banks drag ahead of RBI verdict",
               "source": "TradingView",
               "score": -2,
-              "age_hours": 3.5
+              "age_hours": 4.1
+            },
+            {
+              "title": "Share Market Today: Nifty 50, Bank Nifty | Dec 03, 2026",
+              "source": "Liquide Blog",
+              "score": 0,
+              "age_hours": 5.5
             },
             {
               "title": "IT surrenders November gains; Sensex, Nifty fall for 3rd day, Bank Nifty sheds 1,500 points so far in December",
               "source": "Fortune India",
               "score": 0,
-              "age_hours": 5.1
+              "age_hours": 5.7
             },
             {
               "title": "SENSEX crashes 1,176 pts from day’s high, NIFTY50 below 25,500: 5 factors behind market decline on Dec 3",
               "source": "Upstox",
               "score": -3,
-              "age_hours": 8.2
+              "age_hours": 8.7
             },
             {
               "title": "Smaller banks under pressure ahead of RBI Policy; CUB, DCB, slide up to 6%",
               "source": "Business Standard",
               "score": -1,
-              "age_hours": 8.3
+              "age_hours": 8.8
             },
             {
               "title": "Key Factors Behind Today’s Market Decline",
               "source": "Equitypandit",
               "score": -1,
-              "age_hours": 8.9
+              "age_hours": 9.4
             },
             {
               "title": "SENSEX slumps over 400 pts, NIFTY below 25,550 in noon deals; Cyient, Shakti Pumps, Fortis Healthcare among buzzing stocks",
               "source": "Upstox",
               "score": -2,
-              "age_hours": 9.3
-            },
-            {
-              "title": "Sensex, Nifty Under Pressure as IT, Metal and PSU Bank Shares Fall",
-              "source": "DD News",
-              "score": -1,
-              "age_hours": 21.9
-            },
-            {
-              "title": "HDFC Bank, Bank of India: NIFTY Bank, PSU Bank decline ahead of RBI policy; what Bernstein said on banking stocks",
-              "source": "Upstox",
-              "score": -1,
-              "age_hours": 31.0
+              "age_hours": 9.8
             }
           ],
           "client_retail_adjustment": 0.44,
-          "published_score": -10.0,
+          "published_score": -8.6,
           "published_score_mode": "news_only"
         }
       },
       "other_assets": {
         "GOLD": {
-          "close": 134126.6,
+          "close": 133565.25,
           "close_as_of": "2026-12-03",
           "close_valid": true,
           "price_source": "MCX live quote × 3% GST",
-          "day_change_pct": 2.47,
-          "headline_score": -4.9,
-          "published_score": -4.9,
+          "day_change_pct": 2.04,
+          "headline_score": -2.4,
+          "published_score": -2.4,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -194955,61 +194961,63 @@
             },
             "components": {
               "news": {
-                "score": -0.98,
+                "score": -0.52,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-12-03",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-03T16:13Z",
-                "newest_headline_published_at": "2026-12-03T15:11:09Z",
-                "oldest_headline_published_at": "2026-12-03T06:32:14Z",
+                "observed_at": "2026-12-03T16:45Z",
+                "newest_headline_published_at": "2026-12-03T15:27:52Z",
+                "oldest_headline_published_at": "2026-12-03T07:16:30Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 8,
                 "publishers": [
                   "Business Standard",
                   "BusinessLine",
-                  "FXEmpire",
-                  "Mathrubhumi English",
+                  "Deccan Chronicle",
+                  "Kotak Neo",
+                  "Livemint",
                   "Reuters",
-                  "The Times of India",
-                  "TradingView"
+                  "TradingView",
+                  "Upstox"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 1.03,
+                "newest_headline_age_h": 1.3,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
             },
             "provisional_components": {
               "news": {
-                "score": -0.98,
+                "score": -0.52,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-12-03",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-03T16:13Z",
-                "newest_headline_published_at": "2026-12-03T15:11:09Z",
-                "oldest_headline_published_at": "2026-12-03T06:32:14Z",
+                "observed_at": "2026-12-03T16:45Z",
+                "newest_headline_published_at": "2026-12-03T15:27:52Z",
+                "oldest_headline_published_at": "2026-12-03T07:16:30Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 8,
                 "publishers": [
                   "Business Standard",
                   "BusinessLine",
-                  "FXEmpire",
-                  "Mathrubhumi English",
+                  "Deccan Chronicle",
+                  "Kotak Neo",
+                  "Livemint",
                   "Reuters",
-                  "The Times of India",
-                  "TradingView"
+                  "TradingView",
+                  "Upstox"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 1.03,
+                "newest_headline_age_h": 1.3,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
             },
             "provisional_final": {
               "status": "available",
-              "score": -0.98,
+              "score": -0.52,
               "included_components": [
                 "news"
               ],
@@ -195214,7 +195222,7 @@
             "client_market_context": null,
             "final": {
               "status": "available",
-              "score": -0.98,
+              "score": -0.52,
               "included_components": [
                 "news"
               ],
@@ -195242,63 +195250,63 @@
           "headline_count": 8,
           "headlines": [
             {
-              "title": "Gold, Silver Rate Today Live Updates: Precious metals under pressure; what lies ahead for silver and gold prices",
-              "source": "The Times of India",
+              "title": "Gold Rate Today in India, 03 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
+              "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 1.0
+              "age_hours": 1.3
             },
             {
               "title": "Citi cuts its short-term gold price target by $800 to $3,700/oz",
               "source": "TradingView",
               "score": 0,
-              "age_hours": 2.5
+              "age_hours": 3.1
             },
             {
-              "title": "Gold falls 31% in India: Why prices have slipped sharply from January’s record",
-              "source": "Mathrubhumi English",
-              "score": -2,
-              "age_hours": 4.7
+              "title": "Gold price tracker, Dec 3: MCX gold above ₹1.29 lakh/10 gms, silver gains 3%; key details",
+              "source": "Upstox",
+              "score": 1,
+              "age_hours": 3.9
+            },
+            {
+              "title": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact",
+              "source": "Livemint",
+              "score": 0,
+              "age_hours": 6.6
+            },
+            {
+              "title": "Gold Price Today: Gold Falls Rs 374 to Rs 1.26 Lakh, Silver Rises 0.7%",
+              "source": "Deccan Chronicle",
+              "score": 0,
+              "age_hours": 8.2
             },
             {
               "title": "Gold Rate Today December 3: Check latest Gold prices in Coimbatore, Nagpur, Visakhapatnam, Surat, Jaipur, Lucknow, Chandigarh & Other Cities",
               "source": "BusinessLine",
               "score": 0,
-              "age_hours": 8.2
+              "age_hours": 8.7
             },
             {
               "title": "EXCLUSIVE: Indian lenders seek RBI relief as gold price slump strains borrowers, sources say",
               "source": "Reuters",
               "score": -2,
-              "age_hours": 8.5
-            },
-            {
-              "title": "Indian lenders seek relief as gold price drop breaches loan limits",
-              "source": "TradingView",
-              "score": -1,
-              "age_hours": 8.7
+              "age_hours": 9.1
             },
             {
               "title": "Gold price slump prompts Indian lenders to seek six-month relief from RBI",
               "source": "Business Standard",
               "score": -2,
-              "age_hours": 8.9
-            },
-            {
-              "title": "Gold (XAUUSD) & Silver Price Forecast: Funds Barely Cut Longs, Can Gold Hold $3,635?",
-              "source": "FXEmpire",
-              "score": 0,
-              "age_hours": 9.7
+              "age_hours": 9.5
             }
           ]
         },
         "SILVER": {
-          "close": 168611.0,
+          "close": 167761.25,
           "close_as_of": "2026-12-03",
           "close_valid": true,
           "price_source": "MCX live quote + 3% GST Estimate",
-          "day_change_pct": 3.31,
-          "headline_score": 4.3,
-          "published_score": 4.3,
+          "day_change_pct": 2.79,
+          "headline_score": 0.7,
+          "published_score": 0.7,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -195320,61 +195328,59 @@
             },
             "components": {
               "news": {
-                "score": 0.85,
+                "score": 0.15,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-12-03",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-03T16:13Z",
+                "observed_at": "2026-12-03T16:45Z",
                 "newest_headline_published_at": "2026-12-03T15:11:09Z",
-                "oldest_headline_published_at": "2026-12-03T10:30:05Z",
+                "oldest_headline_published_at": "2026-12-03T04:49:06Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 8,
                 "publishers": [
                   "BW Businessworld",
-                  "Coinpedia",
-                  "Fortune",
+                  "CNBC TV18",
+                  "Investing.com India",
                   "Kotak Neo",
-                  "Rediff MoneyWiz",
-                  "The Times of India",
-                  "www.tmgm.com"
+                  "The Hans India",
+                  "The Times of India"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 1.03,
+                "newest_headline_age_h": 1.58,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
             },
             "provisional_components": {
               "news": {
-                "score": 0.85,
+                "score": 0.15,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-12-03",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-03T16:13Z",
+                "observed_at": "2026-12-03T16:45Z",
                 "newest_headline_published_at": "2026-12-03T15:11:09Z",
-                "oldest_headline_published_at": "2026-12-03T10:30:05Z",
+                "oldest_headline_published_at": "2026-12-03T04:49:06Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 8,
                 "publishers": [
                   "BW Businessworld",
-                  "Coinpedia",
-                  "Fortune",
+                  "CNBC TV18",
+                  "Investing.com India",
                   "Kotak Neo",
-                  "Rediff MoneyWiz",
-                  "The Times of India",
-                  "www.tmgm.com"
+                  "The Hans India",
+                  "The Times of India"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 1.03,
+                "newest_headline_age_h": 1.58,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
             },
             "provisional_final": {
               "status": "available",
-              "score": 0.85,
+              "score": 0.15,
               "included_components": [
                 "news"
               ],
@@ -195579,7 +195585,7 @@
             "client_market_context": null,
             "final": {
               "status": "available",
-              "score": 0.85,
+              "score": 0.15,
               "included_components": [
                 "news"
               ],
@@ -195610,49 +195616,49 @@
               "title": "Gold, Silver Rate Today Live Updates: Precious metals under pressure; what lies ahead for silver and gold prices",
               "source": "The Times of India",
               "score": 0,
-              "age_hours": 1.0
-            },
-            {
-              "title": "Gold Price Jumps Rs 1,600 to Rs 1.28 Lakh; Silver Also Rises",
-              "source": "Rediff MoneyWiz",
-              "score": 2,
-              "age_hours": 3.0
-            },
-            {
-              "title": "Silver Rate Today 03 Dec 2026 - Live Silver Prices Per 10gm & kg",
-              "source": "Kotak Neo",
-              "score": 0,
-              "age_hours": 3.7
-            },
-            {
-              "title": "Gold and Silver Prices Surge: Why Precious Metals Are Rallying Despite a Hawkish Fed",
-              "source": "Coinpedia",
-              "score": 4,
-              "age_hours": 3.8
-            },
-            {
-              "title": "Current price of silver as of Thursday, Dec. 3, 2026",
-              "source": "Fortune",
-              "score": 0,
-              "age_hours": 4.2
+              "age_hours": 1.6
             },
             {
               "title": "Silver Rate Today in Uttar Pradesh (03 Dec 2026)",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 5.2
-            },
-            {
-              "title": "Silver price today: Silver rises, according to FXStreet data",
-              "source": "www.tmgm.com",
-              "score": 1,
-              "age_hours": 5.4
+              "age_hours": 5.7
             },
             {
               "title": "Gold, Silver Dip: Why Emkay Sees a Buying Opportunity",
               "source": "BW Businessworld",
               "score": 0,
-              "age_hours": 5.7
+              "age_hours": 6.3
+            },
+            {
+              "title": "Silver Rate Today 03 Dec 2026 - Live Silver Prices Per 10gm & kg",
+              "source": "Kotak Neo",
+              "score": 0,
+              "age_hours": 7.2
+            },
+            {
+              "title": "Silver demand in India: Could price stability bring buyers back?",
+              "source": "CNBC TV18",
+              "score": 1,
+              "age_hours": 8.5
+            },
+            {
+              "title": "Silver Rate Today in Faizabad (03 Dec 2026)",
+              "source": "Kotak Neo",
+              "score": 0,
+              "age_hours": 11.6
+            },
+            {
+              "title": "Gold and silver rates sueges today, 3 Dec, 2026 in Delhi, Mumbai, check gold prices of 18K, 22K, 24K",
+              "source": "The Hans India",
+              "score": 0,
+              "age_hours": 11.7
+            },
+            {
+              "title": "Silver Gains On Short Covering After Strong Dollar Drives Recent Price Decline By Kedia Advisory",
+              "source": "Investing.com India",
+              "score": 0,
+              "age_hours": 11.9
             }
           ]
         }
@@ -195796,5 +195802,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-03T16:13Z"
+  "updated_at": "2026-12-03T16:45Z"
 }
