@@ -5698,9 +5698,15 @@ def fetch_index_trends_shadow():
 
 
 def is_google_trends_rate_limited(message):
-    """Recognize provider throttling so fallback calls do not amplify a 429."""
+    """Stop fallback traffic after Google blocks or rejects the Trends transport."""
     lowered = str(message or "").lower()
-    return any(token in lowered for token in ("429", "too many requests", "rate limit", "ratelimit"))
+    blocked_signals = (
+        "429", "too many requests", "rate limit", "ratelimit",
+        "403", "forbidden", "404", "not found",
+        "captcha", "unusual traffic", "automated queries",
+        "google_sorry_redirect", "sorry redirect",
+    )
+    return any(token in lowered for token in blocked_signals)
 
 
 def should_run_asset_directional_diagnostics(slot_id):
@@ -5732,7 +5738,7 @@ def fetch_trends():
         except Exception as exc:
             errors.append(f"{name}: {exc}")
             if is_google_trends_rate_limited(exc):
-                print(f"Google Trends {name} hit provider rate limit; stopping fallback requests: {exc}")
+                print(f"Google Trends {name} hit provider block/rate limit; stopping fallback requests: {exc}")
                 break
             print(f"Google Trends {name} failed; trying next real-data source: {exc}")
 
