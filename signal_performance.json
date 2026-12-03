@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T11:36:00+05:30",
+  "updated_at": "2026-12-03T12:11:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -85737,16 +85737,137 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-03|Financial Services|BEARISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Financial Services",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-03",
+      "signal_time_ist": "2026-12-03T12:11:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "HDFCBANK": 857.3,
+        "SBIN": 1115.8
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 0,
+        "decliners": 2,
+        "coverage": 2,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-03|Financial Services|BEARISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Financial Services",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-03",
+      "signal_time_ist": "2026-12-03T12:11:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "HDFCBANK": 857.3,
+        "SBIN": 1115.8
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 0,
+        "decliners": 2,
+        "coverage": 2,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-03|HDFCBANK|BEARISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "HDFCBANK",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-03",
+      "signal_time_ist": "2026-12-03T12:11:00+05:30",
+      "entry_price": 857.3,
+      "member_prices": {},
+      "source": "NSE India direct quote API",
+      "details": {
+        "kind": "watch",
+        "change_pct": -0.1,
+        "positive_news": 3,
+        "negative_news": 0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-03|TATAMOTORS|BEARISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "TATAMOTORS",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-03",
+      "signal_time_ist": "2026-12-03T12:11:00+05:30",
+      "entry_price": 258.2,
+      "member_prices": {},
+      "source": "NSE India direct quote API",
+      "details": {
+        "kind": "watch",
+        "change_pct": -1.77,
+        "positive_news": 0,
+        "negative_news": 0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-03|SBIN|BEARISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "SBIN",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-03",
+      "signal_time_ist": "2026-12-03T12:11:00+05:30",
+      "entry_price": 1115.8,
+      "member_prices": {},
+      "source": "NSE India direct quote API",
+      "details": {
+        "kind": "watch",
+        "change_pct": -1.56,
+        "positive_news": 0,
+        "negative_news": 0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
     "MARKET ACTIVITY RADAR": {
-      "total": 135,
+      "total": 136,
       "correct": 27,
       "incorrect": 27,
       "flat": 2,
       "unverified": 50,
-      "pending": 29,
+      "pending": 30,
       "accuracy_pct": 50.0,
       "average_profit_pct": 0.9861,
       "average_loss_pct": 1.0804,
@@ -85755,12 +85876,12 @@
       "sample_size": 56
     },
     "LATEST ACTIVITY ALERTS": {
-      "total": 133,
+      "total": 136,
       "correct": 23,
       "incorrect": 26,
       "flat": 1,
       "unverified": 54,
-      "pending": 29,
+      "pending": 32,
       "accuracy_pct": 46.94,
       "average_profit_pct": 5.3878,
       "average_loss_pct": 2.6856,
@@ -85769,12 +85890,12 @@
       "sample_size": 50
     },
     "SECTOR ACTIVITY": {
-      "total": 135,
+      "total": 136,
       "correct": 27,
       "incorrect": 27,
       "flat": 2,
       "unverified": 50,
-      "pending": 29,
+      "pending": 30,
       "accuracy_pct": 50.0,
       "average_profit_pct": 0.9861,
       "average_loss_pct": 1.0804,
