@@ -88,7 +88,7 @@ export default {
     }
     const expected = env.GOOGLE_TRENDS_PROXY_TOKEN || "";
     const authorization = request.headers.get("authorization") || "";
-    const bearer = authorization.replace(/^Bearer\\s+/i, "");
+    const bearer = authorization.replace(/^Bearer\s+/i, "");
     const supplied = request.headers.get("x-proxy-token") || bearer;
     if (!expected || supplied !== expected) return json({ ok: false, error: "unauthorized" }, 401);
 
