@@ -4808,7 +4808,7 @@ def tq_aggregate(queries):
         "informational_weight": round(informational_w, 1),
         "informational_queries": len(informational_terms),
         "informational_terms": informational_terms,
-        "today_bull_pct": None, "today_label": "डेटा उपलब्ध नहीं", "today_basis": "related_queries_1d" if timeframe == "now 1-d" else "related_queries_7d",
+        "today_bull_pct": None, "today_label": "डेटा उपलब्ध नहीं", "today_basis": "related_queries_7d",
         "yesterday_bull_pct": None, "yesterday_label": "कल का डेटा उपलब्ध नहीं",
         "queries_total": len(queries),
     }
@@ -5067,7 +5067,7 @@ def _trends_related_queries(timeframe="now 7-d"):
             if item["direction"] == "informational"
         ][:20],
         "today_bull_pct": crowd_bull_pct, "today_label": "7-दिन की Google Trends related searches",
-        "today_basis": "related_queries_7d",
+        "today_basis": "related_queries_1d" if timeframe == "now 1-d" else "related_queries_7d",
         "source_timeframe": timeframe + " related queries",
         "source_data_time": source_data_time,
         "timestamp_basis": "source_observation",
