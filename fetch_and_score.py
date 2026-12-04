@@ -5733,7 +5733,7 @@ def fetch_trends():
         result.setdefault("per_term", [])
         result["search_groups"] = {
             "source": "Google Trends related_queries()",
-            "seeds": ["nifty", "sensex", "bank nifty", "share market", "stock market"],
+            "seeds": ["nifty", "sensex", "share market", "stock market"],
             "classified_terms": result.get("queries_total", 0),
         }
         result["request_policy"] = (
