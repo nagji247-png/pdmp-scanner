@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T13:01:00+05:30",
+  "updated_at": "2026-12-04T13:16:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -112597,6 +112597,49 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-04|APOLLOHOSP|BEARISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "APOLLOHOSP",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-04",
+      "signal_time_ist": "2026-12-04T13:16:00+05:30",
+      "entry_price": 9282.5,
+      "member_prices": {},
+      "source": "NSE India direct quote API",
+      "details": {
+        "kind": "watch",
+        "change_pct": -1.08,
+        "positive_news": 2,
+        "negative_news": 0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2026-12-04|BITCOIN|BULLISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "BITCOIN",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-04",
+      "signal_time_ist": "2026-12-04T13:16:44+05:30",
+      "entry_price": 51047.39,
+      "member_prices": {},
+      "source": "Coinbase BTC-USD latest executed trade",
+      "details": {
+        "contrarian_score": -6.3
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -112615,12 +112658,12 @@
       "sample_size": 69
     },
     "LATEST ACTIVITY ALERTS": {
-      "total": 155,
+      "total": 156,
       "correct": 29,
       "incorrect": 30,
       "flat": 1,
       "unverified": 62,
-      "pending": 33,
+      "pending": 34,
       "accuracy_pct": 49.15,
       "average_profit_pct": 4.7378,
       "average_loss_pct": 2.8504,
@@ -112657,12 +112700,12 @@
       "sample_size": 2046
     },
     "NEXT-SESSION REVERSAL": {
-      "total": 60,
+      "total": 61,
       "correct": 10,
       "incorrect": 11,
       "flat": 0,
       "unverified": 25,
-      "pending": 14,
+      "pending": 15,
       "accuracy_pct": 47.62,
       "average_profit_pct": 0.977,
       "average_loss_pct": 1.3694,
