@@ -103,20 +103,14 @@ ANCHOR = "nifty"
 # तेजी और गिरावट में समान 16-16 शब्द: 8 English + 8 हिंदी।
 # 4 शब्द + nifty anchor प्रति अनुरोध; अतिरिक्त शब्दों से कुल 4 अतिरिक्त Trends requests होंगे।
 BULL_TERMS = [
-    "market rally", "market recovery", "nifty breakout", "stock market gains",
-    "बाजार में तेजी", "शेयर बाजार में तेजी", "निफ्टी में तेजी", "बाजार में चढ़ाव",
-    "nifty rally", "sensex rally", "bank nifty breakout", "stocks to buy",
-    "सेंसेक्स में तेजी", "बैंक निफ्टी में तेजी", "निफ्टी ऊपर जाएगा", "शेयर खरीदने चाहिए",
+    "nifty rally", "market recovery", "share market teji", "nifty breakout",
 ]
 BEAR_TERMS = [
-    "market fall", "market crash", "market correction", "market sell-off",
-    "बाजार में गिरावट", "शेयर बाजार में गिरावट", "निफ्टी में गिरावट", "बाजार में बिकवाली",
-    "nifty correction", "sensex correction", "nifty sell on rise", "sensex crash",
-    "निफ्टी में करेक्शन", "सेंसेक्स में करेक्शन", "तेजी पर बिकवाली", "सेंसेक्स में भारी गिरावट",
+    "nifty crash", "nifty correction", "market selloff", "share market girawat",
 ]
 NEUTRAL_TERMS = [
-    "nifty sideways", "sensex sideways", "market flat", "nifty rangebound",
-    "sensex stable", "market consolidation", "बाजार स्थिर", "निफ्टी सपाट",
+    "nifty today", "nifty live", "sensex today", "bank nifty",
+    "stock market", "share market", "option chain", "nifty prediction",
 ]
 TERM_CHUNK = 4
 
@@ -124,7 +118,8 @@ TERM_CHUNK = 4
 # यह मान "निफ़्टी" की खोज के प्रतिशत में है। शुरुआती मान है, डैशबोर्ड पर असली अनुपात दिखता है ताकि बदला जा सके।
 MIN_SIDE_PCT = 0.01
 TRENDS_RETRIES = 1  # तय समय पर केवल एक प्रयास; 429 पर उसी स्लॉट में दोबारा अनुरोध नहीं
-TRENDS_MAX_AGE_MINUTES = 180  # 3 घंटे से पुरानी Google Trends reading stale मानी जाएगी; पुराना डेटा reuse नहीं होगा
+TRENDS_MAX_AGE_MINUTES = 180  # asset-specific snapshots की मौजूदा freshness सीमा
+CROWD_TRENDS_MAX_AGE_MINUTES = 45  # मुख्य भीड़-मूड Google Trends reading की सीमा
 NEWS_FETCH_COOLDOWN_MINUTES = 45  # हर scan पर Google News RSS दोबारा न पूछें; 429 पर पुराने headlines को मूल timestamps सहित रखें।
 
 # बाज़ार पर असर वाली ट्रेंडिंग खबरें: हर विषय की एक खोज
@@ -4572,7 +4567,7 @@ def _chunks(items, size):
         yield items[i:i + size]
 
 
-def _trends_observation_time(df, label="Google Trends"):
+def _trends_observation_time(df, label="Google Trends", max_age_minutes=None):
     """हर payload का आख़िरी वास्तविक observation UTC में लौटाएँ; scan time इसका विकल्प नहीं।"""
     if df is None or df.empty:
         raise ValueError(f"{label}: hourly observation खाली है")
@@ -4583,10 +4578,11 @@ def _trends_observation_time(df, label="Google Trends"):
         last_dt = last_dt.replace(tzinfo=dt.timezone.utc)
     last_utc = last_dt.astimezone(dt.timezone.utc)
     age_minutes = (dt.datetime.now(dt.timezone.utc) - last_utc).total_seconds() / 60
-    if age_minutes < -10 or age_minutes > TRENDS_MAX_AGE_MINUTES:
+    max_age_minutes = TRENDS_MAX_AGE_MINUTES if max_age_minutes is None else max_age_minutes
+    if age_minutes < -10 or age_minutes > max_age_minutes:
         raise ValueError(
             f"{label}: आख़िरी वास्तविक observation {age_minutes:.0f} मिनट पुराना/भविष्य का है; "
-            f"सीमा {TRENDS_MAX_AGE_MINUTES} मिनट"
+            f"सीमा {max_age_minutes} मिनट"
         )
     return last_utc
 
@@ -4810,7 +4806,7 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     if float(base_df.values.max()) <= 0:
         raise ValueError("Google Trends का आधार डेटा शून्य है")
     # दोनों timeframe में Google का आख़िरी वास्तविक observation 30 मिनट के भीतर होना चाहिए।
-    last_utc = _trends_observation_time(base_df, "Google Trends base")
+    last_utc = _trends_observation_time(base_df, "Google Trends base", CROWD_TRENDS_MAX_AGE_MINUTES)
     source_data_time = last_utc.isoformat()
     # _trends_observation_time validated this exact source observation; keep
     # its provenance explicit so downstream freshness checks do not fail.
@@ -4826,8 +4822,8 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     for direction, terms in (("bull", BULL_TERMS), ("bear", BEAR_TERMS), ("neutral", NEUTRAL_TERMS)):
         for chunk in _chunks(terms, TERM_CHUNK):
             df = _trends_request(py, chunk, timeframe=timeframe)
-            chunk_time = _trends_observation_time(df, f"Google Trends {direction} keywords")
-            if abs((chunk_time - last_utc).total_seconds()) > TRENDS_MAX_AGE_MINUTES * 60:
+            chunk_time = _trends_observation_time(df, f"Google Trends {direction} keywords", CROWD_TRENDS_MAX_AGE_MINUTES)
+            if abs((chunk_time - last_utc).total_seconds()) > CROWD_TRENDS_MAX_AGE_MINUTES * 60:
                 raise ValueError(
                     f"Google Trends {direction} keywords का observation base data से "
                     "6 घंटे से अधिक अलग है"
@@ -4854,12 +4850,13 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     if total < TQ_MIN_WEIGHT:
         raise ValueError("Google Trends के classified समूहों का वास्तविक कुल डेटा शून्य/अपर्याप्त है")
     directional_total = bull_total + bear_total
-    # बहुत छोटे raw anchor-relative samples को 100% दिशा में normalize न करें।
-    # 1.0 point से कम directional interest को crowd mood तय करने के लिए अपर्याप्त मानें।
-    if directional_total < 1.0:
+    # पुराने सफल स्कैन की तरह दोनों दिशाओं में कोई वास्तविक non-zero reading पर्याप्त है।
+    # बहुत कम directional share पर crowd mood helper NEUTRAL/insufficient ही लौटाता है;
+    # लेकिन असली Google term data को पूरी तरह फेंका नहीं जाता।
+    if bull_total < TQ_MIN_WEIGHT or bear_total < TQ_MIN_WEIGHT:
         raise ValueError(
-            f"Google Trends की दिशात्मक खोज-रुचि अपर्याप्त है "
-            f"(bull+bear={directional_total:.2f} anchor-relative points; न्यूनतम 1.00)"
+            f"Google Trends में तेजी और मंदी दोनों समूहों का वास्तविक non-zero डेटा चाहिए "
+            f"(bull={bull_total:.3f}, bear={bear_total:.3f}, minimum={TQ_MIN_WEIGHT})"
         )
     bull_pct = bull_total / total * 100
     bear_pct = bear_total / total * 100
@@ -4914,25 +4911,33 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     }
 
 
-def _trends_related_queries(timeframe="now 1-d"):
+def _trends_related_queries(timeframe="now 7-d"):
     """Google Trends की असली related searches से भीड़ का मूड निकालें।
     हर seed की अपनी 0-100 scale होती है, इसलिए पहले हर seed के भीतर प्रतिशत
     निकालकर फिर seed percentages का औसत लिया जाता है; अलग scales को सीधे नहीं जोड़ते।
     """
     from pytrends.request import TrendReq
 
-    # पाँच व्यापक भारतीय बाजार seed: Nifty, Sensex, Bank Nifty, Share Market, Stock Market.
-    # एक ही payload/related-query pass; प्रत्येक seed से मिले वास्तविक queries को
-    # तेजी/मंदी/सामान्य में वर्गीकृत किया जाता है। कोई काल्पनिक प्रतिशत नहीं।
-    seeds = ["nifty", "sensex", "bank nifty", "share market", "stock market"]
+    # 1 नवंबर के सत्यापित पुराने implementation के वही चार बाजार seed.
+    # एक ही payload/related-query pass; कोई अतिरिक्त seed या retry burst नहीं।
+    seeds = ["nifty", "sensex", "share market", "stock market"]
     py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
-    py.build_payload(seeds, timeframe=timeframe, geo="IN")
-    related = py.related_queries()
+    try:
+        py.build_payload(seeds, timeframe=timeframe, geo="IN")
+    except Exception as exc:
+        raise RuntimeError(f"Google Trends stage=build_payload: {exc}") from exc
+    try:
+        related = py.related_queries()
+    except Exception as exc:
+        raise RuntimeError(f"Google Trends stage=related_queries: {exc}") from exc
 
     # related_queries() में अपना observation timestamp नहीं आता।
     # उसी Google Trends payload का interest_over_time() लेकर आख़िरी वास्तविक
     # observation का समय सत्यापित करें; workflow का scan time इसका विकल्प नहीं है।
-    observed = py.interest_over_time()
+    try:
+        observed = py.interest_over_time()
+    except Exception as exc:
+        raise RuntimeError(f"Google Trends stage=interest_over_time: {exc}") from exc
     if observed is None or observed.empty:
         raise ValueError("Google Trends का timestamp सत्यापित करने के लिए hourly data खाली है")
     last_value = observed.index[-1]
@@ -4942,9 +4947,9 @@ def _trends_related_queries(timeframe="now 1-d"):
         last_dt = last_dt.replace(tzinfo=dt.timezone.utc)
     last_utc = last_dt.astimezone(dt.timezone.utc)
     age_minutes = (dt.datetime.now(dt.timezone.utc) - last_utc).total_seconds() / 60
-    if age_minutes < -10 or age_minutes > TRENDS_MAX_AGE_MINUTES:
+    if age_minutes < -10 or age_minutes > CROWD_TRENDS_MAX_AGE_MINUTES:
         raise ValueError(
-            f"Google Trends का आख़िरी वास्तविक observation {age_minutes:.0f} मिनट पुराना/भविष्य का है"
+            f"Google Trends का आख़िरी वास्तविक observation {age_minutes:.0f} मिनट पुराना/भविष्य का है (सीमा {CROWD_TRENDS_MAX_AGE_MINUTES} मिनट)"
         )
     source_data_time = last_utc.isoformat()
 
@@ -4990,9 +4995,9 @@ def _trends_related_queries(timeframe="now 1-d"):
         total = bull + bear + neutral
         if rows >= 3 and total > 0:
             per_seed.append((bull / total * 100, bear / total * 100, neutral / total * 100))
-    if len(per_seed) < 3:
+    if len(per_seed) < 2:
         raise ValueError(
-            f"Google Trends related searches में 5 में से कम-से-कम 3 बाजार विषयों का "
+            f"Google Trends related searches में 4 में से कम-से-कम 2 बाजार विषयों का "
             f"वर्गीकृत डेटा चाहिए; उपलब्ध विषय={len(per_seed)}"
         )
 
@@ -5039,11 +5044,12 @@ def _trends_related_queries(timeframe="now 1-d"):
             item["term"] for item in all_terms.values()
             if item["direction"] == "informational"
         ][:20],
-        "today_bull_pct": crowd_bull_pct, "today_label": "पिछले 24 घंटे की related searches",
-        "today_basis": "now_1d_related_queries" if timeframe == "now 1-d" else "related_queries_other",
+        "today_bull_pct": crowd_bull_pct, "today_label": "7-दिन की Google Trends related searches",
+        "today_basis": "related_queries_7d",
         "source_timeframe": timeframe + " related queries",
         "source_data_time": source_data_time,
-        "fallback_used": True, "queries_total": len(all_terms),
+        "timestamp_basis": "source_observation",
+        "fallback_used": False, "queries_total": len(all_terms),
         "related_seed_count": len(per_seed)
     }
 
@@ -5714,72 +5720,66 @@ def should_run_asset_directional_diagnostics(slot_id):
 
 
 def fetch_trends():
-    """पहले 1-दिन/7-दिन hourly डेटा; विफल होने पर असली related searches से सीमित fallback."""
+    """पहले ऐतिहासिक चार-seed related_queries; केवल गैर-429 विफलता पर phrase fallback.
+    Google rate-limit/CAPTCHA पर उसी run में कोई दूसरा Trends request नहीं."""
     try:
         import pytrends  # noqa: F401
     except Exception as e:
-        return {"ok": False, "error": f"pytrends नहीं मिला: {e}"}
+        return {"ok": False, "stale": False, "error": f"pytrends नहीं मिला: {e}"}
 
-    errors = []
-    attempts = (
-        ("hourly_1d", lambda: _trends_once(timeframe="now 1-d", recent_points=24)),
-        ("hourly_7d", lambda: _trends_once(timeframe="now 7-d", recent_points=24)),
-        ("related_1d", lambda: _trends_related_queries(timeframe="now 1-d")),
-        ("related_7d", lambda: _trends_related_queries(timeframe="now 7-d")),
-    )
-    result = None
-    selected = None
-    for name, fetch in attempts:
-        try:
-            result = fetch()
-            selected = name
-            break
-        except Exception as exc:
-            errors.append(f"{name}: {exc}")
-            print(f"Google Trends {name} failed; trying next real-data source: {exc}")
+    try:
+        result = _trends_related_queries(timeframe="now 7-d")
+        result.setdefault("fear_vs_avg", None)
+        result.setdefault("per_term", [])
+        result["search_groups"] = {
+            "source": "Google Trends related_queries()",
+            "seeds": ["nifty", "sensex", "share market", "stock market"],
+            "classified_terms": result.get("queries_total", 0),
+            "related_seed_count": result.get("related_seed_count", 0),
+        }
+        result["request_policy"] = (
+            "historical four-seed now_7d related_queries primary; "
+            "source observation must be <=45 minutes old; no retries"
+        )
+        print(
+            "Google Trends related queries validated: "
+            f"bull={result['bull_score_pct']:.1f}%, "
+            f"bear={result['bear_score_pct']:.1f}%, "
+            f"neutral={result['neutral_score_pct']:.1f}%, "
+            f"seeds={result.get('related_seed_count', 0)}"
+        )
+        return result
+    except Exception as related_error:
+        if is_google_trends_rate_limited(str(related_error)):
+            print(f"Google Trends related-query route rate-limited; skipping fallback: {related_error}")
+            return {
+                "ok": False, "stale": False,
+                "error": f"Google Trends rate limit (429/blocked): {related_error}"
+            }
+        print(f"Google Trends related-query route unavailable; trying bounded phrase fallback: {related_error}")
 
-    if result is None:
+    try:
+        result = _trends_once(timeframe="now 1-d", recent_points=24)
+        result.setdefault("fear_vs_avg", None)
+        result.setdefault("per_term", [])
+        result["request_policy"] = (
+            "four-seed related_queries unavailable for a non-rate-limit reason; "
+            "bounded now_1d phrase fallback; source observation must be <=45 minutes old"
+        )
+        print(
+            "Google Trends phrase fallback validated: "
+            f"bull={result['bull_score_pct']:.1f}%, "
+            f"bear={result['bear_score_pct']:.1f}%, "
+            f"neutral={result['neutral_score_pct']:.1f}%, "
+            f"phrases={result['queries_total']}"
+        )
+        return result
+    except Exception as phrase_error:
+        print(f"Google Trends phrase fallback unavailable: {phrase_error}")
         return {
             "ok": False, "stale": False,
-            "error": "नया Google Trends डेटा नहीं मिला। " + " | ".join(errors)
+            "error": f"Google Trends का ताज़ा डेटा नहीं मिला: {phrase_error}"
         }
-
-    used_fallback = selected != "hourly_1d"
-    if selected == "hourly_1d":
-        result["today_label"] = "पिछले 24 घंटे की Google Trends खोज-रुचि"
-        result["today_basis"] = result.get("today_basis", "now_1d_anchor_relative")
-        result["source_timeframe"] = "now 1-d"
-    elif selected == "hourly_7d":
-        result["today_label"] = "7-दिन श्रृंखला के अंतिम 24 वास्तविक observations"
-        result["today_basis"] = "now_7d_last_24_observations"
-        result["source_timeframe"] = "now 7-d · last 24 observations"
-    elif selected == "related_1d":
-        result["today_label"] = "पिछले 24 घंटे की वास्तविक related searches"
-        result["today_basis"] = "now_1d_related_queries"
-        result["source_timeframe"] = "now 1-d related queries"
-    else:
-        result["today_label"] = "7-दिन की वास्तविक related searches"
-        result["today_basis"] = "now_7d_related_queries"
-        result["source_timeframe"] = "now 7-d related queries"
-
-    result.setdefault("fear_vs_avg", None)
-    result.setdefault("per_term", [])
-    result["fallback_used"] = used_fallback
-    if selected.startswith("related_"):
-        result["fallback_source"] = "Google Trends related_queries"
-        result["fallback_attempts_failed"] = errors
-    else:
-        result["fallback_source"] = "Google Trends hourly interest_over_time"
-        result["fallback_attempts_failed"] = errors
-    result["today_bull_pct"] = result.get("crowd_bull_pct") if selected.endswith("1d") else None
-    result["search_groups"] = {
-        "bullish": BULL_TERMS, "bearish": BEAR_TERMS, "neutral": NEUTRAL_TERMS
-    }
-    result["request_policy"] = (
-        "timestamp-validated real Google Trends data: hourly 1-d, hourly 7-d, "
-        "related 1-d, related 7-d; stop at first valid result"
-    )
-    return result
 
 def update_crowd(events, crowd_pct, today_str, nifty_ret):
     """भीड़ एकतरफ़ा हो तो उस दिन दर्ज करें। अगले सत्र की Nifty चाल से नतीजा भरें।
@@ -6867,7 +6867,7 @@ def main():
     crowd_bear = trends.get("bear_score_pct") if fresh_trends else None
     crowd_neutral = trends.get("neutral_score_pct") if fresh_trends else None
     crowd_valid = (
-        trends.get("today_basis") in {"now_1d_anchor_relative", "now_1d_related_queries"}
+        trends.get("today_basis") in {"now_1d_anchor_relative", "now_1d_related_queries", "related_queries_7d"}
         and all(
             isinstance(v, (int, float)) and math.isfinite(float(v)) and 0 <= v <= 100
             for v in (crowd_total_bull, crowd_bear, crowd_neutral)
