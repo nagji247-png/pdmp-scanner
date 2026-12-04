@@ -4799,9 +4799,9 @@ def tq_aggregate(queries):
 def _trends_once(timeframe="now 7-d", recent_points=24):
     """Google Trends: anchor के साथ संतुलित bull/bear शब्दों की सापेक्ष रुचि।
     7-दिन डेटा अपर्याप्त हो तो caller 3-महीने के दैनिक डेटा पर fallback करता है।"""
-    from google_trends_relay import build_trend_req
+    from pytrends.request import TrendReq
 
-    py = build_trend_req(hl="en-IN", tz=-330, timeout=(10, 25))
+    py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
     py.build_payload(TQ_BASE_TERMS, timeframe=timeframe, geo="IN")
     base_df = py.interest_over_time()
     if base_df is None or base_df.empty:
@@ -4919,13 +4919,13 @@ def _trends_related_queries(timeframe="now 1-d"):
     हर seed की अपनी 0-100 scale होती है, इसलिए पहले हर seed के भीतर प्रतिशत
     निकालकर फिर seed percentages का औसत लिया जाता है; अलग scales को सीधे नहीं जोड़ते।
     """
-    from google_trends_relay import build_trend_req
+    from pytrends.request import TrendReq
 
     # पाँच व्यापक भारतीय बाजार seed: Nifty, Sensex, Bank Nifty, Share Market, Stock Market.
     # एक ही payload/related-query pass; प्रत्येक seed से मिले वास्तविक queries को
     # तेजी/मंदी/सामान्य में वर्गीकृत किया जाता है। कोई काल्पनिक प्रतिशत नहीं।
     seeds = ["nifty", "sensex", "bank nifty", "share market", "stock market"]
-    py = build_trend_req(hl="en-IN", tz=-330, timeout=(10, 25))
+    py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
     py.build_payload(seeds, timeframe=timeframe, geo="IN")
     related = py.related_queries()
 
@@ -5264,11 +5264,11 @@ def _summarize_asset_directional_trends(df, asset, spec):
 
 def fetch_asset_directional_trends_diagnostics():
     """One fresh, asset-scoped phrase batch per asset; scheduled slots only in production."""
-    from google_trends_relay import build_trend_req
+    from pytrends.request import TrendReq
 
     output = {}
     try:
-        py = build_trend_req(hl="en-IN", tz=-330, timeout=(10, 25))
+        py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
     except Exception as exc:
         reason = str(exc)[:200]
         return {
@@ -5460,13 +5460,13 @@ def fetch_crude_trends_shadow():
     suppressing CRUDEOIL Search data. It makes exactly one isolated payload
     and is never used by ordinary 30-minute scans.
     """
-    from google_trends_relay import build_trend_req
+    from pytrends.request import TrendReq
 
     seed = "crude oil"
     source = "Google Trends related_queries · India"
     try:
         time.sleep(2)
-        py = build_trend_req(hl="en-IN", tz=-330, timeout=(10, 25))
+        py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
         py.build_payload([seed], timeframe="now 1-d", geo="IN")
         related = py.related_queries()
         try:
@@ -5497,7 +5497,7 @@ def fetch_asset_trends_shadow(include_directional_diagnostics=False, include_cru
     the manual diagnostic requested by the operator. A diagnostic 429 is a hard
     stop and suppresses all subsequent related-query requests for this scan.
     """
-    from google_trends_relay import build_trend_req
+    from pytrends.request import TrendReq
 
     seeds = {
         "NIFTY": "nifty",
@@ -5533,7 +5533,7 @@ def fetch_asset_trends_shadow(include_directional_diagnostics=False, include_cru
             output, diagnostic_seeds, enabled=True, diagnostics=directional_diagnostics
         )
     try:
-        py = build_trend_req(hl="en-IN", tz=-330, timeout=(10, 25))
+        py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
         py.build_payload(list(seeds.values()), timeframe="now 1-d", geo="IN")
         related = py.related_queries()
         # related_queries is the data source for this shadow snapshot. Avoid a
@@ -5642,7 +5642,7 @@ def fetch_asset_trends_shadow(include_directional_diagnostics=False, include_cru
                 # One additional asset-only batch; callers enable it only for
                 # scheduled slots or an explicit manual refresh after primary success.
                 time.sleep(2)
-                crude_py = build_trend_req(hl="en-IN", tz=-330, timeout=(10, 25))
+                crude_py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
                 crude_py.build_payload([crude_seed], timeframe="now 1-d", geo="IN")
                 crude_related = crude_py.related_queries()
                 crude_source_time, crude_timestamp_basis = _trends_snapshot_timestamp(
