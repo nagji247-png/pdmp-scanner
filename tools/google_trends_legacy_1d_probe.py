@@ -34,16 +34,12 @@ def main() -> int:
         original_trend_req = pytrends_request.TrendReq
         stats = {"payload_builds": 0}
 
-        class CountedTrendReq:
-            def __init__(self, *a, **kw):
-                self._client = original_trend_req(*a, **kw)
-
+        class CountedTrendReq(original_trend_req):
+            # Subclass the real pytrends client so class attributes such as
+            # GENERAL_URL remain available to pytrends internals.
             def build_payload(self, *a, **kw):
                 stats["payload_builds"] += 1
-                return self._client.build_payload(*a, **kw)
-
-            def __getattr__(self, name):
-                return getattr(self._client, name)
+                return super().build_payload(*a, **kw)
 
         pytrends_request.TrendReq = CountedTrendReq
 
