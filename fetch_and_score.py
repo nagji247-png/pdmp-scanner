@@ -6975,7 +6975,7 @@ def main():
     crowd_neutral = trends.get("neutral_score_pct") if fresh_trends else None
     crowd_valid = (
         trends.get("today_basis") in {
-            "now_1d_anchor_relative", "now_7-d_anchor_relative",
+            "now_1d_anchor_relative", "now 7-d_anchor_relative",
             "now_1d_related_queries", "related_queries_1d", "related_queries_7d",
         }
         and all(
