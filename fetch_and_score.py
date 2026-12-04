@@ -5736,9 +5736,6 @@ def fetch_trends():
             break
         except Exception as exc:
             errors.append(f"{name}: {exc}")
-            if is_google_trends_rate_limited(exc):
-                print(f"Google Trends {name} hit provider block/rate limit; stopping fallback requests: {exc}")
-                break
             print(f"Google Trends {name} failed; trying next real-data source: {exc}")
 
     if result is None:
