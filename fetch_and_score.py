@@ -5720,42 +5720,65 @@ def should_run_asset_directional_diagnostics(slot_id):
 
 
 def fetch_trends():
-    """Google Trends के 24-घंटे phrase scan से crowd mood निकालें।
-    एक base request और सीमित keyword batches; related-query fallback नहीं."""
+    """पहले ऐतिहासिक चार-seed related_queries; केवल गैर-429 विफलता पर phrase fallback.
+    Google rate-limit/CAPTCHA पर उसी run में कोई दूसरा Trends request नहीं."""
     try:
         import pytrends  # noqa: F401
     except Exception as e:
         return {"ok": False, "stale": False, "error": f"pytrends नहीं मिला: {e}"}
 
     try:
-        result = _trends_once(timeframe="now 1-d", recent_points=24)
+        result = _trends_related_queries(timeframe="now 7-d")
         result.setdefault("fear_vs_avg", None)
         result.setdefault("per_term", [])
         result["search_groups"] = {
-            "source": "Google Trends interest_over_time()",
-            "seeds": list(TQ_BASE_TERMS),
-            "bullish_phrases": len(BULL_TERMS),
-            "bearish_phrases": len(BEAR_TERMS),
-            "neutral_phrases": len(NEUTRAL_TERMS),
+            "source": "Google Trends related_queries()",
+            "seeds": ["nifty", "sensex", "share market", "stock market"],
             "classified_terms": result.get("queries_total", 0),
+            "related_seed_count": result.get("related_seed_count", 0),
         }
         result["request_policy"] = (
-            "one now_1d base scan plus bounded phrase batches; "
-            "source observation must be <=45 minutes old; no related_queries fallback"
+            "historical four-seed now_7d related_queries primary; "
+            "source observation must be <=45 minutes old; no retries"
         )
         print(
-            "Google Trends phrase scan validated: "
+            "Google Trends related queries validated: "
+            f"bull={result['bull_score_pct']:.1f}%, "
+            f"bear={result['bear_score_pct']:.1f}%, "
+            f"neutral={result['neutral_score_pct']:.1f}%, "
+            f"seeds={result.get('related_seed_count', 0)}"
+        )
+        return result
+    except Exception as related_error:
+        if is_google_trends_rate_limited(str(related_error)):
+            print(f"Google Trends related-query route rate-limited; skipping fallback: {related_error}")
+            return {
+                "ok": False, "stale": False,
+                "error": f"Google Trends rate limit (429/blocked): {related_error}"
+            }
+        print(f"Google Trends related-query route unavailable; trying bounded phrase fallback: {related_error}")
+
+    try:
+        result = _trends_once(timeframe="now 1-d", recent_points=24)
+        result.setdefault("fear_vs_avg", None)
+        result.setdefault("per_term", [])
+        result["request_policy"] = (
+            "four-seed related_queries unavailable for a non-rate-limit reason; "
+            "bounded now_1d phrase fallback; source observation must be <=45 minutes old"
+        )
+        print(
+            "Google Trends phrase fallback validated: "
             f"bull={result['bull_score_pct']:.1f}%, "
             f"bear={result['bear_score_pct']:.1f}%, "
             f"neutral={result['neutral_score_pct']:.1f}%, "
             f"phrases={result['queries_total']}"
         )
         return result
-    except Exception as e:
-        print(f"Google Trends phrase scan unavailable: {e}")
+    except Exception as phrase_error:
+        print(f"Google Trends phrase fallback unavailable: {phrase_error}")
         return {
             "ok": False, "stale": False,
-            "error": f"Google Trends का ताज़ा phrase डेटा नहीं मिला: {e}"
+            "error": f"Google Trends का ताज़ा डेटा नहीं मिला: {phrase_error}"
         }
 
 def update_crowd(events, crowd_pct, today_str, nifty_ret):
