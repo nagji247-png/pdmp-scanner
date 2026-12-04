@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T05:42:00+05:30",
+  "updated_at": "2026-12-04T06:34:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -111966,6 +111966,26 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2026-12-04|RELIANCE|BEARISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "RELIANCE",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-04",
+      "signal_time_ist": "2026-12-04T06:35:05+05:30",
+      "entry_price": null,
+      "member_prices": {},
+      "source": "NSE India direct quote API · पिछला बंद भाव",
+      "details": {
+        "contrarian_score": 6.4
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -112026,12 +112046,12 @@
       "sample_size": 2046
     },
     "NEXT-SESSION REVERSAL": {
-      "total": 55,
+      "total": 56,
       "correct": 10,
       "incorrect": 11,
       "flat": 0,
       "unverified": 25,
-      "pending": 9,
+      "pending": 10,
       "accuracy_pct": 47.62,
       "average_profit_pct": 0.977,
       "average_loss_pct": 1.3694,
