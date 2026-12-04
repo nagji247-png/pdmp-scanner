@@ -5720,39 +5720,42 @@ def should_run_asset_directional_diagnostics(slot_id):
 
 
 def fetch_trends():
-    """Google Trends के वास्तविक 7-दिन related searches से crowd mood निकालें।
-    एक related-query pass; कोई same-slot retry या phrase fallback burst नहीं."""
+    """Google Trends के 24-घंटे phrase scan से crowd mood निकालें।
+    एक base request और सीमित keyword batches; related-query fallback नहीं."""
     try:
         import pytrends  # noqa: F401
     except Exception as e:
         return {"ok": False, "stale": False, "error": f"pytrends नहीं मिला: {e}"}
 
     try:
-        result = _trends_related_queries(timeframe="now 7-d")
+        result = _trends_once(timeframe="now 1-d", recent_points=24)
         result.setdefault("fear_vs_avg", None)
         result.setdefault("per_term", [])
         result["search_groups"] = {
-            "source": "Google Trends related_queries()",
-            "seeds": ["nifty", "sensex", "share market", "stock market"],
+            "source": "Google Trends interest_over_time()",
+            "seeds": list(TQ_BASE_TERMS),
+            "bullish_phrases": len(BULL_TERMS),
+            "bearish_phrases": len(BEAR_TERMS),
+            "neutral_phrases": len(NEUTRAL_TERMS),
             "classified_terms": result.get("queries_total", 0),
         }
         result["request_policy"] = (
-            "one now_7d related_queries pass; source observation must be <=45 minutes old; "
-            "no same-slot retry or phrase fallback"
+            "one now_1d base scan plus bounded phrase batches; "
+            "source observation must be <=45 minutes old; no related_queries fallback"
         )
         print(
-            "Google Trends related-query scan validated: "
+            "Google Trends phrase scan validated: "
             f"bull={result['bull_score_pct']:.1f}%, "
             f"bear={result['bear_score_pct']:.1f}%, "
             f"neutral={result['neutral_score_pct']:.1f}%, "
-            f"seeds={result['related_seed_count']}"
+            f"phrases={result['queries_total']}"
         )
         return result
     except Exception as e:
-        print(f"Google Trends related-query scan unavailable: {e}")
+        print(f"Google Trends phrase scan unavailable: {e}")
         return {
             "ok": False, "stale": False,
-            "error": f"Google Trends का ताज़ा related-search डेटा नहीं मिला: {e}"
+            "error": f"Google Trends का ताज़ा phrase डेटा नहीं मिला: {e}"
         }
 
 def update_crowd(events, crowd_pct, today_str, nifty_ret):
