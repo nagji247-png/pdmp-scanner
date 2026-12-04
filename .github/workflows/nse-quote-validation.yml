@@ -35,19 +35,38 @@ jobs:
           from unittest.mock import patch
           import fetch_and_score as app
 
-          # The approved crowd scan uses the historical 24-hour phrase path,
-          # with no related-query request or fallback burst.
+          # Historical four-seed related_queries is primary; 429 must stop
+          # immediately rather than sending a second burst of phrase requests.
           sys.modules["pytrends"] = types.ModuleType("pytrends")
-          with patch.object(app, "_trends_once", return_value={
+          related_result = {
               "ok": True, "bull_score_pct": 40.0, "bear_score_pct": 35.0,
               "neutral_score_pct": 25.0, "queries_total": 16,
-          }) as phrase_scan:
-              with patch.object(app, "_trends_related_queries") as related_queries:
+              "related_seed_count": 4,
+          }
+          with patch.object(app, "_trends_related_queries", return_value=related_result) as related:
+              with patch.object(app, "_trends_once") as phrase:
                   result = app.fetch_trends()
                   assert result["ok"] is True, result
-                  phrase_scan.assert_called_once_with(timeframe="now 1-d", recent_points=24)
-                  related_queries.assert_not_called()
-          print("Google Trends 24-hour phrase-scan policy passed.")
+                  related.assert_called_once_with(timeframe="now 7-d")
+                  phrase.assert_not_called()
+
+          with patch.object(app, "_trends_related_queries", side_effect=RuntimeError("Google Trends stage=related_queries: 429 Too Many Requests")) as related:
+              with patch.object(app, "_trends_once") as phrase:
+                  result = app.fetch_trends()
+                  assert result["ok"] is False and "429" in result["error"], result
+                  related.assert_called_once_with(timeframe="now 7-d")
+                  phrase.assert_not_called()
+
+          with patch.object(app, "_trends_related_queries", side_effect=RuntimeError("insufficient related data")) as related:
+              with patch.object(app, "_trends_once", return_value={
+                  "ok": True, "bull_score_pct": 45.0, "bear_score_pct": 30.0,
+                  "neutral_score_pct": 25.0, "queries_total": 12,
+              }) as phrase:
+                  result = app.fetch_trends()
+                  assert result["ok"] is True, result
+                  related.assert_called_once_with(timeframe="now 7-d")
+                  phrase.assert_called_once_with(timeframe="now 1-d", recent_points=24)
+          print("Google Trends historical-primary, 429-stop, and bounded-fallback policies passed.")
 
           # Exercise initialize -> fire-and-forget initialized notification -> tools/call.
           class FakeResponse:
