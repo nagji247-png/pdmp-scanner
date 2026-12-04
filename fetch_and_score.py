@@ -4923,13 +4923,22 @@ def _trends_related_queries(timeframe="now 7-d"):
     # तेजी/मंदी/सामान्य में वर्गीकृत किया जाता है। कोई काल्पनिक प्रतिशत नहीं।
     seeds = ["nifty", "sensex", "bank nifty", "share market", "stock market"]
     py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
-    py.build_payload(seeds, timeframe=timeframe, geo="IN")
-    related = py.related_queries()
+    try:
+        py.build_payload(seeds, timeframe=timeframe, geo="IN")
+    except Exception as exc:
+        raise RuntimeError(f"Google Trends stage=build_payload: {exc}") from exc
+    try:
+        related = py.related_queries()
+    except Exception as exc:
+        raise RuntimeError(f"Google Trends stage=related_queries: {exc}") from exc
 
     # related_queries() में अपना observation timestamp नहीं आता।
     # उसी Google Trends payload का interest_over_time() लेकर आख़िरी वास्तविक
     # observation का समय सत्यापित करें; workflow का scan time इसका विकल्प नहीं है।
-    observed = py.interest_over_time()
+    try:
+        observed = py.interest_over_time()
+    except Exception as exc:
+        raise RuntimeError(f"Google Trends stage=interest_over_time: {exc}") from exc
     if observed is None or observed.empty:
         raise ValueError("Google Trends का timestamp सत्यापित करने के लिए hourly data खाली है")
     last_value = observed.index[-1]
