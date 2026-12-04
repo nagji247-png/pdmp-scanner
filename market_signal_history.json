@@ -195803,10 +195803,10 @@
     },
     {
       "date": "2026-12-04",
-      "captured_at_utc": "2026-12-04T16:56Z",
-      "captured_at_ist": "2026-12-04T22:27+05:30",
+      "captured_at_utc": "2026-12-04T16:57Z",
+      "captured_at_ist": "2026-12-04T22:28+05:30",
       "price_source_note": "Index close must be dated to this trading session",
-      "news_capture_time_utc": "2026-12-04T16:56Z",
+      "news_capture_time_utc": "2026-12-04T16:57Z",
       "trends": {
         "valid": false,
         "reason": "नई Google Trends reading उपलब्ध नहीं; अगला तय स्कैन आने पर जाँच होगी",
@@ -195847,8 +195847,22 @@
       },
       "market_news_context": {
         "ok": true,
-        "as_of": "2026-12-04T16:56Z",
+        "as_of": "2026-12-04T16:57Z",
         "items": [
+          {
+            "topic": "अमेरिकी Fed और ब्याज दर",
+            "title": "Jobs report November impact on Fed Interest Rate hike: What does unexpected payrolls slash mean for US Fed",
+            "source": "The Economic Times",
+            "score": 0,
+            "age_hours": 1.3
+          },
+          {
+            "topic": "अमेरिकी Fed और ब्याज दर",
+            "title": "MCX gold recovers ₹3,300 from day's low, silver pares losses; what changed after US jobs data ahead of US Fed meet?",
+            "source": "Livemint",
+            "score": -1,
+            "age_hours": 1.5
+          },
           {
             "topic": "अमेरिकी Fed और ब्याज दर",
             "title": "Fed Interest-Rate Decision: A December Hike Is Expected. What Comes Next?",
@@ -195864,13 +195878,6 @@
             "age_hours": 2.4
           },
           {
-            "topic": "कच्चा तेल",
-            "title": "Crude Oil Prices Today: What’s Driving WTI and What Investors Should Watch Next",
-            "source": "Yahoo Finance",
-            "score": 0,
-            "age_hours": 2.5
-          },
-          {
             "topic": "अमेरिकी Fed और ब्याज दर",
             "title": "US jobs market throws Fed a curveball as payrolls unexpectedly shrink",
             "source": "CNBC TV18",
@@ -195879,10 +195886,24 @@
           },
           {
             "topic": "कच्चा तेल",
+            "title": "Crude Oil Prices Today: What’s Driving WTI and What Investors Should Watch Next",
+            "source": "24/7 Wall St.",
+            "score": 0,
+            "age_hours": 2.6
+          },
+          {
+            "topic": "कच्चा तेल",
             "title": "Oil extends decline as rising US inventories offset Middle East disruptions",
             "source": "Reuters",
             "score": -1,
             "age_hours": 3.2
+          },
+          {
+            "topic": "भारतीय बाज़ार",
+            "title": "Why is the Stock Market Up Today? BSE Sensex Soars Over 550 Points; Nifty 50 Nears 25,750",
+            "source": "Kotak Neo",
+            "score": 0,
+            "age_hours": 3.8
           },
           {
             "topic": "अमेरिकी Fed और ब्याज दर",
@@ -195910,28 +195931,7 @@
             "title": "India Gold price today: Gold falls, according to FXStreet data",
             "source": "www.tmgm.com",
             "score": -1,
-            "age_hours": 4.9
-          },
-          {
-            "topic": "कच्चा तेल",
-            "title": "Current price of oil as of December 4, 2026",
-            "source": "Fortune",
-            "score": 0,
-            "age_hours": 5.7
-          },
-          {
-            "topic": "भारतीय बाज़ार",
-            "title": "Closing Bell: Markets snap 3-day fall on RBI rate hike; Sensex jumps 430 pts, Nifty at 25,700",
-            "source": "Moneycontrol.com",
-            "score": 0,
-            "age_hours": 6.0
-          },
-          {
-            "topic": "अमेरिकी Fed और ब्याज दर",
-            "title": "Fed Rate Hike December 2026: What to Expect on December 9 and How It Could Affect Your Money",
-            "source": "Aktualita.co",
-            "score": 0,
-            "age_hours": 6.0
+            "age_hours": 5.0
           }
         ]
       },
@@ -195969,7 +195969,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T16:56Z",
+                "observed_at": "2026-12-04T16:57Z",
                 "newest_headline_published_at": "2026-12-04T13:09:30Z",
                 "oldest_headline_published_at": "2026-12-04T04:10:22Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -195981,7 +195981,7 @@
                   "Moneycontrol.com"
                 ],
                 "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-                "newest_headline_age_h": 3.78,
+                "newest_headline_age_h": 3.81,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -195993,7 +195993,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T16:56Z",
+                "observed_at": "2026-12-04T16:57Z",
                 "newest_headline_published_at": "2026-12-04T13:09:30Z",
                 "oldest_headline_published_at": "2026-12-04T04:10:22Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -196005,7 +196005,7 @@
                   "Moneycontrol.com"
                 ],
                 "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-                "newest_headline_age_h": 3.78,
+                "newest_headline_age_h": 3.81,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               },
@@ -201458,7 +201458,7 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": 3.3,
+          "headline_score": 4.0,
           "experimental_news_score": 0.9,
           "experimental_score": 0.9,
           "experimental_score_mode": "shadow_news24h_dedup_only",
@@ -201517,7 +201517,7 @@
             }
           ],
           "client_retail_adjustment": 0.2,
-          "published_score": 6.6,
+          "published_score": 8.0,
           "published_score_mode": "news_only"
         },
         "SENSEX": {
@@ -201553,7 +201553,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T16:56Z",
+                "observed_at": "2026-12-04T16:57Z",
                 "newest_headline_published_at": "2026-12-04T15:36:36Z",
                 "oldest_headline_published_at": "2026-12-04T02:07:42Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -201564,7 +201564,7 @@
                   "Rediff.com"
                 ],
                 "query": "\"BSE Sensex\" OR Sensex index India",
-                "newest_headline_age_h": 1.33,
+                "newest_headline_age_h": 1.36,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -201576,7 +201576,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T16:56Z",
+                "observed_at": "2026-12-04T16:57Z",
                 "newest_headline_published_at": "2026-12-04T15:36:36Z",
                 "oldest_headline_published_at": "2026-12-04T02:07:42Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -201587,7 +201587,7 @@
                   "Rediff.com"
                 ],
                 "query": "\"BSE Sensex\" OR Sensex index India",
-                "newest_headline_age_h": 1.33,
+                "newest_headline_age_h": 1.36,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -202591,7 +202591,7 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -0.6,
+          "headline_score": -2.0,
           "experimental_news_score": 0.4,
           "experimental_score": 0.4,
           "experimental_score_mode": "shadow_news24h_dedup_only",
@@ -202604,13 +202604,13 @@
               "title": "Sensex Rebounds 430 Points as RBI Rate Hike Lifts Indian Markets",
               "source": "INDIA New England News",
               "score": 1,
-              "age_hours": 1.3
+              "age_hours": 1.4
             },
             {
               "title": "Stock Markets Today: Sensex, NIfty trading in green",
               "source": "Rediff.com",
               "score": 0,
-              "age_hours": 11.1
+              "age_hours": 11.2
             },
             {
               "title": "Stock market outlook today, 4 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
@@ -202628,7 +202628,7 @@
               "title": "GIFT Nifty rises 160 pts, signals firm start for Sensex, Nifty after two-day slide; RBI policy, crude oil...",
               "source": "Moneycontrol.com",
               "score": 0,
-              "age_hours": 37.9
+              "age_hours": 38.0
             },
             {
               "title": "Sensex Today Tanks 852 Points | Nifty Below 26,700 | 5 Reasons Why Indian Share Markets Are Falling",
@@ -202646,11 +202646,11 @@
               "title": "NIFTY50, SENSEX fall over 1%, NIFTY Bank drops as India VIX jumps nearly 8%; Why is the stock market falling today?",
               "source": "Upstox",
               "score": -2,
-              "age_hours": 272.9
+              "age_hours": 273.0
             }
           ],
           "client_retail_adjustment": 0.2,
-          "published_score": -1.2,
+          "published_score": -4.0,
           "published_score_mode": "news_only"
         },
         "BANKNIFTY": {
@@ -202686,7 +202686,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T16:56Z",
+                "observed_at": "2026-12-04T16:57Z",
                 "newest_headline_published_at": "2026-12-04T11:59:11Z",
                 "oldest_headline_published_at": "2026-12-04T06:35:00Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -202698,7 +202698,7 @@
                   "The Hindu"
                 ],
                 "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-                "newest_headline_age_h": 4.96,
+                "newest_headline_age_h": 4.98,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -202710,7 +202710,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T16:56Z",
+                "observed_at": "2026-12-04T16:57Z",
                 "newest_headline_published_at": "2026-12-04T11:59:11Z",
                 "oldest_headline_published_at": "2026-12-04T06:35:00Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -202722,7 +202722,7 @@
                   "The Hindu"
                 ],
                 "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-                "newest_headline_age_h": 4.96,
+                "newest_headline_age_h": 4.98,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               },
@@ -208632,7 +208632,7 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": 3.3,
+          "headline_score": 5.0,
           "experimental_news_score": 1.2,
           "experimental_score": 1.2,
           "experimental_score_mode": "shadow_news24h_dedup_only",
@@ -208691,19 +208691,19 @@
             }
           ],
           "client_retail_adjustment": 0.2,
-          "published_score": 6.6,
+          "published_score": 10.0,
           "published_score_mode": "news_only"
         }
       },
       "other_assets": {
         "GOLD": {
-          "close": 134287.28,
+          "close": 134209.0,
           "close_as_of": "2026-12-04",
           "close_valid": true,
           "price_source": "MCX live quote × 3% GST",
-          "day_change_pct": 0.43,
-          "headline_score": -1.4,
-          "published_score": -1.4,
+          "day_change_pct": 0.38,
+          "headline_score": -0.6,
+          "published_score": -0.6,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -208730,7 +208730,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T16:56Z",
+                "observed_at": "2026-12-04T16:57Z",
                 "newest_headline_published_at": "2026-12-04T16:16:23Z",
                 "oldest_headline_published_at": "2026-12-04T05:05:58Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -208745,7 +208745,7 @@
                   "Livemint"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 0.67,
+                "newest_headline_age_h": 0.69,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -208757,7 +208757,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T16:56Z",
+                "observed_at": "2026-12-04T16:57Z",
                 "newest_headline_published_at": "2026-12-04T16:16:23Z",
                 "oldest_headline_published_at": "2026-12-04T05:05:58Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -208772,7 +208772,7 @@
                   "Livemint"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 0.67,
+                "newest_headline_age_h": 0.69,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -209021,7 +209021,7 @@
               "title": "Gold price bounce from near session lows after U.S. economy lost 6k jobs in November",
               "source": "Kitco",
               "score": 0,
-              "age_hours": 3.3
+              "age_hours": 3.4
             },
             {
               "title": "Gold Rate Today in India, 04 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
@@ -209033,7 +209033,7 @@
               "title": "Gold drops by Rs 3,500 per 10 gm, silver below Rs 1.55 lakh per kg on MCX | Check city-wise price",
               "source": "India TV News",
               "score": -1,
-              "age_hours": 8.6
+              "age_hours": 8.7
             },
             {
               "title": "Gold Rate Today December 4: Check latest Gold prices in Coimbatore, Nagpur, Visakhapatnam, Surat, Jaipur, Lucknow, Chandigarh & Other Cities",
@@ -209057,18 +209057,18 @@
               "title": "Gold Prices Today, December 4, 2026: 24K Rate Rises ₹1,700 per 10 gm from Thursday; Kalyan Jewellers Slips 0.93%",
               "source": "HDFC Sky",
               "score": 0,
-              "age_hours": 11.8
+              "age_hours": 11.9
             }
           ]
         },
         "SILVER": {
-          "close": 167693.27,
+          "close": 167621.17,
           "close_as_of": "2026-12-04",
           "close_valid": true,
           "price_source": "MCX live quote + 3% GST Estimate",
-          "day_change_pct": -0.19,
-          "headline_score": 0.9,
-          "published_score": 0.9,
+          "day_change_pct": -0.24,
+          "headline_score": 1.3,
+          "published_score": 1.3,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -209095,7 +209095,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T16:56Z",
+                "observed_at": "2026-12-04T16:57Z",
                 "newest_headline_published_at": "2026-12-04T10:24:44Z",
                 "oldest_headline_published_at": "2026-12-04T02:56:09Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -209109,7 +209109,7 @@
                   "Rediff MoneyWiz"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 6.53,
+                "newest_headline_age_h": 6.55,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -209121,7 +209121,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T16:56Z",
+                "observed_at": "2026-12-04T16:57Z",
                 "newest_headline_published_at": "2026-12-04T10:24:44Z",
                 "oldest_headline_published_at": "2026-12-04T02:56:09Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -209135,7 +209135,7 @@
                   "Rediff MoneyWiz"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 6.53,
+                "newest_headline_age_h": 6.55,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -209378,19 +209378,19 @@
               "title": "Silver Rate Today in Uttar Pradesh (04 Dec 2026)",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 6.5
+              "age_hours": 6.6
             },
             {
               "title": "Silver Rate Today 04 Dec 2026 - Live Silver Prices Per 10gm & kg",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 7.2
+              "age_hours": 7.3
             },
             {
               "title": "Rate outlook, dollar strength may cap silver's gains: Mirae Asset Sharekhan",
               "source": "Business Standard",
               "score": 1,
-              "age_hours": 8.4
+              "age_hours": 8.5
             },
             {
               "title": "Silver Rate Today in Kolkata (04 Dec 2026)",
@@ -209408,7 +209408,7 @@
               "title": "Chennai Bullion Rates: Gold (22K, 18K, 14K) & Silver Prices",
               "source": "Rediff MoneyWiz",
               "score": 0,
-              "age_hours": 12.4
+              "age_hours": 12.5
             },
             {
               "title": "Gold, silver prices today, 4 December: Check retail rates of 24K, 22K, 18K gold, 999 silver—Chennai, Mumbai, Bangalore",
@@ -209564,5 +209564,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T16:56Z"
+  "updated_at": "2026-12-04T16:57Z"
 }
