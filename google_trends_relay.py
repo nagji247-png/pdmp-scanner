@@ -16,6 +16,12 @@ import requests
 from pytrends import request as pytrends_request
 
 
+# One process handles one scan. Reuse its TrendReq session so separate
+# Crowd/asset helpers do not repeat the Google Explore cookie bootstrap.
+_RELAY_CLIENT = None
+_RELAY_CLIENT_KEY = None
+
+
 class CloudflareRelayTrendReq(pytrends_request.TrendReq):
     """TrendReq-compatible client that transports Google requests via a Worker."""
 
@@ -146,10 +152,16 @@ def build_trend_req(*args, **kwargs):
     relay_url = os.getenv("GOOGLE_TRENDS_PROXY_URL", "").strip()
     relay_token = os.getenv("GOOGLE_TRENDS_PROXY_TOKEN", "").strip()
     if relay_url and relay_token:
+        global _RELAY_CLIENT, _RELAY_CLIENT_KEY
         print("GOOGLE_TRENDS_TRANSPORT=cloudflare_relay")
-        return CloudflareRelayTrendReq(
-            *args, relay_url=relay_url, relay_token=relay_token, **kwargs
-        )
+        # Include all client configuration so incompatible sessions are never reused.
+        client_key = (relay_url, relay_token, repr(args), repr(sorted(kwargs.items())))
+        if _RELAY_CLIENT is None or _RELAY_CLIENT_KEY != client_key:
+            _RELAY_CLIENT = CloudflareRelayTrendReq(
+                *args, relay_url=relay_url, relay_token=relay_token, **kwargs
+            )
+            _RELAY_CLIENT_KEY = client_key
+        return _RELAY_CLIENT
     print("GOOGLE_TRENDS_TRANSPORT=direct_pytrends")
     request_module = sys.modules.get("pytrends.request", pytrends_request)
     return request_module.TrendReq(*args, **kwargs)
