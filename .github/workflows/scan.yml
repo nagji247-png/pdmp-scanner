@@ -39,7 +39,6 @@ on:
       - "tests/test_client_futures_promotion.py"
       - "tests/test_client_futures_forward_validation.py"
       - ".github/workflows/scan.yml"
-      - "cloudflare/google-trends-relay/**"
   push:
     branches: [main]
     paths:
@@ -63,7 +62,6 @@ on:
       - "client_futures_promotion.py"
       - ".github/workflows/scan.yml"
       - ".github/workflows/scan-watchdog.yml"
-      - "cloudflare/google-trends-relay/**"
   schedule:
     # सामान्य PDMP स्कैन हर 30 मिनट; Trends केवल अलग तय चार स्लॉट पर।
     - cron: "7,37 * * * *"
@@ -135,6 +133,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_client_futures_promotion.py' -v
           python -m unittest discover -s tests -p 'test_trends_slot_grace.py' -v
           python -m unittest discover -s tests -p 'test_trends_timestamp_basis.py' -v
+          python -m unittest discover -s tests -p 'test_google_trends_request_policy.py' -v
       # PR-only live check: validate the FII/DII NSE endpoint without running
       # the full production scan or changing data.json.
       - name: Live NSE FII/DII smoke test
