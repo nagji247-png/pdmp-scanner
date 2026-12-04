@@ -6827,6 +6827,7 @@ def main():
     # अगर इस रन में नई reading नहीं मिली, तो आज के slots में सबसे नई
     # सफल reading को 6 घंटे तक दिखाएँ; पुरानी/दूसरे दिन की reading नहीं।
     if not trends.get("ok"):
+        _rate_limit_cooldown_until = trends.get("rate_limit_cooldown_until")
         _valid_slots = []
         for _key, _record in slot_state["slots"].items():
             if not isinstance(_record, dict) or _record.get("status") != "success":
@@ -6859,6 +6860,8 @@ def main():
                 "daily_label": "दैनिक औसत अधूरा — नवीनतम सफल रीडिंग",
                 "refresh_policy_hours": None,
             }
+            if _rate_limit_cooldown_until:
+                trends["rate_limit_cooldown_until"] = _rate_limit_cooldown_until
 
     trends["daily_slots"] = slot_state
     trends["daily_complete"] = all_slots_ok
