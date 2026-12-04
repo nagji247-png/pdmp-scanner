@@ -1,0 +1,33 @@
+name: Google Trends Legacy 1-Day Probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_live_request:
+        description: "Send one live Google Trends batch (may trigger Google CAPTCHA/429)"
+        required: true
+        type: choice
+        options:
+          - "no"
+          - "yes"
+        default: "no"
+
+permissions:
+  contents: read
+
+jobs:
+  legacy-trends-probe:
+    if: inputs.confirm_live_request == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: test/google-trends-legacy-1d-probe
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install only probe dependencies
+        run: pip install pandas pytrends yfinance feedparser requests curl_cffi
+      - name: Run one historical 1-day Trends batch
+        run: python tools/google_trends_legacy_1d_probe.py --live
