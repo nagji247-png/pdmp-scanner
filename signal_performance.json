@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T10:26:00+05:30",
+  "updated_at": "2026-12-04T11:01:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -112522,16 +112522,68 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-04|Oil, Gas & Consumable Fuels|BULLISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Oil, Gas & Consumable Fuels",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-04",
+      "signal_time_ist": "2026-12-04T11:01:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "COALINDIA": 391.6,
+        "RELIANCE": 1342.8
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 2,
+        "decliners": 0,
+        "coverage": 2,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-04|Oil, Gas & Consumable Fuels|BULLISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Oil, Gas & Consumable Fuels",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-04",
+      "signal_time_ist": "2026-12-04T11:01:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "COALINDIA": 391.6,
+        "RELIANCE": 1342.8
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 2,
+        "decliners": 0,
+        "coverage": 2,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
     "MARKET ACTIVITY RADAR": {
-      "total": 158,
+      "total": 159,
       "correct": 33,
       "incorrect": 32,
       "flat": 4,
       "unverified": 58,
-      "pending": 31,
+      "pending": 32,
       "accuracy_pct": 50.77,
       "average_profit_pct": 0.9459,
       "average_loss_pct": 0.9477,
@@ -112554,12 +112606,12 @@
       "sample_size": 60
     },
     "SECTOR ACTIVITY": {
-      "total": 158,
+      "total": 159,
       "correct": 33,
       "incorrect": 32,
       "flat": 4,
       "unverified": 58,
-      "pending": 31,
+      "pending": 32,
       "accuracy_pct": 50.77,
       "average_profit_pct": 0.9459,
       "average_loss_pct": 0.9477,
