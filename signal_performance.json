@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T09:46:00+05:30",
+  "updated_at": "2026-12-04T10:21:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -112450,16 +112450,88 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-04|Financial Services|BULLISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Financial Services",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-04",
+      "signal_time_ist": "2026-12-04T10:21:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "HDFCBANK": 863.9,
+        "SBIN": 1124.4
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 2,
+        "decliners": 0,
+        "coverage": 2,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-04|Financial Services|BULLISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Financial Services",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-04",
+      "signal_time_ist": "2026-12-04T10:21:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "HDFCBANK": 863.9,
+        "SBIN": 1124.4
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 2,
+        "decliners": 0,
+        "coverage": 2,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2026-12-04|BANKNIFTY|BULLISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "BANKNIFTY",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-04",
+      "signal_time_ist": "2026-12-04T10:21:49+05:30",
+      "entry_price": 63861.9,
+      "member_prices": {},
+      "source": "NSE India allIndices API",
+      "details": {
+        "contrarian_score": -6.0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
     "MARKET ACTIVITY RADAR": {
-      "total": 157,
+      "total": 158,
       "correct": 33,
       "incorrect": 32,
       "flat": 4,
       "unverified": 58,
-      "pending": 30,
+      "pending": 31,
       "accuracy_pct": 50.77,
       "average_profit_pct": 0.9459,
       "average_loss_pct": 0.9477,
@@ -112482,12 +112554,12 @@
       "sample_size": 60
     },
     "SECTOR ACTIVITY": {
-      "total": 157,
+      "total": 158,
       "correct": 33,
       "incorrect": 32,
       "flat": 4,
       "unverified": 58,
-      "pending": 30,
+      "pending": 31,
       "accuracy_pct": 50.77,
       "average_profit_pct": 0.9459,
       "average_loss_pct": 0.9477,
@@ -112510,12 +112582,12 @@
       "sample_size": 2046
     },
     "NEXT-SESSION REVERSAL": {
-      "total": 59,
+      "total": 60,
       "correct": 10,
       "incorrect": 11,
       "flat": 0,
       "unverified": 25,
-      "pending": 13,
+      "pending": 14,
       "accuracy_pct": 47.62,
       "average_profit_pct": 0.977,
       "average_loss_pct": 1.3694,
