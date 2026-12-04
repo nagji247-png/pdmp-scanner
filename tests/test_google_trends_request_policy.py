@@ -1,8 +1,10 @@
 import datetime as dt
 import unittest
+from unittest.mock import patch
 
 from fetch_and_score import (
     _clear_legacy_google_trends_relay_diagnostics,
+    fetch_trends,
     google_trends_cooldown_active,
     is_google_trends_rate_limited,
     next_google_trends_slot_time,
@@ -50,6 +52,42 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
             next_google_trends_slot_time(now),
             "2026-12-05T03:45:00+00:00",
         )
+
+
+    def test_fetch_trends_uses_historical_hourly_one_day_route_first(self):
+        valid = {
+            "ok": True, "bull_score_pct": 55.0, "bear_score_pct": 25.0,
+            "neutral_score_pct": 20.0, "today_basis": "now_1d_anchor_relative",
+        }
+        with patch("fetch_and_score._trends_once", return_value=valid) as hourly, \
+             patch("fetch_and_score._trends_related_queries") as related:
+            result = fetch_trends()
+        self.assertTrue(result["ok"])
+        self.assertFalse(result["fallback_used"])
+        hourly.assert_called_once_with(timeframe="now 1-d", recent_points=24)
+        related.assert_not_called()
+
+    def test_fetch_trends_uses_next_historical_route_after_non_rate_limit_error(self):
+        valid = {
+            "ok": True, "bull_score_pct": 50.0, "bear_score_pct": 30.0,
+            "neutral_score_pct": 20.0, "today_basis": "now_7-d_anchor_relative",
+        }
+        with patch("fetch_and_score._trends_once", side_effect=[ValueError("empty hourly"), valid]) as hourly, \
+             patch("fetch_and_score._trends_related_queries") as related:
+            result = fetch_trends()
+        self.assertTrue(result["ok"])
+        self.assertTrue(result["fallback_used"])
+        self.assertEqual([call.kwargs["timeframe"] for call in hourly.call_args_list], ["now 1-d", "now 7-d"])
+        related.assert_not_called()
+
+    def test_fetch_trends_stops_immediately_on_google_429(self):
+        with patch("fetch_and_score._trends_once", side_effect=RuntimeError("Google returned HTTP 429")) as hourly, \
+             patch("fetch_and_score._trends_related_queries") as related:
+            result = fetch_trends()
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["failed_route"], "hourly_1d")
+        hourly.assert_called_once()
+        related.assert_not_called()
 
     def test_legacy_relay_url_is_removed_from_saved_diagnostic_reason(self):
         record = {
