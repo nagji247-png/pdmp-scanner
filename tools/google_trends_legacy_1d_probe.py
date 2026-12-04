@@ -9,6 +9,11 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
+
+# Running a script from tools/ puts that folder, not the repository root,
+# at sys.path[0]. Add the repository root so fetch_and_score.py is importable.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
 def main() -> int:
