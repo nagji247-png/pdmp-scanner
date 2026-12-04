@@ -195803,10 +195803,10 @@
     },
     {
       "date": "2026-12-04",
-      "captured_at_utc": "2026-12-04T14:37Z",
-      "captured_at_ist": "2026-12-04T20:08+05:30",
+      "captured_at_utc": "2026-12-04T14:38Z",
+      "captured_at_ist": "2026-12-04T20:09+05:30",
       "price_source_note": "Index close must be dated to this trading session",
-      "news_capture_time_utc": "2026-12-04T14:37Z",
+      "news_capture_time_utc": "2026-12-04T14:38Z",
       "trends": {
         "valid": false,
         "reason": "नया Google Trends डेटा नहीं मिला। hourly_1d: The request failed: Google returned a response with code 429 | hourly_7d: The request failed: Google returned a response with code 429 | related_1d: The request failed: Google returned a response with code 429 | related_7d: The request failed: Google returned a response with code 429",
@@ -195847,15 +195847,8 @@
       },
       "market_news_context": {
         "ok": true,
-        "as_of": "2026-12-04T14:37Z",
+        "as_of": "2026-12-04T14:38Z",
         "items": [
-          {
-            "topic": "कच्चा तेल",
-            "title": "Crude Oil Prices Today: What’s Driving WTI and What Investors Should Watch Next",
-            "source": "24/7 Wall St.",
-            "score": 0,
-            "age_hours": 0.2
-          },
           {
             "topic": "अमेरिकी Fed और ब्याज दर",
             "title": "US jobs market throws Fed a curveball as payrolls unexpectedly shrink",
@@ -195865,44 +195858,30 @@
           },
           {
             "topic": "कच्चा तेल",
+            "title": "Crude Oil Prices Today: What’s Driving WTI and What Investors Should Watch Next",
+            "source": "24/7 Wall St.",
+            "score": 0,
+            "age_hours": 0.3
+          },
+          {
+            "topic": "कच्चा तेल",
             "title": "Oil extends decline as rising US inventories offset Middle East disruptions",
             "source": "Reuters",
             "score": -1,
             "age_hours": 0.9
           },
           {
-            "topic": "भारतीय बाज़ार",
-            "title": "Why is the Stock Market Up Today? BSE Sensex Soars Over 550 Points; Nifty 50 Nears 25,750",
-            "source": "Kotak Neo",
-            "score": 0,
-            "age_hours": 1.5
-          },
-          {
             "topic": "अमेरिकी Fed और ब्याज दर",
-            "title": "The New York Times. . President Trump said Kevin M. Warsh, the chairman of the Federal Reserve, called him to laud the strength of the economy ahead of the central bank’s policy meeting next week, at which officials are expected to raise interest rates.\n\nRead more: https://nyti.ms/4zZLfRS",
+            "title": "The New York Times. . President Trump said Kevin M. Warsh, the chairman of the Federal Reserve, called him to laud the strength of the economy ahead of the central bank’s policy meeting next week, at which officials are expected to raise interest rates. Read",
             "source": "Facebook",
             "score": 0,
             "age_hours": 2.4
-          },
-          {
-            "topic": "सोना, डॉलर और रुपया",
-            "title": "India Gold price today: FXStreet data shows a drop in Gold prices",
-            "source": "www.tmgm.com",
-            "score": -1,
-            "age_hours": 2.5
           },
           {
             "topic": "अमेरिकी Fed और ब्याज दर",
             "title": "The Week Ahead: Fed meeting, US CPI, Broadcom earnings",
             "source": "CMC Markets",
             "score": 0,
-            "age_hours": 2.6
-          },
-          {
-            "topic": "सोना, डॉलर और रुपया",
-            "title": "India Gold price today: Gold falls, according to FXStreet data",
-            "source": "www.tmgm.com",
-            "score": -1,
             "age_hours": 2.6
           },
           {
@@ -195917,7 +195896,7 @@
             "title": "Fed Rate Hike December 2026: What to Expect on December 9 and How It Could Affect Your Money",
             "source": "Aktualita.co",
             "score": 0,
-            "age_hours": 3.6
+            "age_hours": 3.7
           },
           {
             "topic": "भारतीय बाज़ार",
@@ -195932,6 +195911,27 @@
             "source": "Equitymaster",
             "score": 1,
             "age_hours": 4.2
+          },
+          {
+            "topic": "भारतीय बाज़ार",
+            "title": "Taking Stock: Market welcomes RBI's 50 bps rate hike; Nifty rises to 25,700, Sensex jumps 430 pts",
+            "source": "Moneycontrol.com",
+            "score": 2,
+            "age_hours": 4.3
+          },
+          {
+            "topic": "RBI नीति",
+            "title": "India’s RBI Delivers Bigger-Than-Forecast Half-Point Hike",
+            "source": "Bloomberg.com",
+            "score": 0,
+            "age_hours": 4.5
+          },
+          {
+            "topic": "अमेरिकी Fed और ब्याज दर",
+            "title": "Fed interest rate outlook set to test US stock market's rebound",
+            "source": "Yahoo Finance",
+            "score": 1,
+            "age_hours": 4.6
           }
         ]
       },
@@ -195969,7 +195969,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T14:37Z",
+                "observed_at": "2026-12-04T14:38Z",
                 "newest_headline_published_at": "2026-12-04T11:19:33Z",
                 "oldest_headline_published_at": "2026-12-04T04:58:30Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -195981,7 +195981,7 @@
                   "Moneycontrol.com"
                 ],
                 "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-                "newest_headline_age_h": 3.3,
+                "newest_headline_age_h": 3.32,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -195993,7 +195993,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T14:37Z",
+                "observed_at": "2026-12-04T14:38Z",
                 "newest_headline_published_at": "2026-12-04T11:19:33Z",
                 "oldest_headline_published_at": "2026-12-04T04:58:30Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -196005,7 +196005,7 @@
                   "Moneycontrol.com"
                 ],
                 "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-                "newest_headline_age_h": 3.3,
+                "newest_headline_age_h": 3.32,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               },
@@ -196280,7 +196280,7 @@
                   1.2
                 ],
                 "as_of_date": "2026-12-04",
-                "window_sessions": 19,
+                "window_sessions": 20,
                 "minimum_sessions": 60,
                 "minimum_per_direction": 15,
                 "minimum_hit_rate_pct": 55.0,
@@ -196367,14 +196367,14 @@
                   },
                   "stock_basket": {
                     "status": "VALIDATION_PENDING",
-                    "sample_sessions": 7,
+                    "sample_sessions": 8,
                     "bullish_sessions": 3,
-                    "bearish_sessions": 4,
+                    "bearish_sessions": 5,
                     "hits": 3,
-                    "hit_rate_pct": 42.86,
-                    "wilson_95_lower_pct": 15.82,
+                    "hit_rate_pct": 37.5,
+                    "wilson_95_lower_pct": 13.68,
                     "weight_multiplier": 1.0,
-                    "latest_sample_date": "2026-12-02",
+                    "latest_sample_date": "2026-12-03",
                     "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                     "research_weight_multiplier": 1.0,
                     "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -196421,7 +196421,7 @@
                 1.2
               ],
               "as_of_date": "2026-12-04",
-              "window_sessions": 19,
+              "window_sessions": 20,
               "minimum_sessions": 60,
               "minimum_per_direction": 15,
               "minimum_hit_rate_pct": 55.0,
@@ -196508,14 +196508,14 @@
                 },
                 "stock_basket": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 7,
+                  "sample_sessions": 8,
                   "bullish_sessions": 3,
-                  "bearish_sessions": 4,
+                  "bearish_sessions": 5,
                   "hits": 3,
-                  "hit_rate_pct": 42.86,
-                  "wilson_95_lower_pct": 15.82,
+                  "hit_rate_pct": 37.5,
+                  "wilson_95_lower_pct": 13.68,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-02",
+                  "latest_sample_date": "2026-12-03",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                   "research_weight_multiplier": 1.0,
                   "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -201864,7 +201864,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T14:37Z",
+                "observed_at": "2026-12-04T14:38Z",
                 "newest_headline_published_at": "2026-12-04T05:48:21Z",
                 "oldest_headline_published_at": "2026-12-04T05:48:21Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -201873,7 +201873,7 @@
                   "Rediff.com"
                 ],
                 "query": "\"BSE Sensex\" OR Sensex index India",
-                "newest_headline_age_h": 8.82,
+                "newest_headline_age_h": 8.84,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -201885,7 +201885,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T14:37Z",
+                "observed_at": "2026-12-04T14:38Z",
                 "newest_headline_published_at": "2026-12-04T05:48:21Z",
                 "oldest_headline_published_at": "2026-12-04T05:48:21Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -201894,7 +201894,7 @@
                   "Rediff.com"
                 ],
                 "query": "\"BSE Sensex\" OR Sensex index India",
-                "newest_headline_age_h": 8.82,
+                "newest_headline_age_h": 8.84,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -202133,7 +202133,7 @@
                   1.2
                 ],
                 "as_of_date": "2026-12-04",
-                "window_sessions": 19,
+                "window_sessions": 20,
                 "minimum_sessions": 60,
                 "minimum_per_direction": 15,
                 "minimum_hit_rate_pct": 55.0,
@@ -202220,14 +202220,14 @@
                   },
                   "stock_basket": {
                     "status": "VALIDATION_PENDING",
-                    "sample_sessions": 7,
+                    "sample_sessions": 8,
                     "bullish_sessions": 3,
-                    "bearish_sessions": 4,
+                    "bearish_sessions": 5,
                     "hits": 3,
-                    "hit_rate_pct": 42.86,
-                    "wilson_95_lower_pct": 15.82,
+                    "hit_rate_pct": 37.5,
+                    "wilson_95_lower_pct": 13.68,
                     "weight_multiplier": 1.0,
-                    "latest_sample_date": "2026-12-02",
+                    "latest_sample_date": "2026-12-03",
                     "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                     "research_weight_multiplier": 1.0,
                     "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -202274,7 +202274,7 @@
                 1.2
               ],
               "as_of_date": "2026-12-04",
-              "window_sessions": 19,
+              "window_sessions": 20,
               "minimum_sessions": 60,
               "minimum_per_direction": 15,
               "minimum_hit_rate_pct": 55.0,
@@ -202361,14 +202361,14 @@
                 },
                 "stock_basket": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 7,
+                  "sample_sessions": 8,
                   "bullish_sessions": 3,
-                  "bearish_sessions": 4,
+                  "bearish_sessions": 5,
                   "hits": 3,
-                  "hit_rate_pct": 42.86,
-                  "wilson_95_lower_pct": 15.82,
+                  "hit_rate_pct": 37.5,
+                  "wilson_95_lower_pct": 13.68,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-02",
+                  "latest_sample_date": "2026-12-03",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                   "research_weight_multiplier": 1.0,
                   "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -202993,7 +202993,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T14:37Z",
+                "observed_at": "2026-12-04T14:38Z",
                 "newest_headline_published_at": "2026-12-04T11:59:11Z",
                 "oldest_headline_published_at": "2026-12-04T10:01:00Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -203005,7 +203005,7 @@
                   "Upstox"
                 ],
                 "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-                "newest_headline_age_h": 2.64,
+                "newest_headline_age_h": 2.66,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -203017,7 +203017,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T14:37Z",
+                "observed_at": "2026-12-04T14:38Z",
                 "newest_headline_published_at": "2026-12-04T11:59:11Z",
                 "oldest_headline_published_at": "2026-12-04T10:01:00Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -203029,7 +203029,7 @@
                   "Upstox"
                 ],
                 "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-                "newest_headline_age_h": 2.64,
+                "newest_headline_age_h": 2.66,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               },
@@ -203304,7 +203304,7 @@
                   1.2
                 ],
                 "as_of_date": "2026-12-04",
-                "window_sessions": 19,
+                "window_sessions": 20,
                 "minimum_sessions": 60,
                 "minimum_per_direction": 15,
                 "minimum_hit_rate_pct": 55.0,
@@ -203391,14 +203391,14 @@
                   },
                   "stock_basket": {
                     "status": "VALIDATION_PENDING",
-                    "sample_sessions": 7,
+                    "sample_sessions": 8,
                     "bullish_sessions": 3,
-                    "bearish_sessions": 4,
+                    "bearish_sessions": 5,
                     "hits": 3,
-                    "hit_rate_pct": 42.86,
-                    "wilson_95_lower_pct": 15.82,
+                    "hit_rate_pct": 37.5,
+                    "wilson_95_lower_pct": 13.68,
                     "weight_multiplier": 1.0,
-                    "latest_sample_date": "2026-12-02",
+                    "latest_sample_date": "2026-12-03",
                     "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                     "research_weight_multiplier": 1.0,
                     "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -203445,7 +203445,7 @@
                 1.2
               ],
               "as_of_date": "2026-12-04",
-              "window_sessions": 19,
+              "window_sessions": 20,
               "minimum_sessions": 60,
               "minimum_per_direction": 15,
               "minimum_hit_rate_pct": 55.0,
@@ -203532,14 +203532,14 @@
                 },
                 "stock_basket": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 7,
+                  "sample_sessions": 8,
                   "bullish_sessions": 3,
-                  "bearish_sessions": 4,
+                  "bearish_sessions": 5,
                   "hits": 3,
-                  "hit_rate_pct": 42.86,
-                  "wilson_95_lower_pct": 15.82,
+                  "hit_rate_pct": 37.5,
+                  "wilson_95_lower_pct": 13.68,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-02",
+                  "latest_sample_date": "2026-12-03",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                   "research_weight_multiplier": 1.0,
                   "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -208779,7 +208779,7 @@
               "title": "Markets snap losing run as bank stocks drive rally following RBI rate hike",
               "source": "Rediff.com",
               "score": 2,
-              "age_hours": 2.6
+              "age_hours": 2.7
             },
             {
               "title": "Yes Bank, PNB Share Price Gain as Bank Nifty Rises Over 800 Points After RBI Rate Hike",
@@ -208831,11 +208831,11 @@
       },
       "other_assets": {
         "GOLD": {
-          "close": 132870.0,
+          "close": 132854.55,
           "close_as_of": "2026-12-04",
           "close_valid": true,
           "price_source": "MCX live quote × 3% GST",
-          "day_change_pct": -0.63,
+          "day_change_pct": -0.64,
           "headline_score": -0.7,
           "published_score": -0.7,
           "component_breakdown": {
@@ -208864,7 +208864,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T14:37Z",
+                "observed_at": "2026-12-04T14:38Z",
                 "newest_headline_published_at": "2026-12-04T08:52:23Z",
                 "oldest_headline_published_at": "2026-12-04T04:29:00Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -208879,7 +208879,7 @@
                   "The Times of India"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 5.75,
+                "newest_headline_age_h": 5.77,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -208891,7 +208891,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T14:37Z",
+                "observed_at": "2026-12-04T14:38Z",
                 "newest_headline_published_at": "2026-12-04T08:52:23Z",
                 "oldest_headline_published_at": "2026-12-04T04:29:00Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -208906,7 +208906,7 @@
                   "The Times of India"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 5.75,
+                "newest_headline_age_h": 5.77,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -208969,7 +208969,7 @@
                 1.2
               ],
               "as_of_date": "2026-12-04",
-              "window_sessions": 19,
+              "window_sessions": 20,
               "minimum_sessions": 60,
               "minimum_per_direction": 15,
               "minimum_hit_rate_pct": 55.0,
@@ -209056,14 +209056,14 @@
                 },
                 "stock_basket": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 7,
+                  "sample_sessions": 8,
                   "bullish_sessions": 3,
-                  "bearish_sessions": 4,
+                  "bearish_sessions": 5,
                   "hits": 3,
-                  "hit_rate_pct": 42.86,
-                  "wilson_95_lower_pct": 15.82,
+                  "hit_rate_pct": 37.5,
+                  "wilson_95_lower_pct": 13.68,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-02",
+                  "latest_sample_date": "2026-12-03",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                   "research_weight_multiplier": 1.0,
                   "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -209161,7 +209161,7 @@
               "title": "Gold price crash puts pledged jewellery at risk: What Zerodha warns gold loan borrowers about as jewellery auctions rise",
               "source": "Livemint",
               "score": -1,
-              "age_hours": 6.7
+              "age_hours": 6.8
             },
             {
               "title": "RBI MPC decision: 50 bps repo rate hike to 6% — what does it mean for your equity investments and gold returns?",
@@ -209185,7 +209185,7 @@
               "title": "Gold price prediction today: Should you buy gold on dips? Check December 4, 2026 outlook",
               "source": "The Times of India",
               "score": 0,
-              "age_hours": 10.1
+              "age_hours": 10.2
             },
             {
               "title": "Chennai Bullion Rates: Gold (22K, 18K, 14K) & Silver Prices",
@@ -209196,11 +209196,11 @@
           ]
         },
         "SILVER": {
-          "close": 165145.05,
+          "close": 165061.62,
           "close_as_of": "2026-12-04",
           "close_valid": true,
           "price_source": "MCX live quote + 3% GST Estimate",
-          "day_change_pct": -1.71,
+          "day_change_pct": -1.76,
           "headline_score": -1.1,
           "published_score": -1.1,
           "component_breakdown": {
@@ -209229,7 +209229,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T14:37Z",
+                "observed_at": "2026-12-04T14:38Z",
                 "newest_headline_published_at": "2026-12-04T12:32:09Z",
                 "oldest_headline_published_at": "2026-12-04T05:36:41Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -209242,7 +209242,7 @@
                   "The Economic Times"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 2.09,
+                "newest_headline_age_h": 2.11,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -209254,7 +209254,7 @@
                 "source_date": "2026-12-04",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-04T14:37Z",
+                "observed_at": "2026-12-04T14:38Z",
                 "newest_headline_published_at": "2026-12-04T12:32:09Z",
                 "oldest_headline_published_at": "2026-12-04T05:36:41Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -209267,7 +209267,7 @@
                   "The Economic Times"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 2.09,
+                "newest_headline_age_h": 2.11,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -209330,7 +209330,7 @@
                 1.2
               ],
               "as_of_date": "2026-12-04",
-              "window_sessions": 19,
+              "window_sessions": 20,
               "minimum_sessions": 60,
               "minimum_per_direction": 15,
               "minimum_hit_rate_pct": 55.0,
@@ -209417,14 +209417,14 @@
                 },
                 "stock_basket": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 7,
+                  "sample_sessions": 8,
                   "bullish_sessions": 3,
-                  "bearish_sessions": 4,
+                  "bearish_sessions": 5,
                   "hits": 3,
-                  "hit_rate_pct": 42.86,
-                  "wilson_95_lower_pct": 15.82,
+                  "hit_rate_pct": 37.5,
+                  "wilson_95_lower_pct": 13.68,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-02",
+                  "latest_sample_date": "2026-12-03",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                   "research_weight_multiplier": 1.0,
                   "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -209528,7 +209528,7 @@
               "title": "Rate outlook, dollar strength may cap silver's gains: Mirae Asset Sharekhan",
               "source": "Business Standard",
               "score": 1,
-              "age_hours": 6.1
+              "age_hours": 6.2
             },
             {
               "title": "Silver Rate Today in Kolkata (04 Dec 2026)",
@@ -209696,5 +209696,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T14:37Z"
+  "updated_at": "2026-12-04T14:38Z"
 }
