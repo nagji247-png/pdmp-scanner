@@ -419,6 +419,26 @@ def should_refresh_manual_asset_trends(trends_ok, error=None):
     return bool(trends_ok) or (bool(error) and not is_google_trends_rate_limited(error))
 
 
+def _clear_legacy_google_trends_relay_diagnostics(value):
+    """Remove obsolete relay URLs from persisted diagnostic text, not live source code."""
+    if isinstance(value, dict):
+        cleaned = {}
+        for key, item in value.items():
+            if key == "reason" and isinstance(item, str):
+                lowered = item.lower()
+                if "workers.dev/proxy?url=" in lowered or "google-trends-relay" in lowered:
+                    cleaned[key] = (
+                        "पुराना Cloudflare relay diagnostic हटाया गया; "
+                        "नया सत्यापित Google Trends snapshot उपलब्ध नहीं"
+                    )
+                    continue
+            cleaned[key] = _clear_legacy_google_trends_relay_diagnostics(item)
+        return cleaned
+    if isinstance(value, list):
+        return [_clear_legacy_google_trends_relay_diagnostics(item) for item in value]
+    return value
+
+
 def attach_asset_search_snapshots(instruments, previous_instruments, now_utc, fresh_results=None):
     """Attach each asset's own one-day Trends snapshot without extra polling.
 
@@ -439,7 +459,9 @@ def attach_asset_search_snapshots(instruments, previous_instruments, now_utc, fr
         item = (instruments or {}).get(asset)
         if not isinstance(item, dict):
             continue
-        old = (previous_instruments.get(asset) or {}).get(field)
+        old = _clear_legacy_google_trends_relay_diagnostics(
+            (previous_instruments.get(asset) or {}).get(field)
+        )
         if fresh_results is not None:
             # Partial refreshes must not overwrite unrequested asset snapshots.
             if asset not in fresh_results:
@@ -5719,6 +5741,56 @@ def should_run_asset_directional_diagnostics(slot_id):
     return str(slot_id or "").strip() == "1900"
 
 
+GOOGLE_TRENDS_SLOT_TIMES_IST = ("09:15", "11:00", "13:00", "19:00")
+
+
+def next_google_trends_slot_time(now_utc):
+    """Return the next allowlisted Trends slot in UTC, for persistent 429 cooldown."""
+    if not isinstance(now_utc, dt.datetime) or now_utc.tzinfo is None:
+        return None
+    ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    now_ist = now_utc.astimezone(ist)
+    candidates = []
+    for clock in GOOGLE_TRENDS_SLOT_TIMES_IST:
+        candidate = dt.datetime.combine(
+            now_ist.date(), dt.time.fromisoformat(clock), tzinfo=ist
+        )
+        if candidate > now_ist:
+            candidates.append(candidate)
+    if not candidates:
+        candidate = dt.datetime.combine(
+            now_ist.date() + dt.timedelta(days=1),
+            dt.time.fromisoformat(GOOGLE_TRENDS_SLOT_TIMES_IST[0]),
+            tzinfo=ist,
+        )
+        candidates.append(candidate)
+    return min(candidates).astimezone(dt.timezone.utc).isoformat()
+
+
+def google_trends_cooldown_until(trends):
+    """Read the persisted rate-limit cooldown timestamp, if present."""
+    if not isinstance(trends, dict):
+        return None
+    value = trends.get("rate_limit_cooldown_until")
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if stamp.tzinfo is None:
+        return None
+    return stamp
+
+
+def google_trends_cooldown_active(trends, now_utc):
+    """Block manual and scheduled scans until the next scheduled slot after a 429."""
+    until = google_trends_cooldown_until(trends)
+    if until is None or not isinstance(now_utc, dt.datetime) or now_utc.tzinfo is None:
+        return False
+    return now_utc.astimezone(dt.timezone.utc) < until.astimezone(dt.timezone.utc)
+
+
 def fetch_trends():
     """पहले ऐतिहासिक चार-seed related_queries; केवल गैर-429 विफलता पर phrase fallback.
     Google rate-limit/CAPTCHA पर उसी run में कोई दूसरा Trends request नहीं."""
@@ -6606,19 +6678,39 @@ def main():
     )
 
     if trends_scan:
-        # हर निर्धारित स्लॉट पर नया Google Trends अनुरोध करें; पुराने सफल डेटा से स्लॉट पूरा न मानें।
-        fresh_trends = fetch_trends()
-        if fresh_trends.get("ok"):
-            trends = fresh_trends
-            trends["stale"] = False
-            trends["as_of"] = fresh_trends.get("source_data_time")
-            trends["cached"] = False
-            trends["refresh_policy_hours"] = None
-        else:
+        # A 429 blocks manual re-dispatches and all intervening scans until the
+        # next allowlisted scheduled slot. That next slot gets exactly one request.
+        if google_trends_cooldown_active(previous_trends, now_utc):
+            cooldown_until = google_trends_cooldown_until(previous_trends)
             trends = {
                 "ok": False, "stale": False, "cached": False,
-                "error": fresh_trends.get("error", "Google Trends की नई reading उपलब्ध नहीं")
+                "error": "Google Trends 429 cooldown सक्रिय; अगला नियंत्रित प्रयास निर्धारित स्लॉट पर होगा",
+                "rate_limit_cooldown_until": cooldown_until.isoformat(),
             }
+            print(
+                "Google Trends request skipped during persisted 429 cooldown; "
+                f"next_allowed={cooldown_until.isoformat()}"
+            )
+        else:
+            fresh_trends = fetch_trends()
+            if fresh_trends.get("ok"):
+                trends = fresh_trends
+                trends.pop("rate_limit_cooldown_until", None)
+                trends["stale"] = False
+                trends["as_of"] = fresh_trends.get("source_data_time")
+                trends["cached"] = False
+                trends["refresh_policy_hours"] = None
+            else:
+                trends = {
+                    "ok": False, "stale": False, "cached": False,
+                    "error": fresh_trends.get("error", "Google Trends की नई reading उपलब्ध नहीं")
+                }
+                if is_google_trends_rate_limited(trends.get("error")):
+                    trends["rate_limit_cooldown_until"] = next_google_trends_slot_time(now_utc)
+                    print(
+                        "Google Trends 429 cooldown persisted until next scheduled slot: "
+                        f"{trends['rate_limit_cooldown_until']}"
+                    )
     elif previous_trends.get("ok") and previous_trends_has_scores and not previous_trends_all_zero:
         if trends_within_freshness(previous_trends, now_utc):
             trends = dict(previous_trends)
@@ -6635,6 +6727,8 @@ def main():
             "ok": False, "stale": False, "cached": False,
             "error": "नई Google Trends reading उपलब्ध नहीं; अगला तय स्कैन आने पर जाँच होगी"
         }
+        if previous_trends.get("rate_limit_cooldown_until"):
+            trends["rate_limit_cooldown_until"] = previous_trends["rate_limit_cooldown_until"]
     # चारों निर्धारित IST स्लॉट का दैनिक हिसाब; किसी एक स्लॉट की विफलता पर Crowd प्रतिशत नहीं दिखेंगे।
     slot_id = os.getenv("TRENDS_SLOT", "").strip()
     slot_labels = {"0915": "09:15", "1100": "11:00", "1300": "13:00", "1900": "19:00"}
