@@ -19,6 +19,64 @@ function allowedTarget(raw) {
       !ALLOWED_PATH_PREFIXES.some(prefix => target.pathname.startsWith(prefix))) return null;
   return target;
 }
+
+// Inspect only a small prefix and log boolean indicators, never raw Google HTML,
+// cookies, query strings, tokens, or search terms.
+async function logUpstreamDiagnostic(response, target) {
+  let sample = "";
+  let inspectedBytes = 0;
+  try {
+    const reader = response.clone().body?.getReader();
+    if (reader) {
+      const chunks = [];
+      while (inspectedBytes < 2048) {
+        const { value, done } = await reader.read();
+        if (done || !value) break;
+        const remaining = 2048 - inspectedBytes;
+        const part = value.subarray(0, remaining);
+        chunks.push(part);
+        inspectedBytes += part.byteLength;
+        if (part.byteLength < value.byteLength) break;
+      }
+      try { await reader.cancel(); } catch {}
+      const bytes = new Uint8Array(inspectedBytes);
+      let offset = 0;
+      for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+      sample = new TextDecoder().decode(bytes).toLowerCase();
+    }
+  } catch {
+    // Diagnostics must never interfere with forwarding the upstream response.
+  }
+
+  let redirect = null;
+  const location = response.headers.get("location");
+  if (location) {
+    try {
+      const parsed = new URL(location, target);
+      redirect = { host: parsed.hostname, path: parsed.pathname };
+    } catch { redirect = { invalid: true }; }
+  }
+  const diagnostic = {
+    status: response.status,
+    requestPath: target.pathname,
+    contentType: response.headers.get("content-type") || "",
+    server: response.headers.get("server") || "",
+    retryAfter: response.headers.get("retry-after") || "",
+    redirect,
+    setCookiePresent: Boolean(response.headers.get("set-cookie")),
+    bodyBytesInspected: inspectedBytes,
+    bodySignals: {
+      unusualTraffic: /unusual traffic|our systems have detected unusual traffic/.test(sample),
+      automatedQueries: /automated quer|robot|bot detection/.test(sample),
+      captcha: /captcha|recaptcha|challenge/.test(sample),
+      googleSorry: /google\.com\/sorry|\/sorry\//.test(sample),
+      consentPage: /before you continue to google|consent\.google\.com/.test(sample),
+      rateLimit: /too many requests|rate limit|429/.test(sample)
+    }
+  };
+  console.log("GOOGLE_TRENDS_UPSTREAM_DIAGNOSTIC " + JSON.stringify(diagnostic));
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -50,6 +108,7 @@ export default {
         body: request.method === "POST" ? await request.arrayBuffer() : undefined,
         redirect: "manual"
       });
+      await logUpstreamDiagnostic(upstream, target);
       const responseHeaders = new Headers({
         "cache-control": "no-store",
         "content-type": upstream.headers.get("content-type") || "text/plain; charset=utf-8",
