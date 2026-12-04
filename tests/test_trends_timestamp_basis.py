@@ -71,7 +71,7 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         self.assertEqual(result["crowd_terms"][0]["yesterday_pct"], 2.5)
 
 
-    def test_tiny_raw_directional_sample_is_rejected_before_percent_normalization(self):
+    def test_directional_sample_below_nonzero_floor_is_rejected_before_percent_normalization(self):
         observed_at = pd.Timestamp("2026-11-11T04:00:00Z")
 
         class FakeTrendReq:
@@ -109,14 +109,14 @@ class TrendsTimestampBasisTests(unittest.TestCase):
             side_effect=fake_trends_request,
         ), patch(
             "fetch_and_score._ratio",
-            return_value=(0.0001, 0.0001),
+            return_value=(0.000001, 0.000001),
         ), patch(
             "fetch_and_score._period_ratio",
             return_value=None,
         ), patch.object(fetch_and_score, "BULL_TERMS", ["nifty rally"]), patch.object(
             fetch_and_score, "BEAR_TERMS", ["nifty fall"]
         ), patch.object(fetch_and_score, "NEUTRAL_TERMS", []):
-            with self.assertRaisesRegex(ValueError, "दिशात्मक खोज-रुचि अपर्याप्त"):
+            with self.assertRaisesRegex(ValueError, "वास्तविक non-zero डेटा चाहिए"):
                 fetch_and_score._trends_once(timeframe="now 1-d", recent_points=24)
 
 
