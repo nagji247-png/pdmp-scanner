@@ -18,6 +18,8 @@ class GoogleTrendsRelayConfigTests(unittest.TestCase):
         "GOOGLE_TRENDS_PROXY_URL": "https://relay.example.workers.dev",
         "GOOGLE_TRENDS_PROXY_TOKEN": "test-token",
     }, clear=True)
+    @patch("google_trends_relay._RELAY_CLIENT", None)
+    @patch("google_trends_relay._RELAY_CLIENT_KEY", None)
     @patch("google_trends_relay.CloudflareRelayTrendReq")
     def test_uses_relay_when_both_settings_exist(self, relay_req):
         build_trend_req(hl="en-IN", tz=-330)
@@ -34,6 +36,24 @@ class GoogleTrendsRelayConfigTests(unittest.TestCase):
     def test_falls_back_to_direct_when_only_one_relay_setting_exists(self, trend_req):
         build_trend_req(hl="en-IN", tz=-330)
         trend_req.assert_called_once_with(hl="en-IN", tz=-330)
+
+    @patch.dict(os.environ, {
+        "GOOGLE_TRENDS_PROXY_URL": "https://relay.example.workers.dev",
+        "GOOGLE_TRENDS_PROXY_TOKEN": "test-token",
+    }, clear=True)
+    @patch("google_trends_relay._RELAY_CLIENT", None)
+    @patch("google_trends_relay._RELAY_CLIENT_KEY", None)
+    @patch("google_trends_relay.CloudflareRelayTrendReq")
+    def test_reuses_relay_client_for_same_scan_configuration(self, relay_req):
+        first = build_trend_req(hl="en-IN", tz=-330, timeout=(10, 25))
+        second = build_trend_req(hl="en-IN", tz=-330, timeout=(10, 25))
+
+        self.assertIs(first, second)
+        relay_req.assert_called_once_with(
+            hl="en-IN", tz=-330, timeout=(10, 25),
+            relay_url="https://relay.example.workers.dev",
+            relay_token="test-token",
+        )
 
 
 class GoogleTrendsRelayRequestTests(unittest.TestCase):
