@@ -118,7 +118,8 @@ TERM_CHUNK = 4
 # यह मान "निफ़्टी" की खोज के प्रतिशत में है। शुरुआती मान है, डैशबोर्ड पर असली अनुपात दिखता है ताकि बदला जा सके।
 MIN_SIDE_PCT = 0.01
 TRENDS_RETRIES = 1  # तय समय पर केवल एक प्रयास; 429 पर उसी स्लॉट में दोबारा अनुरोध नहीं
-TRENDS_MAX_AGE_MINUTES = 45  # केवल हाल का वास्तविक Google observation स्वीकार करें
+TRENDS_MAX_AGE_MINUTES = 180  # asset-specific snapshots की मौजूदा freshness सीमा
+CROWD_TRENDS_MAX_AGE_MINUTES = 45  # मुख्य भीड़-मूड Google Trends reading की सीमा
 NEWS_FETCH_COOLDOWN_MINUTES = 45  # हर scan पर Google News RSS दोबारा न पूछें; 429 पर पुराने headlines को मूल timestamps सहित रखें।
 
 # बाज़ार पर असर वाली ट्रेंडिंग खबरें: हर विषय की एक खोज
@@ -4566,7 +4567,7 @@ def _chunks(items, size):
         yield items[i:i + size]
 
 
-def _trends_observation_time(df, label="Google Trends"):
+def _trends_observation_time(df, label="Google Trends", max_age_minutes=None):
     """हर payload का आख़िरी वास्तविक observation UTC में लौटाएँ; scan time इसका विकल्प नहीं।"""
     if df is None or df.empty:
         raise ValueError(f"{label}: hourly observation खाली है")
@@ -4577,10 +4578,11 @@ def _trends_observation_time(df, label="Google Trends"):
         last_dt = last_dt.replace(tzinfo=dt.timezone.utc)
     last_utc = last_dt.astimezone(dt.timezone.utc)
     age_minutes = (dt.datetime.now(dt.timezone.utc) - last_utc).total_seconds() / 60
-    if age_minutes < -10 or age_minutes > TRENDS_MAX_AGE_MINUTES:
+    max_age_minutes = TRENDS_MAX_AGE_MINUTES if max_age_minutes is None else max_age_minutes
+    if age_minutes < -10 or age_minutes > max_age_minutes:
         raise ValueError(
             f"{label}: आख़िरी वास्तविक observation {age_minutes:.0f} मिनट पुराना/भविष्य का है; "
-            f"सीमा {TRENDS_MAX_AGE_MINUTES} मिनट"
+            f"सीमा {max_age_minutes} मिनट"
         )
     return last_utc
 
@@ -4804,7 +4806,7 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     if float(base_df.values.max()) <= 0:
         raise ValueError("Google Trends का आधार डेटा शून्य है")
     # दोनों timeframe में Google का आख़िरी वास्तविक observation 30 मिनट के भीतर होना चाहिए।
-    last_utc = _trends_observation_time(base_df, "Google Trends base")
+    last_utc = _trends_observation_time(base_df, "Google Trends base", CROWD_TRENDS_MAX_AGE_MINUTES)
     source_data_time = last_utc.isoformat()
     # _trends_observation_time validated this exact source observation; keep
     # its provenance explicit so downstream freshness checks do not fail.
@@ -4820,8 +4822,8 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     for direction, terms in (("bull", BULL_TERMS), ("bear", BEAR_TERMS), ("neutral", NEUTRAL_TERMS)):
         for chunk in _chunks(terms, TERM_CHUNK):
             df = _trends_request(py, chunk, timeframe=timeframe)
-            chunk_time = _trends_observation_time(df, f"Google Trends {direction} keywords")
-            if abs((chunk_time - last_utc).total_seconds()) > TRENDS_MAX_AGE_MINUTES * 60:
+            chunk_time = _trends_observation_time(df, f"Google Trends {direction} keywords", CROWD_TRENDS_MAX_AGE_MINUTES)
+            if abs((chunk_time - last_utc).total_seconds()) > CROWD_TRENDS_MAX_AGE_MINUTES * 60:
                 raise ValueError(
                     f"Google Trends {direction} keywords का observation base data से "
                     "6 घंटे से अधिक अलग है"
