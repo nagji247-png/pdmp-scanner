@@ -4918,10 +4918,9 @@ def _trends_related_queries(timeframe="now 7-d"):
     """
     from pytrends.request import TrendReq
 
-    # पाँच व्यापक भारतीय बाजार seed: Nifty, Sensex, Bank Nifty, Share Market, Stock Market.
-    # एक ही payload/related-query pass; प्रत्येक seed से मिले वास्तविक queries को
-    # तेजी/मंदी/सामान्य में वर्गीकृत किया जाता है। कोई काल्पनिक प्रतिशत नहीं।
-    seeds = ["nifty", "sensex", "bank nifty", "share market", "stock market"]
+    # 1 नवंबर के सत्यापित पुराने implementation के वही चार बाजार seed.
+    # एक ही payload/related-query pass; कोई अतिरिक्त seed या retry burst नहीं।
+    seeds = ["nifty", "sensex", "share market", "stock market"]
     py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
     try:
         py.build_payload(seeds, timeframe=timeframe, geo="IN")
@@ -4996,9 +4995,9 @@ def _trends_related_queries(timeframe="now 7-d"):
         total = bull + bear + neutral
         if rows >= 3 and total > 0:
             per_seed.append((bull / total * 100, bear / total * 100, neutral / total * 100))
-    if len(per_seed) < 3:
+    if len(per_seed) < 2:
         raise ValueError(
-            f"Google Trends related searches में 5 में से कम-से-कम 3 बाजार विषयों का "
+            f"Google Trends related searches में 4 में से कम-से-कम 2 बाजार विषयों का "
             f"वर्गीकृत डेटा चाहिए; उपलब्ध विषय={len(per_seed)}"
         )
 
