@@ -116,7 +116,7 @@ class TrendsTimestampBasisTests(unittest.TestCase):
         ), patch.object(fetch_and_score, "BULL_TERMS", ["nifty rally"]), patch.object(
             fetch_and_score, "BEAR_TERMS", ["nifty fall"]
         ), patch.object(fetch_and_score, "NEUTRAL_TERMS", []):
-            with self.assertRaisesRegex(ValueError, "वास्तविक non-zero डेटा चाहिए"):
+            with self.assertRaisesRegex(ValueError, "वास्तविक कुल डेटा शून्य/अपर्याप्त है"):
                 fetch_and_score._trends_once(timeframe="now 1-d", recent_points=24)
 
 
