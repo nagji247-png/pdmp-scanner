@@ -4646,6 +4646,27 @@ def _google_trends_response_hook(probe):
         return response
     return capture
 
+def _trinetra_trendreq(*args, **kwargs):
+    """Create every pytrends client with safe HTTP response telemetry."""
+    from pytrends.request import TrendReq
+    probe = {}
+    request_args = dict(kwargs.pop("requests_args", {}) or {})
+    hooks = dict(request_args.get("hooks", {}) or {})
+    previous = hooks.get("response")
+    audit_hook = _google_trends_response_hook(probe)
+    if previous is not None:
+        def combined(response, *hook_args, **hook_kwargs):
+            previous(response, *hook_args, **hook_kwargs)
+            return audit_hook(response, *hook_args, **hook_kwargs)
+        hooks["response"] = combined
+    else:
+        hooks["response"] = audit_hook
+    request_args["hooks"] = hooks
+    client = TrendReq(*args, requests_args=request_args, **kwargs)
+    client._trinetra_response_probe = probe
+    return client
+
+
 def _google_trends_response_note(probe):
     """Format the last observed response metadata for a provider-error diagnostic."""
     if not isinstance(probe, dict) or not probe:
@@ -4860,14 +4881,9 @@ def tq_aggregate(queries):
 def _trends_once(timeframe="now 7-d", recent_points=24):
     """Google Trends: anchor के साथ संतुलित bull/bear शब्दों की सापेक्ष रुचि।
     7-दिन डेटा अपर्याप्त हो तो caller 3-महीने के दैनिक डेटा पर fallback करता है।"""
-    from pytrends.request import TrendReq
 
-    response_probe = {}
-    py = TrendReq(
-        hl="en-IN", tz=-330, timeout=(10, 25),
-        requests_args={"hooks": {"response": _google_trends_response_hook(response_probe)}},
-    )
-    py._trinetra_response_probe = response_probe
+    py = _trinetra_trendreq(hl="en-IN", tz=-330, timeout=(10, 25))
+    response_probe = py._trinetra_response_probe
     try:
         py.build_payload(TQ_BASE_TERMS, timeframe=timeframe, geo="IN")
     except Exception as exc:
@@ -4994,12 +5010,11 @@ def _trends_related_queries(timeframe="now 7-d"):
     हर seed की अपनी 0-100 scale होती है, इसलिए पहले हर seed के भीतर प्रतिशत
     निकालकर फिर seed percentages का औसत लिया जाता है; अलग scales को सीधे नहीं जोड़ते।
     """
-    from pytrends.request import TrendReq
 
     # 1 नवंबर के सत्यापित पुराने implementation के वही चार बाजार seed.
     # एक ही payload/related-query pass; कोई अतिरिक्त seed या retry burst नहीं।
     seeds = ["nifty", "sensex", "share market", "stock market"]
-    py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
+    py = _trinetra_trendreq(hl="en-IN", tz=-330, timeout=(10, 25))
     try:
         py.build_payload(seeds, timeframe=timeframe, geo="IN")
     except Exception as exc:
@@ -5348,11 +5363,10 @@ def _summarize_asset_directional_trends(df, asset, spec):
 
 def fetch_asset_directional_trends_diagnostics():
     """One fresh, asset-scoped phrase batch per asset; scheduled slots only in production."""
-    from pytrends.request import TrendReq
 
     output = {}
     try:
-        py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
+        py = _trinetra_trendreq(hl="en-IN", tz=-330, timeout=(10, 25))
     except Exception as exc:
         reason = str(exc)[:200]
         return {
@@ -5544,13 +5558,12 @@ def fetch_crude_trends_shadow():
     suppressing CRUDEOIL Search data. It makes exactly one isolated payload
     and is never used by ordinary 30-minute scans.
     """
-    from pytrends.request import TrendReq
 
     seed = "crude oil"
     source = "Google Trends related_queries · India"
     try:
         time.sleep(2)
-        py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
+        py = _trinetra_trendreq(hl="en-IN", tz=-330, timeout=(10, 25))
         py.build_payload([seed], timeframe="now 1-d", geo="IN")
         related = py.related_queries()
         try:
@@ -5581,7 +5594,6 @@ def fetch_asset_trends_shadow(include_directional_diagnostics=False, include_cru
     the manual diagnostic requested by the operator. A diagnostic 429 is a hard
     stop and suppresses all subsequent related-query requests for this scan.
     """
-    from pytrends.request import TrendReq
 
     seeds = {
         "NIFTY": "nifty",
@@ -5617,7 +5629,7 @@ def fetch_asset_trends_shadow(include_directional_diagnostics=False, include_cru
             output, diagnostic_seeds, enabled=True, diagnostics=directional_diagnostics
         )
     try:
-        py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
+        py = _trinetra_trendreq(hl="en-IN", tz=-330, timeout=(10, 25))
         py.build_payload(list(seeds.values()), timeframe="now 1-d", geo="IN")
         related = py.related_queries()
         # related_queries is the data source for this shadow snapshot. Avoid a
@@ -5726,7 +5738,7 @@ def fetch_asset_trends_shadow(include_directional_diagnostics=False, include_cru
                 # One additional asset-only batch; callers enable it only for
                 # scheduled slots or an explicit manual refresh after primary success.
                 time.sleep(2)
-                crude_py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
+                crude_py = _trinetra_trendreq(hl="en-IN", tz=-330, timeout=(10, 25))
                 crude_py.build_payload([crude_seed], timeframe="now 1-d", geo="IN")
                 crude_related = crude_py.related_queries()
                 crude_source_time, crude_timestamp_basis = _trends_snapshot_timestamp(

@@ -15,6 +15,9 @@ import sys
 from pathlib import Path
 from urllib.parse import urlencode
 
+# Script runs from tools/; expose repository root for shared audit helper.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 from google_trends_request_audit import emit_google_trends_http_event
