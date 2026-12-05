@@ -15,8 +15,12 @@ import sys
 from pathlib import Path
 from urllib.parse import urlencode
 
+# Script runs from tools/; expose repository root for shared audit helper.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
+from google_trends_request_audit import emit_google_trends_http_event
 
 ASSET = "NIFTY"
 TERMS = ["nifty", "nifty breakout", "nifty crash", "nifty sideways"]
@@ -103,6 +107,14 @@ def main():
         browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
         context = browser.new_context(accept_downloads=True, locale="en-IN")
         page = context.new_page()
+        # Capture every outgoing Google request and its response without query strings.
+        page.on("request", lambda request: emit_google_trends_http_event(
+            "browser_csv_probe", "request", request.url, request.method, None
+        ))
+        page.on("response", lambda response: emit_google_trends_http_event(
+            "browser_csv_probe", "response", response.url,
+            response.request.method, response.status
+        ))
         try:
             response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
             page.wait_for_timeout(12000)
