@@ -27,6 +27,7 @@ from nse_option_buildup import (
 import feedparser, yfinance as yf
 import requests
 from curl_cffi import requests as curl_requests
+from google_trends_request_audit import emit_google_trends_http_event
 from crowd_trap_detector import build_crowd_trap_snapshot
 from stock_basket_freshness import expected_latest_completed_session, is_exchange_session, load_exchange_calendar
 from nifty_premium_radar import build_previous_session_levels
@@ -4623,7 +4624,7 @@ def _trends_snapshot_timestamp(observed, label="Google Trends"):
 
 
 def _google_trends_response_hook(probe):
-    """Capture safe HTTP metadata only; never log cookies, tokens, or response bodies."""
+    """Capture safe metadata and emit one audit row per completed Google response."""
     def capture(response, *args, **kwargs):
         headers = getattr(response, "headers", {}) or {}
         probe.clear()
@@ -4634,9 +4635,16 @@ def _google_trends_response_hook(probe):
             "content_type": headers.get("Content-Type"),
             "server": headers.get("Server"),
         })
+        try:
+            request = getattr(response, "request", None)
+            emit_google_trends_http_event(
+                "pdmp_pytrends", "response", getattr(response, "url", ""),
+                getattr(request, "method", "GET"), getattr(response, "status_code", None),
+            )
+        except Exception as audit_exc:
+            print(f"GOOGLE_TRENDS_HTTP_AUDIT_ERROR={type(audit_exc).__name__}")
         return response
     return capture
-
 
 def _google_trends_response_note(probe):
     """Format the last observed response metadata for a provider-error diagnostic."""
