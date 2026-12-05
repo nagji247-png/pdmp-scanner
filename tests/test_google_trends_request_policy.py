@@ -80,12 +80,15 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertEqual([call.kwargs["timeframe"] for call in hourly.call_args_list], ["now 1-d", "now 7-d"])
         related.assert_not_called()
 
-    def test_fetch_trends_stops_immediately_on_google_429(self):
-        with patch("fetch_and_score._trends_once", side_effect=RuntimeError("Google returned HTTP 429")) as hourly, \
+    def test_fetch_trends_stops_immediately_on_google_429_and_keeps_stage(self):
+        error = "Google Trends stage=base_build_payload: Google returned HTTP 429"
+        with patch("fetch_and_score._trends_once", side_effect=RuntimeError(error)) as hourly, \
              patch("fetch_and_score._trends_related_queries") as related:
             result = fetch_trends()
         self.assertFalse(result["ok"])
         self.assertEqual(result["failed_route"], "hourly_1d")
+        self.assertIn("stage=base_build_payload", result["error"])
+        self.assertIn("HTTP 429", result["error"])
         hourly.assert_called_once()
         related.assert_not_called()
 
