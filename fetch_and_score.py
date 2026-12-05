@@ -100,29 +100,32 @@ FEAR_TERMS = ["nifty crash", "stock market crash", "sensex fall"]
 # Google Trends हर अनुरोध में अधिकतम 5 शब्द लेता है, इसलिए शब्द 4-4 के समूहों में जाते हैं,
 # और हर समूह के साथ ANCHOR शब्द जोड़ा जाता है, ताकि अलग अनुरोधों के नंबर तुलनीय बनें।
 ANCHOR = "nifty"
-# Nifty/Sensex से जुड़े खोज-वाक्यांश। Google Trends सापेक्ष रुचि देता है, वास्तविक search count नहीं।
-# तेजी और गिरावट में समान 16-16 शब्द: 8 English + 8 हिंदी।
-# 4 शब्द + nifty anchor प्रति अनुरोध; अतिरिक्त शब्दों से कुल 4 अतिरिक्त Trends requests होंगे।
+# ऐतिहासिक सफल Crowd Mood सेटिंग: 8 English + 8 हिंदी bullish और bearish phrases.
+# Google Trends की 5-term सीमा के कारण 4 phrases + nifty anchor प्रति payload.
 BULL_TERMS = [
-    "nifty rally", "market recovery", "share market teji", "nifty breakout",
+    "market rally", "market recovery", "nifty breakout", "stock market gains",
+    "बाजार में तेजी", "शेयर बाजार में तेजी", "निफ्टी में तेजी", "बाजार में चढ़ाव",
+    "nifty rally", "sensex rally", "bank nifty breakout", "stocks to buy",
+    "सेंसेक्स में तेजी", "बैंक निफ्टी में तेजी", "निफ्टी ऊपर जाएगा", "शेयर खरीदने चाहिए",
 ]
 BEAR_TERMS = [
-    "nifty crash", "nifty correction", "market selloff", "share market girawat",
+    "market fall", "market crash", "market correction", "market sell-off",
+    "बाजार में गिरावट", "शेयर बाजार में गिरावट", "निफ्टी में गिरावट", "बाजार में बिकवाली",
+    "nifty correction", "sensex correction", "nifty sell on rise", "sensex crash",
+    "निफ्टी में करेक्शन", "सेंसेक्स में करेक्शन", "तेजी पर बिकवाली", "सेंसेक्स में भारी गिरावट",
 ]
 NEUTRAL_TERMS = [
-    "nifty today", "nifty live", "sensex today", "bank nifty",
-    "stock market", "share market", "option chain", "nifty prediction",
+    "nifty today", "sensex today", "share market", "option chain",
+    "निफ्टी आज", "सेंसेक्स आज", "शेयर बाजार", "शेयर बाजार आज",
 ]
 TERM_CHUNK = 4
 
-# भीड़ का मूड तभी दिखेगा जब दोनों तरफ़ के शब्दों में कम से कम इतनी खोज हो।
-# यह मान "निफ़्टी" की खोज के प्रतिशत में है। शुरुआती मान है, डैशबोर्ड पर असली अनुपात दिखता है ताकि बदला जा सके।
+# दोनों दिशाओं में न्यूनतम वास्तविक Google Trends रुचि.
 MIN_SIDE_PCT = 0.01
-TRENDS_RETRIES = 1  # तय समय पर केवल एक प्रयास; 429 पर उसी स्लॉट में दोबारा अनुरोध नहीं
-TRENDS_MAX_AGE_MINUTES = 180  # asset-specific snapshots की मौजूदा freshness सीमा
-CROWD_TRENDS_MAX_AGE_MINUTES = 45  # मुख्य भीड़-मूड Google Trends reading की सीमा
-NEWS_FETCH_COOLDOWN_MINUTES = 45  # हर scan पर Google News RSS दोबारा न पूछें; 429 पर पुराने headlines को मूल timestamps सहित रखें।
-
+TRENDS_RETRIES = 1  # 429 पर उसी स्लॉट में अतिरिक्त retry नहीं
+TRENDS_MAX_AGE_MINUTES = 180  # asset-specific snapshots की सीमा
+CROWD_TRENDS_MAX_AGE_MINUTES = 180  # 9 Nov historical Crowd Mood freshness सीमा
+NEWS_FETCH_COOLDOWN_MINUTES = 45  # Google News RSS cooldown
 # बाज़ार पर असर वाली ट्रेंडिंग खबरें: हर विषय की एक खोज
 MARKET_NEWS_TOPICS = [
     ("भारतीय बाज़ार", "India stock market Nifty Sensex today"),
