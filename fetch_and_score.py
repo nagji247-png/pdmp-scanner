@@ -4622,6 +4622,35 @@ def _trends_snapshot_timestamp(observed, label="Google Trends"):
         return retrieved.isoformat(), "retrieval_time"
 
 
+def _google_trends_response_hook(probe):
+    """Capture safe HTTP metadata only; never log cookies, tokens, or response bodies."""
+    def capture(response, *args, **kwargs):
+        headers = getattr(response, "headers", {}) or {}
+        probe.clear()
+        probe.update({
+            "http_status": getattr(response, "status_code", None),
+            "retry_after": headers.get("Retry-After"),
+            "response_date": headers.get("Date"),
+            "content_type": headers.get("Content-Type"),
+            "server": headers.get("Server"),
+        })
+        return response
+    return capture
+
+
+def _google_trends_response_note(probe):
+    """Format the last observed response metadata for a provider-error diagnostic."""
+    if not isinstance(probe, dict) or not probe:
+        return ""
+    fields = []
+    for key in ("http_status", "retry_after", "response_date", "content_type", "server"):
+        value = probe.get(key)
+        if value is not None and str(value).strip():
+            safe = " ".join(str(value).split())[:160]
+            fields.append(f"{key}={safe}")
+    return " | HTTP response metadata: " + ", ".join(fields) if fields else ""
+
+
 def _trends_request(py, terms, timeframe="now 7-d"):
     """एक Google Trends अनुरोध: ANCHOR + ज़्यादा से ज़्यादा 4 शब्द।"""
     try:
@@ -4825,15 +4854,22 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     7-दिन डेटा अपर्याप्त हो तो caller 3-महीने के दैनिक डेटा पर fallback करता है।"""
     from pytrends.request import TrendReq
 
-    py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
+    response_probe = {}
+    py = TrendReq(
+        hl="en-IN", tz=-330, timeout=(10, 25),
+        requests_args={"hooks": {"response": _google_trends_response_hook(response_probe)}},
+    )
+    py._trinetra_response_probe = response_probe
     try:
         py.build_payload(TQ_BASE_TERMS, timeframe=timeframe, geo="IN")
     except Exception as exc:
-        raise RuntimeError(f"Google Trends stage=base_build_payload: {exc}") from exc
+        note = _google_trends_response_note(response_probe)
+        raise RuntimeError(f"Google Trends stage=base_build_payload: {exc}{note}") from exc
     try:
         base_df = py.interest_over_time()
     except Exception as exc:
-        raise RuntimeError(f"Google Trends stage=base_interest_over_time: {exc}") from exc
+        note = _google_trends_response_note(response_probe)
+        raise RuntimeError(f"Google Trends stage=base_interest_over_time: {exc}{note}") from exc
     if base_df is None or base_df.empty:
         raise ValueError("Google Trends से खाली आधार डेटा मिला")
     base_df = base_df[TQ_BASE_TERMS].fillna(0)
