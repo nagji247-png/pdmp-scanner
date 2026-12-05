@@ -6688,9 +6688,11 @@ def main():
     )
 
     if trends_scan:
-        # A 429 blocks manual re-dispatches and all intervening scans until the
-        # next allowlisted scheduled slot. That next slot gets exactly one request.
-        if google_trends_cooldown_active(previous_trends, now_utc):
+        # A deliberate Manual Scan may make one fresh primary Trends request even
+        # when an older persisted 429 cooldown exists. Scheduled scans still honor
+        # the cooldown; a new 429 continues to set the next controlled slot.
+        manual_trends_check = os.getenv("GITHUB_EVENT_NAME", "").lower() == "workflow_dispatch"
+        if google_trends_cooldown_active(previous_trends, now_utc) and not manual_trends_check:
             cooldown_until = google_trends_cooldown_until(previous_trends)
             trends = {
                 "ok": False, "stale": False, "cached": False,
@@ -6944,7 +6946,10 @@ def main():
         else:
             print("ASSET_TRENDS_REFRESH: primary Crowd Trends unavailable; running only the independent CRUDEOIL batch")
             _fresh_asset_search = fetch_crude_trends_shadow()
-    elif should_refresh_asset_search(trends_scan, os.getenv("GITHUB_EVENT_NAME", "")):
+    elif (
+        should_refresh_asset_search(trends_scan, os.getenv("GITHUB_EVENT_NAME", ""))
+        and not (trends_scan and os.getenv("GITHUB_EVENT_NAME", "").lower() == "workflow_dispatch")
+    ):
         if should_refresh_manual_asset_trends(trends.get("ok"), trends.get("error")):
             if trends.get("ok"):
                 print("ASSET_TRENDS_REFRESH: manual/controlled validation scan; refreshing five asset seeds + CRUDEOIL + six Google Trends directional phrase batches")
