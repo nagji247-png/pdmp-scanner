@@ -45,7 +45,8 @@ def parse_time(value: str) -> dt.datetime:
 
 
 def choose_recovery_target(snapshot_checks: dict, run_history: dict,
-                           now: dt.datetime | None = None) -> tuple[str | None, str]:
+                           now: dt.datetime | None = None,
+                           trends_cooldown_until: str | None = None) -> tuple[str | None, str]:
     """Select at most one eligible target; active runs and six-hour cooldowns are respected."""
     now = (now or dt.datetime.now(UTC)).astimezone(UTC)
     candidates = []
@@ -53,6 +54,13 @@ def choose_recovery_target(snapshot_checks: dict, run_history: dict,
         check = snapshot_checks.get(filename) or {}
         if check.get("status") not in {"MISSING", "INCOMPLETE", "STALE", "INVALID"}:
             continue
+        # Do not dispatch a Trends scan while the persisted Google 429 cooldown is active.
+        if filename == "google_trends" and trends_cooldown_until:
+            try:
+                if parse_time(trends_cooldown_until) > now:
+                    continue
+            except (TypeError, ValueError):
+                pass
         history = run_history.get(filename) or []
         if any(item.get("status") in ACTIVE_STATUSES for item in history):
             continue
@@ -178,7 +186,11 @@ def run_recovery(repo: str, token: str, report: dict) -> dict:
             ]
         histories[filename] = runs
 
-    workflow, reason = choose_recovery_target(snapshots, histories)
+    trends_report = report.get("google_trends") or {}
+    workflow, reason = choose_recovery_target(
+        snapshots, histories,
+        trends_cooldown_until=trends_report.get("rate_limit_cooldown_until"),
+    )
     if not workflow:
         return {"status": "SKIPPED", "reason": reason}
     target_filename = reason
@@ -216,7 +228,7 @@ def run_recovery(repo: str, token: str, report: dict) -> dict:
         "status": "DISPATCHED",
         "workflow_file": workflow,
         "snapshot_file": target_filename,
-        "cooldown_minutes": AUTO_RETRY_COOLDOWN_MINUTES if target_filename.startswith("google_trends:") else COOLDOWN_MINUTES,
+        "cooldown_minutes": GOOGLE_TRENDS_RECOVERY_COOLDOWN_MINUTES if target_filename.startswith("google_trends:") else COOLDOWN_MINUTES,
         "max_dispatches_per_validation": 1,
         "reason": "snapshot is not fresh; no active run and cooldown elapsed",
     }

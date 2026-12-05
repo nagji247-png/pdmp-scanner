@@ -99,6 +99,24 @@ class RecoveryTargetTests(unittest.TestCase):
         self.assertEqual(workflow, "repository_dispatch:trends-slot-recovery")
         self.assertEqual(filename, "google_trends")
 
+    def test_google_trends_persisted_429_cooldown_blocks_recovery_dispatch(self):
+        checks = {"google_trends": {"status": "STALE"}}
+        cooldown_until = (NOW + dt.timedelta(minutes=60)).isoformat()
+        workflow, reason = choose_recovery_target(
+            checks, {}, NOW, trends_cooldown_until=cooldown_until
+        )
+        self.assertIsNone(workflow)
+        self.assertIn("no eligible target", reason)
+
+    def test_google_trends_recovery_resumes_after_persisted_429_cooldown(self):
+        checks = {"google_trends": {"status": "STALE"}}
+        cooldown_until = (NOW - dt.timedelta(minutes=1)).isoformat()
+        workflow, filename = choose_recovery_target(
+            checks, {}, NOW, trends_cooldown_until=cooldown_until
+        )
+        self.assertEqual(workflow, "repository_dispatch:trends-slot-recovery")
+        self.assertEqual(filename, "google_trends")
+
     def test_google_trends_is_a_recoverable_source(self):
         checks = {"google_trends": {"status": "INCOMPLETE"}}
         workflow, filename = choose_recovery_target(checks, {}, NOW)
