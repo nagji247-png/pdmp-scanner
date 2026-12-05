@@ -13,6 +13,31 @@ from fetch_and_score import (
 
 
 class GoogleTrendsRequestPolicyTests(unittest.TestCase):
+    def test_response_hook_records_retry_after_without_sensitive_response_data(self):
+        from fetch_and_score import _google_trends_response_hook, _google_trends_response_note
+
+        class Response:
+            status_code = 429
+            headers = {
+                "Retry-After": "120",
+                "Date": "Sat, 05 Dec 2026 03:00:00 GMT",
+                "Content-Type": "text/html",
+                "Server": "Google Frontend",
+                "Set-Cookie": "private-cookie=secret",
+            }
+            text = "private response body"
+
+        probe = {}
+        returned = _google_trends_response_hook(probe)(Response())
+        note = _google_trends_response_note(probe)
+        self.assertEqual(returned.status_code, 429)
+        self.assertIn("http_status=429", note)
+        self.assertIn("retry_after=120", note)
+        self.assertIn("content_type=text/html", note)
+        self.assertNotIn("private-cookie", note)
+        self.assertNotIn("private response body", note)
+
+
     def test_phrase_diagnostics_run_only_in_1900_slot(self):
         self.assertTrue(should_run_asset_directional_diagnostics("1900"))
         for slot in ("0915", "1100", "1300", "", None):
