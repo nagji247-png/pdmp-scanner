@@ -10,6 +10,8 @@ on:
       - "tests/test_watchdog_schedule.py"
       - ".github/workflows/auto-validation-master.yml"
       - "fetch_and_score.py"
+      - "google_trends_request_audit.py"
+      - "tools/google_trends_browser_probe.py"
       - "data_only_test_score.py"
       - "data_only_weight_validation.py"
       - "tests/test_trends_slot_grace.py"
@@ -119,7 +121,7 @@ jobs:
         run: |
           node --check signal-performance.js
           node --check cloudflare/external-watchdog/worker.js
-          python -m py_compile nifty_chart_data.py fetch_and_score.py signal_performance.py provisional_component_scoring.py client_futures_promotion.py crowd_mood_intraday.py crowd_trap_detector.py backtest_participant_oi.py summarize_participant_oi_backtest.py stock_basket_freshness.py
+          python -m py_compile nifty_chart_data.py google_trends_request_audit.py fetch_and_score.py tools/google_trends_browser_probe.py signal_performance.py provisional_component_scoring.py client_futures_promotion.py crowd_mood_intraday.py crowd_trap_detector.py backtest_participant_oi.py summarize_participant_oi_backtest.py stock_basket_freshness.py
           python -m unittest discover -s tests -p 'test_fii_dii_fetch.py' -v
           python -m unittest discover -s tests -p 'test_auto_validation_controller.py' -v
           python -m unittest discover -s tests -p 'test_watchdog_schedule.py' -v
@@ -134,6 +136,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_trends_slot_grace.py' -v
           python -m unittest discover -s tests -p 'test_trends_timestamp_basis.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_policy.py' -v
+          python -m unittest discover -s tests -p 'test_google_trends_request_audit.py' -v
       # PR-only live check: validate the FII/DII NSE endpoint without running
       # the full production scan or changing data.json.
       - name: Live NSE FII/DII smoke test
