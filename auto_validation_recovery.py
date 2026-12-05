@@ -11,6 +11,7 @@ import urllib.request
 UTC = dt.timezone.utc
 COOLDOWN_MINUTES = 6 * 60
 AUTO_RETRY_COOLDOWN_MINUTES = 30
+GOOGLE_TRENDS_RECOVERY_COOLDOWN_MINUTES = 45
 TARGETS = {
     "daily_stock_buying_activity.json": {
         "workflow": "refresh-daily-stock-buying-activity.yml",
@@ -74,9 +75,14 @@ def choose_recovery_target(snapshot_checks: dict, run_history: dict,
         )
         if latest_manual and (now - latest_manual).total_seconds() < COOLDOWN_MINUTES * 60:
             continue
+        automatic_cooldown = (
+            GOOGLE_TRENDS_RECOVERY_COOLDOWN_MINUTES
+            if filename == "google_trends"
+            else AUTO_RETRY_COOLDOWN_MINUTES
+        )
         if latest_automatic and (
             now - latest_automatic
-        ).total_seconds() < AUTO_RETRY_COOLDOWN_MINUTES * 60:
+        ).total_seconds() < automatic_cooldown * 60:
             continue
         latest_attempt = max(
             (stamp for stamp in (latest_manual, latest_automatic) if stamp is not None),
