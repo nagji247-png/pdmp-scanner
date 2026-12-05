@@ -27,9 +27,9 @@ class TrendsWatchdogRecoveryTests(unittest.TestCase):
             record=None, last_recovery_dispatch_ist=recent,
         ))
 
-    def test_failed_slot_retries_after_shared_45_minute_cooldown(self):
+    def test_failed_slot_is_not_retried_inside_45_minute_grace(self):
         record = {"status": "failed", "checked_at": "2026-12-02T03:48:00Z"}
-        self.assertTrue(self.eligible(record))
+        self.assertFalse(self.eligible(record))
 
     def test_failed_slot_waits_for_retry_cooldown(self):
         record = {"status": "failed", "checked_at": "2026-12-02T09:25:00+05:30"}
