@@ -4624,8 +4624,14 @@ def _trends_snapshot_timestamp(observed, label="Google Trends"):
 
 def _trends_request(py, terms, timeframe="now 7-d"):
     """एक Google Trends अनुरोध: ANCHOR + ज़्यादा से ज़्यादा 4 शब्द।"""
-    py.build_payload([ANCHOR] + terms, timeframe=timeframe, geo="IN")
-    df = py.interest_over_time()
+    try:
+        py.build_payload([ANCHOR] + terms, timeframe=timeframe, geo="IN")
+    except Exception as exc:
+        raise RuntimeError(f"Google Trends stage=keyword_build_payload: {exc}") from exc
+    try:
+        df = py.interest_over_time()
+    except Exception as exc:
+        raise RuntimeError(f"Google Trends stage=keyword_interest_over_time: {exc}") from exc
     if df is None or df.empty:
         raise ValueError("Google से खाली डेटा मिला")
     return df[[ANCHOR] + terms].fillna(0)
@@ -4820,8 +4826,14 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     from pytrends.request import TrendReq
 
     py = TrendReq(hl="en-IN", tz=-330, timeout=(10, 25))
-    py.build_payload(TQ_BASE_TERMS, timeframe=timeframe, geo="IN")
-    base_df = py.interest_over_time()
+    try:
+        py.build_payload(TQ_BASE_TERMS, timeframe=timeframe, geo="IN")
+    except Exception as exc:
+        raise RuntimeError(f"Google Trends stage=base_build_payload: {exc}") from exc
+    try:
+        base_df = py.interest_over_time()
+    except Exception as exc:
+        raise RuntimeError(f"Google Trends stage=base_interest_over_time: {exc}") from exc
     if base_df is None or base_df.empty:
         raise ValueError("Google Trends से खाली आधार डेटा मिला")
     base_df = base_df[TQ_BASE_TERMS].fillna(0)
