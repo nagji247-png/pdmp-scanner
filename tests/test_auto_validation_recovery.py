@@ -2,7 +2,7 @@ import datetime as dt
 import unittest
 from unittest.mock import patch
 
-from auto_validation_recovery import (choose_recovery_target, choose_trends_recovery_slot, run_recovery, COOLDOWN_MINUTES, AUTO_RETRY_COOLDOWN_MINUTES)
+from auto_validation_recovery import (choose_recovery_target, choose_trends_recovery_slot, run_recovery, COOLDOWN_MINUTES, AUTO_RETRY_COOLDOWN_MINUTES, GOOGLE_TRENDS_RECOVERY_COOLDOWN_MINUTES)
 
 UTC = dt.timezone.utc
 NOW = dt.datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
@@ -78,6 +78,26 @@ class RecoveryTargetTests(unittest.TestCase):
         self.assertEqual(workflow, "refresh-daily-stock-buying-activity.yml")
         self.assertEqual(filename, "daily_stock_buying_activity.json")
 
+
+
+    def test_google_trends_automatic_retry_uses_shared_45_minute_cooldown(self):
+        checks = {"google_trends": {"status": "STALE"}}
+        history = {"google_trends": [{
+            "status": "completed", "event": "repository_dispatch",
+            "created_at": (NOW - dt.timedelta(minutes=GOOGLE_TRENDS_RECOVERY_COOLDOWN_MINUTES - 1)).isoformat(),
+        }]}
+        workflow, _ = choose_recovery_target(checks, history, NOW)
+        self.assertIsNone(workflow)
+
+    def test_google_trends_retry_allowed_after_shared_45_minute_cooldown(self):
+        checks = {"google_trends": {"status": "STALE"}}
+        history = {"google_trends": [{
+            "status": "completed", "event": "repository_dispatch",
+            "created_at": (NOW - dt.timedelta(minutes=GOOGLE_TRENDS_RECOVERY_COOLDOWN_MINUTES + 1)).isoformat(),
+        }]}
+        workflow, filename = choose_recovery_target(checks, history, NOW)
+        self.assertEqual(workflow, "repository_dispatch:trends-slot-recovery")
+        self.assertEqual(filename, "google_trends")
 
     def test_google_trends_is_a_recoverable_source(self):
         checks = {"google_trends": {"status": "INCOMPLETE"}}
