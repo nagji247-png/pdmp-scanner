@@ -147,7 +147,7 @@ jobs:
                       scheduled_ist=scheduled,
                       record=record,
                       grace_minutes=45,
-                      retry_cooldown_minutes=10,
+                      retry_cooldown_minutes=45,
                       last_recovery_dispatch_ist=last_trends_dispatch,
                   ):
                       continue
