@@ -86,6 +86,8 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         calls = []
 
         class FakeTrendReq:
+            _trinetra_response_probe = {}
+
             def build_payload(self, terms, **kwargs):
                 calls.append((list(terms), kwargs.get("timeframe"), kwargs.get("geo")))
                 self.terms = list(terms)
@@ -128,6 +130,8 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         calls = []
 
         class RateLimitedTrendReq:
+            _trinetra_response_probe = {}
+
             def build_payload(self, terms, **kwargs):
                 calls.append((list(terms), kwargs.get("timeframe")))
                 raise RuntimeError("Google returned HTTP 429 Too Many Requests")
