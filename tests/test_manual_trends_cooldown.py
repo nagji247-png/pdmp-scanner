@@ -18,6 +18,20 @@ class ManualTrendsCooldownTests(unittest.TestCase):
             )
         )
 
+    def test_http_404_does_not_persist_rate_limit_cooldown(self):
+        self.assertFalse(
+            fetch_and_score.should_persist_google_trends_cooldown(
+                "schedule", "Google Trends HTTP 404 Not Found"
+            )
+        )
+
+    def test_http_403_block_does_not_persist_429_cooldown(self):
+        self.assertFalse(
+            fetch_and_score.should_persist_google_trends_cooldown(
+                "schedule", "Google Trends HTTP 403 Forbidden"
+            )
+        )
+
     def test_non_429_failure_does_not_persist_rate_limit_cooldown(self):
         for event in ("workflow_dispatch", "schedule"):
             with self.subTest(event=event):
