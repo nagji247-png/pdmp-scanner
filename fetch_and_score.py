@@ -4882,8 +4882,7 @@ def tq_aggregate(queries):
 
 
 def _trends_once(timeframe="now 1-d", recent_points=24):
-    """Google Trends: anchor के साथ संतुलित bull/bear शब्दों की सापेक्ष रुचि।
-    7-दिन डेटा अपर्याप्त हो तो caller 3-महीने के दैनिक डेटा पर fallback करता है।"""
+    """Legacy helper retained for compatibility; production scoring uses Termux 24h only."""
 
     py = _trinetra_trendreq(hl="en-IN", tz=-330, timeout=(10, 25))
     response_probe = py._trinetra_response_probe
@@ -7027,7 +7026,6 @@ def main():
     crowd_valid = (
         trends.get("today_basis") in {
             "now_1d_anchor_relative",
-            "now_1d_related_queries", "related_queries_1d", "related_queries_7d",
         }
         and all(
             isinstance(v, (int, float)) and math.isfinite(float(v)) and 0 <= v <= 100
