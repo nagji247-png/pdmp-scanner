@@ -228,8 +228,8 @@ jobs:
           fi
       - name: Run PDMP scan
         env:
-          # Manual dispatch, तय चार schedule स्लॉट और allowlisted Trends recovery पर ही Trends चलेगा।
-          # सामान्य 30-मिनट schedule, scan-watchdog, PR और code push पर Trends कॉल नहीं होंगे।
+          # केवल Manual dispatch और चार तय schedule slots पर Trends चलेगा।
+          # अन्य schedule, repository_dispatch, workflow_run, PR और code push पर Trends कॉल नहीं होंगे।
           TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '45 3 * * *' || github.event.schedule == '30 5 * * *' || github.event.schedule == '30 7 * * *' || github.event.schedule == '30 13 * * *')) }}
           TRENDS_SLOT: ${{ (github.event.schedule == '45 3 * * *' && '0915') || (github.event.schedule == '30 5 * * *' && '1100') || (github.event.schedule == '30 7 * * *' && '1300') || (github.event.schedule == '30 13 * * *' && '1900') || '' }}
         if: github.event_name != 'pull_request'
