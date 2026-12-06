@@ -31,6 +31,14 @@ class WorkflowTrendsEventGateTests(unittest.TestCase):
         self.assertIn("repository_dispatch:", workflow)
         self.assertIn("types: [scan-watchdog, trends-slot-recovery]", workflow)
 
+    def test_component_shadow_asset_search_obeys_trends_event_gate(self):
+        source = pathlib.Path("fetch_and_score.py").read_text(encoding="utf-8")
+        self.assertIn(
+            "if component_shadow_scan and trends_scan:",
+            source,
+            "Component shadow scans must not bypass the Manual/four-slot Trends gate",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
