@@ -15,10 +15,9 @@ def valid_component(score, source_date="2026-11-27", observations=81):
 
 
 class DataOnlyTestScoreTests(unittest.TestCase):
-    def test_only_the_six_market_data_categories_are_allowed(self):
+    def test_only_the_four_approved_market_data_categories_are_allowed(self):
         self.assertEqual(DATA_ONLY_COMPONENTS, (
-            "eod_option_oi", "atm_ce_pe", "client_ce_pe",
-            "client_futures", "index_futures", "stock_basket",
+            "eod_option_oi", "client_ce_pe", "client_futures", "stock_basket",
         ))
 
     def test_news_and_google_trends_cannot_change_the_score(self):
@@ -40,41 +39,35 @@ class DataOnlyTestScoreTests(unittest.TestCase):
         self.assertEqual(baseline["score"], 3.0)
         self.assertEqual(baseline["included_components"], ["eod_option_oi", "client_ce_pe"])
 
-    def test_overlapping_eod_oi_and_atm_components_are_not_double_counted(self):
+    def test_atm_ce_pe_is_not_an_approved_score_component(self):
         result = build_data_only_test_score(
             {
                 "eod_option_oi": valid_component(4),
                 "atm_ce_pe": valid_component(-8),
                 "client_ce_pe": valid_component(6),
             },
-            {
-                "eod_option_oi": 15,
-                "atm_ce_pe": 15,
-                "client_ce_pe": 15,
-            },
+            {"eod_option_oi": 1, "atm_ce_pe": 1, "client_ce_pe": 1},
             "2026-11-29",
         )
         self.assertEqual(result["status"], "available")
-        self.assertEqual(result["score"], 6.0)
-        self.assertEqual(result["included_components"], ["client_ce_pe"])
-        self.assertIn("eod_option_oi", result["withheld_components"])
-        self.assertIn("atm_ce_pe", result["withheld_components"])
-        self.assertIn("same archive", result["withheld_components"]["eod_option_oi"])
+        self.assertEqual(result["score"], 5.0)
+        self.assertEqual(result["included_components"], ["eod_option_oi", "client_ce_pe"])
+        self.assertNotIn("atm_ce_pe", result["included_components"])
 
     def test_unvalidated_or_insufficient_components_are_withheld(self):
         components = {
             "eod_option_oi": valid_component(5),
-            "atm_ce_pe": {**valid_component(8), "validation_status": "DIAGNOSTIC_ONLY"},
             "client_ce_pe": valid_component(7, observations=14),
+            "client_futures": {**valid_component(8), "validation_status": "DIAGNOSTIC_ONLY"},
         }
         result = build_data_only_test_score(
             components,
-            {"eod_option_oi": 15, "atm_ce_pe": 10, "client_ce_pe": 15},
+            {"eod_option_oi": 1, "client_ce_pe": 1, "client_futures": 1},
             "2026-11-29",
         )
         self.assertEqual(result["score"], 5.0)
         self.assertEqual(result["included_components"], ["eod_option_oi"])
-        self.assertIn("atm_ce_pe", result["withheld_components"])
+        self.assertIn("client_futures", result["withheld_components"])
         self.assertIn("client_ce_pe", result["withheld_components"])
 
     def test_equal_base_weights_produce_equal_contribution(self):
@@ -85,7 +78,7 @@ class DataOnlyTestScoreTests(unittest.TestCase):
             {
                 "client_ce_pe": valid_component(6),
                 "client_futures": valid_component(-2),
-                "index_futures": valid_component(2),
+                "stock_basket": valid_component(2),
             },
             DATA_ONLY_WEIGHTS,
             "2026-11-29",
@@ -94,7 +87,7 @@ class DataOnlyTestScoreTests(unittest.TestCase):
         self.assertEqual(result["normalized_weights_pct"], {
             "client_ce_pe": 33.33,
             "client_futures": 33.33,
-            "index_futures": 33.33,
+            "stock_basket": 33.33,
         })
 
     def test_eligibility_requires_explicit_upstream_validation_flag(self):
@@ -109,22 +102,22 @@ class DataOnlyTestScoreTests(unittest.TestCase):
 
     def test_missing_components_renormalize_only_eligible_weights(self):
         result = build_data_only_test_score(
-            {"eod_option_oi": valid_component(4), "index_futures": valid_component(-2)},
-            {"eod_option_oi": 15, "index_futures": 15},
+            {"eod_option_oi": valid_component(4), "client_futures": valid_component(-2)},
+            {"eod_option_oi": 1, "client_futures": 1},
             "2026-11-29",
         )
         self.assertEqual(result["score"], 1.0)
         self.assertEqual(result["normalized_weights_pct"], {
-            "eod_option_oi": 50.0, "index_futures": 50.0
+            "eod_option_oi": 50.0, "client_futures": 50.0
         })
 
     def test_extremely_large_finite_weights_normalize_without_overflow(self):
         result = build_data_only_test_score(
             {
                 "eod_option_oi": valid_component(4),
-                "index_futures": valid_component(-2),
+                "client_futures": valid_component(-2),
             },
-            {"eod_option_oi": 1e308, "index_futures": 1e308},
+            {"eod_option_oi": 1e308, "client_futures": 1e308},
             "2026-11-29",
         )
         self.assertEqual(result["status"], "available")
@@ -295,14 +288,14 @@ class DataOnlyTestScoreTests(unittest.TestCase):
         self.assertIsNone(strict["score"])
         self.assertEqual(strict["status"], "not_yet_eligible")
 
-    def test_exploratory_score_keeps_option_archive_overlap_guard(self):
+    def test_exploratory_score_excludes_atm_ce_pe(self):
         rows = {
-            "eod_option_oi": {"score": 3, "source": "NSE", "source_date": "2026-11-20", "observations": 5},
+            "eod_option_oi": {"score": 3, "source": "NSE", "source_date": "2026-11-29", "observations": 5},
             "atm_ce_pe": {"score": 5, "source": "NSE", "source_date": "2026-11-29", "observations": 5},
         }
         result = build_exploratory_data_only_score(rows, DATA_ONLY_WEIGHTS, "2026-11-29")
-        self.assertEqual(result["included_components"], ["atm_ce_pe"])
-        self.assertIn("eod_option_oi", result["withheld_components"])
+        self.assertEqual(result["included_components"], ["eod_option_oi"])
+        self.assertNotIn("atm_ce_pe", result["included_components"])
 
 
     def test_all_currently_scored_research_components_share_exploratory_weight(self):
