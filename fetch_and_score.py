@@ -1083,19 +1083,10 @@ def build_asset_component_breakdowns(
         experimental_combined_components = {}
         experimental_combined_final = None
         if name in index_names:
-            atm_diagnostic = build_option_buildup_diagnostic(
-                index_oi_archive, name, as_of_date=news_source_date,
-                max_age_days=3, min_matched_contracts=20,
-                expected_source_date=expected_option_eod_date,
-            )
             raw_test_evidence = {
                 "eod_option_oi": (
                     provisional_components.get("eod_oi"),
                     "NSE EOD option OI holdout validation and independent ATM feature split pending",
-                ),
-                "atm_ce_pe": (
-                    atm_diagnostic,
-                    "ATM ±5/±10 is exploratory and shares the option-chain archive with EOD OI",
                 ),
                 "client_ce_pe": (
                     client_ce_pe_component,
@@ -1104,10 +1095,6 @@ def build_asset_component_breakdowns(
                 "client_futures": (
                     futures_diagnostic,
                     "CLIENT Futures 14-session prospective gate has not passed; raw direct score is diagnostic-only",
-                ),
-                "index_futures": (
-                    None,
-                    "Exact-symbol/exact-expiry Index Futures holdout validation is diagnostic-only",
                 ),
                 "stock_basket": (
                     basket,
@@ -1234,7 +1221,7 @@ def build_asset_component_breakdowns(
                 for key, row in experimental_combined_components.items()
             }
             experimental_combined_final["scope"] = (
-                "TEST ONLY · six market-data categories; NEWS, Google Trends, Search and sentiment excluded"
+                "TEST ONLY · four market-data categories; NEWS, Google Trends, Search and sentiment excluded"
             )
             experimental_combined_final["display_label"] = (
                 "DATA-ONLY TEST SCORE" if experimental_combined_final.get("status") == "available"
