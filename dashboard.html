@@ -622,11 +622,11 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
 
 <section class="panel" style="grid-column:1 / -1"><h2>खरा सोना</h2><div id="goldForecast"></div></section>
 
-<section class="panel crowd-panel"><h2>🧠 बाज़ार की सोच (भीड़ का मूड)</h2><div class="box" id="crowd"></div></section>
+<section class="panel crowd-panel"><h2 style="color:#C084FC">🧠 बाज़ार की सोच (भीड़ का मूड)</h2><div class="box" id="crowd"></div></section>
 
-<section class="panel crowd-panel"><h2>⚠️ CROWD TRAP DETECTOR — भीड़ बनाम कीमत</h2><div class="box" id="trap-detector"></div></section>
+<section class="panel crowd-panel"><h2 style="color:#FFB000">⚠️ CROWD TRAP DETECTOR — भीड़ बनाम कीमत</h2><div class="box" id="trap-detector"></div></section>
 
-<section class="panel trends-panel"><h2 style="color:#D6A84F">🔍 What People Are Searching (Google Trends)</h2><div class="box" id="trends"></div></section>
+<section class="panel trends-panel"><h2 style="color:#38BDF8">🔍 What People Are Searching (Google Trends)</h2><div class="box" id="trends"></div></section>
 
 <section class="panel" style="grid-column:1 / -1"><h2>⚠️ Extreme Sentiment Days — Contrarian Watch</h2><div class="box" id="contrarian"></div></section>
 
@@ -2246,7 +2246,7 @@ function renderTrapDetector(data) {
   if (!mood.extreme) {
     const biasText = mood.direction === "BULLISH" ? "बुलिश झुकाव है, लेकिन अभी बेहद एकतरफ़ा नहीं" :
       mood.direction === "BEARISH" ? "बियरिश झुकाव है, लेकिन अभी बेहद एकतरफ़ा नहीं" : "बुलिश और बियरिश खोजें बराबर हैं";
-    box.innerHTML = '<div style="font-size:19px;font-weight:900;color:#E08A45">' + biasText +
+    box.innerHTML = '<div style="font-size:19px;font-weight:900;color:' + (mood.direction === "BULLISH" ? "#00C78A" : mood.direction === "BEARISH" ? "#FF525F" : "#FFB000") + '" >' + biasText +
       '</div><div class="sub">कुल खोज-वज़न: BULLISH ' + mood.bull.toFixed(1) + '% · BEARISH ' +
       mood.bear.toFixed(1) + '% · NEUTRAL ' + mood.neutral.toFixed(1) + '%.</div><div class="sub">70% extreme सीमा अभी पार नहीं हुई।</div>';
     return;
