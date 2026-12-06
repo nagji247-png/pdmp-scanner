@@ -3,9 +3,9 @@
   "status": "COMPLETE",
   "source": "Termux pytrends",
   "timeframe": "now 1-d",
-  "captured_at_utc": "2026-12-06T16:00:02.949953+00:00",
+  "captured_at_utc": "2026-12-06T17:27:52.028256+00:00",
   "valid_until_utc": "2026-12-07T02:00:00Z",
-  "generated_at_utc": "2026-12-06T16:00:33.217565Z",
+  "generated_at_utc": "2026-12-06T17:28:18.334961Z",
   "requests_completed": 11,
   "validation": {
     "passed": true,
@@ -13,7 +13,7 @@
     "keyword_count": 40,
     "term_lists_match": true,
     "time_alignment_ok": true,
-    "time_diff_hours": 0.0,
+    "time_diff_hours": 0.133,
     "both_directional_groups_nonzero": true,
     "unclassified_terms": [
       "nifty sell on rise",
@@ -23,147 +23,162 @@
   "trends": {
     "ok": true,
     "stale": false,
-    "today_bull_pct": 33.9,
+    "today_bull_pct": 51.2,
     "today_basis": "now_1d_anchor_relative",
-    "bull_score_pct": 6.0,
-    "bear_score_pct": 11.7,
-    "neutral_score_pct": 82.2,
-    "bull_sum_pct": 1.07,
-    "bear_sum_pct": 2.08,
-    "neutral_sum_pct": 14.62,
-    "informational_sum_pct": 25.04,
-    "as_of": "2026-12-06T16:00:02.949953+00:00",
+    "bull_score_pct": 10.5,
+    "bear_score_pct": 10.0,
+    "neutral_score_pct": 79.6,
+    "bull_sum_pct": 2.03,
+    "bear_sum_pct": 1.93,
+    "neutral_sum_pct": 15.4,
+    "informational_sum_pct": 26.84,
+    "as_of": "2026-12-06T17:27:52.028256+00:00",
     "source_label": "Termux · Google Trends · 24 घंटे",
     "source_timeframe": "now 1-d",
-    "crowd_label": "BEARISH",
+    "crowd_label": "BULLISH",
     "crowd_terms": [
       {
         "term": "share market",
         "dir": "informational",
-        "now": 24.85
+        "now": 25.5
       },
       {
         "term": "sensex today",
         "dir": "neutral",
-        "now": 8.78
+        "now": 9.06
       },
       {
         "term": "nifty today",
         "dir": "neutral",
-        "now": 5.05
-      },
-      {
-        "term": "सेंसेक्स में करेक्शन",
-        "dir": "bear",
-        "now": 0.9
+        "now": 5.42
       },
       {
         "term": "option chain",
         "dir": "neutral",
-        "now": 0.62
+        "now": 0.75
       },
       {
-        "term": "बाजार में तेजी",
-        "dir": "bull",
-        "now": 0.56
-      },
-      {
-        "term": "nifty correction",
-        "dir": "bear",
-        "now": 0.4
-      },
-      {
-        "term": "सेंसेक्स में भारी गिरावट",
-        "dir": "bear",
-        "now": 0.32
-      },
-      {
-        "term": "nifty breakout",
-        "dir": "bull",
-        "now": 0.31
-      },
-      {
-        "term": "market sell-off",
-        "dir": "bear",
-        "now": 0.19
-      },
-      {
-        "term": "stock market gains",
+        "term": "शेयर खरीदने चाहिए",
         "dir": "informational",
-        "now": 0.14
-      },
-      {
-        "term": "निफ्टी आज",
-        "dir": "neutral",
-        "now": 0.12
-      },
-      {
-        "term": "sensex crash",
-        "dir": "bear",
-        "now": 0.1
-      },
-      {
-        "term": "nifty sell on rise",
-        "dir": null,
-        "now": 0.09
-      },
-      {
-        "term": "निफ्टी ऊपर जाएगा",
-        "dir": "bull",
-        "now": 0.08
-      },
-      {
-        "term": "market rally",
-        "dir": "bull",
-        "now": 0.06
-      },
-      {
-        "term": "सेंसेक्स में तेजी",
-        "dir": "bull",
-        "now": 0.06
-      },
-      {
-        "term": "market correction",
-        "dir": "bear",
-        "now": 0.06
-      },
-      {
-        "term": "बाजार में चढ़ाव",
-        "dir": "informational",
-        "now": 0.05
-      },
-      {
-        "term": "market crash",
-        "dir": "bear",
-        "now": 0.05
+        "now": 0.63
       },
       {
         "term": "बाजार में गिरावट",
         "dir": "bear",
-        "now": 0.05
+        "now": 0.6
       },
       {
-        "term": "शेयर बाजार आज",
-        "dir": "neutral",
-        "now": 0.05
-      },
-      {
-        "term": "market recovery",
+        "term": "nifty rally",
         "dir": "bull",
-        "now": 0.0
+        "now": 0.56
       },
       {
-        "term": "शेयर बाजार में तेजी",
+        "term": "निफ्टी में गिरावट",
+        "dir": "bear",
+        "now": 0.45
+      },
+      {
+        "term": "nifty breakout",
         "dir": "bull",
-        "now": 0.0
+        "now": 0.38
+      },
+      {
+        "term": "सेंसेक्स में भारी गिरावट",
+        "dir": "bear",
+        "now": 0.37
+      },
+      {
+        "term": "stock market gains",
+        "dir": "informational",
+        "now": 0.36
+      },
+      {
+        "term": "बाजार में चढ़ाव",
+        "dir": "informational",
+        "now": 0.24
       },
       {
         "term": "निफ्टी में तेजी",
         "dir": "bull",
-        "now": 0.0
+        "now": 0.24
       },
       {
-        "term": "nifty rally",
+        "term": "market recovery",
+        "dir": "bull",
+        "now": 0.21
+      },
+      {
+        "term": "stocks to buy",
+        "dir": "bull",
+        "now": 0.18
+      },
+      {
+        "term": "सेंसेक्स आज",
+        "dir": "neutral",
+        "now": 0.17
+      },
+      {
+        "term": "bank nifty breakout",
+        "dir": "bull",
+        "now": 0.16
+      },
+      {
+        "term": "sensex crash",
+        "dir": "bear",
+        "now": 0.12
+      },
+      {
+        "term": "शेयर बाजार",
+        "dir": "informational",
+        "now": 0.11
+      },
+      {
+        "term": "बाजार में तेजी",
+        "dir": "bull",
+        "now": 0.11
+      },
+      {
+        "term": "बाजार में बिकवाली",
+        "dir": "bear",
+        "now": 0.11
+      },
+      {
+        "term": "बैंक निफ्टी में तेजी",
+        "dir": "bull",
+        "now": 0.08
+      },
+      {
+        "term": "market fall",
+        "dir": "bear",
+        "now": 0.08
+      },
+      {
+        "term": "market crash",
+        "dir": "bear",
+        "now": 0.07
+      },
+      {
+        "term": "market sell-off",
+        "dir": "bear",
+        "now": 0.07
+      },
+      {
+        "term": "शेयर बाजार में गिरावट",
+        "dir": "bear",
+        "now": 0.07
+      },
+      {
+        "term": "सेंसेक्स में तेजी",
+        "dir": "bull",
+        "now": 0.05
+      },
+      {
+        "term": "market rally",
+        "dir": "bull",
+        "now": 0.05
+      },
+      {
+        "term": "शेयर बाजार में तेजी",
         "dir": "bull",
         "now": 0.0
       },
@@ -173,42 +188,17 @@
         "now": 0.0
       },
       {
-        "term": "bank nifty breakout",
+        "term": "निफ्टी ऊपर जाएगा",
         "dir": "bull",
         "now": 0.0
       },
       {
-        "term": "stocks to buy",
-        "dir": "bull",
-        "now": 0.0
-      },
-      {
-        "term": "बैंक निफ्टी में तेजी",
-        "dir": "bull",
-        "now": 0.0
-      },
-      {
-        "term": "शेयर खरीदने चाहिए",
-        "dir": "informational",
-        "now": 0.0
-      },
-      {
-        "term": "market fall",
+        "term": "market correction",
         "dir": "bear",
         "now": 0.0
       },
       {
-        "term": "शेयर बाजार में गिरावट",
-        "dir": "bear",
-        "now": 0.0
-      },
-      {
-        "term": "निफ्टी में गिरावट",
-        "dir": "bear",
-        "now": 0.0
-      },
-      {
-        "term": "बाजार में बिकवाली",
+        "term": "nifty correction",
         "dir": "bear",
         "now": 0.0
       },
@@ -218,7 +208,17 @@
         "now": 0.0
       },
       {
+        "term": "nifty sell on rise",
+        "dir": null,
+        "now": 0.0
+      },
+      {
         "term": "निफ्टी में करेक्शन",
+        "dir": "bear",
+        "now": 0.0
+      },
+      {
+        "term": "सेंसेक्स में करेक्शन",
         "dir": "bear",
         "now": 0.0
       },
@@ -228,13 +228,13 @@
         "now": 0.0
       },
       {
-        "term": "सेंसेक्स आज",
+        "term": "निफ्टी आज",
         "dir": "neutral",
         "now": 0.0
       },
       {
-        "term": "शेयर बाजार",
-        "dir": "informational",
+        "term": "शेयर बाजार आज",
+        "dir": "neutral",
         "now": 0.0
       }
     ]
