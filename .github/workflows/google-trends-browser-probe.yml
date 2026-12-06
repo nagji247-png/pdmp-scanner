@@ -1,12 +1,8 @@
 name: Google Trends Browser CSV Probe
 
 on:
-  # रोज़ 20:00 IST पर Google Trends वेबसाइट से CSV export की जाँच।
-  # मुख्य PDMP Trends स्लॉट (19:00 IST) से अलग समय रखें ताकि दोनों
-  # GitHub runners एक साथ Google Trends पर अनुरोध न भेजें।
-  # Manual Run भी उपलब्ध रहे।
-  schedule:
-    - cron: "30 14 * * *"
+  # Automatic schedule intentionally disabled to avoid an extra Google Trends session.
+  # Manual Run remains available.
   workflow_dispatch:
 
 permissions:
