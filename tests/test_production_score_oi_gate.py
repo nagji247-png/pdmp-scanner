@@ -48,11 +48,32 @@ class ProductionScoreOIGateTests(unittest.TestCase):
         self.assertEqual(mode, "news_only")
         self.assertEqual(weights, {"news": 100.0})
 
+    def test_published_news_trends_score_uses_15_to_20_weights(self):
+        score, mode, weights = validated_news_crowd_score(
+            6.0, 2.0, True, news_weight=15.0, crowd_weight=20.0
+        )
+        self.assertEqual(score, 3.7)
+        self.assertEqual(mode, "news_crowd")
+        self.assertEqual(weights, {"news": 42.86, "crowd": 57.14})
+
+    def test_published_score_uses_news_only_when_trends_is_missing_or_invalid(self):
+        for trends_valid in (False, None):
+            with self.subTest(trends_valid=trends_valid):
+                score, mode, weights = validated_news_crowd_score(
+                    6.0, 2.0, bool(trends_valid),
+                    news_weight=15.0, crowd_weight=20.0,
+                )
+                self.assertEqual(score, 6.0)
+                self.assertEqual(mode, "news_only")
+                self.assertEqual(weights, {"news": 100.0})
+
     def test_score_is_clamped_to_the_documented_range(self):
-        score, mode, weights = validated_news_crowd_score(12.0, 12.0, True)
+        score, mode, weights = validated_news_crowd_score(
+            12.0, 12.0, True, news_weight=15.0, crowd_weight=20.0
+        )
         self.assertEqual(score, 10.0)
         self.assertEqual(mode, "news_crowd")
-        self.assertEqual(weights, {"news": 50.0, "crowd": 50.0})
+        self.assertEqual(weights, {"news": 42.86, "crowd": 57.14})
 
 
 if __name__ == "__main__":

@@ -919,6 +919,10 @@ def build_asset_component_breakdowns(
         # The new visible Component Score is provisional and independent from
         # both the published PDMP score and the stricter verified-only shadow.
         provisional_components = dict(components)
+        # Published News/Google Trends belong only to Main Score, never the
+        # four-component Provisional Research score.
+        provisional_components.pop("news", None)
+        provisional_components.pop("search", None)
         basket = stock_basket_diagnostics.get(name)
         if isinstance(basket, dict):
             basket_date = basket.get("source_date")
@@ -6037,8 +6041,11 @@ def retail_adjust(po):
     return adj, {"ce_pct": ce, "pe_pct": pe, "bias": bias, "date": po.get("date"), "adj": adj}
 
 
-def validated_news_crowd_score(news_component, crowd_component=None, crowd_valid=False):
-    """Score only validated News and crowd components; participant OI stays diagnostic."""
+def validated_news_crowd_score(
+    news_component, crowd_component=None, crowd_valid=False,
+    news_weight=50.0, crowd_weight=50.0,
+):
+    """Combine validated News/Trends using explicit weights; missing Trends renormalizes to News."""
     try:
         news = float(news_component)
     except (TypeError, ValueError):
@@ -6050,9 +6057,20 @@ def validated_news_crowd_score(news_component, crowd_component=None, crowd_valid
     except (TypeError, ValueError):
         crowd = None
     if crowd_valid and crowd is not None and math.isfinite(crowd):
-        combined = news * 0.50 + crowd * 0.50
+        try:
+            news_w, crowd_w = float(news_weight), float(crowd_weight)
+        except (TypeError, ValueError):
+            raise ValueError("News and Google Trends weights must be finite positive numbers")
+        if (not math.isfinite(news_w) or not math.isfinite(crowd_w)
+                or news_w <= 0 or crowd_w <= 0):
+            raise ValueError("News and Google Trends weights must be finite positive numbers")
+        weight_total = news_w + crowd_w
+        combined = (news * news_w + crowd * crowd_w) / weight_total
         mode = "news_crowd"
-        normalized_weights = {"news": 50.0, "crowd": 50.0}
+        normalized_weights = {
+            "news": round(news_w / weight_total * 100.0, 2),
+            "crowd": round(crowd_w / weight_total * 100.0, 2),
+        }
     else:
         combined = news
         mode = "news_only"
@@ -6889,6 +6907,13 @@ def main():
     )
     # अगर इस रन में नई reading नहीं मिली, तो आज के slots में सबसे नई
     # सफल reading को 6 घंटे तक दिखाएँ; पुरानी/दूसरे दिन की reading नहीं।
+    # A failed scheduled refresh (including 429/cooldown) must not let an older slot reading
+    # enter the published Main Score. The Crowd Mood panel keeps its existing cached-display behavior.
+    main_score_trends_refresh_failed = bool(
+        trends.get("rate_limit_cooldown_until")
+        or (trends_scan and not trends.get("ok"))
+        or (not trends.get("ok") and is_google_trends_rate_limited(trends.get("error")))
+    )
     if not trends.get("ok"):
         _rate_limit_cooldown_until = trends.get("rate_limit_cooldown_until")
         _valid_slots = []
@@ -7022,17 +7047,30 @@ def main():
         result["participant_oi"].get("changes"),
     )
 
-    # अंतिम इंडेक्स स्कोर: केवल सत्यापित News और Google Trends; दोनों उपलब्ध हों तो 50/50.
+    # अंतिम इंडेक्स स्कोर: केवल सत्यापित News (15) और Google Trends 24h (20).
+    # Trends missing/invalid/429 होने पर केवल News का 100% भार रहेगा.
     # NSE participant OI और CLIENT adjustment अलग diagnostic हैं, final score में शामिल नहीं।
     fresh_trends = bool(trends.get("ok") and not trends.get("stale"))
     crowd_bull = trends.get("crowd_bull_pct") if fresh_trends else None
     crowd_total_bull = trends.get("bull_score_pct") if fresh_trends else None
     crowd_bear = trends.get("bear_score_pct") if fresh_trends else None
     crowd_neutral = trends.get("neutral_score_pct") if fresh_trends else None
+    trends_groups = trends.get("search_groups")
+    trends_groups_valid = (
+        trends_groups is None
+        or (
+            isinstance(trends_groups, dict)
+            and trends_groups.get("groups") == 11
+            and trends_groups.get("keywords") == 40
+            and trends_groups.get("requests_completed") == 11
+        )
+    )
+    trends_observation_time = trends.get("source_data_time") or trends.get("as_of")
     crowd_valid = (
-        trends.get("today_basis") in {
-            "now_1d_anchor_relative",
-        }
+        trends.get("today_basis") == "now_1d_anchor_relative"
+        and trends.get("source_timeframe") == "now 1-d"
+        and trends_groups_valid
+        and is_fresh_timestamp(trends_observation_time, now_utc, max_age_minutes=45)
         and all(
             isinstance(v, (int, float)) and math.isfinite(float(v)) and 0 <= v <= 100
             for v in (crowd_total_bull, crowd_bear, crowd_neutral)
@@ -7044,7 +7082,9 @@ def main():
         if crowd_valid else None
     )
     retail_valid = isinstance(rinfo, dict) and isinstance(adj, (int, float))
-    crowd_score_valid = bool(crowd_valid and crowd_component is not None)
+    crowd_score_valid = bool(
+        crowd_valid and crowd_component is not None and not main_score_trends_refresh_failed
+    )
     # Shadow calculation only; unvalidated CLIENT OI is retained as a separate diagnostic.
     # Neutral-only/weak directional Trends may be descriptive but cannot enter a numeric crowd score.
     experimental_news = experimental_news_scores(result["instruments"], now_utc=now_utc)
@@ -7073,15 +7113,16 @@ def main():
             continue
         news_component = max(-10.0, min(10.0, float(_d.get("headline_score", _d.get("score", 0))) * 2))
         _score, _mode, _normalized_weights = validated_news_crowd_score(
-            news_component, crowd_component, crowd_score_valid
+            news_component, crowd_component, crowd_score_valid,
+            news_weight=15.0, crowd_weight=20.0,
         )
         _d["score"] = _score
         _d["score_mode"] = _mode
     result["index_score_method"] = {
         "mode": "news_crowd" if crowd_score_valid else "news_only",
-        "weights": {"news": 50, "crowd": 50},
+        "weights": {"news": 15, "crowd": 20},
         "normalized_weights_pct": (
-            {"news": 50.0, "crowd": 50.0}
+            {"news": 42.86, "crowd": 57.14}
             if crowd_score_valid else {"news": 100.0}
         ),
         "crowd_included": bool(crowd_score_valid),
