@@ -4683,7 +4683,7 @@ def _google_trends_response_note(probe):
     return " | HTTP response metadata: " + ", ".join(fields) if fields else ""
 
 
-def _trends_request(py, terms, timeframe="now 7-d"):
+def _trends_request(py, terms, timeframe="now 1-d"):
     """एक Google Trends अनुरोध: ANCHOR + ज़्यादा से ज़्यादा 4 शब्द।"""
     try:
         py.build_payload([ANCHOR] + terms, timeframe=timeframe, geo="IN")
@@ -4881,7 +4881,7 @@ def tq_aggregate(queries):
     }
 
 
-def _trends_once(timeframe="now 7-d", recent_points=24):
+def _trends_once(timeframe="now 1-d", recent_points=24):
     """Google Trends: anchor के साथ संतुलित bull/bear शब्दों की सापेक्ष रुचि।
     7-दिन डेटा अपर्याप्त हो तो caller 3-महीने के दैनिक डेटा पर fallback करता है।"""
 
@@ -4997,7 +4997,7 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
         "today_label": "पिछले 24 घंटे में तेजी बनाम मंदी खोज-रुचि" if timeframe == "now 1-d" else "डेटा उपलब्ध नहीं",
         "today_basis": "now_1d_anchor_relative" if timeframe == "now 1-d" else timeframe + "_anchor_relative",
         "source_timeframe": timeframe,
-        "average_label": "7-दिन औसत" if timeframe == "now 7-d" else "24-घंटे औसत",
+        "average_label": "24-घंटे औसत",
         "today_date_ist": today_date_ist.isoformat(),
         "yesterday_date_ist": yesterday_date_ist.isoformat(),
         "source_data_time": source_data_time if timestamp_basis == "source_observation" else None,
@@ -5008,7 +5008,7 @@ def _trends_once(timeframe="now 7-d", recent_points=24):
     }
 
 
-def _trends_related_queries(timeframe="now 7-d"):
+def _trends_related_queries(timeframe="now 1-d"):
     """Google Trends की असली related searches से भीड़ का मूड निकालें।
     हर seed की अपनी 0-100 scale होती है, इसलिए पहले हर seed के भीतर प्रतिशत
     निकालकर फिर seed percentages का औसत लिया जाता है; अलग scales को सीधे नहीं जोड़ते।
@@ -5691,49 +5691,8 @@ def fetch_asset_trends_shadow(include_directional_diagnostics=False, include_cru
                     + " | ".join(compact_rising)
                 )
 
-        # A single bounded 7-day batch rescues sparse 1-day related-query
-        # snapshots. Never retry after a provider rate-limit response.
-        fallback_assets = [
-            asset for asset, snapshot in output.items()
-            if not rate_limited
-            and not snapshot.get("valid")
-            and not is_google_trends_rate_limited(snapshot.get("reason"))
-        ]
-        if fallback_assets:
-            try:
-                time.sleep(2)
-                py.build_payload(list(seeds.values()), timeframe="now 7-d", geo="IN")
-                related_7d = py.related_queries()
-                source_time_7d, timestamp_basis_7d = _trends_snapshot_timestamp(
-                    None, "Google Trends asset 7-day retrieval timestamp"
-                )
-                for asset in fallback_assets:
-                    seed = seeds[asset]
-                    try:
-                        fallback = _summarize_asset_related_query_snapshot(
-                            related_7d, asset, seed, source_time_7d, source,
-                            timestamp_basis_7d, timeframe="now 7-d"
-                        )
-                    except Exception as fallback_error:
-                        fallback = {"valid": False, "reason": str(fallback_error)[:220]}
-                    if fallback.get("valid"):
-                        fallback["fallback_used"] = True
-                        fallback["fallback_reason"] = output[asset].get("reason", "1-day related queries insufficient")
-                        output[asset] = fallback
-                    print(
-                        "ASSET_TRENDS_FALLBACK_RESULT: "
-                        f"asset={asset} valid={bool(fallback.get('valid'))} "
-                        f"timeframe=now_7d raw={fallback.get('raw_queries', 0)} "
-                        f"classified={fallback.get('classified_queries', 0)} "
-                        f"reason={str(fallback.get('reason', ''))[:180]}"
-                    )
-            except Exception as fallback_batch_error:
-                reason = str(fallback_batch_error)[:220]
-                rate_limited = is_google_trends_rate_limited(reason)
-                print(
-                    "ASSET_TRENDS_7D_BATCH_FAILED: "
-                    f"type={type(fallback_batch_error).__name__} reason={reason}"
-                )
+        # 7-day fallback deliberately removed; asset diagnostics remain 24-hour only.
+        fallback_assets = []
 
         if include_crude and not rate_limited:
             crude_seed = "crude oil"
@@ -5862,77 +5821,93 @@ def google_trends_cooldown_active(trends, now_utc):
     return now_utc.astimezone(dt.timezone.utc) < until.astimezone(dt.timezone.utc)
 
 
-def fetch_trends():
-    """Restore the historically successful hourly-first Google Trends route order.
+def _termux_24h_google_trends():
+    """Termux-compatible 11 payload / 40 keyword Google Trends scan; now 1-d only."""
+    anchor = "nifty"
+    base = ["nifty", "sensex"]
+    bull = ["market rally","market recovery","nifty breakout","stock market gains","बाजार में तेजी","शेयर बाजार में तेजी","निफ्टी में तेजी","बाजार में चढ़ाव","nifty rally","sensex rally","bank nifty breakout","stocks to buy","सेंसेक्स में तेजी","बैंक निफ्टी में तेजी","निफ्टी ऊपर जाएगा","शेयर खरीदने चाहिए"]
+    bear = ["market fall","market crash","market correction","market sell-off","बाजार में गिरावट","शेयर बाजार में गिरावट","निफ्टी में गिरावट","बाजार में बिकवाली","nifty correction","sensex correction","nifty sell on rise","sensex crash","निफ्टी में करेक्शन","सेंसेक्स में करेक्शन","तेजी पर बिकवाली","सेंसेक्स में भारी गिरावट"]
+    neutral = ["nifty today","sensex today","share market","option chain","निफ्टी आज","सेंसेक्स आज","शेयर बाजार","शेयर बाजार आज"]
+    bw=set("""target rally rise up high record buy bull bullish jump surge gain breakout recovery recover bounce uptrend teji tez badhega badhegi upar chadhega chadhav टारगेट रैली तेज़ी तेजी उछाल ऊपर बुलिश खरीद बढ़ेगा बढ़ेगी रिकवरी ब्रेकआउट""".split())
+    rw=set("""fall crash down drop low sell bear bearish slump decline sell-off selloff correction correct downtrend weakness girawat girega giregi neeche mandi tutega गिरावट गिरेगा गिरेगी नीचे मंदी बेयरिश बिकवाली टूटेगा करेक्शन""".split())
+    nw=set("""sideways sideway flat stable stability rangebound range-bound consolidation consolidating unchanged steady today live price option chain prediction current आज लाइव भाव कीमत ऑप्शन चेन भविष्यवाणी वर्तमान सपाट स्थिर""".split())
+    iw=set("""news chart index market stock share sensex nifty bank expiry what meaning history hours volume oi fii dii समाचार चार्ट शेयर बाजार बाज़ार निफ्टी सेंसेक्स बैंक ऑप्शन चेन भविष्यवाणी""".split())
+    def classify(term):
+        t=set(re.findall(r"[\w\u0900-\u097F-]+",str(term).lower()))
+        b1=bool(t & bw); r1=bool(t & rw)
+        if b1 and not r1: return "bull"
+        if r1 and not b1: return "bear"
+        if not b1 and not r1 and t & nw: return "neutral"
+        if not b1 and not r1 and t & iw: return "informational"
+        return None
+    groups=[("base",base)] + [(f"bull_{i//4+1}",bull[i:i+4]) for i in range(0,16,4)] + [(f"bear_{i//4+1}",bear[i:i+4]) for i in range(0,16,4)] + [(f"neutral_{i//4+1}",neutral[i:i+4]) for i in range(0,8,4)]
+    if len(groups)!=11: raise ValueError("Termux formula group count mismatch")
+    py=_trinetra_trendreq(hl="en-IN",tz=-330,timeout=(10,25),retries=0,backoff_factor=0)
+    probe=py._trinetra_response_probe
+    sums={"bull":0.0,"bear":0.0,"neutral":0.0,"informational":0.0}
+    items=[]; times=[]
+    for n,(name,terms) in enumerate(groups):
+        payload=terms if name=="base" else [anchor]+terms
+        try:
+            py.build_payload(payload,timeframe="now 1-d",geo="IN")
+            df=py.interest_over_time()
+        except Exception as exc:
+            msg=f"{name}: {type(exc).__name__}: {exc}{_google_trends_response_note(probe)}"
+            raise RuntimeError(("Google Trends 429/blocked; immediate stop; " if is_google_trends_rate_limited(msg) else "Google Trends request failed; no fallback; ")+msg) from exc
+        if df is None or df.empty or anchor not in df.columns or len(df)<2: raise ValueError(f"{name}: empty/incomplete Google Trends data")
+        df=df.fillna(0)
+        stamp=df.index[-1]; stamp=stamp.to_pydatetime() if hasattr(stamp,"to_pydatetime") else stamp
+        if stamp.tzinfo is None: stamp=stamp.replace(tzinfo=dt.timezone.utc)
+        times.append(stamp.astimezone(dt.timezone.utc))
+        av=float(df[anchor].iloc[:-1].mean())
+        if not math.isfinite(av) or av<=0: raise ValueError(f"{name}: NIFTY anchor average is zero/invalid")
+        if name!="base":
+            for term in terms:
+                if term not in df.columns: raise ValueError(f"{name}: keyword missing: {term}")
+                weight=max(0.0,float(df[term].iloc[:-1].mean())/av*100.0)
+                direction=classify(term)
+                if direction in sums: sums[direction]+=weight
+                items.append({"term":term,"dir":direction or "unclassified","now":round(weight,2),"avg":round(weight,2),"today_pct":None,"yesterday_pct":None})
+        if n<10: time.sleep(1)
+    drift=(max(times)-min(times)).total_seconds()/60
+    age=(dt.datetime.now(dt.timezone.utc)-max(times)).total_seconds()/60
+    if drift>45 or age < -10 or age>45: raise ValueError(f"Google Trends observations stale/misaligned: age={age:.1f}m drift={drift:.1f}m")
+    total=sums["bull"]+sums["bear"]+sums["neutral"]
+    if total<0.01 or sums["bull"]<0.01 or sums["bear"]<0.01: raise ValueError(f"Termux 24h data insufficient: bull={sums['bull']:.3f} bear={sums['bear']:.3f}")
+    bp, rp, npct=(round(sums[k]/total*100,1) for k in ("bull","bear","neutral"))
+    directional=sums["bull"]/(sums["bull"]+sums["bear"])*100
+    mood,label=three_way_crowd_mood(bp,rp,npct)
+    items.sort(key=lambda x:x["now"],reverse=True)
+    stamp=max(times).isoformat()
+    print(f"Google Trends validated route=termux_24h_11_groups requests=11/11 bull={bp:.1f}% bear={rp:.1f}% neutral={npct:.1f}%")
+    return {"ok":True,"unit":"24h NIFTY-anchor-relative points","fear_vs_avg":None,
+        "crowd_bull_pct":round(directional,1),"crowd_label":label,"bull_sum_pct":round(sums["bull"],2),
+        "bear_sum_pct":round(sums["bear"],2),"min_side_pct":0.01,"crowd_terms":items,"spikes":[],"hidden_spikes":0,
+        "bull_score_pct":bp,"bear_score_pct":rp,"neutral_score_pct":npct,"sentiment_label":mood,
+        "informational_weight":round(sums["informational"],2),"informational_queries":sum(x["dir"]=="informational" for x in items),
+        "informational_terms":[x["term"] for x in items if x["dir"]=="informational"],
+        "today_bull_pct":round(directional,1),"today_label":"पिछले 24 घंटे में तेजी बनाम मंदी खोज-रुचि",
+        "today_basis":"now_1d_anchor_relative","source_timeframe":"now 1-d","average_label":"24-घंटे औसत",
+        "source_data_time":stamp,"retrieved_at":None,"timestamp_basis":"source_observation",
+        "yesterday_label":"कल का डेटा उपलब्ध नहीं","queries_total":40,"fallback_used":False,
+        "fallback_source":None,"fallback_attempts_failed":[],"request_policy":"Termux formula: now 1-d only; 11 groups/40 keywords; stop on first error/429; no fallback",
+        "search_groups":{"source":"Termux-compatible Google Trends hourly interest","groups":11,"keywords":40,"requests_completed":11,"base_terms":base}}
 
-    Try now 1-d hourly phrases first, then the bounded historical alternatives.
-    A provider rate-limit/CAPTCHA/block response stops immediately: never retry
-    or fan out to another Google Trends endpoint in the same run.
-    """
+def fetch_trends():
+    """Termux 24-hour formula only. No 7-day or related-query fallback."""
     try:
         import pytrends  # noqa: F401
-    except Exception as e:
-        return {"ok": False, "stale": False, "error": f"pytrends नहीं मिला: {e}"}
-
-    routes = (
-        ("hourly_1d", lambda: _trends_once(timeframe="now 1-d", recent_points=24)),
-        ("hourly_7d", lambda: _trends_once(timeframe="now 7-d", recent_points=24)),
-        ("related_1d", lambda: _trends_related_queries(timeframe="now 1-d")),
-        ("related_7d", lambda: _trends_related_queries(timeframe="now 7-d")),
-    )
-    failures = []
-    for index, (route_name, request) in enumerate(routes):
-        try:
-            result = request()
-            result.setdefault("fear_vs_avg", None)
-            result.setdefault("per_term", [])
-            result["fallback_used"] = index > 0
-            result["fallback_source"] = (
-                "Google Trends " + route_name if index > 0 else None
-            )
-            result["fallback_attempts_failed"] = failures
-            result["request_policy"] = (
-                "historical hourly-first order: hourly_1d, hourly_7d, related_1d, related_7d; "
-                "source observation must be <=45 minutes old; stop immediately on 429/CAPTCHA/blocked"
-            )
-            if route_name.startswith("related_"):
-                result["search_groups"] = {
-                    "source": "Google Trends related_queries()",
-                    "seeds": ["nifty", "sensex", "share market", "stock market"],
-                    "classified_terms": result.get("queries_total", 0),
-                    "related_seed_count": result.get("related_seed_count", 0),
-                }
-            print(
-                f"Google Trends validated route={route_name}: "
-                f"bull={result['bull_score_pct']:.1f}%, "
-                f"bear={result['bear_score_pct']:.1f}%, "
-                f"neutral={result['neutral_score_pct']:.1f}%"
-            )
-            return result
-        except Exception as route_error:
-            message = str(route_error)
-            if is_google_trends_rate_limited(message):
-                print(
-                    f"Google Trends route={route_name} rate-limited/blocked; "
-                    f"stopping without fallback: {message}"
-                )
-                return {
-                    "ok": False, "stale": False,
-                    "error": f"Google Trends rate limit (429/blocked): {message}",
-                    "failed_route": route_name,
-                    "fallback_attempts_failed": failures,
-                    "request_policy": "stop immediately on 429/CAPTCHA/blocked; no same-run retry",
-                }
-            failures.append({"route": route_name, "error": message[:240]})
-            print(f"Google Trends route={route_name} unavailable; trying next historical route: {message}")
-
-    last_error = failures[-1]["error"] if failures else "कोई वैध Google Trends route नहीं चला"
-    return {
-        "ok": False, "stale": False,
-        "error": f"Google Trends का ताज़ा डेटा नहीं मिला: {last_error}",
-        "fallback_attempts_failed": failures,
-        "request_policy": "historical hourly-first order exhausted; no retries after provider rate-limit",
-    }
+    except Exception as exc:
+        return {"ok":False,"stale":False,"error":f"pytrends नहीं मिला: {exc}"}
+    try:
+        return _termux_24h_google_trends()
+    except Exception as exc:
+        message=str(exc); limited=is_google_trends_rate_limited(message)
+        print(f"Google Trends Termux 24h failed: rate_limited={limited} reason={message[:320]}")
+        return {"ok":False,"stale":False,
+            "error":(f"Google Trends rate limit (429/blocked): {message}" if limited else f"Google Trends का वैध 24h डेटा नहीं मिला: {message}"),
+            "failed_route":"termux_24h_11_groups","fallback_used":False,"fallback_attempts_failed":[],
+            "request_policy":"now 1-d only; stop on first error/429; no 7-d or related-query fallback"}
 
 def update_crowd(events, crowd_pct, today_str, nifty_ret):
     """भीड़ एकतरफ़ा हो तो उस दिन दर्ज करें। अगले सत्र की Nifty चाल से नतीजा भरें।
@@ -7051,7 +7026,7 @@ def main():
     crowd_neutral = trends.get("neutral_score_pct") if fresh_trends else None
     crowd_valid = (
         trends.get("today_basis") in {
-            "now_1d_anchor_relative", "now 7-d_anchor_relative",
+            "now_1d_anchor_relative",
             "now_1d_related_queries", "related_queries_1d", "related_queries_7d",
         }
         and all(
