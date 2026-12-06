@@ -233,6 +233,27 @@ def expire_pending_trends_slots(slot_state, now_utc, slot_labels, grace_minutes=
     return slot_state
 
 
+def mark_trends_slot_missed_if_unrecorded(slot_state, slot_id, label, now_utc):
+    """Mark a late slot missed only when no terminal result has already been recorded."""
+    if not isinstance(slot_state, dict):
+        return slot_state
+    records = slot_state.setdefault("slots", {})
+    if not isinstance(records, dict):
+        records = {}
+        slot_state["slots"] = records
+    current = records.get(slot_id)
+    status = current.get("status") if isinstance(current, dict) else None
+    if status not in (None, "pending"):
+        return slot_state
+    records[slot_id] = {
+        "time": label,
+        "status": "missed",
+        "checked_at": now_utc.isoformat(),
+        "error": "निर्धारित समय के 45 मिनट बाद रन शुरू हुआ; यह स्लॉट दैनिक औसत में शामिल नहीं होगा",
+    }
+    return slot_state
+
+
 def clean(obj):
     """NaN या infinity को 0 से बदलता है, ताकि JSON फ़ाइल सही बने।"""
     if isinstance(obj, float):
@@ -6959,11 +6980,9 @@ def main():
             )
         )
         if not _slot_in_grace:
-            slot_state["slots"][slot_id] = {
-                "time": slot_labels[slot_id], "status": "missed",
-                "checked_at": now_utc.isoformat(),
-                "error": "निर्धारित समय के 45 मिनट बाद रन शुरू हुआ; यह स्लॉट दैनिक औसत में शामिल नहीं होगा",
-            }
+            slot_state = mark_trends_slot_missed_if_unrecorded(
+                slot_state, slot_id, slot_labels[slot_id], now_utc
+            )
         elif _slot_has_valid_data:
             slot_state["slots"][slot_id] = {
                 "time": slot_labels[slot_id], "status": "success",
