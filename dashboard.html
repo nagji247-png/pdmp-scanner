@@ -2699,16 +2699,19 @@ function renderTrends(t) {
       <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${t.as_of ? "स्रोत समय: "+esc(istTime(t.as_of))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
     </details>`;
   const ct = failed ? [] : (t.crowd_terms || []);
+  // Termux snapshots provide the current 24-hour value as "now"; legacy feeds use "today_pct".
+  const currentTrendPct = p => p.today_pct != null ? p.today_pct : p.now;
   const topOf = (dir) => {
-    const xs = ct.filter(p => p.dir === dir && p.today_pct != null);
+    const xs = ct.filter(p => p.dir === dir && currentTrendPct(p) != null);
     if (!xs.length) return null;
-    return xs.reduce((a, b) => (b.today_pct > a.today_pct) ? b : a);
+    return xs.reduce((a, b) => (Number(currentTrendPct(b)) > Number(currentTrendPct(a))) ? b : a);
   };
   const rowFor = (p) => {
     if (!p) return "";
     const isBull = p.dir === "bull";
     const tag = isBull ? '<span class="tag t-cont">बुलिश</span>' : '<span class="tag t-rev">बियरिश</span>';
-    return `<div class="ev"><div>${esc(p.term)} ${tag}<div class="sub">आज ${pctText(p.today_pct)} · कल ${pctText(p.yesterday_pct)}</div></div><div class="${isBull ? "pos" : "neg"}">${pctText(p.today_pct)}</div></div>`;
+    const currentPct = currentTrendPct(p);
+    return `<div class="ev"><div>${esc(p.term)} ${tag}<div class="sub">आज ${pctText(currentPct)} · कल ${pctText(p.yesterday_pct)}</div></div><div class="${isBull ? "pos" : "neg"}">${pctText(currentPct)}</div></div>`;
   };
   const topRows = rowFor(topOf("bull")) + rowFor(topOf("bear"));
 
@@ -2734,7 +2737,8 @@ function renderTrends(t) {
       : isBear
         ? '<span class="tag t-rev">बियरिश</span>'
         : '<span class="tag">न्यूट्रल</span>';
-    return `<div class="ev"><div>${esc(p.term)} ${tag}<div class="sub">${esc(t.today_date_ist || "आज")} (IST) ${pctText(p.today_pct)} · ${esc(t.yesterday_date_ist || "कल")} ${pctText(p.yesterday_pct)} · पिछले 24 घंटे ${pctText(p.now)} · ${esc(averageLabel)} ${pctText(p.avg)} (Nifty खोज के सापेक्ष)</div></div></div>`;
+    const currentPct = currentTrendPct(p);
+    return `<div class="ev"><div>${esc(p.term)} ${tag}<div class="sub">${esc(t.today_date_ist || "आज")} (IST) ${pctText(currentPct)} · ${esc(t.yesterday_date_ist || "कल")} ${pctText(p.yesterday_pct)} · पिछले 24 घंटे ${pctText(p.now)} · ${esc(averageLabel)} ${pctText(p.avg)} (Nifty खोज के सापेक्ष)</div></div></div>`;
   }).join("");
 
   const spikes = (failed ? [] : (t.spikes || [])).slice(0, 3).map(s => {
@@ -4075,7 +4079,7 @@ async function load() {
     renderTrapDetector(crowdRenderData);
     renderFlow(data.fii_dii);
     renderInstruments(data.instruments, data.participant_oi, data.updated);
-    renderTrends(data.trends);
+    renderTrends(crowdRenderData.trends);
     renderContrarian(data.contrarian);
     renderVerifiedAccuracy(data.verified_prediction_accuracy);
     renderDivergence(data.divergence, data.instruments);
