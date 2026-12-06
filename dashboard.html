@@ -2236,7 +2236,6 @@ function renderTrapDetector(data) {
   const t = data.trends || {};
   const n = (((data.signals || {}).state || {}).NIFTY) || {};
   const dir = Number(n.price_dir);
-  const session = n.session_open_close || null;
   const freshMood = t.ok && !t.stale && t.today_bull_pct != null &&
     ["now_1d_anchor_relative", "now_1d_related_queries"].includes(t.today_basis);
   const mood = freshMood ? classifyThreeWayCrowdMood(t) : null;
@@ -2249,13 +2248,11 @@ function renderTrapDetector(data) {
       mood.direction === "BEARISH" ? "बियरिश झुकाव है, लेकिन अभी बेहद एकतरफ़ा नहीं" : "बुलिश और बियरिश खोजें बराबर हैं";
     box.innerHTML = '<div style="font-size:19px;font-weight:900;color:#aab4c4">' + biasText +
       '</div><div class="sub">कुल खोज-वज़न: BULLISH ' + mood.bull.toFixed(1) + '% · BEARISH ' +
-      mood.bear.toFixed(1) + '% · NEUTRAL ' + mood.neutral.toFixed(1) + '%.</div><div class="sub">' +
-      directionalText + '। 70% extreme सीमा अभी पार नहीं हुई।</div>' + priceEvidence;
+      mood.bear.toFixed(1) + '% · NEUTRAL ' + mood.neutral.toFixed(1) + '%.</div><div class="sub">70% extreme सीमा अभी पार नहीं हुई।</div>';
     return;
   }
   const crowdBull = mood.direction === "BULLISH";
   const has30m = dir === 1 || dir === -1 || dir === 0;
-  const sessionDir = session && session.status === "complete" ? Number(session.direction) : null;
   const opposite = has30m && (crowdBull !== (dir === 1));
   const title = !has30m ? "30-मिनट OHLC डेटा स्रोत से अभी नहीं आया" :
     opposite ? (crowdBull ? "BULL TRAP RISK — भीड़ तेजी में, 30-मिनट कीमत नीचे" :
