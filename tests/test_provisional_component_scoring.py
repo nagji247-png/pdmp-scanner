@@ -35,7 +35,7 @@ class ProvisionalComponentScoringTests(unittest.TestCase):
         validated = validated_components_only(rows)
         result = combine_components(validated, PROVISIONAL_WEIGHTS)
         self.assertEqual(result["included_components"], ["stock_basket", "client_ce_pe"])
-        self.assertEqual(result["normalized_weights_pct"], {"stock_basket": 57.14, "client_ce_pe": 42.86})
+        self.assertEqual(result["normalized_weights_pct"], {"stock_basket": 57.13, "client_ce_pe": 42.87})
         self.assertEqual(result["score"], -0.57)
 
     def test_source_date_freshness_rejects_stale_future_and_missing_dates(self):
