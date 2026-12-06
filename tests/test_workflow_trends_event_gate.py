@@ -31,6 +31,22 @@ class WorkflowTrendsEventGateTests(unittest.TestCase):
         self.assertIn("repository_dispatch:", workflow)
         self.assertIn("types: [scan-watchdog, trends-slot-recovery]", workflow)
 
+    def test_component_shadow_asset_search_obeys_trends_event_gate(self):
+        source = pathlib.Path("fetch_and_score.py").read_text(encoding="utf-8")
+        self.assertIn(
+            'trends_event_allowed = os.getenv("TRENDS_SCAN", "false").lower() == "true"',
+            source,
+        )
+        self.assertIn(
+            "trends_scan = trends_event_allowed and not component_shadow_scan",
+            source,
+        )
+        self.assertIn(
+            "if component_shadow_scan and trends_event_allowed:",
+            source,
+            "Component shadow asset Search must use event authorization, not trends_scan",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
