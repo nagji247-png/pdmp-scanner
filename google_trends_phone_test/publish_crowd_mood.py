@@ -145,13 +145,13 @@ def main():
     for direction, names in GROUPS.items():
         for name in names:
             frame = frames[name]
-            anchor_recent = float(frame[c["ANCHOR"]].tail(24).mean())
+            anchor_recent = float(frame[c["ANCHOR"]].iloc[:-1].mean())
             if not math.isfinite(anchor_recent) or anchor_recent <= 0:
                 raise ValueError(f"{name}: anchor recent average is zero/invalid")
             for term in source_groups[name].get("terms", []):
                 if term not in frame.columns:
                     raise ValueError(f"{name}: keyword column missing: {term}")
-                recent = float(frame[term].tail(24).mean())
+                recent = float(frame[term].iloc[:-1].mean())
                 weight = max(0.0, recent / anchor_recent * 100.0)
                 queries[str(term).lower()] = {
                     "term": str(term),
