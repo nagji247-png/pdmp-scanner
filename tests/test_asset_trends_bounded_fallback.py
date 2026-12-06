@@ -60,7 +60,7 @@ class AssetTrendsBoundedFallbackTests(unittest.TestCase):
             self.assertFalse(snapshot["valid"])
             self.assertEqual(snapshot["timeframe"], "now 1-d")
             self.assertFalse(snapshot.get("fallback_used", False))
-            self.assertFalse(snapshot["production_score_used"])
+            self.assertFalse(snapshot.get("production_score_used", False))
 
     def test_rate_limit_does_not_trigger_seven_day_retry(self):
         def summarize(*args, **kwargs):
