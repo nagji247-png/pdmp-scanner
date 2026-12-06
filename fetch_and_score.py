@@ -5775,11 +5775,19 @@ def is_google_trends_rate_limited(message):
     return any(token in lowered for token in blocked_signals)
 
 
+def is_google_trends_http_429(message):
+    """Return True only for an explicit Google Trends HTTP 429/rate-limit response."""
+    lowered = str(message or "").lower()
+    return any(token in lowered for token in (
+        "429", "too many requests", "rate limit", "ratelimit",
+    ))
+
+
 def should_persist_google_trends_cooldown(event_name, error):
-    """Persist next-slot cooldown only for scheduled/non-manual 429 failures."""
+    """Persist next-slot cooldown only for scheduled/non-manual HTTP 429 failures."""
     return (
         str(event_name or "").strip().lower() != "workflow_dispatch"
-        and is_google_trends_rate_limited(error)
+        and is_google_trends_http_429(error)
     )
 
 
