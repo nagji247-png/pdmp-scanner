@@ -1,6 +1,6 @@
 """Research-only data-only TEST score gate.
 
-Only six market-data component names are accepted. NEWS, Google Trends,
+Only four market-data component names are accepted. NEWS, Google Trends,
 Search, headlines and sentiment are never score inputs. No default weights
 are invented and no component is eligible without explicit validation.
 """
@@ -9,14 +9,12 @@ from math import isfinite
 
 DATA_ONLY_COMPONENTS = (
     "eod_option_oi",
-    "atm_ce_pe",
     "client_ce_pe",
     "client_futures",
-    "index_futures",
     "stock_basket",
 )
 
-# Equal base weights approved for the six market-data categories. The score
+# Equal base weights for the four approved market-data categories. The score
 # gate renormalizes only across components that independently pass validation.
 DATA_ONLY_WEIGHTS = {name: 1.0 for name in DATA_ONLY_COMPONENTS}
 
@@ -126,18 +124,6 @@ def build_data_only_test_score(
         if why:
             withheld[name] = why
 
-    # NSE EOD option OI and ATM CE/PE are currently derived from the same
-    # underlying option-chain archive. Until a non-overlapping feature split
-    # is explicitly validated, never count both as independent score inputs.
-    overlapping_pair = ("eod_option_oi", "atm_ce_pe")
-    if all(name in eligible for name in overlapping_pair):
-        for name in overlapping_pair:
-            eligible.pop(name)
-            withheld[name] = (
-                "withheld with the other option-OI component: both currently "
-                "derive from the same archive and independence is not validated"
-            )
-
     # Scale weights before summing so very large but finite caller-supplied
     # weights cannot overflow the denominator or corrupt normalization.
     max_weight = max((row["weight"] for row in eligible.values()), default=0.0)
@@ -211,11 +197,6 @@ def build_exploratory_data_only_score(components, weights, scan_date, max_age_da
                                   "source_date": source_date.isoformat(), "observations": observations,
                                   "validation_status": "NOT_VALIDATED"}
         if why: withheld[name] = why
-    pair = ("eod_option_oi", "atm_ce_pe")
-    if all(name in included for name in pair):
-        for name in pair:
-            included.pop(name)
-            withheld[name] = "overlap guard: shares option-chain archive with paired component"
     max_weight = max((row["weight"] for row in included.values()), default=0.0)
     scaled = {name: row["weight"] / max_weight for name, row in included.items()} if max_weight else {}
     total = sum(scaled.values())
