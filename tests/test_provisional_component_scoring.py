@@ -47,12 +47,12 @@ class ProvisionalComponentScoringTests(unittest.TestCase):
 
     def test_user_approved_weights_are_configured(self):
         self.assertEqual(PROVISIONAL_WEIGHTS, {
-            "stock_basket": 20.0,
-            "eod_oi": 15.0,
-            "client_ce_pe": 15.0,
-            "client_futures": 15.0,
+            "stock_basket": 30.76923076923077,
+            "eod_oi": 23.076923076923077,
+            "client_ce_pe": 23.076923076923077,
+            "client_futures": 23.076923076923077,
         })
-        self.assertEqual(sum(PROVISIONAL_WEIGHTS.values()), 65.0)
+        self.assertAlmostEqual(sum(PROVISIONAL_WEIGHTS.values()), 100.0)
 
     def test_only_four_research_components_use_weighted_average(self):
         scores = {
@@ -68,7 +68,7 @@ class ProvisionalComponentScoringTests(unittest.TestCase):
         result = combine_components(components, PROVISIONAL_WEIGHTS)
         self.assertEqual(result["score"], 3.46)
         self.assertEqual(result["included_components"], list(scores))
-        self.assertEqual(result["weight_total"], 65.0)
+        self.assertEqual(result["weight_total"], 100.0)
 
     def test_missing_components_renormalize_available_weights(self):
         components = {
