@@ -4029,8 +4029,12 @@ async function load() {
     updateTradeGuard(data);
 
     // Termux Retail Mood is isolated from data.json, score inputs, and the generic Trends panel.
-    // Accept it only when the publisher validated all production keywords/groups and the scan is <=45 minutes old.
-    let crowdRenderData = data;
+    // Crowd Mood is valid only until its next scheduled IST slot.
+    // Never fall back to data.json mood when the Termux snapshot is missing or expired.
+    let crowdRenderData = {
+      ...data,
+      trends: { ...(data.trends || {}), ok: false, stale: true }
+    };
     try {
       const phoneMoodResponse = await fetch("crowd_mood_phone.json?t=" + Date.now(), { cache: "no-store" });
       if (phoneMoodResponse.ok) {
@@ -4038,7 +4042,8 @@ async function load() {
         const pt = phoneMood.trends || {};
         const pv = phoneMood.validation || {};
         const capturedAt = Date.parse(phoneMood.captured_at_utc || "");
-        const ageMs = Date.now() - capturedAt;
+        const validUntil = Date.parse(phoneMood.valid_until_utc || "");
+        const now = Date.now();
         const moodScores = [pt.bull_score_pct, pt.bear_score_pct, pt.neutral_score_pct].map(Number);
         const scoreTotal = moodScores.reduce((sum, value) => sum + value, 0);
         const directional = moodScores[0] + moodScores[1];
@@ -4047,7 +4052,8 @@ async function load() {
           && pv.passed === true && pv.group_count === 11 && pv.keyword_count === 40
           && pv.term_lists_match === true && pv.time_alignment_ok === true
           && pv.both_directional_groups_nonzero === true
-          && Number.isFinite(capturedAt) && ageMs >= 0 && ageMs <= 45 * 60 * 1000
+          && Number.isFinite(capturedAt) && capturedAt <= now
+          && Number.isFinite(validUntil) && now < validUntil
           && pt.ok === true && pt.today_basis === "now_1d_anchor_relative"
           && moodScores.every(value => Number.isFinite(value) && value >= 0 && value <= 100)
           && Math.abs(scoreTotal - 100) <= 2
