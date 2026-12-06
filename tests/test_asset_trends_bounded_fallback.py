@@ -49,20 +49,18 @@ class AssetTrendsBoundedFallbackTests(unittest.TestCase):
         self.assertEqual(fake.interest_calls, 0, "asset related-query refresh must not spend an extra timestamp request")
         return result, fake.payloads
 
-    def test_sparse_one_day_uses_one_shared_seven_day_fallback(self):
+    def test_sparse_one_day_does_not_use_seven_day_fallback(self):
         def summarize(related, asset, seed, source_time, source, timestamp_basis="source_observation", timeframe="now 1-d"):
-            if timeframe == "now 1-d":
-                return {"valid": False, "reason": "insufficient classified queries", "timeframe": timeframe}
-            return {"valid": True, "timeframe": timeframe, "bull_pct": 60.0, "production_score_used": False}
+            return {"valid": False, "reason": "insufficient classified queries", "timeframe": timeframe}
 
         result, payloads = self._run_with_fake_trends(summarize)
-        self.assertEqual([item[1] for item in payloads], ["now 1-d", "now 7-d"])
+        self.assertEqual([item[1] for item in payloads], ["now 1-d"])
         self.assertEqual(set(result), {"NIFTY", "SENSEX", "BANKNIFTY", "GOLD", "SILVER"})
         for snapshot in result.values():
-            self.assertTrue(snapshot["valid"])
-            self.assertEqual(snapshot["timeframe"], "now 7-d")
-            self.assertTrue(snapshot["fallback_used"])
-            self.assertFalse(snapshot["production_score_used"])
+            self.assertFalse(snapshot["valid"])
+            self.assertEqual(snapshot["timeframe"], "now 1-d")
+            self.assertFalse(snapshot.get("fallback_used", False))
+            self.assertFalse(snapshot.get("production_score_used", False))
 
     def test_rate_limit_does_not_trigger_seven_day_retry(self):
         def summarize(*args, **kwargs):
@@ -136,21 +134,21 @@ class AssetTrendsBoundedFallbackTests(unittest.TestCase):
         )
         self.assertIn("CRUDEOIL", result)
 
-    def test_only_invalid_assets_are_reclassified_on_fallback(self):
-        fallback_assets = []
+    def test_sparse_assets_remain_invalid_without_seven_day_reclassification(self):
+        summarize_calls = []
 
         def summarize(related, asset, seed, source_time, source, timestamp_basis="source_observation", timeframe="now 1-d"):
+            summarize_calls.append((asset, timeframe))
             if timeframe == "now 1-d" and asset != "NIFTY":
                 return {"valid": True, "timeframe": timeframe, "production_score_used": False}
-            if timeframe == "now 1-d":
-                return {"valid": False, "reason": "sparse", "timeframe": timeframe}
-            fallback_assets.append(asset)
-            return {"valid": True, "timeframe": timeframe, "production_score_used": False}
+            return {"valid": False, "reason": "sparse", "timeframe": timeframe}
 
         result, payloads = self._run_with_fake_trends(summarize)
-        self.assertEqual([item[1] for item in payloads], ["now 1-d", "now 7-d"])
-        self.assertEqual(fallback_assets, ["NIFTY"])
-        self.assertEqual(result["NIFTY"]["timeframe"], "now 7-d")
+        self.assertEqual([item[1] for item in payloads], ["now 1-d"])
+        self.assertEqual(summarize_calls, [(asset, "now 1-d") for asset in ("NIFTY", "SENSEX", "BANKNIFTY", "GOLD", "SILVER")])
+        self.assertFalse(result["NIFTY"]["valid"])
+        self.assertEqual(result["NIFTY"]["timeframe"], "now 1-d")
+        self.assertTrue(result["SENSEX"]["valid"])
         self.assertEqual(result["SENSEX"]["timeframe"], "now 1-d")
 
 
