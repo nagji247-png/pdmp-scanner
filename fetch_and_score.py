@@ -7167,7 +7167,8 @@ def main():
     # If primary Crowd Trends failed, do not add more Google requests in that run.
     _previous_asset_instruments = previous.get("instruments") or {}
     _fresh_asset_search = None
-    if component_shadow_scan:
+    # Even shadow-only asset Search must obey the same Manual/four-slot Trends gate.
+    if component_shadow_scan and trends_scan:
         _fresh_asset_search = fetch_asset_trends_shadow()
     elif trends_scan and slot_id in {"0915", "1100", "1300", "1900"}:
         if trends.get("ok"):
