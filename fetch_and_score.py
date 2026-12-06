@@ -6843,10 +6843,11 @@ def main():
         for k in ("bull_score_pct", "bear_score_pct", "neutral_score_pct")
     )
     component_shadow_scan = os.getenv("COMPONENT_SHADOW_SCAN", "false").lower() == "true"
-    trends_scan = (
-        os.getenv("TRENDS_SCAN", "false").lower() == "true"
-        and not component_shadow_scan
-    )
+    # Keep event authorization separate: component-shadow mode intentionally
+    # disables the primary Crowd Mood scan, but its asset Search still needs
+    # the same Manual/four-scheduled-slot authorization.
+    trends_event_allowed = os.getenv("TRENDS_SCAN", "false").lower() == "true"
+    trends_scan = trends_event_allowed and not component_shadow_scan
 
     if trends_scan:
         # A deliberate Manual Scan may make one fresh primary Trends request even
@@ -7168,7 +7169,7 @@ def main():
     _previous_asset_instruments = previous.get("instruments") or {}
     _fresh_asset_search = None
     # Even shadow-only asset Search must obey the same Manual/four-slot Trends gate.
-    if component_shadow_scan and trends_scan:
+    if component_shadow_scan and trends_event_allowed:
         _fresh_asset_search = fetch_asset_trends_shadow()
     elif trends_scan and slot_id in {"0915", "1100", "1300", "1900"}:
         if trends.get("ok"):
