@@ -2638,9 +2638,11 @@ function renderTrends(t) {
   const failed = !t.ok || !!t.stale;
   const stale = t.stale
     ? `<div class="warn">यह reading तय सीमा से पुरानी है; पुराना मूड छिपाया गया है।</div>`
-    : (t.cached
-      ? `<div class="sub">हाल की सफल Google Trends reading · स्रोत समय: ${esc(istTime(t.as_of))}</div>`
-      : "");
+    : (t.source_label
+      ? `<div class="sub">स्रोत: ${esc(t.source_label)} · समय: ${esc(istTime(t.as_of))}</div>`
+      : (t.cached
+        ? `<div class="sub">हाल की सफल Google Trends reading · स्रोत समय: ${esc(istTime(t.as_of))}</div>`
+        : ""));
   const pctText = value => value == null || !Number.isFinite(Number(value)) ? "डेटा नहीं" : Number(value).toFixed(1) + "%";
   const bullScore = Number(t.bull_score_pct);
   const bearScore = Number(t.bear_score_pct);
@@ -2715,9 +2717,10 @@ function renderTrends(t) {
   const todayBull = failed ? null : t.today_bull_pct;
   const yesterdayBull = failed ? null : t.yesterday_bull_pct;
   // 7-दिन का related-search डेटा आज/कल की दिशा नहीं है; आज का अलग डेटा न हो तो प्रतिशत वाली लाइन छिपाएँ।
+  const oneDaySource = t.source_timeframe === "now 1-d";
   const daySummary = todayBull == null ? "" : `
-    <div class="sub" style="margin-top:12px">आज (${esc(t.today_date_ist || "IST")}) की दिशा: <b>बुलिश ${Number(todayBull).toFixed(1)}% · बियरिश ${(100 - Number(todayBull)).toFixed(1)}%</b> — ${esc(t.today_label || "")}</div>
-    <div class="sub" style="margin-top:6px">कल (${esc(t.yesterday_date_ist || "IST")}) की दिशा: <b>${yesterdayBull == null ? "डेटा उपलब्ध नहीं" : "बुलिश " + yesterdayBull + "% · बियरिश " + (100 - yesterdayBull).toFixed(1) + "%"}</b> — ${esc(t.yesterday_label || "")}</div>`;
+    <div class="sub" style="margin-top:12px">${oneDaySource ? "पिछले 24 घंटे" : "आज (" + esc(t.today_date_ist || "IST") + ")"} की दिशा: <b>बुलिश ${Number(todayBull).toFixed(1)}% · बियरिश ${(100 - Number(todayBull)).toFixed(1)}%</b> — ${esc(t.today_label || "")}</div>
+    ${!oneDaySource && yesterdayBull != null ? `<div class="sub" style="margin-top:6px">कल (${esc(t.yesterday_date_ist || "IST")}) की दिशा: <b>बुलिश ${yesterdayBull}% · बियरिश ${(100 - yesterdayBull).toFixed(1)}%</b> — ${esc(t.yesterday_label || "")}</div>` : ""}`;
   const fearGreedDetails = hasFearGreed ? `
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
@@ -2734,7 +2737,10 @@ function renderTrends(t) {
       : isBear
         ? '<span class="tag t-rev">बियरिश</span>'
         : '<span class="tag">न्यूट्रल</span>';
-    return `<div class="ev"><div>${esc(p.term)} ${tag}<div class="sub">${esc(t.today_date_ist || "आज")} (IST) ${pctText(p.today_pct)} · ${esc(t.yesterday_date_ist || "कल")} ${pctText(p.yesterday_pct)} · पिछले 24 घंटे ${pctText(p.now)} · ${esc(averageLabel)} ${pctText(p.avg)} (Nifty खोज के सापेक्ष)</div></div></div>`;
+    const termMetrics = oneDaySource
+      ? `पिछले 24 घंटे ${pctText(p.now)} (Nifty खोज के सापेक्ष)`
+      : `${esc(t.today_date_ist || "आज")} (IST) ${pctText(p.today_pct)} · ${esc(t.yesterday_date_ist || "कल")} ${pctText(p.yesterday_pct)} · पिछले 24 घंटे ${pctText(p.now)} · ${esc(averageLabel)} ${pctText(p.avg)} (Nifty खोज के सापेक्ष)`;
+    return `<div class="ev"><div>${esc(p.term)} ${tag}<div class="sub">${termMetrics}</div></div></div>`;
   }).join("");
 
   const spikes = (failed ? [] : (t.spikes || [])).slice(0, 3).map(s => {
@@ -4043,6 +4049,7 @@ async function load() {
           && pv.passed === true && pv.group_count === 11 && pv.keyword_count === 40
           && pv.term_lists_match === true && pv.time_alignment_ok === true
           && pv.both_directional_groups_nonzero === true
+          && Array.isArray(pt.crowd_terms) && pt.crowd_terms.length > 0
           && Number.isFinite(capturedAt) && ageMs >= 0 && ageMs <= 45 * 60 * 1000
           && pt.ok === true && pt.today_basis === "now_1d_anchor_relative"
           && moodScores.every(value => Number.isFinite(value) && value >= 0 && value <= 100)
@@ -4050,7 +4057,25 @@ async function load() {
           && Number.isFinite(Number(pt.today_bull_pct))
           && Math.abs(Number(pt.today_bull_pct) - calculatedDirectionalBull) <= 1;
         if (phoneMoodValid) {
-          crowdRenderData = { ...data, trends: { ...(data.trends || {}), ...pt, stale: false } };
+          const phoneTerms = pt.crowd_terms.map(term => ({
+            ...term,
+            today_pct: Number.isFinite(Number(term.now)) ? Number(term.now) : null,
+            yesterday_pct: null
+          }));
+          crowdRenderData = {
+            ...data,
+            trends: {
+              ...(data.trends || {}),
+              ...pt,
+              crowd_terms: phoneTerms,
+              today_label: "पिछले 24 घंटे",
+              yesterday_bull_pct: null,
+              yesterday_date_ist: null,
+              yesterday_label: "",
+              average_label: "पिछले 24 घंटे",
+              stale: false
+            }
+          };
         }
       }
     } catch (_) {
@@ -4075,7 +4100,7 @@ async function load() {
     renderTrapDetector(crowdRenderData);
     renderFlow(data.fii_dii);
     renderInstruments(data.instruments, data.participant_oi, data.updated);
-    renderTrends(data.trends);
+    renderTrends(crowdRenderData.trends);
     renderContrarian(data.contrarian);
     renderVerifiedAccuracy(data.verified_prediction_accuracy);
     renderDivergence(data.divergence, data.instruments);
