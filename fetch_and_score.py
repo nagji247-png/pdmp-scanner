@@ -5971,6 +5971,82 @@ def trends_within_freshness(data, now_utc=None):
         return False
 
 
+def normalize_external_crowd_mood(payload, now_utc=None):
+    """Validate a separately published 24h Crowd Mood file for Main Score use."""
+    if not isinstance(payload, dict) or payload.get("status") != "COMPLETE":
+        return None
+    validation = payload.get("validation")
+    source = payload.get("trends")
+    if not isinstance(validation, dict) or not isinstance(source, dict):
+        return None
+    if not (
+        validation.get("passed") is True
+        and validation.get("group_count") == 11
+        and validation.get("keyword_count") == 40
+        and validation.get("term_lists_match") is True
+        and validation.get("time_alignment_ok") is True
+        and validation.get("both_directional_groups_nonzero") is True
+        and payload.get("requests_completed") == 11
+    ):
+        return None
+    if not (
+        source.get("ok") is True
+        and source.get("stale") is not True
+        and payload.get("timeframe") == "now 1-d"
+        and source.get("source_timeframe") == "now 1-d"
+        and source.get("today_basis") == "now_1d_anchor_relative"
+    ):
+        return None
+    stamp = parse_utc_timestamp(payload.get("captured_at_utc") or source.get("as_of"))
+    now = now_utc or dt.datetime.now(dt.timezone.utc)
+    if stamp is None or stamp > now + dt.timedelta(minutes=5):
+        return None
+    bull, bear, neutral = (
+        source.get("bull_score_pct"),
+        source.get("bear_score_pct"),
+        source.get("neutral_score_pct"),
+    )
+    values = (bull, bear, neutral)
+    if not all(
+        isinstance(value, (int, float)) and not isinstance(value, bool)
+        and math.isfinite(float(value)) and 0 <= float(value) <= 100
+        for value in values
+    ):
+        return None
+    if abs(float(bull) + float(bear) + float(neutral) - 100) > 2:
+        return None
+    directional_total = float(bull) + float(bear)
+    if directional_total <= 0:
+        return None
+    source_time = stamp.isoformat()
+    return {
+        "ok": True,
+        "stale": False,
+        "cached": True,
+        "source": payload.get("source") or "External Google Trends 24h",
+        "source_data_time": source_time,
+        "as_of": source_time,
+        "source_timeframe": "now 1-d",
+        "today_basis": "now_1d_anchor_relative",
+        "today_bull_pct": source.get("today_bull_pct", round(float(bull) / directional_total * 100, 1)),
+        "crowd_bull_pct": round(float(bull) / directional_total * 100, 1),
+        "bull_score_pct": float(bull),
+        "bear_score_pct": float(bear),
+        "neutral_score_pct": float(neutral),
+        "bull_sum_pct": source.get("bull_sum_pct"),
+        "bear_sum_pct": source.get("bear_sum_pct"),
+        "crowd_terms": source.get("crowd_terms") or [],
+        "search_groups": {
+            "groups": validation.get("group_count"),
+            "keywords": validation.get("keyword_count"),
+            "requests_completed": payload.get("requests_completed"),
+        },
+        "source_label": source.get("source_label") or payload.get("source"),
+        "external_source_valid": True,
+        "refresh_policy_hours": None,
+    }
+
+
 
 def market_closed_today(now_utc=None):
     """भारतीय बाज़ार आज बंद है? (सप्ताहांत, सूची में दी गई छुट्टी, या शाम 4 बजे के बाद
@@ -6910,9 +6986,11 @@ def main():
     # A failed scheduled refresh (including 429/cooldown) must not let an older slot reading
     # enter the published Main Score. The Crowd Mood panel keeps its existing cached-display behavior.
     main_score_trends_refresh_failed = bool(
-        trends.get("rate_limit_cooldown_until")
-        or (trends_scan and not trends.get("ok"))
-        or (not trends.get("ok") and is_google_trends_rate_limited(trends.get("error")))
+        not trends.get("external_source_valid") and (
+            trends.get("rate_limit_cooldown_until")
+            or (trends_scan and not trends.get("ok"))
+            or (not trends.get("ok") and is_google_trends_rate_limited(trends.get("error")))
+        )
     )
     if not trends.get("ok"):
         _rate_limit_cooldown_until = trends.get("rate_limit_cooldown_until")
@@ -6995,6 +7073,72 @@ def main():
         if pending:
             details.append("बाकी: " + ", ".join(pending))
         trends["daily_status_note"] = "दैनिक औसत अधूरा (" + "; ".join(details) + ")"
+
+    # A separately published, fully validated 24h Crowd Mood reading is also a
+    # Main Score source. Select the newest valid observation; do not combine sources.
+    external_trends = normalize_external_crowd_mood(
+        load_json("crowd_mood_phone.json", {}), now_utc
+    )
+    if external_trends:
+        current_stamp = parse_utc_timestamp(
+            trends.get("source_data_time") or trends.get("as_of")
+        )
+        external_stamp = parse_utc_timestamp(external_trends.get("source_data_time"))
+        current_eligible = bool(
+            trends.get("ok") and not trends.get("stale")
+            and trends.get("today_basis") == "now_1d_anchor_relative"
+            and trends.get("source_timeframe") == "now 1-d"
+            and current_stamp is not None
+            and current_stamp <= now_utc + dt.timedelta(minutes=5)
+            and all(
+                isinstance(trends.get(key), (int, float))
+                and not isinstance(trends.get(key), bool)
+                and math.isfinite(float(trends.get(key)))
+                and 0 <= float(trends.get(key)) <= 100
+                for key in ("bull_score_pct", "bear_score_pct", "neutral_score_pct")
+            )
+            and abs(
+                float(trends.get("bull_score_pct"))
+                + float(trends.get("bear_score_pct"))
+                + float(trends.get("neutral_score_pct")) - 100
+            ) <= 2
+            and (
+                trends.get("search_groups") is None
+                or (
+                    isinstance(trends.get("search_groups"), dict)
+                    and trends["search_groups"].get("groups") == 11
+                    and trends["search_groups"].get("keywords") == 40
+                    and trends["search_groups"].get("requests_completed") == 11
+                )
+            )
+            and three_way_crowd_component(
+                trends.get("bull_score_pct"),
+                trends.get("bear_score_pct"),
+                trends.get("neutral_score_pct"),
+            ) is not None
+        )
+        if external_stamp is not None and (
+            not current_eligible or current_stamp is None or external_stamp > current_stamp
+        ):
+            if trends.get("rate_limit_cooldown_until"):
+                external_trends["rate_limit_cooldown_until"] = trends["rate_limit_cooldown_until"]
+            external_trends["daily_slots"] = slot_state
+            external_trends["daily_complete"] = all_slots_ok
+            external_trends["daily_slot_summary"] = [
+                {"id": key, "time": slot_labels[key],
+                 "status": slot_records.get(key, {}).get("status", "pending")}
+                for key in required_slots
+            ]
+            external_trends["daily_label"] = "दैनिक औसत अधूरा — नवीनतम सफल रीडिंग"
+            if trends.get("daily_status_note"):
+                external_trends["daily_status_note"] = trends["daily_status_note"]
+            if trends.get("error"):
+                external_trends["refresh_error"] = trends["error"]
+            trends = external_trends
+            print(
+                "MAIN_SCORE_TRENDS_SOURCE: selected newer validated external 24h reading "
+                f"at {external_trends['source_data_time']}"
+            )
 
     result["trends"] = trends
     # Refresh asset-specific Search on scheduled slots and explicit manual scans.
