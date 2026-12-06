@@ -12,7 +12,7 @@ import ast
 import json
 import math
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -30,6 +30,26 @@ GROUPS = {
 EXPECTED_GROUP_COUNT = 11
 EXPECTED_KEYWORD_COUNT = 40
 MAX_TIME_DRIFT_HOURS = 6.0
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def next_valid_until(captured_dt):
+    local = captured_dt.astimezone(IST)
+    slots = [(7, 30), (9, 30), (11, 30), (13, 30),
+             (15, 30), (17, 30), (19, 30), (21, 30)]
+    candidates = []
+    for day_offset in (0, 1):
+        day = local.date() + timedelta(days=day_offset)
+        for hour, minute in slots:
+            candidate = datetime(
+                day.year, day.month, day.day,
+                hour, minute, tzinfo=IST
+            )
+            if candidate > local:
+                candidates.append(candidate)
+    if not candidates:
+        raise ValueError("Could not calculate next schedule slot")
+    return min(candidates).astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
 def load_production_constants():
@@ -225,6 +245,7 @@ def main():
         "source": "Termux pytrends",
         "timeframe": payload.get("timeframe", "now 1-d"),
         "captured_at_utc": captured,
+        "valid_until_utc": next_valid_until(captured_dt),
         "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "requests_completed": payload.get("requests_completed"),
         "validation": {
@@ -246,7 +267,7 @@ def main():
     print(f"Bullish/Bearish/Neutral: {bull_pct:.1f}/{bear_pct:.1f}/{neutral_pct:.1f}")
     print(f"Directional Bullish: {directional_bull_pct}%")
     print(f"Time alignment max drift: {max_drift:.3f}h")
-    print("Dashboard freshness rule: captured within 45 minutes")
+    print("Crowd Mood valid until:", output["valid_until_utc"])
 
 
 if __name__ == "__main__":
