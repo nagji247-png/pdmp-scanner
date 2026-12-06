@@ -23,12 +23,10 @@ def source_date_is_fresh(source_date, scan_date, max_age_days=3):
 
 
 PROVISIONAL_WEIGHTS = {
-    "news": 15.0,
     "stock_basket": 20.0,
     "eod_oi": 15.0,
     "client_ce_pe": 15.0,
     "client_futures": 15.0,
-    "search": 20.0,
 }
 
 

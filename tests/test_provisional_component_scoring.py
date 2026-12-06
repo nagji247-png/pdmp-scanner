@@ -21,22 +21,22 @@ class ProvisionalComponentScoringTests(unittest.TestCase):
             "search": {"score": 5, "source": "Google Trends", "source_date": "2026-11-27", "validation_status": "validated"},
         }
         result = validated_components_only(rows)
-        self.assertEqual(list(result), ["news", "client_ce_pe", "search"])
+        self.assertEqual(list(result), ["client_ce_pe"])
 
     def test_validated_only_score_renormalizes_weights_as_validation_arrives(self):
         rows = {
-            "news": build_component(2, "RSS", "2026-11-27", PROVISIONAL_WEIGHTS["news"],
-                                    validation_status="VALIDATED"),
-            "eod_oi": build_component(6, "NSE", "2026-11-27", PROVISIONAL_WEIGHTS["eod_oi"],
+            "stock_basket": build_component(2, "NSE basket", "2026-11-27", PROVISIONAL_WEIGHTS["stock_basket"],
+                                            validation_status="VALIDATED"),
+            "eod_oi": build_component(6, "NSE OI", "2026-11-27", PROVISIONAL_WEIGHTS["eod_oi"],
                                       validation_status="PENDING"),
-            "search": build_component(-4, "Google Trends", "2026-11-27", PROVISIONAL_WEIGHTS["search"],
-                                      validation_status="VALIDATED"),
+            "client_ce_pe": build_component(-4, "NSE CLIENT CE/PE", "2026-11-27", PROVISIONAL_WEIGHTS["client_ce_pe"],
+                                            validation_status="VALIDATED"),
         }
         validated = validated_components_only(rows)
         result = combine_components(validated, PROVISIONAL_WEIGHTS)
-        self.assertEqual(result["included_components"], ["news", "search"])
-        self.assertEqual(result["normalized_weights_pct"], {"news": 42.86, "search": 57.14})
-        self.assertEqual(result["score"], -1.43)
+        self.assertEqual(result["included_components"], ["stock_basket", "client_ce_pe"])
+        self.assertEqual(result["normalized_weights_pct"], {"stock_basket": 57.14, "client_ce_pe": 42.86})
+        self.assertEqual(result["score"], -0.57)
 
     def test_source_date_freshness_rejects_stale_future_and_missing_dates(self):
         self.assertTrue(source_date_is_fresh("2026-11-08", "2026-11-11"))
@@ -47,32 +47,28 @@ class ProvisionalComponentScoringTests(unittest.TestCase):
 
     def test_user_approved_weights_are_configured(self):
         self.assertEqual(PROVISIONAL_WEIGHTS, {
-            "news": 15.0,
             "stock_basket": 20.0,
             "eod_oi": 15.0,
             "client_ce_pe": 15.0,
             "client_futures": 15.0,
-            "search": 20.0,
         })
-        self.assertEqual(sum(PROVISIONAL_WEIGHTS.values()), 100.0)
+        self.assertEqual(sum(PROVISIONAL_WEIGHTS.values()), 65.0)
 
-    def test_all_six_components_use_weighted_average(self):
+    def test_only_four_research_components_use_weighted_average(self):
         scores = {
-            "news": 2,
             "stock_basket": 6,
             "eod_oi": 4,
             "client_ce_pe": -2,
             "client_futures": 5,
-            "search": 3,
         }
         components = {
             name: build_component(score, name, "2026-11-06", PROVISIONAL_WEIGHTS[name])
             for name, score in scores.items()
         }
         result = combine_components(components, PROVISIONAL_WEIGHTS)
-        self.assertEqual(result["score"], 3.15)
+        self.assertEqual(result["score"], 3.38)
         self.assertEqual(result["included_components"], list(scores))
-        self.assertEqual(result["weight_total"], 100.0)
+        self.assertEqual(result["weight_total"], 65.0)
 
     def test_missing_components_renormalize_available_weights(self):
         components = {

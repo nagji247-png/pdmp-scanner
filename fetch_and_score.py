@@ -919,6 +919,10 @@ def build_asset_component_breakdowns(
         # The new visible Component Score is provisional and independent from
         # both the published PDMP score and the stricter verified-only shadow.
         provisional_components = dict(components)
+        # Published News/Google Trends belong only to Main Score, never the
+        # four-component Provisional Research score.
+        provisional_components.pop("news", None)
+        provisional_components.pop("search", None)
         basket = stock_basket_diagnostics.get(name)
         if isinstance(basket, dict):
             basket_date = basket.get("source_date")
