@@ -4685,6 +4685,8 @@ def _google_trends_response_note(probe):
 
 def _trends_request(py, terms, timeframe="now 1-d"):
     """एक Google Trends अनुरोध: ANCHOR + ज़्यादा से ज़्यादा 4 शब्द।"""
+    if timeframe != "now 1-d":
+        raise ValueError("Google Trends केवल now 1-d timeframe स्वीकार करता है")
     try:
         py.build_payload([ANCHOR] + terms, timeframe=timeframe, geo="IN")
     except Exception as exc:
@@ -4875,7 +4877,7 @@ def tq_aggregate(queries):
         "informational_weight": round(informational_w, 1),
         "informational_queries": len(informational_terms),
         "informational_terms": informational_terms,
-        "today_bull_pct": None, "today_label": "डेटा उपलब्ध नहीं", "today_basis": "related_queries_7d",
+        "today_bull_pct": None, "today_label": "डेटा उपलब्ध नहीं", "today_basis": "now_1d_anchor_relative",
         "yesterday_bull_pct": None, "yesterday_label": "कल का डेटा उपलब्ध नहीं",
         "queries_total": len(queries),
     }
@@ -4883,6 +4885,8 @@ def tq_aggregate(queries):
 
 def _trends_once(timeframe="now 1-d", recent_points=24):
     """Legacy helper retained for compatibility; production scoring uses Termux 24h only."""
+    if timeframe != "now 1-d":
+        raise ValueError("Google Trends केवल now 1-d timeframe स्वीकार करता है")
 
     py = _trinetra_trendreq(hl="en-IN", tz=-330, timeout=(10, 25))
     response_probe = py._trinetra_response_probe
@@ -4994,7 +4998,7 @@ def _trends_once(timeframe="now 1-d", recent_points=24):
             if timeframe == "now 1-d" and crowd_direction_pct is not None else None
         ),
         "today_label": "पिछले 24 घंटे में तेजी बनाम मंदी खोज-रुचि" if timeframe == "now 1-d" else "डेटा उपलब्ध नहीं",
-        "today_basis": "now_1d_anchor_relative" if timeframe == "now 1-d" else timeframe + "_anchor_relative",
+        "today_basis": "now_1d_anchor_relative",
         "source_timeframe": timeframe,
         "average_label": "24-घंटे औसत",
         "today_date_ist": today_date_ist.isoformat(),
@@ -5012,6 +5016,8 @@ def _trends_related_queries(timeframe="now 1-d"):
     हर seed की अपनी 0-100 scale होती है, इसलिए पहले हर seed के भीतर प्रतिशत
     निकालकर फिर seed percentages का औसत लिया जाता है; अलग scales को सीधे नहीं जोड़ते।
     """
+    if timeframe != "now 1-d":
+        raise ValueError("Google Trends केवल now 1-d timeframe स्वीकार करता है")
 
     # 1 नवंबर के सत्यापित पुराने implementation के वही चार बाजार seed.
     # एक ही payload/related-query pass; कोई अतिरिक्त seed या retry burst नहीं।
@@ -5140,7 +5146,7 @@ def _trends_related_queries(timeframe="now 1-d"):
             if item["direction"] == "informational"
         ][:20],
         "today_bull_pct": crowd_bull_pct, "today_label": "7-दिन की Google Trends related searches",
-        "today_basis": "related_queries_1d" if timeframe == "now 1-d" else "related_queries_7d",
+        "today_basis": "now_1d_anchor_relative",
         "source_timeframe": timeframe + " related queries",
         "source_data_time": source_data_time,
         "timestamp_basis": "source_observation",
