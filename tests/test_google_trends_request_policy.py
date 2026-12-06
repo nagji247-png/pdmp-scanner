@@ -82,7 +82,7 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
 
 
     def test_fetch_trends_uses_exact_termux_11_group_24h_formula(self):
-        now = pd.Timestamp.now(tz="UTC").floor("h")
+        now = pd.Timestamp.now(tz="UTC").floor("min")
         calls = []
 
         class FakeTrendReq:
