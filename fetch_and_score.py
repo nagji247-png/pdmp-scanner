@@ -6862,11 +6862,15 @@ def main():
                     "ok": False, "stale": False, "cached": False,
                     "error": fresh_trends.get("error", "Google Trends की नई reading उपलब्ध नहीं")
                 }
-                if is_google_trends_rate_limited(trends.get("error")):
+                if is_google_trends_rate_limited(trends.get("error")) and not manual_trends_check:
                     trends["rate_limit_cooldown_until"] = next_google_trends_slot_time(now_utc)
                     print(
                         "Google Trends 429 cooldown persisted until next scheduled slot: "
                         f"{trends['rate_limit_cooldown_until']}"
+                    )
+                elif is_google_trends_rate_limited(trends.get("error")):
+                    print(
+                        "Google Trends 429 during Manual Run; no scheduled-slot cooldown persisted"
                     )
     elif previous_trends.get("ok") and previous_trends_has_scores and not previous_trends_all_zero:
         if trends_within_freshness(previous_trends, now_utc):
