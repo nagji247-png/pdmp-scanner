@@ -154,7 +154,7 @@ def main():
     for direction, names in GROUPS.items():
         for name in names:
             frame = frames[name]
-            anchor_recent = float(frame[c["ANCHOR"]].iloc[:-1].mean())
+            anchor_recent = float(frame[ANCHOR].iloc[:-1].mean())
             if not math.isfinite(anchor_recent) or anchor_recent <= 0:
                 raise ValueError(f"{name}: anchor recent average is zero/invalid")
             for term in source_groups[name].get("terms", []):
