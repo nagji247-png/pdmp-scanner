@@ -6903,10 +6903,11 @@ def main():
     )
     # अगर इस रन में नई reading नहीं मिली, तो आज के slots में सबसे नई
     # सफल reading को 6 घंटे तक दिखाएँ; पुरानी/दूसरे दिन की reading नहीं।
-    # A 429/cooldown must not let an older successful slot reading enter the published Main Score.
-    # The Crowd Mood panel keeps its existing cached-display behavior; this flag gates only scoring.
-    main_score_trends_rate_limited = bool(
+    # A failed scheduled refresh (including 429/cooldown) must not let an older slot reading
+    # enter the published Main Score. The Crowd Mood panel keeps its existing cached-display behavior.
+    main_score_trends_refresh_failed = bool(
         trends.get("rate_limit_cooldown_until")
+        or (trends_scan and not trends.get("ok"))
         or (not trends.get("ok") and is_google_trends_rate_limited(trends.get("error")))
     )
     if not trends.get("ok"):
@@ -7078,7 +7079,7 @@ def main():
     )
     retail_valid = isinstance(rinfo, dict) and isinstance(adj, (int, float))
     crowd_score_valid = bool(
-        crowd_valid and crowd_component is not None and not main_score_trends_rate_limited
+        crowd_valid and crowd_component is not None and not main_score_trends_refresh_failed
     )
     # Shadow calculation only; unvalidated CLIENT OI is retained as a separate diagnostic.
     # Neutral-only/weak directional Trends may be descriptive but cannot enter a numeric crowd score.
