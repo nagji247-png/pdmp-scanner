@@ -137,6 +137,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_trends_timestamp_basis.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_policy.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_audit.py' -v
+          python -m unittest discover -s tests -p 'test_manual_trends_cooldown.py' -v
+          python -m unittest discover -s tests -p 'test_workflow_trends_event_gate.py' -v
       # PR-only live check: validate the FII/DII NSE endpoint without running
       # the full production scan or changing data.json.
       - name: Live NSE FII/DII smoke test
