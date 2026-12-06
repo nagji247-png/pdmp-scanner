@@ -7070,7 +7070,8 @@ def main():
         trends.get("today_basis") == "now_1d_anchor_relative"
         and trends.get("source_timeframe") == "now 1-d"
         and trends_groups_valid
-        and is_fresh_timestamp(trends_observation_time, now_utc, max_age_minutes=45)
+        and parse_utc_timestamp(trends_observation_time) is not None
+        and parse_utc_timestamp(trends_observation_time) <= now_utc + dt.timedelta(minutes=5)
         and all(
             isinstance(v, (int, float)) and math.isfinite(float(v)) and 0 <= v <= 100
             for v in (crowd_total_bull, crowd_bear, crowd_neutral)
