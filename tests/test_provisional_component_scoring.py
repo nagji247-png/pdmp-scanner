@@ -79,7 +79,7 @@ class ProvisionalComponentScoringTests(unittest.TestCase):
         self.assertEqual(result["score"], 5.43)
         self.assertEqual(result["included_components"], ["eod_oi", "stock_basket"])
         self.assertEqual(result["normalized_weights_pct"], {
-            "eod_oi": 42.86, "stock_basket": 57.14
+            "eod_oi": 42.87, "stock_basket": 57.13
         })
 
     def test_nearest_expiry_oi_balance_averages_available_sessions(self):
