@@ -37,7 +37,7 @@ def load_production_constants():
     wanted = {
         "ANCHOR", "BULL_TERMS", "BEAR_TERMS", "NEUTRAL_TERMS",
         "TQ_BULL_WORDS", "TQ_BEAR_WORDS", "TQ_NEUTRAL_WORDS",
-        "TQ_INFORMATION_WORDS", "TQ_MIN_WEIGHT",
+        "TQ_INFORMATION_WORDS", "TQ_MIN_WEIGHT", "CROWD_EXTREME", "CROWD_LOW",
     }
     found = {}
     for node in tree.body:
@@ -181,14 +181,15 @@ def main():
     bull_pct = round(totals["bull"] / total * 100.0, 1)
     bear_pct = round(totals["bear"] / total * 100.0, 1)
     neutral_pct = round(totals["neutral"] / total * 100.0, 1)
-    directional_total = totals["bull"] + totals["bear"]
-    directional_bull_pct = round(totals["bull"] / directional_total * 100.0, 1) if directional_total >= minimum else None
+    # Production classifies the rounded component percentages, not the raw totals.
+    directional_total = bull_pct + bear_pct
+    directional_bull_pct = round(bull_pct / directional_total * 100.0, 1) if directional_total >= minimum else None
 
     if directional_total < 1.0:
         mood = "NEUTRAL"
-    elif directional_bull_pct >= 70:
+    elif directional_bull_pct >= float(c["CROWD_EXTREME"]):
         mood = "BULLISH"
-    elif directional_bull_pct <= 30:
+    elif directional_bull_pct <= float(c["CROWD_LOW"]):
         mood = "BEARISH"
     elif directional_bull_pct > 50:
         mood = "BULLISH"
