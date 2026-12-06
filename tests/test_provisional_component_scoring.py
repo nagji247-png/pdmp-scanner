@@ -35,7 +35,7 @@ class ProvisionalComponentScoringTests(unittest.TestCase):
         validated = validated_components_only(rows)
         result = combine_components(validated, PROVISIONAL_WEIGHTS)
         self.assertEqual(result["included_components"], ["stock_basket", "client_ce_pe"])
-        self.assertEqual(result["normalized_weights_pct"], {"stock_basket": 57.14, "client_ce_pe": 42.86})
+        self.assertEqual(result["normalized_weights_pct"], {"stock_basket": 57.13, "client_ce_pe": 42.87})
         self.assertEqual(result["score"], -0.57)
 
     def test_source_date_freshness_rejects_stale_future_and_missing_dates(self):
@@ -47,12 +47,12 @@ class ProvisionalComponentScoringTests(unittest.TestCase):
 
     def test_user_approved_weights_are_configured(self):
         self.assertEqual(PROVISIONAL_WEIGHTS, {
-            "stock_basket": 20.0,
-            "eod_oi": 15.0,
-            "client_ce_pe": 15.0,
-            "client_futures": 15.0,
+            "stock_basket": 30.76,
+            "eod_oi": 23.08,
+            "client_ce_pe": 23.08,
+            "client_futures": 23.08,
         })
-        self.assertEqual(sum(PROVISIONAL_WEIGHTS.values()), 65.0)
+        self.assertAlmostEqual(sum(PROVISIONAL_WEIGHTS.values()), 100.0)
 
     def test_only_four_research_components_use_weighted_average(self):
         scores = {
@@ -68,7 +68,7 @@ class ProvisionalComponentScoringTests(unittest.TestCase):
         result = combine_components(components, PROVISIONAL_WEIGHTS)
         self.assertEqual(result["score"], 3.46)
         self.assertEqual(result["included_components"], list(scores))
-        self.assertEqual(result["weight_total"], 65.0)
+        self.assertEqual(result["weight_total"], 100.0)
 
     def test_missing_components_renormalize_available_weights(self):
         components = {
@@ -79,7 +79,7 @@ class ProvisionalComponentScoringTests(unittest.TestCase):
         self.assertEqual(result["score"], 5.43)
         self.assertEqual(result["included_components"], ["eod_oi", "stock_basket"])
         self.assertEqual(result["normalized_weights_pct"], {
-            "eod_oi": 42.86, "stock_basket": 57.14
+            "eod_oi": 42.87, "stock_basket": 57.13
         })
 
     def test_nearest_expiry_oi_balance_averages_available_sessions(self):

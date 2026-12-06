@@ -7114,13 +7114,13 @@ def main():
         news_component = max(-10.0, min(10.0, float(_d.get("headline_score", _d.get("score", 0))) * 2))
         _score, _mode, _normalized_weights = validated_news_crowd_score(
             news_component, crowd_component, crowd_score_valid,
-            news_weight=15.0, crowd_weight=20.0,
+            news_weight=42.86, crowd_weight=57.14,
         )
         _d["score"] = _score
         _d["score_mode"] = _mode
     result["index_score_method"] = {
         "mode": "news_crowd" if crowd_score_valid else "news_only",
-        "weights": {"news": 15, "crowd": 20},
+        "weights": {"news": 42.86, "crowd": 57.14},
         "normalized_weights_pct": (
             {"news": 42.86, "crowd": 57.14}
             if crowd_score_valid else {"news": 100.0}
