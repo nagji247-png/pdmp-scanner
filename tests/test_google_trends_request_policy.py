@@ -2,6 +2,8 @@ import datetime as dt
 import unittest
 
 import pandas as pd
+
+from google_trends_phone_test import publish_crowd_mood as crowd_publisher
 from unittest.mock import patch
 
 from fetch_and_score import (
@@ -80,6 +82,17 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
             "2026-12-05T03:45:00+00:00",
         )
 
+
+    def test_crowd_publisher_uses_same_termux_keyword_lists_and_classifier(self):
+        self.assertEqual(len(crowd_publisher.BULL_TERMS), 16)
+        self.assertEqual(len(crowd_publisher.BEAR_TERMS), 16)
+        self.assertEqual(len(crowd_publisher.NEUTRAL_TERMS), 8)
+        self.assertEqual(crowd_publisher.ANCHOR, "nifty")
+        self.assertEqual(crowd_publisher.termux_direction("market rally"), "bull")
+        self.assertEqual(crowd_publisher.termux_direction("market crash"), "bear")
+        self.assertEqual(crowd_publisher.termux_direction("nifty today"), "neutral")
+        self.assertEqual(crowd_publisher.EXPECTED_GROUP_COUNT, 11)
+        self.assertEqual(crowd_publisher.EXPECTED_KEYWORD_COUNT, 40)
 
     def test_fetch_trends_uses_exact_termux_11_group_24h_formula(self):
         now = pd.Timestamp.now(tz="UTC").floor("min")
