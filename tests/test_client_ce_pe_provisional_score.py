@@ -31,7 +31,7 @@ class ClientCePeProvisionalScoreTests(unittest.TestCase):
         self.assertAlmostEqual(component["gross_absolute_change"], 2183807)
         self.assertAlmostEqual(component["score"], 1.57, places=2)
         self.assertEqual(component["directional_reading"], "bullish_client_positioning")
-        self.assertEqual(component["weight"], 15.0)
+        self.assertEqual(component["weight"], 23.08)
         self.assertTrue(component["not_index_specific"])
         self.assertTrue(component["not_validated_predictor"])
         self.assertIn("shared market-wide", component["scope"])
