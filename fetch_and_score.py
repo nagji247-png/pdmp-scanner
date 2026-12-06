@@ -5775,6 +5775,14 @@ def is_google_trends_rate_limited(message):
     return any(token in lowered for token in blocked_signals)
 
 
+def should_persist_google_trends_cooldown(event_name, error):
+    """Persist next-slot cooldown only for scheduled/non-manual 429 failures."""
+    return (
+        str(event_name or "").strip().lower() != "workflow_dispatch"
+        and is_google_trends_rate_limited(error)
+    )
+
+
 def should_run_asset_directional_diagnostics(slot_id):
     """Run the six extra phrase batches once daily, in the final scheduled slot."""
     return str(slot_id or "").strip() == "1900"
@@ -6862,13 +6870,13 @@ def main():
                     "ok": False, "stale": False, "cached": False,
                     "error": fresh_trends.get("error", "Google Trends की नई reading उपलब्ध नहीं")
                 }
-                if is_google_trends_rate_limited(trends.get("error")) and not manual_trends_check:
+                if should_persist_google_trends_cooldown(os.getenv("GITHUB_EVENT_NAME", ""), trends.get("error")):
                     trends["rate_limit_cooldown_until"] = next_google_trends_slot_time(now_utc)
                     print(
                         "Google Trends 429 cooldown persisted until next scheduled slot: "
                         f"{trends['rate_limit_cooldown_until']}"
                     )
-                elif is_google_trends_rate_limited(trends.get("error")):
+                elif is_google_trends_rate_limited(trends.get("error")) and manual_trends_check:
                     print(
                         "Google Trends 429 during Manual Run; no scheduled-slot cooldown persisted"
                     )
