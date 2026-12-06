@@ -50,7 +50,7 @@ class ProductionScoreOIGateTests(unittest.TestCase):
 
     def test_published_news_trends_score_uses_15_to_20_weights(self):
         score, mode, weights = validated_news_crowd_score(
-            6.0, 2.0, True, news_weight=15.0, crowd_weight=20.0
+            6.0, 2.0, True, news_weight=42.86, crowd_weight=57.14
         )
         self.assertEqual(score, 3.7)
         self.assertEqual(mode, "news_crowd")
@@ -61,7 +61,7 @@ class ProductionScoreOIGateTests(unittest.TestCase):
             with self.subTest(trends_valid=trends_valid):
                 score, mode, weights = validated_news_crowd_score(
                     6.0, 2.0, bool(trends_valid),
-                    news_weight=15.0, crowd_weight=20.0,
+                    news_weight=42.86, crowd_weight=57.14,
                 )
                 self.assertEqual(score, 6.0)
                 self.assertEqual(mode, "news_only")
@@ -69,7 +69,7 @@ class ProductionScoreOIGateTests(unittest.TestCase):
 
     def test_score_is_clamped_to_the_documented_range(self):
         score, mode, weights = validated_news_crowd_score(
-            12.0, 12.0, True, news_weight=15.0, crowd_weight=20.0
+            12.0, 12.0, True, news_weight=42.86, crowd_weight=57.14
         )
         self.assertEqual(score, 10.0)
         self.assertEqual(mode, "news_crowd")
