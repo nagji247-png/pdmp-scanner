@@ -2246,7 +2246,7 @@ function renderTrapDetector(data) {
   if (!mood.extreme) {
     const biasText = mood.direction === "BULLISH" ? "बुलिश झुकाव है, लेकिन अभी बेहद एकतरफ़ा नहीं" :
       mood.direction === "BEARISH" ? "बियरिश झुकाव है, लेकिन अभी बेहद एकतरफ़ा नहीं" : "बुलिश और बियरिश खोजें बराबर हैं";
-    box.innerHTML = '<div style="font-size:19px;font-weight:900;color:#aab4c4">' + biasText +
+    box.innerHTML = '<div style="font-size:19px;font-weight:900;color:#E08A45">' + biasText +
       '</div><div class="sub">कुल खोज-वज़न: BULLISH ' + mood.bull.toFixed(1) + '% · BEARISH ' +
       mood.bear.toFixed(1) + '% · NEUTRAL ' + mood.neutral.toFixed(1) + '%.</div><div class="sub">70% extreme सीमा अभी पार नहीं हुई।</div>';
     return;
