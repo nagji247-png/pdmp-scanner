@@ -72,14 +72,14 @@ class ProvisionalComponentScoringTests(unittest.TestCase):
 
     def test_missing_components_renormalize_available_weights(self):
         components = {
-            "news": build_component(2, "News", "2026-11-06", PROVISIONAL_WEIGHTS["news"]),
+            "eod_oi": build_component(2, "NSE OI", "2026-11-06", PROVISIONAL_WEIGHTS["eod_oi"]),
             "stock_basket": build_component(8, "Official basket", "2026-11-06", PROVISIONAL_WEIGHTS["stock_basket"]),
         }
         result = combine_components(components, PROVISIONAL_WEIGHTS)
         self.assertEqual(result["score"], 5.43)
-        self.assertEqual(result["included_components"], ["news", "stock_basket"])
+        self.assertEqual(result["included_components"], ["eod_oi", "stock_basket"])
         self.assertEqual(result["normalized_weights_pct"], {
-            "news": 42.86, "stock_basket": 57.14
+            "eod_oi": 42.86, "stock_basket": 57.14
         })
 
     def test_nearest_expiry_oi_balance_averages_available_sessions(self):
