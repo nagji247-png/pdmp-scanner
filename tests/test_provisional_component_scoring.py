@@ -47,10 +47,10 @@ class ProvisionalComponentScoringTests(unittest.TestCase):
 
     def test_user_approved_weights_are_configured(self):
         self.assertEqual(PROVISIONAL_WEIGHTS, {
-            "stock_basket": 30.76923076923077,
-            "eod_oi": 23.076923076923077,
-            "client_ce_pe": 23.076923076923077,
-            "client_futures": 23.076923076923077,
+            "stock_basket": 30.76,
+            "eod_oi": 23.08,
+            "client_ce_pe": 23.08,
+            "client_futures": 23.08,
         })
         self.assertAlmostEqual(sum(PROVISIONAL_WEIGHTS.values()), 100.0)
 
