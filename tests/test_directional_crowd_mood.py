@@ -129,5 +129,76 @@ class DirectionalCrowdMoodTests(unittest.TestCase):
         self.assertIsNone(fetch_and_score.three_way_crowd_component(80, 10, 30))
 
 
+    def _external_phone_payload(self):
+        return {
+            "status": "COMPLETE",
+            "source": "Termux pytrends",
+            "timeframe": "now 1-d",
+            "captured_at_utc": "2026-12-06T12:00:00Z",
+            "requests_completed": 11,
+            "validation": {
+                "passed": True, "group_count": 11, "keyword_count": 40,
+                "term_lists_match": True, "time_alignment_ok": True,
+                "both_directional_groups_nonzero": True,
+            },
+            "trends": {
+                "ok": True, "stale": False,
+                "today_basis": "now_1d_anchor_relative",
+                "source_timeframe": "now 1-d",
+                "today_bull_pct": 80.2,
+                "bull_score_pct": 9.7,
+                "bear_score_pct": 2.4,
+                "neutral_score_pct": 88.0,
+                "as_of": "2026-12-06T12:00:00Z",
+            },
+        }
+
+    def test_external_24h_reading_is_normalized_for_main_score(self):
+        now = fetch_and_score.dt.datetime(2026, 12, 6, 18, 0, tzinfo=fetch_and_score.dt.timezone.utc)
+        normalized = fetch_and_score.normalize_external_crowd_mood(
+            self._external_phone_payload(), now
+        )
+        self.assertIsNotNone(normalized)
+        self.assertTrue(normalized["external_source_valid"])
+        self.assertEqual(normalized["source_timeframe"], "now 1-d")
+        self.assertAlmostEqual(normalized["crowd_bull_pct"], 80.2, places=1)
+        self.assertAlmostEqual(
+            fetch_and_score.three_way_crowd_component(
+                normalized["bull_score_pct"],
+                normalized["bear_score_pct"],
+                normalized["neutral_score_pct"],
+            ),
+            6.0,
+            places=1,
+        )
+
+    def test_external_reading_remains_eligible_without_45_minute_cutoff(self):
+        now = fetch_and_score.dt.datetime(2026, 12, 6, 15, 0, tzinfo=fetch_and_score.dt.timezone.utc)
+        normalized = fetch_and_score.normalize_external_crowd_mood(
+            self._external_phone_payload(), now
+        )
+        self.assertIsNotNone(normalized)
+
+    def test_external_reading_rejects_invalid_validation_and_non_24h_timeframe(self):
+        now = fetch_and_score.dt.datetime(2026, 12, 6, 18, 0, tzinfo=fetch_and_score.dt.timezone.utc)
+        invalid_validation = self._external_phone_payload()
+        invalid_validation["validation"]["passed"] = False
+        self.assertIsNone(fetch_and_score.normalize_external_crowd_mood(invalid_validation, now))
+
+        wrong_timeframe = self._external_phone_payload()
+        wrong_timeframe["timeframe"] = "now 7-d"
+        self.assertIsNone(fetch_and_score.normalize_external_crowd_mood(wrong_timeframe, now))
+
+    def test_external_reading_rejects_future_timestamp_and_bad_percentages(self):
+        now = fetch_and_score.dt.datetime(2026, 12, 6, 12, 0, tzinfo=fetch_and_score.dt.timezone.utc)
+        future = self._external_phone_payload()
+        future["captured_at_utc"] = "2026-12-06T12:10:00Z"
+        self.assertIsNone(fetch_and_score.normalize_external_crowd_mood(future, now))
+
+        bad_percentages = self._external_phone_payload()
+        bad_percentages["trends"]["neutral_score_pct"] = 60
+        self.assertIsNone(fetch_and_score.normalize_external_crowd_mood(bad_percentages, now))
+
+
 if __name__ == "__main__":
     unittest.main()
