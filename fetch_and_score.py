@@ -6159,6 +6159,17 @@ def retail_adjust(po):
     return adj, {"ce_pct": ce, "pe_pct": pe, "bias": bias, "date": po.get("date"), "adj": adj}
 
 
+def production_news_component(headline_score_value):
+    """Use the already normalized weighted headline score without rescaling it."""
+    try:
+        news = float(headline_score_value)
+    except (TypeError, ValueError):
+        raise ValueError("headline score must be a finite number")
+    if not math.isfinite(news):
+        raise ValueError("headline score must be a finite number")
+    return max(-10.0, min(10.0, news))
+
+
 def validated_news_crowd_score(
     news_component, crowd_component=None, crowd_valid=False,
     news_weight=50.0, crowd_weight=50.0,
@@ -7311,7 +7322,7 @@ def main():
         _d = result["instruments"].get(_n)
         if not _d:
             continue
-        news_component = max(-10.0, min(10.0, float(_d.get("headline_score", _d.get("score", 0))) * 2))
+        news_component = production_news_component(_d.get("headline_score", _d.get("score", 0)))
         _score, _mode, _normalized_weights = validated_news_crowd_score(
             news_component, crowd_component, crowd_score_valid,
             news_weight=42.86, crowd_weight=57.14,
