@@ -154,7 +154,7 @@ class DirectionalCrowdMoodTests(unittest.TestCase):
         }
 
     def test_external_24h_reading_is_normalized_for_main_score(self):
-        now = fetch_and_score.dt.datetime(2026, 12, 6, 18, 0, tzinfo=fetch_and_score.dt.timezone.utc)
+        now = fetch_and_score.dt.datetime(2026, 12, 6, 13, 0, tzinfo=fetch_and_score.dt.timezone.utc)
         normalized = fetch_and_score.normalize_external_crowd_mood(
             self._external_phone_payload(), now
         )
@@ -172,12 +172,41 @@ class DirectionalCrowdMoodTests(unittest.TestCase):
             places=1,
         )
 
-    def test_external_reading_remains_eligible_without_45_minute_cutoff(self):
-        now = fetch_and_score.dt.datetime(2026, 12, 6, 15, 0, tzinfo=fetch_and_score.dt.timezone.utc)
-        normalized = fetch_and_score.normalize_external_crowd_mood(
+    def test_external_reading_is_valid_through_120_minutes(self):
+        captured = fetch_and_score.dt.datetime(2026, 12, 6, 12, 0, tzinfo=fetch_and_score.dt.timezone.utc)
+        for age_minutes in (119, 120):
+            with self.subTest(age_minutes=age_minutes):
+                now = captured + fetch_and_score.dt.timedelta(minutes=age_minutes)
+                normalized = fetch_and_score.normalize_external_crowd_mood(
+                    self._external_phone_payload(), now
+                )
+                self.assertIsNotNone(normalized)
+
+    def test_external_reading_is_rejected_after_120_minutes(self):
+        captured = fetch_and_score.dt.datetime(2026, 12, 6, 12, 0, tzinfo=fetch_and_score.dt.timezone.utc)
+        now = captured + fetch_and_score.dt.timedelta(minutes=121)
+        self.assertIsNone(fetch_and_score.normalize_external_crowd_mood(
             self._external_phone_payload(), now
-        )
-        self.assertIsNotNone(normalized)
+        ))
+
+    def test_external_reading_respects_earlier_publisher_expiry(self):
+        payload = self._external_phone_payload()
+        payload["valid_until_utc"] = "2026-12-06T12:30:00Z"
+        before_expiry = fetch_and_score.dt.datetime(2026, 12, 6, 12, 29, tzinfo=fetch_and_score.dt.timezone.utc)
+        at_expiry = fetch_and_score.dt.datetime(2026, 12, 6, 12, 30, tzinfo=fetch_and_score.dt.timezone.utc)
+        self.assertIsNotNone(fetch_and_score.normalize_external_crowd_mood(payload, before_expiry))
+        self.assertIsNone(fetch_and_score.normalize_external_crowd_mood(payload, at_expiry))
+
+    def test_internal_crowd_reading_has_same_120_minute_limit(self):
+        captured = fetch_and_score.dt.datetime(2026, 12, 6, 12, 0, tzinfo=fetch_and_score.dt.timezone.utc)
+        for age_minutes, expected in ((119, True), (120, True), (121, False)):
+            with self.subTest(age_minutes=age_minutes):
+                now = captured + fetch_and_score.dt.timedelta(minutes=age_minutes)
+                data = {"ok": True, "stale": False, "as_of": captured.isoformat()}
+                self.assertEqual(
+                    fetch_and_score.crowd_trends_within_freshness(data, now),
+                    expected,
+                )
 
     def test_external_reading_rejects_invalid_validation_and_non_24h_timeframe(self):
         now = fetch_and_score.dt.datetime(2026, 12, 6, 18, 0, tzinfo=fetch_and_score.dt.timezone.utc)

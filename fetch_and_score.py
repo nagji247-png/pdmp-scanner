@@ -124,7 +124,7 @@ TERM_CHUNK = 4
 MIN_SIDE_PCT = 0.01
 TRENDS_RETRIES = 1  # 429 पर उसी स्लॉट में अतिरिक्त retry नहीं
 TRENDS_MAX_AGE_MINUTES = 180  # asset-specific snapshots की सीमा
-CROWD_TRENDS_MAX_AGE_MINUTES = 180  # 9 Nov historical Crowd Mood freshness सीमा
+CROWD_TRENDS_MAX_AGE_MINUTES = 120  # Crowd Mood की अधिकतम source-age: 2 घंटे
 NEWS_FETCH_COOLDOWN_MINUTES = 45  # Google News RSS cooldown
 NEWS_HEADLINE_LIMIT = 12  # Maximum headlines retained for each instrument card
 # बाज़ार पर असर वाली ट्रेंडिंग खबरें: हर विषय की एक खोज
@@ -5985,6 +5985,25 @@ def trends_within_freshness(data, now_utc=None):
         return False
 
 
+def crowd_trends_within_freshness(data, now_utc=None):
+    """Return True only for a valid Crowd Mood observation no older than two hours."""
+    if not isinstance(data, dict) or not data.get("ok") or data.get("stale"):
+        return False
+    stamp = parse_utc_timestamp(data.get("source_data_time") or data.get("as_of"))
+    now = now_utc or dt.datetime.now(dt.timezone.utc)
+    if stamp is None:
+        return False
+    age_minutes = (now - stamp).total_seconds() / 60
+    if age_minutes < -5 or age_minutes > CROWD_TRENDS_MAX_AGE_MINUTES:
+        return False
+    valid_until_value = data.get("valid_until_utc")
+    if valid_until_value is not None:
+        valid_until = parse_utc_timestamp(valid_until_value)
+        if valid_until is None or now >= valid_until:
+            return False
+    return True
+
+
 def normalize_external_crowd_mood(payload, now_utc=None):
     """Validate a separately published 24h Crowd Mood file for Main Score use."""
     if not isinstance(payload, dict) or payload.get("status") != "COMPLETE":
@@ -6015,6 +6034,14 @@ def normalize_external_crowd_mood(payload, now_utc=None):
     now = now_utc or dt.datetime.now(dt.timezone.utc)
     if stamp is None or stamp > now + dt.timedelta(minutes=5):
         return None
+    age_minutes = (now - stamp).total_seconds() / 60
+    if age_minutes < -5 or age_minutes > CROWD_TRENDS_MAX_AGE_MINUTES:
+        return None
+    valid_until_value = payload.get("valid_until_utc")
+    if valid_until_value is not None:
+        valid_until = parse_utc_timestamp(valid_until_value)
+        if valid_until is None or now >= valid_until:
+            return None
     bull, bear, neutral = (
         source.get("bull_score_pct"),
         source.get("bear_score_pct"),
@@ -6040,6 +6067,7 @@ def normalize_external_crowd_mood(payload, now_utc=None):
         "source": payload.get("source") or "External Google Trends 24h",
         "source_data_time": source_time,
         "as_of": source_time,
+        "valid_until_utc": payload.get("valid_until_utc"),
         "source_timeframe": "now 1-d",
         "today_basis": "now_1d_anchor_relative",
         "today_bull_pct": source.get("today_bull_pct", round(float(bull) / directional_total * 100, 1)),
@@ -7103,7 +7131,7 @@ def main():
         )
         external_stamp = parse_utc_timestamp(external_trends.get("source_data_time"))
         current_eligible = bool(
-            trends.get("ok") and not trends.get("stale")
+            crowd_trends_within_freshness(trends, now_utc)
             and trends.get("today_basis") == "now_1d_anchor_relative"
             and trends.get("source_timeframe") == "now 1-d"
             and current_stamp is not None
@@ -7157,6 +7185,14 @@ def main():
                 "MAIN_SCORE_TRENDS_SOURCE: selected newer validated external 24h reading "
                 f"at {external_trends['source_data_time']}"
             )
+
+    # Enforce the same hard two-hour Crowd Mood limit for both internal and external
+    # sources before publishing; expired values must not reach the dashboard or score.
+    if trends.get("ok") and not crowd_trends_within_freshness(trends, now_utc):
+        trends = dict(trends)
+        trends["ok"] = False
+        trends["stale"] = True
+        trends["error"] = "Crowd Mood की source reading 120 मिनट से पुरानी या valid_until सीमा पार है; पुराना मूड छिपाया गया"
 
     result["trends"] = trends
     # Refresh asset-specific Search on scheduled slots and explicit manual scans.
@@ -7212,7 +7248,7 @@ def main():
     # अंतिम इंडेक्स स्कोर: केवल सत्यापित News (15) और Google Trends 24h (20).
     # Trends missing/invalid/429 होने पर केवल News का 100% भार रहेगा.
     # NSE participant OI और CLIENT adjustment अलग diagnostic हैं, final score में शामिल नहीं।
-    fresh_trends = bool(trends.get("ok") and not trends.get("stale"))
+    fresh_trends = crowd_trends_within_freshness(trends, now_utc)
     crowd_bull = trends.get("crowd_bull_pct") if fresh_trends else None
     crowd_total_bull = trends.get("bull_score_pct") if fresh_trends else None
     crowd_bear = trends.get("bear_score_pct") if fresh_trends else None
@@ -7229,7 +7265,8 @@ def main():
     )
     trends_observation_time = trends.get("source_data_time") or trends.get("as_of")
     crowd_valid = (
-        trends.get("today_basis") == "now_1d_anchor_relative"
+        fresh_trends
+        and trends.get("today_basis") == "now_1d_anchor_relative"
         and trends.get("source_timeframe") == "now 1-d"
         and trends_groups_valid
         and parse_utc_timestamp(trends_observation_time) is not None
