@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 import unittest
 from unittest.mock import patch
 
-from fetch_and_score import fetch_news_snapshot, news_refresh_due
+from fetch_and_score import INDEXES, fetch_news_snapshot, news_refresh_due, select_news_headlines
 
 
 class NewsFetchCacheTests(unittest.TestCase):
@@ -17,6 +17,23 @@ class NewsFetchCacheTests(unittest.TestCase):
             "age_h": 0.5,
             "published_at": self.published,
         }]
+
+
+    def test_index_news_queries_cover_each_index_and_related_shares(self):
+        self.assertIn("Nifty 50 stocks", INDEXES["NIFTY"][1])
+        self.assertIn("Nifty 50 companies", INDEXES["NIFTY"][1])
+        self.assertIn("Sensex stocks", INDEXES["SENSEX"][1])
+        self.assertIn("BSE 30 companies", INDEXES["SENSEX"][1])
+        self.assertIn("Bank Nifty stocks", INDEXES["BANKNIFTY"][1])
+        self.assertIn("banking shares India", INDEXES["BANKNIFTY"][1])
+
+    def test_card_headlines_are_capped_at_twelve_without_padding(self):
+        headlines = [{"title": f"Headline {i}"} for i in range(15)]
+        selected = select_news_headlines(headlines)
+        self.assertEqual(len(selected), 12)
+        self.assertEqual(selected[0]["title"], "Headline 0")
+        self.assertEqual(selected[-1]["title"], "Headline 11")
+        self.assertEqual(select_news_headlines(headlines[:5]), headlines[:5])
 
     def test_recent_attempt_reuses_headlines_without_another_rss_request(self):
         previous = {
