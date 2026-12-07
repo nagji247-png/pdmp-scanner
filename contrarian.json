@@ -4039,15 +4039,15 @@
     "next_change": null,
     "baseline_price": null,
     "baseline_time": null,
-    "baseline_attempted": false,
+    "baseline_attempted": true,
     "intraday_source": "Awaiting verified 5-minute candle source",
     "after_30m": {
-      "status": "pending",
-      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
+      "status": "unavailable",
+      "reason": "सिग्नल समय के आसपास की पूरी 5-मिनट candle 30 मिनट में नहीं मिली"
     },
     "after_60m": {
-      "status": "pending",
-      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
+      "status": "unavailable",
+      "reason": "सिग्नल समय के आसपास की पूरी 5-मिनट candle 30 मिनट में नहीं मिली"
     }
   },
   {
@@ -4056,6 +4056,27 @@
     "instrument": "APOLLOHOSP",
     "score": 11.6,
     "event_time_utc": "2026-12-07T00:16:53Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": null,
+    "baseline_time": null,
+    "baseline_attempted": true,
+    "intraday_source": "Awaiting verified 5-minute candle source",
+    "after_30m": {
+      "status": "unavailable",
+      "reason": "सिग्नल समय के आसपास की पूरी 5-मिनट candle 30 मिनट में नहीं मिली"
+    },
+    "after_60m": {
+      "status": "unavailable",
+      "reason": "सिग्नल समय के आसपास की पूरी 5-मिनट candle 30 मिनट में नहीं मिली"
+    }
+  },
+  {
+    "key": "2026-12-07|RELIANCE",
+    "date": "2026-12-07",
+    "instrument": "RELIANCE",
+    "score": 6.0,
+    "event_time_utc": "2026-12-07T00:51:53Z",
     "outcome": null,
     "next_change": null,
     "baseline_price": null,
