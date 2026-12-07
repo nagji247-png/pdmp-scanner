@@ -154,7 +154,7 @@ class DirectionalCrowdMoodTests(unittest.TestCase):
         }
 
     def test_external_24h_reading_is_normalized_for_main_score(self):
-        now = fetch_and_score.dt.datetime(2026, 12, 6, 18, 0, tzinfo=fetch_and_score.dt.timezone.utc)
+        now = fetch_and_score.dt.datetime(2026, 12, 6, 13, 0, tzinfo=fetch_and_score.dt.timezone.utc)
         normalized = fetch_and_score.normalize_external_crowd_mood(
             self._external_phone_payload(), now
         )
