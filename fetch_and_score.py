@@ -35,9 +35,9 @@ from nifty_premium_radar import build_previous_session_levels
 # ---- इंडेक्स और कमोडिटी ----
 # (yfinance सिंबल, न्यूज़ खोज शब्द)
 INDEXES = {
-    "NIFTY": ("^NSEI", '"Nifty 50" OR Nifty index OR Nifty 50 stocks India'),
-    "SENSEX": ("^BSESN", '"BSE Sensex" OR Sensex index India'),
-    "BANKNIFTY": ("^NSEBANK", '"Bank Nifty" OR Nifty Bank index OR banking index India'),
+    "NIFTY": ("^NSEI", '"Nifty 50" OR "Nifty 50 stocks" OR "Nifty index" OR "Nifty 50 companies"'),
+    "SENSEX": ("^BSESN", '"BSE Sensex" OR "Sensex index" OR "Sensex stocks" OR "BSE 30 companies"'),
+    "BANKNIFTY": ("^NSEBANK", '"Bank Nifty" OR "Nifty Bank" OR "Bank Nifty stocks" OR "banking shares India"'),
     "USDINR": ("INR=X", "USD INR exchange rate India"),
     "GOLD": ("GC=F", "gold price"),
     "SILVER": ("SI=F", "silver price"),
@@ -126,6 +126,7 @@ TRENDS_RETRIES = 1  # 429 पर उसी स्लॉट में अति�
 TRENDS_MAX_AGE_MINUTES = 180  # asset-specific snapshots की सीमा
 CROWD_TRENDS_MAX_AGE_MINUTES = 180  # 9 Nov historical Crowd Mood freshness सीमा
 NEWS_FETCH_COOLDOWN_MINUTES = 45  # Google News RSS cooldown
+NEWS_HEADLINE_LIMIT = 12  # Maximum headlines retained for each instrument card
 # बाज़ार पर असर वाली ट्रेंडिंग खबरें: हर विषय की एक खोज
 MARKET_NEWS_TOPICS = [
     ("भारतीय बाज़ार", "India stock market Nifty Sensex today"),
@@ -313,6 +314,11 @@ def dedupe_heads(heads):
         if not dup:
             kept.append((tk, h))
     return [h for _, h in kept]
+
+
+def select_news_headlines(headlines):
+    """Keep the configured number of newest, already-deduplicated headlines for display."""
+    return list(headlines or [])[:NEWS_HEADLINE_LIMIT]
 
 
 def weighted_score(heads):
@@ -3864,7 +3870,7 @@ def process(name, sym, query, kind, events, today_str, instruments, div_events, 
         "news_fetch_error": news_snapshot["error"],
         "score": score,
         "headline_score": score,
-        "headlines": heads[:8],
+        "headlines": select_news_headlines(heads),
         "pos_n": sum(1 for h in heads if h["score"] > 0),
         "neg_n": sum(1 for h in heads if h["score"] < 0),
         **derive_card_indicator(name, sym, score, change),
