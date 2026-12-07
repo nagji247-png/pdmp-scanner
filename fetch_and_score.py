@@ -5999,7 +5999,7 @@ def crowd_trends_within_freshness(data, now_utc=None):
     valid_until_value = data.get("valid_until_utc")
     if valid_until_value is not None:
         valid_until = parse_utc_timestamp(valid_until_value)
-        if valid_until is None or now > valid_until:
+        if valid_until is None or now >= valid_until:
             return False
     return True
 
@@ -6040,7 +6040,7 @@ def normalize_external_crowd_mood(payload, now_utc=None):
     valid_until_value = payload.get("valid_until_utc")
     if valid_until_value is not None:
         valid_until = parse_utc_timestamp(valid_until_value)
-        if valid_until is None or now > valid_until:
+        if valid_until is None or now >= valid_until:
             return None
     bull, bear, neutral = (
         source.get("bull_score_pct"),
