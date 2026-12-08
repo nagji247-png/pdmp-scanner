@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T13:31:00+05:30",
+  "updated_at": "2026-12-08T14:06:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -126680,6 +126680,29 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-08|RELIANCE|BEARISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "RELIANCE",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-08",
+      "signal_time_ist": "2026-12-08T14:06:00+05:30",
+      "entry_price": 1331.5,
+      "member_prices": {},
+      "source": "NSE India direct quote API",
+      "details": {
+        "kind": "watch",
+        "change_pct": -0.56,
+        "positive_news": 1,
+        "negative_news": 3
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -126698,12 +126721,12 @@
       "sample_size": 91
     },
     "LATEST ACTIVITY ALERTS": {
-      "total": 202,
+      "total": 203,
       "correct": 38,
       "incorrect": 40,
       "flat": 1,
       "unverified": 98,
-      "pending": 25,
+      "pending": 26,
       "accuracy_pct": 48.72,
       "average_profit_pct": 4.9711,
       "average_loss_pct": 2.5953,
