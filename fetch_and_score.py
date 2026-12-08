@@ -7207,13 +7207,19 @@ def main():
     # Main Score source. Select the newest valid observation; do not combine sources.
     # Capture a Crowd Mood-only seed from the fresh internal scan before Main Score
     # can select an external Trends source. Supplemental phrases run in a separate workflow.
-    isolated_crowd_mood_seed = {
-        "requested": bool(trends_scan),
-        "request_token": now_utc.isoformat() if trends_scan else None,
-        "ok": bool(trends_scan and trends.get("ok") and isinstance(trends.get("crowd_terms"), list)),
-        "source_data_time": trends.get("source_data_time") or trends.get("as_of"),
-        "terms": trends.get("crowd_terms") if trends_scan and isinstance(trends.get("crowd_terms"), list) else [],
-    }
+    isolated_crowd_mood_seed = (
+        {
+            "requested": True,
+            "request_token": now_utc.isoformat(),
+            "ok": bool(trends.get("ok") and isinstance(trends.get("crowd_terms"), list)),
+            "source_data_time": trends.get("source_data_time") or trends.get("as_of"),
+            "terms": trends.get("crowd_terms") if isinstance(trends.get("crowd_terms"), list) else [],
+        }
+        if trends_scan else
+        previous.get("crowd_mood_seed")
+        if isinstance(previous.get("crowd_mood_seed"), dict)
+        else {"requested": False, "ok": False, "terms": []}
+    )
 
     external_trends = normalize_external_crowd_mood(
         load_json("crowd_mood_phone.json", {}), now_utc
