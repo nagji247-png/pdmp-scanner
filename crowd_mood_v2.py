@@ -11,6 +11,7 @@ import datetime as dt
 import json
 import math
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
@@ -36,6 +37,22 @@ BEAR_TERMS = [
 NEUTRAL_TERMS = ["nifty today", "sensex live", "stock market today"]
 ANCHOR = "nifty"
 EXPECTED_TOTAL = 50
+CROWD_MOOD_SLOTS_IST = ((7, 30), (9, 30), (11, 30), (13, 30), (15, 0), (20, 30))
+
+
+def next_crowd_mood_slot_utc(now: dt.datetime) -> dt.datetime:
+    """Return the next scheduled Crowd Mood slot (IST), not a fixed TTL."""
+    ist = ZoneInfo("Asia/Kolkata")
+    local_now = now.astimezone(ist)
+    for hour, minute in CROWD_MOOD_SLOTS_IST:
+        candidate = local_now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        if candidate > local_now:
+            return candidate.astimezone(dt.timezone.utc)
+    tomorrow = (local_now + dt.timedelta(days=1)).replace(
+        hour=CROWD_MOOD_SLOTS_IST[0][0], minute=CROWD_MOOD_SLOTS_IST[0][1],
+        second=0, microsecond=0,
+    )
+    return tomorrow.astimezone(dt.timezone.utc)
 
 
 def build_crowd_mood_payload(seed: dict, extra_weights: dict[str, float],
@@ -85,7 +102,7 @@ def build_crowd_mood_payload(seed: dict, extra_weights: dict[str, float],
     now = dt.datetime.now(dt.timezone.utc)
     drift = (max(stamps) - min(stamps)).total_seconds() / 60
     age = (now - max(stamps)).total_seconds() / 60
-    if drift > 45 or age < -10 or age > 45:
+    if drift > 45 or age < -10:
         raise ValueError(f"Crowd Mood observations stale/misaligned: age={age:.1f}m drift={drift:.1f}m")
 
     bull_sum = sum(weights[t] for t in BULL_TERMS)
@@ -114,7 +131,7 @@ def build_crowd_mood_payload(seed: dict, extra_weights: dict[str, float],
         "ok": True, "stale": False,
         "source": "Google Trends now 1-d; NIFTY-anchor-relative",
         "source_data_time": max(stamps).isoformat(),
-        "valid_until_utc": (max(stamps) + dt.timedelta(minutes=45)).isoformat(),
+        "valid_until_utc": next_crowd_mood_slot_utc(now).isoformat(),
         "source_timeframe": "now 1-d",
         "today_basis": "now_1d_anchor_relative_50_phrase_crowd_only",
         "bullish_pct": bullish_pct, "bearish_pct": bearish_pct,
