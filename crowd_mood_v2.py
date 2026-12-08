@@ -196,7 +196,7 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             seed["requested"] = False
             seed["status"] = "failed_seed_validation"
             data["crowd_mood_seed"] = seed
-            path.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
             return True
         try:
             extra_weights, extra_times = fetch_extra_phrase_weights(missing)
