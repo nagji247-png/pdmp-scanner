@@ -2229,7 +2229,7 @@ function renderCrowd(data) {
       moodHtml = '<div class="warn" style="font-size:20px;font-weight:900">NO TRADE — DATA UNAVAILABLE</div><div class="sub">Crowd Mood प्रतिशत सत्यापन में असफल।</div>';
     }
   } else {
-    const why = t.error || "50 वाक्यांशों का नया सत्यापित डेटा इस स्कैन में उपलब्ध नहीं।";
+    const why = "नई 50-वाक्यांश रीडिंग सत्यापन में सफल नहीं हुई; अगली निर्धारित Google Trends जाँच तक मूड नहीं दिखाया जाएगा।";
     moodHtml = `<div class="warn" style="font-size:20px;font-weight:900">NO TRADE — DATA UNAVAILABLE</div><div class="sub">${esc(why)}</div>`;
   }
 
