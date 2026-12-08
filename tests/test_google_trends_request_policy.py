@@ -166,6 +166,8 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertEqual(crowd_publisher.termux_direction("market crash"), "bear")
         self.assertEqual(crowd_publisher.termux_direction("nifty today"), "neutral")
         self.assertEqual(crowd_publisher.termux_direction("sensex jumps"), "bull")
+        self.assertEqual(crowd_publisher.termux_direction("बाजार में चढ़ाव"), "bull")
+        self.assertEqual(crowd_publisher.termux_direction("तेजी पर बिकवाली"), "bear")
         self.assertEqual(crowd_publisher.termux_direction("sensex ucchal"), "bull")
         self.assertEqual(crowd_publisher.termux_direction("share market gir gaya"), "bear")
         self.assertEqual(crowd_publisher.termux_direction("sensex dhadam"), "bear")
