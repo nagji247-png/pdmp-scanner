@@ -5784,7 +5784,8 @@ def is_google_trends_rate_limited(message):
 
 def should_persist_google_trends_cooldown(event_name, error):
     """Persist the next-slot cooldown after any Google Trends 429, including manual runs."""
-    return is_google_trends_rate_limited(error)
+    # Retry is handled in the HTTP request layer; do not persist a next-slot cooldown.
+    return False
 
 
 def should_run_asset_directional_diagnostics(slot_id):
@@ -5792,7 +5793,7 @@ def should_run_asset_directional_diagnostics(slot_id):
     return str(slot_id or "").strip() == "1900"
 
 
-GOOGLE_TRENDS_SLOT_TIMES_IST = ("09:15", "11:00", "13:00", "19:00")
+GOOGLE_TRENDS_SLOT_TIMES_IST = ("07:30", "09:30", "11:30", "13:30", "15:00", "20:30")
 
 
 def next_google_trends_slot_time(now_utc):
@@ -5839,7 +5840,7 @@ def google_trends_cooldown_active(trends, now_utc):
     until = google_trends_cooldown_until(trends)
     if until is None or not isinstance(now_utc, dt.datetime) or now_utc.tzinfo is None:
         return False
-    return now_utc.astimezone(dt.timezone.utc) < until.astimezone(dt.timezone.utc)
+    return False  # 429 handling uses bounded 2/5/10-minute retries, never a slot cooldown.
 
 
 def _google_trends_request_throttle(function):
@@ -5879,23 +5880,33 @@ def _google_trends_request_throttle(function):
                     )
                     time.sleep(wait_seconds)
 
-            try:
-                response = original_request(
-                    session, method, url, *request_args, **request_kwargs
-                )
-                state["requests"] += 1
-                if getattr(response, "status_code", None) == 429:
+            retry_delays = (120, 300, 600)
+            for attempt in range(len(retry_delays) + 1):
+                try:
+                    response = original_request(
+                        session, method, url, *request_args, **request_kwargs
+                    )
+                    state["requests"] += 1
+                    state["last_request_end"] = time.monotonic()
+                    if getattr(response, "status_code", None) != 429:
+                        return response
+                    if attempt >= len(retry_delays):
+                        print(
+                            "GOOGLE_TRENDS_RATE_LIMIT_STOP: HTTP 429 after 3 retries; "
+                            "scan stopped without a next-slot cooldown"
+                        )
+                        raise requests.exceptions.HTTPError(
+                            "Google Trends HTTP 429 after retries at 2, 5 and 10 minutes",
+                            response=response,
+                        )
+                    delay = retry_delays[attempt]
                     print(
-                        "GOOGLE_TRENDS_RATE_LIMIT_STOP: HTTP 429; "
-                        "no retry and no secondary Google Trends requests in this run"
+                        "GOOGLE_TRENDS_429_RETRY "
+                        f"attempt={attempt + 1}/3 wait_seconds={delay}"
                     )
-                    raise requests.exceptions.HTTPError(
-                        "Google Trends HTTP 429 Too Many Requests; immediate stop",
-                        response=response,
-                    )
-                return response
-            finally:
-                state["last_request_end"] = time.monotonic()
+                    time.sleep(delay)
+                finally:
+                    state["last_request_end"] = time.monotonic()
 
         requests.sessions.Session.request = controlled_request
         try:
@@ -5903,7 +5914,7 @@ def _google_trends_request_throttle(function):
             print(
                 "GOOGLE_TRENDS_HTTP_THROTTLE_SUMMARY "
                 f"google_requests={state['requests']} gap_seconds=15-30 "
-                "methods=GET,POST retry_on_429=0"
+                "methods=GET,POST retry_on_429=2,5,10m"
             )
             return result
         finally:
@@ -6474,7 +6485,7 @@ def update_participant_oi_history(*snapshots):
 
 def compact_trends_slot_evidence(trends):
     """Keep compact, point-in-time proof for each scheduled Google Trends slot."""
-    labels = {"0915": "09:15", "1100": "11:00", "1300": "13:00", "1900": "19:00"}
+    labels = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "1500": "15:00", "2030": "20:30"}
     daily = trends.get("daily_slots") if isinstance(trends, dict) else {}
     daily = daily if isinstance(daily, dict) else {}
     records = daily.get("slots") if isinstance(daily.get("slots"), dict) else {}
@@ -7011,7 +7022,7 @@ def main():
             trends["rate_limit_cooldown_until"] = previous_trends["rate_limit_cooldown_until"]
     # चारों निर्धारित IST स्लॉट का दैनिक हिसाब; किसी एक स्लॉट की विफलता पर Crowd प्रतिशत नहीं दिखेंगे।
     slot_id = os.getenv("TRENDS_SLOT", "").strip()
-    slot_labels = {"0915": "09:15", "1100": "11:00", "1300": "13:00", "1900": "19:00"}
+    slot_labels = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "1500": "15:00", "2030": "20:30"}
     slot_date = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
     prior_slot_state = previous_trends.get("daily_slots") or {}
     if prior_slot_state.get("date") != slot_date:
@@ -7098,7 +7109,7 @@ def main():
                 "error": trends.get("error", "इस स्लॉट में वैध Google Trends डेटा नहीं मिला"),
             }
 
-    required_slots = ("0915", "1100", "1300", "1900")
+    required_slots = ("0730", "0930", "1130", "1330", "1500", "2030")
     slot_records = slot_state["slots"]
     all_slots_ok = all(
         isinstance(slot_records.get(key), dict) and slot_records[key].get("status") == "success"
@@ -7166,15 +7177,15 @@ def main():
             ("neutral_pct", "neutral_score_pct"),
         ):
             trends[output_key] = round(
-                sum(float(slot_records[key][field]) for key in required_slots) / 4, 1
+                sum(float(slot_records[key][field]) for key in required_slots) / 6, 1
             )
         trends["crowd_bull_pct"] = round(
-            sum(float(slot_records[key].get("crowd_pct") or 0) for key in required_slots) / 4, 1
+            sum(float(slot_records[key].get("crowd_pct") or 0) for key in required_slots) / 6, 1
         )
         trends["ok"] = True
         trends["stale"] = False
-        trends["daily_label"] = "चारों निर्धारित स्लॉट का औसत"
-        trends["as_of"] = slot_records["1900"].get("source_data_time")
+        trends["daily_label"] = "छह निर्धारित स्लॉट का औसत"
+        trends["as_of"] = slot_records["2030"].get("source_data_time")
     elif not all_slots_ok:
         # निर्धारित स्लॉट का दैनिक औसत अधूरा हो तो भी इसी रन की ताज़ा,
         # timestamp-validated reading को Crowd Score से न हटाएँ।
