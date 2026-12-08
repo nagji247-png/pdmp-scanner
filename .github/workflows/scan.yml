@@ -79,6 +79,8 @@ on:
     - cron: "0 4 * * *"
     - cron: "0 6 * * *"
     - cron: "0 8 * * *"
+    - cron: "30 9 * * *"
+    - cron: "0 15 * * *"
     # Daily participant OI research/backtest after EOD archive refresh (20:45 IST).
     - cron: "15 15 * * *"
   workflow_dispatch:
