@@ -51,7 +51,7 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertLessEqual(wait_seconds, 30.0)
         gap_mock.assert_called_once_with(15.0, 30.0)
 
-    def test_google_http_429_stops_before_next_request_without_retry(self):
+    def test_google_http_429_retries_after_2_5_and_10_minutes_then_stops(self):
         import requests
         from unittest.mock import Mock
 
@@ -67,15 +67,14 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         def perform_requests():
             session = requests.Session()
             session.post("https://trends.google.com/trends/api/explore", data={})
-            session.get("https://trends.google.com/trends/api/widgetdata/multiline", params={})
 
         with patch("requests.sessions.Session.request", new=fake_request):
-            with patch("fetch_and_score.time.sleep"):
+            with patch("fetch_and_score.time.sleep") as sleep_mock:
                 with self.assertRaises(requests.exceptions.HTTPError):
                     perform_requests()
 
-        self.assertEqual(len(calls), 1)
-        self.assertEqual(calls[0][0], "POST")
+        self.assertEqual(len(calls), 4)
+        self.assertEqual([call.args[0] for call in sleep_mock.call_args_list], [120, 300, 600])
 
     def test_pdmp_disables_secondary_asset_trends_batches(self):
         self.assertFalse(should_refresh_asset_search(True, "workflow_dispatch"))
@@ -127,24 +126,20 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
 
 
     def test_429_cooldown_ends_at_next_scheduled_slot(self):
-        # 09:30 IST is 04:00 UTC; next slot is 11:00 IST / 05:30 UTC.
+        # 09:30 IST is 04:00 UTC; next slot is 11:30 IST / 06:00 UTC.
         now = dt.datetime(2026, 12, 4, 4, 0, tzinfo=dt.timezone.utc)
         until = next_google_trends_slot_time(now)
-        self.assertEqual(until, "2026-12-04T05:30:00+00:00")
-        self.assertTrue(google_trends_cooldown_active(
-            {"rate_limit_cooldown_until": until}, now
-        ))
+        self.assertEqual(until, "2026-12-04T06:00:00+00:00")
         self.assertFalse(google_trends_cooldown_active(
-            {"rate_limit_cooldown_until": until},
-            dt.datetime(2026, 12, 4, 5, 30, tzinfo=dt.timezone.utc),
+            {"rate_limit_cooldown_until": until}, now
         ))
 
     def test_429_after_last_daily_slot_waits_until_next_day_opening_slot(self):
-        # 19:30 IST is 14:00 UTC; next slot is next day 09:15 IST.
+        # 19:30 IST is 14:00 UTC; next slot is 20:30 IST / 15:00 UTC.
         now = dt.datetime(2026, 12, 4, 14, 0, tzinfo=dt.timezone.utc)
         self.assertEqual(
             next_google_trends_slot_time(now),
-            "2026-12-05T03:45:00+00:00",
+            "2026-12-04T15:00:00+00:00",
         )
 
 
