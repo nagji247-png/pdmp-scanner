@@ -7301,6 +7301,9 @@ def main():
 
     # A separately published, fully validated 24h Crowd Mood reading is also a
     # Main Score source. Select the newest valid observation; do not combine sources.
+    # Keep the separately computed 50-phrase Crowd Mood before Main Score may select an external Trends source.
+    isolated_crowd_mood = trends.get("crowd_mood_v2") if trends_scan and isinstance(trends.get("crowd_mood_v2"), dict) else None
+
     external_trends = normalize_external_crowd_mood(
         load_json("crowd_mood_phone.json", {}), now_utc
     )
@@ -7374,8 +7377,8 @@ def main():
     result["trends"] = trends
     # Separate Crowd Mood panel data: never feed this field into Main Score or Trap Detector.
     result["crowd_mood"] = (
-        trends.get("crowd_mood_v2")
-        if trends_scan and isinstance(trends.get("crowd_mood_v2"), dict)
+        isolated_crowd_mood
+        if isinstance(isolated_crowd_mood, dict)
         else {"ok": False, "stale": False, "error": "इस स्कैन में नया Crowd Mood डेटा उपलब्ध नहीं"}
     )
     # Refresh asset-specific Search on scheduled slots and explicit manual scans.
