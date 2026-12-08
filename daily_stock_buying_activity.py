@@ -25,6 +25,51 @@ def read_json(path: Path):
         raise RuntimeError(f"cannot read {path}: {exc}") from exc
 
 
+
+
+def latest_archive_date(archive):
+    """Return the latest valid ISO exchange date in a dated archive."""
+    records = archive.get("records", []) if isinstance(archive, dict) else []
+    dates = []
+    for record in records:
+        if not isinstance(record, dict) or not record.get("date"):
+            continue
+        try:
+            dates.append(dt.date.fromisoformat(str(record["date"])).isoformat())
+        except ValueError:
+            continue
+    return max(dates) if dates else None
+
+
+def report_refresh_decision(cm_archive, fo_archive, report):
+    """Refresh only when cash and F&O archives contain the same latest session.
+
+    The CM archive is the report's price/volume date; the F&O archive supplies
+    same-session stock-futures OI. Never rebuild a report from an older cash
+    session merely because a newer F&O archive triggered the workflow.
+    """
+    cash_date = latest_archive_date(cm_archive)
+    fo_date = latest_archive_date(fo_archive)
+    report = report if isinstance(report, dict) else {}
+    report_oi_date = (report.get("strong_diagnostics") or {}).get("current_fo_record_date")
+    report_cash_date = report.get("as_of")
+
+    if not cash_date:
+        return {"refresh": False, "reason": "NSE CM archive has no dated session",
+                "latest_cash_date": None, "latest_oi_date": fo_date}
+    if not fo_date:
+        return {"refresh": False, "reason": "NSE F&O archive has no dated session",
+                "latest_cash_date": cash_date, "latest_oi_date": None}
+    if cash_date != fo_date:
+        return {"refresh": False, "reason": "CM/F&O session dates do not match; wait for both archives",
+                "latest_cash_date": cash_date, "latest_oi_date": fo_date}
+
+    fresh = report_cash_date == cash_date and report_oi_date == fo_date
+    return {"refresh": not fresh,
+            "reason": "report already matches both archives" if fresh else "report is behind the aligned CM/F&O archives",
+            "latest_cash_date": cash_date, "latest_oi_date": fo_date}
+
+
 def finite_number(value):
     try:
         result = float(value)
