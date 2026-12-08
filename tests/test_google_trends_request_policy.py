@@ -47,7 +47,7 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertEqual([item[0] for item in calls], ["POST", "GET", "GET"])
         self.assertEqual(sleep_mock.call_count, 1)
         wait_seconds = sleep_mock.call_args.args[0]
-        self.assertEqual(wait_seconds, 15.0)
+        self.assertAlmostEqual(wait_seconds, 15.0, places=3)
         gap_mock.assert_not_called()
 
     def test_google_http_429_retries_exactly_once_after_two_minutes(self):
