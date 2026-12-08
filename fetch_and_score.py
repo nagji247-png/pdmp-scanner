@@ -5967,6 +5967,7 @@ def _google_trends_request_throttle(function):
         requests.sessions.Session.request = controlled_request
         try:
             result = function(*args, **kwargs)
+            ensure_budget("after_scan")
             print(
                 "GOOGLE_TRENDS_HTTP_THROTTLE_SUMMARY "
                 f"google_requests={state['requests']} gap_seconds=15 "
