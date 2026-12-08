@@ -66228,16 +66228,17 @@
     "daily_status_note": "दैनिक औसत अधूरा (समय-सीमा पार: 13:30; बाकी: 07:30, 09:30, 11:30, 15:00, 20:30)"
   },
   "crowd_mood_seed": {
-    "requested": true,
+    "requested": false,
     "request_token": "2026-12-08T20:05:57.531715+00:00",
     "ok": false,
     "source_data_time": null,
-    "terms": []
+    "terms": [],
+    "status": "failed_primary_seed"
   },
   "crowd_mood": {
     "ok": false,
     "stale": false,
-    "error": "नई Crowd Mood reading तैयार हो रही है"
+    "error": "इस स्कैन में 50 वाक्यांशों के Crowd Mood के लिए वैध आधार डेटा नहीं मिला"
   },
   "component_score_method": {
     "mode": "per_asset_verified_components_shadow",
