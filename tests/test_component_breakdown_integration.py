@@ -7,12 +7,11 @@ import fetch_and_score
 
 
 class ComponentBreakdownIntegrationTests(unittest.TestCase):
-    def test_bounded_asset_search_refresh_runs_for_manual_dispatch_only(self):
-        self.assertTrue(fetch_and_score.should_refresh_asset_search(True, "workflow_dispatch"))
-        self.assertFalse(fetch_and_score.should_refresh_asset_search(True, "push"))
-        self.assertFalse(fetch_and_score.should_refresh_asset_search(False, "push"))
-        self.assertFalse(fetch_and_score.should_refresh_asset_search(True, "schedule"))
-        self.assertFalse(fetch_and_score.should_refresh_asset_search(True, "repository_dispatch"))
+    def test_pdmp_disables_secondary_asset_search_refresh_for_all_run_types(self):
+        for event in ("workflow_dispatch", "push", "schedule", "repository_dispatch"):
+            with self.subTest(event=event):
+                self.assertFalse(fetch_and_score.should_refresh_asset_search(True, event))
+        self.assertFalse(fetch_and_score.should_refresh_asset_search(False, "workflow_dispatch"))
 
     def test_global_trends_mood_percentages_use_real_three_way_group_weights(self):
         queries = {
