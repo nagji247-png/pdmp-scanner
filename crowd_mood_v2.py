@@ -184,10 +184,20 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
         seed["requested"] = False
         seed["status"] = "failed_primary_seed"
     else:
-        missing = [term for term in {**{t: "bull" for t in BULL_TERMS},
-                                      **{t: "bear" for t in BEAR_TERMS},
-                                      **{t: "neutral" for t in NEUTRAL_TERMS}}
-                   if term not in {x.get("term") for x in seed.get("terms", []) if isinstance(x, dict)}]
+        approved = list(dict.fromkeys(BULL_TERMS + BEAR_TERMS + NEUTRAL_TERMS))
+        seed_terms = {x.get("term") for x in seed.get("terms", []) if isinstance(x, dict)}
+        missing = [term for term in approved if term not in seed_terms]
+        reusable = len(set(approved).intersection(seed_terms))
+        if len(approved) != 50 or reusable != 33 or len(missing) != 17:
+            data["crowd_mood"] = {
+                "ok": False, "stale": False,
+                "error": f"Crowd Mood seed phrase coverage invalid: reusable={reusable}/33 additional={len(missing)}/17",
+            }
+            seed["requested"] = False
+            seed["status"] = "failed_seed_validation"
+            data["crowd_mood_seed"] = seed
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\\n", encoding="utf-8")
+            return True
         try:
             extra_weights, extra_times = fetch_extra_phrase_weights(missing)
             data["crowd_mood"] = build_crowd_mood_payload(seed, extra_weights, extra_times)
