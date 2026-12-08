@@ -2204,7 +2204,10 @@ function renderCrowd(data) {
   const hasFreshOneDayMood = t.ok === true && !t.stale
     && t.source_timeframe === "now 1-d"
     && t.today_basis === "now_1d_anchor_relative_50_phrase_crowd_only"
-    && t.phrase_count === 50;
+    && t.phrase_count === 50
+    && typeof t.valid_until_utc === "string"
+    && Number.isFinite(Date.parse(t.valid_until_utc))
+    && Date.parse(t.valid_until_utc) > Date.now();
   if (hasFreshOneDayMood) {
     const bull = Number(t.bullish_pct);
     const bear = Number(t.bearish_pct);
@@ -2220,7 +2223,7 @@ function renderCrowd(data) {
         ${t.source_data_time ? `<div class="sub">स्रोत: Google Trends · समय: ${esc(istTime(t.source_data_time))}</div>` : ""}
         <div style="margin:12px 0 8px;font-size:25px;font-weight:900;letter-spacing:.2px;color:${color}">${esc(state)}</div>
         <div class="mood-bar"><div class="mood-bull" style="width:${bull}%"></div><div class="mood-bear" style="width:${bear}%"></div></div>
-        <div class="mood-split" style="flex-wrap:wrap;gap:6px"><span class="pos">बुलिश ${bull.toFixed(1)}%</span><span class="neg">बियरिश ${bear.toFixed(1)}%</span><span style="color:#aab4c4">NEUTRAL Search Share ${neutralShare.toFixed(1)}%</span></div>
+        <div class="mood-split" style="flex-wrap:wrap;gap:6px"><span class="pos">बुलिश ${bull.toFixed(1)}%</span><span class="neg">बियरिश ${bear.toFixed(1)}%</span><span style="color:#aab4c4">NEUTRAL खोज हिस्सा ${neutralShare.toFixed(1)}%</span></div>
       `;
     } else {
       moodHtml = '<div class="warn" style="font-size:20px;font-weight:900">NO TRADE — DATA UNAVAILABLE</div><div class="sub">Crowd Mood प्रतिशत सत्यापन में असफल।</div>';
