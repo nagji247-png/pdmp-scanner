@@ -163,6 +163,7 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertEqual(sum(map(len, (crowd_publisher.BULL_TERMS, crowd_publisher.BEAR_TERMS, crowd_publisher.NEUTRAL_TERMS, crowd_publisher.INFORMATIONAL_TERMS))), 50)
         self.assertEqual(crowd_publisher.ANCHOR, "nifty")
         self.assertEqual(crowd_publisher.termux_direction("market rally"), "bull")
+        self.assertEqual(crowd_publisher.termux_direction("stock market gains"), "bull")
         self.assertEqual(crowd_publisher.termux_direction("market crash"), "bear")
         self.assertEqual(crowd_publisher.termux_direction("nifty today"), "neutral")
         self.assertEqual(crowd_publisher.termux_direction("sensex jumps"), "bull")
