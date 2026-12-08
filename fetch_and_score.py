@@ -5788,8 +5788,8 @@ def should_persist_google_trends_cooldown(event_name, error):
 
 
 def should_run_asset_directional_diagnostics(slot_id):
-    """Run the six extra phrase batches once daily, in the final scheduled slot."""
-    return str(slot_id or "").strip() == "1900"
+    """Keep optional per-asset phrase batches disabled to protect the Trends quota."""
+    return False
 
 
 GOOGLE_TRENDS_SLOT_TIMES_IST = ("07:30", "09:30", "11:30", "13:30", "15:00", "20:30")
@@ -5835,7 +5835,7 @@ def google_trends_cooldown_until(trends):
 
 
 def google_trends_cooldown_active(trends, now_utc):
-    """Block manual and scheduled scans until the next scheduled slot after a 429."""
+    """Persisted next-slot cooldowns are disabled; retries are bounded per request."""
     until = google_trends_cooldown_until(trends)
     if until is None or not isinstance(now_utc, dt.datetime) or now_utc.tzinfo is None:
         return False
@@ -5845,9 +5845,8 @@ def google_trends_cooldown_active(trends, now_utc):
 def _google_trends_request_throttle(function):
     """Throttle every Google GET/POST at the shared requests.Session.request layer.
 
-    Wait 15-30 seconds after each completed Google HTTP request. A 429 is
-    returned to pytrends unchanged so the current scan stops immediately;
-    there is no same-run retry or secondary Trends batch.
+    Wait 15-30 seconds between Google HTTP requests. On HTTP 429, retry the
+    same request after 2, 5 and 10 minutes, then stop without a slot cooldown.
     """
     @wraps(function)
     def wrapped(*args, **kwargs):
