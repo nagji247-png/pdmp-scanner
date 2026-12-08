@@ -50,16 +50,29 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertAlmostEqual(result["neutral_search_share_pct"], 2.1, places=1)
         self.assertGreater(dt.datetime.fromisoformat(result["valid_until_utc"]), dt.datetime.now(dt.timezone.utc))
 
-    def test_insufficient_directional_interest_fails_closed(self):
+    def test_no_directional_interest_fails_closed(self):
         seed, extras, stamps = self._seed_and_extras()
-        for term in crowd.BULL_TERMS:
-            if term not in {x["term"] for x in seed["terms"]}:
+        for term in crowd.BULL_TERMS + crowd.BEAR_TERMS:
+            if term in extras:
                 extras[term] = 0
         for item in seed["terms"]:
-            if item["term"] in crowd.BULL_TERMS:
+            if item["term"] in crowd.BULL_TERMS + crowd.BEAR_TERMS:
                 item["now"] = 0
         with self.assertRaises(ValueError):
             crowd.build_crowd_mood_payload(seed, extras, stamps)
+
+    def test_one_sided_directional_interest_can_show_a_100_percent_bias(self):
+        seed, extras, stamps = self._seed_and_extras()
+        for term in crowd.BEAR_TERMS:
+            if term in extras:
+                extras[term] = 0
+        for item in seed["terms"]:
+            if item["term"] in crowd.BEAR_TERMS:
+                item["now"] = 0
+        result = crowd.build_crowd_mood_payload(seed, extras, stamps)
+        self.assertEqual(result["bullish_pct"], 100.0)
+        self.assertEqual(result["bearish_pct"], 0.0)
+        self.assertEqual(result["state"], "EXTREMELY BULLISH")
 
     def test_extra_terms_are_fetched_in_five_anchor_relative_groups(self):
         seed, extras, stamps = self._seed_and_extras()
