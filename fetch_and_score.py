@@ -101,8 +101,8 @@ FEAR_TERMS = ["nifty crash", "stock market crash", "sensex fall"]
 # Google Trends हर अनुरोध में अधिकतम 5 शब्द लेता है, इसलिए शब्द 4-4 के समूहों में जाते हैं,
 # और हर समूह के साथ ANCHOR शब्द जोड़ा जाता है, ताकि अलग अनुरोधों के नंबर तुलनीय बनें।
 ANCHOR = "nifty"
-# ऐतिहासिक सफल Crowd Mood सेटिंग: 8 English + 8 हिंदी bullish और bearish phrases.
-# Google Trends की 5-term सीमा के कारण 4 phrases + nifty anchor प्रति payload.
+# Crowd Mood में अंग्रेज़ी, Hinglish और देवनागरी के 50 phrases हैं।
+# हर Google Trends payload में 4 phrases + nifty anchor (अधिकतम 5 terms) रहते हैं।
 BULL_TERMS = [
     "market rally", "market recovery", "nifty breakout", "stock market gains",
     "बाजार में तेजी", "शेयर बाजार में तेजी", "निफ्टी में तेजी", "बाजार में चढ़ाव",
@@ -5991,12 +5991,12 @@ def _termux_24h_google_trends():
     bear = BEAR_TERMS
     neutral = NEUTRAL_TERMS
     informational = INFORMATIONAL_TERMS
-    bw=set("""target rally rise up upar high record bull bullish jump jumps surge gain breakout recovery recover bounce uptrend tezi tez badhega badhegi chadhega chadhav ucchal टारगेट रैली तेज़ी तेजी उछाल ऊपर बुलिश बढ़ेगा बढ़ेगी रिकवरी ब्रेकआउट""".split())
+    bw=set("""target rally rise up upar high record bull bullish jump jumps surge gain breakout recovery recover bounce uptrend tezi tez badhega badhegi chadhega chadhav चढ़ाव ucchal टारगेट रैली तेज़ी तेजी उछाल ऊपर बुलिश बढ़ेगा बढ़ेगी रिकवरी ब्रेकआउट""".split())
     rw=set("""fall falls crash down drop low bear bearish slump decline sell-off selloff correction correct downtrend weakness gir girawat gaya girega giregi neeche mandi tutega dhadam गिरावट गिरेगा गिरेगी नीचे मंदी बेयरिश बिकवाली टूटेगा धड़ाम करेक्शन""".split())
     nw=set("""sideways sideway flat stable stability rangebound range-bound consolidation consolidating unchanged steady today live price option chain prediction current आज लाइव भाव कीमत ऑप्शन चेन भविष्यवाणी वर्तमान सपाट स्थिर""".split())
     iw=set("""news chart index market stock share sensex nifty bank expiry what meaning history hours volume oi fii dii buy buying खरीद खरीदने चाहिए समाचार चार्ट शेयर बाजार बाज़ार निफ्टी सेंसेक्स बैंक ऑप्शन चेन भविष्यवाणी""".split())
     def classify(term):
-        if str(term).lower() == "nifty sell on rise":
+        if str(term).lower() in {"nifty sell on rise", "तेजी पर बिकवाली"}:
             return "bear"
         t=set(re.findall(r"[\w\u0900-\u097F-]+",str(term).lower()))
         b1=bool(t & bw); r1=bool(t & rw)
