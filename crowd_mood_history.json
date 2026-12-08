@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Daily extreme crowd events and scan-time index quote evidence; research only",
-  "updated_at": "2026-12-08T04:52:00+00:00",
+  "updated_at": "2026-12-08T04:54:00+00:00",
   "events": [
     {
       "event_key": "2026-10-20|legacy|EXTREME_BEARISH",
@@ -40813,6 +40813,48 @@
       "price": 64621.85,
       "price_as_of": "08/12/2026",
       "price_time": "10:21 AM IST",
+      "quote_market_date": "2026-12-08",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-08T04:54:00+00:00",
+      "scan_market_date": "2026-12-08",
+      "market_date": "2026-12-08",
+      "index": "NIFTY",
+      "price": 26074.2,
+      "price_as_of": "08/12/2026",
+      "price_time": "10:24 AM IST",
+      "quote_market_date": "2026-12-08",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-08T04:54:00+00:00",
+      "scan_market_date": "2026-12-08",
+      "market_date": "2026-12-08",
+      "index": "SENSEX",
+      "price": 84984.26,
+      "price_as_of": "08/12/2026",
+      "price_time": "10:23 AM IST",
+      "quote_market_date": "2026-12-08",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "Google Finance direct SENSEX quote",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-08T04:54:00+00:00",
+      "scan_market_date": "2026-12-08",
+      "market_date": "2026-12-08",
+      "index": "BANKNIFTY",
+      "price": 64619.2,
+      "price_as_of": "08/12/2026",
+      "price_time": "10:24 AM IST",
       "quote_market_date": "2026-12-08",
       "quote_kind": "intraday_or_unknown",
       "price_source": "NSE India allIndices API",
