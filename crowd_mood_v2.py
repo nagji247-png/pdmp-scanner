@@ -93,7 +93,7 @@ def build_crowd_mood_payload(seed: dict, extra_weights: dict[str, float],
     neutral_sum = sum(weights[t] for t in NEUTRAL_TERMS)
     directional_sum = bull_sum + bear_sum
     all_sum = directional_sum + neutral_sum
-    if all_sum < 0.01 or bull_sum < 0.01 or bear_sum < 0.01:
+    if all_sum < 0.01 or directional_sum < 0.01:
         raise ValueError(f"Crowd Mood directional interest insufficient: bull={bull_sum:.3f} bear={bear_sum:.3f}")
 
     bullish_pct = round(bull_sum / directional_sum * 100, 1)
