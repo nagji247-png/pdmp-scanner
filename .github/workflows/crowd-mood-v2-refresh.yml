@@ -68,7 +68,7 @@ jobs:
           current["crowd_mood"] = candidate.get("crowd_mood") or {"ok": False, "stale": False}
           current["crowd_mood_seed"] = candidate_seed
           current_path.write_text(
-              json.dumps(current, ensure_ascii=False, indent=2, allow_nan=False) + "\\n",
+              json.dumps(current, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
               encoding="utf-8",
           )
           print("CROWD_MOOD_V2_MERGED request_token=" + token)
