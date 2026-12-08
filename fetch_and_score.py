@@ -5845,7 +5845,7 @@ def google_trends_cooldown_active(trends, now_utc):
 def _google_trends_request_throttle(function):
     """Throttle Google requests and enforce a hard seven-minute Trends budget.
 
-    Keep 15-30 second request spacing and the 2/5/10-minute 429 retry schedule,
+    Keep a fixed 15-second minimum request spacing and the 2/5/10-minute 429 retry schedule,
     but start a retry only when its delay and a minimum request gap fit inside
     the one scan-wide 420-second deadline. Never create a next-slot cooldown.
     """
@@ -5888,7 +5888,7 @@ def _google_trends_request_throttle(function):
 
             remaining = ensure_budget("before_request")
             if state["last_request_end"] is not None:
-                target_gap = random.uniform(15.0, 30.0)
+                target_gap = 15.0
                 elapsed = time.monotonic() - state["last_request_end"]
                 wait_seconds = max(0.0, target_gap - elapsed)
                 if wait_seconds:
@@ -5969,7 +5969,7 @@ def _google_trends_request_throttle(function):
             result = function(*args, **kwargs)
             print(
                 "GOOGLE_TRENDS_HTTP_THROTTLE_SUMMARY "
-                f"google_requests={state['requests']} gap_seconds=15-30 "
+                f"google_requests={state['requests']} gap_seconds=15 "
                 "retry_on_429=2,5,10m_if_within_budget total_budget_seconds=420"
             )
             return result
