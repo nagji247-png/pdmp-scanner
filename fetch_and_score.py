@@ -7100,9 +7100,10 @@ def main():
                 _local_stamp.date(), dt.time.fromisoformat(slot_labels[_key]), tzinfo=ist_tz
             )
             # आख़िरी observation स्लॉट से 6 घंटे से ज़्यादा पुराना या
-            # स्लॉट के 15 मिनट से ज़्यादा आगे का हो तो success न गिनें।
+            # स्लॉट के 45 मिनट की recovery grace से आगे का हो तो success न गिनें।
+            # A valid recovery may finish later than the slot time; allow the full grace.
             observation_lag = (_expected - _local_stamp).total_seconds() / 60
-            if observation_lag < -15 or observation_lag > TRENDS_MAX_AGE_MINUTES:
+            if observation_lag < -45 or observation_lag > TRENDS_MAX_AGE_MINUTES:
                 slot_state["slots"].pop(_key, None)
                 continue
 
