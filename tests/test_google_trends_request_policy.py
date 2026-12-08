@@ -106,10 +106,10 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertNotIn("private response body", note)
 
 
-    def test_phrase_diagnostics_run_only_in_1900_slot(self):
-        self.assertTrue(should_run_asset_directional_diagnostics("1900"))
-        for slot in ("0915", "1100", "1300", "", None):
-            self.assertFalse(should_run_asset_directional_diagnostics(slot))
+    def test_optional_asset_phrase_diagnostics_are_disabled_for_all_slots(self):
+        for slot in ("0730", "0930", "1130", "1330", "1500", "2030", "1900", "", None):
+            with self.subTest(slot=slot):
+                self.assertFalse(should_run_asset_directional_diagnostics(slot))
 
     def test_rate_limit_detection_covers_common_provider_messages(self):
         for message in (
