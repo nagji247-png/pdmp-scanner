@@ -7022,43 +7022,25 @@ def main():
     )
 
     if trends_scan:
-        # Every run, including Manual Scan, honors the persisted 429 cooldown.
-        # A manual trigger must not bypass Google's rate-limit protection.
-        if google_trends_cooldown_active(previous_trends, now_utc):
-            cooldown_until = google_trends_cooldown_until(previous_trends)
+        # No persistent/next-slot cooldown: each scheduled or manual scan gets
+        # its own bounded 7-minute attempt with one 2-minute retry on HTTP 429.
+        fresh_trends = fetch_trends()
+        if fresh_trends.get("ok"):
+            trends = fresh_trends
+            trends["stale"] = False
+            trends["as_of"] = fresh_trends.get("source_data_time")
+            trends["cached"] = False
+            trends["refresh_policy_hours"] = None
+        else:
             trends = {
                 "ok": False, "stale": False, "cached": False,
-                "error": "Google Trends 429 cooldown सक्रिय; अगला नियंत्रित प्रयास निर्धारित स्लॉट पर होगा",
-                "rate_limit_cooldown_until": cooldown_until.isoformat(),
+                "error": fresh_trends.get("error", "Google Trends की नई reading उपलब्ध नहीं")
             }
-            print(
-                "Google Trends request skipped during persisted 429 cooldown; "
-                f"next_allowed={cooldown_until.isoformat()}"
-            )
-        else:
-            fresh_trends = fetch_trends()
-            if fresh_trends.get("ok"):
-                trends = fresh_trends
-                trends.pop("rate_limit_cooldown_until", None)
-                trends["stale"] = False
-                trends["as_of"] = fresh_trends.get("source_data_time")
-                trends["cached"] = False
-                trends["refresh_policy_hours"] = None
-            else:
-                trends = {
-                    "ok": False, "stale": False, "cached": False,
-                    "error": fresh_trends.get("error", "Google Trends की नई reading उपलब्ध नहीं")
-                }
-                if should_persist_google_trends_cooldown(os.getenv("GITHUB_EVENT_NAME", ""), trends.get("error")):
-                    trends["rate_limit_cooldown_until"] = next_google_trends_slot_time(now_utc)
-                    print(
-                        "Google Trends 429 cooldown persisted until next scheduled slot: "
-                        f"{trends['rate_limit_cooldown_until']}"
-                    )
-                elif is_google_trends_rate_limited(trends.get("error")):
-                    print(
-                        "Google Trends 429 retries exhausted; this scan failed without a next-slot cooldown"
-                    )
+            if is_google_trends_rate_limited(trends.get("error")):
+                print(
+                    "Google Trends 429 retries exhausted; this scan failed; "
+                    "no persistent cooldown was created"
+                )
     elif previous_trends.get("ok") and previous_trends_has_scores and not previous_trends_all_zero:
         if trends_within_freshness(previous_trends, now_utc):
             trends = dict(previous_trends)
@@ -7075,8 +7057,6 @@ def main():
             "ok": False, "stale": False, "cached": False,
             "error": "नई Google Trends reading उपलब्ध नहीं; अगला तय स्कैन आने पर जाँच होगी"
         }
-        if previous_trends.get("rate_limit_cooldown_until"):
-            trends["rate_limit_cooldown_until"] = previous_trends["rate_limit_cooldown_until"]
     # चारों निर्धारित IST स्लॉट का दैनिक हिसाब; किसी एक स्लॉट की विफलता पर Crowd प्रतिशत नहीं दिखेंगे।
     slot_id = os.getenv("TRENDS_SLOT", "").strip()
     slot_labels = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "1500": "15:00", "2030": "20:30"}
@@ -7172,53 +7152,11 @@ def main():
         isinstance(slot_records.get(key), dict) and slot_records[key].get("status") == "success"
         for key in required_slots
     )
-    # अगर इस रन में नई reading नहीं मिली, तो आज के slots में सबसे नई
-    # सफल reading को 6 घंटे तक दिखाएँ; पुरानी/दूसरे दिन की reading नहीं।
-    # A failed scheduled refresh (including 429/cooldown) must not let an older slot reading
-    # enter the published Main Score. The Crowd Mood panel keeps its existing cached-display behavior.
+    # A failed scheduled refresh must hide the previous Crowd Mood reading.
+    # Do not resurrect an earlier successful slot after the current attempt fails.
     main_score_trends_refresh_failed = bool(
-        not trends.get("external_source_valid") and (
-            trends.get("rate_limit_cooldown_until")
-            or (trends_scan and not trends.get("ok"))
-            or (not trends.get("ok") and is_google_trends_rate_limited(trends.get("error")))
-        )
+        not trends.get("external_source_valid") and trends_scan and not trends.get("ok")
     )
-    if not trends.get("ok"):
-        _rate_limit_cooldown_until = trends.get("rate_limit_cooldown_until")
-        _valid_slots = []
-        for _key, _record in slot_state["slots"].items():
-            if not isinstance(_record, dict) or _record.get("status") != "success":
-                continue
-            _stamp = _parse_slot_time(_record.get("source_data_time"))
-            if _stamp is None:
-                continue
-            _age = (now_utc - _stamp.astimezone(dt.timezone.utc)).total_seconds() / 60
-            if -5 <= _age <= TRENDS_MAX_AGE_MINUTES:
-                _valid_slots.append((_stamp, _key, _record))
-        if _valid_slots:
-            _stamp, _key, _record = max(_valid_slots, key=lambda item: item[0])
-            _crowd = _record.get("crowd_pct")
-            trends = {
-                "ok": True, "stale": False, "cached": True,
-                "source_data_time": _stamp.isoformat(),
-                "as_of": _stamp.isoformat(),
-                "source_timeframe": _record.get("timeframe"),
-                "today_basis": _record.get("basis"),
-                "today_bull_pct": _record.get("today_bull_pct", _crowd),
-                "crowd_bull_pct": _crowd,
-                "bull_score_pct": _record.get("bull_pct"),
-                "bear_score_pct": _record.get("bear_pct"),
-                "neutral_score_pct": _record.get("neutral_pct"),
-                "bull_sum_pct": _record.get("bull_sum_pct"),
-                "bear_sum_pct": _record.get("bear_sum_pct"),
-                "crowd_terms": _record.get("crowd_terms") or [],
-                "today_date_ist": slot_date,
-                "today_label": _record.get("today_label") or "पिछले 24 घंटे की Google Trends खोज-रुचि",
-                "daily_label": "दैनिक औसत अधूरा — नवीनतम सफल रीडिंग",
-                "refresh_policy_hours": None,
-            }
-            if _rate_limit_cooldown_until:
-                trends["rate_limit_cooldown_until"] = _rate_limit_cooldown_until
 
     trends["daily_slots"] = slot_state
     trends["daily_complete"] = all_slots_ok
@@ -7311,8 +7249,6 @@ def main():
         if external_stamp is not None and (
             not current_eligible or current_stamp is None or external_stamp > current_stamp
         ):
-            if trends.get("rate_limit_cooldown_until"):
-                external_trends["rate_limit_cooldown_until"] = trends["rate_limit_cooldown_until"]
             external_trends["daily_slots"] = slot_state
             external_trends["daily_complete"] = all_slots_ok
             external_trends["daily_slot_summary"] = [
