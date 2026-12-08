@@ -5783,8 +5783,7 @@ def is_google_trends_rate_limited(message):
 
 
 def should_persist_google_trends_cooldown(event_name, error):
-    """Persist the next-slot cooldown after any Google Trends 429, including manual runs."""
-    # Retry is handled in the HTTP request layer; do not persist a next-slot cooldown.
+    """Next-slot cooldowns are disabled; bounded retries run at the HTTP layer."""
     return False
 
 
@@ -7000,7 +6999,7 @@ def main():
                     )
                 elif is_google_trends_rate_limited(trends.get("error")):
                     print(
-                        "Google Trends 429 detected; next-slot cooldown is enforced for all run types"
+                        "Google Trends 429 retries exhausted; this scan failed without a next-slot cooldown"
                     )
     elif previous_trends.get("ok") and previous_trends_has_scores and not previous_trends_all_zero:
         if trends_within_freshness(previous_trends, now_utc):
