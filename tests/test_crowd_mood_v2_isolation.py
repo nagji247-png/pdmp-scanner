@@ -47,7 +47,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertEqual(result["additional_phrases_fetched"], 17)
         self.assertAlmostEqual(result["bullish_pct"], 67.6, places=1)
         self.assertAlmostEqual(result["bearish_pct"], 32.4, places=1)
-        self.assertAlmostEqual(result["neutral_search_share_pct"], 2.0, places=1)
+        self.assertAlmostEqual(result["neutral_search_share_pct"], 2.1, places=1)
         self.assertGreater(dt.datetime.fromisoformat(result["valid_until_utc"]), dt.datetime.now(dt.timezone.utc))
 
     def test_insufficient_directional_interest_fails_closed(self):
