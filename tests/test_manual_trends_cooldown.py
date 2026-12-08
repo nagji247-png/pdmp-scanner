@@ -4,8 +4,8 @@ import fetch_and_score
 
 
 class ManualTrendsCooldownTests(unittest.TestCase):
-    def test_manual_429_does_not_persist_next_scheduled_slot_cooldown(self):
-        self.assertFalse(
+    def test_manual_429_also_persists_next_scheduled_slot_cooldown(self):
+        self.assertTrue(
             fetch_and_score.should_persist_google_trends_cooldown(
                 "workflow_dispatch", "Google Trends HTTP 429 Too Many Requests"
             )
