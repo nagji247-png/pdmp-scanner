@@ -82,7 +82,7 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         # The first 2m retry fits. The 5m retry cannot fit after that wait,
         # and the 10m retry is therefore never attempted.
         self.assertEqual(len(calls), 2)
-        self.assertEqual(clock[0], 150.0)
+        self.assertEqual(clock[0], 120.0)
     def test_pdmp_disables_secondary_asset_trends_batches(self):
         self.assertFalse(should_refresh_asset_search(True, "workflow_dispatch"))
         self.assertFalse(should_refresh_asset_search(True, "schedule"))
