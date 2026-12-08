@@ -5843,17 +5843,36 @@ def google_trends_cooldown_active(trends, now_utc):
 
 
 def _google_trends_request_throttle(function):
-    """Throttle every Google GET/POST at the shared requests.Session.request layer.
+    """Throttle Google requests and enforce a hard seven-minute Trends budget.
 
-    Wait 15-30 seconds between Google HTTP requests. On HTTP 429, retry the
-    same request after 2, 5 and 10 minutes, then stop without a slot cooldown.
+    Keep 15-30 second request spacing and the 2/5/10-minute 429 retry schedule,
+    but start a retry only when its delay and a minimum request gap fit inside
+    the one scan-wide 420-second deadline. Never create a next-slot cooldown.
     """
     @wraps(function)
     def wrapped(*args, **kwargs):
         import requests
 
+        budget_seconds = 7 * 60
+        deadline = time.monotonic() + budget_seconds
         original_request = requests.sessions.Session.request
         state = {"last_request_end": None, "requests": 0}
+
+        def remaining_budget():
+            return deadline - time.monotonic()
+
+        def ensure_budget(stage):
+            remaining = remaining_budget()
+            if remaining <= 0:
+                print(
+                    "GOOGLE_TRENDS_TOTAL_BUDGET_EXHAUSTED "
+                    f"budget_seconds={budget_seconds} stage={stage} "
+                    f"google_requests={state['requests']}"
+                )
+                raise requests.exceptions.Timeout(
+                    "Google Trends exceeded the 7-minute total scan budget"
+                )
+            return remaining
 
         def controlled_request(session, method, url, *request_args, **request_kwargs):
             host = (urlsplit(str(url)).hostname or "").lower()
@@ -5867,25 +5886,45 @@ def _google_trends_request_throttle(function):
                     session, method, url, *request_args, **request_kwargs
                 )
 
+            remaining = ensure_budget("before_request")
             if state["last_request_end"] is not None:
                 target_gap = random.uniform(15.0, 30.0)
                 elapsed = time.monotonic() - state["last_request_end"]
                 wait_seconds = max(0.0, target_gap - elapsed)
                 if wait_seconds:
+                    remaining = ensure_budget("before_request_gap")
+                    if wait_seconds >= remaining:
+                        ensure_budget("request_gap_would_exceed_deadline")
                     print(
                         "GOOGLE_TRENDS_REQUEST_GAP "
                         f"method={str(method).upper()} wait={wait_seconds:.1f}s"
                     )
                     time.sleep(wait_seconds)
+                    remaining = ensure_budget("after_request_gap")
 
             retry_delays = (120, 300, 600)
             for attempt in range(len(retry_delays) + 1):
+                remaining = ensure_budget("http_request")
+                call_kwargs = dict(request_kwargs)
+                configured_timeout = call_kwargs.get("timeout")
+                if isinstance(configured_timeout, (tuple, list)):
+                    call_kwargs["timeout"] = tuple(
+                        max(0.1, min(float(value), remaining))
+                        for value in configured_timeout
+                    )
+                elif configured_timeout is None:
+                    call_kwargs["timeout"] = max(0.1, remaining)
+                else:
+                    call_kwargs["timeout"] = max(
+                        0.1, min(float(configured_timeout), remaining)
+                    )
                 try:
                     response = original_request(
-                        session, method, url, *request_args, **request_kwargs
+                        session, method, url, *request_args, **call_kwargs
                     )
                     state["requests"] += 1
                     state["last_request_end"] = time.monotonic()
+                    ensure_budget("after_http_response")
                     if getattr(response, "status_code", None) != 429:
                         return response
                     if attempt >= len(retry_delays):
@@ -5898,11 +5937,22 @@ def _google_trends_request_throttle(function):
                             response=response,
                         )
                     delay = retry_delays[attempt]
+                    remaining = ensure_budget("before_429_retry")
+                    if delay + 15.0 >= remaining:
+                        print(
+                            "GOOGLE_TRENDS_RETRY_SKIPPED_BUDGET "
+                            f"attempt={attempt + 1}/3 wait_seconds={delay} "
+                            f"remaining_seconds={remaining:.1f} budget_seconds={budget_seconds}"
+                        )
+                        raise requests.exceptions.Timeout(
+                            "Google Trends 429 retry would exceed the 7-minute total scan budget"
+                        )
                     print(
                         "GOOGLE_TRENDS_429_RETRY "
                         f"attempt={attempt + 1}/3 wait_seconds={delay}"
                     )
                     time.sleep(delay)
+                    ensure_budget("after_429_retry_wait")
                 finally:
                     state["last_request_end"] = time.monotonic()
 
@@ -5912,7 +5962,7 @@ def _google_trends_request_throttle(function):
             print(
                 "GOOGLE_TRENDS_HTTP_THROTTLE_SUMMARY "
                 f"google_requests={state['requests']} gap_seconds=15-30 "
-                "methods=GET,POST retry_on_429=2,5,10m"
+                "retry_on_429=2,5,10m_if_within_budget total_budget_seconds=420"
             )
             return result
         finally:
