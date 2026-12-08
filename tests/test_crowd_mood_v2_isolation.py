@@ -50,6 +50,18 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertAlmostEqual(result["neutral_search_share_pct"], 2.1, places=1)
         self.assertGreater(dt.datetime.fromisoformat(result["valid_until_utc"]), dt.datetime.now(dt.timezone.utc))
 
+    def test_crowd_mood_expires_at_next_scheduled_ist_slot(self):
+        before_morning = dt.datetime(2026, 12, 8, 2, 1, tzinfo=dt.timezone.utc)  # 07:31 IST
+        self.assertEqual(
+            crowd.next_crowd_mood_slot_utc(before_morning),
+            dt.datetime(2026, 12, 8, 4, 0, tzinfo=dt.timezone.utc),  # 09:30 IST
+        )
+        after_last_slot = dt.datetime(2026, 12, 8, 15, 1, tzinfo=dt.timezone.utc)  # 20:31 IST
+        self.assertEqual(
+            crowd.next_crowd_mood_slot_utc(after_last_slot),
+            dt.datetime(2026, 12, 9, 2, 0, tzinfo=dt.timezone.utc),  # next day 07:30 IST
+        )
+
     def test_no_directional_interest_fails_closed(self):
         seed, extras, stamps = self._seed_and_extras()
         for term in crowd.BULL_TERMS + crowd.BEAR_TERMS:
