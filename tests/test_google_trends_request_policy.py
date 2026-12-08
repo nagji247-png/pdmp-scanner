@@ -1,4 +1,3 @@
-import datetime as dt
 import unittest
 
 import pandas as pd
@@ -9,9 +8,8 @@ from unittest.mock import patch
 from fetch_and_score import (
     _clear_legacy_google_trends_relay_diagnostics,
     fetch_trends,
-    google_trends_cooldown_active,
     is_google_trends_rate_limited,
-    next_google_trends_slot_time,
+    should_persist_google_trends_cooldown,
     should_run_asset_directional_diagnostics,
     should_refresh_asset_search,
     _google_trends_request_throttle as _google_trends_request_throttle_for_test,
@@ -148,23 +146,14 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertFalse(is_google_trends_rate_limited(None))
 
 
-    def test_429_cooldown_ends_at_next_scheduled_slot(self):
-        # 09:30 IST is 04:00 UTC; next slot is 11:30 IST / 06:00 UTC.
-        now = dt.datetime(2026, 12, 4, 4, 0, tzinfo=dt.timezone.utc)
-        until = next_google_trends_slot_time(now)
-        self.assertEqual(until, "2026-12-04T06:00:00+00:00")
-        self.assertFalse(google_trends_cooldown_active(
-            {"rate_limit_cooldown_until": until}, now
-        ))
-
-    def test_429_after_last_daily_slot_waits_until_next_day_opening_slot(self):
-        # 19:30 IST is 14:00 UTC; next slot is 20:30 IST / 15:00 UTC.
-        now = dt.datetime(2026, 12, 4, 14, 0, tzinfo=dt.timezone.utc)
-        self.assertEqual(
-            next_google_trends_slot_time(now),
-            "2026-12-04T15:00:00+00:00",
-        )
-
+    def test_429_never_persists_a_next_slot_cooldown(self):
+        for event_name in ("schedule", "workflow_dispatch", "repository_dispatch"):
+            with self.subTest(event_name=event_name):
+                self.assertFalse(
+                    should_persist_google_trends_cooldown(
+                        event_name, "Google returned HTTP 429 Too Many Requests"
+                    )
+                )
 
     def test_crowd_publisher_uses_same_termux_keyword_lists_and_classifier(self):
         self.assertEqual(len(crowd_publisher.BULL_TERMS), 16)
