@@ -92,10 +92,12 @@ jobs:
               ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
               now_ist = dt.datetime.now(dt.timezone.utc).astimezone(ist)
               slot_times = {
-                  "0915": dt.time(9, 15),
-                  "1100": dt.time(11, 0),
-                  "1300": dt.time(13, 0),
-                  "1900": dt.time(19, 0),
+                  "0730": dt.time(7, 30),
+                  "0930": dt.time(9, 30),
+                  "1130": dt.time(11, 30),
+                  "1330": dt.time(13, 30),
+                  "1500": dt.time(15, 0),
+                  "2030": dt.time(20, 30),
               }
               trends = data.get("trends") if isinstance(data.get("trends"), dict) else {}
               daily_slots = trends.get("daily_slots") if isinstance(trends.get("daily_slots"), dict) else {}

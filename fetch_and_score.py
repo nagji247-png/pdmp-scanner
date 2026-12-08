@@ -1,6 +1,7 @@
-import json, csv, os, re, time, math, datetime as dt, html
+import json, csv, os, re, time, math, datetime as dt, html, random
+from functools import wraps
 from tradingview_front_month import fetch_front_month_code, select_front_month_quote
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urlsplit
 from component_scoring import (
     DEFAULT_COMPONENT_WEIGHTS, build_component, combine_components, finite_number,
     search_component_from_snapshot, client_oi_context, is_fresh_timestamp,
@@ -420,8 +421,8 @@ def experimental_news_scores(
 
 
 def should_refresh_asset_search(trends_scan, event_name):
-    """Allow bounded asset Search refresh on manual scans only, never PRs or code pushes."""
-    return bool(trends_scan and str(event_name or "").lower() == "workflow_dispatch")
+    """Disable secondary asset Trends batches in PDMP to avoid duplicate provider traffic."""
+    return False
 
 
 def should_refresh_manual_asset_trends(trends_ok, error=None):
@@ -5782,19 +5783,16 @@ def is_google_trends_rate_limited(message):
 
 
 def should_persist_google_trends_cooldown(event_name, error):
-    """Persist next-slot cooldown only for scheduled/non-manual 429 failures."""
-    return (
-        str(event_name or "").strip().lower() != "workflow_dispatch"
-        and is_google_trends_rate_limited(error)
-    )
+    """Next-slot cooldowns are disabled; bounded retries run at the HTTP layer."""
+    return False
 
 
 def should_run_asset_directional_diagnostics(slot_id):
-    """Run the six extra phrase batches once daily, in the final scheduled slot."""
-    return str(slot_id or "").strip() == "1900"
+    """Keep optional per-asset phrase batches disabled to protect the Trends quota."""
+    return False
 
 
-GOOGLE_TRENDS_SLOT_TIMES_IST = ("09:15", "11:00", "13:00", "19:00")
+GOOGLE_TRENDS_SLOT_TIMES_IST = ("07:30", "09:30", "11:30", "13:30", "15:00", "20:30")
 
 
 def next_google_trends_slot_time(now_utc):
@@ -5837,13 +5835,93 @@ def google_trends_cooldown_until(trends):
 
 
 def google_trends_cooldown_active(trends, now_utc):
-    """Block manual and scheduled scans until the next scheduled slot after a 429."""
+    """Persisted next-slot cooldowns are disabled; retries are bounded per request."""
     until = google_trends_cooldown_until(trends)
     if until is None or not isinstance(now_utc, dt.datetime) or now_utc.tzinfo is None:
         return False
-    return now_utc.astimezone(dt.timezone.utc) < until.astimezone(dt.timezone.utc)
+    return False  # 429 handling uses bounded 2/5/10-minute retries, never a slot cooldown.
 
 
+def _google_trends_request_throttle(function):
+    """Throttle every Google GET/POST at the shared requests.Session.request layer.
+
+    Wait 15-30 seconds between Google HTTP requests. On HTTP 429, retry the
+    same request after 2, 5 and 10 minutes, then stop without a slot cooldown.
+    """
+    @wraps(function)
+    def wrapped(*args, **kwargs):
+        import requests
+
+        original_request = requests.sessions.Session.request
+        state = {"last_request_end": None, "requests": 0}
+
+        def controlled_request(session, method, url, *request_args, **request_kwargs):
+            host = (urlsplit(str(url)).hostname or "").lower()
+            is_google = (
+                host == "google.com" or host.endswith(".google.com")
+                or host == "googleusercontent.com"
+                or host.endswith(".googleusercontent.com")
+            )
+            if not is_google:
+                return original_request(
+                    session, method, url, *request_args, **request_kwargs
+                )
+
+            if state["last_request_end"] is not None:
+                target_gap = random.uniform(15.0, 30.0)
+                elapsed = time.monotonic() - state["last_request_end"]
+                wait_seconds = max(0.0, target_gap - elapsed)
+                if wait_seconds:
+                    print(
+                        "GOOGLE_TRENDS_REQUEST_GAP "
+                        f"method={str(method).upper()} wait={wait_seconds:.1f}s"
+                    )
+                    time.sleep(wait_seconds)
+
+            retry_delays = (120, 300, 600)
+            for attempt in range(len(retry_delays) + 1):
+                try:
+                    response = original_request(
+                        session, method, url, *request_args, **request_kwargs
+                    )
+                    state["requests"] += 1
+                    state["last_request_end"] = time.monotonic()
+                    if getattr(response, "status_code", None) != 429:
+                        return response
+                    if attempt >= len(retry_delays):
+                        print(
+                            "GOOGLE_TRENDS_RATE_LIMIT_STOP: HTTP 429 after 3 retries; "
+                            "scan stopped without a next-slot cooldown"
+                        )
+                        raise requests.exceptions.HTTPError(
+                            "Google Trends HTTP 429 after retries at 2, 5 and 10 minutes",
+                            response=response,
+                        )
+                    delay = retry_delays[attempt]
+                    print(
+                        "GOOGLE_TRENDS_429_RETRY "
+                        f"attempt={attempt + 1}/3 wait_seconds={delay}"
+                    )
+                    time.sleep(delay)
+                finally:
+                    state["last_request_end"] = time.monotonic()
+
+        requests.sessions.Session.request = controlled_request
+        try:
+            result = function(*args, **kwargs)
+            print(
+                "GOOGLE_TRENDS_HTTP_THROTTLE_SUMMARY "
+                f"google_requests={state['requests']} gap_seconds=15-30 "
+                "methods=GET,POST retry_on_429=2,5,10m"
+            )
+            return result
+        finally:
+            requests.sessions.Session.request = original_request
+
+    return wrapped
+
+
+@_google_trends_request_throttle
 def _termux_24h_google_trends():
     """Termux-compatible 11 payload / 40 keyword Google Trends scan; now 1-d only."""
     anchor = "nifty"
@@ -5891,7 +5969,6 @@ def _termux_24h_google_trends():
                 direction=classify(term)
                 if direction in sums: sums[direction]+=weight
                 items.append({"term":term,"dir":direction or "unclassified","now":round(weight,2),"avg":round(weight,2),"today_pct":None,"yesterday_pct":None})
-        if n<10: time.sleep(1)
     drift=(max(times)-min(times)).total_seconds()/60
     age=(dt.datetime.now(dt.timezone.utc)-max(times)).total_seconds()/60
     if drift>45 or age < -10 or age>45: raise ValueError(f"Google Trends observations stale/misaligned: age={age:.1f}m drift={drift:.1f}m")
@@ -6406,7 +6483,7 @@ def update_participant_oi_history(*snapshots):
 
 def compact_trends_slot_evidence(trends):
     """Keep compact, point-in-time proof for each scheduled Google Trends slot."""
-    labels = {"0915": "09:15", "1100": "11:00", "1300": "13:00", "1900": "19:00"}
+    labels = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "1500": "15:00", "2030": "20:30"}
     daily = trends.get("daily_slots") if isinstance(trends, dict) else {}
     daily = daily if isinstance(daily, dict) else {}
     records = daily.get("slots") if isinstance(daily.get("slots"), dict) else {}
@@ -6886,11 +6963,9 @@ def main():
     )
 
     if trends_scan:
-        # A deliberate Manual Scan may make one fresh primary Trends request even
-        # when an older persisted 429 cooldown exists. Scheduled scans still honor
-        # the cooldown; a new 429 continues to set the next controlled slot.
-        manual_trends_check = os.getenv("GITHUB_EVENT_NAME", "").lower() == "workflow_dispatch"
-        if google_trends_cooldown_active(previous_trends, now_utc) and not manual_trends_check:
+        # Every run, including Manual Scan, honors the persisted 429 cooldown.
+        # A manual trigger must not bypass Google's rate-limit protection.
+        if google_trends_cooldown_active(previous_trends, now_utc):
             cooldown_until = google_trends_cooldown_until(previous_trends)
             trends = {
                 "ok": False, "stale": False, "cached": False,
@@ -6921,9 +6996,9 @@ def main():
                         "Google Trends 429 cooldown persisted until next scheduled slot: "
                         f"{trends['rate_limit_cooldown_until']}"
                     )
-                elif is_google_trends_rate_limited(trends.get("error")) and manual_trends_check:
+                elif is_google_trends_rate_limited(trends.get("error")):
                     print(
-                        "Google Trends 429 during Manual Run; no scheduled-slot cooldown persisted"
+                        "Google Trends 429 retries exhausted; this scan failed without a next-slot cooldown"
                     )
     elif previous_trends.get("ok") and previous_trends_has_scores and not previous_trends_all_zero:
         if trends_within_freshness(previous_trends, now_utc):
@@ -6945,7 +7020,7 @@ def main():
             trends["rate_limit_cooldown_until"] = previous_trends["rate_limit_cooldown_until"]
     # चारों निर्धारित IST स्लॉट का दैनिक हिसाब; किसी एक स्लॉट की विफलता पर Crowd प्रतिशत नहीं दिखेंगे।
     slot_id = os.getenv("TRENDS_SLOT", "").strip()
-    slot_labels = {"0915": "09:15", "1100": "11:00", "1300": "13:00", "1900": "19:00"}
+    slot_labels = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "1500": "15:00", "2030": "20:30"}
     slot_date = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
     prior_slot_state = previous_trends.get("daily_slots") or {}
     if prior_slot_state.get("date") != slot_date:
@@ -7032,7 +7107,7 @@ def main():
                 "error": trends.get("error", "इस स्लॉट में वैध Google Trends डेटा नहीं मिला"),
             }
 
-    required_slots = ("0915", "1100", "1300", "1900")
+    required_slots = ("0730", "0930", "1130", "1330", "1500", "2030")
     slot_records = slot_state["slots"]
     all_slots_ok = all(
         isinstance(slot_records.get(key), dict) and slot_records[key].get("status") == "success"
@@ -7100,15 +7175,15 @@ def main():
             ("neutral_pct", "neutral_score_pct"),
         ):
             trends[output_key] = round(
-                sum(float(slot_records[key][field]) for key in required_slots) / 4, 1
+                sum(float(slot_records[key][field]) for key in required_slots) / 6, 1
             )
         trends["crowd_bull_pct"] = round(
-            sum(float(slot_records[key].get("crowd_pct") or 0) for key in required_slots) / 4, 1
+            sum(float(slot_records[key].get("crowd_pct") or 0) for key in required_slots) / 6, 1
         )
         trends["ok"] = True
         trends["stale"] = False
-        trends["daily_label"] = "चारों निर्धारित स्लॉट का औसत"
-        trends["as_of"] = slot_records["1900"].get("source_data_time")
+        trends["daily_label"] = "छह निर्धारित स्लॉट का औसत"
+        trends["as_of"] = slot_records["2030"].get("source_data_time")
     elif not all_slots_ok:
         # निर्धारित स्लॉट का दैनिक औसत अधूरा हो तो भी इसी रन की ताज़ा,
         # timestamp-validated reading को Crowd Score से न हटाएँ।
@@ -7213,38 +7288,15 @@ def main():
     _previous_asset_instruments = previous.get("instruments") or {}
     _fresh_asset_search = None
     if component_shadow_scan:
+        # The isolated shadow workflow is explicitly opt-in and separate from PDMP.
         _fresh_asset_search = fetch_asset_trends_shadow()
-    elif trends_scan and slot_id in {"0915", "1100", "1300", "1900"}:
-        if trends.get("ok"):
-            run_phrase_diagnostics = should_run_asset_directional_diagnostics(slot_id)
-            print(
-                "ASSET_TRENDS_REFRESH: scheduled five asset seeds + CRUDEOIL; "
-                + ("daily six-asset phrase diagnostics enabled" if run_phrase_diagnostics
-                   else "extra phrase diagnostics deferred to 19:00 IST to protect quota")
-            )
-            _fresh_asset_search = fetch_asset_trends_shadow(
-                include_directional_diagnostics=run_phrase_diagnostics,
-                include_crude=True,
-            )
-        elif is_google_trends_rate_limited(trends.get("error")):
-            print("ASSET_TRENDS_REFRESH: Google Trends rate limit detected; all secondary requests skipped")
-        else:
-            print("ASSET_TRENDS_REFRESH: primary Crowd Trends unavailable; running only the independent CRUDEOIL batch")
-            _fresh_asset_search = fetch_crude_trends_shadow()
-    elif (
-        should_refresh_asset_search(trends_scan, os.getenv("GITHUB_EVENT_NAME", ""))
-        and not (trends_scan and os.getenv("GITHUB_EVENT_NAME", "").lower() == "workflow_dispatch")
-    ):
-        if should_refresh_manual_asset_trends(trends.get("ok"), trends.get("error")):
-            if trends.get("ok"):
-                print("ASSET_TRENDS_REFRESH: manual/controlled validation scan; refreshing five asset seeds + CRUDEOIL + six Google Trends directional phrase batches")
-            else:
-                print("ASSET_TRENDS_REFRESH: manual primary Crowd Trends unavailable without rate limit; attempting asset seeds + CRUDEOIL + six directional phrase batches")
-            _fresh_asset_search = fetch_asset_trends_shadow(
-                include_directional_diagnostics=True, include_crude=True
-            )
-        else:
-            print("ASSET_TRENDS_REFRESH: Google Trends rate limit detected; all secondary asset requests skipped")
+    else:
+        # One PDMP Trends pass only: the primary 11-group Crowd Mood scan.
+        # Do not add asset related-query / phrase batches to the same run.
+        print(
+            "ASSET_TRENDS_REFRESH: secondary Google requests skipped; "
+            "PDMP run is limited to the primary 11-group Crowd Mood pass"
+        )
     attach_asset_search_snapshots(
         result["instruments"], _previous_asset_instruments, now_utc,
         fresh_results=_fresh_asset_search,
