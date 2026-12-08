@@ -13,10 +13,47 @@ from fetch_and_score import (
     is_google_trends_rate_limited,
     next_google_trends_slot_time,
     should_run_asset_directional_diagnostics,
+    should_refresh_asset_search,
+    _google_trends_request_throttle as _google_trends_request_throttle_for_test,
 )
 
 
 class GoogleTrendsRequestPolicyTests(unittest.TestCase):
+    def test_google_http_get_and_post_share_one_15_to_30_second_throttle(self):
+        import requests
+        from unittest.mock import Mock
+
+        calls = []
+
+        def fake_request(session, method, url, *args, **kwargs):
+            calls.append((method.upper(), url))
+            response = Mock()
+            response.status_code = 200
+            return response
+
+        @_google_trends_request_throttle_for_test
+        def perform_requests():
+            session = requests.Session()
+            session.post("https://trends.google.com/trends/api/explore", data={})
+            session.get("https://trends.google.com/trends/api/widgetdata/multiline", params={})
+            session.get("https://example.com/not-google")
+            return True
+
+        with patch("requests.sessions.Session.request", new=fake_request), \\
+             patch("fetch_and_score.time.sleep") as sleep_mock, \\
+             patch("fetch_and_score.random.uniform", return_value=20.0) as gap_mock:
+            self.assertTrue(perform_requests())
+
+        self.assertEqual([item[0] for item in calls], ["POST", "GET", "GET"])
+        self.assertEqual(sleep_mock.call_count, 1)
+        sleep_mock.assert_called_once_with(20.0)
+        gap_mock.assert_called_once_with(15.0, 30.0)
+
+    def test_pdmp_disables_secondary_asset_trends_batches(self):
+        self.assertFalse(should_refresh_asset_search(True, "workflow_dispatch"))
+        self.assertFalse(should_refresh_asset_search(True, "schedule"))
+        self.assertFalse(should_refresh_asset_search(False, "workflow_dispatch"))
+
     def test_response_hook_records_retry_after_without_sensitive_response_data(self):
         from fetch_and_score import _google_trends_response_hook, _google_trends_response_note
 
