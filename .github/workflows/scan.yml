@@ -85,7 +85,7 @@ on:
     - cron: "15 15 * * *"
   workflow_dispatch:
   # scan-watchdog is a normal no-Trends recovery; trends-slot-recovery is
-  # accepted only for the four allowlisted IST Trends slots below.
+  # accepted only for the six allowlisted IST Trends slots below.
   repository_dispatch:
     types: [scan-watchdog, trends-slot-recovery]
   # GITHUB_TOKEN archive commits do not trigger other workflows. Run a normal
