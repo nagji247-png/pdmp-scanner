@@ -11,10 +11,10 @@ def trends_slot_recovery_eligible(
     scheduled_ist: dt.datetime,
     record: dict | None,
     grace_minutes: int = 45,
-    retry_cooldown_minutes: int = 45,
+    retry_cooldown_minutes: int = 0,
     last_recovery_dispatch_ist: dt.datetime | None = None,
 ) -> bool:
-    """Allow a missing slot or a failed slot after cooldown; never repeat success.
+    """Allow a missing slot or a failed slot to retry promptly; never repeat success.
 
     A missed slot is terminal because it is normally written only after the
     grace window. Pending means the scheduled scan never completed the slot;
