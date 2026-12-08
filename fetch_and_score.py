@@ -7209,6 +7209,7 @@ def main():
     # can select an external Trends source. Supplemental phrases run in a separate workflow.
     isolated_crowd_mood_seed = {
         "requested": bool(trends_scan),
+        "request_token": now_utc.isoformat() if trends_scan else None,
         "ok": bool(trends_scan and trends.get("ok") and isinstance(trends.get("crowd_terms"), list)),
         "source_data_time": trends.get("source_data_time") or trends.get("as_of"),
         "terms": trends.get("crowd_terms") if trends_scan and isinstance(trends.get("crowd_terms"), list) else [],
