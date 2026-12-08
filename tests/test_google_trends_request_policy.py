@@ -51,7 +51,7 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertLessEqual(wait_seconds, 30.0)
         gap_mock.assert_called_once_with(15.0, 30.0)
 
-    def test_google_http_429_retries_after_2_5_and_10_minutes_then_stops(self):
+    def test_google_http_429_retries_only_when_delay_fits_seven_minute_budget(self):
         import requests
         from unittest.mock import Mock
 
@@ -70,11 +70,12 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
 
         with patch("requests.sessions.Session.request", new=fake_request):
             with patch("fetch_and_score.time.sleep") as sleep_mock:
-                with self.assertRaises(requests.exceptions.HTTPError):
+                with self.assertRaises(requests.exceptions.Timeout):
                     perform_requests()
 
-        self.assertEqual(len(calls), 4)
-        self.assertEqual([call.args[0] for call in sleep_mock.call_args_list], [120, 300, 600])
+        # 2m and 5m retries fit the 7m budget; the 10m retry is skipped.
+        self.assertEqual(len(calls), 3)
+        self.assertEqual([call.args[0] for call in sleep_mock.call_args_list], [120, 300])
 
     def test_pdmp_disables_secondary_asset_trends_batches(self):
         self.assertFalse(should_refresh_asset_search(True, "workflow_dispatch"))
