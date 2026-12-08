@@ -3930,8 +3930,8 @@
     "instrument": "DJI",
     "score": -6.1,
     "event_time_utc": "2026-12-04T14:06:44Z",
-    "outcome": null,
-    "next_change": null,
+    "outcome": "continued",
+    "next_change": -0.67,
     "baseline_price": null,
     "baseline_time": null,
     "baseline_attempted": true,
@@ -3951,8 +3951,8 @@
     "instrument": "NASDAQ",
     "score": -6.0,
     "event_time_utc": "2026-12-04T16:58:02Z",
-    "outcome": null,
-    "next_change": null,
+    "outcome": "continued",
+    "next_change": -1.49,
     "baseline_price": null,
     "baseline_time": null,
     "baseline_attempted": true,
@@ -4111,6 +4111,27 @@
     "after_60m": {
       "status": "unavailable",
       "reason": "सिग्नल समय के आसपास की पूरी 5-मिनट candle 30 मिनट में नहीं मिली"
+    }
+  },
+  {
+    "key": "2026-12-08|APOLLOHOSP",
+    "date": "2026-12-08",
+    "instrument": "APOLLOHOSP",
+    "score": 6.1,
+    "event_time_utc": "2026-12-08T00:42:09Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": null,
+    "baseline_time": null,
+    "baseline_attempted": false,
+    "intraday_source": "Awaiting verified 5-minute candle source",
+    "after_30m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
+    },
+    "after_60m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
     }
   }
 ]
