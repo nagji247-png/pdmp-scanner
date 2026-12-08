@@ -36,7 +36,7 @@ jobs:
               data = json.load(handle)
           requested = (data.get("crowd_mood_seed") or {}).get("requested") is True
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"requested={str(requested).lower()}\\n")
+              output.write(f"requested={str(requested).lower()}\n")
           print(f"CROWD_MOOD_V2_REQUESTED={requested}")
           PY
       - name: Install Google Trends dependencies
