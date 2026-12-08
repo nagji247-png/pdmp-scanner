@@ -5957,7 +5957,7 @@ def _google_trends_request_throttle(function):
                         )
                     print(
                         "GOOGLE_TRENDS_429_RETRY "
-                        f"attempt={attempt + 1}/3 wait_seconds={delay}"
+                        f"attempt={attempt + 1}/1 wait_seconds={delay}"
                     )
                     time.sleep(delay)
                     ensure_budget("after_429_retry_wait")
