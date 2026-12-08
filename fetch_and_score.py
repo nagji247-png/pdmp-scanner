@@ -6028,6 +6028,101 @@ def _termux_24h_google_trends():
                 direction=classify(term)
                 if direction in sums: sums[direction]+=weight
                 items.append({"term":term,"dir":direction or "unclassified","now":round(weight,2),"avg":round(weight,2),"today_pct":None,"yesterday_pct":None})
+    # Separate Crowd Mood v2: reuse the 33 exact legacy phrases above and fetch only
+    # the 17 newly approved phrases. This payload is NOT used by Main Score or Trap Detector.
+    crowd_bull_terms = bull + ["stock market rally","nifty record high","sensex jumps","share market tezi","sensex ucchal","market upar","शेयर बाज़ार तेजी","सेंसेक्स उछाल"]
+    crowd_bear_terms = bear + ["stock market crash","nifty falls","share market gir gaya","sensex dhadam","market girawat","शेयर बाज़ार गिरावट","सेंसेक्स धड़ाम"]
+    crowd_neutral_terms = ["nifty today","sensex live","stock market today"]
+    crowd_direction = {term: "bull" for term in crowd_bull_terms}
+    crowd_direction.update({term: "bear" for term in crowd_bear_terms})
+    crowd_direction.update({term: "neutral" for term in crowd_neutral_terms})
+    legacy_weights = {item["term"]: float(item["now"]) for item in items}
+    crowd_weights = {}
+    crowd_times = list(times)
+    missing_legacy = [term for term in crowd_direction if term not in legacy_weights]
+    extra_terms = [term for term in missing_legacy]
+    crowd_extra_ok = True
+    crowd_extra_error = None
+    crowd_extra_requests = 0
+    try:
+        for offset in range(0, len(extra_terms), 4):
+            batch = extra_terms[offset:offset + 4]
+            py.build_payload([anchor] + batch, timeframe="now 1-d", geo="IN")
+            extra_df = py.interest_over_time()
+            crowd_extra_requests += 1
+            if extra_df is None or extra_df.empty or anchor not in extra_df.columns or len(extra_df) < 2:
+                raise ValueError("Crowd Mood अतिरिक्त समूह में NIFTY anchor डेटा अधूरा")
+            extra_df = extra_df.fillna(0)
+            extra_stamp = extra_df.index[-1]
+            extra_stamp = extra_stamp.to_pydatetime() if hasattr(extra_stamp, "to_pydatetime") else extra_stamp
+            if extra_stamp.tzinfo is None:
+                extra_stamp = extra_stamp.replace(tzinfo=dt.timezone.utc)
+            crowd_times.append(extra_stamp.astimezone(dt.timezone.utc))
+            extra_anchor_avg = float(extra_df[anchor].iloc[:-1].mean())
+            if not math.isfinite(extra_anchor_avg) or extra_anchor_avg <= 0:
+                raise ValueError("Crowd Mood अतिरिक्त समूह का NIFTY anchor शून्य/अमान्य")
+            for term in batch:
+                if term not in extra_df.columns:
+                    raise ValueError(f"Crowd Mood अतिरिक्त keyword missing: {term}")
+                value = max(0.0, float(extra_df[term].iloc[:-1].mean()) / extra_anchor_avg * 100.0)
+                crowd_weights[term] = value
+    except Exception as exc:
+        crowd_extra_ok = False
+        crowd_extra_error = f"{type(exc).__name__}: {str(exc)[:240]}"
+        print(f"CROWD_MOOD_V2_EXTRA_BATCH_FAILED requests={crowd_extra_requests}/5 reason={crowd_extra_error}")
+    crowd_mood = {"ok": False, "stale": False, "error": "Crowd Mood के 50 वाक्यांशों का पूरा डेटा इस स्कैन में नहीं मिला"}
+    if crowd_extra_ok and len(crowd_weights) == len(extra_terms):
+        crowd_weights.update({term: legacy_weights[term] for term in crowd_direction if term in legacy_weights})
+        if len(crowd_weights) == 50:
+            crowd_bull_sum = sum(crowd_weights[t] for t in crowd_bull_terms)
+            crowd_bear_sum = sum(crowd_weights[t] for t in crowd_bear_terms)
+            crowd_neutral_sum = sum(crowd_weights[t] for t in crowd_neutral_terms)
+            crowd_dir_sum = crowd_bull_sum + crowd_bear_sum
+            crowd_all_sum = crowd_dir_sum + crowd_neutral_sum
+            crowd_drift = (max(crowd_times) - min(crowd_times)).total_seconds() / 60
+            crowd_age = (dt.datetime.now(dt.timezone.utc) - max(crowd_times)).total_seconds() / 60
+            if crowd_drift <= 45 and -10 <= crowd_age <= 45 and crowd_all_sum >= 0.01 and crowd_bull_sum >= 0.01 and crowd_bear_sum >= 0.01:
+                crowd_bull_pct = round(crowd_bull_sum / crowd_dir_sum * 100, 1)
+                crowd_bear_pct = round(100.0 - crowd_bull_pct, 1)
+                crowd_neutral_share = round(crowd_neutral_sum / crowd_all_sum * 100, 1)
+                if crowd_bull_pct >= 70:
+                    crowd_state = "EXTREMELY BULLISH"
+                elif crowd_bull_pct <= 30:
+                    crowd_state = "EXTREMELY BEARISH"
+                elif crowd_bull_pct > 50:
+                    crowd_state = "BULLISH"
+                elif crowd_bull_pct < 50:
+                    crowd_state = "BEARISH"
+                else:
+                    crowd_state = "NEUTRAL"
+                crowd_stamp = max(crowd_times).isoformat()
+                crowd_mood = {
+                    "ok": True, "stale": False, "source": "Google Trends now 1-d; NIFTY-anchor-relative",
+                    "source_data_time": crowd_stamp, "source_timeframe": "now 1-d",
+                    "today_basis": "now_1d_anchor_relative_50_phrase_crowd_only",
+                    "bullish_pct": crowd_bull_pct, "bearish_pct": crowd_bear_pct,
+                    "neutral_search_share_pct": crowd_neutral_share,
+                    "bullish_interest": round(crowd_bull_sum, 3),
+                    "bearish_interest": round(crowd_bear_sum, 3),
+                    "neutral_interest": round(crowd_neutral_sum, 3),
+                    "directional_interest": round(crowd_dir_sum, 3),
+                    "state": crowd_state, "phrase_count": 50,
+                    "bullish_phrase_count": 24, "bearish_phrase_count": 23, "neutral_phrase_count": 3,
+                    "legacy_phrases_reused": 33, "additional_phrases_fetched": 17,
+                    "additional_requests_completed": crowd_extra_requests,
+                    "request_groups_total": 16,
+                    "formula": "bullish_interest/(bullish_interest+bearish_interest); neutral_search_share=neutral_interest/(bullish+bearish+neutral)",
+                }
+            else:
+                crowd_mood["error"] = (
+                    f"Crowd Mood डेटा कम/असंगत है: drift={crowd_drift:.1f}m age={crowd_age:.1f}m "
+                    f"bull={crowd_bull_sum:.3f} bear={crowd_bear_sum:.3f}"
+                )
+        else:
+            crowd_mood["error"] = f"Crowd Mood phrase coverage mismatch: {len(crowd_weights)}/50"
+    elif crowd_extra_error:
+        crowd_mood["error"] = "Crowd Mood अतिरिक्त Google Trends समूह विफल: " + crowd_extra_error
+
     drift=(max(times)-min(times)).total_seconds()/60
     age=(dt.datetime.now(dt.timezone.utc)-max(times)).total_seconds()/60
     if drift>45 or age < -10 or age>45: raise ValueError(f"Google Trends observations stale/misaligned: age={age:.1f}m drift={drift:.1f}m")
@@ -6050,7 +6145,8 @@ def _termux_24h_google_trends():
         "source_data_time":stamp,"retrieved_at":None,"timestamp_basis":"source_observation",
         "yesterday_label":"कल का डेटा उपलब्ध नहीं","queries_total":40,"fallback_used":False,
         "fallback_source":None,"fallback_attempts_failed":[],"request_policy":"Termux formula: now 1-d only; 11 groups/40 keywords; stop on first error/429; no fallback",
-        "search_groups":{"source":"Termux-compatible Google Trends hourly interest","groups":11,"keywords":40,"requests_completed":11,"base_terms":base}}
+        "search_groups":{"source":"Termux-compatible Google Trends hourly interest","groups":11,"keywords":40,"requests_completed":11,"base_terms":base},
+        "crowd_mood_v2":crowd_mood}
 
 def fetch_trends():
     """Termux 24-hour formula only. No 7-day or related-query fallback."""
@@ -7276,6 +7372,12 @@ def main():
         trends["error"] = "Crowd Mood की source reading 120 मिनट से पुरानी या valid_until सीमा पार है; पुराना मूड छिपाया गया"
 
     result["trends"] = trends
+    # Separate Crowd Mood panel data: never feed this field into Main Score or Trap Detector.
+    result["crowd_mood"] = (
+        trends.get("crowd_mood_v2")
+        if trends_scan and isinstance(trends.get("crowd_mood_v2"), dict)
+        else {"ok": False, "stale": False, "error": "इस स्कैन में नया Crowd Mood डेटा उपलब्ध नहीं"}
+    )
     # Refresh asset-specific Search on scheduled slots and explicit manual scans.
     # Manual scans also run the six asset-scoped directional phrase batches so
     # BULLISH/BEARISH/NEUTRAL can be checked immediately. The helper stops on 429.
