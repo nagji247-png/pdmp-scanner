@@ -1,7 +1,7 @@
 import json, csv, os, re, time, math, datetime as dt, html, random
 from functools import wraps
 from tradingview_front_month import fetch_front_month_code, select_front_month_quote
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urlsplit
 from component_scoring import (
     DEFAULT_COMPONENT_WEIGHTS, build_component, combine_components, finite_number,
     search_component_from_snapshot, client_oi_context, is_fresh_timestamp,
