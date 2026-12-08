@@ -19,7 +19,7 @@ from fetch_and_score import (
 
 
 class GoogleTrendsRequestPolicyTests(unittest.TestCase):
-    def test_google_http_get_and_post_share_one_15_to_30_second_throttle(self):
+    def test_google_http_get_and_post_share_fixed_15_second_throttle(self):
         import requests
         from unittest.mock import Mock
 
@@ -41,15 +41,14 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
 
         with patch("requests.sessions.Session.request", new=fake_request):
             with patch("fetch_and_score.time.sleep") as sleep_mock:
-                with patch("fetch_and_score.random.uniform", return_value=20.0) as gap_mock:
+                with patch("fetch_and_score.random.uniform") as gap_mock:
                     self.assertTrue(perform_requests())
 
         self.assertEqual([item[0] for item in calls], ["POST", "GET", "GET"])
         self.assertEqual(sleep_mock.call_count, 1)
         wait_seconds = sleep_mock.call_args.args[0]
-        self.assertGreaterEqual(wait_seconds, 15.0)
-        self.assertLessEqual(wait_seconds, 30.0)
-        gap_mock.assert_called_once_with(15.0, 30.0)
+        self.assertEqual(wait_seconds, 15.0)
+        gap_mock.assert_not_called()
 
     def test_google_http_429_retries_only_when_delay_fits_seven_minute_budget(self):
         import requests
@@ -75,7 +74,7 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         with patch("requests.sessions.Session.request", new=fake_request):
             with patch("fetch_and_score.time.monotonic", side_effect=lambda: clock[0]):
                 with patch("fetch_and_score.time.sleep", side_effect=fake_sleep):
-                    with patch("fetch_and_score.random.uniform", return_value=15.0):
+                    with patch("fetch_and_score.random.uniform") as gap_mock:
                         with self.assertRaises(requests.exceptions.Timeout):
                             perform_requests()
 
@@ -83,6 +82,7 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         # and the 10m retry is therefore never attempted.
         self.assertEqual(len(calls), 2)
         self.assertEqual(clock[0], 120.0)
+        gap_mock.assert_not_called()
     def test_pdmp_disables_secondary_asset_trends_batches(self):
         self.assertFalse(should_refresh_asset_search(True, "workflow_dispatch"))
         self.assertFalse(should_refresh_asset_search(True, "schedule"))
