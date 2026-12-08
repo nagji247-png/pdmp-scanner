@@ -1,8 +1,38 @@
 import unittest
-from daily_stock_buying_activity import build_report, build_price_volume_outcomes, futures_oi_metrics
+from daily_stock_buying_activity import (build_report, build_price_volume_outcomes, futures_oi_metrics, report_refresh_decision)
 
 
 class DailyStockBuyingActivityTests(unittest.TestCase):
+    def test_refresh_waits_when_cm_archive_lags_newer_fo_archive(self):
+        decision = report_refresh_decision(
+            {"records": [{"date": "2026-12-07"}]},
+            {"records": [{"date": "2026-12-08"}]},
+            {"as_of": "2026-12-07", "strong_diagnostics": {"current_fo_record_date": "2026-12-07"}},
+        )
+        self.assertFalse(decision["refresh"])
+        self.assertEqual(decision["latest_cash_date"], "2026-12-07")
+        self.assertEqual(decision["latest_oi_date"], "2026-12-08")
+        self.assertIn("do not match", decision["reason"])
+
+    def test_refresh_runs_when_both_archives_align_but_report_is_old(self):
+        decision = report_refresh_decision(
+            {"records": [{"date": "2026-12-08"}]},
+            {"records": [{"date": "2026-12-08"}]},
+            {"as_of": "2026-12-07", "strong_diagnostics": {"current_fo_record_date": "2026-12-07"}},
+        )
+        self.assertTrue(decision["refresh"])
+        self.assertEqual(decision["latest_cash_date"], "2026-12-08")
+        self.assertEqual(decision["latest_oi_date"], "2026-12-08")
+
+    def test_refresh_skips_when_report_matches_both_archives(self):
+        decision = report_refresh_decision(
+            {"records": [{"date": "2026-12-08"}]},
+            {"records": [{"date": "2026-12-08"}]},
+            {"as_of": "2026-12-08", "strong_diagnostics": {"current_fo_record_date": "2026-12-08"}},
+        )
+        self.assertFalse(decision["refresh"])
+        self.assertIn("already matches", decision["reason"])
+
     def test_signal_outcomes_score_only_matured_forward_sessions(self):
         sessions = [
             {"date": "2026-11-12"},
