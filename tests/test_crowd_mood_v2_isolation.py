@@ -62,11 +62,12 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertAlmostEqual(mood["bearish_pct"], 32.4, places=1)
         self.assertAlmostEqual(mood["neutral_search_share_pct"], 2.0, places=1)
 
-    def test_original_main_score_trends_percentages_remain_unchanged(self):
-        result = self._run_scan()
-        self.assertAlmostEqual(result["bull_score_pct"], 61.5, places=1)
-        self.assertAlmostEqual(result["bear_score_pct"], 30.8, places=1)
-        self.assertAlmostEqual(result["neutral_score_pct"], 7.7, places=1)
+    def test_original_main_score_trends_percentages_are_identical_when_extra_scan_fails(self):
+        complete = self._run_scan()
+        supplemental_failed = self._run_scan(fail_extra=True)
+        for key in ("bull_score_pct", "bear_score_pct", "neutral_score_pct",
+                    "crowd_bull_pct", "bull_sum_pct", "bear_sum_pct", "crowd_terms"):
+            self.assertEqual(complete[key], supplemental_failed[key])
 
     def test_supplemental_failure_does_not_fail_original_trends(self):
         result = self._run_scan(fail_extra=True)
