@@ -5894,7 +5894,14 @@ def _google_trends_request_throttle(function):
                 if wait_seconds:
                     remaining = ensure_budget("before_request_gap")
                     if wait_seconds >= remaining:
-                        ensure_budget("request_gap_would_exceed_deadline")
+                        print(
+                            "GOOGLE_TRENDS_TOTAL_BUDGET_EXHAUSTED "
+                            f"budget_seconds={budget_seconds} stage=request_gap "
+                            f"remaining_seconds={remaining:.1f}"
+                        )
+                        raise requests.exceptions.Timeout(
+                            "Google Trends request gap would exceed the 7-minute total scan budget"
+                        )
                     print(
                         "GOOGLE_TRENDS_REQUEST_GAP "
                         f"method={str(method).upper()} wait={wait_seconds:.1f}s"
@@ -5907,16 +5914,17 @@ def _google_trends_request_throttle(function):
                 remaining = ensure_budget("http_request")
                 call_kwargs = dict(request_kwargs)
                 configured_timeout = call_kwargs.get("timeout")
+                per_phase_cap = max(0.05, remaining / 2.0)
                 if isinstance(configured_timeout, (tuple, list)):
                     call_kwargs["timeout"] = tuple(
-                        max(0.1, min(float(value), remaining))
+                        max(0.05, min(float(value), per_phase_cap))
                         for value in configured_timeout
                     )
                 elif configured_timeout is None:
-                    call_kwargs["timeout"] = max(0.1, remaining)
+                    call_kwargs["timeout"] = per_phase_cap
                 else:
                     call_kwargs["timeout"] = max(
-                        0.1, min(float(configured_timeout), remaining)
+                        0.05, min(float(configured_timeout), per_phase_cap)
                     )
                 try:
                     response = original_request(
