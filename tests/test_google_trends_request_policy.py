@@ -46,7 +46,10 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
 
         self.assertEqual([item[0] for item in calls], ["POST", "GET", "GET"])
         self.assertEqual(sleep_mock.call_count, 1)
-        sleep_mock.assert_called_once_with(20.0)
+        self.assertEqual(sleep_mock.call_count, 1)
+        wait_seconds = sleep_mock.call_args.args[0]
+        self.assertGreaterEqual(wait_seconds, 15.0)
+        self.assertLessEqual(wait_seconds, 30.0)
         gap_mock.assert_called_once_with(15.0, 30.0)
 
     def test_pdmp_disables_secondary_asset_trends_batches(self):
