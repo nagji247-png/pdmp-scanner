@@ -56,6 +56,7 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         from unittest.mock import Mock
 
         calls = []
+        clock = [0.0]
 
         def fake_request(session, method, url, *args, **kwargs):
             calls.append((method.upper(), url))
@@ -63,20 +64,25 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
             response.status_code = 429
             return response
 
+        def fake_sleep(seconds):
+            clock[0] += seconds
+
         @_google_trends_request_throttle_for_test
         def perform_requests():
             session = requests.Session()
             session.post("https://trends.google.com/trends/api/explore", data={})
 
         with patch("requests.sessions.Session.request", new=fake_request):
-            with patch("fetch_and_score.time.sleep") as sleep_mock:
-                with self.assertRaises(requests.exceptions.Timeout):
-                    perform_requests()
+            with patch("fetch_and_score.time.monotonic", side_effect=lambda: clock[0]):
+                with patch("fetch_and_score.time.sleep", side_effect=fake_sleep):
+                    with patch("fetch_and_score.random.uniform", return_value=15.0):
+                        with self.assertRaises(requests.exceptions.Timeout):
+                            perform_requests()
 
-        # 2m and 5m retries fit the 7m budget; the 10m retry is skipped.
-        self.assertEqual(len(calls), 3)
-        self.assertEqual([call.args[0] for call in sleep_mock.call_args_list], [120, 300])
-
+        # The first 2m retry fits. The 5m retry cannot fit after that wait,
+        # and the 10m retry is therefore never attempted.
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(clock[0], 150.0)
     def test_pdmp_disables_secondary_asset_trends_batches(self):
         self.assertFalse(should_refresh_asset_search(True, "workflow_dispatch"))
         self.assertFalse(should_refresh_asset_search(True, "schedule"))
