@@ -1,4 +1,3 @@
-import datetime as dt
 import unittest
 
 import pandas as pd
@@ -9,9 +8,8 @@ from unittest.mock import patch
 from fetch_and_score import (
     _clear_legacy_google_trends_relay_diagnostics,
     fetch_trends,
-    google_trends_cooldown_active,
     is_google_trends_rate_limited,
-    next_google_trends_slot_time,
+    should_persist_google_trends_cooldown,
     should_run_asset_directional_diagnostics,
     should_refresh_asset_search,
     _google_trends_request_throttle as _google_trends_request_throttle_for_test,
@@ -19,7 +17,7 @@ from fetch_and_score import (
 
 
 class GoogleTrendsRequestPolicyTests(unittest.TestCase):
-    def test_google_http_get_and_post_share_one_15_to_30_second_throttle(self):
+    def test_google_http_get_and_post_share_fixed_15_second_throttle(self):
         import requests
         from unittest.mock import Mock
 
@@ -41,21 +39,37 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
 
         with patch("requests.sessions.Session.request", new=fake_request):
             with patch("fetch_and_score.time.sleep") as sleep_mock:
-                with patch("fetch_and_score.random.uniform", return_value=20.0) as gap_mock:
+                with patch("fetch_and_score.random.uniform") as gap_mock:
                     self.assertTrue(perform_requests())
 
         self.assertEqual([item[0] for item in calls], ["POST", "GET", "GET"])
         self.assertEqual(sleep_mock.call_count, 1)
         wait_seconds = sleep_mock.call_args.args[0]
-        self.assertGreaterEqual(wait_seconds, 15.0)
-        self.assertLessEqual(wait_seconds, 30.0)
-        gap_mock.assert_called_once_with(15.0, 30.0)
+        self.assertAlmostEqual(wait_seconds, 15.0, places=3)
+        gap_mock.assert_not_called()
 
-    def test_google_http_429_retries_after_2_5_and_10_minutes_then_stops(self):
+    def test_seven_minute_budget_is_checked_after_scan_finishes(self):
+        import requests
+
+        clock = [0.0]
+
+        @_google_trends_request_throttle_for_test
+        def slow_scan():
+            clock[0] = 421.0
+            return {"ok": True}
+
+        with patch("fetch_and_score.time.monotonic", side_effect=lambda: clock[0]):
+            with self.assertRaises(requests.exceptions.Timeout) as raised:
+                slow_scan()
+
+        self.assertIn("7-minute total scan budget", str(raised.exception))
+
+    def test_google_http_429_retries_exactly_once_after_two_minutes(self):
         import requests
         from unittest.mock import Mock
 
         calls = []
+        clock = [0.0]
 
         def fake_request(session, method, url, *args, **kwargs):
             calls.append((method.upper(), url))
@@ -63,18 +77,25 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
             response.status_code = 429
             return response
 
+        def fake_sleep(seconds):
+            clock[0] += seconds
+
         @_google_trends_request_throttle_for_test
         def perform_requests():
             session = requests.Session()
             session.post("https://trends.google.com/trends/api/explore", data={})
 
         with patch("requests.sessions.Session.request", new=fake_request):
-            with patch("fetch_and_score.time.sleep") as sleep_mock:
-                with self.assertRaises(requests.exceptions.HTTPError):
-                    perform_requests()
+            with patch("fetch_and_score.time.monotonic", side_effect=lambda: clock[0]):
+                with patch("fetch_and_score.time.sleep", side_effect=fake_sleep):
+                    with patch("fetch_and_score.random.uniform") as gap_mock:
+                        with self.assertRaises(requests.exceptions.HTTPError) as raised:
+                            perform_requests()
 
-        self.assertEqual(len(calls), 4)
-        self.assertEqual([call.args[0] for call in sleep_mock.call_args_list], [120, 300, 600])
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(clock[0], 120.0)
+        self.assertIn("one retry at 2 minutes", str(raised.exception))
+        gap_mock.assert_not_called()
 
     def test_pdmp_disables_secondary_asset_trends_batches(self):
         self.assertFalse(should_refresh_asset_search(True, "workflow_dispatch"))
@@ -125,23 +146,14 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertFalse(is_google_trends_rate_limited(None))
 
 
-    def test_429_cooldown_ends_at_next_scheduled_slot(self):
-        # 09:30 IST is 04:00 UTC; next slot is 11:30 IST / 06:00 UTC.
-        now = dt.datetime(2026, 12, 4, 4, 0, tzinfo=dt.timezone.utc)
-        until = next_google_trends_slot_time(now)
-        self.assertEqual(until, "2026-12-04T06:00:00+00:00")
-        self.assertFalse(google_trends_cooldown_active(
-            {"rate_limit_cooldown_until": until}, now
-        ))
-
-    def test_429_after_last_daily_slot_waits_until_next_day_opening_slot(self):
-        # 19:30 IST is 14:00 UTC; next slot is 20:30 IST / 15:00 UTC.
-        now = dt.datetime(2026, 12, 4, 14, 0, tzinfo=dt.timezone.utc)
-        self.assertEqual(
-            next_google_trends_slot_time(now),
-            "2026-12-04T15:00:00+00:00",
-        )
-
+    def test_429_never_persists_a_next_slot_cooldown(self):
+        for event_name in ("schedule", "workflow_dispatch", "repository_dispatch"):
+            with self.subTest(event_name=event_name):
+                self.assertFalse(
+                    should_persist_google_trends_cooldown(
+                        event_name, "Google returned HTTP 429 Too Many Requests"
+                    )
+                )
 
     def test_crowd_publisher_uses_same_termux_keyword_lists_and_classifier(self):
         self.assertEqual(len(crowd_publisher.BULL_TERMS), 16)
