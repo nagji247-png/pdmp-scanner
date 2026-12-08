@@ -5889,6 +5889,10 @@ def _google_trends_request_throttle(function):
                         "GOOGLE_TRENDS_RATE_LIMIT_STOP: HTTP 429; "
                         "no retry and no secondary Google Trends requests in this run"
                     )
+                    raise requests.exceptions.HTTPError(
+                        "Google Trends HTTP 429 Too Many Requests; immediate stop",
+                        response=response,
+                    )
                 return response
             finally:
                 state["last_request_end"] = time.monotonic()
