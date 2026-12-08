@@ -7205,6 +7205,22 @@ def main():
 
     # A separately published, fully validated 24h Crowd Mood reading is also a
     # Main Score source. Select the newest valid observation; do not combine sources.
+    # Capture a Crowd Mood-only seed from the fresh internal scan before Main Score
+    # can select an external Trends source. Supplemental phrases run in a separate workflow.
+    isolated_crowd_mood_seed = (
+        {
+            "requested": True,
+            "request_token": now_utc.isoformat(),
+            "ok": bool(trends.get("ok") and isinstance(trends.get("crowd_terms"), list)),
+            "source_data_time": trends.get("source_data_time") or trends.get("as_of"),
+            "terms": trends.get("crowd_terms") if isinstance(trends.get("crowd_terms"), list) else [],
+        }
+        if trends_scan else
+        previous.get("crowd_mood_seed")
+        if isinstance(previous.get("crowd_mood_seed"), dict)
+        else {"requested": False, "ok": False, "terms": []}
+    )
+
     external_trends = normalize_external_crowd_mood(
         load_json("crowd_mood_phone.json", {}), now_utc
     )
@@ -7276,6 +7292,13 @@ def main():
         trends["error"] = "Crowd Mood की source reading 120 मिनट से पुरानी या valid_until सीमा पार है; पुराना मूड छिपाया गया"
 
     result["trends"] = trends
+    result["crowd_mood_seed"] = isolated_crowd_mood_seed
+    # A scheduled Trends attempt hides the prior Crowd Mood immediately; a separate
+    # bounded workflow publishes the new 50-phrase result. Non-Trends scans retain it.
+    result["crowd_mood"] = (
+        {"ok": False, "stale": False, "error": "नई Crowd Mood reading तैयार हो रही है"}
+        if trends_scan else previous.get("crowd_mood", {"ok": False, "stale": False})
+    )
     # Refresh asset-specific Search on scheduled slots and explicit manual scans.
     # Manual scans also run the six asset-scoped directional phrase batches so
     # BULLISH/BEARISH/NEUTRAL can be checked immediately. The helper stops on 429.

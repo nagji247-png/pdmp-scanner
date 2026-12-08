@@ -1,0 +1,87 @@
+name: Crowd Mood 50 Phrase Refresh
+
+on:
+  workflow_run:
+    workflows: ["PDMP Scan"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crowd-mood-v2-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Check whether this PDMP run requested a new Crowd Mood reading
+        id: seed
+        run: |
+          python - <<'PY'
+          import json, os
+          with open("data.json", encoding="utf-8") as handle:
+              data = json.load(handle)
+          requested = (data.get("crowd_mood_seed") or {}).get("requested") is True
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"requested={str(requested).lower()}\n")
+          print(f"CROWD_MOOD_V2_REQUESTED={requested}")
+          PY
+      - name: Install Google Trends dependencies
+        if: steps.seed.outputs.requested == 'true'
+        run: python -m pip install yfinance feedparser requests pytrends curl_cffi pandas
+      - name: Refresh isolated Crowd Mood
+        if: steps.seed.outputs.requested == 'true'
+        run: |
+          python crowd_mood_v2.py
+          cp data.json /tmp/crowd-mood-candidate.json
+      - name: Merge only the matching Crowd Mood result into latest main
+        if: steps.seed.outputs.requested == 'true'
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          current_path = Path("data.json")
+          candidate = json.loads(Path("/tmp/crowd-mood-candidate.json").read_text(encoding="utf-8"))
+          current = json.loads(current_path.read_text(encoding="utf-8"))
+          candidate_seed = candidate.get("crowd_mood_seed") or {}
+          current_seed = current.get("crowd_mood_seed") or {}
+          token = candidate_seed.get("request_token")
+          if not token or token != current_seed.get("request_token"):
+              print("CROWD_MOOD_V2_SUPERSEDED: a newer PDMP scan replaced this seed; do not publish old result.")
+              raise SystemExit(0)
+          current["crowd_mood"] = candidate.get("crowd_mood") or {"ok": False, "stale": False}
+          current["crowd_mood_seed"] = candidate_seed
+          current_path.write_text(
+              json.dumps(current, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+              encoding="utf-8",
+          )
+          print("CROWD_MOOD_V2_MERGED request_token=" + token)
+          PY
+      - name: Commit Crowd Mood panel only
+        if: steps.seed.outputs.requested == 'true'
+        run: |
+          if git diff --quiet -- data.json; then
+            echo "No matching Crowd Mood data change to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "Refresh isolated 50-phrase Crowd Mood"
+          git push origin HEAD:main
