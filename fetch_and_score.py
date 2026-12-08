@@ -5839,7 +5839,7 @@ def google_trends_cooldown_active(trends, now_utc):
     until = google_trends_cooldown_until(trends)
     if until is None or not isinstance(now_utc, dt.datetime) or now_utc.tzinfo is None:
         return False
-    return False  # 429 handling uses bounded 2/5/10-minute retries, never a slot cooldown.
+    return False  # 429 handling allows one bounded 2-minute retry, never a slot cooldown.
 
 
 def _google_trends_request_throttle(function):
