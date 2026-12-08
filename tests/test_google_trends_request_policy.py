@@ -46,11 +46,36 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
 
         self.assertEqual([item[0] for item in calls], ["POST", "GET", "GET"])
         self.assertEqual(sleep_mock.call_count, 1)
-        self.assertEqual(sleep_mock.call_count, 1)
         wait_seconds = sleep_mock.call_args.args[0]
         self.assertGreaterEqual(wait_seconds, 15.0)
         self.assertLessEqual(wait_seconds, 30.0)
         gap_mock.assert_called_once_with(15.0, 30.0)
+
+    def test_google_http_429_stops_before_next_request_without_retry(self):
+        import requests
+        from unittest.mock import Mock
+
+        calls = []
+
+        def fake_request(session, method, url, *args, **kwargs):
+            calls.append((method.upper(), url))
+            response = Mock()
+            response.status_code = 429
+            return response
+
+        @_google_trends_request_throttle_for_test
+        def perform_requests():
+            session = requests.Session()
+            session.post("https://trends.google.com/trends/api/explore", data={})
+            session.get("https://trends.google.com/trends/api/widgetdata/multiline", params={})
+
+        with patch("requests.sessions.Session.request", new=fake_request), \\
+             patch("fetch_and_score.time.sleep"):
+            with self.assertRaises(requests.exceptions.HTTPError):
+                perform_requests()
+
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][0], "POST")
 
     def test_pdmp_disables_secondary_asset_trends_batches(self):
         self.assertFalse(should_refresh_asset_search(True, "workflow_dispatch"))
