@@ -2617,21 +2617,22 @@ function renderTrends(t) {
       ? `<div class="sub">हाल की सफल Google Trends reading · स्रोत समय: ${esc(istTime(t.as_of))}</div>`
       : "");
   const pctText = value => value == null || !Number.isFinite(Number(value)) ? "डेटा नहीं" : Number(value).toFixed(1) + "%";
-  const bullScore = Number(t.bull_score_pct);
-  const bearScore = Number(t.bear_score_pct);
+  // Bullish/Bearish share only the directional search denominator; Neutral is a separate context ratio.
+  const bullScore = Number(t.today_bull_pct);
+  const bearScore = Number.isFinite(bullScore) ? 100 - bullScore : NaN;
   const neutralScore = Number(t.neutral_score_pct);
   const dominantTrend = [
     { label: "BULLISH", value: bullScore, className: "pos" },
-    { label: "BEARISH", value: bearScore, className: "neg" },
-    { label: "NEUTRAL", value: neutralScore, className: "neutral-score" }
+    { label: "BEARISH", value: bearScore, className: "neg" }
   ].reduce((best, item) => item.value > best.value ? item : best,
-    { label: "NEUTRAL", value: neutralScore, className: "neutral-score" });
+    { label: "BEARISH", value: bearScore, className: "neg" });
   // 7-दिन related-query sample को आज का live crowd mood न दिखाएँ।
   const hasCurrentMood = !failed && t.today_bull_pct != null
     && t.today_basis !== "related_queries_7d"
     && Number.isFinite(Number(t.today_bull_pct));
-  const hasScores = hasCurrentMood && [t.bull_score_pct, t.bear_score_pct, t.neutral_score_pct]
-    .every(value => value != null && Number.isFinite(Number(value)));
+  const hasScores = hasCurrentMood
+    && Number(t.today_bull_pct) >= 0 && Number(t.today_bull_pct) <= 100
+    && t.neutral_score_pct != null && Number.isFinite(Number(t.neutral_score_pct));
   const fearValue = Number(t.bear_sum_pct);
   const greedValue = Number(t.bull_sum_pct);
   const hasFearGreed = hasCurrentMood && Number.isFinite(fearValue) && Number.isFinite(greedValue) && (fearValue + greedValue) > 0;
@@ -2651,7 +2652,7 @@ function renderTrends(t) {
     </div>` : "";
   const scoreBlock = hasScores ? `
     <div class="trends-score-layout">
-      <div class="trends-donut" style="--bull:${bullScore}%;--bear:${bearScore}%;--neutral:${neutralScore}%" role="img" aria-label="Bullish ${pctText(bullScore)}, Bearish ${pctText(bearScore)}, Neutral ${pctText(neutralScore)}">
+      <div class="trends-donut" style="--bull:${bullScore}%;--bear:${bearScore}%;--neutral:0%" role="img" aria-label="Bullish ${pctText(bullScore)}, Bearish ${pctText(bearScore)}, Neutral ${pctText(neutralScore)}">
         <div class="trends-donut-hole"><strong class="${dominantTrend.className}">${dominantTrend.label}</strong><b>${pctText(dominantTrend.value)}</b></div>
       </div>
       <div class="trends-score-legend">
@@ -2669,8 +2670,8 @@ function renderTrends(t) {
   const scoreDetails = `
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
-      <div class="sub" style="margin-top:8px">तीन-भाग प्रतिशत का आधार: BULLISH + BEARISH + NEUTRAL सभी वर्गीकृत खोज-रुचियों का कुल भार।</div>
-      <div class="sub" style="margin-top:5px">Crowd Bull % का आधार अलग है: केवल BULLISH + BEARISH। इसलिए Crowd Bull % और इस तीन-भाग विभाजन की सीधे तुलना न करें।</div>
+      <div class="sub" style="margin-top:8px">BULLISH और BEARISH प्रतिशत का आधार केवल दोनों दिशाओं की खोज-रुचि है; दोनों का योग हमेशा 100% होगा।</div>
+      <div class="sub" style="margin-top:5px">NEUTRAL प्रतिशत सामान्य/आधार खोजों की अलग संदर्भ मात्रा है। इसे Bullish या Bearish के हर में नहीं जोड़ा जाता। इसलिए तीनों प्रतिशतों का योग 100% होना जरूरी नहीं है।</div>
       <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${t.as_of ? "स्रोत समय: "+esc(istTime(t.as_of))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
     </details>`;
   const ct = failed ? [] : (t.crowd_terms || []);
