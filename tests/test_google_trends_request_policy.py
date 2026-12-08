@@ -39,10 +39,10 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
             session.get("https://example.com/not-google")
             return True
 
-        with patch("requests.sessions.Session.request", new=fake_request), \\
-             patch("fetch_and_score.time.sleep") as sleep_mock, \\
-             patch("fetch_and_score.random.uniform", return_value=20.0) as gap_mock:
-            self.assertTrue(perform_requests())
+        with patch("requests.sessions.Session.request", new=fake_request):
+            with patch("fetch_and_score.time.sleep") as sleep_mock:
+                with patch("fetch_and_score.random.uniform", return_value=20.0) as gap_mock:
+                    self.assertTrue(perform_requests())
 
         self.assertEqual([item[0] for item in calls], ["POST", "GET", "GET"])
         self.assertEqual(sleep_mock.call_count, 1)
@@ -69,10 +69,10 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
             session.post("https://trends.google.com/trends/api/explore", data={})
             session.get("https://trends.google.com/trends/api/widgetdata/multiline", params={})
 
-        with patch("requests.sessions.Session.request", new=fake_request), \\
-             patch("fetch_and_score.time.sleep"):
-            with self.assertRaises(requests.exceptions.HTTPError):
-                perform_requests()
+        with patch("requests.sessions.Session.request", new=fake_request):
+            with patch("fetch_and_score.time.sleep"):
+                with self.assertRaises(requests.exceptions.HTTPError):
+                    perform_requests()
 
         self.assertEqual(len(calls), 1)
         self.assertEqual(calls[0][0], "POST")
