@@ -1,6 +1,9 @@
 name: Google Trends 50 Phrase Three Group Probe
 
 on:
+  push:
+    branches:
+      - research/google-trends-50-phrase-groups
   workflow_dispatch:
 
 permissions:
