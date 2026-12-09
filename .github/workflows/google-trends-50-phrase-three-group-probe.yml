@@ -1,4 +1,4 @@
-name: Google Trends 50 Phrase Three Group Probe
+name: Google Trends 3 Term Smoke Test
 
 on:
   push:
@@ -10,13 +10,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: google-trends-50-phrase-three-group-probe
+  group: google-trends-3-term-smoke-test
   cancel-in-progress: false
 
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,13 +29,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-      - name: Export three approved phrase groups through Google Trends website
+      - name: Compare exactly three approved test terms
         run: python tools/google_trends_50_phrase_group_probe.py
       - name: Preserve CSV and diagnostic result
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: google-trends-50-phrase-three-group-probe
-          path: google-trends-50-phrase-probe/
+          name: google-trends-3-term-smoke-test
+          path: google-trends-3-term-probe/
           if-no-files-found: warn
           retention-days: 7
