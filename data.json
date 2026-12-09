@@ -66622,7 +66622,7 @@
     "daily_status_note": "दैनिक औसत अधूरा (समय-सीमा पार: 07:30, 09:30, 13:30, 15:00, 20:30; बाकी: 11:30)"
   },
   "crowd_mood_seed": {
-    "requested": true,
+    "requested": false,
     "request_token": "2026-12-09T06:29:37.771887+00:00",
     "ok": true,
     "source_data_time": "2026-12-09T06:32:00+00:00",
@@ -66947,12 +66947,34 @@
         "today_pct": null,
         "yesterday_pct": null
       }
-    ]
+    ],
+    "status": "complete"
   },
   "crowd_mood": {
-    "ok": false,
+    "ok": true,
     "stale": false,
-    "error": "नई Crowd Mood reading तैयार हो रही है"
+    "source": "Google Trends now 1-d; NIFTY-anchor-relative",
+    "source_data_time": "2026-12-09T06:32:00+00:00",
+    "valid_until_utc": "2026-12-09T08:00:00+00:00",
+    "source_timeframe": "now 1-d",
+    "today_basis": "now_1d_anchor_relative_50_phrase_crowd_only",
+    "bullish_pct": 67.9,
+    "bearish_pct": 32.1,
+    "neutral_search_share_pct": 96.4,
+    "bullish_interest": 0.58,
+    "bearish_interest": 0.274,
+    "neutral_interest": 22.642,
+    "directional_interest": 0.854,
+    "state": "BULLISH",
+    "phrase_count": 50,
+    "bullish_phrase_count": 24,
+    "bearish_phrase_count": 23,
+    "neutral_phrase_count": 3,
+    "legacy_phrases_reused": 33,
+    "additional_phrases_fetched": 17,
+    "additional_requests_completed": 5,
+    "request_groups_total": 5,
+    "formula": "bullish_interest/(bullish_interest+bearish_interest); neutral_search_share=neutral_interest/(bullish+bearish+neutral)"
   },
   "component_score_method": {
     "mode": "per_asset_verified_components_shadow",
