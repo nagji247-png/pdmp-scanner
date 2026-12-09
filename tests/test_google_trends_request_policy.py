@@ -48,21 +48,21 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertAlmostEqual(wait_seconds, 15.0, places=3)
         gap_mock.assert_not_called()
 
-    def test_seven_minute_budget_is_checked_after_scan_finishes(self):
+    def test_ten_minute_budget_is_checked_after_scan_finishes(self):
         import requests
 
         clock = [0.0]
 
         @_google_trends_request_throttle_for_test
         def slow_scan():
-            clock[0] = 421.0
+            clock[0] = 601.0
             return {"ok": True}
 
         with patch("fetch_and_score.time.monotonic", side_effect=lambda: clock[0]):
             with self.assertRaises(requests.exceptions.Timeout) as raised:
                 slow_scan()
 
-        self.assertIn("7-minute total scan budget", str(raised.exception))
+        self.assertIn("10-minute total scan budget", str(raised.exception))
 
     def test_google_http_429_retries_exactly_once_after_two_minutes(self):
         import requests
