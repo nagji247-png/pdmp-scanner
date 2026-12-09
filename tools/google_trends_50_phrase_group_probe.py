@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""Diagnostic-only Google Trends website CSV probe for the approved 50 phrases.
+"""One-shot diagnostic Google Trends probe: one term per sentiment direction.
 
-Builds three composite comparison groups (Bullish, Bearish, Neutral) and exports
-one chart through the public Google Trends UI. It never writes data.json or
-changes dashboard/production scores.
+This intentionally tests only three fixed terms. It does not read or modify
+production Crowd Mood constants, calculate sentiment, or publish dashboard data.
 """
 from __future__ import annotations
 
-import ast
 import csv
 import datetime as dt
 import json
@@ -24,60 +22,37 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from google_trends_request_audit import emit_google_trends_http_event
 
-SOURCE = ROOT / "crowd_mood_v2.py"
-OUT = ROOT / "google-trends-50-phrase-probe"
-CSV_PATH = OUT / "google-trends-50-phrase-groups.csv"
-JSON_PATH = OUT / "google-trends-50-phrase-groups.json"
+OUT = ROOT / "google-trends-3-term-probe"
+CSV_PATH = OUT / "google-trends-3-term.csv"
+JSON_PATH = OUT / "google-trends-3-term.json"
 GEO = "IN"
 TIMEFRAME = "now 1-d"
+TERMS = {
+    "Bullish": "nifty rally",
+    "Bearish": "nifty falls",
+    "Neutral": "nifty today",
+}
 
 
-def load_approved_groups():
-    tree = ast.parse(SOURCE.read_text(encoding="utf-8"))
-    wanted = {"BULL_TERMS", "BEAR_TERMS", "NEUTRAL_TERMS"}
-    found = {}
-    for node in tree.body:
-        if isinstance(node, ast.Assign):
-            names = [x.id for x in node.targets if isinstance(x, ast.Name)]
-            for name in names:
-                if name in wanted:
-                    found[name] = ast.literal_eval(node.value)
-    if set(found) != wanted:
-        raise ValueError("Production Crowd Mood phrase constants could not be read")
-    groups = {
-        "Bullish": found["BULL_TERMS"],
-        "Bearish": found["BEAR_TERMS"],
-        "Neutral": found["NEUTRAL_TERMS"],
-    }
-    flat = [term for terms in groups.values() for term in terms]
-    if len(flat) != 50 or len({x.casefold() for x in flat}) != 50:
-        raise ValueError("Approved phrase inventory is not exactly 50 unique terms")
-    if tuple(map(len, groups.values())) != (24, 23, 3):
-        raise ValueError("Approved phrase group counts changed; refusing probe")
-    return groups
-
-
-def build_explore_url(groups):
-    # Google Trends uses comma-separated comparison series; '+' joins OR terms
-    # inside each series. urlencode preserves literal '+' as %2B.
-    query = ",".join(" + ".join(terms) for terms in groups.values())
+def build_explore_url():
+    # Commas create three directly comparable Google Trends series.
     return "https://trends.google.com/trends/explore?" + urlencode({
-        "date": TIMEFRAME, "geo": GEO, "q": query
+        "date": TIMEFRAME, "geo": GEO, "q": ",".join(TERMS.values())
     })
 
 
 def parse_export(path: Path):
     with path.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.reader(handle))
-    header_index = None
-    for i, row in enumerate(rows):
-        if row and row[0].strip().lower() in ("time", "day", "week"):
-            header_index = i
-            break
+    header_index = next(
+        (i for i, row in enumerate(rows)
+         if row and row[0].strip().lower() in ("time", "day", "week")),
+        None,
+    )
     if header_index is None:
         raise ValueError("CSV में Time/Day/Week header नहीं मिला")
     header = [x.strip() for x in rows[header_index]]
-    data_rows = []
+    observations = []
     for row in rows[header_index + 1:]:
         if len(row) < 4:
             continue
@@ -90,21 +65,26 @@ def parse_export(path: Path):
                 values.append(float(raw))
             except (TypeError, ValueError):
                 values.append(None)
-        data_rows.append({"time": stamp, "values": values})
-    if not data_rows:
-        raise ValueError("CSV में तीन comparison groups के observations नहीं मिले")
-    return header, data_rows
+        observations.append({"time": stamp, "values": values})
+    if not observations:
+        raise ValueError("तीन series के observations नहीं मिले")
+    return header, observations
 
 
 def finish(status, reason, **extra):
     OUT.mkdir(exist_ok=True)
     payload = {
         "provider": "Google Trends public website CSV export",
-        "geo": GEO, "timeframe": TIMEFRAME,
-        "groups": {"Bullish": 24, "Bearish": 23, "Neutral": 3},
-        "status": status, "reason": reason,
+        "geo": GEO,
+        "timeframe": TIMEFRAME,
+        "terms": TERMS,
+        "term_count": 3,
+        "comparison_series": 3,
+        "status": status,
+        "reason": reason,
         "retrieved_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "production_files_changed": False,
+        "sentiment_calculated": False,
         **extra,
     }
     JSON_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -112,30 +92,30 @@ def finish(status, reason, **extra):
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
-            f.write("## Google Trends 50-phrase / 3-group diagnostic\n\n")
+            f.write("## Google Trends 3-term diagnostic\n\n")
             f.write(f"- Result: **{status.upper()}**\n- Detail: {reason}\n")
+            f.write("- Terms: nifty rally / nifty falls / nifty today\n")
             f.write("- Production dashboard and scores were not changed.\n")
     return 0
 
 
 def main():
     OUT.mkdir(exist_ok=True)
-    groups = load_approved_groups()
-    url = build_explore_url(groups)
+    url = build_explore_url()
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
         context = browser.new_context(accept_downloads=True, locale="en-IN")
         page = context.new_page()
         page.on("request", lambda req: emit_google_trends_http_event(
-            "three_group_50_phrase_probe", "request", req.url, req.method, None
+            "three_term_smoke_probe", "request", req.url, req.method, None
         ))
         page.on("response", lambda res: emit_google_trends_http_event(
-            "three_group_50_phrase_probe", "response", res.url,
+            "three_term_smoke_probe", "response", res.url,
             res.request.method, res.status
         ))
         try:
             response = page.goto(url, wait_until="domcontentloaded", timeout=60000)
-            page.wait_for_timeout(15000)
+            page.wait_for_timeout(12000)
             body = (page.locator("body").inner_text(timeout=10000) or "").lower()
             if response and response.status in (403, 429):
                 return finish("unavailable", f"Google Trends website HTTP {response.status}")
@@ -151,18 +131,16 @@ def main():
                     button.click(timeout=10000)
                 info.value.save_as(str(CSV_PATH))
             except PlaywrightTimeoutError:
-                return finish("unavailable", "Google Trends chart CSV download नहीं मिला")
+                return finish("unavailable", "Google Trends CSV download नहीं मिला")
             header, observations = parse_export(CSV_PATH)
-            # Do not calculate mood until CSV columns prove they are exactly the
-            # three composite groups rather than 50 independent series.
             columns = header[1:]
             if len(columns) != 3:
                 return finish("schema_mismatch",
-                              f"CSV में {len(columns)} comparison columns मिले; अपेक्षित 3",
+                              f"CSV में {len(columns)} series मिलीं; अपेक्षित 3",
                               csv_header=header, observation_count=len(observations),
                               csv_file=CSV_PATH.name)
-            return finish("three_groups_exported",
-                          "एक Google Trends CSV में तीन comparison series मिलीं; score अभी नहीं निकाला",
+            return finish("three_terms_exported",
+                          "एक CSV में तीनों individual comparison series मिलीं; sentiment score नहीं निकाला",
                           csv_header=header, observation_count=len(observations),
                           observations=observations, csv_file=CSV_PATH.name,
                           source_url=url)
