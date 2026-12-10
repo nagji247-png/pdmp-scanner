@@ -186,9 +186,9 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
                 "neutral_score_pct": 20.0,
             }
 
-        with patch("fetch_and_score._trends_once", side_effect=hourly), \\
-             patch("fetch_and_score._trends_related_queries", side_effect=related):
-            result = fetch_trends()
+        with patch("fetch_and_score._trends_once", side_effect=hourly):
+            with patch("fetch_and_score._trends_related_queries", side_effect=related):
+                result = fetch_trends()
 
         self.assertTrue(result["ok"], result)
         self.assertEqual(
@@ -212,9 +212,9 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
             calls.append((timeframe, recent_points))
             raise RuntimeError("Google returned HTTP 429 Too Many Requests")
 
-        with patch("fetch_and_score._trends_once", side_effect=rate_limited), \\
-             patch("fetch_and_score._trends_related_queries") as related_mock:
-            result = fetch_trends()
+        with patch("fetch_and_score._trends_once", side_effect=rate_limited):
+            with patch("fetch_and_score._trends_related_queries") as related_mock:
+                result = fetch_trends()
 
         self.assertFalse(result["ok"])
         self.assertEqual(calls, [("now 1-d", 24)])
