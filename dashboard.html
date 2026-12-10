@@ -2219,9 +2219,17 @@ function renderCrowd(data) {
     const qBull = qItems.find(item => item.term === "kya share market upar jayega" && item.direction === "bullish");
     const qBearValue = Number(qBear && qBear.interest);
     const qBullValue = Number(qBull && qBull.interest);
+    const qMax = Math.max(qBearValue, qBullValue);
+    const qBearWidth = qMax > 0 ? qBearValue / qMax * 100 : 0;
+    const qBullWidth = qMax > 0 ? qBullValue / qMax * 100 : 0;
     const questionHtml = qBear && qBull && [qBearValue, qBullValue].every(value => Number.isFinite(value) && value >= 0)
-      ? `<div style="margin-top:12px" class="sub">भीड़ के सवाल · Google Trends रुचि (NIFTY के सापेक्ष)</div>
-        <div class="mood-split" style="flex-wrap:wrap;gap:6px;margin-top:5px"><span class="neg">“kya share market girega” · ${qBearValue.toFixed(1)}</span><span class="pos">“kya share market upar jayega” · ${qBullValue.toFixed(1)}</span></div>`
+      ? `<div style="margin-top:12px" class="sub">🔎 भीड़ के सवाल · Google Trends रुचि सूचकांक (NIFTY के सापेक्ष)</div>
+        <div style="margin-top:7px">
+          <div class="mood-split" style="justify-content:space-between;gap:6px"><span class="neg">🔴 “kya share market girega”</span><span class="neg">Bearish सवाल · ${qBearValue.toFixed(1)}</span></div>
+          <div style="height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:5px 0 9px"><div style="height:100%;width:${qBearWidth}%;background:#ff5d68;border-radius:99px"></div></div>
+          <div class="mood-split" style="justify-content:space-between;gap:6px"><span class="pos">🟢 “kya share market upar jayega”</span><span class="pos">Bullish सवाल · ${qBullValue.toFixed(1)}</span></div>
+          <div style="height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:5px 0 0"><div style="height:100%;width:${qBullWidth}%;background:#35d07f;border-radius:99px"></div></div>
+        </div>`
       : "";
     const bull = Number(t.bullish_pct);
     const bear = Number(t.bearish_pct);
@@ -2243,7 +2251,7 @@ function renderCrowd(data) {
       moodHtml = '<div class="warn" style="font-size:20px;font-weight:900">NO TRADE — DATA UNAVAILABLE</div><div class="sub">Crowd Mood प्रतिशत सत्यापन में असफल।</div>';
     }
   } else {
-    const why = "नई 35-वाक्यांश रीडिंग सत्यापन में सफल नहीं हुई; अगली निर्धारित Google Trends जाँच तक मूड नहीं दिखाया जाएगा।";
+    const why = "नई Related Queries रीडिंग सत्यापन में सफल नहीं हुई; अगली निर्धारित Google Trends जाँच तक मूड नहीं दिखाया जाएगा।";
     moodHtml = `<div class="warn" style="font-size:20px;font-weight:900">NO TRADE — DATA UNAVAILABLE</div><div class="sub">${esc(why)}</div>`;
   }
 
