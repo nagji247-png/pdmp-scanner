@@ -141,6 +141,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         trap_end = source.index("\nfunction renderFlow", trap_start)
         trap_render = source[trap_start:trap_end]
         self.assertIn("data.crowd_mood || {}", crowd_render)
+        self.assertIn('now_1d_anchor_relative_35_phrase_crowd_only', crowd_render)
+        self.assertIn("t.phrase_count === 35", crowd_render)
         self.assertNotIn("data.trends || {}", crowd_render)
         self.assertIn("data.trends || {}", trap_render)
 
