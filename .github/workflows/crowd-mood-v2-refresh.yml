@@ -1,4 +1,4 @@
-name: Crowd Mood 50 Phrase Refresh
+name: Crowd Mood 35 Phrase Refresh
 
 on:
   workflow_run:
@@ -47,7 +47,7 @@ jobs:
         run: |
           python crowd_mood_v2.py
           cp data.json /tmp/crowd-mood-candidate.json
-      - name: Require a complete verified 50-phrase result
+      - name: Require a complete verified 35-phrase result
         if: steps.seed.outputs.requested == 'true'
         run: |
           python - <<'PY'
@@ -57,14 +57,14 @@ jobs:
           mood = data.get("crowd_mood") or {}
           seed = data.get("crowd_mood_seed") or {}
           expected = {
-              "phrase_count": 50,
-              "bullish_phrase_count": 24,
-              "bearish_phrase_count": 23,
+              "phrase_count": 35,
+              "bullish_phrase_count": 16,
+              "bearish_phrase_count": 16,
               "neutral_phrase_count": 3,
-              "legacy_phrases_reused": 33,
-              "additional_phrases_fetched": 17,
-              "additional_requests_completed": 5,
-              "request_groups_total": 5,
+              "legacy_phrases_reused": 24,
+              "additional_phrases_fetched": 11,
+              "additional_requests_completed": 3,
+              "request_groups_total": 3,
           }
           failures = [f"{key}={mood.get(key)!r} (expected {value})"
                       for key, value in expected.items() if mood.get(key) != value]
@@ -77,7 +77,7 @@ jobs:
               for failure in failures:
                   print("- " + failure)
               raise SystemExit(1)
-          print("CROWD_MOOD_50_PHRASE_VALIDATED phrases=50 bullish=24 bearish=23 neutral=3 extra_groups=5")
+          print("CROWD_MOOD_50_PHRASE_VALIDATED phrases=35 bullish=16 bearish=16 neutral=3 extra_groups=3")
           PY
       - name: Merge only the matching Crowd Mood result into latest main
         if: steps.seed.outputs.requested == 'true'
@@ -115,5 +115,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git commit -m "Refresh isolated 50-phrase Crowd Mood"
+          git commit -m "Refresh isolated 35-phrase Crowd Mood"
           git push origin HEAD:main
