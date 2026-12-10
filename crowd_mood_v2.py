@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Refresh the isolated 35-phrase TRINETRA Crowd Mood panel.
+"""Refresh the isolated TRINETRA Crowd Mood panel using Google Trends Related Queries.
 
-This runs after a successful PDMP Scan. It reuses matching legacy phrase
-readings and fetches only missing approved phrases. It never
-writes the legacy trends object used by Main Score or Trap Detector.
+This runs after a requested PDMP Trends scan. It uses NIFTY/Sensex Top and
+Rising related queries, and never writes the legacy trends object used by
+Main Score or Trap Detector.
 """
 from __future__ import annotations
 
@@ -32,6 +32,7 @@ TREND_BEAR_WORDS = [
 TREND_MIN_WEIGHT = 20
 CROWD_EXTREME = 70
 CROWD_LOW = 30
+CROWD_MOOD_SLOTS_IST = ((7, 30), (9, 30), (11, 30), (13, 30), (15, 0), (20, 30))
 QUESTION_HIGHLIGHTS = [
     {"term": "kya share market girega", "direction": "bearish"},
     {"term": "kya share market upar jayega", "direction": "bullish"},
