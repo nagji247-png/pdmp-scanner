@@ -11,140 +11,183 @@ import crowd_mood_v2 as crowd
 
 
 class CrowdMoodV2IsolationTests(unittest.TestCase):
-    def _seed_and_extras(self):
-        old_terms = crowd.fas.BULL_TERMS + crowd.fas.BEAR_TERMS + crowd.fas.NEUTRAL_TERMS
-        seed_terms = []
-        for term in old_terms:
-            level = 80 if term in crowd.fas.BULL_TERMS else 40 if term in crowd.fas.BEAR_TERMS else 20
-            seed_terms.append({"term": term, "now": level})
-        stamp = dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=1)
-        seed = {
-            "requested": True, "ok": True,
-            "source_data_time": stamp.isoformat(),
-            "terms": seed_terms,
+    def test_related_query_direction_and_ambiguous_terms(self):
+        self.assertEqual(crowd.trend_dir("Nifty rally today"), "bull")
+        self.assertEqual(crowd.trend_dir("Sensex crash"), "bear")
+        self.assertIsNone(crowd.trend_dir("nifty today"))
+        self.assertIsNone(crowd.trend_dir("nifty rally after market fall"))
+
+    def test_uploaded_file_directional_formula_and_minimum_side_weight(self):
+        queries = {
+            "nifty rally": {"term": "nifty rally", "weight": 80.0, "rising": False},
+            "sensex rise": {"term": "sensex rise", "weight": 40.0, "rising": False},
+            "nifty fall": {"term": "nifty fall", "weight": 60.0, "rising": False},
+            "sensex crash": {"term": "sensex crash", "weight": 40.0, "rising": False},
+            "nifty today": {"term": "nifty today", "weight": 100.0, "rising": False},
         }
-        approved = list(dict.fromkeys(crowd.BULL_TERMS + crowd.BEAR_TERMS + crowd.NEUTRAL_TERMS))
-        missing = [term for term in approved if term not in {x["term"] for x in seed_terms}]
-        extras = {
-            term: 80 if term in crowd.BULL_TERMS else 40 if term in crowd.BEAR_TERMS else 20
-            for term in missing
+        result = crowd._trend_aggregate(queries)
+        self.assertEqual(result["crowd_bull_pct"], 60)
+        self.assertEqual(result["bull_sum_pct"], 120.0)
+        self.assertEqual(result["bear_sum_pct"], 100.0)
+        self.assertEqual(result["crowd_label"], "सोच बँटी हुई")
+        self.assertEqual(result["fear_greed"]["greed_pct"], 60)
+        self.assertEqual(result["fear_greed"]["fear_pct"], 40)
+        self.assertEqual(result["queries_total"], 5)
+
+    def test_one_sided_or_low_weight_data_does_not_create_a_fake_percentage(self):
+        queries = {
+            "nifty rally": {"term": "nifty rally", "weight": 80.0, "rising": False},
+            "nifty today": {"term": "nifty today", "weight": 100.0, "rising": False},
         }
-        return seed, extras, [stamp] * ((len(missing) + 3) // 4)
+        result = crowd._trend_aggregate(queries)
+        self.assertIsNone(result["crowd_bull_pct"])
+        self.assertEqual(result["crowd_label"], "पर्याप्त खोज डेटा नहीं")
+        self.assertIsNone(result["fear_greed"]["fear_pct"])
 
-    def test_35_phrase_formula_reuses_24_and_fetches_11(self):
-        seed, extras, stamps = self._seed_and_extras()
-        result = crowd.build_crowd_mood_payload(seed, extras, stamps)
-        self.assertTrue(result["ok"])
-        self.assertEqual(result["phrase_count"], 35)
-        self.assertEqual((result["bullish_phrase_count"], result["bearish_phrase_count"], result["neutral_phrase_count"]), (16, 16, 3))
-        self.assertEqual(result["legacy_phrases_reused"], 24)
-        self.assertEqual(result["additional_phrases_fetched"], 11)
-        self.assertAlmostEqual(result["bullish_pct"], 66.7, places=1)
-        self.assertAlmostEqual(result["bearish_pct"], 33.3, places=1)
-        self.assertAlmostEqual(result["neutral_search_share_pct"], 3.0, places=1)
-        self.assertGreater(dt.datetime.fromisoformat(result["valid_until_utc"]), dt.datetime.now(dt.timezone.utc))
+    def test_breakout_related_query_value_uses_100_weight(self):
+        self.assertEqual(crowd._trend_weight("Breakout"), 100.0)
+        self.assertEqual(crowd._trend_weight(42), 42.0)
 
-    def test_crowd_mood_expires_at_next_scheduled_ist_slot(self):
-        before_morning = dt.datetime(2026, 12, 8, 2, 1, tzinfo=dt.timezone.utc)  # 07:31 IST
-        self.assertEqual(
-            crowd.next_crowd_mood_slot_utc(before_morning),
-            dt.datetime(2026, 12, 8, 4, 0, tzinfo=dt.timezone.utc),  # 09:30 IST
-        )
-        after_last_slot = dt.datetime(2026, 12, 8, 15, 1, tzinfo=dt.timezone.utc)  # 20:31 IST
-        self.assertEqual(
-            crowd.next_crowd_mood_slot_utc(after_last_slot),
-            dt.datetime(2026, 12, 9, 2, 0, tzinfo=dt.timezone.utc),  # next day 07:30 IST
-        )
-
-    def test_no_directional_interest_fails_closed(self):
-        seed, extras, stamps = self._seed_and_extras()
-        for term in crowd.BULL_TERMS + crowd.BEAR_TERMS:
-            if term in extras:
-                extras[term] = 0
-        for item in seed["terms"]:
-            if item["term"] in crowd.BULL_TERMS + crowd.BEAR_TERMS:
-                item["now"] = 0
-        with self.assertRaises(ValueError):
-            crowd.build_crowd_mood_payload(seed, extras, stamps)
-
-    def test_one_sided_directional_interest_can_show_a_100_percent_bias(self):
-        seed, extras, stamps = self._seed_and_extras()
-        for term in crowd.BEAR_TERMS:
-            if term in extras:
-                extras[term] = 0
-        for item in seed["terms"]:
-            if item["term"] in crowd.BEAR_TERMS:
-                item["now"] = 0
-        result = crowd.build_crowd_mood_payload(seed, extras, stamps)
-        self.assertEqual(result["bullish_pct"], 100.0)
-        self.assertEqual(result["bearish_pct"], 0.0)
-        self.assertEqual(result["state"], "EXTREMELY BULLISH")
-
-    def test_extra_terms_are_fetched_in_three_anchor_relative_groups(self):
-        seed, extras, stamps = self._seed_and_extras()
+    def test_related_queries_fetch_uses_nifty_sensex_top_and_rising_for_seven_days(self):
         class FakeTrendReq:
             _trinetra_response_probe = {}
-            batches = []
+            payloads = []
+
+            def __init__(self):
+                self.terms = []
 
             def build_payload(self, terms, timeframe, geo):
                 self.terms = list(terms)
-                self.batches.append(list(terms))
+                self.payloads.append((list(terms), timeframe, geo))
 
             def interest_over_time(self):
-                stamp = pd.Timestamp.now(tz="UTC") - pd.Timedelta(minutes=1)
-                index = [stamp - pd.Timedelta(minutes=2), stamp - pd.Timedelta(minutes=1), stamp]
-                values = {"nifty": [100, 100, 100]}
-                for term in self.terms:
-                    if term != "nifty":
-                        values[term] = [50, 50, 50]
-                return pd.DataFrame(values, index=index)
+                stamp = pd.Timestamp.now(tz="UTC")
+                index = [stamp - pd.Timedelta(hours=2), stamp - pd.Timedelta(hours=1), stamp]
+                return pd.DataFrame(
+                    {"nifty": [100, 100, 100], "sensex": [80, 80, 80]},
+                    index=index,
+                )
 
-        approved = list(dict.fromkeys(crowd.BULL_TERMS + crowd.BEAR_TERMS + crowd.NEUTRAL_TERMS))
-        seed_set = {x["term"] for x in seed["terms"]}
-        missing = [term for term in approved if term not in seed_set]
-        with patch("fetch_and_score._trinetra_trendreq", return_value=FakeTrendReq()):
-            with patch("fetch_and_score.time.sleep"):
-                weights, times = crowd.fetch_extra_phrase_weights(missing)
-        self.assertEqual(len(weights), 11)
-        self.assertEqual(len(times), 3)
-        self.assertEqual(len(FakeTrendReq.batches), 3)
-        self.assertTrue(all(len(batch) <= 5 and batch[0] == "nifty" for batch in FakeTrendReq.batches))
+            def related_queries(self):
+                keyword = self.terms[0]
+                if keyword == "nifty":
+                    return {
+                        "nifty": {
+                            "top": pd.DataFrame([
+                                {"query": "nifty rally", "value": 60},
+                                {"query": "nifty fall", "value": 40},
+                            ]),
+                            "rising": pd.DataFrame([
+                                {"query": "nifty rally", "value": 80},
+                            ]),
+                        }
+                    }
+                return {
+                    "sensex": {
+                        "top": pd.DataFrame([
+                            {"query": "sensex rise", "value": 40},
+                            {"query": "sensex crash", "value": 60},
+                        ]),
+                        "rising": None,
+                    }
+                }
 
-    def test_supplemental_failure_only_changes_crowd_mood_not_legacy_trends(self):
-        seed, _, _ = self._seed_and_extras()
-        original_trends = {"ok": True, "bull_score_pct": 41.2, "bear_score_pct": 38.8, "neutral_score_pct": 20.0}
-        data = {"trends": original_trends, "crowd_mood_seed": seed, "crowd_mood": {"ok": False}}
+        FakeTrendReq.payloads = []
+        with patch.object(crowd.fas, "_trinetra_trendreq", return_value=FakeTrendReq()):
+            with patch.object(crowd.time, "sleep"):
+                result = crowd._trends_once()
+        self.assertEqual(result["source_timeframe"], "now 7-d")
+        self.assertEqual(result["today_basis"], "now_7d_related_queries")
+        self.assertEqual(result["queries_total"], 4)
+        self.assertEqual(result["bull_sum_pct"], 120.0)
+        self.assertEqual(result["bear_sum_pct"], 100.0)
+        self.assertEqual(result["bullish_pct"], 55)
+        self.assertEqual(result["bearish_pct"], 45)
+        self.assertEqual(FakeTrendReq.payloads[0], (["nifty", "sensex"], "now 7-d", "IN"))
+        self.assertEqual(FakeTrendReq.payloads[1][0], ["nifty"])
+        self.assertEqual(FakeTrendReq.payloads[2][0], ["sensex"])
+        self.assertTrue(all(item[1:] == ("now 7-d", "IN") for item in FakeTrendReq.payloads))
+
+    def test_crowd_mood_expires_at_next_scheduled_ist_slot(self):
+        before_morning = dt.datetime(2026, 12, 8, 2, 1, tzinfo=dt.timezone.utc)
+        self.assertEqual(
+            crowd.next_crowd_mood_slot_utc(before_morning),
+            dt.datetime(2026, 12, 8, 4, 0, tzinfo=dt.timezone.utc),
+        )
+        after_last_slot = dt.datetime(2026, 12, 8, 15, 1, tzinfo=dt.timezone.utc)
+        self.assertEqual(
+            crowd.next_crowd_mood_slot_utc(after_last_slot),
+            dt.datetime(2026, 12, 9, 2, 0, tzinfo=dt.timezone.utc),
+        )
+
+    def test_question_highlights_are_separate_from_related_query_formula(self):
+        self.assertEqual(
+            crowd.QUESTION_HIGHLIGHTS,
+            [
+                {"term": "kya share market girega", "direction": "bearish"},
+                {"term": "kya share market upar jayega", "direction": "bullish"},
+            ],
+        )
+        self.assertEqual(crowd.TREND_BASE_TERMS, ["nifty", "sensex"])
+
+    def test_failed_requested_scan_hides_previous_crowd_mood_but_preserves_legacy_trends(self):
+        original_trends = {"ok": True, "bull_score_pct": 41.2, "bear_score_pct": 38.8}
+        data = {
+            "trends": original_trends,
+            "crowd_mood_seed": {"requested": True},
+            "crowd_mood": {"ok": True, "bullish_pct": 70.0},
+        }
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with patch.object(crowd, "fetch_extra_phrase_weights", side_effect=RuntimeError("429")):
+            with patch.object(crowd, "fetch_trends", return_value={"ok": False, "error": "429"}):
                 self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(updated["trends"], original_trends)
         self.assertFalse(updated["crowd_mood"]["ok"])
         self.assertFalse(updated["crowd_mood_seed"]["requested"])
+        self.assertEqual(updated["crowd_mood_seed"]["status"], "failed_related_queries")
+
+    def test_successful_scan_keeps_question_highlights_separate_and_legacy_trends_untouched(self):
+        original_trends = {"ok": True, "legacy": "unchanged"}
+        mood = {"ok": True, "bullish_pct": 55, "bearish_pct": 45, "today_basis": "now_7d_related_queries"}
+        highlights = {"ok": True, "items": crowd.QUESTION_HIGHLIGHTS}
+        data = {"trends": original_trends, "crowd_mood_seed": {"requested": True}}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with patch.object(crowd, "fetch_trends", return_value=dict(mood)):
+                with patch.object(crowd, "fetch_question_highlights", return_value=highlights):
+                    self.assertTrue(crowd.refresh_data_file(path))
+            updated = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(updated["trends"], original_trends)
+        self.assertEqual(updated["crowd_mood"]["question_highlights"], highlights)
+        self.assertEqual(updated["crowd_mood"]["today_basis"], "now_7d_related_queries")
+        self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
 
     def test_non_trends_scan_does_not_trigger_extra_google_requests(self):
         data = {"trends": {"ok": True}, "crowd_mood_seed": {"requested": False}}
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with patch.object(crowd, "fetch_extra_phrase_weights") as fetch:
+            with patch.object(crowd, "fetch_trends") as fetch:
                 self.assertFalse(crowd.refresh_data_file(path))
             fetch.assert_not_called()
 
-    def test_dashboard_crowd_card_uses_separate_field_and_trap_detector_keeps_legacy_field(self):
+    def test_dashboard_crowd_card_uses_related_queries_and_trap_detector_keeps_legacy_field(self):
         source = Path("dashboard.html").read_text(encoding="utf-8")
         crowd_start = source.index("function renderCrowd(data) {")
         trap_start = source.index("function renderTrapDetector(data) {", crowd_start)
         crowd_render = source[crowd_start:trap_start]
-        trap_end = source.index("\nfunction renderFlow", trap_start)
+        trap_end = source.index("\\nfunction renderFlow", trap_start)
         trap_render = source[trap_start:trap_end]
         self.assertIn("data.crowd_mood || {}", crowd_render)
-        self.assertIn('now_1d_anchor_relative_35_phrase_crowd_only', crowd_render)
-        self.assertIn("t.phrase_count === 35", crowd_render)
+        self.assertIn('"now 7-d"', crowd_render)
+        self.assertIn("now_7d_related_queries", crowd_render)
+        self.assertNotIn("phrase_count === 35", crowd_render)
         self.assertNotIn("data.trends || {}", crowd_render)
         self.assertIn("data.trends || {}", trap_render)
+        self.assertNotIn("NEUTRAL खोज हिस्सा", crowd_render)
 
 
 if __name__ == "__main__":
