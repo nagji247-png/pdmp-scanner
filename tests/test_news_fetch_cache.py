@@ -27,12 +27,12 @@ class NewsFetchCacheTests(unittest.TestCase):
         self.assertIn("Bank Nifty stocks", INDEXES["BANKNIFTY"][1])
         self.assertIn("banking shares India", INDEXES["BANKNIFTY"][1])
 
-    def test_card_headlines_are_capped_at_twelve_without_padding(self):
+    def test_card_headlines_are_capped_at_eight_without_padding(self):
         headlines = [{"title": f"Headline {i}"} for i in range(15)]
         selected = select_news_headlines(headlines)
-        self.assertEqual(len(selected), 12)
+        self.assertEqual(len(selected), 8)
         self.assertEqual(selected[0]["title"], "Headline 0")
-        self.assertEqual(selected[-1]["title"], "Headline 11")
+        self.assertEqual(selected[-1]["title"], "Headline 7")
         self.assertEqual(select_news_headlines(headlines[:5]), headlines[:5])
 
     def test_recent_attempt_reuses_headlines_without_another_rss_request(self):
