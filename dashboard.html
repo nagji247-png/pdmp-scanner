@@ -2678,6 +2678,10 @@ function renderTrends(t, combinedMood) {
   const bullScore = Number(t.bull_score_pct);
   const bearScore = Number(t.bear_score_pct);
   const neutralScore = Number(t.neutral_score_pct);
+  // 7-दिन related-query sample को आज का live crowd mood न दिखाएँ।
+  const hasCurrentMood = !failed && t.today_bull_pct != null
+    && t.today_basis !== "related_queries_7d"
+    && Number.isFinite(Number(t.today_bull_pct));
   const questionData = combinedMood && combinedMood.question_highlights || {};
   const questionStamp = Date.parse(questionData.source_data_time || "");
   const questionFresh = questionData.ok === true && questionData.source_timeframe === "now 1-d"
@@ -2698,15 +2702,11 @@ function renderTrends(t, combinedMood) {
   const displayBearScore = hasCombinedThreeWay ? combinedValues[1] : bearScore;
   const displayNeutralScore = hasCombinedThreeWay ? combinedValues[2] : neutralScore;
   const dominantTrend = [
-    { label: "BULLISH", value: bullScore, className: "pos" },
-    { label: "BEARISH", value: bearScore, className: "neg" },
-    { label: "NEUTRAL", value: neutralScore, className: "neutral-score" }
+    { label: "BULLISH", value: displayBullScore, className: "pos" },
+    { label: "BEARISH", value: displayBearScore, className: "neg" },
+    { label: "NEUTRAL", value: displayNeutralScore, className: "neutral-score" }
   ].reduce((best, item) => item.value > best.value ? item : best,
-    { label: "NEUTRAL", value: neutralScore, className: "neutral-score" });
-  // 7-दिन related-query sample को आज का live crowd mood न दिखाएँ।
-  const hasCurrentMood = !failed && t.today_bull_pct != null
-    && t.today_basis !== "related_queries_7d"
-    && Number.isFinite(Number(t.today_bull_pct));
+    { label: "NEUTRAL", value: displayNeutralScore, className: "neutral-score" });
   const hasScores = hasCurrentMood && [t.bull_score_pct, t.bear_score_pct, t.neutral_score_pct]
     .every(value => value != null && Number.isFinite(Number(value)));
   const fearValue = Number(t.bear_sum_pct);
