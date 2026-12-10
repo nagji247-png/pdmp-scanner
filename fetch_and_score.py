@@ -5787,7 +5787,7 @@ def should_run_asset_directional_diagnostics(slot_id):
     return False
 
 
-GOOGLE_TRENDS_SLOT_TIMES_IST = ("07:30", "09:30", "11:30", "13:30", "15:00", "20:30")
+GOOGLE_TRENDS_SLOT_TIMES_IST = ("09:15", "11:00", "13:00", "19:00")
 
 
 def next_google_trends_slot_time(now_utc):
@@ -6594,7 +6594,7 @@ def update_participant_oi_history(*snapshots):
 
 def compact_trends_slot_evidence(trends):
     """Keep compact, point-in-time proof for each scheduled Google Trends slot."""
-    labels = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "1500": "15:00", "2030": "20:30"}
+    labels = {"0915": "09:15", "1100": "11:00", "1300": "13:00", "1900": "19:00"}
     daily = trends.get("daily_slots") if isinstance(trends, dict) else {}
     daily = daily if isinstance(daily, dict) else {}
     records = daily.get("slots") if isinstance(daily.get("slots"), dict) else {}
@@ -7111,7 +7111,7 @@ def main():
         }
     # चारों निर्धारित IST स्लॉट का दैनिक हिसाब; किसी एक स्लॉट की विफलता पर Crowd प्रतिशत नहीं दिखेंगे।
     slot_id = os.getenv("TRENDS_SLOT", "").strip()
-    slot_labels = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "1500": "15:00", "2030": "20:30"}
+    slot_labels = {"0915": "09:15", "1100": "11:00", "1300": "13:00", "1900": "19:00"}
     slot_date = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
     prior_slot_state = previous_trends.get("daily_slots") or {}
     if prior_slot_state.get("date") != slot_date:
@@ -7198,7 +7198,7 @@ def main():
                 "error": trends.get("error", "इस स्लॉट में वैध Google Trends डेटा नहीं मिला"),
             }
 
-    required_slots = ("0730", "0930", "1130", "1330", "1500", "2030")
+    required_slots = ("0915", "1100", "1300", "1900")
     slot_records = slot_state["slots"]
     all_slots_ok = all(
         isinstance(slot_records.get(key), dict) and slot_records[key].get("status") == "success"
@@ -7224,15 +7224,15 @@ def main():
             ("neutral_pct", "neutral_score_pct"),
         ):
             trends[output_key] = round(
-                sum(float(slot_records[key][field]) for key in required_slots) / 6, 1
+                sum(float(slot_records[key][field]) for key in required_slots) / 4, 1
             )
         trends["crowd_bull_pct"] = round(
-            sum(float(slot_records[key].get("crowd_pct") or 0) for key in required_slots) / 6, 1
+            sum(float(slot_records[key].get("crowd_pct") or 0) for key in required_slots) / 4, 1
         )
         trends["ok"] = True
         trends["stale"] = False
-        trends["daily_label"] = "छह निर्धारित स्लॉट का औसत"
-        trends["as_of"] = slot_records["2030"].get("source_data_time")
+        trends["daily_label"] = "चार निर्धारित स्लॉट का औसत"
+        trends["as_of"] = slot_records["1900"].get("source_data_time")
     elif not all_slots_ok:
         # निर्धारित स्लॉट का दैनिक औसत अधूरा हो तो भी इसी रन की ताज़ा,
         # timestamp-validated reading को Crowd Score से न हटाएँ।
