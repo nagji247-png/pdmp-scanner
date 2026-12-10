@@ -1,14 +1,9 @@
 name: Stock Basket EOD Recovery
 
 on:
-  schedule:
-    # Retry official cash files several times after the 20:00 IST EOD publication window.
-    # These are bounded recovery attempts, not intraday or fabricated prices.
-    - cron: "15 15 * * 1-5" # 20:45 IST
-    - cron: "0 16 * * 1-5"  # 21:30 IST
-    - cron: "30 16 * * 1-5" # 22:00 IST (existing recovery slot)
-    - cron: "0 17 * * 1-5"  # 22:30 IST
-    - cron: "0 18 * * 1-5"  # 23:30 IST
+  # The primary NSE CM archive workflow owns the EOD retry schedule.
+  # This workflow runs sequentially after that archive completes, avoiding
+  # duplicate scheduled downloads competing for the same concurrency group.
   workflow_run:
     # Recheck immediately after the primary official cash archive workflow finishes,
     # including unsuccessful runs, so a missed/late file gets another bounded attempt.

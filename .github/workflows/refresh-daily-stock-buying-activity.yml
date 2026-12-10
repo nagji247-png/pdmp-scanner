@@ -43,33 +43,25 @@ jobs:
           import json
           from pathlib import Path
 
+          from daily_stock_buying_activity import report_refresh_decision
+
           oi_path = Path("nse_index_option_oi.json")
+          cm_path = Path("nse_cm_bhavcopy_archive.json")
           report_path = Path("daily_stock_buying_activity.json")
-          if not oi_path.is_file():
+          if not oi_path.is_file() or not cm_path.is_file():
               print("refresh=false")
-              print("reason=latest NSE option OI archive is missing; wait for the archive workflow")
+              print("reason=latest NSE CM or F&O archive is missing; wait for the archive workflow")
           else:
               oi = json.loads(oi_path.read_text(encoding="utf-8"))
+              cm = json.loads(cm_path.read_text(encoding="utf-8"))
               report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
-              dates = [
-                  str(row.get("date"))
-                  for row in oi.get("records", [])
-                  if isinstance(row, dict) and row.get("date")
-              ]
-              latest_oi_date = max(dates) if dates else None
-              diagnostics = report.get("strong_diagnostics") or {}
-              report_oi_date = diagnostics.get("current_fo_record_date")
-              report_cash_date = report.get("as_of")
-              fresh = bool(
-                  report_path.is_file()
-                  and latest_oi_date
-                  and report_cash_date == latest_oi_date
-                  and report_oi_date == latest_oi_date
-              )
-              print("refresh=" + ("false" if fresh else "true"))
-              print("latest_oi_date=" + str(latest_oi_date or "unavailable"))
-              print("report_cash_date=" + str(report_cash_date or "unavailable"))
-              print("report_oi_date=" + str(report_oi_date or "unavailable"))
+              decision = report_refresh_decision(cm, oi, report)
+              print("refresh=" + ("true" if decision["refresh"] else "false"))
+              print("reason=" + decision["reason"])
+              print("latest_cash_date=" + str(decision["latest_cash_date"] or "unavailable"))
+              print("latest_oi_date=" + str(decision["latest_oi_date"] or "unavailable"))
+              print("report_cash_date=" + str(report.get("as_of") or "unavailable"))
+              print("report_oi_date=" + str((report.get("strong_diagnostics") or {}).get("current_fo_record_date") or "unavailable"))
           PY
 
       - name: Validate Daily Stock Buying Activity code and tests
