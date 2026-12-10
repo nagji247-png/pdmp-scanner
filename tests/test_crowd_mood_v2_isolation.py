@@ -254,9 +254,10 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("combinedMood.combined_basis", trends_render)
         self.assertIn("renderTrends(crowdRenderData.trends, crowdRenderData.crowd_mood)", source)
         self.assertIn("data.trends || {}", trap_render)
-        self.assertIn("t.combined_bullish_pct", trap_render)
+        self.assertIn("t.trap_combined_bullish_pct", trap_render)
         self.assertIn("equal_weight_main_directional_split_and_question_pair_directional_split", trap_render)
-        self.assertIn("What People Are Searching के तीनों हिस्से", trends_render)
+        self.assertIn("hasCombinedThreeWay", trends_render)
+        self.assertIn("equal_weight_three_way_search_mix_and_question_interest", trends_render)
         self.assertNotIn("equal_weight_main_crowd_and_question_relative_interest", trap_render)
         self.assertNotIn("NEUTRAL खोज हिस्सा", crowd_render)
 
