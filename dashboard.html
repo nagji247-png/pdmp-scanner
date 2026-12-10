@@ -2269,32 +2269,34 @@ function renderCrowd(data) {
 function renderTrapDetector(data) {
   const box = document.getElementById("trap-detector");
   const t = data.crowd_mood || {};
+  const legacy = data.trends || {};
   const qh = t.question_highlights || {};
   const qStamp = Date.parse(qh.source_data_time || "");
   const qFresh = qh.ok === true && qh.source_timeframe === "now 1-d"
     && qh.anchor === "nifty" && Number.isFinite(qStamp)
     && Date.now() - qStamp <= 45 * 60 * 1000 && qStamp - Date.now() <= 10 * 60 * 1000
     && Array.isArray(qh.items) && qh.items.length === 2;
+  const mainValues = [legacy.bull_score_pct, legacy.bear_score_pct, legacy.neutral_score_pct].map(Number);
+  const mainFresh = legacy.ok === true && !legacy.stale && legacy.today_bull_pct != null
+    && legacy.today_basis !== "related_queries_7d"
+    && mainValues.every(value => Number.isFinite(value) && value >= 0 && value <= 100)
+    && Math.abs(mainValues.reduce((sum, value) => sum + value, 0) - 100) <= 0.2;
   const bull = Number(t.combined_bullish_pct);
   const bear = Number(t.combined_bearish_pct);
-  const valid = t.ok === true && !t.stale
-    && t.source_timeframe === "now 7-d"
-    && t.today_basis === "now_7d_related_queries"
-    && typeof t.valid_until_utc === "string"
-    && Number.isFinite(Date.parse(t.valid_until_utc))
-    && Date.parse(t.valid_until_utc) > Date.now()
+  const neutral = Number(t.combined_neutral_pct);
+  const directionalBull = Number(t.combined_directional_bullish_pct);
+  const directionalBear = Number(t.combined_directional_bearish_pct);
+  const valid = t.ok === true && !t.stale && qFresh && mainFresh
     && t.combined_ok === true
-    && t.combined_basis === "equal_weight_main_crowd_and_question_relative_interest"
-    && qFresh
-    && [bull, bear].every(value => Number.isFinite(value) && value >= 0 && value <= 100)
-    && Math.abs(bull + bear - 100) <= 0.2;
+    && t.combined_basis === "equal_weight_three_way_search_mix_and_question_interest"
+    && [bull, bear, neutral, directionalBull, directionalBear].every(value => Number.isFinite(value) && value >= 0 && value <= 100)
+    && Math.abs(bull + bear + neutral - 100) <= 0.2;
   if (!valid) {
-    box.innerHTML = '<div class="warn">संयुक्त Crowd Mood निष्कर्ष के लिए दोनों स्रोतों का ताज़ा डेटा उपलब्ध नहीं है।</div>';
+    box.innerHTML = '<div class="warn">तीनों खोज-हिस्सों और दोनों सवालों का ताज़ा डेटा उपलब्ध नहीं है।</div>';
     return;
   }
-
-  const direction = bull > bear ? "BULLISH" : bear > bull ? "BEARISH" : "NEUTRAL";
-  const extreme = bull >= 70 || bear >= 70;
+  const direction = directionalBull > directionalBear ? "BULLISH" : directionalBear > directionalBull ? "BEARISH" : "NEUTRAL";
+  const extreme = directionalBull >= 70 || directionalBear >= 70;
   const n = (((data.signals || {}).state || {}).NIFTY) || {};
   const dir = Number(n.price_dir);
   const has30m = dir === 1 || dir === -1 || dir === 0;
@@ -2313,10 +2315,11 @@ function renderTrapDetector(data) {
   box.innerHTML = '<div style="font-size:19px;font-weight:900;color:' +
     (direction === "BULLISH" ? "#00C78A" : direction === "BEARISH" ? "#FF525F" : "#FFB000") +
     '">' + title + '</div>' +
-    '<div class="mood-split" style="flex-wrap:wrap;gap:6px;margin-top:7px"><span class="pos">संयुक्त बुलिश ' +
-    bull.toFixed(1) + '%</span><span class="neg">संयुक्त बियरिश ' + bear.toFixed(1) +
-    '%</span></div><div class="sub">गणना: मुख्य Crowd Mood 50% + दोनों सवालों की Relative Search Interest 50%।' +
-    (extreme ? '' : ' 70% extreme सीमा अभी पार नहीं हुई।') + '</div>';
+    '<div class="mood-split" style="flex-wrap:wrap;gap:6px;margin-top:7px">' +
+    '<span class="pos">संयुक्त BULLISH ' + bull.toFixed(1) + '%</span>' +
+    '<span class="neg">संयुक्त BEARISH ' + bear.toFixed(1) + '%</span>' +
+    '<span style="color:#aab4c4">संयुक्त NEUTRAL ' + neutral.toFixed(1) + '%</span>' +
+    '</div><div class="sub">गणना: What People Are Searching के तीनों हिस्से 50% + दोनों सवालों की संयुक्त रुचि 50%। 70% सीमा दिशात्मक हिस्से (Bullish बनाम Bearish) पर लागू है।</div>';
 }
 
 function renderFlow(f) {
