@@ -2209,6 +2209,21 @@ function renderCrowd(data) {
     && Number.isFinite(Date.parse(t.valid_until_utc))
     && Date.parse(t.valid_until_utc) > Date.now();
   if (hasFreshOneDayMood) {
+    const qh = t.question_highlights || {};
+    const qStamp = Date.parse(qh.source_data_time || "");
+    const qFresh = qh.ok === true && qh.source_timeframe === "now 1-d"
+      && qh.anchor === "nifty" && Number.isFinite(qStamp)
+      && Date.now() - qStamp <= 45 * 60 * 1000 && qStamp - Date.now() <= 10 * 60 * 1000
+      && Array.isArray(qh.items) && qh.items.length === 2;
+    const qItems = qFresh ? qh.items : [];
+    const qBear = qItems.find(item => item.term === "kya share market girega" && item.direction === "bearish");
+    const qBull = qItems.find(item => item.term === "kya share market upar jayega" && item.direction === "bullish");
+    const qBearValue = Number(qBear && qBear.interest);
+    const qBullValue = Number(qBull && qBull.interest);
+    const questionHtml = qBear && qBull && [qBearValue, qBullValue].every(value => Number.isFinite(value) && value >= 0)
+      ? `<div style="margin-top:12px" class="sub">भीड़ के सवाल · Google Trends रुचि (NIFTY के सापेक्ष)</div>
+        <div class="mood-split" style="flex-wrap:wrap;gap:6px;margin-top:5px"><span class="neg">“kya share market girega” · ${qBearValue.toFixed(1)}</span><span class="pos">“kya share market upar jayega” · ${qBullValue.toFixed(1)}</span></div>`
+      : "";
     const bull = Number(t.bullish_pct);
     const bear = Number(t.bearish_pct);
     const neutralShare = Number(t.neutral_search_share_pct);
@@ -2224,6 +2239,7 @@ function renderCrowd(data) {
         <div style="margin:12px 0 8px;font-size:25px;font-weight:900;letter-spacing:.2px;color:${color}">${esc(state)}</div>
         <div class="mood-bar"><div class="mood-bull" style="width:${bull}%"></div><div class="mood-bear" style="width:${bear}%"></div></div>
         <div class="mood-split" style="flex-wrap:wrap;gap:6px"><span class="pos">बुलिश ${bull.toFixed(1)}%</span><span class="neg">बियरिश ${bear.toFixed(1)}%</span><span style="color:#aab4c4">NEUTRAL खोज हिस्सा ${neutralShare.toFixed(1)}%</span></div>
+        ${questionHtml}
       `;
     } else {
       moodHtml = '<div class="warn" style="font-size:20px;font-weight:900">NO TRADE — DATA UNAVAILABLE</div><div class="sub">Crowd Mood प्रतिशत सत्यापन में असफल।</div>';

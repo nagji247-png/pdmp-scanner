@@ -31,6 +31,10 @@ BEAR_TERMS = [
     "stock market crash", "nifty fall", "market girawat", "शेयर बाज़ार गिरावट",
 ]
 NEUTRAL_TERMS = ["nifty today", "sensex live", "stock market today"]
+QUESTION_HIGHLIGHTS = [
+    {"term": "kya share market girega", "direction": "bearish"},
+    {"term": "kya share market upar jayega", "direction": "bullish"},
+]
 ANCHOR = "nifty"
 EXPECTED_TOTAL = 35
 CROWD_MOOD_SLOTS_IST = ((7, 30), (9, 30), (11, 30), (13, 30), (15, 0), (20, 30))
@@ -184,6 +188,49 @@ def fetch_extra_phrase_weights(terms: list[str]) -> tuple[dict[str, float], list
     return weights, stamps
 
 
+@fas._google_trends_request_throttle
+def fetch_question_highlights() -> dict:
+    """Fetch the two Hinglish market-question highlights separately from the 35 phrases."""
+    from pytrends.request import TrendReq
+
+    py = fas._trinetra_trendreq(
+        hl="en-IN", tz=-330, timeout=(10, 25), retries=0, backoff_factor=0
+    )
+    probe = py._trinetra_response_probe
+    terms = [item["term"] for item in QUESTION_HIGHLIGHTS]
+    try:
+        py.build_payload([ANCHOR] + terms, timeframe="now 1-d", geo="IN")
+        frame = py.interest_over_time()
+    except Exception as exc:
+        detail = fas._google_trends_response_note(probe)
+        raise RuntimeError(f"Crowd Mood question highlights failed: {type(exc).__name__}: {exc} {detail}") from exc
+    if frame is None or frame.empty or ANCHOR not in frame.columns or len(frame) < 2:
+        raise ValueError("Crowd Mood question highlights returned incomplete NIFTY anchor data")
+    frame = frame.fillna(0)
+    stamp = frame.index[-1]
+    stamp = stamp.to_pydatetime() if hasattr(stamp, "to_pydatetime") else stamp
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=dt.timezone.utc)
+    anchor_avg = float(frame[ANCHOR].iloc[:-1].mean())
+    if not math.isfinite(anchor_avg) or anchor_avg <= 0:
+        raise ValueError("Crowd Mood question highlights NIFTY anchor average is zero/invalid")
+    items = []
+    for item in QUESTION_HIGHLIGHTS:
+        term = item["term"]
+        if term not in frame.columns:
+            raise ValueError(f"Crowd Mood question highlight missing: {term}")
+        interest = max(0.0, float(frame[term].iloc[:-1].mean()) / anchor_avg * 100.0)
+        if not math.isfinite(interest):
+            raise ValueError(f"Crowd Mood question highlight invalid: {term}")
+        items.append({**item, "interest": round(interest, 2)})
+    return {
+        "ok": True, "source_timeframe": "now 1-d", "anchor": ANCHOR,
+        "source_data_time": stamp.astimezone(dt.timezone.utc).isoformat(),
+        "items": items,
+        "basis": "separate_nifty_anchor_relative_question_interest_not_in_35_phrase_percentages",
+    }
+
+
 def refresh_data_file(path: Path = Path("data.json")) -> bool:
     data = json.loads(path.read_text(encoding="utf-8"))
     seed = data.get("crowd_mood_seed") or {}
@@ -208,6 +255,7 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             data["crowd_mood"] = {
                 "ok": False, "stale": False,
                 "error": f"Crowd Mood seed phrase coverage invalid: reusable={reusable} additional={len(missing)} total={len(approved)}/35",
+                "question_highlights": {"ok": False, "items": []},
             }
             seed["requested"] = False
             seed["status"] = "failed_seed_validation"
@@ -217,6 +265,12 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
         try:
             extra_weights, extra_times = fetch_extra_phrase_weights(missing)
             data["crowd_mood"] = build_crowd_mood_payload(seed, extra_weights, extra_times)
+            try:
+                data["crowd_mood"]["question_highlights"] = fetch_question_highlights()
+                print("CROWD_MOOD_QUESTION_HIGHLIGHTS_COMPLETE items=2 separate_group=1")
+            except Exception as question_exc:
+                data["crowd_mood"]["question_highlights"] = {"ok": False, "items": []}
+                print(f"CROWD_MOOD_QUESTION_HIGHLIGHTS_FAILED reason={type(question_exc).__name__}: {str(question_exc)[:240]}")
             seed["requested"] = False
             seed["status"] = "complete"
             print(f"CROWD_MOOD_V2_COMPLETE phrases=35 reused={len(approved) - len(missing)} extra={len(missing)} groups={(len(missing) + 3) // 4}")
@@ -224,6 +278,7 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             data["crowd_mood"] = {
                 "ok": False, "stale": False,
                 "error": f"Crowd Mood का अतिरिक्त सत्यापन असफल: {type(exc).__name__}: {str(exc)[:220]}",
+                "question_highlights": {"ok": False, "items": []},
             }
             seed["requested"] = False
             seed["status"] = "failed_supplemental"
