@@ -318,6 +318,23 @@ def _combined_question_score(mood: dict, highlights: dict, legacy_trends: dict) 
         }
         if abs(sum(combined.values()) - 100.0) > 0.2:
             raise ValueError("combined three-way percentages do not total 100")
+        main_directional_total = main["bull"] + main["bear"]
+        if main_directional_total < 1.0:
+            raise ValueError("main directional search mix is too small")
+        main_directional_bear = main["bear"] / main_directional_total * 100.0
+        main_directional_bull = 100.0 - main_directional_bear
+        trap_bear = round((main_directional_bear + q_bear) / 2.0 + 1e-10, 1)
+        trap_bull = round(100.0 - trap_bear + 1e-10, 1)
+        if trap_bull >= CROWD_EXTREME:
+            trap_state = "EXTREMELY BULLISH"
+        elif trap_bear >= CROWD_EXTREME:
+            trap_state = "EXTREMELY BEARISH"
+        elif trap_bull > 50:
+            trap_state = "BULLISH"
+        elif trap_bear > 50:
+            trap_state = "BEARISH"
+        else:
+            trap_state = "NEUTRAL"
         directional_total = combined["bull"] + combined["bear"]
         if directional_total < 1.0:
             directional_bull = directional_bear = 50.0
@@ -350,6 +367,15 @@ def _combined_question_score(mood: dict, highlights: dict, legacy_trends: dict) 
             "combined_state": state,
             "combined_basis": "equal_weight_three_way_search_mix_and_question_interest",
             "combined_formula": "each_of_bull_bear_neutral=(legacy_three_way_pct+question_pair_pct)/2; question_neutral=0",
+            "trap_main_directional_bullish_pct": round(main_directional_bull + 1e-10, 1),
+            "trap_main_directional_bearish_pct": round(main_directional_bear + 1e-10, 1),
+            "trap_question_directional_bullish_pct": round(q_bull + 1e-10, 1),
+            "trap_question_directional_bearish_pct": round(q_bear + 1e-10, 1),
+            "trap_combined_bullish_pct": trap_bull,
+            "trap_combined_bearish_pct": trap_bear,
+            "trap_state": trap_state,
+            "trap_basis": "equal_weight_main_directional_split_and_question_pair_directional_split",
+            "trap_formula": "trap_bearish=(main_bear/(main_bull+main_bear)*100+question_bear/(question_bear+question_bull)*100)/2; trap_bullish=100-trap_bearish",
         }
     except (KeyError, TypeError, ValueError, OverflowError):
         return {"combined_ok": False, "combined_basis": "equal_weight_three_way_search_mix_and_question_interest"}
