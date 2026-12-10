@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T07:31:00+05:30",
+  "updated_at": "2026-12-10T08:06:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -140078,6 +140078,26 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2026-12-10|APOLLOHOSP|BEARISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "APOLLOHOSP",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-10",
+      "signal_time_ist": "2026-12-10T08:06:46+05:30",
+      "entry_price": null,
+      "member_prices": {},
+      "source": "NSE India direct quote API · पिछला बंद भाव",
+      "details": {
+        "contrarian_score": 6.1
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -140138,12 +140158,12 @@
       "sample_size": 2981
     },
     "NEXT-SESSION REVERSAL": {
-      "total": 71,
+      "total": 72,
       "correct": 13,
       "incorrect": 16,
       "flat": 1,
       "unverified": 40,
-      "pending": 1,
+      "pending": 2,
       "accuracy_pct": 44.83,
       "average_profit_pct": 0.8701,
       "average_loss_pct": 1.6559,
