@@ -139,6 +139,26 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertGreater(result["combined_directional_bearish_pct"], 50)
         self.assertLess(result["combined_directional_bearish_pct"], 70)
 
+    def test_trap_detector_uses_direct_50_50_directional_average(self):
+        legacy = {
+            "ok": True, "today_bull_pct": 42.0, "today_basis": "now_1d_anchor_relative",
+            "bull_score_pct": 42.2, "bear_score_pct": 57.8, "neutral_score_pct": 0.0,
+        }
+        highlights = {"ok": True, "items": [
+            {"term": "kya share market girega", "direction": "bearish", "interest": 72},
+            {"term": "kya share market upar jayega", "direction": "bullish", "interest": 38},
+        ]}
+        result = crowd._combined_question_score({}, highlights, legacy)
+        self.assertTrue(result["combined_ok"])
+        self.assertEqual(result["trap_main_directional_bearish_pct"], 57.8)
+        self.assertEqual(result["trap_question_directional_bearish_pct"], 65.5)
+        self.assertEqual(result["trap_combined_bearish_pct"], 61.6)
+        self.assertEqual(result["trap_combined_bullish_pct"], 38.4)
+        self.assertEqual(result["trap_state"], "BEARISH")
+        self.assertEqual(result["combined_neutral_pct"], 0.0)
+        self.assertEqual(result["combined_basis"], "equal_weight_three_way_search_mix_and_question_interest")
+        self.assertEqual(result["trap_basis"], "equal_weight_main_directional_split_and_question_pair_directional_split")
+
     def test_combined_score_uses_seventy_percent_directional_extreme_boundary(self):
         legacy = {
             "ok": True, "today_bull_pct": 42.0, "today_basis": "now_1d_anchor_relative",
@@ -223,8 +243,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("now_7d_related_queries", crowd_render)
         self.assertNotIn("phrase_count === 35", crowd_render)
         self.assertNotIn("data.trends || {}", crowd_render)
-        self.assertIn("t.combined_bearish_pct", trap_render)
-        self.assertIn("t.combined_neutral_pct", trap_render)
+        self.assertIn("t.trap_combined_bearish_pct", trap_render)
+        self.assertIn("t.trap_combined_bullish_pct", trap_render)
         trends_start = source.index("function renderTrends(t, combinedMood) {")
         trends_end = source.index("function renderContrarian(", trends_start)
         trends_render = source[trends_start:trends_end]
@@ -235,7 +255,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("renderTrends(crowdRenderData.trends, crowdRenderData.crowd_mood)", source)
         self.assertIn("data.trends || {}", trap_render)
         self.assertIn("t.combined_bullish_pct", trap_render)
-        self.assertIn("equal_weight_three_way_search_mix_and_question_interest", trap_render)
+        self.assertIn("equal_weight_main_directional_split_and_question_pair_directional_split", trap_render)
+        self.assertIn("What People Are Searching के तीनों हिस्से", trends_render)
         self.assertNotIn("equal_weight_main_crowd_and_question_relative_interest", trap_render)
         self.assertNotIn("NEUTRAL खोज हिस्सा", crowd_render)
 
