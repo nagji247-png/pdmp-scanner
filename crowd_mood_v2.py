@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Refresh the isolated 50-phrase TRINETRA Crowd Mood panel.
+"""Refresh the isolated 35-phrase TRINETRA Crowd Mood panel.
 
-This runs after a successful PDMP Scan. It reuses the 33 matching legacy
-phrase readings and fetches only the 17 additional approved phrases. It never
+This runs after a successful PDMP Scan. It reuses matching legacy phrase
+readings and fetches only missing approved phrases. It never
 writes the legacy trends object used by Main Score or Trap Detector.
 """
 from __future__ import annotations
@@ -20,23 +20,19 @@ import fetch_and_score as fas
 
 BULL_TERMS = [
     "market rally", "market recovery", "nifty breakout", "stock market gains",
-    "बाजार में तेजी", "शेयर बाजार में तेजी", "निफ्टी में तेजी", "बाजार में चढ़ाव",
-    "nifty rally", "sensex rally", "bank nifty breakout", "stocks to buy",
-    "सेंसेक्स में तेजी", "बैंक निफ्टी में तेजी", "निफ्टी ऊपर जाएगा", "शेयर खरीदने चाहिए",
-    "stock market rally", "nifty record high", "sensex jumps", "share market tezi",
-    "sensex ucchal", "market upar", "शेयर बाज़ार तेजी", "सेंसेक्स उछाल",
+    "निफ्टी में तेजी", "nifty rally", "sensex rally", "stocks to buy",
+    "सेंसेक्स में तेजी", "निफ्टी ऊपर जाएगा", "शेयर खरीदने चाहिए", "stock market rally",
+    "nifty record high", "share market tezi", "market upar jayega", "Nifty buy on dip",
 ]
 BEAR_TERMS = [
-    "market fall", "market crash", "market correction", "market sell-off",
-    "बाजार में गिरावट", "शेयर बाजार में गिरावट", "निफ्टी में गिरावट", "बाजार में बिकवाली",
-    "nifty correction", "sensex correction", "nifty sell on rise", "sensex crash",
-    "निफ्टी में करेक्शन", "सेंसेक्स में करेक्शन", "तेजी पर बिकवाली", "सेंसेक्स में भारी गिरावट",
-    "stock market crash", "nifty falls", "share market gir gaya", "sensex dhadam",
-    "market girawat", "शेयर बाज़ार गिरावट", "सेंसेक्स धड़ाम",
+    "market fall", "market crash", "market correction", "बाजार में गिरावट",
+    "शेयर बाजार में गिरावट", "बाजार में बिकवाली", "nifty correction", "sensex correction",
+    "nifty sell on rise", "sensex crash", "तेजी पर बिकवाली", "सेंसेक्स में भारी गिरावट",
+    "stock market crash", "nifty fall", "market girawat", "शेयर बाज़ार गिरावट",
 ]
 NEUTRAL_TERMS = ["nifty today", "sensex live", "stock market today"]
 ANCHOR = "nifty"
-EXPECTED_TOTAL = 50
+EXPECTED_TOTAL = 35
 CROWD_MOOD_SLOTS_IST = ((7, 30), (9, 30), (11, 30), (13, 30), (15, 0), (20, 30))
 
 
@@ -57,7 +53,7 @@ def next_crowd_mood_slot_utc(now: dt.datetime) -> dt.datetime:
 
 def build_crowd_mood_payload(seed: dict, extra_weights: dict[str, float],
                              extra_times: list[dt.datetime]) -> dict:
-    """Combine fresh legacy weights with the separately fetched 17 new phrases."""
+    """Combine fresh legacy weights with separately fetched missing phrases."""
     if not isinstance(seed, dict) or seed.get("ok") is not True:
         raise ValueError("इस PDMP Trends scan में Crowd Mood seed सफल नहीं था")
     legacy = seed.get("terms")
@@ -77,18 +73,20 @@ def build_crowd_mood_payload(seed: dict, extra_weights: dict[str, float],
     directions.update({term: "bear" for term in BEAR_TERMS})
     directions.update({term: "neutral" for term in NEUTRAL_TERMS})
     if len(directions) != EXPECTED_TOTAL:
-        raise ValueError(f"Phrase list duplicate/mismatch: {len(directions)}/50")
+        raise ValueError(f"Phrase list duplicate/mismatch: {len(directions)}/35")
 
     missing = [term for term in directions if term not in legacy_weights]
-    if len(missing) != 17 or len(extra_weights) != 17 or any(term not in extra_weights for term in missing):
-        raise ValueError("Crowd Mood phrase coverage mismatch; all 17 additional phrases are required")
-    if len(set(legacy_weights).intersection(directions)) != 33:
-        raise ValueError("Crowd Mood seed must contain exactly 33 reusable approved phrases")
+    reusable = len(set(legacy_weights).intersection(directions))
+    expected_groups = math.ceil(len(missing) / 4)
+    if len(extra_weights) != len(missing) or any(term not in extra_weights for term in missing):
+        raise ValueError(f"Crowd Mood phrase coverage mismatch: {len(extra_weights)} weights for {len(missing)} missing phrases")
+    if reusable + len(missing) != EXPECTED_TOTAL:
+        raise ValueError("Crowd Mood seed and supplemental phrase coverage do not total 35")
 
     weights = {term: legacy_weights[term] for term in directions if term in legacy_weights}
     weights.update({term: float(extra_weights[term]) for term in missing})
     if len(weights) != EXPECTED_TOTAL or any(not math.isfinite(v) or v < 0 for v in weights.values()):
-        raise ValueError("Crowd Mood final 50-phrase weights are invalid")
+        raise ValueError("Crowd Mood final 35-phrase weights are invalid")
 
     source_stamp = fas.parse_utc_timestamp(seed.get("source_data_time"))
     if source_stamp is None:
@@ -97,8 +95,8 @@ def build_crowd_mood_payload(seed: dict, extra_weights: dict[str, float],
         stamp.astimezone(dt.timezone.utc) if stamp.tzinfo else stamp.replace(tzinfo=dt.timezone.utc)
         for stamp in extra_times
     ]
-    if len(extra_times) != 5:
-        raise ValueError(f"Crowd Mood additional timestamp coverage mismatch: {len(extra_times)}/5")
+    if len(extra_times) != expected_groups:
+        raise ValueError(f"Crowd Mood additional timestamp coverage mismatch: {len(extra_times)}/{expected_groups}")
     now = dt.datetime.now(dt.timezone.utc)
     drift = (max(stamps) - min(stamps)).total_seconds() / 60
     age = (now - max(stamps)).total_seconds() / 60
@@ -133,24 +131,25 @@ def build_crowd_mood_payload(seed: dict, extra_weights: dict[str, float],
         "source_data_time": max(stamps).isoformat(),
         "valid_until_utc": next_crowd_mood_slot_utc(now).isoformat(),
         "source_timeframe": "now 1-d",
-        "today_basis": "now_1d_anchor_relative_50_phrase_crowd_only",
+        "today_basis": "now_1d_anchor_relative_35_phrase_crowd_only",
         "bullish_pct": bullish_pct, "bearish_pct": bearish_pct,
         "neutral_search_share_pct": neutral_share,
         "bullish_interest": round(bull_sum, 3),
         "bearish_interest": round(bear_sum, 3),
         "neutral_interest": round(neutral_sum, 3),
         "directional_interest": round(directional_sum, 3),
-        "state": state, "phrase_count": 50,
-        "bullish_phrase_count": 24, "bearish_phrase_count": 23, "neutral_phrase_count": 3,
-        "legacy_phrases_reused": 33, "additional_phrases_fetched": 17,
-        "additional_requests_completed": 5, "request_groups_total": 5,
+        "state": state, "phrase_count": EXPECTED_TOTAL,
+        "bullish_phrase_count": len(BULL_TERMS), "bearish_phrase_count": len(BEAR_TERMS),
+        "neutral_phrase_count": len(NEUTRAL_TERMS),
+        "legacy_phrases_reused": reusable, "additional_phrases_fetched": len(missing),
+        "additional_requests_completed": expected_groups, "request_groups_total": expected_groups,
         "formula": "bullish_interest/(bullish_interest+bearish_interest); neutral_search_share=neutral_interest/(bullish+bearish+neutral)",
     }
 
 
 @fas._google_trends_request_throttle
 def fetch_extra_phrase_weights(terms: list[str]) -> tuple[dict[str, float], list[dt.datetime]]:
-    """Fetch five anchor-relative groups under the shared 15s/7-minute policy."""
+    """Fetch missing phrases in anchor-relative groups under the shared request policy."""
     from pytrends.request import TrendReq
 
     py = fas._trinetra_trendreq(
@@ -196,7 +195,7 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
     if seed.get("ok") is not True:
         data["crowd_mood"] = {
             "ok": False, "stale": False,
-            "error": "इस स्कैन में 50 वाक्यांशों के Crowd Mood के लिए वैध आधार डेटा नहीं मिला",
+            "error": "इस स्कैन में 35 वाक्यांशों के Crowd Mood के लिए वैध आधार डेटा नहीं मिला",
         }
         seed["requested"] = False
         seed["status"] = "failed_primary_seed"
@@ -205,10 +204,10 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
         seed_terms = {x.get("term") for x in seed.get("terms", []) if isinstance(x, dict)}
         missing = [term for term in approved if term not in seed_terms]
         reusable = len(set(approved).intersection(seed_terms))
-        if len(approved) != 50 or reusable != 33 or len(missing) != 17:
+        if len(approved) != 35 or reusable + len(missing) != 35:
             data["crowd_mood"] = {
                 "ok": False, "stale": False,
-                "error": f"Crowd Mood seed phrase coverage invalid: reusable={reusable}/33 additional={len(missing)}/17",
+                "error": f"Crowd Mood seed phrase coverage invalid: reusable={reusable} additional={len(missing)} total={len(approved)}/35",
             }
             seed["requested"] = False
             seed["status"] = "failed_seed_validation"
@@ -220,7 +219,7 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             data["crowd_mood"] = build_crowd_mood_payload(seed, extra_weights, extra_times)
             seed["requested"] = False
             seed["status"] = "complete"
-            print("CROWD_MOOD_V2_COMPLETE phrases=50 reused=33 extra=17 groups=5")
+            print(f"CROWD_MOOD_V2_COMPLETE phrases=35 reused={len(approved) - len(missing)} extra={len(missing)} groups={(len(missing) + 3) // 4}")
         except Exception as exc:
             data["crowd_mood"] = {
                 "ok": False, "stale": False,
