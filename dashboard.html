@@ -2223,11 +2223,19 @@ function renderCrowd(data) {
     const qBearWidth = qMax > 0 ? qBearValue / qMax * 100 : 0;
     const qBullWidth = qMax > 0 ? qBullValue / qMax * 100 : 0;
     const questionHtml = qBear && qBull && [qBearValue, qBullValue].every(value => Number.isFinite(value) && value >= 0)
-      ? `<div style="margin-top:12px" class="sub">🔎 भीड़ के सवाल · Google Trends रुचि सूचकांक (NIFTY के सापेक्ष)</div>
-        <div style="margin-top:7px">
-          <div class="mood-split" style="justify-content:space-between;gap:6px"><span class="neg">🔴 “kya share market girega”</span><span class="neg">Bearish सवाल · ${qBearValue.toFixed(1)}</span></div>
-          <div style="height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:5px 0 9px"><div style="height:100%;width:${qBearWidth}%;background:#ff5d68;border-radius:99px"></div></div>
-          <div class="mood-split" style="justify-content:space-between;gap:6px"><span class="pos">🟢 “kya share market upar jayega”</span><span class="pos">Bullish सवाल · ${qBullValue.toFixed(1)}</span></div>
+      ? `<div style="margin-top:12px" class="sub">🔎 भीड़ के सवाल · Google Trends रुचि सूचकांक</div>
+        <div style="margin-top:9px">
+          <div style="margin-bottom:3px;font-weight:800" class="neg">🔴 बाजार गिरने का डर</div>
+          <div class="mood-split" style="justify-content:space-between;gap:6px;align-items:center">
+            <div style="min-width:0"><div class="neg" style="font-size:12px">Bearish सवाल</div><div style="font-size:12px">“kya share market girega”</div></div>
+            <div style="text-align:right"><div class="neg" style="font-size:21px;font-weight:900;font-variant-numeric:tabular-nums">${Number.isInteger(qBearValue) ? String(qBearValue) : qBearValue.toFixed(1)}</div><div class="sub" style="font-size:10px">Google Trends रुचि · Relative Index</div></div>
+          </div>
+          <div style="height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:5px 0 12px"><div style="height:100%;width:${qBearWidth}%;background:#ff5d68;border-radius:99px"></div></div>
+          <div style="margin-bottom:3px;font-weight:800" class="pos">🟢 बाजार ऊपर जाने की उम्मीद</div>
+          <div class="mood-split" style="justify-content:space-between;gap:6px;align-items:center">
+            <div style="min-width:0"><div class="pos" style="font-size:12px">Bullish सवाल</div><div style="font-size:12px">“kya share market upar jayega”</div></div>
+            <div style="text-align:right"><div class="pos" style="font-size:21px;font-weight:900;font-variant-numeric:tabular-nums">${Number.isInteger(qBullValue) ? String(qBullValue) : qBullValue.toFixed(1)}</div><div class="sub" style="font-size:10px">Google Trends रुचि · Relative Index</div></div>
+          </div>
           <div style="height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:5px 0 0"><div style="height:100%;width:${qBullWidth}%;background:#35d07f;border-radius:99px"></div></div>
         </div>`
       : "";
