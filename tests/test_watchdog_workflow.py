@@ -23,6 +23,21 @@ class WatchdogWorkflowConfigTests(unittest.TestCase):
         self.assertIn("github.event_name == 'pull_request' && github.event.pull_request.head.sha", scan)
         self.assertIn("|| github.ref", scan)
 
+    def test_google_trends_schedule_matches_four_requested_ist_slots(self):
+        scan = Path(".github/workflows/scan.yml").read_text(encoding="utf-8")
+        watchdog = Path(".github/workflows/scan-watchdog.yml").read_text(encoding="utf-8")
+        for cron in ('45 3 * * *', '30 5 * * *', '30 7 * * *', '30 13 * * *'):
+            with self.subTest(cron=cron):
+                self.assertIn(f'cron: "{cron}"', scan)
+        for slot in ('0915', '1100', '1300', '1900'):
+            with self.subTest(slot=slot):
+                self.assertIn(f'"{slot}"', scan)
+                self.assertIn(f'"{slot}"', watchdog)
+        for old_slot in ('0730', '0930', '1130', '1330', '1500', '2030'):
+            with self.subTest(old_slot=old_slot):
+                self.assertNotIn(f'"{old_slot}"', scan)
+                self.assertNotIn(f'"{old_slot}"', watchdog)
+
     def test_watchdog_keeps_ten_minute_stale_data_check(self):
         watchdog = Path(".github/workflows/scan-watchdog.yml").read_text(encoding="utf-8")
         self.assertIn('cron: "*/5 3-10 * * 1-5"', watchdog)
