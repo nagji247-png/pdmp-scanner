@@ -120,42 +120,43 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             dt.datetime(2026, 12, 9, 2, 0, tzinfo=dt.timezone.utc),
         )
 
-    def test_combined_crowd_score_uses_equal_weight_main_mood_and_question_interest(self):
-        mood = {"bullish_pct": 42.2, "bearish_pct": 57.8}
-        highlights = {
-            "ok": True,
-            "items": [
-                {"term": "kya share market girega", "direction": "bearish", "interest": 72},
-                {"term": "kya share market upar jayega", "direction": "bullish", "interest": 38},
-            ],
+    def test_combined_score_preserves_neutral_and_blends_three_way_mix_50_50(self):
+        legacy = {
+            "ok": True, "today_bull_pct": 42.0, "today_basis": "now_1d_anchor_relative",
+            "bull_score_pct": 0.5, "bear_score_pct": 0.6, "neutral_score_pct": 98.9,
         }
-        result = crowd._combined_question_score(mood, highlights)
+        highlights = {"ok": True, "items": [
+            {"term": "kya share market girega", "direction": "bearish", "interest": 72},
+            {"term": "kya share market upar jayega", "direction": "bullish", "interest": 38},
+        ]}
+        result = crowd._combined_question_score({}, highlights, legacy)
         self.assertTrue(result["combined_ok"])
-        self.assertEqual(result["question_bearish_pct"], 65.5)
-        self.assertEqual(result["combined_bearish_pct"], 61.6)
-        self.assertEqual(result["combined_bullish_pct"], 38.4)
+        self.assertEqual(result["combined_neutral_pct"], 49.5)
+        self.assertEqual(result["combined_bullish_pct"], 17.5)
+        self.assertEqual(result["combined_bearish_pct"], 33.0)
+        self.assertEqual(round(result["combined_bullish_pct"] + result["combined_bearish_pct"] + result["combined_neutral_pct"], 1), 100.0)
         self.assertEqual(result["combined_state"], "BEARISH")
+        self.assertGreater(result["combined_directional_bearish_pct"], 50)
+        self.assertLess(result["combined_directional_bearish_pct"], 70)
 
-    def test_combined_score_uses_seventy_percent_extreme_boundary(self):
-        mood = {"bullish_pct": 20.0, "bearish_pct": 80.0}
-        highlights = {
-            "ok": True,
-            "items": [
-                {"term": "kya share market girega", "direction": "bearish", "interest": 90},
-                {"term": "kya share market upar jayega", "direction": "bullish", "interest": 10},
-            ],
+    def test_combined_score_uses_seventy_percent_directional_extreme_boundary(self):
+        legacy = {
+            "ok": True, "today_bull_pct": 42.0, "today_basis": "now_1d_anchor_relative",
+            "bull_score_pct": 20.0, "bear_score_pct": 80.0, "neutral_score_pct": 0.0,
         }
-        result = crowd._combined_question_score(mood, highlights)
+        highlights = {"ok": True, "items": [
+            {"term": "kya share market girega", "direction": "bearish", "interest": 90},
+            {"term": "kya share market upar jayega", "direction": "bullish", "interest": 10},
+        ]}
+        result = crowd._combined_question_score({}, highlights, legacy)
         self.assertEqual(result["combined_state"], "EXTREMELY BEARISH")
-        self.assertGreaterEqual(result["combined_bearish_pct"], 70)
+        self.assertGreaterEqual(result["combined_directional_bearish_pct"], 70)
 
-    def test_combined_score_is_not_created_when_question_data_is_missing(self):
-        result = crowd._combined_question_score(
-            {"bullish_pct": 42.2, "bearish_pct": 57.8},
-            {"ok": False, "items": []},
-        )
+    def test_combined_score_is_not_created_when_three_way_data_or_questions_missing(self):
+        result = crowd._combined_question_score({}, {"ok": False, "items": []}, {})
         self.assertFalse(result["combined_ok"])
-        self.assertNotIn("combined_bearish_pct", result)
+        self.assertNotIn("combined_neutral_pct", result)
+
     def test_question_highlights_are_separate_from_related_query_formula(self):
         self.assertEqual(
             crowd.QUESTION_HIGHLIGHTS,
@@ -223,9 +224,11 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertNotIn("phrase_count === 35", crowd_render)
         self.assertNotIn("data.trends || {}", crowd_render)
         self.assertIn("t.combined_bearish_pct", trap_render)
+        self.assertIn("t.combined_neutral_pct", trap_render)
+        self.assertIn("data.trends || {}", trap_render)
         self.assertIn("t.combined_bullish_pct", trap_render)
-        self.assertIn("equal_weight_main_crowd_and_question_relative_interest", trap_render)
-        self.assertNotIn("data.trends || {}", trap_render)
+        self.assertIn("equal_weight_three_way_search_mix_and_question_interest", trap_render)
+        self.assertNotIn("equal_weight_main_crowd_and_question_relative_interest", trap_render)
         self.assertNotIn("NEUTRAL खोज हिस्सा", crowd_render)
 
 
