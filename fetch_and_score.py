@@ -127,7 +127,7 @@ TRENDS_RETRIES = 1  # 429 पर उसी स्लॉट में अति�
 TRENDS_MAX_AGE_MINUTES = 180  # asset-specific snapshots की सीमा
 CROWD_TRENDS_MAX_AGE_MINUTES = 120  # Crowd Mood की अधिकतम source-age: 2 घंटे
 NEWS_FETCH_COOLDOWN_MINUTES = 45  # Google News RSS cooldown
-NEWS_HEADLINE_LIMIT = 12  # Maximum headlines retained for each instrument card
+NEWS_HEADLINE_LIMIT = 8  # Maximum headlines retained for each instrument card
 # बाज़ार पर असर वाली ट्रेंडिंग खबरें: हर विषय की एक खोज
 MARKET_NEWS_TOPICS = [
     ("भारतीय बाज़ार", "India stock market Nifty Sensex today"),
