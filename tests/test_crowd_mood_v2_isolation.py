@@ -179,7 +179,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         crowd_start = source.index("function renderCrowd(data) {")
         trap_start = source.index("function renderTrapDetector(data) {", crowd_start)
         crowd_render = source[crowd_start:trap_start]
-        trap_end = source.index("\\nfunction renderFlow", trap_start)
+        trap_end = source.index("\nfunction renderFlow", trap_start)
         trap_render = source[trap_start:trap_end]
         self.assertIn("data.crowd_mood || {}", crowd_render)
         self.assertIn('"now 7-d"', crowd_render)
