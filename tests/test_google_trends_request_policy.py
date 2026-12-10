@@ -166,70 +166,61 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertEqual(crowd_publisher.EXPECTED_GROUP_COUNT, 11)
         self.assertEqual(crowd_publisher.EXPECTED_KEYWORD_COUNT, 40)
 
-    def test_fetch_trends_uses_exact_termux_11_group_24h_formula(self):
-        now = pd.Timestamp.now(tz="UTC").floor("min")
-        calls = []
+    def test_fetch_trends_uses_historical_hourly_first_fallback_order(self):
+        route_calls = []
 
-        class FakeTrendReq:
-            _trinetra_response_probe = {}
+        def hourly(timeframe, recent_points):
+            route_calls.append(("hourly", timeframe, recent_points))
+            if timeframe == "now 1-d":
+                raise RuntimeError("temporary hourly response failure")
+            raise RuntimeError("temporary 7-day hourly response failure")
 
-            def build_payload(self, terms, **kwargs):
-                calls.append((list(terms), kwargs.get("timeframe"), kwargs.get("geo")))
-                self.terms = list(terms)
+        def related(timeframe):
+            route_calls.append(("related", timeframe))
+            if timeframe == "now 1-d":
+                raise RuntimeError("temporary related-query response failure")
+            return {
+                "ok": True,
+                "bull_score_pct": 45.0,
+                "bear_score_pct": 35.0,
+                "neutral_score_pct": 20.0,
+            }
 
-            def interest_over_time(self):
-                values = {"nifty": [100, 100, 100]}
-                for term in self.terms:
-                    lowered = term.lower()
-                    if any(word in lowered for word in ("rally", "breakout", "तेजी", "ऊपर", "buy")):
-                        value = 40
-                    elif any(word in lowered for word in ("fall", "crash", "correction", "गिरावट", "बिकवाली")):
-                        value = 25
-                    else:
-                        value = 15
-                    values[term] = [value, value, value]
-                if "sensex" in self.terms:
-                    values["sensex"] = [100, 100, 100]
-                return pd.DataFrame(
-                    values,
-                    index=pd.DatetimeIndex([now - pd.Timedelta(hours=2),
-                                            now - pd.Timedelta(hours=1), now]),
-                )
-
-        with patch("fetch_and_score._trinetra_trendreq", return_value=FakeTrendReq()), \
-             patch("fetch_and_score.time.sleep"):
-            result = fetch_trends()
+        with patch("fetch_and_score._trends_once", side_effect=hourly):
+            with patch("fetch_and_score._trends_related_queries", side_effect=related):
+                result = fetch_trends()
 
         self.assertTrue(result["ok"], result)
-        self.assertEqual(len(calls), 11)
-        self.assertTrue(all(timeframe == "now 1-d" and geo == "IN"
-                            for _, timeframe, geo in calls))
-        self.assertEqual(calls[0][0], ["nifty", "sensex"])
-        self.assertTrue(all(terms[0] == "nifty" for terms, _, _ in calls[1:]))
-        self.assertEqual(result["search_groups"]["keywords"], 40)
-        self.assertEqual(result["search_groups"]["requests_completed"], 11)
-        self.assertEqual(result["today_basis"], "now_1d_anchor_relative")
-        self.assertFalse(result["fallback_used"])
+        self.assertEqual(
+            route_calls,
+            [
+                ("hourly", "now 1-d", 24),
+                ("hourly", "now 7-d", 24),
+                ("related", "now 1-d"),
+                ("related", "now 7-d"),
+            ],
+        )
+        self.assertTrue(result["fallback_used"])
+        self.assertEqual(result["fallback_source"], "Google Trends related_7d")
+        self.assertEqual(len(result["fallback_attempts_failed"]), 3)
+        self.assertEqual(result["search_groups"]["source"], "Google Trends related_queries()")
 
     def test_fetch_trends_stops_on_first_429_without_fallback(self):
         calls = []
 
-        class RateLimitedTrendReq:
-            _trinetra_response_probe = {}
+        def rate_limited(timeframe, recent_points):
+            calls.append((timeframe, recent_points))
+            raise RuntimeError("Google returned HTTP 429 Too Many Requests")
 
-            def build_payload(self, terms, **kwargs):
-                calls.append((list(terms), kwargs.get("timeframe")))
-                raise RuntimeError("Google returned HTTP 429 Too Many Requests")
-
-        with patch("fetch_and_score._trinetra_trendreq", return_value=RateLimitedTrendReq()), \
-             patch("fetch_and_score.time.sleep"):
-            result = fetch_trends()
+        with patch("fetch_and_score._trends_once", side_effect=rate_limited):
+            with patch("fetch_and_score._trends_related_queries") as related_mock:
+                result = fetch_trends()
 
         self.assertFalse(result["ok"])
-        self.assertEqual(len(calls), 1)
-        self.assertEqual(calls[0][1], "now 1-d")
-        self.assertEqual(result["failed_route"], "termux_24h_11_groups")
+        self.assertEqual(calls, [("now 1-d", 24)])
+        self.assertEqual(result["failed_route"], "hourly_1d")
         self.assertFalse(result["fallback_used"])
+        related_mock.assert_not_called()
         self.assertIn("429", result["error"])
 
     def test_legacy_relay_url_is_removed_from_saved_diagnostic_reason(self):
