@@ -26,12 +26,12 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             "nifty today": {"term": "nifty today", "weight": 100.0, "rising": False},
         }
         result = crowd._trend_aggregate(queries)
-        self.assertEqual(result["crowd_bull_pct"], 60)
+        self.assertEqual(result["crowd_bull_pct"], 55)
         self.assertEqual(result["bull_sum_pct"], 120.0)
         self.assertEqual(result["bear_sum_pct"], 100.0)
         self.assertEqual(result["crowd_label"], "सोच बँटी हुई")
-        self.assertEqual(result["fear_greed"]["greed_pct"], 60)
-        self.assertEqual(result["fear_greed"]["fear_pct"], 40)
+        self.assertEqual(result["fear_greed"]["greed_pct"], 55)
+        self.assertEqual(result["fear_greed"]["fear_pct"], 45)
         self.assertEqual(result["queries_total"], 5)
 
     def test_one_sided_or_low_weight_data_does_not_create_a_fake_percentage(self):
