@@ -973,7 +973,146 @@
       ],
       "research_only": true,
       "score_eligible": false
+    },
+    {
+      "date": "2026-12-09",
+      "source": "NSE official F&O UDiFF Common Bhavcopy Final · IDF",
+      "source_url": "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261209_F_0000.csv.zip",
+      "sha256": "3203f6bb4abe64073d1ce01f2575bb5f46f21946adb0fb57517a82a503e169e0",
+      "captured_at": "2026-12-10T04:48:45+00:00",
+      "contract_count": 15,
+      "symbols": [
+        "BANKNIFTY",
+        "FINNIFTY",
+        "MIDCPNIFTY",
+        "NIFTY",
+        "NIFTYNXT50"
+      ],
+      "contracts": [
+        {
+          "symbol": "BANKNIFTY",
+          "instrument_type": "IDF",
+          "expiry": "2026-12-29",
+          "open_interest": 1637670,
+          "change_in_oi": -68250,
+          "close": 64539.4
+        },
+        {
+          "symbol": "BANKNIFTY",
+          "instrument_type": "IDF",
+          "expiry": "2027-01-25",
+          "open_interest": 166080,
+          "change_in_oi": -1860,
+          "close": 64932.8
+        },
+        {
+          "symbol": "BANKNIFTY",
+          "instrument_type": "IDF",
+          "expiry": "2027-02-23",
+          "open_interest": 38430,
+          "change_in_oi": 720,
+          "close": 65362.8
+        },
+        {
+          "symbol": "FINNIFTY",
+          "instrument_type": "IDF",
+          "expiry": "2026-12-29",
+          "open_interest": 14880,
+          "change_in_oi": -840,
+          "close": 28905.0
+        },
+        {
+          "symbol": "FINNIFTY",
+          "instrument_type": "IDF",
+          "expiry": "2027-01-25",
+          "open_interest": 0,
+          "change_in_oi": 0,
+          "close": 24684.8
+        },
+        {
+          "symbol": "FINNIFTY",
+          "instrument_type": "IDF",
+          "expiry": "2027-02-23",
+          "open_interest": 0,
+          "change_in_oi": 0,
+          "close": 28602.0
+        },
+        {
+          "symbol": "MIDCPNIFTY",
+          "instrument_type": "IDF",
+          "expiry": "2026-12-29",
+          "open_interest": 1620600,
+          "change_in_oi": 6600,
+          "close": 14624.85
+        },
+        {
+          "symbol": "MIDCPNIFTY",
+          "instrument_type": "IDF",
+          "expiry": "2027-01-25",
+          "open_interest": 71640,
+          "change_in_oi": 600,
+          "close": 14687.3
+        },
+        {
+          "symbol": "MIDCPNIFTY",
+          "instrument_type": "IDF",
+          "expiry": "2027-02-23",
+          "open_interest": 4440,
+          "change_in_oi": 120,
+          "close": 14731.0
+        },
+        {
+          "symbol": "NIFTY",
+          "instrument_type": "IDF",
+          "expiry": "2026-12-29",
+          "open_interest": 12057370,
+          "change_in_oi": -150020,
+          "close": 26068.0
+        },
+        {
+          "symbol": "NIFTY",
+          "instrument_type": "IDF",
+          "expiry": "2027-01-25",
+          "open_interest": 1191125,
+          "change_in_oi": 45305,
+          "close": 26244.0
+        },
+        {
+          "symbol": "NIFTY",
+          "instrument_type": "IDF",
+          "expiry": "2027-02-23",
+          "open_interest": 229255,
+          "change_in_oi": 195,
+          "close": 26388.8
+        },
+        {
+          "symbol": "NIFTYNXT50",
+          "instrument_type": "IDF",
+          "expiry": "2026-12-29",
+          "open_interest": 14600,
+          "change_in_oi": 100,
+          "close": 73800.6
+        },
+        {
+          "symbol": "NIFTYNXT50",
+          "instrument_type": "IDF",
+          "expiry": "2027-01-25",
+          "open_interest": 0,
+          "change_in_oi": 0,
+          "close": 72884.0
+        },
+        {
+          "symbol": "NIFTYNXT50",
+          "instrument_type": "IDF",
+          "expiry": "2027-02-23",
+          "open_interest": 0,
+          "change_in_oi": 0,
+          "close": 73396.4
+        }
+      ],
+      "research_only": true,
+      "score_eligible": false
     }
   ],
-  "updated_at": "2026-12-08T14:36:06+00:00"
+  "updated_at": "2026-12-10T04:48:45+00:00"
 }
