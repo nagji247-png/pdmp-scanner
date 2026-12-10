@@ -101,24 +101,26 @@ FEAR_TERMS = ["nifty crash", "stock market crash", "sensex fall"]
 # Google Trends हर अनुरोध में अधिकतम 5 शब्द लेता है, इसलिए शब्द 4-4 के समूहों में जाते हैं,
 # और हर समूह के साथ ANCHOR शब्द जोड़ा जाता है, ताकि अलग अनुरोधों के नंबर तुलनीय बनें।
 ANCHOR = "nifty"
-# ऐतिहासिक सफल Crowd Mood सेटिंग: 8 English + 8 हिंदी bullish और bearish phrases.
-# Google Trends की 5-term सीमा के कारण 4 phrases + nifty anchor प्रति payload.
+# Crowd Mood में अंग्रेज़ी, Hinglish और देवनागरी के 50 phrases हैं।
+# हर Google Trends payload में 4 phrases + nifty anchor (अधिकतम 5 terms) रहते हैं।
 BULL_TERMS = [
     "market rally", "market recovery", "nifty breakout", "stock market gains",
     "बाजार में तेजी", "शेयर बाजार में तेजी", "निफ्टी में तेजी", "बाजार में चढ़ाव",
-    "nifty rally", "sensex rally", "bank nifty breakout", "stocks to buy",
-    "सेंसेक्स में तेजी", "बैंक निफ्टी में तेजी", "निफ्टी ऊपर जाएगा", "शेयर खरीदने चाहिए",
+    "nifty rally", "sensex rally", "bank nifty breakout",
+    "सेंसेक्स में तेजी", "बैंक निफ्टी में तेजी", "निफ्टी ऊपर जाएगा",
+    "stock market rally", "nifty record high", "sensex jumps", "share market tezi",
+    "sensex ucchal", "market upar", "शेयर बाज़ार तेजी", "सेंसेक्स उछाल",
 ]
 BEAR_TERMS = [
     "market fall", "market crash", "market correction", "market sell-off",
     "बाजार में गिरावट", "शेयर बाजार में गिरावट", "निफ्टी में गिरावट", "बाजार में बिकवाली",
     "nifty correction", "sensex correction", "nifty sell on rise", "sensex crash",
     "निफ्टी में करेक्शन", "सेंसेक्स में करेक्शन", "तेजी पर बिकवाली", "सेंसेक्स में भारी गिरावट",
+    "stock market crash", "nifty falls", "sensex dhadam", "share market gir gaya",
+    "market girawat", "शेयर बाज़ार गिरावट", "सेंसेक्स धड़ाम",
 ]
-NEUTRAL_TERMS = [
-    "nifty today", "sensex today", "share market", "option chain",
-    "निफ्टी आज", "सेंसेक्स आज", "शेयर बाजार", "शेयर बाजार आज",
-]
+NEUTRAL_TERMS = ["nifty today", "sensex live", "stock market today"]
+INFORMATIONAL_TERMS = ["stocks to buy", "शेयर खरीदने चाहिए"]
 TERM_CHUNK = 4
 
 # दोनों दिशाओं में न्यूनतम वास्तविक Google Trends रुचि.
@@ -5982,17 +5984,20 @@ def _google_trends_request_throttle(function):
 
 @_google_trends_request_throttle
 def _termux_24h_google_trends():
-    """Termux-compatible 11 payload / 40 keyword Google Trends scan; now 1-d only."""
+    """Termux-compatible 15 payload / 50 phrase Google Trends scan; now 1-d only."""
     anchor = "nifty"
     base = ["nifty", "sensex"]
-    bull = ["market rally","market recovery","nifty breakout","stock market gains","बाजार में तेजी","शेयर बाजार में तेजी","निफ्टी में तेजी","बाजार में चढ़ाव","nifty rally","sensex rally","bank nifty breakout","stocks to buy","सेंसेक्स में तेजी","बैंक निफ्टी में तेजी","निफ्टी ऊपर जाएगा","शेयर खरीदने चाहिए"]
-    bear = ["market fall","market crash","market correction","market sell-off","बाजार में गिरावट","शेयर बाजार में गिरावट","निफ्टी में गिरावट","बाजार में बिकवाली","nifty correction","sensex correction","nifty sell on rise","sensex crash","निफ्टी में करेक्शन","सेंसेक्स में करेक्शन","तेजी पर बिकवाली","सेंसेक्स में भारी गिरावट"]
-    neutral = ["nifty today","sensex today","share market","option chain","निफ्टी आज","सेंसेक्स आज","शेयर बाजार","शेयर बाजार आज"]
-    bw=set("""target rally rise up high record buy bull bullish jump surge gain breakout recovery recover bounce uptrend teji tez badhega badhegi upar chadhega chadhav टारगेट रैली तेज़ी तेजी उछाल ऊपर बुलिश खरीद बढ़ेगा बढ़ेगी रिकवरी ब्रेकआउट""".split())
-    rw=set("""fall crash down drop low sell bear bearish slump decline sell-off selloff correction correct downtrend weakness girawat girega giregi neeche mandi tutega गिरावट गिरेगा गिरेगी नीचे मंदी बेयरिश बिकवाली टूटेगा करेक्शन""".split())
+    bull = BULL_TERMS
+    bear = BEAR_TERMS
+    neutral = NEUTRAL_TERMS
+    informational = INFORMATIONAL_TERMS
+    bw=set("""target rally rise up upar high record bull bullish jump jumps surge gain gains breakout recovery recover bounce uptrend tezi tez badhega badhegi chadhega chadhav चढ़ाव ucchal टारगेट रैली तेज़ी तेजी उछाल ऊपर बुलिश बढ़ेगा बढ़ेगी रिकवरी ब्रेकआउट""".split())
+    rw=set("""fall falls crash down drop low bear bearish slump decline sell-off selloff correction correct downtrend weakness gir girawat gaya girega giregi neeche mandi tutega dhadam गिरावट गिरेगा गिरेगी नीचे मंदी बेयरिश बिकवाली टूटेगा धड़ाम करेक्शन""".split())
     nw=set("""sideways sideway flat stable stability rangebound range-bound consolidation consolidating unchanged steady today live price option chain prediction current आज लाइव भाव कीमत ऑप्शन चेन भविष्यवाणी वर्तमान सपाट स्थिर""".split())
-    iw=set("""news chart index market stock share sensex nifty bank expiry what meaning history hours volume oi fii dii समाचार चार्ट शेयर बाजार बाज़ार निफ्टी सेंसेक्स बैंक ऑप्शन चेन भविष्यवाणी""".split())
+    iw=set("""news chart index market stock share sensex nifty bank expiry what meaning history hours volume oi fii dii buy buying खरीद खरीदने चाहिए समाचार चार्ट शेयर बाजार बाज़ार निफ्टी सेंसेक्स बैंक ऑप्शन चेन भविष्यवाणी""".split())
     def classify(term):
+        if str(term).lower() in {"nifty sell on rise", "तेजी पर बिकवाली"}:
+            return "bear"
         t=set(re.findall(r"[\w\u0900-\u097F-]+",str(term).lower()))
         b1=bool(t & bw); r1=bool(t & rw)
         if b1 and not r1: return "bull"
@@ -6000,8 +6005,8 @@ def _termux_24h_google_trends():
         if not b1 and not r1 and t & nw: return "neutral"
         if not b1 and not r1 and t & iw: return "informational"
         return None
-    groups=[("base",base)] + [(f"bull_{i//4+1}",bull[i:i+4]) for i in range(0,16,4)] + [(f"bear_{i//4+1}",bear[i:i+4]) for i in range(0,16,4)] + [(f"neutral_{i//4+1}",neutral[i:i+4]) for i in range(0,8,4)]
-    if len(groups)!=11: raise ValueError("Termux formula group count mismatch")
+    groups=[("base",base)] + [(f"bull_{i//4+1}",bull[i:i+4]) for i in range(0,len(bull),4)] + [(f"bear_{i//4+1}",bear[i:i+4]) for i in range(0,len(bear),4)] + [(f"neutral_{i//4+1}",neutral[i:i+4]) for i in range(0,len(neutral),4)] + [(f"informational_{i//4+1}",informational[i:i+4]) for i in range(0,len(informational),4)]
+    if len(groups)!=15: raise ValueError("Termux formula group count mismatch")
     py=_trinetra_trendreq(hl="en-IN",tz=-330,timeout=(10,25),retries=0,backoff_factor=0)
     probe=py._trinetra_response_probe
     sums={"bull":0.0,"bear":0.0,"neutral":0.0,"informational":0.0}
@@ -6038,7 +6043,7 @@ def _termux_24h_google_trends():
     mood,label=three_way_crowd_mood(bp,rp,npct)
     items.sort(key=lambda x:x["now"],reverse=True)
     stamp=max(times).isoformat()
-    print(f"Google Trends validated route=termux_24h_11_groups requests=11/11 bull={bp:.1f}% bear={rp:.1f}% neutral={npct:.1f}%")
+    print(f"Google Trends validated route=termux_24h_15_groups requests=15/15 bull={bp:.1f}% bear={rp:.1f}% neutral={npct:.1f}%")
     return {"ok":True,"unit":"24h NIFTY-anchor-relative points","fear_vs_avg":None,
         "crowd_bull_pct":round(directional,1),"crowd_label":label,"bull_sum_pct":round(sums["bull"],2),
         "bear_sum_pct":round(sums["bear"],2),"min_side_pct":0.01,"crowd_terms":items,"spikes":[],"hidden_spikes":0,
@@ -6048,9 +6053,9 @@ def _termux_24h_google_trends():
         "today_bull_pct":round(directional,1),"today_label":"पिछले 24 घंटे में तेजी बनाम मंदी खोज-रुचि",
         "today_basis":"now_1d_anchor_relative","source_timeframe":"now 1-d","average_label":"24-घंटे औसत",
         "source_data_time":stamp,"retrieved_at":None,"timestamp_basis":"source_observation",
-        "yesterday_label":"कल का डेटा उपलब्ध नहीं","queries_total":40,"fallback_used":False,
-        "fallback_source":None,"fallback_attempts_failed":[],"request_policy":"Termux formula: now 1-d only; 11 groups/40 keywords; stop on first error/429; no fallback",
-        "search_groups":{"source":"Termux-compatible Google Trends hourly interest","groups":11,"keywords":40,"requests_completed":11,"base_terms":base}}
+        "yesterday_label":"कल का डेटा उपलब्ध नहीं","queries_total":50,"fallback_used":False,
+        "fallback_source":None,"fallback_attempts_failed":[],"request_policy":"Termux formula: now 1-d only; 15 groups/50 phrases; stop on first error/429; no fallback",
+        "search_groups":{"source":"Termux-compatible Google Trends hourly interest","groups":15,"keywords":50,"requests_completed":15,"base_terms":base}}
 
 def fetch_trends():
     """Termux 24-hour formula only. No 7-day or related-query fallback."""
@@ -6065,7 +6070,7 @@ def fetch_trends():
         print(f"Google Trends Termux 24h failed: rate_limited={limited} reason={message[:320]}")
         return {"ok":False,"stale":False,
             "error":(f"Google Trends rate limit (429/blocked): {message}" if limited else f"Google Trends का वैध 24h डेटा नहीं मिला: {message}"),
-            "failed_route":"termux_24h_11_groups","fallback_used":False,"fallback_attempts_failed":[],
+            "failed_route":"termux_24h_15_groups","fallback_used":False,"fallback_attempts_failed":[],
             "request_policy":"now 1-d only; stop on first error/429; no 7-d or related-query fallback"}
 
 def update_crowd(events, crowd_pct, today_str, nifty_ret):
@@ -6150,12 +6155,12 @@ def normalize_external_crowd_mood(payload, now_utc=None):
         return None
     if not (
         validation.get("passed") is True
-        and validation.get("group_count") == 11
-        and validation.get("keyword_count") == 40
+        and validation.get("group_count") == 15
+        and validation.get("keyword_count") == 50
         and validation.get("term_lists_match") is True
         and validation.get("time_alignment_ok") is True
         and validation.get("both_directional_groups_nonzero") is True
-        and payload.get("requests_completed") == 11
+        and payload.get("requests_completed") == 15
     ):
         return None
     if not (
