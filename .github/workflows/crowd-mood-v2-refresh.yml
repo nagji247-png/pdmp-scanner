@@ -73,11 +73,11 @@ jobs:
           if seed.get("status") != "complete":
               failures.append(f"seed.status={seed.get('status')!r} (expected 'complete')")
           if failures:
-              print("CROWD_MOOD_50_PHRASE_VALIDATION_FAILED")
+              print("CROWD_MOOD_35_PHRASE_VALIDATION_FAILED")
               for failure in failures:
                   print("- " + failure)
               raise SystemExit(1)
-          print("CROWD_MOOD_50_PHRASE_VALIDATED phrases=35 bullish=16 bearish=16 neutral=3 extra_groups=3")
+          print("CROWD_MOOD_35_PHRASE_VALIDATED phrases=35 bullish=16 bearish=16 neutral=3 extra_groups=3")
           PY
       - name: Merge only the matching Crowd Mood result into latest main
         if: steps.seed.outputs.requested == 'true'
