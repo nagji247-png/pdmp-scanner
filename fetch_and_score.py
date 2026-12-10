@@ -4694,10 +4694,8 @@ def _google_trends_response_note(probe):
     return " | HTTP response metadata: " + ", ".join(fields) if fields else ""
 
 
-def _trends_request(py, terms, timeframe="now 1-d"):
+def _trends_request(py, terms, timeframe="now 7-d"):
     """एक Google Trends अनुरोध: ANCHOR + ज़्यादा से ज़्यादा 4 शब्द।"""
-    if timeframe != "now 1-d":
-        raise ValueError("Google Trends केवल now 1-d timeframe स्वीकार करता है")
     try:
         py.build_payload([ANCHOR] + terms, timeframe=timeframe, geo="IN")
     except Exception as exc:
@@ -4894,10 +4892,9 @@ def tq_aggregate(queries):
     }
 
 
-def _trends_once(timeframe="now 1-d", recent_points=24):
-    """Legacy helper retained for compatibility; production scoring uses Termux 24h only."""
-    if timeframe != "now 1-d":
-        raise ValueError("Google Trends केवल now 1-d timeframe स्वीकार करता है")
+def _trends_once(timeframe="now 7-d", recent_points=24):
+    """Google Trends: anchor के साथ संतुलित bull/bear शब्दों की सापेक्ष रुचि।
+    7-दिन डेटा अपर्याप्त हो तो caller ऐतिहासिक fallback आज़माता है।"""
 
     py = _trinetra_trendreq(hl="en-IN", tz=-330, timeout=(10, 25))
     response_probe = py._trinetra_response_probe
@@ -5022,13 +5019,11 @@ def _trends_once(timeframe="now 1-d", recent_points=24):
     }
 
 
-def _trends_related_queries(timeframe="now 1-d"):
+def _trends_related_queries(timeframe="now 7-d"):
     """Google Trends की असली related searches से भीड़ का मूड निकालें।
     हर seed की अपनी 0-100 scale होती है, इसलिए पहले हर seed के भीतर प्रतिशत
     निकालकर फिर seed percentages का औसत लिया जाता है; अलग scales को सीधे नहीं जोड़ते।
     """
-    if timeframe != "now 1-d":
-        raise ValueError("Google Trends केवल now 1-d timeframe स्वीकार करता है")
 
     # 1 नवंबर के सत्यापित पुराने implementation के वही चार बाजार seed.
     # एक ही payload/related-query pass; कोई अतिरिक्त seed या retry burst नहीं।
@@ -6053,20 +6048,76 @@ def _termux_24h_google_trends():
         "search_groups":{"source":"Termux-compatible Google Trends hourly interest","groups":11,"keywords":40,"requests_completed":11,"base_terms":base}}
 
 def fetch_trends():
-    """Termux 24-hour formula only. No 7-day or related-query fallback."""
+    """Restore the historically successful hourly-first Google Trends route order.
+
+    Try now 1-d hourly phrases first, then the bounded historical alternatives.
+    A provider rate-limit/CAPTCHA/block response stops immediately: never retry
+    or fan out to another Google Trends endpoint in the same run.
+    """
     try:
         import pytrends  # noqa: F401
-    except Exception as exc:
-        return {"ok":False,"stale":False,"error":f"pytrends नहीं मिला: {exc}"}
-    try:
-        return _termux_24h_google_trends()
-    except Exception as exc:
-        message=str(exc); limited=is_google_trends_rate_limited(message)
-        print(f"Google Trends Termux 24h failed: rate_limited={limited} reason={message[:320]}")
-        return {"ok":False,"stale":False,
-            "error":(f"Google Trends rate limit (429/blocked): {message}" if limited else f"Google Trends का वैध 24h डेटा नहीं मिला: {message}"),
-            "failed_route":"termux_24h_11_groups","fallback_used":False,"fallback_attempts_failed":[],
-            "request_policy":"now 1-d only; stop on first error/429; no 7-d or related-query fallback"}
+    except Exception as e:
+        return {"ok": False, "stale": False, "error": f"pytrends नहीं मिला: {e}"}
+
+    routes = (
+        ("hourly_1d", lambda: _trends_once(timeframe="now 1-d", recent_points=24)),
+        ("hourly_7d", lambda: _trends_once(timeframe="now 7-d", recent_points=24)),
+        ("related_1d", lambda: _trends_related_queries(timeframe="now 1-d")),
+        ("related_7d", lambda: _trends_related_queries(timeframe="now 7-d")),
+    )
+    failures = []
+    for index, (route_name, request) in enumerate(routes):
+        try:
+            result = request()
+            result.setdefault("fear_vs_avg", None)
+            result.setdefault("per_term", [])
+            result["fallback_used"] = index > 0
+            result["fallback_source"] = (
+                "Google Trends " + route_name if index > 0 else None
+            )
+            result["fallback_attempts_failed"] = failures
+            result["request_policy"] = (
+                "historical hourly-first order: hourly_1d, hourly_7d, related_1d, related_7d; "
+                "source observation must be <=45 minutes old; stop immediately on 429/CAPTCHA/blocked"
+            )
+            if route_name.startswith("related_"):
+                result["search_groups"] = {
+                    "source": "Google Trends related_queries()",
+                    "seeds": ["nifty", "sensex", "share market", "stock market"],
+                    "classified_terms": result.get("queries_total", 0),
+                    "related_seed_count": result.get("related_seed_count", 0),
+                }
+            print(
+                f"Google Trends validated route={route_name}: "
+                f"bull={result['bull_score_pct']:.1f}%, "
+                f"bear={result['bear_score_pct']:.1f}%, "
+                f"neutral={result['neutral_score_pct']:.1f}%"
+            )
+            return result
+        except Exception as route_error:
+            message = str(route_error)
+            if is_google_trends_rate_limited(message):
+                print(
+                    f"Google Trends route={route_name} rate-limited/blocked; "
+                    f"stopping without fallback: {message}"
+                )
+                return {
+                    "ok": False, "stale": False,
+                    "error": f"Google Trends rate limit (429/blocked): {message}",
+                    "failed_route": route_name,
+                    "fallback_attempts_failed": failures,
+                    "request_policy": "stop immediately on 429/CAPTCHA/blocked; no same-run retry",
+                }
+            failures.append({"route": route_name, "error": message[:240]})
+            print(f"Google Trends route={route_name} unavailable; trying next historical route: {message}")
+
+    last_error = failures[-1]["error"] if failures else "कोई वैध Google Trends route नहीं चला"
+    return {
+        "ok": False, "stale": False,
+        "error": f"Google Trends का ताज़ा डेटा नहीं मिला: {last_error}",
+        "fallback_attempts_failed": failures,
+        "request_policy": "historical hourly-first order exhausted; no retries after provider rate-limit",
+    }
 
 def update_crowd(events, crowd_pct, today_str, nifty_ret):
     """भीड़ एकतरफ़ा हो तो उस दिन दर्ज करें। अगले सत्र की Nifty चाल से नतीजा भरें।
