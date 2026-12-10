@@ -282,6 +282,54 @@ def fetch_question_highlights() -> dict:
     }
 
 
+def _combined_question_score(mood: dict, highlights: dict) -> dict:
+    """Combine the main Related Queries mood and question indices at equal weight."""
+    try:
+        main_bull = float(mood["bullish_pct"])
+        main_bear = float(mood["bearish_pct"])
+        if (not math.isfinite(main_bull) or not math.isfinite(main_bear)
+                or min(main_bull, main_bear) < 0 or max(main_bull, main_bear) > 100
+                or abs(main_bull + main_bear - 100) > 0.2):
+            raise ValueError("invalid main mood percentages")
+        items = highlights.get("items") if isinstance(highlights, dict) and highlights.get("ok") is True else None
+        if not isinstance(items, list):
+            raise ValueError("question highlights missing")
+        bear_item = next((x for x in items if x.get("term") == QUESTION_HIGHLIGHTS[0]["term"] and x.get("direction") == "bearish"), None)
+        bull_item = next((x for x in items if x.get("term") == QUESTION_HIGHLIGHTS[1]["term"] and x.get("direction") == "bullish"), None)
+        if bear_item is None or bull_item is None:
+            raise ValueError("both question highlights required")
+        bear_interest = float(bear_item["interest"])
+        bull_interest = float(bull_item["interest"])
+        if (not math.isfinite(bear_interest) or not math.isfinite(bull_interest)
+                or bear_interest < 0 or bull_interest < 0 or bear_interest + bull_interest <= 0):
+            raise ValueError("invalid question interest")
+        question_bear = bear_interest / (bear_interest + bull_interest) * 100.0
+        question_bull = 100.0 - question_bear
+        combined_bear = round((main_bear + question_bear) / 2.0, 1)
+        combined_bull = round(100.0 - combined_bear, 1)
+        if combined_bear >= CROWD_EXTREME:
+            state = "EXTREMELY BEARISH"
+        elif combined_bull >= CROWD_EXTREME:
+            state = "EXTREMELY BULLISH"
+        elif combined_bear > 50:
+            state = "BEARISH"
+        elif combined_bull > 50:
+            state = "BULLISH"
+        else:
+            state = "NEUTRAL"
+        return {
+            "combined_ok": True,
+            "question_bearish_pct": round(question_bear, 1),
+            "question_bullish_pct": round(question_bull, 1),
+            "combined_bearish_pct": combined_bear,
+            "combined_bullish_pct": combined_bull,
+            "combined_state": state,
+            "combined_basis": "equal_weight_main_crowd_and_question_relative_interest",
+            "combined_formula": "(main_crowd_pct*0.5)+(question_relative_interest_pct*0.5)",
+        }
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return {"combined_ok": False, "combined_basis": "equal_weight_main_crowd_and_question_relative_interest"}
+
 def refresh_data_file(path: Path = Path("data.json")) -> bool:
     data = json.loads(path.read_text(encoding="utf-8"))
     seed = data.get("crowd_mood_seed") or {}
@@ -297,8 +345,11 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
         try:
             mood["question_highlights"] = fetch_question_highlights()
             print("CROWD_MOOD_QUESTION_HIGHLIGHTS_COMPLETE items=2 separate_group=1")
+            mood.update(_combined_question_score(mood, mood["question_highlights"]))
+            print(f"CROWD_MOOD_COMBINED_SCORE ok={mood.get('combined_ok')} bull={mood.get('combined_bullish_pct')} bear={mood.get('combined_bearish_pct')}")
         except Exception as question_exc:
             mood["question_highlights"] = {"ok": False, "items": []}
+            mood.update(_combined_question_score(mood, mood["question_highlights"]))
             print(
                 "CROWD_MOOD_QUESTION_HIGHLIGHTS_FAILED "
                 f"reason={type(question_exc).__name__}: {str(question_exc)[:240]}"
