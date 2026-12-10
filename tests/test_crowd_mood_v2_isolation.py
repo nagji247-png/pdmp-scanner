@@ -226,7 +226,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("t.combined_bearish_pct", trap_render)
         self.assertIn("t.combined_neutral_pct", trap_render)
         trends_start = source.index("function renderTrends(t, combinedMood) {")
-        trends_end = source.index("\\nfunction ", trends_start)
+        trends_end = source.index("function renderContrarian(", trends_start)
         trends_render = source[trends_start:trends_end]
         self.assertIn("displayNeutralScore", trends_render)
         self.assertIn("displayBullScore", trends_render)
