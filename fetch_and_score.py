@@ -6105,6 +6105,7 @@ def fetch_trends():
                     "ok": False, "stale": False,
                     "error": f"Google Trends rate limit (429/blocked): {message}",
                     "failed_route": route_name,
+                    "fallback_used": False,
                     "fallback_attempts_failed": failures,
                     "request_policy": "stop immediately on 429/CAPTCHA/blocked; no same-run retry",
                 }
