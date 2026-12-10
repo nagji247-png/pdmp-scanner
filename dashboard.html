@@ -2202,17 +2202,46 @@ function renderCrowd(data) {
 
   let moodHtml;
   const hasFreshOneDayMood = t.ok === true && !t.stale
-    && t.source_timeframe === "now 1-d"
-    && t.today_basis === "now_1d_anchor_relative_35_phrase_crowd_only"
-    && t.phrase_count === 35
+    && t.source_timeframe === "now 7-d"
+    && t.today_basis === "now_7d_related_queries"
     && typeof t.valid_until_utc === "string"
     && Number.isFinite(Date.parse(t.valid_until_utc))
     && Date.parse(t.valid_until_utc) > Date.now();
   if (hasFreshOneDayMood) {
+    const qh = t.question_highlights || {};
+    const qStamp = Date.parse(qh.source_data_time || "");
+    const qFresh = qh.ok === true && qh.source_timeframe === "now 1-d"
+      && qh.anchor === "nifty" && Number.isFinite(qStamp)
+      && Date.now() - qStamp <= 45 * 60 * 1000 && qStamp - Date.now() <= 10 * 60 * 1000
+      && Array.isArray(qh.items) && qh.items.length === 2;
+    const qItems = qFresh ? qh.items : [];
+    const qBear = qItems.find(item => item.term === "kya share market girega" && item.direction === "bearish");
+    const qBull = qItems.find(item => item.term === "kya share market upar jayega" && item.direction === "bullish");
+    const qBearValue = Number(qBear && qBear.interest);
+    const qBullValue = Number(qBull && qBull.interest);
+    const qMax = Math.max(qBearValue, qBullValue);
+    const qBearWidth = qMax > 0 ? qBearValue / qMax * 100 : 0;
+    const qBullWidth = qMax > 0 ? qBullValue / qMax * 100 : 0;
+    const questionHtml = qBear && qBull && [qBearValue, qBullValue].every(value => Number.isFinite(value) && value >= 0)
+      ? `<div style="margin-top:12px" class="sub">🔎 भीड़ के सवाल · Google Trends रुचि सूचकांक</div>
+        <div style="margin-top:9px">
+          <div style="margin-bottom:3px;font-weight:800" class="neg">🔴 बाजार गिरने का डर</div>
+          <div class="mood-split" style="justify-content:space-between;gap:6px;align-items:center">
+            <div style="min-width:0"><div class="neg" style="font-size:12px">Bearish सवाल</div><div style="font-size:12px">“kya share market girega”</div></div>
+            <div style="text-align:right"><div class="neg" style="font-size:21px;font-weight:900;font-variant-numeric:tabular-nums">${Number.isInteger(qBearValue) ? String(qBearValue) : qBearValue.toFixed(1)}</div><div class="sub" style="font-size:10px">Google Trends रुचि · Relative Index</div></div>
+          </div>
+          <div style="height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:5px 0 12px"><div style="height:100%;width:${qBearWidth}%;background:#ff5d68;border-radius:99px"></div></div>
+          <div style="margin-bottom:3px;font-weight:800" class="pos">🟢 बाजार ऊपर जाने की उम्मीद</div>
+          <div class="mood-split" style="justify-content:space-between;gap:6px;align-items:center">
+            <div style="min-width:0"><div class="pos" style="font-size:12px">Bullish सवाल</div><div style="font-size:12px">“kya share market upar jayega”</div></div>
+            <div style="text-align:right"><div class="pos" style="font-size:21px;font-weight:900;font-variant-numeric:tabular-nums">${Number.isInteger(qBullValue) ? String(qBullValue) : qBullValue.toFixed(1)}</div><div class="sub" style="font-size:10px">Google Trends रुचि · Relative Index</div></div>
+          </div>
+          <div style="height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:5px 0 0"><div style="height:100%;width:${qBullWidth}%;background:#35d07f;border-radius:99px"></div></div>
+        </div>`
+      : "";
     const bull = Number(t.bullish_pct);
     const bear = Number(t.bearish_pct);
-    const neutralShare = Number(t.neutral_search_share_pct);
-    const values = [bull, bear, neutralShare];
+    const values = [bull, bear];
     const valid = values.every(value => Number.isFinite(value) && value >= 0 && value <= 100)
       && Math.abs(bull + bear - 100) <= 0.2;
     if (valid) {
@@ -2223,13 +2252,14 @@ function renderCrowd(data) {
         ${t.source_data_time ? `<div class="sub">स्रोत: Google Trends · समय: ${esc(istTime(t.source_data_time))}</div>` : ""}
         <div style="margin:12px 0 8px;font-size:25px;font-weight:900;letter-spacing:.2px;color:${color}">${esc(state)}</div>
         <div class="mood-bar"><div class="mood-bull" style="width:${bull}%"></div><div class="mood-bear" style="width:${bear}%"></div></div>
-        <div class="mood-split" style="flex-wrap:wrap;gap:6px"><span class="pos">बुलिश ${bull.toFixed(1)}%</span><span class="neg">बियरिश ${bear.toFixed(1)}%</span><span style="color:#aab4c4">NEUTRAL खोज हिस्सा ${neutralShare.toFixed(1)}%</span></div>
+        <div class="mood-split" style="flex-wrap:wrap;gap:6px"><span class="pos">बुलिश ${bull.toFixed(1)}%</span><span class="neg">बियरिश ${bear.toFixed(1)}%</span></div>
+        ${questionHtml}
       `;
     } else {
       moodHtml = '<div class="warn" style="font-size:20px;font-weight:900">NO TRADE — DATA UNAVAILABLE</div><div class="sub">Crowd Mood प्रतिशत सत्यापन में असफल।</div>';
     }
   } else {
-    const why = "नई 35-वाक्यांश रीडिंग सत्यापन में सफल नहीं हुई; अगली निर्धारित Google Trends जाँच तक मूड नहीं दिखाया जाएगा।";
+    const why = "नई Related Queries रीडिंग सत्यापन में सफल नहीं हुई; अगली निर्धारित Google Trends जाँच तक मूड नहीं दिखाया जाएगा।";
     moodHtml = `<div class="warn" style="font-size:20px;font-weight:900">NO TRADE — DATA UNAVAILABLE</div><div class="sub">${esc(why)}</div>`;
   }
 
@@ -2246,35 +2276,54 @@ function renderCrowd(data) {
 
 function renderTrapDetector(data) {
   const box = document.getElementById("trap-detector");
-  const t = data.trends || {};
+  const t = data.crowd_mood || {};
+  const legacy = data.trends || {};
+  const qh = t.question_highlights || {};
+  const qStamp = Date.parse(qh.source_data_time || "");
+  const qFresh = qh.ok === true && qh.source_timeframe === "now 1-d"
+    && qh.anchor === "nifty" && Number.isFinite(qStamp)
+    && Date.now() - qStamp <= 45 * 60 * 1000 && qStamp - Date.now() <= 10 * 60 * 1000
+    && Array.isArray(qh.items) && qh.items.length === 2;
+  const mainValues = [legacy.bull_score_pct, legacy.bear_score_pct, legacy.neutral_score_pct].map(Number);
+  const mainFresh = legacy.ok === true && !legacy.stale && legacy.today_bull_pct != null
+    && legacy.today_basis !== "related_queries_7d"
+    && mainValues.every(value => Number.isFinite(value) && value >= 0 && value <= 100)
+    && Math.abs(mainValues.reduce((sum, value) => sum + value, 0) - 100) <= 0.2;
+  const bull = Number(t.trap_combined_bullish_pct);
+  const bear = Number(t.trap_combined_bearish_pct);
+  const valid = t.ok === true && !t.stale && qFresh && mainFresh
+    && t.combined_ok === true
+    && t.trap_basis === "equal_weight_main_directional_split_and_question_pair_directional_split"
+    && [bull, bear].every(value => Number.isFinite(value) && value >= 0 && value <= 100)
+    && Math.abs(bull + bear - 100) <= 0.2;
+  if (!valid) {
+    box.innerHTML = '<div class="warn">तीनों खोज-हिस्सों और दोनों सवालों का ताज़ा डेटा उपलब्ध नहीं है।</div>';
+    return;
+  }
+  const direction = bull > bear ? "BULLISH" : bear > bull ? "BEARISH" : "NEUTRAL";
+  const extreme = bull >= 70 || bear >= 70;
   const n = (((data.signals || {}).state || {}).NIFTY) || {};
   const dir = Number(n.price_dir);
-  const freshMood = t.ok && !t.stale && t.today_bull_pct != null &&
-    ["now_1d_anchor_relative", "now_1d_related_queries"].includes(t.today_basis);
-  const mood = freshMood ? classifyThreeWayCrowdMood(t) : null;
-  if (!mood) {
-    box.innerHTML = '<div class="warn">भीड़ का ताज़ा रुझान उपलब्ध नहीं</div>';
-    return;
-  }
-  if (!mood.extreme) {
-    const biasText = mood.direction === "BULLISH" ? "बुलिश झुकाव है, लेकिन अभी बेहद एकतरफ़ा नहीं" :
-      mood.direction === "BEARISH" ? "बियरिश झुकाव है, लेकिन अभी बेहद एकतरफ़ा नहीं" : "बुलिश और बियरिश खोजें बराबर हैं";
-    box.innerHTML = '<div style="font-size:19px;font-weight:900;color:' + (mood.direction === "BULLISH" ? "#00C78A" : mood.direction === "BEARISH" ? "#FF525F" : "#FFB000") + '" >' + biasText +
-      '</div><div class="sub">कुल खोज-वज़न: BULLISH ' + mood.bull.toFixed(1) + '% · BEARISH ' +
-      mood.bear.toFixed(1) + '% · NEUTRAL ' + mood.neutral.toFixed(1) + '%.</div><div class="sub">70% extreme सीमा अभी पार नहीं हुई।</div>';
-    return;
-  }
-  const crowdBull = mood.direction === "BULLISH";
   const has30m = dir === 1 || dir === -1 || dir === 0;
-  const opposite = has30m && (crowdBull !== (dir === 1));
-  const title = !has30m ? "30-मिनट OHLC डेटा स्रोत से अभी नहीं आया" :
-    opposite ? (crowdBull ? "BULL TRAP RISK — भीड़ तेजी में, 30-मिनट कीमत नीचे" :
-      "BEAR TRAP RISK — भीड़ मंदी में, 30-मिनट कीमत ऊपर") : "30-मिनट चाल में भीड़ के विरुद्ध पुष्टि नहीं";
-  box.innerHTML = '<div style="font-size:18px;font-weight:900;color:' +
-    (opposite ? "#ffb84d" : "#aab4c4") + '">' + title + '</div>' +
-    '<div class="mood-split" style="flex-wrap:wrap;gap:6px;margin-top:7px"><span class="pos">बुलिश ' +
-    mood.bull.toFixed(1) + '%</span><span class="neg">बियरिश ' + mood.bear.toFixed(1) +
-    '%</span><span style="color:#aab4c4">NEUTRAL ' + mood.neutral.toFixed(1) + '%</span></div>';
+  const opposite = has30m && direction !== "NEUTRAL" && (direction === "BULLISH") !== (dir === 1);
+  let title;
+  if (!extreme) {
+    title = direction === "BEARISH" ? "बियरिश झुकाव है, लेकिन अभी बेहद एकतरफ़ा नहीं" :
+      direction === "BULLISH" ? "बुलिश झुकाव है, लेकिन अभी बेहद एकतरफ़ा नहीं" :
+      "बुलिश और बियरिश खोजें बराबर हैं";
+  } else {
+    title = !has30m ? "30-मिनट OHLC डेटा स्रोत से अभी नहीं आया" :
+      opposite ? (direction === "BULLISH" ? "BULL TRAP RISK — भीड़ तेजी में, 30-मिनट कीमत नीचे" :
+        "BEAR TRAP RISK — भीड़ मंदी में, 30-मिनट कीमत ऊपर") :
+        "30-मिनट चाल में भीड़ के विरुद्ध पुष्टि नहीं";
+  }
+  box.innerHTML = '<div style="font-size:19px;font-weight:900;color:' +
+    (direction === "BULLISH" ? "#00C78A" : direction === "BEARISH" ? "#FF525F" : "#FFB000") +
+    '">' + title + '</div>' +
+    '<div class="mood-split" style="flex-wrap:wrap;gap:6px;margin-top:7px">' +
+    '<span class="pos">संयुक्त BULLISH ' + bull.toFixed(1) + '%</span>' +
+    '<span class="neg">संयुक्त BEARISH ' + bear.toFixed(1) + '%</span>' +
+    '</div><div class="sub">गणना: मुख्य Crowd Mood का दिशात्मक अनुपात 50% + दोनों सवालों का अनुपात 50%। 70% सीमा इसी संयुक्त दिशात्मक अनुपात पर लागू है।</div>';
 }
 
 function renderFlow(f) {
@@ -2620,7 +2669,7 @@ function renderInstruments(instruments, participantOI, observedAt) {
     });
   }
 }
-function renderTrends(t) {
+function renderTrends(t, combinedMood) {
   const box = document.getElementById("trends");
   if (!t) t = { ok: false, error: "अभी कोई Trends डेटा नहीं" };
   const failed = !t.ok || !!t.stale;
@@ -2633,16 +2682,35 @@ function renderTrends(t) {
   const bullScore = Number(t.bull_score_pct);
   const bearScore = Number(t.bear_score_pct);
   const neutralScore = Number(t.neutral_score_pct);
-  const dominantTrend = [
-    { label: "BULLISH", value: bullScore, className: "pos" },
-    { label: "BEARISH", value: bearScore, className: "neg" },
-    { label: "NEUTRAL", value: neutralScore, className: "neutral-score" }
-  ].reduce((best, item) => item.value > best.value ? item : best,
-    { label: "NEUTRAL", value: neutralScore, className: "neutral-score" });
   // 7-दिन related-query sample को आज का live crowd mood न दिखाएँ।
   const hasCurrentMood = !failed && t.today_bull_pct != null
     && t.today_basis !== "related_queries_7d"
     && Number.isFinite(Number(t.today_bull_pct));
+  const questionData = combinedMood && combinedMood.question_highlights || {};
+  const questionStamp = Date.parse(questionData.source_data_time || "");
+  const questionFresh = questionData.ok === true && questionData.source_timeframe === "now 1-d"
+    && questionData.anchor === "nifty" && Number.isFinite(questionStamp)
+    && Date.now() - questionStamp <= 45 * 60 * 1000 && questionStamp - Date.now() <= 10 * 60 * 1000
+    && Array.isArray(questionData.items) && questionData.items.length === 2;
+  const combinedValues = combinedMood ? [
+    Number(combinedMood.combined_bullish_pct),
+    Number(combinedMood.combined_bearish_pct),
+    Number(combinedMood.combined_neutral_pct)
+  ] : [];
+  const hasCombinedThreeWay = !failed && hasCurrentMood && questionFresh
+    && combinedMood.ok === true && combinedMood.combined_ok === true
+    && combinedMood.combined_basis === "equal_weight_three_way_search_mix_and_question_interest"
+    && combinedValues.every(value => Number.isFinite(value) && value >= 0 && value <= 100)
+    && Math.abs(combinedValues.reduce((sum, value) => sum + value, 0) - 100) <= 0.2;
+  const displayBullScore = hasCombinedThreeWay ? combinedValues[0] : bullScore;
+  const displayBearScore = hasCombinedThreeWay ? combinedValues[1] : bearScore;
+  const displayNeutralScore = hasCombinedThreeWay ? combinedValues[2] : neutralScore;
+  const dominantTrend = [
+    { label: "BULLISH", value: displayBullScore, className: "pos" },
+    { label: "BEARISH", value: displayBearScore, className: "neg" },
+    { label: "NEUTRAL", value: displayNeutralScore, className: "neutral-score" }
+  ].reduce((best, item) => item.value > best.value ? item : best,
+    { label: "NEUTRAL", value: displayNeutralScore, className: "neutral-score" });
   const hasScores = hasCurrentMood && [t.bull_score_pct, t.bear_score_pct, t.neutral_score_pct]
     .every(value => value != null && Number.isFinite(Number(value)));
   const fearValue = Number(t.bear_sum_pct);
@@ -2664,13 +2732,13 @@ function renderTrends(t) {
     </div>` : "";
   const scoreBlock = hasScores ? `
     <div class="trends-score-layout">
-      <div class="trends-donut" style="--bull:${bullScore}%;--bear:${bearScore}%;--neutral:${neutralScore}%" role="img" aria-label="Bullish ${pctText(bullScore)}, Bearish ${pctText(bearScore)}, Neutral ${pctText(neutralScore)}">
+      <div class="trends-donut" style="--bull:${displayBullScore}%;--bear:${displayBearScore}%;--neutral:${displayNeutralScore}%" role="img" aria-label="Bullish ${pctText(displayBullScore)}, Bearish ${pctText(displayBearScore)}, Neutral ${pctText(displayNeutralScore)}">
         <div class="trends-donut-hole"><strong class="${dominantTrend.className}">${dominantTrend.label}</strong><b>${pctText(dominantTrend.value)}</b></div>
       </div>
       <div class="trends-score-legend">
-        <div><span class="legend-dot bullish-dot"></span><small>BULLISH</small><strong class="pos">${pctText(bullScore)}</strong></div>
-        <div><span class="legend-dot bearish-dot"></span><small>BEARISH</small><strong class="neg">${pctText(bearScore)}</strong></div>
-        <div><span class="legend-dot neutral-dot"></span><small>NEUTRAL</small><strong class="neutral-score">${pctText(neutralScore)}</strong></div>
+        <div><span class="legend-dot bullish-dot"></span><small>BULLISH</small><strong class="pos">${pctText(displayBullScore)}</strong></div>
+        <div><span class="legend-dot bearish-dot"></span><small>BEARISH</small><strong class="neg">${pctText(displayBearScore)}</strong></div>
+        <div><span class="legend-dot neutral-dot"></span><small>NEUTRAL</small><strong class="neutral-score">${pctText(displayNeutralScore)}</strong></div>
       </div>
     </div>
 ` :
@@ -2682,7 +2750,7 @@ function renderTrends(t) {
   const scoreDetails = `
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
-      <div class="sub" style="margin-top:8px">तीन-भाग प्रतिशत का आधार: BULLISH + BEARISH + NEUTRAL सभी वर्गीकृत खोज-रुचियों का कुल भार।</div>
+      <div class="sub" style="margin-top:8px">यहाँ दिखे तीन-भाग प्रतिशत: पुराना तीन-भाग Trends mix 50% + दोनों सवालों की रुचि 50%। CROWD TRAP DETECTOR में अलग दिशात्मक 50/50 गणना है।</div>
       <div class="sub" style="margin-top:5px">Crowd Bull % का आधार अलग है: केवल BULLISH + BEARISH। इसलिए Crowd Bull % और इस तीन-भाग विभाजन की सीधे तुलना न करें।</div>
       <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${t.as_of ? "स्रोत समय: "+esc(istTime(t.as_of))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
     </details>`;
@@ -4038,7 +4106,7 @@ async function load() {
     renderTrapDetector(crowdRenderData);
     renderFlow(data.fii_dii);
     renderInstruments(data.instruments, data.participant_oi, data.updated);
-    renderTrends(crowdRenderData.trends);
+    renderTrends(crowdRenderData.trends, crowdRenderData.crowd_mood);
     renderContrarian(data.contrarian);
     renderVerifiedAccuracy(data.verified_prediction_accuracy);
     renderDivergence(data.divergence, data.instruments);
