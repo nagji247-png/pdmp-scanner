@@ -42,15 +42,15 @@ class ProductionScoreOIGateTests(unittest.TestCase):
         self.assertEqual(bullish_score, (4.0, "news_crowd", {"news": 50.0, "crowd": 50.0}))
         self.assertEqual(bearish_score, bullish_score)
 
-    def test_production_news_component_does_not_double_scale_weighted_score(self):
-        # weighted_score() has already normalized headline sentiment to the -10..+10 scale.
-        self.assertEqual(production_news_component(2.3), 2.3)
-        self.assertEqual(production_news_component(-2.3), -2.3)
+    def test_production_news_component_restores_historical_multiplier(self):
+        # Historical production News scoring multiplies weighted headline sentiment by 2.
+        self.assertEqual(production_news_component(2.3), 4.6)
+        self.assertEqual(production_news_component(-2.3), -4.6)
         self.assertEqual(production_news_component(12.0), 10.0)
         self.assertEqual(production_news_component(-12.0), -10.0)
         self.assertEqual(
             validated_news_crowd_score(production_news_component(2.3), None, False),
-            (2.3, "news_only", {"news": 100.0}),
+            (4.6, "news_only", {"news": 100.0}),
         )
 
     def test_missing_or_invalid_crowd_renormalizes_to_news_only(self):
