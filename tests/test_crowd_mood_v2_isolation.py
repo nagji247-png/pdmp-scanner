@@ -10,18 +10,12 @@ import pandas as pd
 import crowd_mood_v2 as crowd
 
 
-OLD_NEUTRAL = [
-    "nifty today", "sensex today", "share market", "option chain",
-    "निफ्टी आज", "सेंसेक्स आज", "शेयर बाजार", "शेयर बाजार आज",
-]
-
-
 class CrowdMoodV2IsolationTests(unittest.TestCase):
     def _seed_and_extras(self):
-        old_terms = crowd.BULL_TERMS[:16] + crowd.BEAR_TERMS[:16] + OLD_NEUTRAL
+        old_terms = crowd.fas.BULL_TERMS + crowd.fas.BEAR_TERMS + crowd.fas.NEUTRAL_TERMS
         seed_terms = []
         for term in old_terms:
-            level = 80 if term in crowd.BULL_TERMS else 40 if term in crowd.BEAR_TERMS else 20
+            level = 80 if term in crowd.fas.BULL_TERMS else 40 if term in crowd.fas.BEAR_TERMS else 20
             seed_terms.append({"term": term, "now": level})
         stamp = dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=1)
         seed = {
@@ -35,19 +29,19 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             term: 80 if term in crowd.BULL_TERMS else 40 if term in crowd.BEAR_TERMS else 20
             for term in missing
         }
-        return seed, extras, [stamp] * 5
+        return seed, extras, [stamp] * ((len(missing) + 3) // 4)
 
-    def test_50_phrase_formula_reuses_33_and_fetches_17(self):
+    def test_35_phrase_formula_reuses_24_and_fetches_11(self):
         seed, extras, stamps = self._seed_and_extras()
         result = crowd.build_crowd_mood_payload(seed, extras, stamps)
         self.assertTrue(result["ok"])
-        self.assertEqual(result["phrase_count"], 50)
-        self.assertEqual((result["bullish_phrase_count"], result["bearish_phrase_count"], result["neutral_phrase_count"]), (24, 23, 3))
-        self.assertEqual(result["legacy_phrases_reused"], 33)
-        self.assertEqual(result["additional_phrases_fetched"], 17)
-        self.assertAlmostEqual(result["bullish_pct"], 67.6, places=1)
-        self.assertAlmostEqual(result["bearish_pct"], 32.4, places=1)
-        self.assertAlmostEqual(result["neutral_search_share_pct"], 2.1, places=1)
+        self.assertEqual(result["phrase_count"], 35)
+        self.assertEqual((result["bullish_phrase_count"], result["bearish_phrase_count"], result["neutral_phrase_count"]), (16, 16, 3))
+        self.assertEqual(result["legacy_phrases_reused"], 24)
+        self.assertEqual(result["additional_phrases_fetched"], 11)
+        self.assertAlmostEqual(result["bullish_pct"], 66.7, places=1)
+        self.assertAlmostEqual(result["bearish_pct"], 33.3, places=1)
+        self.assertAlmostEqual(result["neutral_search_share_pct"], 3.0, places=1)
         self.assertGreater(dt.datetime.fromisoformat(result["valid_until_utc"]), dt.datetime.now(dt.timezone.utc))
 
     def test_crowd_mood_expires_at_next_scheduled_ist_slot(self):
@@ -86,7 +80,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertEqual(result["bearish_pct"], 0.0)
         self.assertEqual(result["state"], "EXTREMELY BULLISH")
 
-    def test_extra_terms_are_fetched_in_five_anchor_relative_groups(self):
+    def test_extra_terms_are_fetched_in_three_anchor_relative_groups(self):
         seed, extras, stamps = self._seed_and_extras()
         class FakeTrendReq:
             _trinetra_response_probe = {}
@@ -111,9 +105,9 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         with patch("fetch_and_score._trinetra_trendreq", return_value=FakeTrendReq()):
             with patch("fetch_and_score.time.sleep"):
                 weights, times = crowd.fetch_extra_phrase_weights(missing)
-        self.assertEqual(len(weights), 17)
-        self.assertEqual(len(times), 5)
-        self.assertEqual(len(FakeTrendReq.batches), 5)
+        self.assertEqual(len(weights), 11)
+        self.assertEqual(len(times), 3)
+        self.assertEqual(len(FakeTrendReq.batches), 3)
         self.assertTrue(all(len(batch) <= 5 and batch[0] == "nifty" for batch in FakeTrendReq.batches))
 
     def test_supplemental_failure_only_changes_crowd_mood_not_legacy_trends(self):
@@ -147,6 +141,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         trap_end = source.index("\nfunction renderFlow", trap_start)
         trap_render = source[trap_start:trap_end]
         self.assertIn("data.crowd_mood || {}", crowd_render)
+        self.assertIn('now_1d_anchor_relative_35_phrase_crowd_only', crowd_render)
+        self.assertIn("t.phrase_count === 35", crowd_render)
         self.assertNotIn("data.trends || {}", crowd_render)
         self.assertIn("data.trends || {}", trap_render)
 

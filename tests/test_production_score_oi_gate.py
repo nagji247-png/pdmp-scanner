@@ -43,7 +43,7 @@ class ProductionScoreOIGateTests(unittest.TestCase):
         self.assertEqual(bearish_score, bullish_score)
 
     def test_production_news_component_does_not_double_scale_weighted_score(self):
-        # weighted_score() has already normalized headline sentiment to the -10..+10 scale.
+        # weighted_score() already applies the historical weighted-average × 5 formula.
         self.assertEqual(production_news_component(2.3), 2.3)
         self.assertEqual(production_news_component(-2.3), -2.3)
         self.assertEqual(production_news_component(12.0), 10.0)
