@@ -11,15 +11,15 @@ def trends_slot_recovery_eligible(
     scheduled_ist: dt.datetime,
     record: dict | None,
     grace_minutes: int = 45,
-    retry_cooldown_minutes: int = 45,
+    retry_cooldown_minutes: int = 0,
     last_recovery_dispatch_ist: dt.datetime | None = None,
 ) -> bool:
-    """Allow a missing slot or a failed slot after cooldown; never repeat success.
+    """Allow a missing slot or a failed slot to retry promptly; never repeat success.
 
     A missed slot is terminal because it is normally written only after the
     grace window. Pending means the scheduled scan never completed the slot;
-    allow a bounded retry, with dispatch cooldown enforced from run history.
-    Active PDMP scans are checked separately by the workflow.
+    retry cancelled/failed dispatches on the next watchdog tick. Active PDMP
+    scans are checked separately by the workflow, preventing parallel scans.
     """
     if not slot_id or not isinstance(now_ist, dt.datetime) or not isinstance(scheduled_ist, dt.datetime):
         return False
@@ -32,8 +32,8 @@ def trends_slot_recovery_eligible(
     if delay < 0 or delay > grace_minutes:
         return False
 
-    # Apply the dispatch cooldown to every retryable state, including a
-    # missing slot whose ledger has not yet recorded "pending".
+    # Optional cooldown is retained for callers that explicitly request one.
+    # Production watchdog uses zero: active-run detection prevents duplicates.
     if last_recovery_dispatch_ist is not None:
         if not isinstance(last_recovery_dispatch_ist, dt.datetime):
             return False
