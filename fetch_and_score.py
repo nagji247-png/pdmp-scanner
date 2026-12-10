@@ -6296,9 +6296,9 @@ def retail_adjust(po):
 
 
 def production_news_component(headline_score_value):
-    """Use the already normalized weighted headline score without rescaling it."""
+    """Restore the historical production News multiplier (weighted headline score × 2)."""
     try:
-        news = float(headline_score_value)
+        news = float(headline_score_value) * 2.0
     except (TypeError, ValueError):
         raise ValueError("headline score must be a finite number")
     if not math.isfinite(news):
