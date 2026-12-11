@@ -6023,9 +6023,17 @@ def _termux_24h_google_trends():
             for term in terms:
                 if term not in df.columns: raise ValueError(f"{name}: keyword missing: {term}")
                 weight=max(0.0,float(df[term].iloc[:-1].mean())/av*100.0)
-                direction=classify(term)
-                if direction in sums: sums[direction]+=weight
-                items.append({"term":term,"dir":direction or "unclassified","now":round(weight,2),"avg":round(weight,2),"today_pct":None,"yesterday_pct":None})
+                # Direction is defined by the approved 16/16/3 phrase list.
+                # Do not reclassify mixed-language phrases by token heuristics:
+                # phrases such as "तेजी पर बिकवाली" belong to their approved
+                # bearish batch even though both directional words are present.
+                direction = (
+                    "bull" if name.startswith("bull_")
+                    else "bear" if name.startswith("bear_")
+                    else "neutral"
+                )
+                sums[direction] += weight
+                items.append({"term":term,"dir":direction,"now":round(weight,2),"avg":round(weight,2),"today_pct":None,"yesterday_pct":None})
     drift=(max(times)-min(times)).total_seconds()/60
     age=(dt.datetime.now(dt.timezone.utc)-max(times)).total_seconds()/60
     if drift>45 or age < -10 or age>45: raise ValueError(f"Google Trends observations stale/misaligned: age={age:.1f}m drift={drift:.1f}m")
@@ -7307,11 +7315,11 @@ def main():
         # The isolated shadow workflow is explicitly opt-in and separate from PDMP.
         _fresh_asset_search = fetch_asset_trends_shadow()
     else:
-        # One PDMP Trends pass only: the primary 11-group Crowd Mood scan.
+        # One PDMP Trends pass only: the primary 10-group / 35-keyword Google Trends scan.
         # Do not add asset related-query / phrase batches to the same run.
         print(
             "ASSET_TRENDS_REFRESH: secondary Google requests skipped; "
-            "PDMP run is limited to the primary 11-group Crowd Mood pass"
+            "PDMP run is limited to the primary 10-group / 35-keyword Trends pass"
         )
     attach_asset_search_snapshots(
         result["instruments"], _previous_asset_instruments, now_utc,
