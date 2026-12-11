@@ -6166,6 +6166,19 @@ def crowd_trends_within_freshness(data, now_utc=None):
             return False
     return True
 
+def hide_expired_crowd_mood(data, now_utc):
+    """Fail closed: remove a published Crowd Mood once its next-slot expiry passes."""
+    if not isinstance(data, dict) or data.get("ok") is not True:
+        return data if isinstance(data, dict) else {"ok": False, "stale": False}
+    valid_until = parse_utc_timestamp(data.get("valid_until_utc"))
+    if valid_until is None or now_utc >= valid_until:
+        return {
+            "ok": False,
+            "stale": False,
+            "error": "अगली निर्धारित Google Trends Scan का समय पार; पुरानी Reading छिपाई गई",
+        }
+    return data
+
 
 def normalize_external_crowd_mood(payload, now_utc=None):
     """Validate a separately published 24h Crowd Mood file for Main Score use."""
@@ -7322,20 +7335,10 @@ def main():
     result["crowd_mood_seed"] = isolated_crowd_mood_seed
     # A scheduled Trends attempt hides the prior Crowd Mood immediately; a separate
     # bounded workflow publishes the new 50-phrase result. Non-Trends scans retain it.
-    previous_crowd_mood = previous.get("crowd_mood", {"ok": False, "stale": False})
-    if (
-        isinstance(previous_crowd_mood, dict)
-        and previous_crowd_mood.get("ok") is True
-    ):
-        previous_valid_until = parse_utc_timestamp(
-            previous_crowd_mood.get("valid_until_utc")
-        )
-        if previous_valid_until is None or now_utc >= previous_valid_until:
-            previous_crowd_mood = {
-                "ok": False,
-                "stale": False,
-                "error": "अगली निर्धारित Google Trends Scan का समय पार; पुरानी Reading छिपाई गई",
-            }
+    previous_crowd_mood = hide_expired_crowd_mood(
+        previous.get("crowd_mood", {"ok": False, "stale": False}),
+        now_utc,
+    )
     result["crowd_mood"] = (
         {"ok": False, "stale": False, "error": "नई Crowd Mood reading तैयार हो रही है"}
         if trends_scan else previous_crowd_mood
