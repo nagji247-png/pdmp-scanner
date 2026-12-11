@@ -382,48 +382,148 @@ def _combined_question_score(mood: dict, highlights: dict, legacy_trends: dict) 
 
 
 
+def _validated_35_phrase_seed(seed: dict) -> dict:
+    """Build Crowd Mood only from the upstream-validated 10-group / 35-phrase scan."""
+    if not isinstance(seed, dict) or seed.get("requested") is not True or seed.get("ok") is not True:
+        raise ValueError("PDMP का नया validated 35-phrase seed उपलब्ध नहीं है")
+    terms = seed.get("terms")
+    if not isinstance(terms, list) or len(terms) != 35:
+        raise ValueError(f"35-phrase seed count mismatch: {len(terms) if isinstance(terms, list) else 'not-list'}")
+    expected = {"bull": 16, "bear": 16, "neutral": 3}
+    counts = {direction: 0 for direction in expected}
+    seen = set()
+    sums = {direction: 0.0 for direction in expected}
+    clean_terms = []
+    for item in terms:
+        if not isinstance(item, dict):
+            raise ValueError("35-phrase seed contains a malformed item")
+        term = str(item.get("term") or "").strip()
+        direction = item.get("dir")
+        if not term or term.casefold() in seen or direction not in expected:
+            raise ValueError("35-phrase seed contains a duplicate, empty, or invalid-direction phrase")
+        seen.add(term.casefold())
+        try:
+            weight = float(item.get("now"))
+        except (TypeError, ValueError):
+            raise ValueError(f"35-phrase seed has invalid search weight: {term}")
+        if not math.isfinite(weight) or weight < 0:
+            raise ValueError(f"35-phrase seed has invalid search weight: {term}")
+        counts[direction] += 1
+        sums[direction] += weight
+        clean_terms.append({
+            "term": term, "dir": direction, "now": round(weight, 2),
+            "avg": round(weight, 2), "today_pct": None, "yesterday_pct": None,
+        })
+    if counts != expected:
+        raise ValueError(f"35-phrase direction counts mismatch: {counts!r}")
+    total = sum(sums.values())
+    directional = sums["bull"] + sums["bear"]
+    if not math.isfinite(total) or total <= 0 or directional <= 0:
+        raise ValueError("35-phrase directional search weight is zero")
+    bull_pct = round(sums["bull"] / total * 100.0, 1)
+    bear_pct = round(sums["bear"] / total * 100.0, 1)
+    neutral_pct = round(sums["neutral"] / total * 100.0, 1)
+    directional_bull = round(sums["bull"] / directional * 100.0, 1)
+    directional_bear = round(100.0 - directional_bull, 1)
+    if abs(bull_pct + bear_pct + neutral_pct - 100.0) > 0.2:
+        raise ValueError("35-phrase three-way percentages do not total 100")
+    stamp_raw = seed.get("source_data_time")
+    try:
+        stamp = dt.datetime.fromisoformat(str(stamp_raw).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        raise ValueError("35-phrase seed source timestamp is missing or invalid")
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=dt.timezone.utc)
+    now = dt.datetime.now(dt.timezone.utc)
+    age_minutes = (now - stamp.astimezone(dt.timezone.utc)).total_seconds() / 60.0
+    if age_minutes < -10 or age_minutes > 45:
+        raise ValueError(f"35-phrase seed is outside the 45-minute freshness limit: age={age_minutes:.1f}m")
+    if directional_bull >= CROWD_EXTREME:
+        state = "EXTREMELY BULLISH"
+    elif directional_bear >= CROWD_EXTREME:
+        state = "EXTREMELY BEARISH"
+    elif directional_bull > 50:
+        state = "BULLISH"
+    elif directional_bear > 50:
+        state = "BEARISH"
+    else:
+        state = "NEUTRAL"
+    return {
+        "ok": True, "stale": False,
+        "source": "Google Trends · PDMP validated 35-phrase NIFTY scan",
+        "source_data_time": stamp.astimezone(dt.timezone.utc).isoformat(),
+        "valid_until_utc": next_crowd_mood_slot_utc(now).isoformat(),
+        "source_timeframe": "now 1-d",
+        "today_basis": "now_1d_35_phrase_scan",
+        "bullish_pct": directional_bull, "bearish_pct": directional_bear,
+        "bull_score_pct": bull_pct, "bear_score_pct": bear_pct,
+        "neutral_score_pct": neutral_pct, "state": state,
+        "crowd_bull_pct": directional_bull,
+        "crowd_label": state,
+        "bull_sum_pct": round(sums["bull"], 2),
+        "bear_sum_pct": round(sums["bear"], 2),
+        "neutral_sum_pct": round(sums["neutral"], 2),
+        "crowd_terms": sorted(clean_terms, key=lambda row: row["now"], reverse=True),
+        "queries_total": 35,
+        "source_scan": {
+            "phrase_count": 35, "bullish_phrase_count": 16,
+            "bearish_phrase_count": 16, "neutral_phrase_count": 3,
+            "request_groups_total": 10, "requests_completed": 10,
+            "route": "pdmp_validated_10_group_35_keyword_scan",
+        },
+        "formula": "each phrase contributes its NIFTY-anchor-relative 24h search weight to its approved bull/bear/neutral group; directional mood normalizes bull versus bear only",
+    }
+
+
 def refresh_data_file(path: Path = Path("data.json")) -> bool:
     data = json.loads(path.read_text(encoding="utf-8"))
     seed = data.get("crowd_mood_seed") or {}
     if seed.get("requested") is not True:
-        print("CROWD_MOOD_RELATED_QUERIES_SKIP: no new scheduled/manual Trends scan requested")
+        print("CROWD_MOOD_35_PHRASE_SKIP: no new scheduled/manual Trends scan requested")
         return False
 
-    # A failed scheduled run must not leave the previous Crowd Mood visible.
+    # A failed scheduled run must hide the previous Crowd Mood immediately.
     try:
-        mood = fetch_trends()
-        if mood.get("ok") is not True:
-            raise RuntimeError(mood.get("error") or "Related Queries scan failed")
-        try:
-            mood["question_highlights"] = fetch_question_highlights()
-            print("CROWD_MOOD_QUESTION_HIGHLIGHTS_COMPLETE items=2 separate_group=1")
-            mood.update(_combined_question_score(mood, mood["question_highlights"], data.get("trends") or {}))
-            print(f"CROWD_MOOD_COMBINED_SCORE ok={mood.get('combined_ok')} bull={mood.get('combined_bullish_pct')} bear={mood.get('combined_bearish_pct')}")
-        except Exception as question_exc:
-            mood["question_highlights"] = {"ok": False, "items": []}
-            mood.update(_combined_question_score(mood, mood["question_highlights"], data.get("trends") or {}))
-            print(
-                "CROWD_MOOD_QUESTION_HIGHLIGHTS_FAILED "
-                f"reason={type(question_exc).__name__}: {str(question_exc)[:240]}"
-            )
+        mood = _validated_35_phrase_seed(seed)
+        highlights = fetch_question_highlights()
+        if highlights.get("ok") is not True or len(highlights.get("items") or []) != 2:
+            raise ValueError("दोनों अलग Question Highlights का ताज़ा डेटा सत्यापित नहीं हुआ")
+        q_stamp = dt.datetime.fromisoformat(
+            str(highlights.get("source_data_time") or "").replace("Z", "+00:00")
+        )
+        if q_stamp.tzinfo is None:
+            q_stamp = q_stamp.replace(tzinfo=dt.timezone.utc)
+        q_age = (dt.datetime.now(dt.timezone.utc) - q_stamp.astimezone(dt.timezone.utc)).total_seconds() / 60.0
+        if q_age < -10 or q_age > 45:
+            raise ValueError(f"Question Highlights 45-minute freshness limit से बाहर हैं: age={q_age:.1f}m")
+        mood["question_highlights"] = highlights
+        seed_mix = {
+            "ok": True, "stale": False,
+            "today_bull_pct": mood["bullish_pct"],
+            "today_basis": "now_1d_anchor_relative",
+            "bull_score_pct": mood["bull_score_pct"],
+            "bear_score_pct": mood["bear_score_pct"],
+            "neutral_score_pct": mood["neutral_score_pct"],
+        }
+        mood.update(_combined_question_score(mood, highlights, seed_mix))
+        if mood.get("combined_ok") is not True:
+            raise ValueError("35-phrase scan और दोनों सवालों का संयुक्त score सत्यापित नहीं हुआ")
         data["crowd_mood"] = mood
         seed["requested"] = False
         seed["status"] = "complete"
         print(
-            "CROWD_MOOD_RELATED_QUERIES_COMPLETE "
-            f"queries={mood.get('queries_total', 0)} "
-            f"bull={mood.get('bull_sum_pct', 0)} bear={mood.get('bear_sum_pct', 0)}"
+            "CROWD_MOOD_35_PHRASE_COMPLETE phrases=35 bull=16 bear=16 neutral=3 "
+            f"groups=10 questions=2 combined={mood.get('combined_ok')}"
         )
     except Exception as exc:
         data["crowd_mood"] = {
-            "ok": False,
-            "stale": False,
-            "error": f"Google Trends Related Queries सत्यापन असफल: {type(exc).__name__}: {str(exc)[:220]}",
+            "ok": False, "stale": False,
+            "error": f"Crowd Mood 35-phrase validation failed: {type(exc).__name__}: {str(exc)[:220]}",
             "question_highlights": {"ok": False, "items": []},
         }
         seed["requested"] = False
-        seed["status"] = "failed_related_queries"
-        print(f"CROWD_MOOD_RELATED_QUERIES_FAILED reason={type(exc).__name__}: {str(exc)[:320]}")
+        seed["status"] = "failed_35_phrase_validation"
+        print(f"CROWD_MOOD_35_PHRASE_FAILED reason={type(exc).__name__}: {str(exc)[:320]}")
 
     data["crowd_mood_seed"] = seed
     path.write_text(
