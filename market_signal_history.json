@@ -263873,10 +263873,10 @@
     },
     {
       "date": "2026-12-11",
-      "captured_at_utc": "2026-12-11T18:21Z",
-      "captured_at_ist": "2026-12-11T23:52+05:30",
+      "captured_at_utc": "2026-12-11T18:24Z",
+      "captured_at_ist": "2026-12-11T23:55+05:30",
       "price_source_note": "Index close must be dated to this trading session",
-      "news_capture_time_utc": "2026-12-11T18:21Z",
+      "news_capture_time_utc": "2026-12-11T18:24Z",
       "trends": {
         "valid": true,
         "as_of": "2026-12-11T17:44:00+00:00",
@@ -263930,7 +263930,7 @@
       },
       "market_news_context": {
         "ok": true,
-        "as_of": "2026-12-11T18:21Z",
+        "as_of": "2026-12-11T18:24Z",
         "items": [
           {
             "topic": "कच्चा तेल",
@@ -263944,7 +263944,7 @@
             "title": "Current price of oil as of December 11, 2026",
             "source": "Fortune",
             "score": 0,
-            "age_hours": 5.1
+            "age_hours": 5.2
           },
           {
             "topic": "कच्चा तेल",
@@ -263958,21 +263958,21 @@
             "title": "Stock Market Today Highlights, December 11: Sensex up 765 pts, Nifty up 202 pts on easing oil",
             "source": "BusinessLine",
             "score": 0,
-            "age_hours": 6.6
+            "age_hours": 6.7
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Why Is the Stock Market Up Today? BSE Sensex Soars Over 700 Points; Nifty Over 25,900",
             "source": "Kotak Neo",
             "score": 0,
-            "age_hours": 6.6
+            "age_hours": 6.7
           },
           {
             "topic": "कच्चा तेल",
             "title": "Oil prices drop to lowest level since August amid hopes of de-escalation in Iran war",
             "source": "The Guardian",
             "score": -1,
-            "age_hours": 6.7
+            "age_hours": 6.8
           },
           {
             "topic": "भारतीय बाज़ार",
@@ -263993,14 +263993,14 @@
             "title": "Stock Market Today Live Updates: Sensex rises 765.42 points to settle at 84,605.19; Nifty above 25,920",
             "source": "The Times of India",
             "score": 1,
-            "age_hours": 7.6
+            "age_hours": 7.7
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Closing Bell: Nifty above 25,900, Sensex gains 766 pts led by auto, banking stocks; IT drags",
             "source": "Moneycontrol.com",
             "score": 0,
-            "age_hours": 7.6
+            "age_hours": 7.7
           },
           {
             "topic": "भारतीय बाज़ार",
@@ -264025,7 +264025,7 @@
           "close_valid": true,
           "day_change_pct": 0.79,
           "price_source": "NSE India allIndices API · पिछला बंद भाव",
-          "score_mode": "news_crowd",
+          "score_mode": "news_only",
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -264050,7 +264050,7 @@
                 "source_date": "2026-12-11",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-11T18:21Z",
+                "observed_at": "2026-12-11T18:24Z",
                 "newest_headline_published_at": "2026-12-11T10:34:08Z",
                 "oldest_headline_published_at": "2026-12-11T04:59:30Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -264062,7 +264062,7 @@
                   "NDTV Profit"
                 ],
                 "query": "\"Nifty 50\" OR \"Nifty 50 stocks\" OR \"Nifty index\" OR \"Nifty 50 companies\"",
-                "newest_headline_age_h": 7.8,
+                "newest_headline_age_h": 7.85,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -269350,7 +269350,7 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": 0.7,
+          "headline_score": 1.2,
           "experimental_news_score": 0.7,
           "experimental_score": -0.2,
           "experimental_score_mode": "shadow_news24h_dedup_crowd",
@@ -269369,7 +269369,7 @@
               "title": "Stock Market Today: Sensex Jumps 765 Points, Nifty Ends Above 25,900; Tata Motors PV, Axis Bank, IndiGo Lead Gains",
               "source": "NDTV Profit",
               "score": 2,
-              "age_hours": 7.9
+              "age_hours": 8.0
             },
             {
               "title": "Market Midday, 11 December 2026: Sensex and Nifty 50 Trade in Red; Broader Markets Also Under Pressure",
@@ -269393,24 +269393,24 @@
               "title": "Trading Plan: Can Nifty 50, Bank Nifty extend losses for another session?",
               "source": "Moneycontrol.com",
               "score": -1,
-              "age_hours": 15.7
+              "age_hours": 15.8
             },
             {
               "title": "Earnings growth, FII flows can see Nifty 50 hit 29,000 in 2027: Macquarie",
               "source": "Business Standard",
               "score": 0,
-              "age_hours": 34.2
+              "age_hours": 34.3
             },
             {
               "title": "Market Midday, 10 December 2026: Sensex and Nifty 50 Turn Red as Selling in IT Shares Drag Benchmarks Down",
               "source": "Kotak Neo",
               "score": -1,
-              "age_hours": 35.2
+              "age_hours": 35.3
             }
           ],
           "client_retail_adjustment": 0.16,
-          "published_score": -0.3,
-          "published_score_mode": "news_crowd"
+          "published_score": 1.2,
+          "published_score_mode": "news_only"
         },
         "SENSEX": {
           "close": 84605.19,
@@ -269418,7 +269418,7 @@
           "close_valid": true,
           "day_change_pct": 0.91,
           "price_source": "Google Finance direct SENSEX quote · पिछला बंद भाव",
-          "score_mode": "news_crowd",
+          "score_mode": "news_only",
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -269443,7 +269443,7 @@
                 "source_date": "2026-12-11",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-11T18:21Z",
+                "observed_at": "2026-12-11T18:24Z",
                 "newest_headline_published_at": "2026-12-11T11:44:51Z",
                 "oldest_headline_published_at": "2026-12-11T08:24:38Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -269453,7 +269453,7 @@
                   "Yahoo Finance UK"
                 ],
                 "query": "\"BSE Sensex\" OR \"Sensex index\" OR \"Sensex stocks\" OR \"BSE 30 companies\"",
-                "newest_headline_age_h": 6.62,
+                "newest_headline_age_h": 6.67,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -270454,7 +270454,7 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -0.9,
+          "headline_score": -0.4,
           "experimental_news_score": 0.0,
           "experimental_score": -0.6,
           "experimental_score_mode": "shadow_news24h_dedup_crowd",
@@ -270467,7 +270467,7 @@
               "title": "Why Is the Stock Market Up Today? BSE Sensex Soars Over 700 Points; Nifty Over 25,900",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 6.6
+              "age_hours": 6.7
             },
             {
               "title": "LIC MF BSE Sensex ETF (539487.BO) Seasonal returns chart",
@@ -270479,7 +270479,7 @@
               "title": "BSE SENSEX Falls 672.68 Points to 83,839.77 as Fed Hike Triggers IT and Reliance Selloff",
               "source": "BBN Times",
               "score": -3,
-              "age_hours": 26.2
+              "age_hours": 26.3
             },
             {
               "title": "Closing Bell, 9 December 2026: Markets Witness Choppy Session; BSE Sensex and Nifty 50 End in Green",
@@ -270503,18 +270503,18 @@
               "title": "BSE SENSEX Today: Sensex Jumps to 84,478.13 Amid US-Iran Negotiations and Russia-Ukraine Talks",
               "source": "BBN Times",
               "score": 1,
-              "age_hours": 88.5
+              "age_hours": 88.6
             },
             {
               "title": "BSE SENSEX Jumps to 83,938.28 as FMCG Rally and Rupee Strength Defy Asia’s AI Rout",
               "source": "BBN Times",
               "score": 3,
-              "age_hours": 195.5
+              "age_hours": 195.6
             }
           ],
           "client_retail_adjustment": 0.16,
-          "published_score": -1.0,
-          "published_score_mode": "news_crowd"
+          "published_score": -0.4,
+          "published_score_mode": "news_only"
         },
         "BANKNIFTY": {
           "close": 64552.9,
@@ -270522,7 +270522,7 @@
           "close_valid": true,
           "day_change_pct": 1.07,
           "price_source": "NSE India allIndices API · पिछला बंद भाव",
-          "score_mode": "news_crowd",
+          "score_mode": "news_only",
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -270547,7 +270547,7 @@
                 "source_date": "2026-12-11",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-11T18:21Z",
+                "observed_at": "2026-12-11T18:24Z",
                 "newest_headline_published_at": "2026-12-11T11:51:55Z",
                 "oldest_headline_published_at": "2026-12-11T03:26:23Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -270562,7 +270562,7 @@
                   "NiftyTrader"
                 ],
                 "query": "\"Bank Nifty\" OR \"Nifty Bank\" OR \"Bank Nifty stocks\" OR \"banking shares India\"",
-                "newest_headline_age_h": 6.5,
+                "newest_headline_age_h": 6.55,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -276406,7 +276406,7 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": 5.3,
+          "headline_score": 5.9,
           "experimental_news_score": 1.4,
           "experimental_score": 0.2,
           "experimental_score_mode": "shadow_news24h_dedup_crowd",
@@ -276419,7 +276419,7 @@
               "title": "Axis Bank Scales Record High: Is Bank Nifty Now Getting Ready for a Run to 66,200?",
               "source": "NiftyTrader",
               "score": 2,
-              "age_hours": 6.5
+              "age_hours": 6.6
             },
             {
               "title": "Bank Nifty Rises Over 1% Above 64,500 as Axis Bank, HDFC Bank and Kotak Mahindra Bank Lead Gains on 11 December",
@@ -276449,35 +276449,35 @@
               "title": "Volume Gainers Today, December 11, 2026 at 12:00 PM IST",
               "source": "HDFC Sky",
               "score": 1,
-              "age_hours": 11.5
+              "age_hours": 11.6
             },
             {
               "title": "Below the Quote on Pre-Market Commentary on Nifty & Bank Nifty for 11th December 2026 by Pabitro Mukherjee, Deputy Vice President-Research, Bajaj Broking",
               "source": "Investment Guru",
               "score": 0,
-              "age_hours": 14.9
+              "age_hours": 15.0
             },
             {
               "title": "Trading Plan: Can Nifty 50, Bank Nifty extend losses for another session?",
               "source": "Moneycontrol.com",
               "score": -1,
-              "age_hours": 15.7
+              "age_hours": 15.8
             }
           ],
           "client_retail_adjustment": 0.16,
-          "published_score": 1.6,
-          "published_score_mode": "news_crowd"
+          "published_score": 5.9,
+          "published_score_mode": "news_only"
         }
       },
       "other_assets": {
         "GOLD": {
-          "close": 131484.65,
+          "close": 131537.18,
           "close_as_of": "2026-12-11",
           "close_valid": true,
           "price_source": "MCX पिछला बंद भाव × 3% GST Estimate",
-          "day_change_pct": -0.55,
-          "headline_score": -1.3,
-          "published_score": -1.3,
+          "day_change_pct": -0.51,
+          "headline_score": -1.7,
+          "published_score": -1.7,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -276502,7 +276502,7 @@
                 "source_date": "2026-12-11",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-11T18:21Z",
+                "observed_at": "2026-12-11T18:24Z",
                 "newest_headline_published_at": "2026-12-11T13:59:00Z",
                 "oldest_headline_published_at": "2026-12-11T04:38:45Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -276518,7 +276518,7 @@
                   "Upstox"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 4.38,
+                "newest_headline_age_h": 4.43,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -276776,7 +276776,7 @@
               "title": "Gold Rate Today in India, 11 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 7.3
+              "age_hours": 7.4
             },
             {
               "title": "Gold Price Forecast: XAU/USD finds support at $3,635 area to return above $3,700",
@@ -276788,28 +276788,28 @@
               "title": "Gold Rate Today December 11: Check latest Gold prices in Coimbatore, Nagpur, Visakhapatnam, Surat, Jaipur, Lucknow, Chandigarh & Other Cities",
               "source": "BusinessLine",
               "score": 0,
-              "age_hours": 10.3
+              "age_hours": 10.4
             },
             {
               "title": "Gold (XAU/USD) Price Forecast: Critical Support Holds as Recovery Faces Test",
               "source": "FXEmpire",
               "score": 0,
-              "age_hours": 12.1
+              "age_hours": 12.2
             },
             {
               "title": "Chennai gold price fall by Rs 2,920 on December 11, 2026; check today's gold, silver rate",
               "source": "DT Next",
               "score": -1,
-              "age_hours": 13.7
+              "age_hours": 13.8
             }
           ]
         },
         "SILVER": {
-          "close": 158331.6,
+          "close": 158311.0,
           "close_as_of": "2026-12-11",
           "close_valid": true,
           "price_source": "MCX पिछला बंद भाव + 3% GST Estimate",
-          "day_change_pct": -1.58,
+          "day_change_pct": -1.59,
           "headline_score": -1.8,
           "published_score": -1.8,
           "component_breakdown": {
@@ -276836,7 +276836,7 @@
                 "source_date": "2026-12-11",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-11T18:21Z",
+                "observed_at": "2026-12-11T18:24Z",
                 "newest_headline_published_at": "2026-12-11T15:37:18Z",
                 "oldest_headline_published_at": "2026-12-11T11:12:52Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -276846,7 +276846,7 @@
                   "Kotak Neo"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 2.74,
+                "newest_headline_age_h": 2.79,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -277086,13 +277086,13 @@
               "title": "Silver Rate Today in Patiala, 11 Dec 2026 - Live Silver Prices Per 10gm & kg",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 2.7
+              "age_hours": 2.8
             },
             {
               "title": "Silver Price Forecast: Strong Dollar and High Real Yields Weigh on Prices",
               "source": "FXEmpire",
               "score": -1,
-              "age_hours": 4.4
+              "age_hours": 4.5
             },
             {
               "title": "Silver Rate Today in Ranchi (11 Dec 2026)",
@@ -277233,16 +277233,16 @@
         }
       },
       "score_method": {
-        "mode": "news_crowd",
+        "mode": "news_only",
         "weights": {
-          "news": 42.86,
-          "crowd": 57.14
+          "news": 100.0,
+          "crowd": 0.0
         },
         "normalized_weights_pct": {
-          "news": 42.86,
-          "crowd": 57.14
+          "news": 100.0,
+          "crowd": 0.0
         },
-        "crowd_included": true,
+        "crowd_included": false,
         "crowd_source_valid": true,
         "crowd_basis": "directional_bull_bear_ratio; (BULLISH%-BEARISH%)/(BULLISH%+BEARISH%) maps to -10..+10; NEUTRAL information interest is displayed separately",
         "crowd_bull_pct": 44.5,
@@ -277255,5 +277255,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-11T18:21Z"
+  "updated_at": "2026-12-11T18:24Z"
 }
