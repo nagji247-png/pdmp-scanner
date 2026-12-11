@@ -208,8 +208,25 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertTrue(all(terms[0] == "nifty" for terms, _, _ in calls[1:]))
         self.assertEqual(result["search_groups"]["keywords"], 35)
         self.assertEqual(result["search_groups"]["requests_completed"], 10)
+        self.assertEqual(len(result["crowd_terms"]), 35)
+        self.assertEqual(sum(item["dir"] == "bull" for item in result["crowd_terms"]), 16)
+        self.assertEqual(sum(item["dir"] == "bear" for item in result["crowd_terms"]), 16)
+        self.assertEqual(sum(item["dir"] == "neutral" for item in result["crowd_terms"]), 3)
+        self.assertNotIn("unclassified", {item["dir"] for item in result["crowd_terms"]})
         self.assertEqual(result["today_basis"], "now_1d_anchor_relative")
         self.assertFalse(result["fallback_used"])
+
+    def test_fetch_trends_rejects_non_35_keyword_or_non_10_group_result(self):
+        bad = {
+            "ok": True,
+            "search_groups": {"groups": 11, "keywords": 40, "requests_completed": 11},
+            "crowd_terms": ([{"dir": "bull"}] * 16 + [{"dir": "bear"}] * 16 + [{"dir": "neutral"}] * 3),
+        }
+        with patch("fetch_and_score._termux_24h_google_trends", return_value=bad):
+            result = fetch_trends()
+        self.assertFalse(result["ok"])
+        self.assertFalse(result["fallback_used"])
+        self.assertIn("35 keywords, 10 groups", result["error"])
 
     def test_fetch_trends_stops_on_first_429_without_fallback(self):
         calls = []
