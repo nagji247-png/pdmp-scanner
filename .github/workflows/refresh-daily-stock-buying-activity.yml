@@ -12,6 +12,11 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+  pull_request:
+    paths:
+      - "daily_stock_buying_activity.py"
+      - "tests/test_daily_stock_buying_activity.py"
+      - ".github/workflows/refresh-daily-stock-buying-activity.yml"
   schedule:
     # Evening retries after the official NSE CM/OI EOD capture windows.
     # These are independent checks in case a workflow_run event is missed.
@@ -32,13 +37,11 @@ concurrency:
 
 jobs:
   refresh:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout latest main
+      - name: Checkout code for the triggering event
         uses: actions/checkout@v5
-        with:
-          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -94,20 +97,20 @@ jobs:
           PY
 
       - name: Validate Daily Stock Buying Activity code and tests
-        if: steps.freshness.outputs.refresh == 'true'
+        if: github.event_name == 'pull_request' || steps.freshness.outputs.refresh == 'true'
         run: |
           python -m py_compile daily_stock_buying_activity.py
           python -m unittest discover -s tests -p 'test_daily_stock_buying_activity.py' -v
 
       - name: Rebuild report using the newly archived Futures OI
-        if: steps.freshness.outputs.refresh == 'true'
+        if: github.event_name != 'pull_request' && steps.freshness.outputs.refresh == 'true'
         run: |
           python daily_stock_buying_activity.py \
             --delivery-archive nse_delivery_archive.json \
             --deals-archive nse_bulk_block_deals.json
 
       - name: Verify report cash and OI dates match the latest official archives
-        if: steps.freshness.outputs.refresh == 'true'
+        if: github.event_name != 'pull_request' && steps.freshness.outputs.refresh == 'true'
         run: |
           python - <<'PY'
           import json
@@ -126,7 +129,7 @@ jobs:
           PY
 
       - name: Commit refreshed diagnostic report
-        if: steps.freshness.outputs.refresh == 'true'
+        if: github.event_name != 'pull_request' && steps.freshness.outputs.refresh == 'true'
         shell: bash
         run: |
           set -euo pipefail
