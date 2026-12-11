@@ -48,20 +48,26 @@ jobs:
           from pathlib import Path
 
           oi_path = Path("nse_index_option_oi.json")
+          cm_path = Path("nse_cm_bhavcopy_archive.json")
           report_path = Path("daily_stock_buying_activity.json")
-          if not oi_path.is_file():
+          if not oi_path.is_file() or not cm_path.is_file():
               print("refresh=false")
-              print("reason=latest NSE option OI archive is missing; wait for the archive workflow")
+              print("reason=official NSE CM or option OI archive is missing; next scheduled retry will check again")
           else:
               oi = json.loads(oi_path.read_text(encoding="utf-8"))
+              cm = json.loads(cm_path.read_text(encoding="utf-8"))
               report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
-              dates = [
+              oi_dates = [
                   str(row.get("date"))
                   for row in oi.get("records", [])
                   if isinstance(row, dict) and row.get("date")
               ]
-              latest_oi_date = max(dates) if dates else None
-              cm_dates = [str(row.get("date")) for row in cm.get("records", []) if isinstance(row, dict) and row.get("date")]
+              cm_dates = [
+                  str(row.get("date"))
+                  for row in cm.get("records", [])
+                  if isinstance(row, dict) and row.get("date")
+              ]
+              latest_oi_date = max(oi_dates) if oi_dates else None
               latest_cm_date = max(cm_dates) if cm_dates else None
               diagnostics = report.get("strong_diagnostics") or {}
               report_oi_date = diagnostics.get("current_fo_record_date")
