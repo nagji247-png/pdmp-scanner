@@ -21104,6 +21104,929 @@
       "research_only": true,
       "note": "Diagnostic only; no production Final Score mutation.",
       "diagnostic_updated_at_utc": "2026-12-10T05:09:38Z"
+    },
+    {
+      "date": "2026-12-10",
+      "status": "complete_diagnostic",
+      "indices": {
+        "NIFTY": {
+          "index": "NIFTY",
+          "date": "2026-12-10",
+          "status": "complete_diagnostic",
+          "roster_as_of": "2026-12-03",
+          "expected": 50,
+          "matched": 50,
+          "coverage_pct": 100.0,
+          "missing_symbols": [],
+          "advances": 13,
+          "declines": 37,
+          "unchanged": 0,
+          "advance_pct": 26.0,
+          "decline_pct": 74.0,
+          "equal_weight_mean_change_pct": -0.7661,
+          "constituents": [
+            {
+              "symbol": "ADANIENT",
+              "instrument_id": "",
+              "isin": "INE423A01024",
+              "close": 2512.7,
+              "previous_close": 2514.0,
+              "change_pct": -0.0517,
+              "volume": 1430576
+            },
+            {
+              "symbol": "ADANIPORTS",
+              "instrument_id": "",
+              "isin": "INE742F01042",
+              "close": 1882.8,
+              "previous_close": 1909.0,
+              "change_pct": -1.3724,
+              "volume": 6955146
+            },
+            {
+              "symbol": "APOLLOHOSP",
+              "instrument_id": "",
+              "isin": "INE437A01024",
+              "close": 9275.0,
+              "previous_close": 9360.0,
+              "change_pct": -0.9081,
+              "volume": 197498
+            },
+            {
+              "symbol": "ASIANPAINT",
+              "instrument_id": "",
+              "isin": "INE021A01026",
+              "close": 2572.7,
+              "previous_close": 2575.8,
+              "change_pct": -0.1204,
+              "volume": 299941
+            },
+            {
+              "symbol": "AXISBANK",
+              "instrument_id": "",
+              "isin": "INE238A01034",
+              "close": 1424.0,
+              "previous_close": 1418.3,
+              "change_pct": 0.4019,
+              "volume": 3290755
+            },
+            {
+              "symbol": "BAJAJ-AUTO",
+              "instrument_id": "",
+              "isin": "INE917I01010",
+              "close": 10225.0,
+              "previous_close": 10304.0,
+              "change_pct": -0.7667,
+              "volume": 235341
+            },
+            {
+              "symbol": "BAJAJFINSV",
+              "instrument_id": "",
+              "isin": "INE918I01026",
+              "close": 1835.5,
+              "previous_close": 1831.0,
+              "change_pct": 0.2458,
+              "volume": 980295
+            },
+            {
+              "symbol": "BAJFINANCE",
+              "instrument_id": "",
+              "isin": "INE296A01032",
+              "close": 1073.4,
+              "previous_close": 1090.9,
+              "change_pct": -1.6042,
+              "volume": 3128687
+            },
+            {
+              "symbol": "BEL",
+              "instrument_id": "",
+              "isin": "INE263A01024",
+              "close": 419.3,
+              "previous_close": 411.7,
+              "change_pct": 1.846,
+              "volume": 17044936
+            },
+            {
+              "symbol": "BHARTIARTL",
+              "instrument_id": "",
+              "isin": "INE397D01024",
+              "close": 2000.0,
+              "previous_close": 2030.9,
+              "change_pct": -1.5215,
+              "volume": 8144854
+            },
+            {
+              "symbol": "BSE",
+              "instrument_id": "",
+              "isin": "INE118H01025",
+              "close": 4039.0,
+              "previous_close": 4114.5,
+              "change_pct": -1.835,
+              "volume": 3184682
+            },
+            {
+              "symbol": "CIPLA",
+              "instrument_id": "",
+              "isin": "INE059A01026",
+              "close": 1492.0,
+              "previous_close": 1487.0,
+              "change_pct": 0.3362,
+              "volume": 1604272
+            },
+            {
+              "symbol": "COALINDIA",
+              "instrument_id": "",
+              "isin": "INE522F01014",
+              "close": 385.9,
+              "previous_close": 389.2,
+              "change_pct": -0.8479,
+              "volume": 8501195
+            },
+            {
+              "symbol": "DRREDDY",
+              "instrument_id": "",
+              "isin": "INE089A01031",
+              "close": 1417.0,
+              "previous_close": 1444.0,
+              "change_pct": -1.8698,
+              "volume": 1617506
+            },
+            {
+              "symbol": "EICHERMOT",
+              "instrument_id": "",
+              "isin": "INE066A01021",
+              "close": 8252.0,
+              "previous_close": 8229.0,
+              "change_pct": 0.2795,
+              "volume": 226436
+            },
+            {
+              "symbol": "ETERNAL",
+              "instrument_id": "",
+              "isin": "INE758T01015",
+              "close": 406.65,
+              "previous_close": 402.35,
+              "change_pct": 1.0687,
+              "volume": 33642003
+            },
+            {
+              "symbol": "GRASIM",
+              "instrument_id": "",
+              "isin": "INE047A01021",
+              "close": 3171.1,
+              "previous_close": 3139.2,
+              "change_pct": 1.0162,
+              "volume": 904280
+            },
+            {
+              "symbol": "HCLTECH",
+              "instrument_id": "",
+              "isin": "INE860A01027",
+              "close": 1556.5,
+              "previous_close": 1604.6,
+              "change_pct": -2.9976,
+              "volume": 3702215
+            },
+            {
+              "symbol": "HDFCBANK",
+              "instrument_id": "",
+              "isin": "INE040A01034",
+              "close": 854.0,
+              "previous_close": 866.5,
+              "change_pct": -1.4426,
+              "volume": 23576197
+            },
+            {
+              "symbol": "HDFCLIFE",
+              "instrument_id": "",
+              "isin": "INE795G01014",
+              "close": 580.75,
+              "previous_close": 576.95,
+              "change_pct": 0.6586,
+              "volume": 2651264
+            },
+            {
+              "symbol": "HINDALCO",
+              "instrument_id": "",
+              "isin": "INE038A01020",
+              "close": 910.4,
+              "previous_close": 928.25,
+              "change_pct": -1.923,
+              "volume": 3581761
+            },
+            {
+              "symbol": "HINDUNILVR",
+              "instrument_id": "",
+              "isin": "INE030A01027",
+              "close": 2220.0,
+              "previous_close": 2233.6,
+              "change_pct": -0.6089,
+              "volume": 2783598
+            },
+            {
+              "symbol": "ICICIBANK",
+              "instrument_id": "",
+              "isin": "INE090A01021",
+              "close": 1660.0,
+              "previous_close": 1665.3,
+              "change_pct": -0.3183,
+              "volume": 11109659
+            },
+            {
+              "symbol": "INDIGO",
+              "instrument_id": "",
+              "isin": "INE646L01027",
+              "close": 5664.0,
+              "previous_close": 5655.0,
+              "change_pct": 0.1592,
+              "volume": 401985
+            },
+            {
+              "symbol": "INFY",
+              "instrument_id": "",
+              "isin": "INE009A01021",
+              "close": 1228.0,
+              "previous_close": 1252.8,
+              "change_pct": -1.9796,
+              "volume": 8234536
+            },
+            {
+              "symbol": "ITC",
+              "instrument_id": "",
+              "isin": "INE154A01025",
+              "close": 301.1,
+              "previous_close": 300.5,
+              "change_pct": 0.1997,
+              "volume": 7775233
+            },
+            {
+              "symbol": "JIOFIN",
+              "instrument_id": "",
+              "isin": "INE758E01017",
+              "close": 212.65,
+              "previous_close": 215.7,
+              "change_pct": -1.414,
+              "volume": 7152688
+            },
+            {
+              "symbol": "JSWSTEEL",
+              "instrument_id": "",
+              "isin": "INE019A01038",
+              "close": 1315.0,
+              "previous_close": 1358.6,
+              "change_pct": -3.2092,
+              "volume": 1238337
+            },
+            {
+              "symbol": "KOTAKBANK",
+              "instrument_id": "",
+              "isin": "INE237A01036",
+              "close": 510.0,
+              "previous_close": 518.7,
+              "change_pct": -1.6773,
+              "volume": 13546649
+            },
+            {
+              "symbol": "LT",
+              "instrument_id": "",
+              "isin": "INE018A01030",
+              "close": 4113.0,
+              "previous_close": 4137.5,
+              "change_pct": -0.5921,
+              "volume": 996413
+            },
+            {
+              "symbol": "M&M",
+              "instrument_id": "",
+              "isin": "INE101A01026",
+              "close": 3406.0,
+              "previous_close": 3366.0,
+              "change_pct": 1.1884,
+              "volume": 1254199
+            },
+            {
+              "symbol": "MARUTI",
+              "instrument_id": "",
+              "isin": "INE585B01010",
+              "close": 13659.0,
+              "previous_close": 13500.0,
+              "change_pct": 1.1778,
+              "volume": 383175
+            },
+            {
+              "symbol": "MAXHEALTH",
+              "instrument_id": "",
+              "isin": "INE027H01010",
+              "close": 1064.0,
+              "previous_close": 1079.5,
+              "change_pct": -1.4358,
+              "volume": 529965
+            },
+            {
+              "symbol": "NESTLEIND",
+              "instrument_id": "",
+              "isin": "INE239A01024",
+              "close": 1282.8,
+              "previous_close": 1297.0,
+              "change_pct": -1.0948,
+              "volume": 653279
+            },
+            {
+              "symbol": "NTPC",
+              "instrument_id": "",
+              "isin": "INE733E01010",
+              "close": 313.55,
+              "previous_close": 317.8,
+              "change_pct": -1.3373,
+              "volume": 7751712
+            },
+            {
+              "symbol": "ONGC",
+              "instrument_id": "",
+              "isin": "INE213A01029",
+              "close": 221.4,
+              "previous_close": 221.59,
+              "change_pct": -0.0857,
+              "volume": 11690760
+            },
+            {
+              "symbol": "POWERGRID",
+              "instrument_id": "",
+              "isin": "INE752E01010",
+              "close": 263.9,
+              "previous_close": 269.0,
+              "change_pct": -1.8959,
+              "volume": 19069975
+            },
+            {
+              "symbol": "RELIANCE",
+              "instrument_id": "",
+              "isin": "INE002A01018",
+              "close": 1278.8,
+              "previous_close": 1324.9,
+              "change_pct": -3.4795,
+              "volume": 20770090
+            },
+            {
+              "symbol": "SBILIFE",
+              "instrument_id": "",
+              "isin": "INE123W01016",
+              "close": 1789.5,
+              "previous_close": 1817.4,
+              "change_pct": -1.5352,
+              "volume": 656539
+            },
+            {
+              "symbol": "SBIN",
+              "instrument_id": "",
+              "isin": "INE062A01020",
+              "close": 1130.5,
+              "previous_close": 1132.5,
+              "change_pct": -0.1766,
+              "volume": 11879088
+            },
+            {
+              "symbol": "SHRIRAMFIN",
+              "instrument_id": "",
+              "isin": "INE721A01047",
+              "close": 900.0,
+              "previous_close": 914.5,
+              "change_pct": -1.5856,
+              "volume": 4237255
+            },
+            {
+              "symbol": "SUNPHARMA",
+              "instrument_id": "",
+              "isin": "INE044A01036",
+              "close": 1918.0,
+              "previous_close": 1937.1,
+              "change_pct": -0.986,
+              "volume": 1874928
+            },
+            {
+              "symbol": "TATACONSUM",
+              "instrument_id": "",
+              "isin": "INE192A01025",
+              "close": 1132.0,
+              "previous_close": 1145.5,
+              "change_pct": -1.1785,
+              "volume": 868457
+            },
+            {
+              "symbol": "TATASTEEL",
+              "instrument_id": "",
+              "isin": "INE081A01020",
+              "close": 162.16,
+              "previous_close": 163.75,
+              "change_pct": -0.971,
+              "volume": 22924564
+            },
+            {
+              "symbol": "TCS",
+              "instrument_id": "",
+              "isin": "INE467B01029",
+              "close": 2670.1,
+              "previous_close": 2693.0,
+              "change_pct": -0.8504,
+              "volume": 3140387
+            },
+            {
+              "symbol": "TECHM",
+              "instrument_id": "",
+              "isin": "INE669C01036",
+              "close": 947.8,
+              "previous_close": 962.25,
+              "change_pct": -1.5017,
+              "volume": 6124305
+            },
+            {
+              "symbol": "TITAN",
+              "instrument_id": "",
+              "isin": "INE280A01028",
+              "close": 4813.7,
+              "previous_close": 4765.8,
+              "change_pct": 1.0051,
+              "volume": 1042747
+            },
+            {
+              "symbol": "TMPV",
+              "instrument_id": "",
+              "isin": "INE155A01022",
+              "close": 258.0,
+              "previous_close": 260.75,
+              "change_pct": -1.0547,
+              "volume": 12402291
+            },
+            {
+              "symbol": "TRENT",
+              "instrument_id": "",
+              "isin": "INE849A01020",
+              "close": 3245.7,
+              "previous_close": 3295.0,
+              "change_pct": -1.4962,
+              "volume": 778980
+            },
+            {
+              "symbol": "ULTRACEMCO",
+              "instrument_id": "",
+              "isin": "INE481G01011",
+              "close": 12215.0,
+              "previous_close": 12235.0,
+              "change_pct": -0.1635,
+              "volume": 242634
+            }
+          ],
+          "score": -4.8,
+          "score_eligible": false,
+          "research_only": true,
+          "method": "10 * (advances - declines) / verified matched constituent count; equal member count"
+        },
+        "BANKNIFTY": {
+          "index": "BANKNIFTY",
+          "date": "2026-12-10",
+          "status": "complete_diagnostic",
+          "roster_as_of": "2026-12-03",
+          "expected": 14,
+          "matched": 14,
+          "coverage_pct": 100.0,
+          "missing_symbols": [],
+          "advances": 4,
+          "declines": 10,
+          "unchanged": 0,
+          "advance_pct": 28.57,
+          "decline_pct": 71.43,
+          "equal_weight_mean_change_pct": -0.5422,
+          "constituents": [
+            {
+              "symbol": "AUBANK",
+              "instrument_id": "",
+              "isin": "INE949L01017",
+              "close": 951.0,
+              "previous_close": 968.0,
+              "change_pct": -1.7562,
+              "volume": 919107
+            },
+            {
+              "symbol": "AXISBANK",
+              "instrument_id": "",
+              "isin": "INE238A01034",
+              "close": 1424.0,
+              "previous_close": 1418.3,
+              "change_pct": 0.4019,
+              "volume": 3290755
+            },
+            {
+              "symbol": "BANKBARODA",
+              "instrument_id": "",
+              "isin": "INE028A01039",
+              "close": 294.8,
+              "previous_close": 294.5,
+              "change_pct": 0.1019,
+              "volume": 12518389
+            },
+            {
+              "symbol": "CANBK",
+              "instrument_id": "",
+              "isin": "INE476A01022",
+              "close": 135.8,
+              "previous_close": 136.0,
+              "change_pct": -0.1471,
+              "volume": 29765756
+            },
+            {
+              "symbol": "FEDERALBNK",
+              "instrument_id": "",
+              "isin": "INE171A01029",
+              "close": 352.0,
+              "previous_close": 353.6,
+              "change_pct": -0.4525,
+              "volume": 5548477
+            },
+            {
+              "symbol": "HDFCBANK",
+              "instrument_id": "",
+              "isin": "INE040A01034",
+              "close": 854.0,
+              "previous_close": 866.5,
+              "change_pct": -1.4426,
+              "volume": 23576197
+            },
+            {
+              "symbol": "ICICIBANK",
+              "instrument_id": "",
+              "isin": "INE090A01021",
+              "close": 1660.0,
+              "previous_close": 1665.3,
+              "change_pct": -0.3183,
+              "volume": 11109659
+            },
+            {
+              "symbol": "IDFCFIRSTB",
+              "instrument_id": "",
+              "isin": "INE092T01019",
+              "close": 83.49,
+              "previous_close": 83.45,
+              "change_pct": 0.0479,
+              "volume": 11997196
+            },
+            {
+              "symbol": "INDUSINDBK",
+              "instrument_id": "",
+              "isin": "INE095A01012",
+              "close": 969.9,
+              "previous_close": 978.0,
+              "change_pct": -0.8282,
+              "volume": 2014207
+            },
+            {
+              "symbol": "KOTAKBANK",
+              "instrument_id": "",
+              "isin": "INE237A01036",
+              "close": 510.0,
+              "previous_close": 518.7,
+              "change_pct": -1.6773,
+              "volume": 13546649
+            },
+            {
+              "symbol": "PNB",
+              "instrument_id": "",
+              "isin": "INE160A01022",
+              "close": 151.18,
+              "previous_close": 153.52,
+              "change_pct": -1.5242,
+              "volume": 27408678
+            },
+            {
+              "symbol": "SBIN",
+              "instrument_id": "",
+              "isin": "INE062A01020",
+              "close": 1130.5,
+              "previous_close": 1132.5,
+              "change_pct": -0.1766,
+              "volume": 11879088
+            },
+            {
+              "symbol": "UNIONBANK",
+              "instrument_id": "",
+              "isin": "INE692A01016",
+              "close": 213.92,
+              "previous_close": 211.0,
+              "change_pct": 1.3839,
+              "volume": 13479967
+            },
+            {
+              "symbol": "YESBANK",
+              "instrument_id": "",
+              "isin": "INE528G01035",
+              "close": 18.07,
+              "previous_close": 18.29,
+              "change_pct": -1.2028,
+              "volume": 93122068
+            }
+          ],
+          "score": -4.29,
+          "score_eligible": false,
+          "research_only": true,
+          "method": "10 * (advances - declines) / verified matched constituent count; equal member count"
+        },
+        "SENSEX": {
+          "index": "SENSEX",
+          "date": "2026-12-10",
+          "status": "complete_diagnostic",
+          "roster_as_of": "2026-12-03",
+          "expected": 30,
+          "matched": 30,
+          "coverage_pct": 100.0,
+          "missing_symbols": [],
+          "advances": 9,
+          "declines": 20,
+          "unchanged": 1,
+          "advance_pct": 30.0,
+          "decline_pct": 66.67,
+          "equal_weight_mean_change_pct": -0.5631,
+          "constituents": [
+            {
+              "symbol": "ADANIPORTS",
+              "instrument_id": "532921",
+              "isin": "INE742F01042",
+              "close": 1885.0,
+              "previous_close": 1902.35,
+              "change_pct": -0.912,
+              "volume": 119231
+            },
+            {
+              "symbol": "ASIANPAINT",
+              "instrument_id": "500820",
+              "isin": "INE021A01026",
+              "close": 2564.3,
+              "previous_close": 2569.85,
+              "change_pct": -0.216,
+              "volume": 20158
+            },
+            {
+              "symbol": "AXISBANK",
+              "instrument_id": "532215",
+              "isin": "INE238A01034",
+              "close": 1423.0,
+              "previous_close": 1423.0,
+              "change_pct": 0.0,
+              "volume": 196773
+            },
+            {
+              "symbol": "BAJAJFINSV",
+              "instrument_id": "532978",
+              "isin": "INE918I01026",
+              "close": 1841.75,
+              "previous_close": 1838.45,
+              "change_pct": 0.1795,
+              "volume": 30432
+            },
+            {
+              "symbol": "BAJFINANCE",
+              "instrument_id": "500034",
+              "isin": "INE296A01032",
+              "close": 1076.0,
+              "previous_close": 1084.35,
+              "change_pct": -0.77,
+              "volume": 447601
+            },
+            {
+              "symbol": "BEL",
+              "instrument_id": "500049",
+              "isin": "INE263A01024",
+              "close": 419.0,
+              "previous_close": 412.0,
+              "change_pct": 1.699,
+              "volume": 825478
+            },
+            {
+              "symbol": "BHARTIARTL",
+              "instrument_id": "532454",
+              "isin": "INE397D01024",
+              "close": 1998.95,
+              "previous_close": 2016.0,
+              "change_pct": -0.8457,
+              "volume": 649377
+            },
+            {
+              "symbol": "ETERNAL",
+              "instrument_id": "543320",
+              "isin": "INE758T01015",
+              "close": 406.1,
+              "previous_close": 402.0,
+              "change_pct": 1.0199,
+              "volume": 1757190
+            },
+            {
+              "symbol": "HCLTECH",
+              "instrument_id": "532281",
+              "isin": "INE860A01027",
+              "close": 1559.45,
+              "previous_close": 1603.0,
+              "change_pct": -2.7168,
+              "volume": 125234
+            },
+            {
+              "symbol": "HDFCBANK",
+              "instrument_id": "500180",
+              "isin": "INE040A01034",
+              "close": 854.9,
+              "previous_close": 865.9,
+              "change_pct": -1.2704,
+              "volume": 1759022
+            },
+            {
+              "symbol": "HINDUNILVR",
+              "instrument_id": "500696",
+              "isin": "INE030A01027",
+              "close": 2212.85,
+              "previous_close": 2230.6,
+              "change_pct": -0.7958,
+              "volume": 164948
+            },
+            {
+              "symbol": "ICICIBANK",
+              "instrument_id": "532174",
+              "isin": "INE090A01021",
+              "close": 1658.3,
+              "previous_close": 1663.0,
+              "change_pct": -0.2826,
+              "volume": 1254405
+            },
+            {
+              "symbol": "INDIGO",
+              "instrument_id": "539448",
+              "isin": "INE646L01027",
+              "close": 5660.0,
+              "previous_close": 5640.15,
+              "change_pct": 0.3519,
+              "volume": 28515
+            },
+            {
+              "symbol": "INFY",
+              "instrument_id": "500209",
+              "isin": "INE009A01021",
+              "close": 1225.0,
+              "previous_close": 1251.3,
+              "change_pct": -2.1018,
+              "volume": 298044
+            },
+            {
+              "symbol": "ITC",
+              "instrument_id": "500875",
+              "isin": "INE154A01025",
+              "close": 300.9,
+              "previous_close": 301.0,
+              "change_pct": -0.0332,
+              "volume": 379513
+            },
+            {
+              "symbol": "KOTAKBANK",
+              "instrument_id": "500247",
+              "isin": "INE237A01036",
+              "close": 510.2,
+              "previous_close": 517.0,
+              "change_pct": -1.3153,
+              "volume": 414093
+            },
+            {
+              "symbol": "LT",
+              "instrument_id": "500510",
+              "isin": "INE018A01030",
+              "close": 4115.1,
+              "previous_close": 4131.0,
+              "change_pct": -0.3849,
+              "volume": 189580
+            },
+            {
+              "symbol": "M&M",
+              "instrument_id": "500520",
+              "isin": "INE101A01026",
+              "close": 3398.1,
+              "previous_close": 3360.0,
+              "change_pct": 1.1339,
+              "volume": 88972
+            },
+            {
+              "symbol": "MARUTI",
+              "instrument_id": "532500",
+              "isin": "INE585B01010",
+              "close": 13644.0,
+              "previous_close": 13520.0,
+              "change_pct": 0.9172,
+              "volume": 35980
+            },
+            {
+              "symbol": "NTPC",
+              "instrument_id": "532555",
+              "isin": "INE733E01010",
+              "close": 317.0,
+              "previous_close": 318.0,
+              "change_pct": -0.3145,
+              "volume": 426767
+            },
+            {
+              "symbol": "POWERGRID",
+              "instrument_id": "532898",
+              "isin": "INE752E01010",
+              "close": 264.15,
+              "previous_close": 267.8,
+              "change_pct": -1.363,
+              "volume": 1503776
+            },
+            {
+              "symbol": "RELIANCE",
+              "instrument_id": "500325",
+              "isin": "INE002A01018",
+              "close": 1277.75,
+              "previous_close": 1321.2,
+              "change_pct": -3.2887,
+              "volume": 2061488
+            },
+            {
+              "symbol": "SBIN",
+              "instrument_id": "500112",
+              "isin": "INE062A01020",
+              "close": 1130.35,
+              "previous_close": 1130.05,
+              "change_pct": 0.0265,
+              "volume": 820342
+            },
+            {
+              "symbol": "SUNPHARMA",
+              "instrument_id": "524715",
+              "isin": "INE044A01036",
+              "close": 1912.2,
+              "previous_close": 1927.3,
+              "change_pct": -0.7835,
+              "volume": 57164
+            },
+            {
+              "symbol": "TATASTEEL",
+              "instrument_id": "500470",
+              "isin": "INE081A01020",
+              "close": 162.05,
+              "previous_close": 164.0,
+              "change_pct": -1.189,
+              "volume": 4196028
+            },
+            {
+              "symbol": "TCS",
+              "instrument_id": "532540",
+              "isin": "INE467B01029",
+              "close": 2671.35,
+              "previous_close": 2693.0,
+              "change_pct": -0.8039,
+              "volume": 504135
+            },
+            {
+              "symbol": "TECHM",
+              "instrument_id": "532755",
+              "isin": "INE669C01036",
+              "close": 947.95,
+              "previous_close": 964.75,
+              "change_pct": -1.7414,
+              "volume": 99646
+            },
+            {
+              "symbol": "TITAN",
+              "instrument_id": "500114",
+              "isin": "INE280A01028",
+              "close": 4791.2,
+              "previous_close": 4767.45,
+              "change_pct": 0.4982,
+              "volume": 49209
+            },
+            {
+              "symbol": "TRENT",
+              "instrument_id": "500251",
+              "isin": "INE849A01020",
+              "close": 3234.75,
+              "previous_close": 3292.9,
+              "change_pct": -1.7659,
+              "volume": 47844
+            },
+            {
+              "symbol": "ULTRACEMCO",
+              "instrument_id": "532538",
+              "isin": "INE481G01011",
+              "close": 12204.0,
+              "previous_close": 12182.8,
+              "change_pct": 0.174,
+              "volume": 57583
+            }
+          ],
+          "score": -3.67,
+          "score_eligible": false,
+          "research_only": true,
+          "method": "10 * (advances - declines) / verified matched constituent count; equal member count"
+        }
+      },
+      "all_three_complete": true,
+      "score_eligible": false,
+      "research_only": true,
+      "note": "Diagnostic only; no production Final Score mutation.",
+      "diagnostic_updated_at_utc": "2026-12-11T01:53:15Z"
     }
   ],
   "research_only": true,
