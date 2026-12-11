@@ -13,9 +13,14 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Independent daily retries so the report is not dependent on another workflow event.
-    - cron: "0 3 * * 1-5"  # 08:30 IST, after CM/OI morning catch-up
-    - cron: "0 4 * * 1-5"  # 09:30 IST after the final CM catch-up
+    # Evening retries after the official NSE CM/OI EOD capture windows.
+    # These are independent checks in case a workflow_run event is missed.
+    - cron: "15 16 * * 1-5" # 21:45 IST
+    - cron: "45 16 * * 1-5" # 22:15 IST
+    - cron: "30 17 * * 1-5" # 23:00 IST
+    # Morning catch-up is backup only; evening refresh remains the primary path.
+    - cron: "0 3 * * 1-5"   # 08:30 IST
+    - cron: "0 4 * * 1-5"   # 09:30 IST
 
 permissions:
   contents: write
@@ -26,7 +31,7 @@ concurrency:
 
 jobs:
   refresh:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout latest main
