@@ -452,7 +452,7 @@ def _validated_35_phrase_seed(seed: dict) -> dict:
         "ok": True, "stale": False,
         "source": "Google Trends · PDMP validated 35-phrase NIFTY scan",
         "source_data_time": stamp.astimezone(dt.timezone.utc).isoformat(),
-        "valid_until_utc": next_crowd_mood_slot_utc(now).isoformat(),
+        "valid_until_utc": min(next_crowd_mood_slot_utc(now), stamp.astimezone(dt.timezone.utc) + dt.timedelta(minutes=45)).isoformat(),
         "source_timeframe": "now 1-d",
         "today_basis": "now_1d_35_phrase_scan",
         "bullish_pct": directional_bull, "bearish_pct": directional_bear,
