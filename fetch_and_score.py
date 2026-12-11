@@ -5900,7 +5900,7 @@ def _google_trends_request_throttle(function):
                             f"remaining_seconds={remaining:.1f}"
                         )
                         raise requests.exceptions.Timeout(
-                            "Google Trends request gap would exceed the 10-minute total scan budget"
+                            "Google Trends request gap would exceed the 15-minute total scan budget"
                         )
                     print(
                         "GOOGLE_TRENDS_REQUEST_GAP "
@@ -5968,7 +5968,7 @@ def _google_trends_request_throttle(function):
                             f"remaining_seconds={remaining:.1f} budget_seconds={budget_seconds}"
                         )
                         raise requests.exceptions.Timeout(
-                            "Google Trends 429 retry would exceed the 10-minute total scan budget"
+                            "Google Trends 429 retry would exceed the 15-minute total scan budget"
                         )
                     print(
                         "GOOGLE_TRENDS_429_RETRY "
