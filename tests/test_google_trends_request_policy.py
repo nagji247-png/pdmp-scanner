@@ -208,6 +208,11 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertTrue(all(terms[0] == "nifty" for terms, _, _ in calls[1:]))
         self.assertEqual(result["search_groups"]["keywords"], 35)
         self.assertEqual(result["search_groups"]["requests_completed"], 10)
+        self.assertEqual(len(result["crowd_terms"]), 35)
+        self.assertEqual(sum(item["dir"] == "bull" for item in result["crowd_terms"]), 16)
+        self.assertEqual(sum(item["dir"] == "bear" for item in result["crowd_terms"]), 16)
+        self.assertEqual(sum(item["dir"] == "neutral" for item in result["crowd_terms"]), 3)
+        self.assertNotIn("unclassified", {item["dir"] for item in result["crowd_terms"]})
         self.assertEqual(result["today_basis"], "now_1d_anchor_relative")
         self.assertFalse(result["fallback_used"])
 
