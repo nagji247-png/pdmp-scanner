@@ -2202,8 +2202,8 @@ function renderCrowd(data) {
 
   let moodHtml;
   const hasFreshOneDayMood = t.ok === true && !t.stale
-    && t.source_timeframe === "now 7-d"
-    && t.today_basis === "now_7d_related_queries"
+    && t.source_timeframe === "now 1-d"
+    && t.today_basis === "now_1d_35_phrase_scan"
     && typeof t.valid_until_utc === "string"
     && Number.isFinite(Date.parse(t.valid_until_utc))
     && Date.parse(t.valid_until_utc) > Date.now();
