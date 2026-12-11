@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-11T08:12Z",
+  "updated": "2026-12-11T08:13Z",
   "instruments": {
     "NIFTY": {
       "type": "index",
-      "change_pct": 0.66,
-      "price": 25889.35,
-      "price_time": "01:41 PM IST",
-      "price_as_of": "11/12/2026",
+      "change_pct": null,
+      "price": null,
+      "price_time": null,
+      "price_as_of": "2026-12-10",
       "price_unit": "",
-      "price_source": "NSE India allIndices API",
+      "price_source": null,
       "news_query": "\"Nifty 50\" OR \"Nifty 50 stocks\" OR \"Nifty index\" OR \"Nifty 50 companies\"",
       "news_fetch_attempted_at": "2026-12-11T07:39:37.225562Z",
       "news_fetch_status": "cached",
@@ -89,7 +89,6 @@
           "reason": "30-मिनट कीमत lower low, RSI higher low (27.6 → 33.3) · स्रोत: Yahoo Finance पूरी हुई candles"
         }
       ],
-      "retail_adj": 0.59,
       "index_search_shadow": {
         "valid": false,
         "scope": "asset_specific_google_related_queries_shadow",
@@ -128,7 +127,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-11T07:18:45Z",
             "oldest_headline_published_at": "2026-12-10T18:52:29Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -140,7 +139,7 @@
               "Univest"
             ],
             "query": "\"Nifty 50\" OR \"Nifty 50 stocks\" OR \"Nifty index\" OR \"Nifty 50 companies\"",
-            "newest_headline_age_h": 0.89,
+            "newest_headline_age_h": 0.91,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -235,11 +234,11 @@
             "eligible": false,
             "validation_status": "VALIDATION_PENDING",
             "upstream_eligible": false,
-            "upstream_validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
-            "score": 1.035,
-            "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
-            "observations": 1,
+            "upstream_validation_status": "NOT_VALIDATED",
+            "score": null,
+            "source": null,
+            "source_date": null,
+            "observations": null,
             "withheld_reason": "CLIENT CE/PE is a market-wide aggregate; predictive holdout validation pending",
             "display_only": false,
             "diagnostic_available": false,
@@ -253,17 +252,17 @@
             "eligible": false,
             "validation_status": "VALIDATION_PENDING",
             "upstream_eligible": false,
-            "upstream_validation_status": "DIAGNOSTIC_ONLY",
-            "score": 0.3791,
-            "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
+            "upstream_validation_status": "NOT_VALIDATED",
+            "score": null,
+            "source": null,
+            "source_date": null,
             "observations": null,
             "withheld_reason": "CLIENT Futures 14-session prospective gate has not passed; raw direct score is diagnostic-only",
-            "display_only": true,
+            "display_only": false,
             "diagnostic_available": false,
             "matched_contracts": null,
             "classified_contracts": null,
-            "diagnostic_reason": "14-session prospective gate पूरा नहीं; raw direct-orientation arithmetic केवल diagnostic display के लिए।",
+            "diagnostic_reason": null,
             "test_only": true,
             "backtest_validation_status": "VALIDATION_PENDING"
           },
@@ -341,19 +340,17 @@
           },
           "exploratory_score": {
             "status": "exploratory",
-            "score": -1.39,
+            "score": -2.63,
             "research_only": true,
             "validation_status": "NOT_VALIDATED",
             "label": "EXPLORATORY · UNVALIDATED · EDUCATIONAL ONLY",
             "included_components": [
               "eod_option_oi",
-              "client_ce_pe",
               "stock_basket"
             ],
             "normalized_weights_pct": {
-              "eod_option_oi": 33.9,
-              "client_ce_pe": 33.9,
-              "stock_basket": 32.2
+              "eod_option_oi": 51.28,
+              "stock_basket": 48.72
             },
             "component_evidence": {
               "eod_option_oi": {
@@ -362,14 +359,6 @@
                 "source": "NSE F&O UDiFF · nearest-expiry PE/CE open-interest balance",
                 "source_date": "2026-12-10",
                 "observations": 5,
-                "validation_status": "NOT_VALIDATED"
-              },
-              "client_ce_pe": {
-                "score": 1.035,
-                "weight": 1.0,
-                "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-10",
-                "observations": 1,
                 "validation_status": "NOT_VALIDATED"
               },
               "stock_basket": {
@@ -383,7 +372,8 @@
             },
             "withheld_components": {
               "atm_ce_pe": "score missing or outside -10..+10",
-              "client_futures": "component data missing",
+              "client_ce_pe": "score missing or outside -10..+10",
+              "client_futures": "score missing or outside -10..+10",
               "index_futures": "score missing or outside -10..+10"
             },
             "scan_date": "2026-12-11",
@@ -4987,18 +4977,15 @@
             "applicable": true,
             "included": false,
             "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
-            "scope": "shared market-wide CLIENT aggregate; not index-specific",
-            "diagnostic_score": 1.035,
-            "directional_reading": "bullish_client_positioning",
-            "validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
-            "reason": "चारों CLIENT CE/PE बदलाव उपलब्ध हैं और diagnostic score दिखाया गया है, लेकिन यह market-wide aggregate है और predictive holdout validation pending है; इसलिए NIFTY/SENSEX/BANKNIFTY के per-index provisional Final से बाहर।"
+            "source_date": null,
+            "scope": "market-wide CLIENT aggregate; not index-specific",
+            "reason": "ताज़ा तारीख़ वाला पूरा CLIENT CE/PE quantity snapshot उपलब्ध नहीं; चारों CALL/PUT Long/Short बदलावों के बिना score नहीं बनाया गया।"
           },
           "client_futures": {
             "applicable": true,
             "included": false,
             "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
+            "source_date": null,
             "scope": "shared market-wide CLIENT Futures aggregate; not index-specific",
             "validation_status": "validation_failed",
             "reason": "14 सत्र पूरे हुए, लेकिन सभी तीनों indices में 60% hit-rate, 95% Wilson lower bound >50% और कम-से-कम 4 bullish + 4 bearish signals की शर्त एक साथ पूरी नहीं हुई।"
@@ -5025,153 +5012,30 @@
           }
         },
         "client_market_context": {
-          "available": true,
+          "available": false,
           "source": "NSE official participant-wise OI",
-          "source_date": "2026-12-10",
-          "previous_date": "2026-12-09",
+          "source_date": null,
+          "previous_date": null,
           "scope": "NSE participant-wise market-wide Index F&O aggregate; not index-specific",
           "included_in_asset_final": false,
-          "reason": null,
+          "reason": "ताज़ा, तारीख़ वाला NSE participant EOD snapshot उपलब्ध नहीं",
           "ce_build_up": {
-            "call_long_change": 1190460,
-            "call_short_change": 1037440
+            "call_long_change": null,
+            "call_short_change": null
           },
           "pe_build_up": {
-            "put_long_change": 234291,
-            "put_short_change": 374916
+            "put_long_change": null,
+            "put_short_change": null
           },
           "client_index_futures": {
-            "long_change": 5640,
-            "short_change": -3405
+            "long_change": null,
+            "short_change": null
           },
-          "evidence_components": {
-            "ce_long": {
-              "field": "index_call_long",
-              "change": 1190460,
-              "current_gross": 3961901,
-              "previous_gross": 2771441,
-              "change_pct_prior_gross": 42.9545,
-              "crowd_bias": "bullish",
-              "contrarian_bias": "bearish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "ce_short": {
-              "field": "index_call_short",
-              "change": 1037440,
-              "current_gross": 3702458,
-              "previous_gross": 2665018,
-              "change_pct_prior_gross": 38.9281,
-              "crowd_bias": "bearish",
-              "contrarian_bias": "bullish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "pe_long": {
-              "field": "index_put_long",
-              "change": 234291,
-              "current_gross": 2668160,
-              "previous_gross": 2433869,
-              "change_pct_prior_gross": 9.6263,
-              "crowd_bias": "bearish",
-              "contrarian_bias": "bullish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "pe_short": {
-              "field": "index_put_short",
-              "change": 374916,
-              "current_gross": 3152641,
-              "previous_gross": 2777725,
-              "change_pct_prior_gross": 13.4972,
-              "crowd_bias": "bullish",
-              "contrarian_bias": "bearish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "futures_long": {
-              "field": "future_index_long",
-              "change": 5640,
-              "current_gross": 160062,
-              "previous_gross": 154422,
-              "change_pct_prior_gross": 3.6523,
-              "crowd_bias": "bullish",
-              "contrarian_bias": "bearish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "futures_short": {
-              "field": "future_index_short",
-              "change": -3405,
-              "current_gross": 80748,
-              "previous_gross": 84153,
-              "change_pct_prior_gross": -4.0462,
-              "crowd_bias": "bearish",
-              "contrarian_bias": "bullish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            }
-          },
+          "evidence_components": {},
           "directional_scoring": {
             "ce_pe": "Withheld: option-side long/short changes are not validated directional predictors.",
             "futures": "Withheld: market-wide CLIENT futures directional holdout results do not establish a robust edge."
-          },
-          "client_ce_pe_diagnostic": {
-            "score": 1.035,
-            "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
-            "weight": 23.08,
-            "included": true,
-            "scope": "shared market-wide CLIENT aggregate; same component on NIFTY, SENSEX and BANKNIFTY; not index-specific",
-            "method": "10 × [(CE Long − CE Short) + (PE Short − PE Long)] ÷ sum(abs(all four CE/PE changes)); CE Buy + PE Sell bullish; clamp −10..+10",
-            "validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
-            "directional_reading": "bullish_client_positioning",
-            "call_net_change": 153020.0,
-            "put_net_change": 140625.0,
-            "combined_net_change": 293645.0,
-            "gross_absolute_change": 2837107.0,
-            "evidence_fields": [
-              "ce_long",
-              "ce_short",
-              "pe_long",
-              "pe_short"
-            ],
-            "previous_source_date": "2026-12-09",
-            "not_index_specific": true,
-            "not_validated_predictor": true
-          },
-          "included_in_provisional_final": false,
-          "provisional_component_scope": "shared market-wide diagnostic only; excluded from NIFTY, SENSEX and BANKNIFTY provisional Finals until predictive validation passes"
+          }
         },
         "final": {
           "status": "available",
@@ -5197,8 +5061,8 @@
     "SENSEX": {
       "type": "index",
       "change_pct": 0.76,
-      "price": 84478.24,
-      "price_time": "01:40 PM IST",
+      "price": 84476.51,
+      "price_time": "01:39 PM IST",
       "price_as_of": "11/12/2026",
       "price_unit": "",
       "price_source": "Google Finance direct SENSEX quote",
@@ -5214,7 +5078,7 @@
           "source": "BBN Times",
           "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPbW9ldk01bjB1bDJVWkRoQ09LSHNzeVhZcEpJcmdadjJPRTZkTTlacC1hcmEtNE43UkdzbHkyb1hmWTN3SkpObE5jLXBLczd0ZU5LVVV6d1Q5Z2NzOGhGWGYxQkNGaVo2dVY1WFF0aFdZWXpEOHM0d2M2ZlQtVEszREl2RGRSd3otN1RUM0FMNjVORk9WWlplUmF6c2lOeHR4eE9iYm1JYkVmdXNHYVBPUUtudWpJRUZfQXBUNkJITTdYVFBRcGo4?oc=5",
           "score": -3,
-          "age_h": 16.0,
+          "age_h": 16.1,
           "published_at": "2026-12-10T16:09:45Z"
         },
         {
@@ -5238,7 +5102,7 @@
           "source": "Yahoo Finance UK",
           "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBWSVRlSFBvTUh2d3F0d3o4YldrQkgyUWlQT1R1Q0FLMEdSd04tX0RlbzhZMG9GU19xS1E5cW1qNXg5RVd4MmhVMy1Qbk1pdC00VU9meDhxWUpaWERVSHRGbVdvS2JMZEtGbnNJa05n?oc=5",
           "score": 0,
-          "age_h": 63.4,
+          "age_h": 63.5,
           "published_at": "2026-12-08T16:46:05Z"
         },
         {
@@ -5262,7 +5126,7 @@
           "source": "BBN Times",
           "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNV1JIZVdLZHZJQVNTMkFGZlV6QXA3d1A2X3ZiN2ExejJ4SzlMYU9ULUdzLWhlbEIyRzNaYWRqc0EtdUh2RkR6T0VDYjgyNVY4eV9sVGNTci1UOFlRNEJOLUJqMWt0ak90c1ZaalJfZ05JMW16RllhLS1QYVVzLTFNUmE0TWRwMWpyUzNZVGxLRnQxcGlpaUJTQ3ZBVlE4V3h4TlJ3dmZINEJ0N0EyVUhRc1JWUnAteWhL?oc=5",
           "score": 3,
-          "age_h": 185.3,
+          "age_h": 185.4,
           "published_at": "2026-12-03T14:51:48Z"
         },
         {
@@ -5276,7 +5140,6 @@
       ],
       "pos_n": 3,
       "neg_n": 2,
-      "retail_adj": 0.59,
       "index_search_shadow": {
         "valid": false,
         "scope": "asset_specific_google_related_queries_shadow",
@@ -5315,7 +5178,7 @@
             "source_date": "2026-12-10",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-10T16:09:45Z",
             "oldest_headline_published_at": "2026-12-10T16:09:45Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -5324,7 +5187,7 @@
               "BBN Times"
             ],
             "query": "\"BSE Sensex\" OR \"Sensex index\" OR \"Sensex stocks\" OR \"BSE 30 companies\"",
-            "newest_headline_age_h": 16.04,
+            "newest_headline_age_h": 16.06,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -5389,11 +5252,11 @@
             "eligible": false,
             "validation_status": "VALIDATION_PENDING",
             "upstream_eligible": false,
-            "upstream_validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
-            "score": 1.035,
-            "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
-            "observations": 1,
+            "upstream_validation_status": "NOT_VALIDATED",
+            "score": null,
+            "source": null,
+            "source_date": null,
+            "observations": null,
             "withheld_reason": "CLIENT CE/PE is a market-wide aggregate; predictive holdout validation pending",
             "display_only": false,
             "diagnostic_available": false,
@@ -5407,17 +5270,17 @@
             "eligible": false,
             "validation_status": "VALIDATION_PENDING",
             "upstream_eligible": false,
-            "upstream_validation_status": "DIAGNOSTIC_ONLY",
-            "score": 0.3791,
-            "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
+            "upstream_validation_status": "NOT_VALIDATED",
+            "score": null,
+            "source": null,
+            "source_date": null,
             "observations": null,
             "withheld_reason": "CLIENT Futures 14-session prospective gate has not passed; raw direct score is diagnostic-only",
-            "display_only": true,
+            "display_only": false,
             "diagnostic_available": false,
             "matched_contracts": null,
             "classified_contracts": null,
-            "diagnostic_reason": "14-session prospective gate पूरा नहीं; raw direct-orientation arithmetic केवल diagnostic display के लिए।",
+            "diagnostic_reason": null,
             "test_only": true,
             "backtest_validation_status": "VALIDATION_PENDING"
           },
@@ -5495,27 +5358,17 @@
           },
           "exploratory_score": {
             "status": "exploratory",
-            "score": -1.26,
+            "score": -3.67,
             "research_only": true,
             "validation_status": "NOT_VALIDATED",
             "label": "EXPLORATORY · UNVALIDATED · EDUCATIONAL ONLY",
             "included_components": [
-              "client_ce_pe",
               "stock_basket"
             ],
             "normalized_weights_pct": {
-              "client_ce_pe": 51.28,
-              "stock_basket": 48.72
+              "stock_basket": 100.0
             },
             "component_evidence": {
-              "client_ce_pe": {
-                "score": 1.035,
-                "weight": 1.0,
-                "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-10",
-                "observations": 1,
-                "validation_status": "NOT_VALIDATED"
-              },
               "stock_basket": {
                 "score": -3.67,
                 "weight": 0.95,
@@ -5528,7 +5381,8 @@
             "withheld_components": {
               "eod_option_oi": "score missing or outside -10..+10",
               "atm_ce_pe": "score missing or outside -10..+10",
-              "client_futures": "component data missing",
+              "client_ce_pe": "score missing or outside -10..+10",
+              "client_futures": "score missing or outside -10..+10",
               "index_futures": "score missing or outside -10..+10"
             },
             "scan_date": "2026-12-11",
@@ -6126,18 +5980,15 @@
             "applicable": true,
             "included": false,
             "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
-            "scope": "shared market-wide CLIENT aggregate; not index-specific",
-            "diagnostic_score": 1.035,
-            "directional_reading": "bullish_client_positioning",
-            "validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
-            "reason": "चारों CLIENT CE/PE बदलाव उपलब्ध हैं और diagnostic score दिखाया गया है, लेकिन यह market-wide aggregate है और predictive holdout validation pending है; इसलिए NIFTY/SENSEX/BANKNIFTY के per-index provisional Final से बाहर।"
+            "source_date": null,
+            "scope": "market-wide CLIENT aggregate; not index-specific",
+            "reason": "ताज़ा तारीख़ वाला पूरा CLIENT CE/PE quantity snapshot उपलब्ध नहीं; चारों CALL/PUT Long/Short बदलावों के बिना score नहीं बनाया गया।"
           },
           "client_futures": {
             "applicable": true,
             "included": false,
             "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
+            "source_date": null,
             "scope": "shared market-wide CLIENT Futures aggregate; not index-specific",
             "validation_status": "validation_failed",
             "reason": "14 सत्र पूरे हुए, लेकिन सभी तीनों indices में 60% hit-rate, 95% Wilson lower bound >50% और कम-से-कम 4 bullish + 4 bearish signals की शर्त एक साथ पूरी नहीं हुई।"
@@ -6164,153 +6015,30 @@
           }
         },
         "client_market_context": {
-          "available": true,
+          "available": false,
           "source": "NSE official participant-wise OI",
-          "source_date": "2026-12-10",
-          "previous_date": "2026-12-09",
+          "source_date": null,
+          "previous_date": null,
           "scope": "NSE participant-wise market-wide Index F&O aggregate; not index-specific",
           "included_in_asset_final": false,
-          "reason": null,
+          "reason": "ताज़ा, तारीख़ वाला NSE participant EOD snapshot उपलब्ध नहीं",
           "ce_build_up": {
-            "call_long_change": 1190460,
-            "call_short_change": 1037440
+            "call_long_change": null,
+            "call_short_change": null
           },
           "pe_build_up": {
-            "put_long_change": 234291,
-            "put_short_change": 374916
+            "put_long_change": null,
+            "put_short_change": null
           },
           "client_index_futures": {
-            "long_change": 5640,
-            "short_change": -3405
+            "long_change": null,
+            "short_change": null
           },
-          "evidence_components": {
-            "ce_long": {
-              "field": "index_call_long",
-              "change": 1190460,
-              "current_gross": 3961901,
-              "previous_gross": 2771441,
-              "change_pct_prior_gross": 42.9545,
-              "crowd_bias": "bullish",
-              "contrarian_bias": "bearish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "ce_short": {
-              "field": "index_call_short",
-              "change": 1037440,
-              "current_gross": 3702458,
-              "previous_gross": 2665018,
-              "change_pct_prior_gross": 38.9281,
-              "crowd_bias": "bearish",
-              "contrarian_bias": "bullish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "pe_long": {
-              "field": "index_put_long",
-              "change": 234291,
-              "current_gross": 2668160,
-              "previous_gross": 2433869,
-              "change_pct_prior_gross": 9.6263,
-              "crowd_bias": "bearish",
-              "contrarian_bias": "bullish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "pe_short": {
-              "field": "index_put_short",
-              "change": 374916,
-              "current_gross": 3152641,
-              "previous_gross": 2777725,
-              "change_pct_prior_gross": 13.4972,
-              "crowd_bias": "bullish",
-              "contrarian_bias": "bearish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "futures_long": {
-              "field": "future_index_long",
-              "change": 5640,
-              "current_gross": 160062,
-              "previous_gross": 154422,
-              "change_pct_prior_gross": 3.6523,
-              "crowd_bias": "bullish",
-              "contrarian_bias": "bearish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "futures_short": {
-              "field": "future_index_short",
-              "change": -3405,
-              "current_gross": 80748,
-              "previous_gross": 84153,
-              "change_pct_prior_gross": -4.0462,
-              "crowd_bias": "bearish",
-              "contrarian_bias": "bullish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            }
-          },
+          "evidence_components": {},
           "directional_scoring": {
             "ce_pe": "Withheld: option-side long/short changes are not validated directional predictors.",
             "futures": "Withheld: market-wide CLIENT futures directional holdout results do not establish a robust edge."
-          },
-          "client_ce_pe_diagnostic": {
-            "score": 1.035,
-            "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
-            "weight": 23.08,
-            "included": true,
-            "scope": "shared market-wide CLIENT aggregate; same component on NIFTY, SENSEX and BANKNIFTY; not index-specific",
-            "method": "10 × [(CE Long − CE Short) + (PE Short − PE Long)] ÷ sum(abs(all four CE/PE changes)); CE Buy + PE Sell bullish; clamp −10..+10",
-            "validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
-            "directional_reading": "bullish_client_positioning",
-            "call_net_change": 153020.0,
-            "put_net_change": 140625.0,
-            "combined_net_change": 293645.0,
-            "gross_absolute_change": 2837107.0,
-            "evidence_fields": [
-              "ce_long",
-              "ce_short",
-              "pe_long",
-              "pe_short"
-            ],
-            "previous_source_date": "2026-12-09",
-            "not_index_specific": true,
-            "not_validated_predictor": true
-          },
-          "included_in_provisional_final": false,
-          "provisional_component_scope": "shared market-wide diagnostic only; excluded from NIFTY, SENSEX and BANKNIFTY provisional Finals until predictive validation passes"
+          }
         },
         "final": {
           "status": "available",
@@ -6335,12 +6063,12 @@
     },
     "BANKNIFTY": {
       "type": "index",
-      "change_pct": 0.75,
-      "price": 64346.8,
-      "price_time": "01:41 PM IST",
+      "change_pct": 0.8,
+      "price": 64382.85,
+      "price_time": "01:42 PM IST",
       "price_as_of": "11/12/2026",
       "price_unit": "",
-      "price_source": "NSE India allIndices API",
+      "price_source": "Google Finance direct NIFTY BANK quote",
       "news_query": "\"Bank Nifty\" OR \"Nifty Bank\" OR \"Bank Nifty stocks\" OR \"banking shares India\"",
       "news_fetch_attempted_at": "2026-12-11T07:39:37.225562Z",
       "news_fetch_status": "cached",
@@ -6385,7 +6113,7 @@
           "source": "India News Network",
           "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSlRKaTlEdWV0czlyWUJzUS1UZjFjM3BqSVU4X2tFZHZSTGRMbndZbDViUzVqWVdHcEUybWsyQXlkUVBwd1JJQlljcW1OYTloa2l0bkpMblFnN3BCUlRJaWhESHNTZUI2WFZUbFVrV2pQQmotdlZjVFpJcS1aRnhsQU9hWUpmeVA0SzZodFYtQXA2UHhDclBiRnNMaDdqYjY0dzBxYVBMZ0xVak1E?oc=5",
           "score": 0,
-          "age_h": 23.4,
+          "age_h": 23.5,
           "published_at": "2026-12-10T08:45:12Z"
         },
         {
@@ -6421,7 +6149,6 @@
           "reason": "दैनिक कीमत higher high, RSI lower high (83.8 → 71.7) · स्रोत: Yahoo Finance पूरी हुई candles"
         }
       ],
-      "retail_adj": 0.59,
       "index_search_shadow": {
         "valid": false,
         "scope": "asset_specific_google_related_queries_shadow",
@@ -6460,7 +6187,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-11T06:49:19Z",
             "oldest_headline_published_at": "2026-12-10T08:19:20Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -6471,7 +6198,7 @@
               "Investment Guru"
             ],
             "query": "\"Bank Nifty\" OR \"Nifty Bank\" OR \"Bank Nifty stocks\" OR \"banking shares India\"",
-            "newest_headline_age_h": 1.38,
+            "newest_headline_age_h": 1.4,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -6566,11 +6293,11 @@
             "eligible": false,
             "validation_status": "VALIDATION_PENDING",
             "upstream_eligible": false,
-            "upstream_validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
-            "score": 1.035,
-            "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
-            "observations": 1,
+            "upstream_validation_status": "NOT_VALIDATED",
+            "score": null,
+            "source": null,
+            "source_date": null,
+            "observations": null,
             "withheld_reason": "CLIENT CE/PE is a market-wide aggregate; predictive holdout validation pending",
             "display_only": false,
             "diagnostic_available": false,
@@ -6584,17 +6311,17 @@
             "eligible": false,
             "validation_status": "VALIDATION_PENDING",
             "upstream_eligible": false,
-            "upstream_validation_status": "DIAGNOSTIC_ONLY",
-            "score": 0.3791,
-            "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
+            "upstream_validation_status": "NOT_VALIDATED",
+            "score": null,
+            "source": null,
+            "source_date": null,
             "observations": null,
             "withheld_reason": "CLIENT Futures 14-session prospective gate has not passed; raw direct score is diagnostic-only",
-            "display_only": true,
+            "display_only": false,
             "diagnostic_available": false,
             "matched_contracts": null,
             "classified_contracts": null,
-            "diagnostic_reason": "14-session prospective gate पूरा नहीं; raw direct-orientation arithmetic केवल diagnostic display के लिए।",
+            "diagnostic_reason": null,
             "test_only": true,
             "backtest_validation_status": "VALIDATION_PENDING"
           },
@@ -6672,19 +6399,17 @@
           },
           "exploratory_score": {
             "status": "exploratory",
-            "score": -1.16,
+            "score": -2.29,
             "research_only": true,
             "validation_status": "NOT_VALIDATED",
             "label": "EXPLORATORY · UNVALIDATED · EDUCATIONAL ONLY",
             "included_components": [
               "eod_option_oi",
-              "client_ce_pe",
               "stock_basket"
             ],
             "normalized_weights_pct": {
-              "eod_option_oi": 33.9,
-              "client_ce_pe": 33.9,
-              "stock_basket": 32.2
+              "eod_option_oi": 51.28,
+              "stock_basket": 48.72
             },
             "component_evidence": {
               "eod_option_oi": {
@@ -6693,14 +6418,6 @@
                 "source": "NSE F&O UDiFF · nearest-expiry PE/CE open-interest balance",
                 "source_date": "2026-12-10",
                 "observations": 5,
-                "validation_status": "NOT_VALIDATED"
-              },
-              "client_ce_pe": {
-                "score": 1.035,
-                "weight": 1.0,
-                "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-10",
-                "observations": 1,
                 "validation_status": "NOT_VALIDATED"
               },
               "stock_basket": {
@@ -6714,7 +6431,8 @@
             },
             "withheld_components": {
               "atm_ce_pe": "score missing or outside -10..+10",
-              "client_futures": "component data missing",
+              "client_ce_pe": "score missing or outside -10..+10",
+              "client_futures": "score missing or outside -10..+10",
               "index_futures": "score missing or outside -10..+10"
             },
             "scan_date": "2026-12-11",
@@ -11731,18 +11449,15 @@
             "applicable": true,
             "included": false,
             "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
-            "scope": "shared market-wide CLIENT aggregate; not index-specific",
-            "diagnostic_score": 1.035,
-            "directional_reading": "bullish_client_positioning",
-            "validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
-            "reason": "चारों CLIENT CE/PE बदलाव उपलब्ध हैं और diagnostic score दिखाया गया है, लेकिन यह market-wide aggregate है और predictive holdout validation pending है; इसलिए NIFTY/SENSEX/BANKNIFTY के per-index provisional Final से बाहर।"
+            "source_date": null,
+            "scope": "market-wide CLIENT aggregate; not index-specific",
+            "reason": "ताज़ा तारीख़ वाला पूरा CLIENT CE/PE quantity snapshot उपलब्ध नहीं; चारों CALL/PUT Long/Short बदलावों के बिना score नहीं बनाया गया।"
           },
           "client_futures": {
             "applicable": true,
             "included": false,
             "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
+            "source_date": null,
             "scope": "shared market-wide CLIENT Futures aggregate; not index-specific",
             "validation_status": "validation_failed",
             "reason": "14 सत्र पूरे हुए, लेकिन सभी तीनों indices में 60% hit-rate, 95% Wilson lower bound >50% और कम-से-कम 4 bullish + 4 bearish signals की शर्त एक साथ पूरी नहीं हुई।"
@@ -11769,153 +11484,30 @@
           }
         },
         "client_market_context": {
-          "available": true,
+          "available": false,
           "source": "NSE official participant-wise OI",
-          "source_date": "2026-12-10",
-          "previous_date": "2026-12-09",
+          "source_date": null,
+          "previous_date": null,
           "scope": "NSE participant-wise market-wide Index F&O aggregate; not index-specific",
           "included_in_asset_final": false,
-          "reason": null,
+          "reason": "ताज़ा, तारीख़ वाला NSE participant EOD snapshot उपलब्ध नहीं",
           "ce_build_up": {
-            "call_long_change": 1190460,
-            "call_short_change": 1037440
+            "call_long_change": null,
+            "call_short_change": null
           },
           "pe_build_up": {
-            "put_long_change": 234291,
-            "put_short_change": 374916
+            "put_long_change": null,
+            "put_short_change": null
           },
           "client_index_futures": {
-            "long_change": 5640,
-            "short_change": -3405
+            "long_change": null,
+            "short_change": null
           },
-          "evidence_components": {
-            "ce_long": {
-              "field": "index_call_long",
-              "change": 1190460,
-              "current_gross": 3961901,
-              "previous_gross": 2771441,
-              "change_pct_prior_gross": 42.9545,
-              "crowd_bias": "bullish",
-              "contrarian_bias": "bearish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "ce_short": {
-              "field": "index_call_short",
-              "change": 1037440,
-              "current_gross": 3702458,
-              "previous_gross": 2665018,
-              "change_pct_prior_gross": 38.9281,
-              "crowd_bias": "bearish",
-              "contrarian_bias": "bullish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "pe_long": {
-              "field": "index_put_long",
-              "change": 234291,
-              "current_gross": 2668160,
-              "previous_gross": 2433869,
-              "change_pct_prior_gross": 9.6263,
-              "crowd_bias": "bearish",
-              "contrarian_bias": "bullish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "pe_short": {
-              "field": "index_put_short",
-              "change": 374916,
-              "current_gross": 3152641,
-              "previous_gross": 2777725,
-              "change_pct_prior_gross": 13.4972,
-              "crowd_bias": "bullish",
-              "contrarian_bias": "bearish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "futures_long": {
-              "field": "future_index_long",
-              "change": 5640,
-              "current_gross": 160062,
-              "previous_gross": 154422,
-              "change_pct_prior_gross": 3.6523,
-              "crowd_bias": "bullish",
-              "contrarian_bias": "bearish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            },
-            "futures_short": {
-              "field": "future_index_short",
-              "change": -3405,
-              "current_gross": 80748,
-              "previous_gross": 84153,
-              "change_pct_prior_gross": -4.0462,
-              "crowd_bias": "bearish",
-              "contrarian_bias": "bullish",
-              "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-10",
-              "previous_source_date": "2026-12-09",
-              "included_in_asset_final": false,
-              "score": null,
-              "score_status": "withheld_unvalidated",
-              "reason": "NSE participant CLIENT OI market-wide aggregate है; individual index attribution और stable out-of-sample directional edge प्रमाणित नहीं।"
-            }
-          },
+          "evidence_components": {},
           "directional_scoring": {
             "ce_pe": "Withheld: option-side long/short changes are not validated directional predictors.",
             "futures": "Withheld: market-wide CLIENT futures directional holdout results do not establish a robust edge."
-          },
-          "client_ce_pe_diagnostic": {
-            "score": 1.035,
-            "source": "NSE official participant-wise OI",
-            "source_date": "2026-12-10",
-            "weight": 23.08,
-            "included": true,
-            "scope": "shared market-wide CLIENT aggregate; same component on NIFTY, SENSEX and BANKNIFTY; not index-specific",
-            "method": "10 × [(CE Long − CE Short) + (PE Short − PE Long)] ÷ sum(abs(all four CE/PE changes)); CE Buy + PE Sell bullish; clamp −10..+10",
-            "validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
-            "directional_reading": "bullish_client_positioning",
-            "call_net_change": 153020.0,
-            "put_net_change": 140625.0,
-            "combined_net_change": 293645.0,
-            "gross_absolute_change": 2837107.0,
-            "evidence_fields": [
-              "ce_long",
-              "ce_short",
-              "pe_long",
-              "pe_short"
-            ],
-            "previous_source_date": "2026-12-09",
-            "not_index_specific": true,
-            "not_validated_predictor": true
-          },
-          "included_in_provisional_final": false,
-          "provisional_component_scope": "shared market-wide diagnostic only; excluded from NIFTY, SENSEX and BANKNIFTY provisional Finals until predictive validation passes"
+          }
         },
         "final": {
           "status": "available",
@@ -11940,8 +11532,8 @@
     },
     "USDINR": {
       "type": "index",
-      "change_pct": -0.16,
-      "price": 92.3475,
+      "change_pct": -0.21,
+      "price": 92.3,
       "price_time": "1.40 PM IST",
       "price_as_of": "2026-12-11",
       "price_unit": "",
@@ -11974,7 +11566,7 @@
           "source": "Bybit",
           "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1VTnZhN3AyU1FiVVdLazdWMXFmUm5NOFpybXNSbjEtNGR3NVB3TmpVTGlZdHpFNUU0UXRoMGtkZVZDamlKWDlUOXBLMTZnUDNkMVdQWllaTQ?oc=5",
           "score": 0,
-          "age_h": 54.6,
+          "age_h": 54.7,
           "published_at": "2026-12-09T01:33:11Z"
         },
         {
@@ -11990,7 +11582,7 @@
           "source": "TradingView",
           "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQRzhnQWNud0t1WnFYRlpVWk81SVZMZVpCb3piSkk3bUItN2NxWkduS05yWVV4V08tUVI0YjJTWWsxcFN0UDBvNDhQN3lqc3EzSWZKQUIwT0MzZ0psVlVqZEVBSE5QUG9UNm1LUGV2RDlpMWJjbHhmQ0xXNVBSQ1k5d1BZMXlxX09rbUs5Z3dISEhhVEdDWlE0dk5ROG1iVUZkNUxidDBEY2FUaDRtZFl1akFyYkxqQ1l5czhLbWd5RnVKZkZwSzcyYWRrTWpCZGtC?oc=5",
           "score": 1,
-          "age_h": 256.6,
+          "age_h": 256.7,
           "published_at": "2026-11-30T15:33:39Z"
         },
         {
@@ -12235,9 +11827,9 @@
     },
     "GOLD": {
       "type": "index",
-      "change_pct": -0.65,
-      "price": 131358.99,
-      "price_time": "1.38 PM IST",
+      "change_pct": -0.64,
+      "price": 131370.32,
+      "price_time": "1.40 PM IST",
       "price_as_of": "2026-12-11",
       "price_unit": "₹/10g",
       "price_source": "MCX live quote × 3% GST",
@@ -12253,7 +11845,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9oS1doakpSUWg2blRCZGtNeWp5UXFadUo5cVZtTzd5bzBsdHNnUHlsTG9KVEN5UGVMaENmNVNDSGxrVmVLaHgtYWRPeEE?oc=5",
           "score": 0,
-          "age_h": 3.1,
+          "age_h": 3.2,
           "published_at": "2026-12-11T05:04:10Z"
         },
         {
@@ -12269,7 +11861,7 @@
           "source": "FXEmpire",
           "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOWFpkUWtfM1AtaXdLZzNoVXkwSmNYOUI2RmNXSEhpYk1XS1FSU3ByWVNUaEhSTkRTc2tvTl9PY082d05TRXhubHVlQV9wNVk2UEJvMVJRMmJQcW4xNHMtU3BGYjV6Y3RSRFNsZElzS0tQSFd6UVJkeTVWbnBGdUZNVE1FZmVzanJ1V0p0YnNCeld5dVh2RzkwbVd2TkhHZ1Zyb19ma3Q4azZjdU1YVTlXeWJQYVFGSF9vSVlJVW5kbDJXUQ?oc=5",
           "score": 0,
-          "age_h": 3.3,
+          "age_h": 3.4,
           "published_at": "2026-12-11T04:52:15Z"
         },
         {
@@ -12293,7 +11885,7 @@
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNeWJiYlFydWdoa3FFLURDUnA4TU1BeEw4WE5iRmFXcHF5eEkyam5weVJlS0RLcWpRUWJfN0VkZjdvMFlEZzJFdnRSUUZ2Y1c5Vm1CckN2Nk9MQ1FHWEFIeVlzSV8wbUZheUpIejJEZWtwSVN3cjZsWTB5UGdGVzV0SFRzbVBXUVpVUy1BbGZlWGtncEYwWDVJN2NHOWo1RXhRbG03YTRZSDkzTGh0bkhsdll6TXAwNUpieWs4ZjFQOHRXdkdxdkVveTBlak82am13RmJnMGVTcEFMci1zWTRYUmw2TlR4eFBiRmFYM2Q2dTZpdEp2dmfSAfsBQVVfeXFMT09aRmRJbm9wNnBqdHJCRE9SWldpTTR0UDlNNWE0bWtNUDNicVVxOHhzSzRQMjdoUVRZbW5lMkFaTHZTbl9EcU1sS0ZWdFlhdU5tMnYyNVVJUWJvT0duTXpiWFJxZzJram5EckxFWUt6emF0RVJEUFBYMURCdFUzM25RVDRQcFRWcFFjTFpaTkZkcFp3QlJ0OGo1R24tTDRqU2I0NG11ekNGbFluUE1KQjJTVzdNa3pzbHJUeUpnYTRxN09PbmgzMkhTT1RfQXNoMWlaeHg5eFhCVFZnbzN3aHo3N2ZhRHo0cWZXb0I2VEVJcjJ6SmdDMGxVa0U?oc=5",
           "score": 0,
-          "age_h": 4.6,
+          "age_h": 4.7,
           "published_at": "2026-12-11T03:33:45Z"
         },
         {
@@ -12353,7 +11945,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-11T05:04:10Z",
             "oldest_headline_published_at": "2026-12-11T02:59:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -12368,7 +11960,7 @@
               "The Indian Express"
             ],
             "query": "gold price",
-            "newest_headline_age_h": 3.13,
+            "newest_headline_age_h": 3.15,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -12591,9 +12183,9 @@
     },
     "SILVER": {
       "type": "index",
-      "change_pct": -1.99,
-      "price": 157667.25,
-      "price_time": "1.38 PM IST",
+      "change_pct": -1.87,
+      "price": 157862.95,
+      "price_time": "1.40 PM IST",
       "price_as_of": "2026-12-11",
       "price_unit": "₹/kg (Estimate)",
       "price_source": "MCX live quote + 3% GST Estimate",
@@ -12625,7 +12217,7 @@
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNeWJiYlFydWdoa3FFLURDUnA4TU1BeEw4WE5iRmFXcHF5eEkyam5weVJlS0RLcWpRUWJfN0VkZjdvMFlEZzJFdnRSUUZ2Y1c5Vm1CckN2Nk9MQ1FHWEFIeVlzSV8wbUZheUpIejJEZWtwSVN3cjZsWTB5UGdGVzV0SFRzbVBXUVpVUy1BbGZlWGtncEYwWDVJN2NHOWo1RXhRbG03YTRZSDkzTGh0bkhsdll6TXAwNUpieWs4ZjFQOHRXdkdxdkVveTBlak82am13RmJnMGVTcEFMci1zWTRYUmw2TlR4eFBiRmFYM2Q2dTZpdEp2dmfSAfsBQVVfeXFMT09aRmRJbm9wNnBqdHJCRE9SWldpTTR0UDlNNWE0bWtNUDNicVVxOHhzSzRQMjdoUVRZbW5lMkFaTHZTbl9EcU1sS0ZWdFlhdU5tMnYyNVVJUWJvT0duTXpiWFJxZzJram5EckxFWUt6emF0RVJEUFBYMURCdFUzM25RVDRQcFRWcFFjTFpaTkZkcFp3QlJ0OGo1R24tTDRqU2I0NG11ekNGbFluUE1KQjJTVzdNa3pzbHJUeUpnYTRxN09PbmgzMkhTT1RfQXNoMWlaeHg5eFhCVFZnbzN3aHo3N2ZhRHo0cWZXb0I2VEVJcjJ6SmdDMGxVa0U?oc=5",
           "score": 0,
-          "age_h": 4.6,
+          "age_h": 4.7,
           "published_at": "2026-12-11T03:33:45Z"
         },
         {
@@ -12695,7 +12287,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-11T06:28:27Z",
             "oldest_headline_published_at": "2026-12-11T02:59:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -12706,7 +12298,7 @@
               "Moneycontrol.com"
             ],
             "query": "silver price",
-            "newest_headline_age_h": 1.73,
+            "newest_headline_age_h": 1.75,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -12929,9 +12521,9 @@
     },
     "CRUDEOIL": {
       "type": "index",
-      "change_pct": -5.0,
-      "price": 7232.0,
-      "price_time": "1:38 PM IST",
+      "change_pct": -5.16,
+      "price": 7220.0,
+      "price_time": "1:40 PM IST",
       "price_as_of": "2026-12-11",
       "price_unit": "₹/BBL",
       "price_source": "MCX India official Market Watch · FUTCOM",
@@ -12947,7 +12539,7 @@
           "source": "Rediff MoneyWiz",
           "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORWY1R2Z2YXVreHZ5cHRnSzF2SUV2WEpVSmdGOXBvZVQwajA4WE1SekRNdFBmeF84VzN4Ql92WjJzUldibHBuWXhqTU1jYVEzNWsxODVDS0hlcG1XdEppMWh5dy1NV0pHNWtPbTI4cHBCUVhaSXNCZk5vMkdtYUpMZUQxVG0tdm55bHdGSVl4S1lmbXBBZHpOTVZJM21xZmxQ0gGmAUFVX3lxTE94Z0V5UzZ5dGNPMmFVWnJMRE05Uy1DeXVoNW1oNlFEZFYtU2NORU1EanU0bm5PQ1V3anIwQ0FtNkF2bnRIM1hZbUZqZEZRc05MNE1NeUViU3dxNHNGYVpZLTNWVl8wNE9nTlM3N1Y3cFRIS29pZnRwZFFNVzNsd0EzZVcyckJBRGtZcU44T1UtaVA3QnB2Z0k0bmRxcEZwbEhnVjRSR0E?oc=5",
           "score": -1,
-          "age_h": 25.6,
+          "age_h": 25.7,
           "published_at": "2026-12-10T06:33:45Z"
         },
         {
@@ -12971,7 +12563,7 @@
           "source": "DD India",
           "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTDBwYmlNVEtqN3kzMERzYmFWVS01cHV5RWpnYS04dmJTUENpTkRBbWVBNGdKYjdma2tfeF8wSnM1aDNJbVdLelFaOFJTclV0RTFyWlIwRmFVam84UjlyR3hYa1ZyNGQ1Y2ZfVFExSV9CeDZCd2JpUjFyYTZXckpKa2psUVE?oc=5",
           "score": 1,
-          "age_h": 336.8,
+          "age_h": 336.9,
           "published_at": "2026-11-27T07:22:00Z"
         },
         {
@@ -13248,9 +12840,9 @@
     },
     "BITCOIN": {
       "type": "index",
-      "change_pct": -1.06,
-      "price": 46387.34,
-      "price_time": "1.42 PM IST",
+      "change_pct": -1.09,
+      "price": 46371.26,
+      "price_time": "1.43 PM IST",
       "price_as_of": "2026-12-11",
       "price_unit": "",
       "price_source": "Coinbase BTC-USD latest executed trade",
@@ -13358,7 +12950,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-11T07:05:57Z",
             "oldest_headline_published_at": "2026-12-10T12:01:45Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -13373,7 +12965,7 @@
               "Yahoo Finance"
             ],
             "query": "bitcoin price",
-            "newest_headline_age_h": 1.1,
+            "newest_headline_age_h": 1.12,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -13593,7 +13185,7 @@
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQU3hrcmtucWw5ai12VVJuMEYtZzhCZDZfT2RrVFgwUUFQdFNaWkdvbFBlMFhvcFhQT05CSXRncEk5cDRxb2k3UU5kRld2QmJzQ2l4UXg3ZE9Ka1NXcG5DSDZ1MEM4MUJqWFliRmxqNDhvUS1CMGtZYzN3WVpqdFRKSzAwUjQtSWN6aE9wVW1SSFlhWXhVYVpHcVd0QktaWjNfLXV5RkpveXBTSTNscGxwdEgxbUNNT3pLVXdLeWlzYVA1Z3pUMmRfSDNiSklBQmlYamo0RDdQVWpObmY5TVR0ZWVjSUhteWhYaHczZ1p5Ynd6N3JqeHFqTmtDVURVZlNqUlI1c28wWmpZd9IBjwJBVV95cUxNSWo1Y1cyTVVVZ043T2JCN0FzZndxU1lyV05hU0dWZHdLTXdjRmZPVi1sU0xvZ2pqRDJ0RkVmWEtIRXdWc1dHb3FldV83bzJQX2RJaXJnSXlrNUxMVmdFWEN5X3VHcTZSVFlCMEx4M015TDFndkV6MUJXMVZvWkdTc3FxXzJWWXk0S0RVb1NTM1N0b3hNcHRhblhaMnNiMEhlbldIZGFGelg4aFpRNDF1R0JVVjFfWDZFZEZ4c0VHWFREZGxRc00xVG40YW5HMmFQbkhlajZCbzNnTjkzQ1lSWFVydXNNRXR5Y1hWa3FSV3BieEEzaGdoUWlNZXFRd0dOeFlsS19LZjlFQThXN3Vv?oc=5",
           "score": 0,
-          "age_h": 7.0,
+          "age_h": 7.1,
           "published_at": "2026-12-11T01:09:53Z"
         },
         {
@@ -13671,7 +13263,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-11T02:49:00Z",
             "oldest_headline_published_at": "2026-12-10T12:11:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -13685,7 +13277,7 @@
               "Yahoo Finance"
             ],
             "query": "Nasdaq stock market",
-            "newest_headline_age_h": 5.39,
+            "newest_headline_age_h": 5.41,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -13945,7 +13537,7 @@
           "source": "WSJ",
           "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZ0YxYUJkQXhGanNuMURsajNiQVdWcFplVmwybEFxajYwUTFRNXdSYjVZd3Jqa2RIY2ZFMlFiMVdJNWJZYnYtbDZ1bDhUOFdyVGpVZHlhX3kzZ2lEOG5HdG9OTnk0RWM0eUdrTkxmRVFhUDUxZ25ocHpsbm50dWhicnBsRFdiWms3aHB2bkZ0cmc4ckgyUVVlT09HUmZyeGtPbFN0X0NoaHJYWjBqNF9OTzM4MkRNd2VUZTJLZkgxQ0Jodw?oc=5",
           "score": -2,
-          "age_h": 10.2,
+          "age_h": 10.3,
           "published_at": "2026-12-10T21:58:00Z"
         },
         {
@@ -13953,7 +13545,7 @@
           "source": "Yahoo Finance",
           "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNS0dyVGJVVEdHdENCQ002S1ZWMGN4M2ZVXy1JWDZpRDkwSDJhbDJ4bGZ6Z09JSjBlTE9fODJHTzhXNVRHMG5tM3pxU013RVlJeG1HYmM4RDBxWnBxeERpN1F5b29WWjJveEZFS0thVDk0SHc5aHRnNEJJczNWMHlqSEg3dTNLLTU5RnFYSFBYcVVwMWc?oc=5",
           "score": -2,
-          "age_h": 10.3,
+          "age_h": 10.4,
           "published_at": "2026-12-10T21:52:04Z"
         }
       ],
@@ -13983,7 +13575,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-11T07:01:00Z",
             "oldest_headline_published_at": "2026-12-10T21:52:04Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -13998,7 +13590,7 @@
               "Yahoo Finance"
             ],
             "query": "Dow Jones stock market",
-            "newest_headline_age_h": 1.19,
+            "newest_headline_age_h": 1.21,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -14192,12 +13784,12 @@
     },
     "RELIANCE": {
       "type": "stock",
-      "change_pct": 0.48,
-      "price": 1284.9,
-      "price_time": "01:42 PM IST",
+      "change_pct": 0.46,
+      "price": 1284.7,
+      "price_time": "01:41 PM IST",
       "price_as_of": "11/12/2026",
       "price_unit": "",
-      "price_source": "NSE India direct quote API",
+      "price_source": "Google Finance direct RELIANCE quote",
       "news_query": "Reliance Industries share",
       "news_fetch_attempted_at": "2026-12-11T07:39:37.225562Z",
       "news_fetch_status": "cached",
@@ -14226,7 +13818,7 @@
           "source": "The Economic Times",
           "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNeDE2QzhBWGFwZ3lWdlFORlA4NDduTUdkUUh0TTQ4TnZxMUVJc09qNzY3R01FSFFiYXFJV2hOeWFDNDVhX1VKWDk5VU14R1BGeE5MeTNwVmF6b28yRlBNdU5mb2JMaGVjRTkxLXpNWlFldlNPS0Z4R05tMDhBV2w4OVdVU25sd2ZzQW5nVk0xTjRnX21hTnBoQ0VZajJJOGU1Z3JPbnBSbU1xWEJYMmVxTTViaGFpaERkcWVSOU41d244OXhNZHk5MFRvTjBaRW5CWUZLVXdfaWY1T1ZULXZSbkk2UE1yTnFVSEVUN2x5ZVJwTkNIMmZpVFM3MUQ4Q29WYlZROEdn?oc=5",
           "score": 0,
-          "age_h": 5.0,
+          "age_h": 5.1,
           "published_at": "2026-12-11T03:10:26Z"
         },
         {
@@ -14242,7 +13834,7 @@
           "source": "HDFC Sky",
           "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1VY3RIeG56OUJZSUxnbXUtOEMxQm9QdzRHaURrdnk4dXlfLVhBWXVJLVlEMl9TUk43ZkN3VE0tNGpJRTZEeWFLc3pNbzlNMDFnS3FYdXRDUWJlZE1qRjdyMnJsZk5uVldFbnk5X194MlNSLUxtbEJiRDdNRQ?oc=5",
           "score": 1,
-          "age_h": 21.8,
+          "age_h": 21.9,
           "published_at": "2026-12-10T10:22:17Z"
         },
         {
@@ -14258,7 +13850,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPdW5JV1dGdlpqVkxVSEY2amVVUW9FbkNHWVhiS1RPWENrdlFaVXEwanN1eTJDNXpZNlQ2ekdycFZ2cDBfaS1yMlhwMjE2UUM3N0d0Um5hNkF3bjBUZkdjTlpSbFktd3BmMDR5T2ZqVEI4dW02Ym40N0dYVER0RW40MjVwSHRvaVdXVHQzajNRN0pjZjJrc3lLcVRwMXh1TFNnTXItTlRpeWxWNlV0UjlaUnBEWU9JTElIMjBTT0xqNzM1ZmQxci1XSEVoR2pFVjU1ZDFhWdIB2gFBVV95cUxQZm8wcFM5bzN1c0tnV05ub2w0RmRPU29NTGI1VHBBendkMkxtQzRkZ1NmV3F5RVdCY1VsQWRkYkROb3lUTEtjRnhVRkdreHZmamhjY3QxQ2M3T1VjZjh4S1BtUERzU1BocjBqQUV6eW41NnFqeFB3Z0tOejJDa1U0bGUzUHdHLUY0NEtUUmd4ZlpyYkdELURqQVQ1dHpaZDhaaVpuVmpoSzhndkpqanBtZkl4bzZibU54SDBPQjBscmpqbEFJOVJDaUJzNlNnRHlWVE5GRHp3R29nQQ?oc=5",
           "score": -2,
-          "age_h": 22.7,
+          "age_h": 22.8,
           "published_at": "2026-12-10T09:27:19Z"
         },
         {
@@ -14302,7 +13894,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-11T06:32:04Z",
             "oldest_headline_published_at": "2026-12-10T09:27:19Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14315,7 +13907,7 @@
               "scanx.trade"
             ],
             "query": "Reliance Industries share",
-            "newest_headline_age_h": 1.67,
+            "newest_headline_age_h": 1.69,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -14509,12 +14101,12 @@
     },
     "HDFCBANK": {
       "type": "stock",
-      "change_pct": 1.55,
-      "price": 867.2,
+      "change_pct": 1.56,
+      "price": 867.35,
       "price_time": "01:41 PM IST",
       "price_as_of": "11/12/2026",
       "price_unit": "",
-      "price_source": "NSE India direct quote API",
+      "price_source": "Google Finance direct HDFCBANK quote",
       "news_query": "HDFC Bank share",
       "news_fetch_attempted_at": "2026-12-11T07:39:37.225562Z",
       "news_fetch_status": "cached",
@@ -14559,7 +14151,7 @@
           "source": "NDTV Profit",
           "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPUHdZcWVGcXVIRDMyakxTc2dlaFM3Rzk2ajhqRDhGUG5Yam1idzk2cUhuWnJmTDhrVkpDRkNmU3NRSlR3NHdRNzdwZHYtQXFYbVBFbUFVVFF6Q2JrTFYtaEVqRUVUZVBaNWVYNkpKWldnQXRIZHVfRk1XZkdrbDVtRTlXZEt2QlZpTTAtNm9fazAzQmFkc2czM0VwZXhxdFlISk9mcERlblc2aGJRSDJJZmVUXy1kR1VRLXNBVnp4Y2xZSzZJWnlydFlVQWEzUDM1bDAyNGVXUTRkLVNRcjg1VjRFZDhrSHdwUFBvN3lEdFpFRGdkbmJfVnd2WnZNMjhFeUHSAYoCQVVfeXFMTllwR2w1dWlkaVkyRHc5enVTaDZsZ2VuQmFJVlFIUUNNenVadTdEajJUcGIteGRZR3QtZkZBRzU5S29RU1RveU45ckVOVWxHWmxDM05lTUZlSFBpNmlfVTNhajJDY252VDA1N0VxdTBFUGc4TWlJczd4MXJiaEFqYjVoYjFsNG5wMG1ZZmVBdHNlRVhVR0hWMlBEUHJTQVViajVDMExHbnh6QmlUaDJFMXJHVHBEZS1RSGhvZmNvdUkxa21fdVBwMHpWWWN5Qmd1RnpBalFZbHYzd0pXTjY0MW9wd2xMRHJTMk1kTU1OV0JsZXMydTRzNnBtNGF4NGhialB6ZnpzOThyV3c?oc=5",
           "score": 0,
-          "age_h": 30.9,
+          "age_h": 31.0,
           "published_at": "2026-12-10T01:15:19Z"
         },
         {
@@ -14583,7 +14175,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQOE9EVEFiNHFjNmY0S3UzWFFVYzFxSms3U3c3a0hGNHFtY09BQ0ZIb2M3bVRySUY1cDhUWTlvUXZfRDdPTWxOSUJvTjhKdGhNNEFveE8yMUNmZkV0dmJDWHh6LXVZOUszcl9xd2lPQWh4V2lReHEwUkZyZXVJSFB4aFNkQjlRQmxNQ3Z4UzRHOHBoQ1RCMjRYaFVuTkZodjZTczd1b192eHFHR3Bxd1pRTC11TDFzZmllZGNkRFA0TTdBV0M3ZWtiU1IybEJtb0Q3eVlyUTNB?oc=5",
           "score": 0,
-          "age_h": 94.2,
+          "age_h": 94.3,
           "published_at": "2026-12-07T09:57:14Z"
         }
       ],
@@ -14613,7 +14205,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-11T06:17:54Z",
             "oldest_headline_published_at": "2026-12-10T13:35:10Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14623,7 +14215,7 @@
               "TradingView"
             ],
             "query": "HDFC Bank share",
-            "newest_headline_age_h": 1.9,
+            "newest_headline_age_h": 1.93,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -14817,12 +14409,12 @@
     },
     "TATAMOTORS": {
       "type": "stock",
-      "change_pct": 3.0,
-      "price": 265.75,
-      "price_time": "01:41 PM IST",
+      "change_pct": 2.97,
+      "price": 265.65,
+      "price_time": "01:39 PM IST",
       "price_as_of": "11/12/2026",
       "price_unit": "",
-      "price_source": "NSE India direct quote API",
+      "price_source": "Google Finance direct TMPV quote",
       "news_query": "Tata Motors Passenger Vehicles share",
       "news_fetch_attempted_at": "2026-12-11T07:39:37.225562Z",
       "news_fetch_status": "cached",
@@ -14843,7 +14435,7 @@
           "source": "MarketsMojo",
           "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPc04zMWY5UG9mTWF1MzZJUmdrUGk3anJ6cG5xMVRmUE9BMktkVldmZlNKZV8wcWFjdjUxOGUzamg1ZzFRazlTZjJUYkN4bWJXSDh1d0FndUJhQUFXNUlxMHFmZy1fRXlkTzJpUXJwUzkyaV9HdG1WOHkwYTJwMi1Zd1F4Uzk1V2YwUlp6anlmN0QwcS1NUDB2b1M5ZWg2T25WYVVPdzR6Zlp2d3UwaUIyZnUxM0M2UEdhOXlIWEl2YjZPeDROQndtOE50cEZiLXRCdUI4Y0xfOA?oc=5",
           "score": 2,
-          "age_h": 1.7,
+          "age_h": 1.8,
           "published_at": "2026-12-11T06:27:59Z"
         },
         {
@@ -14851,7 +14443,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPZXNRT0VRaGZ0UXFVZjlJc1VNT0p2VWJBNTV4TU15b2ZhQXowcXAxYjI3STc5S0JnMG9ULTdYTVdCQUk5eXVYQ2JPWW5RSUFnV1M4MzhkUlR3aHV5T2FqYWNBWktTQjREdll6Vl9GbmU2X0lzQWloZ0RxN3JuWXZobkltMi1FQXVMaVlPY1dXdEJWUjlacGlTaXdhUXAxLTVsXzVPQ056WnFkWThQMHB2OVVuYy10eXRZX0kxbnZ2azZXdEVUazRFVExJNWoxUUFKLXNvVtIB2gFBVV95cUxNTF9IRE5rZ1J3UFNPanY2VVREd0t6WmFCSllvcm9fNnY1MzNiLXpLQVRCN3RhYUdBV0J2a3JfeklDaWZwMFRqV2pvQzE5OE5SQnFjcFVpcktETS1JOXc1N2tYLXdLVWhXME9qNThQc3czZVlmNkltRktLbjlLeDB2RmpqUFZiemNRcUFLeGZQYndNRFcwc3VFR3E1NnNYWU5Mb3VvSkZqeW53bFhvNHRxQVRrMzh4a3M5MkN1alpya3I0S0FObXVmMUd1clNpQndHZnR1RldfU3VSQQ?oc=5",
           "score": 1,
-          "age_h": 2.5,
+          "age_h": 2.6,
           "published_at": "2026-12-11T05:40:26Z"
         },
         {
@@ -14875,7 +14467,7 @@
           "source": "The Indian Awaaz",
           "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYWIzOEZXUDlwaTZGOXRZckpCcUNyTktST0xpWnBXS0ZjZHVqS2EzVU9UUXE5c2dJZzFmeHUyNHZCR0piN2xfV2FINGxzTFN5TFdET1RISnA0VkdEOEVRY1MzcDZPeDJaSkpfZTZ0UWJvUnhBWHhCVlAxTmJoNkhZanB5dTI1VGdIdXI3ZFJlanZUbllpeUY3bXRqVFhFdmhQWk90M2RR?oc=5",
           "score": 0,
-          "age_h": 23.0,
+          "age_h": 23.1,
           "published_at": "2026-12-10T09:10:10Z"
         },
         {
@@ -14891,7 +14483,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOQ2t5QUwtLUl4NE5DZ1hTUFFWOTVPLTBDczdSbTV4NVZvQ0pXVXF3TS1IcVJFZWNZdUpzYW5tZVZSVUxBbHBpbmc2YlBGam00NkJBMThBbFlWNURWbHotMmlGdzhkVExhR2FQdmVKejMwaWd3cGk1TkkwZmhEV0dod25mMTYwRmdWbEJvVFBiS0I3Sm9fSTNXQkhOakhYT1JmNkhyWnpBNUNMd3ZVNVpSSFFsb2VBU25CdVVzaWdXWWMxbW9PNldaenBOUmpuY1hIREI1bGZR?oc=5",
           "score": 0,
-          "age_h": 88.8,
+          "age_h": 88.9,
           "published_at": "2026-12-07T15:21:58Z"
         }
       ],
@@ -14927,7 +14519,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-11T06:41:37Z",
             "oldest_headline_published_at": "2026-12-10T09:10:10Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14941,7 +14533,7 @@
               "scanx.trade"
             ],
             "query": "Tata Motors Passenger Vehicles share",
-            "newest_headline_age_h": 1.51,
+            "newest_headline_age_h": 1.53,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -15136,11 +14728,11 @@
     "HINDALCO": {
       "type": "stock",
       "change_pct": -0.38,
-      "price": 906.95,
+      "price": 906.9,
       "price_time": "01:41 PM IST",
       "price_as_of": "11/12/2026",
       "price_unit": "",
-      "price_source": "NSE India direct quote API",
+      "price_source": "Google Finance direct HINDALCO quote",
       "news_query": "Hindalco share",
       "news_fetch_attempted_at": "2026-12-11T07:39:37.225562Z",
       "news_fetch_status": "cached",
@@ -15185,7 +14777,7 @@
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNZURfQ0trNFd0RVpaeURpZ1hUcG5LZndlbXlTN3J5TTFxdXdaTlNYY3dhZHhUVmxtR2VMeS1wTy1kVU9pQ3RENGVYcXFaVmxVRVptRHo0dDV6cUdadU1ZZ3AtS0g1Z1pDazJtU3BZekZTUzNoLUQ5OF9PZFdDUEI1a1o2djU5VG41V1NtUHdRam1fbnhEWmp4VnpzcUt3NUt5YldoS0lOWUQ2eDdyRGhFMkdISWU4cHMtWkJTampkd1RpajdCVnVvZGRxTzB5R2JtczJ3bWJKcFF1T3RvTVNsYktDRmFNZ3BRdW1zcGs2M05GM0RHdENlUWVERzQyYWxnNWZscU9ZbFTSAY4CQVVfeXFMTU90bDI2RXg4WUg2Y2FnTlRKODdlbFotYU96aTBOSVJVdUV2YmV1M3A3VG1QRVhFQTFjS1lfekR3bHlGSXdhQnpnTW1ONzRiUWhrVHhKc20zUGE4THNibnRUZjJXMzRlQ19UQTRDWlJlMmdNUUFIdXZUbVpaLUxrMGZwZFVlVkZLc0pLcVYyblZLZk8zQmNWelZrMHBYc2RIQmlTMHFBVl9NSFZOY0duMTFlcm5rN2l5NXZYNGt2MEctTTZ6XzdMTkJEZk0zcndjV2ItdGZMX0dhNk9UaFl5RVc4TG5sSFkzdVNSUXE2ZW5UMU5MSmFKYUpLNDBwbGVmSWVZdUF6bnJOZ0pGWmRn?oc=5",
           "score": 0,
-          "age_h": 167.8,
+          "age_h": 167.9,
           "published_at": "2026-12-04T08:21:31Z"
         },
         {
@@ -15424,12 +15016,12 @@
     },
     "ADANIPORTS": {
       "type": "stock",
-      "change_pct": -0.35,
-      "price": 1876.3,
-      "price_time": "01:41 PM IST",
+      "change_pct": -0.38,
+      "price": 1875.6,
+      "price_time": "01:33 PM IST",
       "price_as_of": "11/12/2026",
       "price_unit": "",
-      "price_source": "NSE India direct quote API",
+      "price_source": "Google Finance direct ADANIPORTS quote",
       "news_query": "Adani Ports share",
       "news_fetch_attempted_at": "2026-12-11T07:39:37.225562Z",
       "news_fetch_status": "cached",
@@ -15713,12 +15305,12 @@
     },
     "COALINDIA": {
       "type": "stock",
-      "change_pct": 1.0,
-      "price": 389.75,
-      "price_time": "01:42 PM IST",
+      "change_pct": 0.93,
+      "price": 389.5,
+      "price_time": "01:43 PM IST",
       "price_as_of": "11/12/2026",
       "price_unit": "",
-      "price_source": "NSE India direct quote API",
+      "price_source": "Google Finance direct COALINDIA quote",
       "news_query": "Coal India share",
       "news_fetch_attempted_at": "2026-12-11T07:39:37.225562Z",
       "news_fetch_status": "cached",
@@ -15731,7 +15323,7 @@
           "source": "scanx.trade",
           "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPeU52Sl9PMXZYWHQ4NU9HUTIxTGx5QzNJOU1Qc2ljMk9iSXlFTC1WWEYzUUFodFhTQ1kzdEtZdFJSOTZ1SWlrYnBCSlVyVFpfeXBjei1FdTh3V28wbmpwM2gtQ0hHcHc2cGJ1cV8tcWVMSWM3OXNyZ0NFQ3NkOXZTN2FtNUpmd21FMjJieXA1YkxWUExRX25ub2lnTlpWbC1ibGI2SzJ5WjZZRGI0U3otc2kzdDVRdGd3QzcwTWJUVmdiNllWMVVzS29MUWM?oc=5",
           "score": 0,
-          "age_h": 10.6,
+          "age_h": 10.7,
           "published_at": "2026-12-10T21:33:38Z"
         },
         {
@@ -15739,7 +15331,7 @@
           "source": "Univest",
           "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOOHdYdG5fajZBYUlEbTVoRURwTTRxUlZIRV92bm5uV25iSFJNdVBnN3NpNWVuVGhGZTROS1pjNXVWU0VKalhQMVMyaC13Tl9DNjBJYW9mQzhQd2NmWEo1VldyazlGTXJSSm02em1lQldZMnRqdUZuU0NsemRGYU1UWFhPNE5OR0kxNTg0?oc=5",
           "score": 0,
-          "age_h": 22.1,
+          "age_h": 22.2,
           "published_at": "2026-12-10T10:04:00Z"
         },
         {
@@ -15817,7 +15409,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-10T21:33:38Z",
             "oldest_headline_published_at": "2026-12-10T10:04:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -15827,7 +15419,7 @@
               "scanx.trade"
             ],
             "query": "Coal India share",
-            "newest_headline_age_h": 10.64,
+            "newest_headline_age_h": 10.66,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -16021,12 +15613,12 @@
     },
     "EICHERMOT": {
       "type": "stock",
-      "change_pct": 0.94,
-      "price": 8329.5,
-      "price_time": "01:42 PM IST",
-      "price_as_of": "11/12/2026",
+      "change_pct": null,
+      "price": null,
+      "price_time": null,
+      "price_as_of": "2026-12-10",
       "price_unit": "",
-      "price_source": "NSE India direct quote API",
+      "price_source": null,
       "news_query": "Eicher Motors share",
       "news_fetch_attempted_at": "2026-12-11T07:39:37.225562Z",
       "news_fetch_status": "cached",
@@ -16039,7 +15631,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPZXNRT0VRaGZ0UXFVZjlJc1VNT0p2VWJBNTV4TU15b2ZhQXowcXAxYjI3STc5S0JnMG9ULTdYTVdCQUk5eXVYQ2JPWW5RSUFnV1M4MzhkUlR3aHV5T2FqYWNBWktTQjREdll6Vl9GbmU2X0lzQWloZ0RxN3JuWXZobkltMi1FQXVMaVlPY1dXdEJWUjlacGlTaXdhUXAxLTVsXzVPQ056WnFkWThQMHB2OVVuYy10eXRZX0kxbnZ2azZXdEVUazRFVExJNWoxUUFKLXNvVtIB2gFBVV95cUxNTF9IRE5rZ1J3UFNPanY2VVREd0t6WmFCSllvcm9fNnY1MzNiLXpLQVRCN3RhYUdBV0J2a3JfeklDaWZwMFRqV2pvQzE5OE5SQnFjcFVpcktETS1JOXc1N2tYLXdLVWhXME9qNThQc3czZVlmNkltRktLbjlLeDB2RmpqUFZiemNRcUFLeGZQYndNRFcwc3VFR3E1NnNYWU5Mb3VvSkZqeW53bFhvNHRxQVRrMzh4a3M5MkN1alpya3I0S0FObXVmMUd1clNpQndHZnR1RldfU3VSQQ?oc=5",
           "score": 1,
-          "age_h": 2.5,
+          "age_h": 2.6,
           "published_at": "2026-12-11T05:40:26Z"
         },
         {
@@ -16047,7 +15639,7 @@
           "source": "Univest",
           "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1rVEVnWlZLSU00Tm9WX1I3Rm42NzREcHhHWHdoMllMbnM5UDR6Q1ZOMjU2bGVtc1ZzR1FQTWhaUGdXX203ZTdwLUswc1NIbDBtdDZJT1Z6ZmNVTnk3aWh4MWZOSFllX01UMjczbHVB?oc=5",
           "score": 0,
-          "age_h": 51.0,
+          "age_h": 51.1,
           "published_at": "2026-12-09T05:10:00Z"
         },
         {
@@ -16125,7 +15717,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-11T05:40:26Z",
             "oldest_headline_published_at": "2026-12-11T05:40:26Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -16134,7 +15726,7 @@
               "Business Standard"
             ],
             "query": "Eicher Motors share",
-            "newest_headline_age_h": 2.53,
+            "newest_headline_age_h": 2.55,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -16330,10 +15922,10 @@
       "type": "stock",
       "change_pct": 0.52,
       "price": 9323.0,
-      "price_time": "01:42 PM IST",
+      "price_time": "01:41 PM IST",
       "price_as_of": "11/12/2026",
       "price_unit": "",
-      "price_source": "NSE India direct quote API",
+      "price_source": "Google Finance direct APOLLOHOSP quote",
       "news_query": "Apollo Hospitals share",
       "news_fetch_attempted_at": "2026-12-11T07:39:37.225562Z",
       "news_fetch_status": "cached",
@@ -16623,12 +16215,12 @@
     },
     "SBIN": {
       "type": "stock",
-      "change_pct": 0.65,
-      "price": 1137.9,
-      "price_time": "01:41 PM IST",
+      "change_pct": 0.58,
+      "price": 1137.1,
+      "price_time": "01:43 PM IST",
       "price_as_of": "11/12/2026",
       "price_unit": "",
-      "price_source": "NSE India direct quote API",
+      "price_source": "Google Finance direct SBIN quote",
       "news_query": "SBI share",
       "news_fetch_attempted_at": "2026-12-11T07:39:37.225562Z",
       "news_fetch_status": "cached",
@@ -16673,7 +16265,7 @@
           "source": "Upstox",
           "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1iR3N0X3ZRWmNrR0l0TFpyRkl1R1JfamY0Y1VkdnBsQmxIRWtjNWxPWlhhVElkY01BdlhmNnZNcktvRWdZMmtReWNVTTFmOVotUXp0QkxyTTBjN2gyWTdTVWh1bmtyMU9oMF9OYlpIZUg?oc=5",
           "score": 0,
-          "age_h": 14.3,
+          "age_h": 14.4,
           "published_at": "2026-12-10T17:51:22Z"
         },
         {
@@ -16697,7 +16289,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPaFRKcnQzaXlkc05EVzZSRWlFOUNVYW5nUWo5c1hMNmZQd0U3R1hDa2lqaUVlUHFMbDZzb3dLQlpkUXlLTUxEVEdHWHFoV1BQeTM3alZXWDRRVXloQ1ZET2NnaktKNk9xa0RSQm05ZktWbTRjXzZsREFYd3VYMV94TEp4QWNYMDhIYURVUnhOX3hhVjJyenNWOA?oc=5",
           "score": 0,
-          "age_h": 23.6,
+          "age_h": 23.7,
           "published_at": "2026-12-10T08:33:59Z"
         }
       ],
@@ -16727,7 +16319,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T08:12Z",
+            "observed_at": "2026-12-11T08:13Z",
             "newest_headline_published_at": "2026-12-11T07:18:14Z",
             "oldest_headline_published_at": "2026-12-10T08:33:59Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -16742,7 +16334,7 @@
               "scanx.trade"
             ],
             "query": "SBI share",
-            "newest_headline_age_h": 0.9,
+            "newest_headline_age_h": 0.92,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -63800,298 +63392,27 @@
     "as_of": "10-Dec-2026",
     "fii": 4985.56,
     "dii": 3944.39,
-    "stale": false,
-    "as_of_run": "2026-12-11T08:12Z"
+    "stale": true,
+    "as_of_run": "2026-12-11T08:12Z",
+    "error": "FII/DII नहीं मिला: HTTP Error 403: "
   },
   "participant_oi": {
-    "ok": true,
-    "stale": false,
-    "date": "2026-12-10",
+    "ok": false,
+    "stale": true,
+    "date": null,
     "source": "NSE official participant-wise OI",
-    "scope": "F&O participant totals; stock F&O is aggregate, not per individual stock",
-    "participants": {
-      "CLIENT": {
-        "future_index_long": 160062,
-        "future_index_short": 80748,
-        "index_call_long": 3961901,
-        "index_call_short": 3702458,
-        "index_put_long": 2668160,
-        "index_put_short": 3152641,
-        "future_stock_long": 3287374,
-        "future_stock_short": 264701,
-        "stock_call_long": 2384466,
-        "stock_call_short": 1183256,
-        "stock_put_long": 818457,
-        "stock_put_short": 980316,
-        "future_index_net": 79314,
-        "index_call_net": 259443,
-        "index_put_net": -484481,
-        "future_stock_net": 3022673
-      },
-      "DII": {
-        "future_index_long": 44254,
-        "future_index_short": 25893,
-        "index_call_long": 10765,
-        "index_call_short": 1463,
-        "index_put_long": 57969,
-        "index_put_short": 1674,
-        "future_stock_long": 348212,
-        "future_stock_short": 4538140,
-        "stock_call_long": 21713,
-        "stock_call_short": 487675,
-        "stock_put_long": 44302,
-        "stock_put_short": 23980,
-        "future_index_net": 18361,
-        "index_call_net": 9302,
-        "index_put_net": 56295,
-        "future_stock_net": -4189928
-      },
-      "FII": {
-        "future_index_long": 46560,
-        "future_index_short": 131263,
-        "index_call_long": 652495,
-        "index_call_short": 843619,
-        "index_put_long": 803229,
-        "index_put_short": 516855,
-        "future_stock_long": 3501127,
-        "future_stock_short": 2631916,
-        "stock_call_long": 245267,
-        "stock_call_short": 351390,
-        "stock_put_long": 313335,
-        "stock_put_short": 236401,
-        "future_index_net": -84703,
-        "index_call_net": -191124,
-        "index_put_net": 286374,
-        "future_stock_net": 869211
-      },
-      "PRO": {
-        "future_index_long": 29848,
-        "future_index_short": 42820,
-        "index_call_long": 1116110,
-        "index_call_short": 1193731,
-        "index_put_long": 1011111,
-        "index_put_short": 869298,
-        "future_stock_long": 732817,
-        "future_stock_short": 434773,
-        "stock_call_long": 982197,
-        "stock_call_short": 1611322,
-        "stock_put_long": 934731,
-        "stock_put_short": 870128,
-        "future_index_net": -12972,
-        "index_call_net": -77621,
-        "index_put_net": 141813,
-        "future_stock_net": 298044
-      }
-    },
-    "two_days_ago_date": "2026-12-08",
+    "error": "NSE returned HTTP 403",
+    "participants": {},
+    "two_days_ago_date": null,
     "changes": {
-      "ok": true,
-      "prev_date": "2026-12-09",
-      "by_group": {
-        "FII": {
-          "future_index_long": 3043,
-          "future_index_short": 230,
-          "index_call_long": 125619,
-          "index_call_short": 229014,
-          "index_put_long": 21161,
-          "index_put_short": -6547
-        },
-        "DII": {
-          "future_index_long": -3740,
-          "future_index_short": -2750,
-          "index_call_long": -300,
-          "index_call_short": -146,
-          "index_put_long": -726,
-          "index_put_short": -14
-        },
-        "PRO": {
-          "future_index_long": -7957,
-          "future_index_short": 2911,
-          "index_call_long": 308318,
-          "index_call_short": 357789,
-          "index_put_long": 219772,
-          "index_put_short": 106141
-        },
-        "CLIENT": {
-          "future_index_long": 5640,
-          "future_index_short": -3405,
-          "index_call_long": 1190460,
-          "index_call_short": 1037440,
-          "index_put_long": 234291,
-          "index_put_short": 374916
-        }
-      }
+      "ok": false,
+      "prev_date": null,
+      "by_group": {}
     }
   },
-  "participant_oi_previous_day": {
-    "ok": true,
-    "stale": false,
-    "date": "2026-12-09",
-    "source": "NSE official participant-wise OI",
-    "scope": "F&O participant totals; stock F&O is aggregate, not per individual stock",
-    "participants": {
-      "CLIENT": {
-        "future_index_long": 154422,
-        "future_index_short": 84153,
-        "index_call_long": 2771441,
-        "index_call_short": 2665018,
-        "index_put_long": 2433869,
-        "index_put_short": 2777725,
-        "future_stock_long": 3232048,
-        "future_stock_short": 266224,
-        "stock_call_long": 2180394,
-        "stock_call_short": 1132634,
-        "stock_put_long": 838794,
-        "stock_put_short": 950539,
-        "future_index_net": 70269,
-        "index_call_net": 106423,
-        "index_put_net": -343856,
-        "future_stock_net": 2965824
-      },
-      "DII": {
-        "future_index_long": 47994,
-        "future_index_short": 28643,
-        "index_call_long": 11065,
-        "index_call_short": 1609,
-        "index_put_long": 58695,
-        "index_put_short": 1688,
-        "future_stock_long": 340386,
-        "future_stock_short": 4551817,
-        "stock_call_long": 20017,
-        "stock_call_short": 475254,
-        "stock_put_long": 44340,
-        "stock_put_short": 23325,
-        "future_index_net": 19351,
-        "index_call_net": 9456,
-        "index_put_net": 57007,
-        "future_stock_net": -4211431
-      },
-      "FII": {
-        "future_index_long": 43517,
-        "future_index_short": 131033,
-        "index_call_long": 526876,
-        "index_call_short": 614605,
-        "index_put_long": 782068,
-        "index_put_short": 523402,
-        "future_stock_long": 3525520,
-        "future_stock_short": 2579390,
-        "stock_call_long": 243248,
-        "stock_call_short": 321420,
-        "stock_put_long": 291767,
-        "stock_put_short": 236829,
-        "future_index_net": -87516,
-        "index_call_net": -87729,
-        "index_put_net": 258666,
-        "future_stock_net": 946130
-      },
-      "PRO": {
-        "future_index_long": 37805,
-        "future_index_short": 39909,
-        "index_call_long": 807792,
-        "index_call_short": 835942,
-        "index_put_long": 791339,
-        "index_put_short": 763157,
-        "future_stock_long": 724014,
-        "future_stock_short": 424537,
-        "stock_call_long": 972848,
-        "stock_call_short": 1487199,
-        "stock_put_long": 901114,
-        "stock_put_short": 865322,
-        "future_index_net": -2104,
-        "index_call_net": -28150,
-        "index_put_net": 28182,
-        "future_stock_net": 299477
-      }
-    }
-  },
-  "participant_oi_two_days_ago": {
-    "ok": true,
-    "stale": false,
-    "date": "2026-12-08",
-    "source": "NSE official participant-wise OI",
-    "scope": "F&O participant totals; stock F&O is aggregate, not per individual stock",
-    "participants": {
-      "CLIENT": {
-        "future_index_long": 153321,
-        "future_index_short": 84107,
-        "index_call_long": 2251626,
-        "index_call_short": 2220232,
-        "index_put_long": 2063144,
-        "index_put_short": 2419640,
-        "future_stock_long": 3192248,
-        "future_stock_short": 257777,
-        "stock_call_long": 2048026,
-        "stock_call_short": 1096456,
-        "stock_put_long": 810386,
-        "stock_put_short": 916339,
-        "future_index_net": 69214,
-        "index_call_net": 31394,
-        "index_put_net": -356496,
-        "future_stock_net": 2934471
-      },
-      "DII": {
-        "future_index_long": 49735,
-        "future_index_short": 29043,
-        "index_call_long": 10865,
-        "index_call_short": 1246,
-        "index_put_long": 56066,
-        "index_put_short": 1764,
-        "future_stock_long": 330271,
-        "future_stock_short": 4527145,
-        "stock_call_long": 8801,
-        "stock_call_short": 451540,
-        "stock_put_long": 44889,
-        "stock_put_short": 21876,
-        "future_index_net": 20692,
-        "index_call_net": 9619,
-        "index_put_net": 54302,
-        "future_stock_net": -4196874
-      },
-      "FII": {
-        "future_index_long": 45046,
-        "future_index_short": 131534,
-        "index_call_long": 508221,
-        "index_call_short": 545489,
-        "index_put_long": 679632,
-        "index_put_short": 428531,
-        "future_stock_long": 3514719,
-        "future_stock_short": 2562148,
-        "stock_call_long": 233100,
-        "stock_call_short": 306109,
-        "stock_put_long": 275581,
-        "stock_put_short": 231518,
-        "future_index_net": -86488,
-        "index_call_net": -37268,
-        "index_put_net": 251101,
-        "future_stock_net": 952571
-      },
-      "PRO": {
-        "future_index_long": 39506,
-        "future_index_short": 42924,
-        "index_call_long": 686780,
-        "index_call_short": 690525,
-        "index_put_long": 709572,
-        "index_put_short": 658480,
-        "future_stock_long": 717139,
-        "future_stock_short": 407307,
-        "stock_call_long": 957337,
-        "stock_call_short": 1393159,
-        "stock_put_long": 876065,
-        "stock_put_short": 837188,
-        "future_index_net": -3418,
-        "index_call_net": -3745,
-        "index_put_net": 51092,
-        "future_stock_net": 309832
-      }
-    }
-  },
-  "retail_mood": {
-    "ce_pct": 51.7,
-    "pe_pct": 45.8,
-    "bias": "Bullish",
-    "date": "2026-12-10",
-    "adj": 0.59
-  },
+  "participant_oi_previous_day": {},
+  "participant_oi_two_days_ago": {},
+  "retail_mood": null,
   "market_news": {
     "ok": true,
     "items": [
@@ -64102,7 +63423,7 @@
         "link": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQUF9ncUpXRnVWR1ZGdWVUWHlKTFNlTEd3bVFkaVhsWVNGcDZVbUI0N0ZldkNZRHBSZmhCd1FGYXdhLWl0anBnT3MxUjhReTVkOWRTNXBDeklMbFZfLVF0c0wwSnJRaFhUbTlhNnh0bnFKc0tiMzdUR1RTcVdNUm9lQzFieUlnYndBLVdSVm5JbGRiT2pHUmQ0dDRySF9jWVhxTXc5Z1JfUFBNS3VlU3dEX3VCaFBKaHV0cEI3eDhVcHo4ZFFrckRtU3h0SVNKVDBOaWMwNFlEYXNlWml4RENPQXh5dTZFckhLcTA5WlN5YXFtdlFBamZET3BDejdTWHd2LVN4dXVjYXprbjlHVXVZUDVObllfR0tOTWgtd3lBcEhZYnPSAagCQVVfeXFMUHdCRzc0TmpNeVRJVTNmbFN1UUVFczJ1TENhazNXdFpYaDMwY05Jbl9PWF9lRTcyUXhMOGZqSlpBMEs3dm1zVmNkRG50bHBOX1ZCdjJoYWs0b1ZNclNGQ2FHbU9RSFBrUkhSRzdjeHpnS1BWLUZMcEhoalhnNW5EU3owNzJoTWFlUjhWTV8wTTRqUmM2NFo1WUJRZ1FfTjA2S041NURIOTlYOFJIMVdRV2VPV1F5LTVZV01LcG1LcGsyTW5fZ0JqYjVzaXRYblVTejI1My1mWXUxMjAycHJ6ektkekUzREFieG13eGJJb2FXUEloV3paNF9NRU9KVUxSak4yUDhlNERpVzc0cmpqQ1lOY2dyVDJkMndQSFZMeWtrNktuZlNzUmY?oc=5",
         "score": 1,
         "impact": "तटस्थ",
-        "age_h": 0.0
+        "age_h": 0.1
       },
       {
         "topic": "भारतीय बाज़ार",
@@ -64111,7 +63432,7 @@
         "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOblVIZlpIQmRTWVlicHJ2cGI1ZHQyYmowLVo1QnEyME1FOFNTWXB1eEY5VkhDc2pQdDBNTTU4Zy0xZWxzS0RUMXVFMXBEMVlhbUJsd0M0WFp0Y1lpWnY2WG91V0VpMXlGVG82TmZnVlphb29ENUxPbEZiMXRjREhpTlZtMkd6RmNTQlo5ZG1UUlZOSnBUYllSNC0ybXR3WGZzU0VYVmtodDNBWEJkSDl1THk5UzBzUXRkNE4wbHoyZDFWa1VwNXZDZEFseThSczBYbTFaUW1DbzhoVmlDNzlFVl9kSEo5MnJ1Zks2UXItWWJMdDl0XzZGSkF5SlJaRXU2d2hnZ0xIWEtRLTd1N0ZkT18yLTVDcTVV0gGeAkFVX3lxTE9oUWhXYm1XN01ycFBRc1paNm85ZTBma1pRdThHbU5yY01USkNzZjlhUVhpSUJ1SkxvSjBTZEVHVWJib2lKREhRZGg4UnFQd1l0ZUpHT3UxYVJ0bUxfNXpHajhVdXdlVXAzNkowcUxrMXVadE9rNWJIUjNwY0J5d1ZaSEY2eU5RLVkyY0V5anNEZ2xNemloNXN4N3FwRDd0Qy1nTkkxVkkzRU8zd3pIb2oxWVhzR25rS09tWnZZeDdDTDFieWpURXNQZ3FheUF6SEZ6MnI1cTZNeWtYZnp0RENIZDdwdWZsaG5PSzh6Vm4tbWJXbGFGOUVpLVNoVmh5TVJaM2VBUjQyejFrS3ZrSVVMQlRpd2RZWTY2aG8xWXc?oc=5",
         "score": 3,
         "impact": "सकारात्मक असर",
-        "age_h": 0.2
+        "age_h": 0.3
       },
       {
         "topic": "भारतीय बाज़ार",
@@ -64150,6 +63471,15 @@
         "age_h": 3.2
       },
       {
+        "topic": "भारतीय बाज़ार",
+        "title": "Sensex, Nifty Flat Amid Global Weakness & Fed Concerns",
+        "source": "Rediff MoneyWiz",
+        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeFMyLVV2U1dnSllvS0czMno2QnV1NnkyQUFHU2xzWFlUbE9hMUlMM0pKYjFfOW04bDJuTmNBaE50Z2dnX1lCU1pjQVlfZmY3V2lEdEstYWRsQ3AwNkNvNTVWdVF6SEhLRXNWTmRGdV9ycE5xcWJYNG51VjBDcHhWQm5zUHlMN3dQMTJ4Ql9TY0cwU24yWUFELXNQWXZla1Y5WmVqMHhR0gGrAUFVX3lxTFBNY05ZQ3ctSmV6anlkRkhUOGlaNUp2SlBxQUJGVERrbWJzWU85YVZSMjF6ejlrMDhNWGlYR1VKSGUzU2N0RUlBM1VjSUpycGFZQXVSTDJfaDAtclBnY0ZHam5kQVZ2ZHVORENJTXZ2UU9DakttMFBiUkM2ZHo3OVhlQVZ3MkFhanktOFBrR3ZEWjZqVnFURVFzY0E4TE05SUVMUEhaT2gza1B3RQ?oc=5",
+        "score": 0,
+        "impact": "तटस्थ",
+        "age_h": 3.3
+      },
+      {
         "topic": "कच्चा तेल",
         "title": "Oil Prices Today, December 11, 2026: Brent Falls 2% To $88.4 As Iran War Risk Premium Eases",
         "source": "HDFC Sky",
@@ -64183,7 +63513,7 @@
         "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5sZXdMb0w0QURnZmZHNUZtNkVULU02UGxJRXhGRVc3T25KVHBCbEdReF9WbVNBMHVKZ2lVZlVWd3JKRWZmU2d6ZjZ0b3FtWEgyTEthSjZkdFdYYkI5NnRyYzlRZ2dkWkpBZURPMURNd9IBdEFVX3lxTFBKeTBFc1F5ZTNtenB6dzRSNE1sTWR4dDlQcWtCMHJMQXcxbGFkOG1seUJIQ1lQMzNvcnNkeF81SWRSMnIzZkdXemVUSlMyT1VWY0FhdFJfZGxnT2p6RVZ2SFk5R3F4cEl4dXhOQnBzUm1FaUJf?oc=5",
         "score": -1,
         "impact": "तटस्थ",
-        "age_h": 3.8
+        "age_h": 3.9
       },
       {
         "topic": "व्यापार और टैरिफ",
@@ -64193,19 +63523,10 @@
         "score": 0,
         "impact": "तटस्थ",
         "age_h": 3.9
-      },
-      {
-        "topic": "कच्चा तेल",
-        "title": "Crude Oil Price Today: Brent Falls to $89, Heads for Nearly 3% Weekly Loss as Supply Outlook Improves",
-        "source": "Kotak Neo",
-        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOMHRSak9IZ0ZZOVdDdTItWXFCZThUeXVINjRYSjdzUVhKY04xVEFFT25fbW1ORWlERXRGNkd4RWMtNzBlenp2ZXItb24wSHpOZGd0LU1sM1lnbnZ3NWY1cG9fLWMtUThRNW9LQWd3azV4V2VycEF4dTBPZGpmRmhvTF9mMXBGRzVHaGJ5Ym9FX3R0QkoxMnJaWUtDZWtrVURxbDlfV01CbG5qUWNLTERCZ0hDQkx6bkQ5endiYVBYOVdULWtWSXhyZ0Uxc19NaUN5eXhZT1NCV0lzTm9OV2FRTlVn?oc=5",
-        "score": -2,
-        "impact": "नकारात्मक असर",
-        "age_h": 4.7
       }
     ],
     "stale": false,
-    "as_of": "2026-12-11T08:12Z"
+    "as_of": "2026-12-11T08:13Z"
   },
   "trends": {
     "ok": true,
@@ -65619,8 +64940,8 @@
     "crowd_net_score": 5.9,
     "client_included": false,
     "client_diagnostic_only": true,
-    "client_diagnostic_available": true,
-    "client_adjustment_diagnostic": 0.59,
+    "client_diagnostic_available": false,
+    "client_adjustment_diagnostic": null,
     "client_excluded_reason": "NSE participant OI has not demonstrated a validated out-of-sample predictive edge; it remains diagnostic only."
   },
   "signals": {
@@ -68678,10 +67999,10 @@
         "vol_data": true,
         "held_minutes": 29,
         "price_at_change": 1284.0,
-        "price_after": null,
-        "move_pct": null,
-        "after_minutes": null,
-        "direction": null
+        "price_after": 1284.0,
+        "move_pct": 0.0,
+        "after_minutes": 1,
+        "direction": "लगभग स्थिर"
       }
     ],
     "watch": [
