@@ -206,7 +206,7 @@ def _trends_once() -> dict:
         "stale": False,
         "source": "Google Trends Related Queries · Top + Rising · India",
         "source_data_time": now.isoformat(),
-        "valid_until_utc": min(next_crowd_mood_slot_utc(now), stamp.astimezone(dt.timezone.utc) + dt.timedelta(minutes=45)).isoformat(),
+        "valid_until_utc": next_crowd_mood_slot_utc(now).isoformat(),
         "source_timeframe": "now 7-d",
         "today_basis": "now_7d_related_queries",
         "bullish_pct": pct,
