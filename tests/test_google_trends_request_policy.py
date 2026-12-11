@@ -48,7 +48,7 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertAlmostEqual(wait_seconds, 15.0, places=3)
         gap_mock.assert_not_called()
 
-    def test_ten_minute_budget_is_checked_after_scan_finishes(self):
+    def test_fifteen_minute_budget_is_checked_after_scan_finishes(self):
         import requests
 
         clock = [0.0]
@@ -93,7 +93,7 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
                             perform_requests()
 
         self.assertEqual(len(calls), 2)
-        self.assertEqual(clock[0], 135.0)
+        self.assertEqual(clock[0], 120.0)
         self.assertIn("one retry at 2 minutes", str(raised.exception))
         gap_mock.assert_not_called()
 
@@ -125,7 +125,7 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
 
         self.assertEqual(result.status_code, 200)
         self.assertEqual(len(calls), 2)
-        self.assertEqual(clock[0], 60.0)
+        self.assertEqual(clock[0], 45.0)
 
     def test_pdmp_disables_secondary_asset_trends_batches(self):
         self.assertFalse(should_refresh_asset_search(True, "workflow_dispatch"))
