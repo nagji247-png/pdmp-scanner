@@ -15,7 +15,7 @@ on:
   schedule:
     # Independent daily retries so the report is not dependent on another workflow event.
     - cron: "0 3 * * 1-5"  # 08:30 IST, after CM/OI morning catch-up
-    - cron: "30 3 * * 1-5" # 09:00 IST final morning retry
+    - cron: "0 4 * * 1-5"  # 09:30 IST after the final CM catch-up
 
 permissions:
   contents: write
