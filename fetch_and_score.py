@@ -6065,7 +6065,28 @@ def fetch_trends():
     except Exception as exc:
         return {"ok":False,"stale":False,"error":f"pytrends नहीं मिला: {exc}"}
     try:
-        return _termux_24h_google_trends()
+        result = _termux_24h_google_trends()
+        groups = result.get("search_groups") or {}
+        terms = result.get("crowd_terms") or []
+        direction_counts = {
+            direction: sum(1 for item in terms if item.get("dir") == direction)
+            for direction in ("bull", "bear", "neutral")
+        }
+        if (
+            result.get("ok") is not True
+            or groups.get("groups") != 10
+            or groups.get("keywords") != 35
+            or groups.get("requests_completed") != 10
+            or len(terms) != 35
+            or direction_counts != {"bull": 16, "bear": 16, "neutral": 3}
+        ):
+            raise ValueError(
+                "PDMP Google Trends invariant failed: expected exactly "
+                "35 keywords, 10 groups, and 16/16/3 directional phrases; "
+                f"groups={groups!r}, terms={len(terms)}, directions={direction_counts!r}"
+            )
+        print("PDMP_GOOGLE_TRENDS_SCAN_VALIDATED keywords=35 groups=10 bullish=16 bearish=16 neutral=3")
+        return result
     except Exception as exc:
         message=str(exc); limited=is_google_trends_rate_limited(message)
         print(f"Google Trends Termux 24h failed: rate_limited={limited} reason={message[:320]}")
