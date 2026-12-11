@@ -55,14 +55,14 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
 
         @_google_trends_request_throttle_for_test
         def slow_scan():
-            clock[0] = 601.0
+            clock[0] = 901.0
             return {"ok": True}
 
         with patch("fetch_and_score.time.monotonic", side_effect=lambda: clock[0]):
             with self.assertRaises(requests.exceptions.Timeout) as raised:
                 slow_scan()
 
-        self.assertIn("10-minute total scan budget", str(raised.exception))
+        self.assertIn("15-minute total scan budget", str(raised.exception))
 
     def test_google_http_429_retries_exactly_once_after_two_minutes(self):
         import requests
@@ -96,6 +96,36 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertEqual(clock[0], 120.0)
         self.assertIn("one retry at 2 minutes", str(raised.exception))
         gap_mock.assert_not_called()
+
+    def test_google_http_429_honors_retry_after_header(self):
+        import requests
+        from unittest.mock import Mock
+
+        calls = []
+        clock = [0.0]
+
+        def fake_request(session, method, url, *args, **kwargs):
+            calls.append((method.upper(), url))
+            response = Mock()
+            response.status_code = 429 if len(calls) == 1 else 200
+            response.headers = {"Retry-After": "45"} if len(calls) == 1 else {}
+            return response
+
+        def fake_sleep(seconds):
+            clock[0] += seconds
+
+        @_google_trends_request_throttle_for_test
+        def perform_requests():
+            return requests.Session().get("https://trends.google.com/trends/api/explore")
+
+        with patch("requests.sessions.Session.request", new=fake_request):
+            with patch("fetch_and_score.time.monotonic", side_effect=lambda: clock[0]):
+                with patch("fetch_and_score.time.sleep", side_effect=fake_sleep):
+                    result = perform_requests()
+
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(clock[0], 45.0)
 
     def test_pdmp_disables_secondary_asset_trends_batches(self):
         self.assertFalse(should_refresh_asset_search(True, "workflow_dispatch"))
