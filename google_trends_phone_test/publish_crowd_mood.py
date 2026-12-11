@@ -25,20 +25,20 @@ OUTPUT = ROOT / "crowd_mood_phone.json"
 ANCHOR = "nifty"
 BULL_TERMS = ["market rally","market recovery","nifty breakout","stock market gains","बाजार में तेजी","शेयर बाजार में तेजी","निफ्टी में तेजी","बाजार में चढ़ाव","nifty rally","sensex rally","bank nifty breakout","stocks to buy","सेंसेक्स में तेजी","बैंक निफ्टी में तेजी","निफ्टी ऊपर जाएगा","शेयर खरीदने चाहिए"]
 BEAR_TERMS = ["market fall","market crash","market correction","market sell-off","बाजार में गिरावट","शेयर बाजार में गिरावट","निफ्टी में गिरावट","बाजार में बिकवाली","nifty correction","sensex correction","nifty sell on rise","sensex crash","निफ्टी में करेक्शन","सेंसेक्स में करेक्शन","तेजी पर बिकवाली","सेंसेक्स में भारी गिरावट"]
-NEUTRAL_TERMS = ["nifty today","sensex today","share market","option chain","निफ्टी आज","सेंसेक्स आज","शेयर बाजार","शेयर बाजार आज"]
+NEUTRAL_TERMS = ["nifty today","sensex live","stock market today"]
 GROUPS = {
     "bull": ["bull_1", "bull_2", "bull_3", "bull_4"],
     "bear": ["bear_1", "bear_2", "bear_3", "bear_4"],
-    "neutral": ["neutral_1", "neutral_2"],
+    "neutral": ["neutral_1"],
 }
-EXPECTED_GROUP_COUNT = 11
+EXPECTED_GROUP_COUNT = 10
 CROWD_EXTREME, CROWD_LOW = 70, 30
 MIN_SIDE_WEIGHT = 0.01
 BULL_WORDS = set("""target rally rise up high record buy bull bullish jump surge gain breakout recovery recover bounce uptrend teji tez badhega badhegi upar chadhega chadhav टारगेट रैली तेज़ी तेजी उछाल ऊपर बुलिश खरीद बढ़ेगा बढ़ेगी रिकवरी ब्रेकआउट""".split())
 BEAR_WORDS = set("""fall crash down drop low sell bear bearish slump decline sell-off selloff correction correct downtrend weakness girawat girega giregi neeche mandi tutega गिरावट गिरेगा गिरेगी नीचे मंदी बेयरिश बिकवाली टूटेगा करेक्शन""".split())
 NEUTRAL_WORDS = set("""sideways sideway flat stable stability rangebound range-bound consolidation consolidating unchanged steady today live price option chain prediction current आज लाइव भाव कीमत ऑप्शन चेन भविष्यवाणी वर्तमान सपाट स्थिर""".split())
 INFO_WORDS = set("""news chart index market stock share sensex nifty bank expiry what meaning history hours volume oi fii dii समाचार चार्ट शेयर बाजार बाज़ार निफ्टी सेंसेक्स बैंक ऑप्शन चेन भविष्यवाणी""".split())
-EXPECTED_KEYWORD_COUNT = 40
+EXPECTED_KEYWORD_COUNT = 35
 MAX_TIME_DRIFT_HOURS = 6.0
 IST = timezone(timedelta(hours=5, minutes=30))
 
