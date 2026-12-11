@@ -76,6 +76,9 @@ on:
     - cron: "30 16 * * 1-5" # 22:00 IST
     - cron: "0 17 * * 1-5"  # 22:30 IST
     - cron: "0 18 * * 1-5"  # 23:30 IST
+    # Morning catch-up retries for the previous completed session if NSE published late.
+    - cron: "30 2 * * 1-5" # 08:00 IST
+    - cron: "30 3 * * 1-5" # 09:00 IST
   workflow_dispatch:
 
 permissions:
@@ -296,3 +299,21 @@ jobs:
             git pull --rebase -X theirs origin main
             git push origin HEAD:main
           fi
+
+      - name: Verify the latest expected NSE CM session was archived
+        if: github.event_name != 'pull_request'
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import json
+          from pathlib import Path
+          from stock_basket_freshness import expected_latest_completed_session, load_exchange_calendar
+          expected = expected_latest_completed_session(dt.datetime.now(dt.timezone.utc).isoformat(), load_exchange_calendar())
+          path = Path("nse_cm_bhavcopy_archive.json")
+          archive = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+          dates = sorted(str(row.get("date")) for row in archive.get("records", []) if isinstance(row, dict) and row.get("date"))
+          latest = dates[-1] if dates else "unavailable"
+          print(f"EXPECTED_CM_SESSION={expected}; LATEST_ARCHIVED_CM_SESSION={latest}")
+          if expected not in dates:
+              raise SystemExit("NSE CM EOD archive is behind; next scheduled recovery will retry.")
+          PY
