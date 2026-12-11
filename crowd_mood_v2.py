@@ -485,24 +485,49 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
     # A failed scheduled run must hide the previous Crowd Mood immediately.
     try:
         mood = _validated_35_phrase_seed(seed)
-        highlights = fetch_question_highlights()
-        if (highlights.get("ok") is not True
-                or highlights.get("source_timeframe") != "now 1-d"
-                or highlights.get("anchor") != ANCHOR
-                or len(highlights.get("items") or []) != 2):
-            raise ValueError("दोनों अलग Question Highlights का ताज़ा डेटा सत्यापित नहीं हुआ")
-        q_stamp = dt.datetime.fromisoformat(
-            str(highlights.get("source_data_time") or "").replace("Z", "+00:00")
-        )
-        if q_stamp.tzinfo is None:
-            q_stamp = q_stamp.replace(tzinfo=dt.timezone.utc)
-        q_age = (dt.datetime.now(dt.timezone.utc) - q_stamp.astimezone(dt.timezone.utc)).total_seconds() / 60.0
-        if q_age < -10:
-            raise ValueError(f"Question Highlights timestamp भविष्य में है: age={q_age:.1f}m")
-        # Question Highlights share the same scheduled-scan validity window as
-        # the validated 35-phrase Crowd Mood reading.
-        highlights = dict(highlights)
-        highlights["valid_until_utc"] = mood["valid_until_utc"]
+        # The validated 35-phrase scan is the primary Crowd Mood source.
+        # Question Highlights are supplemental: their failure must hide the
+        # Trap Detector inputs, not discard a valid 35-phrase Mood reading.
+        try:
+            highlights = fetch_question_highlights()
+            if (highlights.get("ok") is not True
+                    or highlights.get("source_timeframe") != "now 1-d"
+                    or highlights.get("anchor") != ANCHOR
+                    or len(highlights.get("items") or []) != 2):
+                raise ValueError("दोनों अलग Question Highlights का ताज़ा डेटा सत्यापित नहीं हुआ")
+            expected_questions = {
+                (QUESTION_HIGHLIGHTS[0]["term"], QUESTION_HIGHLIGHTS[0]["direction"]),
+                (QUESTION_HIGHLIGHTS[1]["term"], QUESTION_HIGHLIGHTS[1]["direction"]),
+            }
+            actual_questions = {
+                (item.get("term"), item.get("direction"))
+                for item in highlights.get("items") or []
+                if isinstance(item, dict)
+            }
+            if actual_questions != expected_questions:
+                raise ValueError("Question Highlights में दोनों निर्धारित सवाल नहीं मिले")
+            q_stamp = dt.datetime.fromisoformat(
+                str(highlights.get("source_data_time") or "").replace("Z", "+00:00")
+            )
+            if q_stamp.tzinfo is None:
+                q_stamp = q_stamp.replace(tzinfo=dt.timezone.utc)
+            q_age = (dt.datetime.now(dt.timezone.utc) - q_stamp.astimezone(dt.timezone.utc)).total_seconds() / 60.0
+            if q_age < -10 or q_age > 45:
+                raise ValueError(f"Question Highlights freshness सीमा से बाहर: age={q_age:.1f}m")
+            for item in highlights["items"]:
+                interest = float(item.get("interest"))
+                if not math.isfinite(interest) or interest < 0:
+                    raise ValueError("Question Highlights रुचि मान अमान्य है")
+            highlights = dict(highlights)
+            highlights["valid_until_utc"] = mood["valid_until_utc"]
+        except Exception as exc:
+            highlights = {
+                "ok": False, "stale": False, "source_timeframe": "now 1-d",
+                "anchor": ANCHOR, "items": [],
+                "error": f"{type(exc).__name__}: {str(exc)[:180]}",
+            }
+            print(f"CROWD_MOOD_QUESTION_HIGHLIGHTS_FAILED reason={highlights['error']}")
+
         mood["question_highlights"] = highlights
         seed_mix = {
             "ok": True, "stale": False,
@@ -513,14 +538,13 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             "neutral_score_pct": mood["neutral_score_pct"],
         }
         mood.update(_combined_question_score(mood, highlights, seed_mix))
-        if mood.get("combined_ok") is not True:
-            raise ValueError("35-phrase scan और दोनों सवालों का संयुक्त score सत्यापित नहीं हुआ")
         data["crowd_mood"] = mood
         seed["requested"] = False
         seed["status"] = "complete"
         print(
             "CROWD_MOOD_35_PHRASE_COMPLETE phrases=35 bull=16 bear=16 neutral=3 "
-            f"groups=10 questions=2 combined={mood.get('combined_ok')}"
+            f"groups=10 questions_valid={highlights.get('ok') is True} "
+            f"combined={mood.get('combined_ok') is True}"
         )
     except Exception as exc:
         data["crowd_mood"] = {

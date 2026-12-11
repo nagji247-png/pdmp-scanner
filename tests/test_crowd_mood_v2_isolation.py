@@ -187,7 +187,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         )
         self.assertEqual(crowd.TREND_BASE_TERMS, ["nifty", "sensex"])
 
-    def test_failed_requested_scan_hides_previous_crowd_mood_but_preserves_legacy_trends(self):
+    def test_invalid_requested_seed_hides_previous_crowd_mood_but_preserves_legacy_trends(self):
         original_trends = {"ok": True, "bull_score_pct": 41.2, "bear_score_pct": 38.8}
         data = {
             "trends": original_trends,
@@ -197,13 +197,60 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with patch.object(crowd, "fetch_question_highlights", side_effect=RuntimeError("429")):
-                self.assertTrue(crowd.refresh_data_file(path))
+            self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(updated["trends"], original_trends)
         self.assertFalse(updated["crowd_mood"]["ok"])
         self.assertFalse(updated["crowd_mood_seed"]["requested"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "failed_35_phrase_validation")
+
+    def test_question_highlight_failure_does_not_hide_validated_35_phrase_mood(self):
+        stamp = dt.datetime.now(dt.timezone.utc).isoformat()
+        terms = (
+            [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
+            + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
+            + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
+        )
+        data = {"trends": {"ok": True}, "crowd_mood_seed": {
+            "requested": True, "ok": True, "source_data_time": stamp, "terms": terms,
+        }}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with patch.object(crowd, "fetch_question_highlights", side_effect=RuntimeError("429")):
+                self.assertTrue(crowd.refresh_data_file(path))
+            updated = json.loads(path.read_text(encoding="utf-8"))
+        mood = updated["crowd_mood"]
+        self.assertTrue(mood["ok"])
+        self.assertEqual(mood["source_scan"]["phrase_count"], 35)
+        self.assertFalse(mood["question_highlights"]["ok"])
+        self.assertFalse(mood["combined_ok"])
+        self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
+
+    def test_zero_interest_in_both_questions_keeps_mood_but_disables_combined_trap_score(self):
+        stamp = dt.datetime.now(dt.timezone.utc).isoformat()
+        terms = (
+            [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
+            + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
+            + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
+        )
+        highlights = {"ok": True, "source_timeframe": "now 1-d", "anchor": "nifty",
+                      "source_data_time": stamp, "items": [
+            {"term": "kya share market girega", "direction": "bearish", "interest": 0},
+            {"term": "kya share market upar jayega", "direction": "bullish", "interest": 0},
+        ]}
+        data = {"trends": {"ok": True}, "crowd_mood_seed": {
+            "requested": True, "ok": True, "source_data_time": stamp, "terms": terms,
+        }}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with patch.object(crowd, "fetch_question_highlights", return_value=highlights):
+                self.assertTrue(crowd.refresh_data_file(path))
+            updated = json.loads(path.read_text(encoding="utf-8"))
+        self.assertTrue(updated["crowd_mood"]["ok"])
+        self.assertTrue(updated["crowd_mood"]["question_highlights"]["ok"])
+        self.assertFalse(updated["crowd_mood"]["combined_ok"])
 
     def test_successful_scan_uses_validated_35_phrase_seed_and_separate_questions(self):
         original_trends = {"ok": True, "legacy": "unchanged"}
