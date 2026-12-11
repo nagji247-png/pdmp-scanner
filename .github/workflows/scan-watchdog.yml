@@ -96,7 +96,6 @@ jobs:
                   "0930": dt.time(9, 30),
                   "1130": dt.time(11, 30),
                   "1330": dt.time(13, 30),
-                  "1500": dt.time(15, 0),
                   "2030": dt.time(20, 30),
               }
               trends = data.get("trends") if isinstance(data.get("trends"), dict) else {}
