@@ -23,8 +23,8 @@ PRODUCTION = ROOT / "fetch_and_score.py"
 OUTPUT = ROOT / "crowd_mood_phone.json"
 
 ANCHOR = "nifty"
-BULL_TERMS = ["market rally","market recovery","nifty breakout","stock market gains","बाजार में तेजी","शेयर बाजार में तेजी","निफ्टी में तेजी","बाजार में चढ़ाव","nifty rally","sensex rally","bank nifty breakout","stocks to buy","सेंसेक्स में तेजी","बैंक निफ्टी में तेजी","निफ्टी ऊपर जाएगा","शेयर खरीदने चाहिए"]
-BEAR_TERMS = ["market fall","market crash","market correction","market sell-off","बाजार में गिरावट","शेयर बाजार में गिरावट","निफ्टी में गिरावट","बाजार में बिकवाली","nifty correction","sensex correction","nifty sell on rise","sensex crash","निफ्टी में करेक्शन","सेंसेक्स में करेक्शन","तेजी पर बिकवाली","सेंसेक्स में भारी गिरावट"]
+BULL_TERMS = ["market rally","market recovery","nifty breakout","stock market gains","निफ्टी में तेजी","nifty rally","sensex rally","stocks to buy","सेंसेक्स में तेजी","निफ्टी ऊपर जाएगा","शेयर खरीदने चाहिए","stock market rally","nifty record high","share market tezi","market upar jayega","Nifty buy on dip"]
+BEAR_TERMS = ["market fall","market crash","market correction","बाजार में गिरावट","शेयर बाजार में गिरावट","बाजार में बिकवाली","nifty correction","sensex correction","nifty sell on rise","sensex crash","तेजी पर बिकवाली","सेंसेक्स में भारी गिरावट","stock market crash","nifty fall","market girawat","शेयर बाज़ार गिरावट"]
 NEUTRAL_TERMS = ["nifty today","sensex live","stock market today"]
 GROUPS = {
     "bull": ["bull_1", "bull_2", "bull_3", "bull_4"],
