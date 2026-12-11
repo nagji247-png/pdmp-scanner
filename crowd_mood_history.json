@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Daily extreme crowd events and scan-time index quote evidence; research only",
-  "updated_at": "2026-12-11T07:15:00+00:00",
+  "updated_at": "2026-12-11T07:32:00+00:00",
   "events": [
     {
       "event_key": "2026-10-20|legacy|EXTREME_BEARISH",
@@ -1203,6 +1203,46 @@
       "bear_pct": null,
       "neutral_pct": null,
       "directional_bull_share_pct": 72.4,
+      "mood": "EXTREME_BULLISH",
+      "mood_source": "legacy_crowd_stats",
+      "time_precision": "daily_only",
+      "intraday_event_eligible": false,
+      "index_scope": [
+        "NIFTY"
+      ],
+      "legacy_outcome_not_imported": true,
+      "outcomes": {},
+      "research_only": true
+    },
+    {
+      "event_key": "2026-12-11|EXTREME_BULLISH",
+      "market_date": "2026-12-11",
+      "captured_at_utc": "2026-12-11T07:32:00+00:00",
+      "trends_source_timestamp_utc": "2026-12-11T07:28:00+00:00",
+      "basis": "now_1d_anchor_relative",
+      "bull_pct": 2.3,
+      "bear_pct": 0.6,
+      "neutral_pct": 97.0,
+      "directional_bull_share_pct": 79.31,
+      "mood": "EXTREME_BULLISH",
+      "index_scope": [
+        "NIFTY",
+        "SENSEX",
+        "BANKNIFTY"
+      ],
+      "outcomes": {},
+      "research_only": true
+    },
+    {
+      "event_key": "2026-12-11|legacy|EXTREME_BULLISH",
+      "market_date": "2026-12-11",
+      "captured_at_utc": "2026-12-11T07:32:00+00:00",
+      "trends_source_timestamp_utc": null,
+      "basis": "legacy_daily_crowd_stats",
+      "bull_pct": 78.8,
+      "bear_pct": null,
+      "neutral_pct": null,
+      "directional_bull_share_pct": 78.8,
       "mood": "EXTREME_BULLISH",
       "mood_source": "legacy_crowd_stats",
       "time_precision": "daily_only",
@@ -48456,6 +48496,48 @@
       "price_source": "NSE India allIndices API",
       "quote_timestamp_utc": null,
       "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-11T07:32:00+00:00",
+      "scan_market_date": "2026-12-11",
+      "market_date": "2026-12-11",
+      "index": "NIFTY",
+      "price": 25870.3,
+      "price_as_of": "11/12/2026",
+      "price_time": "01:01 PM IST",
+      "quote_market_date": "2026-12-11",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-11T07:32:00+00:00",
+      "scan_market_date": "2026-12-11",
+      "market_date": "2026-12-11",
+      "index": "SENSEX",
+      "price": 84400.78,
+      "price_as_of": "11/12/2026",
+      "price_time": "01:01 PM IST",
+      "quote_market_date": "2026-12-11",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "Google Finance direct SENSEX quote",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-11T07:32:00+00:00",
+      "scan_market_date": "2026-12-11",
+      "market_date": "2026-12-11",
+      "index": "BANKNIFTY",
+      "price": 64264.75,
+      "price_as_of": "11/12/2026",
+      "price_time": "01:01 PM IST",
+      "quote_market_date": "2026-12-11",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
     }
   ],
   "intraday_30m_bars": [
@@ -52285,6 +52367,18 @@
       "close": 25776.4492,
       "volume": 0.0,
       "change_pct": 0.3336,
+      "direction": 1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-12-11T07:00:00Z",
+      "end": "2026-12-11T07:30:00Z",
+      "open": 25776.0996,
+      "high": 25891.1992,
+      "low": 25774.8008,
+      "close": 25866.5996,
+      "volume": 0.0,
+      "change_pct": 0.3511,
       "direction": 1
     }
   ]
