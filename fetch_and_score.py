@@ -7322,9 +7322,23 @@ def main():
     result["crowd_mood_seed"] = isolated_crowd_mood_seed
     # A scheduled Trends attempt hides the prior Crowd Mood immediately; a separate
     # bounded workflow publishes the new 50-phrase result. Non-Trends scans retain it.
+    previous_crowd_mood = previous.get("crowd_mood", {"ok": False, "stale": False})
+    if (
+        isinstance(previous_crowd_mood, dict)
+        and previous_crowd_mood.get("ok") is True
+    ):
+        previous_valid_until = parse_utc_timestamp(
+            previous_crowd_mood.get("valid_until_utc")
+        )
+        if previous_valid_until is None or now_utc >= previous_valid_until:
+            previous_crowd_mood = {
+                "ok": False,
+                "stale": False,
+                "error": "अगली निर्धारित Google Trends Scan का समय पार; पुरानी Reading छिपाई गई",
+            }
     result["crowd_mood"] = (
         {"ok": False, "stale": False, "error": "नई Crowd Mood reading तैयार हो रही है"}
-        if trends_scan else previous.get("crowd_mood", {"ok": False, "stale": False})
+        if trends_scan else previous_crowd_mood
     )
     # Refresh asset-specific Search on scheduled slots and explicit manual scans.
     # Manual scans also run the six asset-scoped directional phrase batches so
