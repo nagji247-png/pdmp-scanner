@@ -233,7 +233,15 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertEqual(mood["today_basis"], "now_1d_35_phrase_scan")
         self.assertEqual(mood["source_scan"]["phrase_count"], 35)
         self.assertEqual(mood["source_scan"]["request_groups_total"], 10)
-        self.assertEqual(mood["question_highlights"], highlights)
+        self.assertEqual(
+            dt.datetime.fromisoformat(mood["valid_until_utc"]),
+            crowd.next_crowd_mood_slot_utc(dt.datetime.now(dt.timezone.utc)),
+        )
+        self.assertEqual(mood["question_highlights"]["items"], highlights["items"])
+        self.assertEqual(
+            mood["question_highlights"]["valid_until_utc"],
+            mood["valid_until_utc"],
+        )
         self.assertTrue(mood["combined_ok"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
 
@@ -276,6 +284,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("data.crowd_mood || {}", crowd_render)
         self.assertIn('"now 1-d"', crowd_render)
         self.assertIn("now_1d_35_phrase_scan", crowd_render)
+        self.assertIn("qh.valid_until_utc", crowd_render)
+        self.assertNotIn("45 * 60 * 1000", crowd_render)
         self.assertNotIn("phrase_count === 35", crowd_render)
         self.assertIn("🔎 भीड़ के सवाल · Google Trends रुचि सूचकांक", crowd_render)
         self.assertIn("🔴 बाजार गिरने का डर", crowd_render)
@@ -288,6 +298,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertNotIn("रुचि सूचकांक (NIFTY के सापेक्ष)", crowd_render)
         self.assertNotIn("data.trends || {}", crowd_render)
         self.assertIn("t.trap_combined_bearish_pct", trap_render)
+        self.assertIn("t.valid_until_utc", trap_render)
         self.assertIn("t.trap_combined_bullish_pct", trap_render)
         trends_start = source.index("function renderTrends(t, combinedMood) {")
         trends_end = source.index("function renderContrarian(", trends_start)
