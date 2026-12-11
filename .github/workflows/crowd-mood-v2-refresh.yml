@@ -74,12 +74,9 @@ jobs:
               failures.append("crowd_mood.ok is not true")
           if mood.get("source_timeframe") != "now 1-d" or mood.get("today_basis") != "now_1d_35_phrase_scan":
               failures.append("crowd_mood is not based on the verified 24h 35-phrase scan")
-          if mood.get("combined_ok") is not True:
-              failures.append("combined 35-phrase + two-question score is not valid")
-          questions = (mood.get("question_highlights") or {}).get("items") or []
-          expected_questions = {"kya share market girega", "kya share market upar jayega"}
-          if len(questions) != 2 or {item.get("term") for item in questions} != expected_questions:
-              failures.append("both separate Hinglish Question Highlights are not present")
+          # Question Highlights are supplemental to the primary 35-phrase Mood.
+          # A failed question fetch must leave Trap Detector unavailable without
+          # discarding a valid primary Crowd Mood reading.
           if seed.get("status") != "complete":
               failures.append(f"seed.status={seed.get('status')!r} (expected 'complete')")
           if failures:
