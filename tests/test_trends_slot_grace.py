@@ -6,7 +6,7 @@ from fetch_and_score import compact_trends_slot_evidence, expire_pending_trends_
 
 class TrendsSlotGraceTests(unittest.TestCase):
     IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-    LABELS = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "1500": "15:00", "2030": "20:30"}
+    LABELS = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "2030": "20:30"}
 
     def test_slot_at_scheduled_time_is_accepted(self):
         now = dt.datetime(2026, 11, 30, 7, 30, tzinfo=self.IST)
@@ -23,6 +23,10 @@ class TrendsSlotGraceTests(unittest.TestCase):
     def test_delayed_evening_slot_is_missed(self):
         now = dt.datetime(2026, 11, 30, 17, 53, tzinfo=self.IST)
         self.assertFalse(trends_slot_is_on_time("0730", now, self.LABELS))
+
+    def test_removed_1500_slot_is_rejected(self):
+        now = dt.datetime(2026, 11, 30, 15, 0, tzinfo=self.IST)
+        self.assertFalse(trends_slot_is_on_time("1500", now, self.LABELS))
 
     def test_unknown_slot_is_rejected(self):
         now = dt.datetime(2026, 11, 30, 7, 30, tzinfo=self.IST)
