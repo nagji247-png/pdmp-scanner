@@ -56,20 +56,30 @@ jobs:
               data = json.load(handle)
           mood = data.get("crowd_mood") or {}
           seed = data.get("crowd_mood_seed") or {}
-          expected = {
-              "phrase_count": 35,
-              "bullish_phrase_count": 16,
-              "bearish_phrase_count": 16,
-              "neutral_phrase_count": 3,
-              "legacy_phrases_reused": 24,
-              "additional_phrases_fetched": 11,
-              "additional_requests_completed": 3,
-              "request_groups_total": 3,
+          trend = data.get("trends") or {}
+          groups = trend.get("search_groups") or {}
+          terms = seed.get("terms") or []
+          counts = {
+              direction: sum(1 for item in terms if item.get("dir") == direction)
+              for direction in ("bull", "bear", "neutral")
           }
-          failures = [f"{key}={mood.get(key)!r} (expected {value})"
-                      for key, value in expected.items() if mood.get(key) != value]
+          mood = data.get("crowd_mood") or {}
+          highlights = mood.get("question_highlights") or {}
+          failures = []
+          if trend.get("ok") is not True:
+              failures.append("main 35-keyword Trends result is not valid")
+          if len(terms) != 35:
+              failures.append(f"seed terms={len(terms)} (expected 35)")
+          if counts != {"bull": 16, "bear": 16, "neutral": 3}:
+              failures.append(f"seed direction counts={counts!r} (expected 16/16/3)")
+          if groups.get("groups") != 10 or groups.get("keywords") != 35 or groups.get("requests_completed") != 10:
+              failures.append(f"main search_groups={groups!r} (expected 10 groups/35 keywords/10 requests)")
           if mood.get("ok") is not True:
-              failures.append("crowd_mood.ok is not true")
+              failures.append("Crowd Mood Related Queries result is not valid")
+          if highlights.get("ok") is not True or len(highlights.get("items") or []) != 2:
+              failures.append("both separate Hinglish Question Highlights are not valid")
+          if mood.get("combined_ok") is not True:
+              failures.append("combined Crowd Mood / Question score is not valid")
           if seed.get("status") != "complete":
               failures.append(f"seed.status={seed.get('status')!r} (expected 'complete')")
           if failures:
@@ -77,7 +87,7 @@ jobs:
               for failure in failures:
                   print("- " + failure)
               raise SystemExit(1)
-          print("CROWD_MOOD_35_PHRASE_VALIDATED phrases=35 bullish=16 bearish=16 neutral=3 extra_groups=3")
+          print("CROWD_MOOD_35_PHRASE_VALIDATED main_phrases=35 bullish=16 bearish=16 neutral=3 groups=10; question_highlights=2")
           PY
       - name: Merge only the matching Crowd Mood result into latest main
         if: steps.seed.outputs.requested == 'true'
