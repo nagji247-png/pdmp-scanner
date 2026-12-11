@@ -26,6 +26,8 @@ on:
       - "stock_basket_freshness.py"
       - "tests/test_stock_basket_loader_freshness.py"
       - "crowd_trap_detector.py"
+      - "crowd_mood_v2.py"
+      - "tests/test_crowd_mood_v2_isolation.py"
       - "tests/test_crowd_trap_detector.py"
       - "provisional_component_scoring.py"
       - "dashboard.html"
@@ -130,6 +132,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_stock_basket_loader_freshness.py' -v
           python -m unittest discover -s tests -p 'test_market_activity_bulk_quotes.py' -v
           python -m unittest discover -s tests -p 'test_news_fetch_cache.py' -v
+          python -m unittest discover -s tests -p 'test_crowd_mood_v2_isolation.py' -v
           python -m unittest discover -s tests -p 'test_crowd_trap_detector.py' -v
           python -m unittest discover -s tests -p 'test_signal_performance.py' -v
           python -m unittest discover -s tests -p 'test_client_ce_pe_provisional_score.py' -v
