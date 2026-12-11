@@ -135,9 +135,9 @@ class DirectionalCrowdMoodTests(unittest.TestCase):
             "source": "Termux pytrends",
             "timeframe": "now 1-d",
             "captured_at_utc": "2026-12-06T12:00:00Z",
-            "requests_completed": 11,
+            "requests_completed": 10,
             "validation": {
-                "passed": True, "group_count": 11, "keyword_count": 40,
+                "passed": True, "group_count": 10, "keyword_count": 35,
                 "term_lists_match": True, "time_alignment_ok": True,
                 "both_directional_groups_nonzero": True,
             },
