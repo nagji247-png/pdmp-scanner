@@ -7431,25 +7431,21 @@ def main():
         _d["experimental_headline_count"] = _exp["headline_count"]
         _d["experimental_excluded_old_or_unknown"] = _exp["excluded_old_or_unknown"]
         _d["experimental_excluded_cross_index_duplicates"] = _exp["excluded_cross_index_duplicates"]
+    # Production Main Score for all three indices is News-only.
+    # Crowd Mood remains independently calculated/published for its own dashboard panel,
+    # but it must never change NIFTY, SENSEX, or BANKNIFTY Main Score.
     for _n in ("NIFTY", "SENSEX", "BANKNIFTY"):
         _d = result["instruments"].get(_n)
         if not _d:
             continue
         news_component = production_news_component(_d.get("headline_score", _d.get("score", 0)))
-        _score, _mode, _normalized_weights = validated_news_crowd_score(
-            news_component, crowd_component, crowd_score_valid,
-            news_weight=42.86, crowd_weight=57.14,
-        )
-        _d["score"] = _score
-        _d["score_mode"] = _mode
+        _d["score"] = round(news_component, 1)
+        _d["score_mode"] = "news_only"
     result["index_score_method"] = {
-        "mode": "news_crowd" if crowd_score_valid else "news_only",
-        "weights": {"news": 42.86, "crowd": 57.14},
-        "normalized_weights_pct": (
-            {"news": 42.86, "crowd": 57.14}
-            if crowd_score_valid else {"news": 100.0}
-        ),
-        "crowd_included": bool(crowd_score_valid),
+        "mode": "news_only",
+        "weights": {"news": 100.0, "crowd": 0.0},
+        "normalized_weights_pct": {"news": 100.0},
+        "crowd_included": False,
         "crowd_source_valid": bool(crowd_valid),
         "crowd_basis": "directional_bull_bear_ratio; (BULLISH%-BEARISH%)/(BULLISH%+BEARISH%) maps to -10..+10; NEUTRAL information interest is displayed separately",
         "crowd_bull_pct": crowd_bull if fresh_trends else None,
