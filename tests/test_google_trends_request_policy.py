@@ -216,6 +216,18 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertEqual(result["today_basis"], "now_1d_anchor_relative")
         self.assertFalse(result["fallback_used"])
 
+    def test_fetch_trends_rejects_non_35_keyword_or_non_10_group_result(self):
+        bad = {
+            "ok": True,
+            "search_groups": {"groups": 11, "keywords": 40, "requests_completed": 11},
+            "crowd_terms": ([{"dir": "bull"}] * 16 + [{"dir": "bear"}] * 16 + [{"dir": "neutral"}] * 3),
+        }
+        with patch("fetch_and_score._termux_24h_google_trends", return_value=bad):
+            result = fetch_trends()
+        self.assertFalse(result["ok"])
+        self.assertFalse(result["fallback_used"])
+        self.assertIn("35 keywords, 10 groups", result["error"])
+
     def test_fetch_trends_stops_on_first_429_without_fallback(self):
         calls = []
 
