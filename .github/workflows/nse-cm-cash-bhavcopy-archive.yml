@@ -77,8 +77,8 @@ on:
     - cron: "0 17 * * 1-5"  # 22:30 IST
     - cron: "0 18 * * 1-5"  # 23:30 IST
     # Morning catch-up retries for the previous completed session if NSE published late.
-    - cron: "30 2 * * 1-5" # 08:00 IST
-    - cron: "30 3 * * 1-5" # 09:00 IST
+    - cron: "0 3 * * 1-5"  # 08:30 IST
+    - cron: "0 4 * * 1-5"  # 09:30 IST
   workflow_dispatch:
 
 permissions:
