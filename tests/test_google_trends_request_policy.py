@@ -158,15 +158,15 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
     def test_crowd_publisher_uses_same_termux_keyword_lists_and_classifier(self):
         self.assertEqual(len(crowd_publisher.BULL_TERMS), 16)
         self.assertEqual(len(crowd_publisher.BEAR_TERMS), 16)
-        self.assertEqual(len(crowd_publisher.NEUTRAL_TERMS), 8)
+        self.assertEqual(len(crowd_publisher.NEUTRAL_TERMS), 3)
         self.assertEqual(crowd_publisher.ANCHOR, "nifty")
         self.assertEqual(crowd_publisher.termux_direction("market rally"), "bull")
         self.assertEqual(crowd_publisher.termux_direction("market crash"), "bear")
         self.assertEqual(crowd_publisher.termux_direction("nifty today"), "neutral")
-        self.assertEqual(crowd_publisher.EXPECTED_GROUP_COUNT, 11)
-        self.assertEqual(crowd_publisher.EXPECTED_KEYWORD_COUNT, 40)
+        self.assertEqual(crowd_publisher.EXPECTED_GROUP_COUNT, 10)
+        self.assertEqual(crowd_publisher.EXPECTED_KEYWORD_COUNT, 35)
 
-    def test_fetch_trends_uses_exact_termux_11_group_24h_formula(self):
+    def test_fetch_trends_uses_exact_termux_10_group_35_keyword_24h_formula(self):
         now = pd.Timestamp.now(tz="UTC").floor("min")
         calls = []
 
@@ -201,13 +201,13 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
             result = fetch_trends()
 
         self.assertTrue(result["ok"], result)
-        self.assertEqual(len(calls), 11)
+        self.assertEqual(len(calls), 10)
         self.assertTrue(all(timeframe == "now 1-d" and geo == "IN"
                             for _, timeframe, geo in calls))
         self.assertEqual(calls[0][0], ["nifty", "sensex"])
         self.assertTrue(all(terms[0] == "nifty" for terms, _, _ in calls[1:]))
-        self.assertEqual(result["search_groups"]["keywords"], 40)
-        self.assertEqual(result["search_groups"]["requests_completed"], 11)
+        self.assertEqual(result["search_groups"]["keywords"], 35)
+        self.assertEqual(result["search_groups"]["requests_completed"], 10)
         self.assertEqual(result["today_basis"], "now_1d_anchor_relative")
         self.assertFalse(result["fallback_used"])
 
@@ -228,7 +228,7 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertEqual(len(calls), 1)
         self.assertEqual(calls[0][1], "now 1-d")
-        self.assertEqual(result["failed_route"], "termux_24h_11_groups")
+        self.assertEqual(result["failed_route"], "termux_24h_10_groups")
         self.assertFalse(result["fallback_used"])
         self.assertIn("429", result["error"])
 
