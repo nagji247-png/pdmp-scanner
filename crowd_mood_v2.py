@@ -452,7 +452,7 @@ def _validated_35_phrase_seed(seed: dict) -> dict:
         "ok": True, "stale": False,
         "source": "Google Trends · PDMP validated 35-phrase NIFTY scan",
         "source_data_time": stamp.astimezone(dt.timezone.utc).isoformat(),
-        "valid_until_utc": min(next_crowd_mood_slot_utc(now), stamp.astimezone(dt.timezone.utc) + dt.timedelta(minutes=45)).isoformat(),
+        "valid_until_utc": next_crowd_mood_slot_utc(now).isoformat(),
         "source_timeframe": "now 1-d",
         "today_basis": "now_1d_35_phrase_scan",
         "bullish_pct": directional_bull, "bearish_pct": directional_bear,
@@ -497,8 +497,12 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
         if q_stamp.tzinfo is None:
             q_stamp = q_stamp.replace(tzinfo=dt.timezone.utc)
         q_age = (dt.datetime.now(dt.timezone.utc) - q_stamp.astimezone(dt.timezone.utc)).total_seconds() / 60.0
-        if q_age < -10 or q_age > 45:
-            raise ValueError(f"Question Highlights 45-minute freshness limit से बाहर हैं: age={q_age:.1f}m")
+        if q_age < -10:
+            raise ValueError(f"Question Highlights timestamp भविष्य में है: age={q_age:.1f}m")
+        # Question Highlights share the same scheduled-scan validity window as
+        # the validated 35-phrase Crowd Mood reading.
+        highlights = dict(highlights)
+        highlights["valid_until_utc"] = mood["valid_until_utc"]
         mood["question_highlights"] = highlights
         seed_mix = {
             "ok": True, "stale": False,
