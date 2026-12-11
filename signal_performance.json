@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T09:49:00+05:30",
+  "updated_at": "2026-12-11T10:26:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -147519,6 +147519,29 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-11|TATAMOTORS|BULLISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "TATAMOTORS",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-11",
+      "signal_time_ist": "2026-12-11T10:26:00+05:30",
+      "entry_price": 261.9,
+      "member_prices": {},
+      "source": "NSE India direct quote API",
+      "details": {
+        "kind": "watch",
+        "change_pct": 1.51,
+        "positive_news": 0,
+        "negative_news": 0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -147537,12 +147560,12 @@
       "sample_size": 128
     },
     "LATEST ACTIVITY ALERTS": {
-      "total": 251,
+      "total": 252,
       "correct": 53,
       "incorrect": 48,
       "flat": 1,
       "unverified": 122,
-      "pending": 27,
+      "pending": 28,
       "accuracy_pct": 52.48,
       "average_profit_pct": 5.3408,
       "average_loss_pct": 2.5518,
