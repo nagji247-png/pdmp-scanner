@@ -2212,7 +2212,10 @@ function renderCrowd(data) {
     const qStamp = Date.parse(qh.source_data_time || "");
     const qFresh = qh.ok === true && qh.source_timeframe === "now 1-d"
       && qh.anchor === "nifty" && Number.isFinite(qStamp)
-      && Date.now() - qStamp <= 45 * 60 * 1000 && qStamp - Date.now() <= 10 * 60 * 1000
+      && typeof qh.valid_until_utc === "string"
+      && Number.isFinite(Date.parse(qh.valid_until_utc))
+      && Date.parse(qh.valid_until_utc) > Date.now()
+      && qStamp - Date.now() <= 10 * 60 * 1000
       && Array.isArray(qh.items) && qh.items.length === 2;
     const qItems = qFresh ? qh.items : [];
     const qBear = qItems.find(item => item.term === "kya share market girega" && item.direction === "bearish");
@@ -2280,9 +2283,14 @@ function renderTrapDetector(data) {
   const legacy = data.trends || {};
   const qh = t.question_highlights || {};
   const qStamp = Date.parse(qh.source_data_time || "");
-  const qFresh = qh.ok === true && qh.source_timeframe === "now 1-d"
+  const qFresh = t.ok === true && !t.stale
+    && typeof t.valid_until_utc === "string" && Number.isFinite(Date.parse(t.valid_until_utc))
+    && Date.parse(t.valid_until_utc) > Date.now()
+    && qh.ok === true && qh.source_timeframe === "now 1-d"
     && qh.anchor === "nifty" && Number.isFinite(qStamp)
-    && Date.now() - qStamp <= 45 * 60 * 1000 && qStamp - Date.now() <= 10 * 60 * 1000
+    && typeof qh.valid_until_utc === "string" && Number.isFinite(Date.parse(qh.valid_until_utc))
+    && Date.parse(qh.valid_until_utc) > Date.now()
+    && qStamp - Date.now() <= 10 * 60 * 1000
     && Array.isArray(qh.items) && qh.items.length === 2;
   const mainValues = [legacy.bull_score_pct, legacy.bear_score_pct, legacy.neutral_score_pct].map(Number);
   const mainFresh = legacy.ok === true && !legacy.stale && legacy.today_bull_pct != null
@@ -2688,9 +2696,16 @@ function renderTrends(t, combinedMood) {
     && Number.isFinite(Number(t.today_bull_pct));
   const questionData = combinedMood && combinedMood.question_highlights || {};
   const questionStamp = Date.parse(questionData.source_data_time || "");
-  const questionFresh = questionData.ok === true && questionData.source_timeframe === "now 1-d"
+  const questionFresh = !!combinedMood && combinedMood.ok === true && !combinedMood.stale
+    && typeof combinedMood.valid_until_utc === "string"
+    && Number.isFinite(Date.parse(combinedMood.valid_until_utc))
+    && Date.parse(combinedMood.valid_until_utc) > Date.now()
+    && questionData.ok === true && questionData.source_timeframe === "now 1-d"
     && questionData.anchor === "nifty" && Number.isFinite(questionStamp)
-    && Date.now() - questionStamp <= 45 * 60 * 1000 && questionStamp - Date.now() <= 10 * 60 * 1000
+    && typeof questionData.valid_until_utc === "string"
+    && Number.isFinite(Date.parse(questionData.valid_until_utc))
+    && Date.parse(questionData.valid_until_utc) > Date.now()
+    && questionStamp - Date.now() <= 10 * 60 * 1000
     && Array.isArray(questionData.items) && questionData.items.length === 2;
   const combinedValues = combinedMood ? [
     Number(combinedMood.combined_bullish_pct),
