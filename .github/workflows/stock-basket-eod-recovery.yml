@@ -10,8 +10,8 @@ on:
     - cron: "0 17 * * 1-5"  # 22:30 IST
     - cron: "0 18 * * 1-5"  # 23:30 IST
     # Morning catch-up for late official cash archives from the prior session.
-    - cron: "45 3 * * 1-5" # 09:15 IST
     - cron: "15 3 * * 1-5" # 08:45 IST
+    - cron: "45 3 * * 1-5" # 09:15 IST
   workflow_run:
     # Recheck immediately after the primary official cash archive workflow finishes,
     # including unsuccessful runs, so a missed/late file gets another bounded attempt.
