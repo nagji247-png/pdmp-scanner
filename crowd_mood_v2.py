@@ -32,7 +32,7 @@ TREND_BEAR_WORDS = [
 TREND_MIN_WEIGHT = 20
 CROWD_EXTREME = 70
 CROWD_LOW = 30
-CROWD_MOOD_SLOTS_IST = ((7, 30), (9, 30), (11, 30), (13, 30), (15, 0), (20, 30))
+CROWD_MOOD_SLOTS_IST = ((7, 30), (9, 30), (11, 30), (13, 30), (20, 30))
 QUESTION_HIGHLIGHTS = [
     {"term": "kya share market girega", "direction": "bearish"},
     {"term": "kya share market upar jayega", "direction": "bullish"},
