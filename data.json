@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T02:48Z",
+  "updated": "2026-12-11T02:50Z",
   "instruments": {
     "NIFTY": {
       "type": "index",
@@ -13,7 +13,7 @@
       "news_fetch_attempted_at": "2026-12-11T02:47:07.591682Z",
       "news_fetch_status": "cached",
       "news_fetch_error": null,
-      "score": -1.4,
+      "score": 0.8,
       "headline_score": -1.4,
       "headlines": [
         {
@@ -45,7 +45,7 @@
           "source": "Univest",
           "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE04TE1XM3ZDTDdObElWaW9lbmFDQ3BITWlTTzB0b2plbnlhRnRPOHVhcGIzWGItSzdGRjEzMDA4eFY5THI0TnlkdjlzWVRqa3IwOThRLVNzQWE4ZTl5Y0VESFIxck96ZTJKTkh4LW04WQ?oc=5",
           "score": 0,
-          "age_h": 7.9,
+          "age_h": 8.0,
           "published_at": "2026-12-10T18:52:29Z"
         },
         {
@@ -122,7 +122,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-11T01:24:19Z",
             "oldest_headline_published_at": "2026-12-10T05:06:12Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -136,7 +136,7 @@
               "Univest"
             ],
             "query": "\"Nifty 50\" OR \"Nifty 50 stocks\" OR \"Nifty index\" OR \"Nifty 50 companies\"",
-            "newest_headline_age_h": 1.4,
+            "newest_headline_age_h": 1.43,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -5183,12 +5183,12 @@
         "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
       },
       "experimental_news_score": -0.1,
-      "experimental_score": -0.1,
-      "experimental_score_mode": "shadow_news24h_dedup_only",
+      "experimental_score": 1.1,
+      "experimental_score_mode": "shadow_news24h_dedup_crowd",
       "experimental_headline_count": 7,
       "experimental_excluded_old_or_unknown": 0,
       "experimental_excluded_cross_index_duplicates": 1,
-      "score_mode": "news_only"
+      "score_mode": "news_crowd"
     },
     "SENSEX": {
       "type": "index",
@@ -5202,7 +5202,7 @@
       "news_fetch_attempted_at": "2026-12-11T02:47:07.591682Z",
       "news_fetch_status": "cached",
       "news_fetch_error": null,
-      "score": -3.2,
+      "score": -0.0,
       "headline_score": -3.2,
       "headlines": [
         {
@@ -5210,7 +5210,7 @@
           "source": "BBN Times",
           "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPbW9ldk01bjB1bDJVWkRoQ09LSHNzeVhZcEpJcmdadjJPRTZkTTlacC1hcmEtNE43UkdzbHkyb1hmWTN3SkpObE5jLXBLczd0ZU5LVVV6d1Q5Z2NzOGhGWGYxQkNGaVo2dVY1WFF0aFdZWXpEOHM0d2M2ZlQtVEszREl2RGRSd3otN1RUM0FMNjVORk9WWlplUmF6c2lOeHR4eE9iYm1JYkVmdXNHYVBPUUtudWpJRUZfQXBUNkJITTdYVFBRcGo4?oc=5",
           "score": -3,
-          "age_h": 10.6,
+          "age_h": 10.7,
           "published_at": "2026-12-10T16:09:40Z"
         },
         {
@@ -5218,7 +5218,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQcjVCQUdQRnZjdFVQUW5UQ0tWd2stTjZXX0dWX0U0LW9RMGZJanNlUnJKRmp2REw5Z2phbVRTV2hCZzJtT1haV0E2a0NmRXlxa1lqQl9kdW56azhJWmJVSjVKY2JVSVRwU21ReHNnMmdESFNvUExYQmloaW1sWXE3NlBpdlBkeTVib0NURGdocGNfTzlvLUpGUWR3S0dnaXVOQUNkLWhrY1RMRnJvRTJySVFQek1KT3lwREhNVndJYTh4YmkxYXhPMXpONXd0a0w2alg4MEJn?oc=5",
           "score": 0,
-          "age_h": 39.9,
+          "age_h": 40.0,
           "published_at": "2026-12-09T10:52:28Z"
         },
         {
@@ -5234,7 +5234,7 @@
           "source": "Yahoo Finance UK",
           "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBWSVRlSFBvTUh2d3F0d3o4YldrQkgyUWlQT1R1Q0FLMEdSd04tX0RlbzhZMG9GU19xS1E5cW1qNXg5RVd4MmhVMy1Qbk1pdC00VU9meDhxWUpaWERVSHRGbVdvS2JMZEtGbnNJa05n?oc=5",
           "score": 0,
-          "age_h": 58.0,
+          "age_h": 58.1,
           "published_at": "2026-12-08T16:46:05Z"
         },
         {
@@ -5258,7 +5258,7 @@
           "source": "BBN Times",
           "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNV1JIZVdLZHZJQVNTMkFGZlV6QXA3d1A2X3ZiN2ExejJ4SzlMYU9ULUdzLWhlbEIyRzNaYWRqc0EtdUh2RkR6T0VDYjgyNVY4eV9sVGNTci1UOFlRNEJOLUJqMWt0ak90c1ZaalJfZ05JMW16RllhLS1QYVVzLTFNUmE0TWRwMWpyUzNZVGxLRnQxcGlpaUJTQ3ZBVlE4V3h4TlJ3dmZINEJ0N0EyVUhRc1JWUnAteWhL?oc=5",
           "score": 3,
-          "age_h": 179.9,
+          "age_h": 180.0,
           "published_at": "2026-12-03T14:51:48Z"
         },
         {
@@ -5311,7 +5311,7 @@
             "source_date": "2026-12-10",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-10T16:09:40Z",
             "oldest_headline_published_at": "2026-12-10T16:09:40Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -5320,7 +5320,7 @@
               "BBN Times"
             ],
             "query": "\"BSE Sensex\" OR \"Sensex index\" OR \"Sensex stocks\" OR \"BSE 30 companies\"",
-            "newest_headline_age_h": 10.64,
+            "newest_headline_age_h": 10.67,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -6322,12 +6322,12 @@
         "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
       },
       "experimental_news_score": -3.0,
-      "experimental_score": -3.0,
-      "experimental_score_mode": "shadow_news24h_dedup_only",
+      "experimental_score": -0.3,
+      "experimental_score_mode": "shadow_news24h_dedup_crowd",
       "experimental_headline_count": 1,
       "experimental_excluded_old_or_unknown": 7,
       "experimental_excluded_cross_index_duplicates": 0,
-      "score_mode": "news_only"
+      "score_mode": "news_crowd"
     },
     "BANKNIFTY": {
       "type": "index",
@@ -6341,7 +6341,7 @@
       "news_fetch_attempted_at": "2026-12-11T02:47:07.591682Z",
       "news_fetch_status": "cached",
       "news_fetch_error": null,
-      "score": -0.1,
+      "score": 1.3,
       "headline_score": -0.1,
       "headlines": [
         {
@@ -6389,7 +6389,7 @@
           "source": "Investment Guru",
           "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxQV056c2YxSVlVYTdQRDFmdmFXMUI1Qi02T3FDdjJMdk5fMUVPZ0JYVVFkRTZhMXpDbDVpRDRGRjBsOEVhVzZYVGJtRW5qRWhmcXlYMWszMGg5R3BCdFJ3LU1UN0p0R1l2SFJXT3J0Q2JoMWtISVlxNE8xdzRJXzhtNnlXWEhjSTZPTElLUTRWeW9KVUFSV2lnMkhlQTRJb0g0RUNQQkxqR0x2Tk02Z1dwVjFkY2dVbFhmSUljWkFvQjBnRFg0NTcycFNxWHp2U1dnY0hldG1GaXh4N25Sd0NSbFVNNXUtZUpsVUhiSkg1YUJLY25FanNTZGcxYjQ5dnR4Y1pkV0dDNmhacm1wdHdHaVF1Qk00UkJSZUpRQw?oc=5",
           "score": 0,
-          "age_h": 20.4,
+          "age_h": 20.5,
           "published_at": "2026-12-10T06:22:02Z"
         },
         {
@@ -6456,7 +6456,7 @@
             "source_date": "2026-12-10",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-10T12:02:13Z",
             "oldest_headline_published_at": "2026-12-10T06:22:02Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -6468,7 +6468,7 @@
               "NDTV Profit"
             ],
             "query": "\"Bank Nifty\" OR \"Nifty Bank\" OR \"Bank Nifty stocks\" OR \"banking shares India\"",
-            "newest_headline_age_h": 14.77,
+            "newest_headline_age_h": 14.8,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -11928,12 +11928,12 @@
         "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
       },
       "experimental_news_score": 0.2,
-      "experimental_score": 0.2,
-      "experimental_score_mode": "shadow_news24h_dedup_only",
+      "experimental_score": 1.3,
+      "experimental_score_mode": "shadow_news24h_dedup_crowd",
       "experimental_headline_count": 5,
       "experimental_excluded_old_or_unknown": 2,
       "experimental_excluded_cross_index_duplicates": 1,
-      "score_mode": "news_only"
+      "score_mode": "news_crowd"
     },
     "USDINR": {
       "type": "index",
@@ -11963,7 +11963,7 @@
           "source": "Investing.com India",
           "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPUnYwSVNDVW1YcW03RlJ6S0JRMUFxQ2VhNVItX3hoUDBJWWxXdHJqcGVpaDc5RFJVcHFoNWQwc2pCdUNsLWkyVWw4b05DeFNrNDk5S3B0Tk1XRWZfZG1mZ3BMVUhKN19EVHJwODBLNXhPeFF3bnlMLTFkbGZIajBLaDdXTQ?oc=5",
           "score": 0,
-          "age_h": 37.8,
+          "age_h": 37.9,
           "published_at": "2026-12-09T12:58:54Z"
         },
         {
@@ -11979,7 +11979,7 @@
           "source": "TradingView",
           "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQRzhnQWNud0t1WnFYRlpVWk81SVZMZVpCb3piSkk3bUItN2NxWkduS05yWVV4V08tUVI0YjJTWWsxcFN0UDBvNDhQN3lqc3EzSWZKQUIwT0MzZ0psVlVqZEVBSE5QUG9UNm1LUGV2RDlpMWJjbHhmQ0xXNVBSQ1k5d1BZMXlxX09rbUs5Z3dISEhhVEdDWlE0dk5ROG1iVUZkNUxidDBEY2FUaDRtZFl1akFyYkxqQ1l5czhLbWd5RnVKZkZwSzcyYWRrTWpCZGtC?oc=5",
           "score": 1,
-          "age_h": 251.2,
+          "age_h": 251.3,
           "published_at": "2026-11-30T15:33:39Z"
         },
         {
@@ -12250,7 +12250,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBIS3F4MDVZR0tIVWlxMVltN080VkdVODBxWk9NTnp2Z2t6ODdyZ2ktSWNjM2RFSWIwWGU5UmZONnVZR1A3MUE5MG55aW5PNkpTRlJyTmVJZlItcmxaUlN4MFFYMVo4X3lFb0lrOWVMdUtnaWs?oc=5",
           "score": 0,
-          "age_h": 1.5,
+          "age_h": 1.6,
           "published_at": "2026-12-11T01:16:40Z"
         },
         {
@@ -12274,7 +12274,7 @@
           "source": "The Times of India",
           "link": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxNRVVzUmJzaG4xRkg1Wm1uVUZ2TFNYUk1OTUdDVzlVd01kSjd1TjNKeW1QSTFhaXd4U2tndzZBSnNxdnZ0aklWS3RfNGlBaHBWaUhMQUVYMGhWdFFTYS1qa0t2QkRqcTNGTzA3Z0YtVFUtRHMzSWZHeXJSWUIwbGxIeVZubzdtLUdCcGJoOUJHZDRfcTZqelFGbFIwbjFleTNiQXA1Yk1lVDZ2SDllcmI0YXFJelFqRk5mcEVpQ21ZS1JlR1duN0YteS1RS0RRUWtyX0gyTER1ZHhPSkFra3JhWUttbVhtYkxrLTI2cF82bUdjM2xxT0w3SDdxRlBDYlVoS2xzZlN0Q2g1akEtQm81Rm5HbUlRZ2JWWTlaNVRsanVQV1I5bC1qMU1PcGNENXlNNFlkOVBmTmlCYzBaSVBibEtGUXdjcTBVTHZkdTd6QmVjaTl4ci1tbDFNelRDcFNwc2FkS3NXVXJDWk140gHyAkFVX3lxTE9LNWhFaUM1LVMwRGJMLXZ1R0kxZEVfOXJOOHBaX0FQQTEwLWRCTUdTTENieHVwYVdWeGVpWHZZQTdJMEs2XzJ6MU5jbG1DMmx1SE5DR3BKck9XcnotVDRVSWRZUUdZS3ljY2JZSHI1V1BNMjE5c3hWaHctTWdkUzMxdW1Ib0JFeUpZa0tRZ2xiVUxLOXQ0dXBEN2JiT1czOWpoQ2dPalBVRWlyZ05kQ1RmUnNMN0hFSjhKREludmNqX0FOVkxuaDdSMUJ2eUs3QXJzS3N6QjY4bGxfOFk3RjZPdkpsNFlfY3NDRkdtdEdxMnJaUzRLa1J1MExSUmhCREY1RHU0YWJWN1ZpbFR0Y3VobGtNZXNaSzRESmw4cTJfamt3OWtWVUhaZW9WTm1PTlBCN3JiVElRYnhsNkYtN3UyYzJ0cWNHbUVyTWxhdFE1dzktd0o3Zno3b1NLZEtiS2pKX0VaLXR1RktFMTFaUmxuZnc?oc=5",
           "score": -1,
-          "age_h": 9.5,
+          "age_h": 9.6,
           "published_at": "2026-12-10T17:16:38Z"
         },
         {
@@ -12350,7 +12350,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-11T01:16:40Z",
             "oldest_headline_published_at": "2026-12-10T08:01:16Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -12365,7 +12365,7 @@
               "World Gold Council"
             ],
             "query": "gold price",
-            "newest_headline_age_h": 1.53,
+            "newest_headline_age_h": 1.56,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -12692,7 +12692,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-10T23:32:27Z",
             "oldest_headline_published_at": "2026-12-10T08:01:58Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -12703,7 +12703,7 @@
               "Kotak Neo"
             ],
             "query": "silver price",
-            "newest_headline_age_h": 3.26,
+            "newest_headline_age_h": 3.29,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -12944,7 +12944,7 @@
           "source": "Rediff MoneyWiz",
           "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORWY1R2Z2YXVreHZ5cHRnSzF2SUV2WEpVSmdGOXBvZVQwajA4WE1SekRNdFBmeF84VzN4Ql92WjJzUldibHBuWXhqTU1jYVEzNWsxODVDS0hlcG1XdEppMWh5dy1NV0pHNWtPbTI4cHBCUVhaSXNCZk5vMkdtYUpMZUQxVG0tdm55bHdGSVl4S1lmbXBBZHpOTVZJM21xZmxQ0gGmAUFVX3lxTE94Z0V5UzZ5dGNPMmFVWnJMRE05Uy1DeXVoNW1oNlFEZFYtU2NORU1EanU0bm5PQ1V3anIwQ0FtNkF2bnRIM1hZbUZqZEZRc05MNE1NeUViU3dxNHNGYVpZLTNWVl8wNE9nTlM3N1Y3cFRIS29pZnRwZFFNVzNsd0EzZVcyckJBRGtZcU44T1UtaVA3QnB2Z0k0bmRxcEZwbEhnVjRSR0E?oc=5",
           "score": -1,
-          "age_h": 20.2,
+          "age_h": 20.3,
           "published_at": "2026-12-10T06:33:45Z"
         },
         {
@@ -12952,7 +12952,7 @@
           "source": "Hindusthan Samachar English",
           "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYWVOX3BUZ0FGNUJXRWNzcTJkNmFxTDlnY1dfVThzRjRpSTRmUUZ0R0dGY2xSLTVhaFhkaFJ3MUVqNndFQzViOHNwQ3BmTDdVcVBrRE8wdENVRDRtYzVuTUFMM2ZTWUE1ajFXMmI2dncyZGRON0VtaWRBMXhLRDVUZ0JxaEFjOGNKRi1v?oc=5",
           "score": -1,
-          "age_h": 61.6,
+          "age_h": 61.7,
           "published_at": "2026-12-08T13:10:53Z"
         },
         {
@@ -12976,7 +12976,7 @@
           "source": "DD India",
           "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTDBwYmlNVEtqN3kzMERzYmFWVS01cHV5RWpnYS04dmJTUENpTkRBbWVBNGdKYjdma2tfeF8wSnM1aDNJbVdLelFaOFJTclV0RTFyWlIwRmFVam84UjlyR3hYa1ZyNGQ1Y2ZfVFExSV9CeDZCd2JpUjFyYTZXckpKa2psUVE?oc=5",
           "score": 1,
-          "age_h": 331.4,
+          "age_h": 331.5,
           "published_at": "2026-11-27T07:22:00Z"
         },
         {
@@ -13044,7 +13044,7 @@
             "source_date": "2026-12-10",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-10T06:33:45Z",
             "oldest_headline_published_at": "2026-12-10T06:33:45Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -13053,7 +13053,7 @@
               "Rediff MoneyWiz"
             ],
             "query": "MCX crude oil futures India",
-            "newest_headline_age_h": 20.24,
+            "newest_headline_age_h": 20.27,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -13264,9 +13264,9 @@
     },
     "BITCOIN": {
       "type": "index",
-      "change_pct": -0.17,
-      "price": 46803.1,
-      "price_time": "8.18 AM IST",
+      "change_pct": -0.2,
+      "price": 46791.81,
+      "price_time": "8.20 AM IST",
       "price_as_of": "2026-12-11",
       "price_unit": "",
       "price_source": "Coinbase BTC-USD latest executed trade",
@@ -13282,7 +13282,7 @@
           "source": "Robinhood",
           "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNMktpdFFodUgzMGhsVmExRE03VVA0LXozaFNxM09hQzMyeW1CLXl5V3d5MFNWbTIzVEdDM3J5NkQzREpUaFRrVGpEMlFnZVpnMkpLUHc5cW1TNjdvOXd5TWpmUExNcDh4eGtCRWlBbmdQWldMMEZNT003Rktyc0ExUjBhODVjTzVyXzZXVzU2T3NVRlNhbktwLWVncUdXQUVhbVg5TUVUWENaSmMzZ2RJNWJlNkthREE?oc=5",
           "score": 0,
-          "age_h": 0.5,
+          "age_h": 0.6,
           "published_at": "2026-12-11T02:17:00Z"
         },
         {
@@ -13290,7 +13290,7 @@
           "source": "Robinhood",
           "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSzN6TWluMVVaV0Rpbm91b0ZWVmI1QldKNU9tYktrUGpSYVdXQjlyUTNtcjRZZEtYMXh3WDZ4bmkxYTB2a0xkd0VJUFduOTdjWXdUZWE1MUNnRmlsSEc1eVBYSGdRZWY5bTNSVks4bzl1MXl0RDdnMUpqdnlZcmVLLWJkdnpwZ2tJVC1QUlVQc2ZMdl9jOTA1NHdUWkVLc3pRbkNhT01nNFRRaDdSZXVN?oc=5",
           "score": 0,
-          "age_h": 1.7,
+          "age_h": 1.8,
           "published_at": "2026-12-11T01:04:46Z"
         },
         {
@@ -13314,7 +13314,7 @@
           "source": "Forbes",
           "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNlZwVlJueVJGVWxnSmxQcTJlYVNDMHJHa2gwYjRkTzhHMmJuYUdnS1dqSGdVeWdGUXU2Z0N4UmwtekF0RGh5TTdlS2lEZ3FFdVJheTNrbWV4cENhanEtVk1acUsxQnVDbmJVYTFXN2k2MEpPUFIwOWxkYi1KZzFvbTJkQkJKZXZPQUY3RVJCekFiQmVYQUZJcVBwWWR5UEZtZzVXOWY3SUFGM2lXXzdjRm1KTQ?oc=5",
           "score": -1,
-          "age_h": 7.3,
+          "age_h": 7.4,
           "published_at": "2026-12-10T19:27:51Z"
         },
         {
@@ -13368,7 +13368,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-11T02:17:00Z",
             "oldest_headline_published_at": "2026-12-10T12:01:45Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -13383,7 +13383,7 @@
               "Yahoo Finance"
             ],
             "query": "bitcoin price",
-            "newest_headline_age_h": 0.52,
+            "newest_headline_age_h": 0.55,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -13595,7 +13595,7 @@
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQU3hrcmtucWw5ai12VVJuMEYtZzhCZDZfT2RrVFgwUUFQdFNaWkdvbFBlMFhvcFhQT05CSXRncEk5cDRxb2k3UU5kRld2QmJzQ2l4UXg3ZE9Ka1NXcG5DSDZ1MEM4MUJqWFliRmxqNDhvUS1CMGtZYzN3WVpqdFRKSzAwUjQtSWN6aE9wVW1SSFlhWXhVYVpHcVd0QktaWjNfLXV5RkpveXBTSTNscGxwdEgxbUNNT3pLVXdLeWlzYVA1Z3pUMmRfSDNiSklBQmlYamo0RDdQVWpObmY5TVR0ZWVjSUhteWhYaHczZ1p5Ynd6N3JqeHFqTmtDVURVZlNqUlI1c28wWmpZd9IBjwJBVV95cUxNSWo1Y1cyTVVVZ043T2JCN0FzZndxU1lyV05hU0dWZHdLTXdjRmZPVi1sU0xvZ2pqRDJ0RkVmWEtIRXdWc1dHb3FldV83bzJQX2RJaXJnSXlrNUxMVmdFWEN5X3VHcTZSVFlCMEx4M015TDFndkV6MUJXMVZvWkdTc3FxXzJWWXk0S0RVb1NTM1N0b3hNcHRhblhaMnNiMEhlbldIZGFGelg4aFpRNDF1R0JVVjFfWDZFZEZ4c0VHWFREZGxRc00xVG40YW5HMmFQbkhlajZCbzNnTjkzQ1lSWFVydXNNRXR5Y1hWa3FSV3BieEEzaGdoUWlNZXFRd0dOeFlsS19LZjlFQThXN3Vv?oc=5",
           "score": 0,
-          "age_h": 1.6,
+          "age_h": 1.7,
           "published_at": "2026-12-11T01:09:53Z"
         },
         {
@@ -13681,7 +13681,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-11T01:09:53Z",
             "oldest_headline_published_at": "2026-12-10T13:55:11Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -13694,7 +13694,7 @@
               "NDTV Profit"
             ],
             "query": "Nasdaq stock market",
-            "newest_headline_age_h": 1.64,
+            "newest_headline_age_h": 1.67,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -13938,7 +13938,7 @@
           "source": "WSJ",
           "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZ0YxYUJkQXhGanNuMURsajNiQVdWcFplVmwybEFxajYwUTFRNXdSYjVZd3Jqa2RIY2ZFMlFiMVdJNWJZYnYtbDZ1bDhUOFdyVGpVZHlhX3kzZ2lEOG5HdG9OTnk0RWM0eUdrTkxmRVFhUDUxZ25ocHpsbm50dWhicnBsRFdiWms3aHB2bkZ0cmc4ckgyUVVlT09HUmZyeGtPbFN0X0NoaHJYWjBqNF9OTzM4MkRNd2VUZTJLZkgxQ0Jodw?oc=5",
           "score": -2,
-          "age_h": 4.8,
+          "age_h": 4.9,
           "published_at": "2026-12-10T21:58:00Z"
         },
         {
@@ -13954,7 +13954,7 @@
           "source": "Nasdaq",
           "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNc2xzV2JEczJTenpfTlFIT1hPZjFjNnpRUHYzNG05dDh1MVlfVVhmdlV5dHJUZUNNVHZMam9kY09BWHpkNU9hbkl3aVhsaHM4TWR2NEdzaHk5MEMtbTZRXy1GU1dUZnZrY3dqeTFMMHd5SURLdi1UOUIwRlhDeWRCRlpiZEtpVmprV0NGQUFFX1lUUU1lcnRseW1UVnIySkRER1B1c0VLTThFQWtsWjd5SEY2LUZkQWQ5NVVF?oc=5",
           "score": -2,
-          "age_h": 4.9,
+          "age_h": 5.0,
           "published_at": "2026-12-10T21:52:00Z"
         },
         {
@@ -13992,7 +13992,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-11T02:23:38Z",
             "oldest_headline_published_at": "2026-12-10T21:32:59Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14008,7 +14008,7 @@
               "Yahoo Finance"
             ],
             "query": "Dow Jones stock market",
-            "newest_headline_age_h": 0.41,
+            "newest_headline_age_h": 0.44,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -14220,7 +14220,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQOFJnZzVoR3B0cm1tLS1vUXpXNmhBNEU5TDcxZE9pX01kcjU4azB3RWthekVpazUwTkJKWlVVeG5XWDFQcGE2QzE1M2ZpZVZUc0lTVmI0TnBRMjg0dnEyY0V6VTdXN0hzd1VjU2dYbkg5MkJERm85NHF3UGpkaHRfYW5QdlBxZE9zVEE4UDhBZHlNYmU0Q3FlczVSb3UzVWdSMHdUTGxiUC1LSnJYQ3dLOTdVeDMtaTAtM1lKUmw4UE9NRWJ6NGNyajBWMUFqWXRrYVgzallYMNIB3AFBVV95cUxOOFcxckVHbzlXNTFQb3NDOTZ6NEZET3ZpSVhWUGN1dlRKbVowWmVReldVSnFjLWY2Z1AwSXZGZXZpM2pyVW1EU215TFg2UXhvTEQ5dWlkSzVCckozVzE5djRFVm1BdU1OV3k1ZlR4RnRNR2lRUGE5ZjE0aXhDTDQxMmJHVU12V1pQTldnZkRkWnYyaUJ6dFlOVVhfVVZJNmlVNHFfOEVxOWtqcHpKT2xUei11VDJ0czJwaE9RcDVWRmZmOUJTZ2xMUlVMS2c3MFNUNF9udkRXamY3Q3BE?oc=5",
           "score": -5,
-          "age_h": 9.5,
+          "age_h": 9.6,
           "published_at": "2026-12-10T17:15:55Z"
         },
         {
@@ -14228,7 +14228,7 @@
           "source": "HDFC Sky",
           "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1VY3RIeG56OUJZSUxnbXUtOEMxQm9QdzRHaURrdnk4dXlfLVhBWXVJLVlEMl9TUk43ZkN3VE0tNGpJRTZEeWFLc3pNbzlNMDFnS3FYdXRDUWJlZE1qRjdyMnJsZk5uVldFbnk5X194MlNSLUxtbEJiRDdNRQ?oc=5",
           "score": 1,
-          "age_h": 16.4,
+          "age_h": 16.5,
           "published_at": "2026-12-10T10:22:17Z"
         },
         {
@@ -14252,7 +14252,7 @@
           "source": "Univest",
           "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQXNQbk5SbUlsbTU0WFFPZlhZNHZfM19PYUFWNFM4djlyQ1V0dFhMaFVWUXRmeFNiemxDcnhTTjl4cWd1QkZ3T0hWNFdGQ3JERmdjYXh0ZnRBd1RHUWtXNEJNSmE0SmNralE0d1dudzdmd084Z29VcGFfYWdXaXFMaW1yQ2VjcGdZRjBSb1FIbk8yWlVmckJFLWNNNGxVX1Voazhya3VJLVd5anZKM0JWSU5aUjJEQmdWcEczR29ESQ?oc=5",
           "score": 2,
-          "age_h": 39.4,
+          "age_h": 39.5,
           "published_at": "2026-12-09T11:22:00Z"
         },
         {
@@ -14276,7 +14276,7 @@
           "source": "Simply Wall St",
           "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNcVpWZGpzTW92UzM2OXBlbk1hblJCbWxSTlVyUFNMc0VvbzhJbmlpeFRWeUxuWnY1c0pDQmpJb2RYWUpiRnF2dm9fdmdGWDh4T01OVjlDLV9pRFFmTVg1VjlyTHFGTUk3d05SOEozWEJuZ0E2MVM5NkhFQVVMNnJRRml3MEpiTW9YczVINnNWNHZ5MXoxWVBOeUVObEIxLXNXSWNaeUg4YV9iUm5IZ01DQVRoQ2NzZE1oLWc5SFBJV2d4bndOM2xCUU4tQmRRWExDX2FtZWxuMUVYUWVz?oc=5",
           "score": 0,
-          "age_h": 89.6,
+          "age_h": 89.7,
           "published_at": "2026-12-07T09:10:02Z"
         }
       ],
@@ -14306,7 +14306,7 @@
             "source_date": "2026-12-10",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-10T17:15:55Z",
             "oldest_headline_published_at": "2026-12-10T09:27:19Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14317,7 +14317,7 @@
               "Rediff MoneyWiz"
             ],
             "query": "Reliance Industries share",
-            "newest_headline_age_h": 9.54,
+            "newest_headline_age_h": 9.57,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -14615,7 +14615,7 @@
             "source_date": "2026-12-10",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-10T13:37:16Z",
             "oldest_headline_published_at": "2026-12-10T06:25:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14627,7 +14627,7 @@
               "TradingView"
             ],
             "query": "HDFC Bank share",
-            "newest_headline_age_h": 13.18,
+            "newest_headline_age_h": 13.21,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -14855,7 +14855,7 @@
           "source": "MarketsMojo",
           "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQVEZHajJWQ21FaUV6V2loanNCdlMyTnF4MHdqNXRVdVdkMTV6Y2Nzbmhzdk1FQnNUa1ZlamVfRTRRYmxiM25CM3NwZGw0YVFDaWFraWlmcmlFTXFjZDNENTJOV0Fnc1lVbWlQbWxMSUZ5bm5xU2ZPUWdqbjluTkZRUWtaRlVDRUJJWkxST2ZCY0RaMjF1RU1EOG9zX29wSHc4clRoUF85SVJDSUE5YkFXejBnWVE1WDRJcTR0NHdWcHZQeVBEQkpOQmxVWGtqX2VLTkRScjJXNmNSdUI5YzAwS0l0aVU4d2c?oc=5",
           "score": 0,
-          "age_h": 14.9,
+          "age_h": 15.0,
           "published_at": "2026-12-10T11:52:19Z"
         },
         {
@@ -14863,7 +14863,7 @@
           "source": "The Indian Awaaz",
           "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNYWIzOEZXUDlwaTZGOXRZckpCcUNyTktST0xpWnBXS0ZjZHVqS2EzVU9UUXE5c2dJZzFmeHUyNHZCR0piN2xfV2FINGxzTFN5TFdET1RISnA0VkdEOEVRY1MzcDZPeDJaSkpfZTZ0UWJvUnhBWHhCVlAxTmJoNkhZanB5dTI1VGdIdXI3ZFJlanZUbllpeUY3bXRqVFhFdmhQWk90M2RR?oc=5",
           "score": 0,
-          "age_h": 17.6,
+          "age_h": 17.7,
           "published_at": "2026-12-10T09:10:10Z"
         },
         {
@@ -14871,7 +14871,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOQ2t5QUwtLUl4NE5DZ1hTUFFWOTVPLTBDczdSbTV4NVZvQ0pXVXF3TS1IcVJFZWNZdUpzYW5tZVZSVUxBbHBpbmc2YlBGam00NkJBMThBbFlWNURWbHotMmlGdzhkVExhR2FQdmVKejMwaWd3cGk1TkkwZmhEV0dod25mMTYwRmdWbEJvVFBiS0I3Sm9fSTNXQkhOakhYT1JmNkhyWnpBNUNMd3ZVNVpSSFFsb2VBU25CdVVzaWdXWWMxbW9PNldaenBOUmpuY1hIREI1bGZR?oc=5",
           "score": 0,
-          "age_h": 83.4,
+          "age_h": 83.5,
           "published_at": "2026-12-07T15:21:58Z"
         },
         {
@@ -14925,7 +14925,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-10T19:48:49Z",
             "oldest_headline_published_at": "2026-12-10T09:10:10Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14937,7 +14937,7 @@
               "The Indian Awaaz"
             ],
             "query": "Tata Motors Passenger Vehicles share",
-            "newest_headline_age_h": 6.99,
+            "newest_headline_age_h": 7.02,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -15235,7 +15235,7 @@
             "source_date": "2026-12-10",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-10T06:43:52Z",
             "oldest_headline_published_at": "2026-12-10T06:43:52Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -15244,7 +15244,7 @@
               "scanx.trade"
             ],
             "query": "Hindalco share",
-            "newest_headline_age_h": 20.07,
+            "newest_headline_age_h": 20.1,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -15745,7 +15745,7 @@
           "source": "Univest",
           "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOOHdYdG5fajZBYUlEbTVoRURwTTRxUlZIRV92bm5uV25iSFJNdVBnN3NpNWVuVGhGZTROS1pjNXVWU0VKalhQMVMyaC13Tl9DNjBJYW9mQzhQd2NmWEo1VldyazlGTXJSSm02em1lQldZMnRqdUZuU0NsemRGYU1UWFhPNE5OR0kxNTg0?oc=5",
           "score": 0,
-          "age_h": 16.7,
+          "age_h": 16.8,
           "published_at": "2026-12-10T10:04:00Z"
         },
         {
@@ -15761,7 +15761,7 @@
           "source": "HDFC Sky",
           "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1acEpueUFJbk4yM3o3T3EycG1pMy15M3h4bmdNWVNMWWhXNHlZNmgwZ2psbHJFS1l6eXl2cnY5QWxsWlJnWFJrZ3RYREVWUkkwdHJRZUI3MmY0cUVYYllEa1FJYlc4cThoX3JIQ3pxR1BiTnJtVUFlNHVB?oc=5",
           "score": 1,
-          "age_h": 19.4,
+          "age_h": 19.5,
           "published_at": "2026-12-10T07:22:43Z"
         },
         {
@@ -15769,7 +15769,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxObk4zUzZxT0NHdjlFQU4wOXU2N0V2Z3ZtNXAzcnFybHRNdkNDS3pvNGxncGxPWEJ4V1VjRUx6Sk90ZTlMR0tDYXlnRGpSdVFSWjg5NHFVV3BKQ2hXYXRUQnBQQWVTaThsdXBKQkRkR2FpaDZlNGx3aWk1UVFPVUt0cTRmUWNpWktMdjBVSkxGMkthRFRTQnVDX1VyRXFaOE5tVV8wMHV4TEF3RnphQUNmX0tmeUFtZER5b3B1TUZPOWg5eldOcC1NaEhTYU1LbUpnSHI2aXBYLUdiNndLM2VCSlNxUQ?oc=5",
           "score": 1,
-          "age_h": 20.3,
+          "age_h": 20.4,
           "published_at": "2026-12-10T06:28:42Z"
         },
         {
@@ -15777,7 +15777,7 @@
           "source": "scanx.trade",
           "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOLTNvdm1GLVQ3R1kxdk9Qb1lUMjlBc2JUcnMxWVEtbVNWX294Wlk1MVctcldvVVRQTkpKb2F2VHZVZS16R3ZNcTFtal94ZmRUTFM5ei1uVkpVVDJnZ2VoaF93bVNRWnhmNldDd21sQjZyblh4TUlfa19pLXNGOVpYRFpSMl9TZEtUdE41S3duVE8yd1gteDJqdDRmYUJ5cGlKXzdtbURzWF8yS05mZjhDbEQ5UFRJX0pNazdZQWNiTkc?oc=5",
           "score": 0,
-          "age_h": 20.3,
+          "age_h": 20.4,
           "published_at": "2026-12-10T06:28:16Z"
         },
         {
@@ -15785,7 +15785,7 @@
           "source": "HDFC Sky",
           "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZWxIOUI2TS1xejBTM19rTTFTekJ0Y2lhUVNMLWc0MUlSbEdYWkZhWjZzREZmN1phSlY2NVYyUDAwYXVPRU1EVm1nOTVzRVluV19FdlpiM296cVZPLWFDQ3VITHd2c082LUNkeTFleEN6U0NPWTlUam80WTlyUlU2b0RkcVJBZTUxRkVGUUwwU2FkRVpYemdjU251Y1dkSFZtblhqSDB2U2kyWXlfU1NFVGxObDlJQlF5SFlVaWlZY2JLSHJ4TlNBOU5n?oc=5",
           "score": 0,
-          "age_h": 22.9,
+          "age_h": 23.0,
           "published_at": "2026-12-10T03:52:34Z"
         },
         {
@@ -15831,7 +15831,7 @@
             "source_date": "2026-12-10",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-10T10:04:00Z",
             "oldest_headline_published_at": "2026-12-10T03:00:02Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -15844,7 +15844,7 @@
               "scanx.trade"
             ],
             "query": "Coal India share",
-            "newest_headline_age_h": 16.74,
+            "newest_headline_age_h": 16.77,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -16056,7 +16056,7 @@
           "source": "Univest",
           "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1rVEVnWlZLSU00Tm9WX1I3Rm42NzREcHhHWHdoMllMbnM5UDR6Q1ZOMjU2bGVtc1ZzR1FQTWhaUGdXX203ZTdwLUswc1NIbDBtdDZJT1Z6ZmNVTnk3aWh4MWZOSFllX01UMjczbHVB?oc=5",
           "score": 0,
-          "age_h": 45.6,
+          "age_h": 45.7,
           "published_at": "2026-12-09T05:10:00Z"
         },
         {
@@ -16644,7 +16644,7 @@
           "source": "The Cryptonomist",
           "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5iV1B6UHRhVzdualh2RERfZmdOcVNEaUltRU00dHNSZTk2RGJ6V0RmdG9vWnJUR3BHSjl0cDNEX2xKUGUyVVdMOXgzMmVUcVhPT3Rrcm9JcFpISUNyRDBnMkNvUHJlYS1taExPUzZWVQ?oc=5",
           "score": -1,
-          "age_h": 1.9,
+          "age_h": 2.0,
           "published_at": "2026-12-11T00:52:57Z"
         },
         {
@@ -16660,7 +16660,7 @@
           "source": "Upstox",
           "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1iR3N0X3ZRWmNrR0l0TFpyRkl1R1JfamY0Y1VkdnBsQmxIRWtjNWxPWlhhVElkY01BdlhmNnZNcktvRWdZMmtReWNVTTFmOVotUXp0QkxyTTBjN2gyWTdTVWh1bmtyMU9oMF9OYlpIZUg?oc=5",
           "score": 0,
-          "age_h": 8.9,
+          "age_h": 9.0,
           "published_at": "2026-12-10T17:51:22Z"
         },
         {
@@ -16692,7 +16692,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPaFRKcnQzaXlkc05EVzZSRWlFOUNVYW5nUWo5c1hMNmZQd0U3R1hDa2lqaUVlUHFMbDZzb3dLQlpkUXlLTUxEVEdHWHFoV1BQeTM3alZXWDRRVXloQ1ZET2NnaktKNk9xa0RSQm05ZktWbTRjXzZsREFYd3VYMV94TEp4QWNYMDhIYURVUnhOX3hhVjJyenNWOA?oc=5",
           "score": 0,
-          "age_h": 18.2,
+          "age_h": 18.3,
           "published_at": "2026-12-10T08:33:59Z"
         },
         {
@@ -16730,7 +16730,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-11T02:48Z",
+            "observed_at": "2026-12-11T02:50Z",
             "newest_headline_published_at": "2026-12-11T00:52:57Z",
             "oldest_headline_published_at": "2026-12-10T08:33:59Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -16744,7 +16744,7 @@
               "Upstox"
             ],
             "query": "SBI share",
-            "newest_headline_age_h": 1.92,
+            "newest_headline_age_h": 1.95,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -63803,7 +63803,7 @@
     "fii": 4985.56,
     "dii": 3944.39,
     "stale": false,
-    "as_of_run": "2026-12-11T02:48Z"
+    "as_of_run": "2026-12-11T02:50Z"
   },
   "participant_oi": {
     "ok": true,
@@ -64107,13 +64107,13 @@
         "age_h": 1.4
       },
       {
-        "topic": "कच्चा तेल",
-        "title": "Brent Crude Heads For 4% Weekly Fall Despite Middle East Tanker Attacks. Why Is Oil Still Sliding?",
-        "source": "NDTV Profit",
-        "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQNnJ2bGFOU1NmWldNdDU3YnF6SHJ3S3JHdjNON3RNZmlUUjlaaldTUGlzRGhIQm12cGRNNWxMSmZyejRwWEtTZzBuRUtQQUJsZmhwb3JrUnd0LTZiMUNfeWx5OFlUTlJTSkdQWExjY1l4WWRtakg0aFN1NlRKT2hUYjJGMnUyUFJnbVhvYURQSXdOVmpyZ0wxS0hEbjZLdkFiUlN6NFN5SDNBTzJpaVBsVFFlbkQ2SGk3eVJvbU9JeWhpMXlra3hqV2dwOXl3RVJOb1MzOTFvLWh4dHdiZl8wMEo2aGpoN1BjeU5RUFQtc3NELXg2NXJFOEVjRURudzRVcmw4MWxnTlpMTWZGeVVIMHNZeTFib1lRYmfSAaICQVVfeXFMT1hadnRyY3VjT0U5UlJBZWpkY1RibFFCR3RiZjRIX2NKS2VIcG9GNkpNSHZzVXJRSGJrR2pqRmR6R2c0bEtDcDdCY09WMl9FeHBrQ2hPWjNrbWoyeVZOX3ZHNHY0dUQ5YllKZjJPR2xISlBMckNJNjROZkVQVmlic0loWUtpU1lEZ3RtMF93MDZ2ckdDWXVIWGpjZ3FPWGk0bWVYcEd4R25obm1nTjdYdC1DRnQ5UUhnd05KTVNyTWFFS0JTSXItMnRaWXU0RWVlMVFXOFdKTFcyY2ZBMXpiZmJFcGdqQ3ZrYzFGaldCVDZsVFFKdE9IUVVMejRpampXUHFoUzg3T0VJU1MyWlNrT0NJTUdzclNmZ0tUZTdHa1Etdmc?oc=5",
-        "score": -2,
-        "impact": "नकारात्मक असर",
-        "age_h": 2.0
+        "topic": "भारतीय बाज़ार",
+        "title": "Stock market outlook today, 11 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
+        "source": "Livemint",
+        "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQU3hrcmtucWw5ai12VVJuMEYtZzhCZDZfT2RrVFgwUUFQdFNaWkdvbFBlMFhvcFhQT05CSXRncEk5cDRxb2k3UU5kRld2QmJzQ2l4UXg3ZE9Ka1NXcG5DSDZ1MEM4MUJqWFliRmxqNDhvUS1CMGtZYzN3WVpqdFRKSzAwUjQtSWN6aE9wVW1SSFlhWXhVYVpHcVd0QktaWjNfLXV5RkpveXBTSTNscGxwdEgxbUNNT3pLVXdLeWlzYVA1Z3pUMmRfSDNiSklBQmlYamo0RDdQVWpObmY5TVR0ZWVjSUhteWhYaHczZ1p5Ynd6N3JqeHFqTmtDVURVZlNqUlI1c28wWmpZd9IBjwJBVV95cUxNSWo1Y1cyTVVVZ043T2JCN0FzZndxU1lyV05hU0dWZHdLTXdjRmZPVi1sU0xvZ2pqRDJ0RkVmWEtIRXdWc1dHb3FldV83bzJQX2RJaXJnSXlrNUxMVmdFWEN5X3VHcTZSVFlCMEx4M015TDFndkV6MUJXMVZvWkdTc3FxXzJWWXk0S0RVb1NTM1N0b3hNcHRhblhaMnNiMEhlbldIZGFGelg4aFpRNDF1R0JVVjFfWDZFZEZ4c0VHWFREZGxRc00xVG40YW5HMmFQbkhlajZCbzNnTjkzQ1lSWFVydXNNRXR5Y1hWa3FSV3BieEEzaGdoUWlNZXFRd0dOeFlsS19LZjlFQThXN3Vv?oc=5",
+        "score": 0,
+        "impact": "तटस्थ",
+        "age_h": 1.7
       },
       {
         "topic": "भारतीय बाज़ार",
@@ -64141,6 +64141,15 @@
         "score": 0,
         "impact": "तटस्थ",
         "age_h": 9.6
+      },
+      {
+        "topic": "कच्चा तेल",
+        "title": "Crude Oil Prices Today: What’s Driving WTI and What Investors Should Watch Next",
+        "source": "Yahoo Finance",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMV92alhPMzEzbEtUWVpmSWRvN1RWOW0xejcxaHdxZHIwaW4yUHd5QS1haVctV2E1UlNnc1VfLUJ6dTVqb2xjV1d0YkdDSFNKTWhTS1AwZTBadWhhVHB0Q0ZHbF9xUWVwR2pKdmh6aTVYck9pTHcycnpZYm5NQVJ5c2FqOWZDaDBsbnV0RW54bUo?oc=5",
+        "score": 0,
+        "impact": "तटस्थ",
+        "age_h": 13.4
       },
       {
         "topic": "कच्चा तेल",
@@ -64185,7 +64194,7 @@
         "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQY3Rtd0dDeEdfSFMtcjVRYUptRHltZ0NkV2NzSlBNNUVQYjBPUmlvMmFpVnE1Ym91SV91MHpPcVJnbzA5Z2VvSUJXTmlYTTg0VkFwTHNMUnVLYzNINlloTkV6eG1NbDRPTWU4UXJxaDJEMzJLTEFFajg1cmN6SGxjT0wwX1JYVXk2TzE4RXlBcGhVNVJ3ZDBhVWp3LUZvcV8xT05BU0V3bzdzSE1NaDR0R3NRMFotVGhVSG9YeXNWcUlteXU1cTlXajZEbUlWX041MjVacnYzc01uVlVQT0VZYXB0MWdkQTlUeC1OZ1FvZVQ4RXBhM0tZSVh3NkJNUW5fNUNsc29kNmFUY3dtbE5z0gGUAkFVX3lxTE04ZkZ5SVhUNXB6THk2T0EzcDBXNnlHdkdCRWoyVlJGVW1tUWJ6ZUVncXlZVFlvTGE2ZkU2blFZN2dOcWo4NWtCTVBKWjg5Sk1DQ3NYNmlCZ3p4MVMzY1BCcDZvaHZlQjdZa05oeU0zcW00Z2dmdG1meURtOWlobFA0SzZQekRXOVBDcnBQOUQ3ZlNrZ2VMVkJaaWx5TnpUa2JsREtKb0lNTWRRWEY4ZVgxUmJROEs3RWp6dWcxX1JIaXBybkV3dnEwUG5aOFZBeEdxd0ZUb3RCWng0QVNUbEttOE9ZeEY3VXlnRjIzQ1hMVUhuVVBmdzhFZVNSMWVNc0d1UDNlMmR1eDVib1l4eEJ3S3RZaA?oc=5",
         "score": -3,
         "impact": "नकारात्मक असर",
-        "age_h": 16.4
+        "age_h": 16.5
       },
       {
         "topic": "भारतीय बाज़ार",
@@ -64195,105 +64204,80 @@
         "score": -3,
         "impact": "नकारात्मक असर",
         "age_h": 17.5
-      },
-      {
-        "topic": "अमेरिकी Fed और ब्याज दर",
-        "title": "How Do Federal Reserve Interest Rates Affect Gold and Silver Prices?",
-        "source": "Groww",
-        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1tLWt5QjN6RXQtM3M2ZDlDRVRPaDNHelFkbDRpeEkwM3JWcUxHU01xSlhDMDJHU1ZJQW02eDN5WWxIOGVFMXhRYzhSQkxHNHhCcnREeHVucW1XVHZEQlBmSmlzMmNleVJHWUIzMUJ0NnZwYjR5Znc?oc=5",
-        "score": 0,
-        "impact": "तटस्थ",
-        "age_h": 18.8
       }
     ],
     "stale": false,
-    "as_of": "2026-12-11T02:48Z"
+    "as_of": "2026-12-11T02:50Z"
   },
   "trends": {
     "ok": true,
     "unit": "24h NIFTY-anchor-relative points",
     "fear_vs_avg": null,
-    "crowd_bull_pct": 66.7,
+    "crowd_bull_pct": 61.3,
     "crowd_label": "दिशात्मक खोजों में बुलिश झुकाव",
-    "bull_sum_pct": 0.58,
-    "bear_sum_pct": 0.29,
+    "bull_sum_pct": 0.31,
+    "bear_sum_pct": 0.19,
     "min_side_pct": 0.01,
     "crowd_terms": [
       {
-        "term": "sensex today",
-        "dir": "neutral",
-        "now": 27.31,
-        "avg": 27.31,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
         "term": "nifty today",
         "dir": "neutral",
-        "now": 16.21,
-        "avg": 16.21,
+        "now": 15.84,
+        "avg": 15.84,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "share market",
-        "dir": "informational",
-        "now": 12.33,
-        "avg": 12.33,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "option chain",
+        "term": "sensex live",
         "dir": "neutral",
-        "now": 2.74,
-        "avg": 2.74,
+        "now": 5.51,
+        "avg": 5.51,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "stock market today",
+        "dir": "neutral",
+        "now": 2.43,
+        "avg": 2.43,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
         "term": "stocks to buy",
         "dir": "bull",
-        "now": 0.24,
-        "avg": 0.24,
+        "now": 0.13,
+        "avg": 0.13,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "market recovery",
-        "dir": "bull",
-        "now": 0.15,
-        "avg": 0.15,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "शेयर बाजार",
+        "term": "शेयर खरीदने चाहिए",
         "dir": "informational",
-        "now": 0.11,
-        "avg": 0.11,
+        "now": 0.1,
+        "avg": 0.1,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "market fall",
-        "dir": "bear",
-        "now": 0.06,
-        "avg": 0.06,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "निफ्टी में करेक्शन",
-        "dir": "bear",
-        "now": 0.06,
-        "avg": 0.06,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "निफ्टी ऊपर जाएगा",
+        "term": "Nifty buy on dip",
         "dir": "bull",
+        "now": 0.08,
+        "avg": 0.08,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "stock market rally",
+        "dir": "bull",
+        "now": 0.05,
+        "avg": 0.05,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market correction",
+        "dir": "bear",
         "now": 0.05,
         "avg": 0.05,
         "today_pct": null,
@@ -64308,96 +64292,40 @@
         "yesterday_pct": null
       },
       {
-        "term": "बाजार में बिकवाली",
+        "term": "market recovery",
+        "dir": "bull",
+        "now": 0.03,
+        "avg": 0.03,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "stock market gains",
+        "dir": "informational",
+        "now": 0.03,
+        "avg": 0.03,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market fall",
         "dir": "bear",
-        "now": 0.05,
-        "avg": 0.05,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "bank nifty breakout",
-        "dir": "bull",
         "now": 0.03,
         "avg": 0.03,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "बैंक निफ्टी में तेजी",
-        "dir": "bull",
+        "term": "nifty fall",
+        "dir": "bear",
         "now": 0.03,
         "avg": 0.03,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "तेजी पर बिकवाली",
-        "dir": "unclassified",
-        "now": 0.03,
-        "avg": 0.03,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "सेंसेक्स आज",
-        "dir": "neutral",
-        "now": 0.03,
-        "avg": 0.03,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "market rally",
+        "term": "निफ्टी में तेजी",
         "dir": "bull",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "बाजार में तेजी",
-        "dir": "bull",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "शेयर बाजार में तेजी",
-        "dir": "bull",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "बाजार में चढ़ाव",
-        "dir": "informational",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "nifty rally",
-        "dir": "bull",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "sensex rally",
-        "dir": "bull",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "शेयर खरीदने चाहिए",
-        "dir": "informational",
         "now": 0.02,
         "avg": 0.02,
         "today_pct": null,
@@ -64412,7 +64340,7 @@
         "yesterday_pct": null
       },
       {
-        "term": "market sell-off",
+        "term": "बाजार में बिकवाली",
         "dir": "bear",
         "now": 0.02,
         "avg": 0.02,
@@ -64420,23 +64348,7 @@
         "yesterday_pct": null
       },
       {
-        "term": "निफ्टी में गिरावट",
-        "dir": "bear",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "nifty correction",
-        "dir": "bear",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "nifty sell on rise",
+        "term": "तेजी पर बिकवाली",
         "dir": "unclassified",
         "now": 0.02,
         "avg": 0.02,
@@ -64444,10 +64356,10 @@
         "yesterday_pct": null
       },
       {
-        "term": "शेयर बाजार आज",
-        "dir": "neutral",
-        "now": 0.02,
-        "avg": 0.02,
+        "term": "market rally",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
         "today_pct": null,
         "yesterday_pct": null
       },
@@ -64460,15 +64372,15 @@
         "yesterday_pct": null
       },
       {
-        "term": "stock market gains",
-        "dir": "informational",
+        "term": "nifty rally",
+        "dir": "bull",
         "now": 0.0,
         "avg": 0.0,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "निफ्टी में तेजी",
+        "term": "sensex rally",
         "dir": "bull",
         "now": 0.0,
         "avg": 0.0,
@@ -64484,8 +64396,32 @@
         "yesterday_pct": null
       },
       {
-        "term": "market correction",
-        "dir": "bear",
+        "term": "निफ्टी ऊपर जाएगा",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "nifty record high",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "share market tezi",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market upar jayega",
+        "dir": "bull",
         "now": 0.0,
         "avg": 0.0,
         "today_pct": null,
@@ -64493,6 +64429,14 @@
       },
       {
         "term": "शेयर बाजार में गिरावट",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "nifty correction",
         "dir": "bear",
         "now": 0.0,
         "avg": 0.0,
@@ -64508,15 +64452,15 @@
         "yesterday_pct": null
       },
       {
-        "term": "sensex crash",
-        "dir": "bear",
+        "term": "nifty sell on rise",
+        "dir": "unclassified",
         "now": 0.0,
         "avg": 0.0,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "सेंसेक्स में करेक्शन",
+        "term": "sensex crash",
         "dir": "bear",
         "now": 0.0,
         "avg": 0.0,
@@ -64532,8 +64476,24 @@
         "yesterday_pct": null
       },
       {
-        "term": "निफ्टी आज",
-        "dir": "neutral",
+        "term": "stock market crash",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market girawat",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "शेयर बाज़ार गिरावट",
+        "dir": "bear",
         "now": 0.0,
         "avg": 0.0,
         "today_pct": null,
@@ -64542,46 +64502,43 @@
     ],
     "spikes": [],
     "hidden_spikes": 0,
-    "bull_score_pct": 1.2,
-    "bear_score_pct": 0.6,
-    "neutral_score_pct": 98.1,
+    "bull_score_pct": 1.3,
+    "bear_score_pct": 0.8,
+    "neutral_score_pct": 97.9,
     "sentiment_label": "BULLISH",
-    "informational_weight": 12.48,
-    "informational_queries": 5,
+    "informational_weight": 0.13,
+    "informational_queries": 2,
     "informational_terms": [
-      "share market",
-      "शेयर बाजार",
-      "बाजार में चढ़ाव",
       "शेयर खरीदने चाहिए",
       "stock market gains"
     ],
-    "today_bull_pct": 66.7,
+    "today_bull_pct": 61.3,
     "today_label": "पिछले 24 घंटे में तेजी बनाम मंदी खोज-रुचि",
     "today_basis": "now_1d_anchor_relative",
     "source_timeframe": "now 1-d",
     "average_label": "24-घंटे औसत",
-    "source_data_time": "2026-12-11T02:00:00+00:00",
+    "source_data_time": "2026-12-11T02:48:00+00:00",
     "retrieved_at": null,
     "timestamp_basis": "source_observation",
     "yesterday_label": "कल का डेटा उपलब्ध नहीं",
-    "queries_total": 40,
+    "queries_total": 35,
     "fallback_used": false,
     "fallback_source": null,
     "fallback_attempts_failed": [],
-    "request_policy": "Termux formula: now 1-d only; 11 groups/40 keywords; stop on first error/429; no fallback",
+    "request_policy": "Termux formula: now 1-d only; 10 groups/35 keywords; stop on first error/429; no fallback",
     "search_groups": {
       "source": "Termux-compatible Google Trends hourly interest",
-      "groups": 11,
-      "keywords": 40,
-      "requests_completed": 11,
+      "groups": 10,
+      "keywords": 35,
+      "requests_completed": 10,
       "base_terms": [
         "nifty",
         "sensex"
       ]
     },
     "stale": false,
-    "as_of": "2026-12-11T02:00:00+00:00",
-    "cached": true,
+    "as_of": "2026-12-11T02:48:00+00:00",
+    "cached": false,
     "refresh_policy_hours": null,
     "daily_slots": {
       "date": "2026-12-11",
@@ -64981,85 +64938,69 @@
   },
   "crowd_mood_seed": {
     "requested": true,
-    "request_token": "2026-12-11T02:01:48.761543+00:00",
+    "request_token": "2026-12-11T02:50:03.417636+00:00",
     "ok": true,
-    "source_data_time": "2026-12-11T02:00:00+00:00",
+    "source_data_time": "2026-12-11T02:48:00+00:00",
     "terms": [
-      {
-        "term": "sensex today",
-        "dir": "neutral",
-        "now": 27.31,
-        "avg": 27.31,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
       {
         "term": "nifty today",
         "dir": "neutral",
-        "now": 16.21,
-        "avg": 16.21,
+        "now": 15.84,
+        "avg": 15.84,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "share market",
-        "dir": "informational",
-        "now": 12.33,
-        "avg": 12.33,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "option chain",
+        "term": "sensex live",
         "dir": "neutral",
-        "now": 2.74,
-        "avg": 2.74,
+        "now": 5.51,
+        "avg": 5.51,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "stock market today",
+        "dir": "neutral",
+        "now": 2.43,
+        "avg": 2.43,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
         "term": "stocks to buy",
         "dir": "bull",
-        "now": 0.24,
-        "avg": 0.24,
+        "now": 0.13,
+        "avg": 0.13,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "market recovery",
-        "dir": "bull",
-        "now": 0.15,
-        "avg": 0.15,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "शेयर बाजार",
+        "term": "शेयर खरीदने चाहिए",
         "dir": "informational",
-        "now": 0.11,
-        "avg": 0.11,
+        "now": 0.1,
+        "avg": 0.1,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "market fall",
-        "dir": "bear",
-        "now": 0.06,
-        "avg": 0.06,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "निफ्टी में करेक्शन",
-        "dir": "bear",
-        "now": 0.06,
-        "avg": 0.06,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "निफ्टी ऊपर जाएगा",
+        "term": "Nifty buy on dip",
         "dir": "bull",
+        "now": 0.08,
+        "avg": 0.08,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "stock market rally",
+        "dir": "bull",
+        "now": 0.05,
+        "avg": 0.05,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market correction",
+        "dir": "bear",
         "now": 0.05,
         "avg": 0.05,
         "today_pct": null,
@@ -65074,96 +65015,40 @@
         "yesterday_pct": null
       },
       {
-        "term": "बाजार में बिकवाली",
+        "term": "market recovery",
+        "dir": "bull",
+        "now": 0.03,
+        "avg": 0.03,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "stock market gains",
+        "dir": "informational",
+        "now": 0.03,
+        "avg": 0.03,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market fall",
         "dir": "bear",
-        "now": 0.05,
-        "avg": 0.05,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "bank nifty breakout",
-        "dir": "bull",
         "now": 0.03,
         "avg": 0.03,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "बैंक निफ्टी में तेजी",
-        "dir": "bull",
+        "term": "nifty fall",
+        "dir": "bear",
         "now": 0.03,
         "avg": 0.03,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "तेजी पर बिकवाली",
-        "dir": "unclassified",
-        "now": 0.03,
-        "avg": 0.03,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "सेंसेक्स आज",
-        "dir": "neutral",
-        "now": 0.03,
-        "avg": 0.03,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "market rally",
+        "term": "निफ्टी में तेजी",
         "dir": "bull",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "बाजार में तेजी",
-        "dir": "bull",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "शेयर बाजार में तेजी",
-        "dir": "bull",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "बाजार में चढ़ाव",
-        "dir": "informational",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "nifty rally",
-        "dir": "bull",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "sensex rally",
-        "dir": "bull",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "शेयर खरीदने चाहिए",
-        "dir": "informational",
         "now": 0.02,
         "avg": 0.02,
         "today_pct": null,
@@ -65178,7 +65063,7 @@
         "yesterday_pct": null
       },
       {
-        "term": "market sell-off",
+        "term": "बाजार में बिकवाली",
         "dir": "bear",
         "now": 0.02,
         "avg": 0.02,
@@ -65186,23 +65071,7 @@
         "yesterday_pct": null
       },
       {
-        "term": "निफ्टी में गिरावट",
-        "dir": "bear",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "nifty correction",
-        "dir": "bear",
-        "now": 0.02,
-        "avg": 0.02,
-        "today_pct": null,
-        "yesterday_pct": null
-      },
-      {
-        "term": "nifty sell on rise",
+        "term": "तेजी पर बिकवाली",
         "dir": "unclassified",
         "now": 0.02,
         "avg": 0.02,
@@ -65210,10 +65079,10 @@
         "yesterday_pct": null
       },
       {
-        "term": "शेयर बाजार आज",
-        "dir": "neutral",
-        "now": 0.02,
-        "avg": 0.02,
+        "term": "market rally",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
         "today_pct": null,
         "yesterday_pct": null
       },
@@ -65226,15 +65095,15 @@
         "yesterday_pct": null
       },
       {
-        "term": "stock market gains",
-        "dir": "informational",
+        "term": "nifty rally",
+        "dir": "bull",
         "now": 0.0,
         "avg": 0.0,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "निफ्टी में तेजी",
+        "term": "sensex rally",
         "dir": "bull",
         "now": 0.0,
         "avg": 0.0,
@@ -65250,8 +65119,32 @@
         "yesterday_pct": null
       },
       {
-        "term": "market correction",
-        "dir": "bear",
+        "term": "निफ्टी ऊपर जाएगा",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "nifty record high",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "share market tezi",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market upar jayega",
+        "dir": "bull",
         "now": 0.0,
         "avg": 0.0,
         "today_pct": null,
@@ -65259,6 +65152,14 @@
       },
       {
         "term": "शेयर बाजार में गिरावट",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "nifty correction",
         "dir": "bear",
         "now": 0.0,
         "avg": 0.0,
@@ -65274,15 +65175,15 @@
         "yesterday_pct": null
       },
       {
-        "term": "sensex crash",
-        "dir": "bear",
+        "term": "nifty sell on rise",
+        "dir": "unclassified",
         "now": 0.0,
         "avg": 0.0,
         "today_pct": null,
         "yesterday_pct": null
       },
       {
-        "term": "सेंसेक्स में करेक्शन",
+        "term": "sensex crash",
         "dir": "bear",
         "now": 0.0,
         "avg": 0.0,
@@ -65298,8 +65199,24 @@
         "yesterday_pct": null
       },
       {
-        "term": "निफ्टी आज",
-        "dir": "neutral",
+        "term": "stock market crash",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market girawat",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "शेयर बाज़ार गिरावट",
+        "dir": "bear",
         "now": 0.0,
         "avg": 0.0,
         "today_pct": null,
@@ -65334,19 +65251,20 @@
     "published_score_changed": false
   },
   "index_score_method": {
-    "mode": "news_only",
+    "mode": "news_crowd",
     "weights": {
       "news": 42.86,
       "crowd": 57.14
     },
     "normalized_weights_pct": {
-      "news": 100.0
+      "news": 42.86,
+      "crowd": 57.14
     },
-    "crowd_included": false,
-    "crowd_source_valid": false,
+    "crowd_included": true,
+    "crowd_source_valid": true,
     "crowd_basis": "directional_bull_bear_ratio; (BULLISH%-BEARISH%)/(BULLISH%+BEARISH%) maps to -10..+10; NEUTRAL information interest is displayed separately",
-    "crowd_bull_pct": 66.7,
-    "crowd_net_score": null,
+    "crowd_bull_pct": 61.3,
+    "crowd_net_score": 2.4,
     "client_included": false,
     "client_diagnostic_only": true,
     "client_diagnostic_available": true,
@@ -65356,13 +65274,13 @@
   "signals": {
     "state": {
       "NIFTY": {
-        "score": -1.4,
-        "sent": -1,
+        "score": 0.8,
+        "sent": 0,
         "price_dir": -1,
         "vwap_side": null,
         "vol_hi": null,
         "vol_ok": false,
-        "since": "2026-12-11T02:47Z",
+        "since": "2026-12-11T02:50Z",
         "last_30m": {
           "start": "2026-12-10T09:30:00Z",
           "end": "2026-12-10T10:00:00Z",
@@ -65376,9 +65294,9 @@
         },
         "session_open_close": {
           "market_date": "2026-12-10",
-          "open": 25891.3008,
+          "open": 25899.8008,
           "latest_close": 25722.4492,
-          "change_pct": -0.6522,
+          "change_pct": -0.6848,
           "direction": -1,
           "status": "complete",
           "last_bar_end": "2026-12-10T10:00:00Z",
@@ -65443,12 +65361,12 @@
           {
             "start": "2026-12-04T06:00:00Z",
             "end": "2026-12-04T06:30:00Z",
-            "open": 25786.1992,
+            "open": 25774.75,
             "high": 25798.4492,
             "low": 25690.1504,
             "close": 25695.6504,
             "volume": 0.0,
-            "change_pct": -0.3512,
+            "change_pct": -0.3069,
             "direction": -1
           },
           {
@@ -65490,20 +65408,20 @@
             "open": 25709.9492,
             "high": 25748.5508,
             "low": 25686.75,
-            "close": 25729.1992,
+            "close": 25728.8008,
             "volume": 0.0,
-            "change_pct": 0.0749,
+            "change_pct": 0.0733,
             "direction": 1
           },
           {
             "start": "2026-12-04T08:30:00Z",
             "end": "2026-12-04T09:00:00Z",
-            "open": 25728.6992,
+            "open": 25724.0,
             "high": 25733.5508,
             "low": 25670.6992,
-            "close": 25680.0,
+            "close": 25681.1504,
             "volume": 0.0,
-            "change_pct": -0.1893,
+            "change_pct": -0.1666,
             "direction": -1
           },
           {
@@ -65531,12 +65449,12 @@
           {
             "start": "2026-12-07T03:30:00Z",
             "end": "2026-12-07T04:00:00Z",
-            "open": 25741.0996,
+            "open": 25726.9004,
             "high": 25788.9492,
             "low": 25689.1992,
             "close": 25721.75,
             "volume": 0.0,
-            "change_pct": -0.0752,
+            "change_pct": -0.02,
             "direction": -1
           },
           {
@@ -65611,9 +65529,9 @@
             "open": 25735.3008,
             "high": 25776.5,
             "low": 25722.1504,
-            "close": 25763.8008,
+            "close": 25763.8496,
             "volume": 0.0,
-            "change_pct": 0.1107,
+            "change_pct": 0.1109,
             "direction": 1
           },
           {
@@ -65696,12 +65614,12 @@
           {
             "start": "2026-12-08T04:30:00Z",
             "end": "2026-12-08T05:00:00Z",
-            "open": 25977.0996,
+            "open": 25985.5,
             "high": 26129.3496,
             "low": 25967.6504,
             "close": 26099.3496,
             "volume": 0.0,
-            "change_pct": 0.4706,
+            "change_pct": 0.4381,
             "direction": 1
           },
           {
@@ -65806,23 +65724,23 @@
           {
             "start": "2026-12-08T09:30:00Z",
             "end": "2026-12-08T10:00:00Z",
-            "open": 25961.4004,
+            "open": 25961.4492,
             "high": 25963.4492,
             "low": 25907.75,
             "close": 25932.25,
             "volume": 0.0,
-            "change_pct": -0.1123,
+            "change_pct": -0.1125,
             "direction": -1
           },
           {
             "start": "2026-12-09T03:30:00Z",
             "end": "2026-12-09T04:00:00Z",
-            "open": 25922.8496,
+            "open": 25923.5,
             "high": 25997.4004,
             "low": 25913.3008,
             "close": 25984.1992,
             "volume": 0.0,
-            "change_pct": 0.2367,
+            "change_pct": 0.2341,
             "direction": 1
           },
           {
@@ -65850,12 +65768,12 @@
           {
             "start": "2026-12-09T05:00:00Z",
             "end": "2026-12-09T05:30:00Z",
-            "open": 25931.5996,
+            "open": 25925.4004,
             "high": 25939.1992,
             "low": 25887.1992,
-            "close": 25897.1992,
+            "close": 25896.75,
             "volume": 0.0,
-            "change_pct": -0.1327,
+            "change_pct": -0.1105,
             "direction": -1
           },
           {
@@ -65897,9 +65815,9 @@
             "open": 25929.0996,
             "high": 25966.9492,
             "low": 25924.75,
-            "close": 25942.0508,
+            "close": 25942.3008,
             "volume": 0.0,
-            "change_pct": 0.0499,
+            "change_pct": 0.0509,
             "direction": 1
           },
           {
@@ -65927,12 +65845,12 @@
           {
             "start": "2026-12-09T08:30:00Z",
             "end": "2026-12-09T09:00:00Z",
-            "open": 25859.1504,
+            "open": 25861.0508,
             "high": 25892.3008,
             "low": 25849.8008,
             "close": 25892.3008,
             "volume": 0.0,
-            "change_pct": 0.1282,
+            "change_pct": 0.1208,
             "direction": 1
           },
           {
@@ -65941,31 +65859,31 @@
             "open": 25892.4492,
             "high": 25946.1504,
             "low": 25891.5996,
-            "close": 25905.5996,
+            "close": 25905.5,
             "volume": 0.0,
-            "change_pct": 0.0508,
+            "change_pct": 0.0504,
             "direction": 1
           },
           {
             "start": "2026-12-09T09:30:00Z",
             "end": "2026-12-09T10:00:00Z",
-            "open": 25911.8008,
+            "open": 25905.9492,
             "high": 25928.3496,
             "low": 25902.5508,
             "close": 25911.6504,
             "volume": 0.0,
-            "change_pct": -0.0006,
-            "direction": -1
+            "change_pct": 0.022,
+            "direction": 1
           },
           {
             "start": "2026-12-10T03:30:00Z",
             "end": "2026-12-10T04:00:00Z",
-            "open": 25891.3008,
+            "open": 25899.8008,
             "high": 25997.3008,
             "low": 25832.6504,
-            "close": 25989.25,
+            "close": 25988.9492,
             "volume": 0.0,
-            "change_pct": 0.3783,
+            "change_pct": 0.3442,
             "direction": 1
           },
           {
@@ -65985,20 +65903,20 @@
             "open": 25884.1504,
             "high": 25939.0,
             "low": 25864.75,
-            "close": 25866.0996,
+            "close": 25866.3496,
             "volume": 0.0,
-            "change_pct": -0.0697,
+            "change_pct": -0.0688,
             "direction": -1
           },
           {
             "start": "2026-12-10T05:00:00Z",
             "end": "2026-12-10T05:30:00Z",
-            "open": 25868.1992,
+            "open": 25877.5508,
             "high": 25895.3008,
             "low": 25854.1504,
             "close": 25881.0508,
             "volume": 0.0,
-            "change_pct": 0.0497,
+            "change_pct": 0.0135,
             "direction": 1
           },
           {
@@ -66007,9 +65925,9 @@
             "open": 25882.0,
             "high": 25887.5996,
             "low": 25848.0996,
-            "close": 25855.3008,
+            "close": 25854.8008,
             "volume": 0.0,
-            "change_pct": -0.1032,
+            "change_pct": -0.1051,
             "direction": -1
           },
           {
@@ -66026,12 +65944,12 @@
           {
             "start": "2026-12-10T06:30:00Z",
             "end": "2026-12-10T07:00:00Z",
-            "open": 25868.5996,
+            "open": 25860.25,
             "high": 25895.4004,
             "low": 25850.8496,
             "close": 25854.1992,
             "volume": 0.0,
-            "change_pct": -0.0557,
+            "change_pct": -0.0234,
             "direction": -1
           },
           {
@@ -66040,9 +65958,9 @@
             "open": 25856.5996,
             "high": 25867.5508,
             "low": 25827.1992,
-            "close": 25842.4492,
+            "close": 25842.75,
             "volume": 0.0,
-            "change_pct": -0.0547,
+            "change_pct": -0.0536,
             "direction": -1
           },
           {
@@ -66103,13 +66021,13 @@
         ]
       },
       "BANKNIFTY": {
-        "score": -0.1,
-        "sent": 0,
+        "score": 1.3,
+        "sent": 1,
         "price_dir": -1,
         "vwap_side": null,
         "vol_hi": null,
         "vol_ok": false,
-        "since": "2026-12-11T02:48Z",
+        "since": "2026-12-11T02:50Z",
         "last_30m": {
           "start": "2026-12-10T09:30:00Z",
           "end": "2026-12-10T10:00:00Z",
@@ -66146,12 +66064,12 @@
           {
             "start": "2026-12-04T04:00:00Z",
             "end": "2026-12-04T04:30:00Z",
-            "open": 63143.4492,
+            "open": 63145.1016,
             "high": 63281.1484,
             "low": 62996.4492,
             "close": 63162.25,
             "volume": 0.0,
-            "change_pct": 0.0298,
+            "change_pct": 0.0272,
             "direction": 1
           },
           {
@@ -66248,9 +66166,9 @@
             "open": 64147.6992,
             "high": 64185.4492,
             "low": 63925.6992,
-            "close": 63988.1992,
+            "close": 63982.3008,
             "volume": 0.0,
-            "change_pct": -0.2486,
+            "change_pct": -0.2578,
             "direction": -1
           },
           {
@@ -66325,9 +66243,9 @@
             "open": 63849.8516,
             "high": 64048.6992,
             "low": 63846.75,
-            "close": 63950.3008,
+            "close": 63953.1484,
             "volume": 0.0,
-            "change_pct": 0.1573,
+            "change_pct": 0.1618,
             "direction": 1
           },
           {
@@ -66391,9 +66309,9 @@
             "open": 63878.9492,
             "high": 63947.9492,
             "low": 63850.1016,
-            "close": 63882.0508,
+            "close": 63884.6992,
             "volume": 0.0,
-            "change_pct": 0.0049,
+            "change_pct": 0.009,
             "direction": 1
           },
           {
@@ -66589,9 +66507,9 @@
             "open": 64344.9492,
             "high": 64391.3984,
             "low": 64185.3984,
-            "close": 64191.25,
+            "close": 64189.6016,
             "volume": 0.0,
-            "change_pct": -0.2389,
+            "change_pct": -0.2414,
             "direction": -1
           },
           {
@@ -66666,9 +66584,9 @@
             "open": 64091.0508,
             "high": 64121.1016,
             "low": 63991.1992,
-            "close": 64045.5,
+            "close": 64050.0,
             "volume": 0.0,
-            "change_pct": -0.0711,
+            "change_pct": -0.0641,
             "direction": -1
           },
           {
@@ -68346,38 +68264,6 @@
     },
     "events": [
       {
-        "time": "2026-12-11T01:14Z",
-        "instrument": "HDFCBANK",
-        "prev_score": -0.6,
-        "new_score": 1.1,
-        "changed": [
-          "भावना"
-        ],
-        "vol_data": true,
-        "held_minutes": 13,
-        "price_at_change": 856.75,
-        "price_after": 856.75,
-        "move_pct": 0.0,
-        "after_minutes": 33,
-        "direction": "लगभग स्थिर"
-      },
-      {
-        "time": "2026-12-11T01:47Z",
-        "instrument": "RELIANCE",
-        "prev_score": 1.2,
-        "new_score": -1.9,
-        "changed": [
-          "भावना"
-        ],
-        "vol_data": true,
-        "held_minutes": 33,
-        "price_at_change": 1277.0,
-        "price_after": 1277.0,
-        "move_pct": 0.0,
-        "after_minutes": 9,
-        "direction": "लगभग स्थिर"
-      },
-      {
         "time": "2026-12-11T01:47Z",
         "instrument": "HDFCBANK",
         "prev_score": 1.1,
@@ -68548,10 +68434,10 @@
         "vol_data": false,
         "held_minutes": 1,
         "price_at_change": 63888.9492,
-        "price_after": null,
-        "move_pct": null,
-        "after_minutes": null,
-        "direction": null
+        "price_after": 63888.9492,
+        "move_pct": 0.0,
+        "after_minutes": 2,
+        "direction": "लगभग स्थिर"
       },
       {
         "time": "2026-12-11T02:48Z",
@@ -68564,10 +68450,10 @@
         "vol_data": true,
         "held_minutes": 1,
         "price_at_change": 1277.0,
-        "price_after": null,
-        "move_pct": null,
-        "after_minutes": null,
-        "direction": null
+        "price_after": 1277.0,
+        "move_pct": 0.0,
+        "after_minutes": 2,
+        "direction": "लगभग स्थिर"
       },
       {
         "time": "2026-12-11T02:48Z",
@@ -68580,6 +68466,38 @@
         "vol_data": true,
         "held_minutes": 1,
         "price_at_change": 856.75,
+        "price_after": 856.75,
+        "move_pct": 0.0,
+        "after_minutes": 2,
+        "direction": "लगभग स्थिर"
+      },
+      {
+        "time": "2026-12-11T02:50Z",
+        "instrument": "NIFTY",
+        "prev_score": -1.4,
+        "new_score": 0.8,
+        "changed": [
+          "भावना"
+        ],
+        "vol_data": false,
+        "held_minutes": 3,
+        "price_at_change": 25722.4492,
+        "price_after": null,
+        "move_pct": null,
+        "after_minutes": null,
+        "direction": null
+      },
+      {
+        "time": "2026-12-11T02:50Z",
+        "instrument": "BANKNIFTY",
+        "prev_score": -0.1,
+        "new_score": 1.3,
+        "changed": [
+          "भावना"
+        ],
+        "vol_data": false,
+        "held_minutes": 2,
+        "price_at_change": 63888.9492,
         "price_after": null,
         "move_pct": null,
         "after_minutes": null,
