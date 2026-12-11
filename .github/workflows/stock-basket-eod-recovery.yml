@@ -9,6 +9,9 @@ on:
     - cron: "30 16 * * 1-5" # 22:00 IST (existing recovery slot)
     - cron: "0 17 * * 1-5"  # 22:30 IST
     - cron: "0 18 * * 1-5"  # 23:30 IST
+    # Morning catch-up for late official cash archives from the prior session.
+    - cron: "45 21 * * 0-4" # 03:15 IST (Monday-Friday IST; previous UTC day)
+    - cron: "15 22 * * 0-4" # 03:45 IST (Monday-Friday IST; previous UTC day)
   workflow_run:
     # Recheck immediately after the primary official cash archive workflow finishes,
     # including unsuccessful runs, so a missed/late file gets another bounded attempt.
@@ -101,3 +104,22 @@ jobs:
             git pull --rebase -X theirs origin main
             git push origin HEAD:main
           fi
+
+      - name: Verify latest expected three-index Stock Basket session
+        if: github.event_name != 'pull_request'
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import json
+          from pathlib import Path
+          from stock_basket_freshness import expected_latest_completed_session, load_exchange_calendar
+          expected = expected_latest_completed_session(dt.datetime.now(dt.timezone.utc).isoformat(), load_exchange_calendar())
+          path = Path("index_cash_basket_diagnostics.json")
+          archive = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+          record = next((row for row in archive.get("records", []) if isinstance(row, dict) and row.get("date") == expected), None)
+          indices = record.get("indices", {}) if isinstance(record, dict) else {}
+          complete = all(isinstance(indices.get(key), dict) and indices[key].get("status") == "complete_diagnostic" for key in ("NIFTY", "SENSEX", "BANKNIFTY"))
+          print(f"EXPECTED_BASKET_SESSION={expected}; ALL_THREE_INDICES_COMPLETE={str(complete).lower()}")
+          if not complete:
+              raise SystemExit("Latest expected Stock Basket session is not fully verified; next scheduled recovery will retry.")
+          PY
