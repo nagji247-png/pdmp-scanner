@@ -6,6 +6,8 @@ from google_trends_phone_test import publish_crowd_mood as crowd_publisher
 from unittest.mock import patch
 
 from fetch_and_score import (
+    BULL_TERMS, BEAR_TERMS, NEUTRAL_TERMS,
+    tq_dir,
     _clear_legacy_google_trends_relay_diagnostics,
     fetch_trends,
     is_google_trends_rate_limited,
@@ -156,6 +158,9 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
                 )
 
     def test_crowd_publisher_uses_same_termux_keyword_lists_and_classifier(self):
+        self.assertEqual(len(BULL_TERMS), 16)
+        self.assertEqual(len(BEAR_TERMS), 16)
+        self.assertEqual(len(NEUTRAL_TERMS), 3)
         self.assertEqual(len(crowd_publisher.BULL_TERMS), 16)
         self.assertEqual(len(crowd_publisher.BEAR_TERMS), 16)
         self.assertEqual(len(crowd_publisher.NEUTRAL_TERMS), 3)
@@ -165,6 +170,11 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertEqual(crowd_publisher.termux_direction("nifty today"), "neutral")
         self.assertEqual(crowd_publisher.EXPECTED_GROUP_COUNT, 10)
         self.assertEqual(crowd_publisher.EXPECTED_KEYWORD_COUNT, 35)
+        self.assertEqual(tq_dir("share market tezi"), "bull")
+        self.assertEqual(tq_dir("market upar jayega"), "bull")
+        self.assertEqual(tq_dir("Nifty buy on dip"), "bull")
+        self.assertEqual(tq_dir("market girawat"), "bear")
+        self.assertEqual(tq_dir("शेयर बाज़ार गिरावट"), "bear")
 
     def test_fetch_trends_uses_exact_termux_10_group_35_keyword_24h_formula(self):
         now = pd.Timestamp.now(tz="UTC").floor("min")
