@@ -206,7 +206,7 @@ def _trends_once() -> dict:
         "stale": False,
         "source": "Google Trends Related Queries · Top + Rising · India",
         "source_data_time": now.isoformat(),
-        "valid_until_utc": next_crowd_mood_slot_utc(now).isoformat(),
+        "valid_until_utc": min(next_crowd_mood_slot_utc(now), stamp.astimezone(dt.timezone.utc) + dt.timedelta(minutes=45)).isoformat(),
         "source_timeframe": "now 7-d",
         "today_basis": "now_7d_related_queries",
         "bullish_pct": pct,
@@ -486,7 +486,10 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
     try:
         mood = _validated_35_phrase_seed(seed)
         highlights = fetch_question_highlights()
-        if highlights.get("ok") is not True or len(highlights.get("items") or []) != 2:
+        if (highlights.get("ok") is not True
+                or highlights.get("source_timeframe") != "now 1-d"
+                or highlights.get("anchor") != ANCHOR
+                or len(highlights.get("items") or []) != 2):
             raise ValueError("दोनों अलग Question Highlights का ताज़ा डेटा सत्यापित नहीं हुआ")
         q_stamp = dt.datetime.fromisoformat(
             str(highlights.get("source_data_time") or "").replace("Z", "+00:00")
