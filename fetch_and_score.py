@@ -7249,9 +7249,9 @@ def main():
                 trends.get("search_groups") is None
                 or (
                     isinstance(trends.get("search_groups"), dict)
-                    and trends["search_groups"].get("groups") == 11
-                    and trends["search_groups"].get("keywords") == 40
-                    and trends["search_groups"].get("requests_completed") == 11
+                    and trends["search_groups"].get("groups") == 10
+                    and trends["search_groups"].get("keywords") == 35
+                    and trends["search_groups"].get("requests_completed") == 10
                 )
             )
             and three_way_crowd_component(
@@ -7337,9 +7337,9 @@ def main():
         trends_groups is None
         or (
             isinstance(trends_groups, dict)
-            and trends_groups.get("groups") == 11
-            and trends_groups.get("keywords") == 40
-            and trends_groups.get("requests_completed") == 11
+            and trends_groups.get("groups") == 10
+            and trends_groups.get("keywords") == 35
+            and trends_groups.get("requests_completed") == 10
         )
     )
     trends_observation_time = trends.get("source_data_time") or trends.get("as_of")
