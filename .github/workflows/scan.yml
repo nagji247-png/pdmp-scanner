@@ -35,6 +35,8 @@ on:
       - "tests/test_provisional_component_scoring.py"
       - "tests/test_component_breakdown_integration.py"
       - ".github/workflows/scan-watchdog.yml"
+      - ".github/workflows/trends-independent-recovery.yml"
+      - "tests/test_trends_independent_recovery_workflow.py"
       - ".github/workflows/external-watchdog-heartbeat.yml"
       - ".github/workflows/deploy-external-watchdog.yml"
       - "cloudflare/external-watchdog/**"
@@ -138,6 +140,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_client_futures_forward_validation.py' -v
           python -m unittest discover -s tests -p 'test_client_futures_promotion.py' -v
           python -m unittest discover -s tests -p 'test_trends_slot_grace.py' -v
+          python -m unittest discover -s tests -p 'test_trends_independent_recovery_workflow.py' -v
           python -m unittest discover -s tests -p 'test_trends_timestamp_basis.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_policy.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_audit.py' -v
