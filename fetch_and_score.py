@@ -7440,8 +7440,7 @@ def main():
         # Crowd Mood remains available for its own dashboard panels and diagnostics,
         # but must never alter NIFTY, SENSEX, or BANKNIFTY main scores.
         _score, _mode, _normalized_weights = validated_news_crowd_score(
-            news_component, crowd_component=None, crowd_valid=False,
-            news_weight=100.0, crowd_weight=0.0,
+            news_component
         )
         _d["score"] = _score
         _d["score_mode"] = _mode
