@@ -56,20 +56,27 @@ jobs:
               data = json.load(handle)
           mood = data.get("crowd_mood") or {}
           seed = data.get("crowd_mood_seed") or {}
+          scan = mood.get("source_scan") or {}
           expected = {
               "phrase_count": 35,
               "bullish_phrase_count": 16,
               "bearish_phrase_count": 16,
               "neutral_phrase_count": 3,
-              "legacy_phrases_reused": 24,
-              "additional_phrases_fetched": 11,
-              "additional_requests_completed": 3,
-              "request_groups_total": 3,
+              "request_groups_total": 10,
+              "requests_completed": 10,
           }
-          failures = [f"{key}={mood.get(key)!r} (expected {value})"
-                      for key, value in expected.items() if mood.get(key) != value]
+          failures = [f"source_scan.{key}={scan.get(key)!r} (expected {value})"
+                      for key, value in expected.items() if scan.get(key) != value]
           if mood.get("ok") is not True:
               failures.append("crowd_mood.ok is not true")
+          if mood.get("source_timeframe") != "now 1-d" or mood.get("today_basis") != "now_1d_35_phrase_scan":
+              failures.append("crowd_mood is not based on the verified 24h 35-phrase scan")
+          if mood.get("combined_ok") is not True:
+              failures.append("combined 35-phrase + two-question score is not valid")
+          questions = (mood.get("question_highlights") or {}).get("items") or []
+          expected_questions = {"kya share market girega", "kya share market upar jayega"}
+          if len(questions) != 2 or {item.get("term") for item in questions} != expected_questions:
+              failures.append("both separate Hinglish Question Highlights are not present")
           if seed.get("status") != "complete":
               failures.append(f"seed.status={seed.get('status')!r} (expected 'complete')")
           if failures:
@@ -77,7 +84,7 @@ jobs:
               for failure in failures:
                   print("- " + failure)
               raise SystemExit(1)
-          print("CROWD_MOOD_35_PHRASE_VALIDATED phrases=35 bullish=16 bearish=16 neutral=3 extra_groups=3")
+          print("CROWD_MOOD_35_PHRASE_VALIDATED phrases=35 bullish=16 bearish=16 neutral=3 groups=10 questions=2")
           PY
       - name: Merge only the matching Crowd Mood result into latest main
         if: steps.seed.outputs.requested == 'true'
