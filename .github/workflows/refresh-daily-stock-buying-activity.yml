@@ -12,6 +12,10 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Independent daily retries so the report is not dependent on another workflow event.
+    - cron: "0 3 * * 1-5"  # 08:30 IST, after CM/OI morning catch-up
+    - cron: "30 3 * * 1-5" # 09:00 IST final morning retry
 
 permissions:
   contents: write
@@ -57,16 +61,21 @@ jobs:
                   if isinstance(row, dict) and row.get("date")
               ]
               latest_oi_date = max(dates) if dates else None
+              cm_dates = [str(row.get("date")) for row in cm.get("records", []) if isinstance(row, dict) and row.get("date")]
+              latest_cm_date = max(cm_dates) if cm_dates else None
               diagnostics = report.get("strong_diagnostics") or {}
               report_oi_date = diagnostics.get("current_fo_record_date")
               report_cash_date = report.get("as_of")
               fresh = bool(
                   report_path.is_file()
                   and latest_oi_date
-                  and report_cash_date == latest_oi_date
-                  and report_oi_date == latest_oi_date
+                  and latest_cm_date
+                  and latest_cm_date == latest_oi_date
+                  and report_cash_date == latest_cm_date
+                  and report_oi_date == latest_cm_date
               )
               print("refresh=" + ("false" if fresh else "true"))
+              print("latest_cm_date=" + str(latest_cm_date or "unavailable"))
               print("latest_oi_date=" + str(latest_oi_date or "unavailable"))
               print("report_cash_date=" + str(report_cash_date or "unavailable"))
               print("report_oi_date=" + str(report_oi_date or "unavailable"))
@@ -84,6 +93,25 @@ jobs:
           python daily_stock_buying_activity.py \
             --delivery-archive nse_delivery_archive.json \
             --deals-archive nse_bulk_block_deals.json
+
+      - name: Verify report cash and OI dates match the latest official archives
+        if: steps.freshness.outputs.refresh == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          cm = json.loads(Path("nse_cm_bhavcopy_archive.json").read_text(encoding="utf-8"))
+          oi = json.loads(Path("nse_index_option_oi.json").read_text(encoding="utf-8"))
+          report = json.loads(Path("daily_stock_buying_activity.json").read_text(encoding="utf-8"))
+          cm_dates = [str(row.get("date")) for row in cm.get("records", []) if isinstance(row, dict) and row.get("date")]
+          oi_dates = [str(row.get("date")) for row in oi.get("records", []) if isinstance(row, dict) and row.get("date")]
+          latest_cm = max(cm_dates) if cm_dates else None
+          latest_oi = max(oi_dates) if oi_dates else None
+          report_oi = (report.get("strong_diagnostics") or {}).get("current_fo_record_date")
+          print(f"LATEST_CM={latest_cm}; LATEST_OI={latest_oi}; REPORT_CASH={report.get('as_of')}; REPORT_OI={report_oi}")
+          if not latest_cm or latest_cm != latest_oi or report.get("as_of") != latest_cm or report_oi != latest_cm:
+              raise SystemExit("Daily Stock Buying Activity is not aligned to the latest same-session NSE CM and OI archives; report will not be published.")
+          PY
 
       - name: Commit refreshed diagnostic report
         if: steps.freshness.outputs.refresh == 'true'
