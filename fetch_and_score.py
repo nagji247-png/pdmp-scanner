@@ -5992,7 +5992,7 @@ def _termux_24h_google_trends():
     nw=set("""sideways sideway flat stable stability rangebound range-bound consolidation consolidating unchanged steady today live price option chain prediction current आज लाइव भाव कीमत ऑप्शन चेन भविष्यवाणी वर्तमान सपाट स्थिर""".split())
     iw=set("""news chart index market stock share sensex nifty bank expiry what meaning history hours volume oi fii dii समाचार चार्ट शेयर बाजार बाज़ार निफ्टी सेंसेक्स बैंक ऑप्शन चेन भविष्यवाणी""".split())
     def classify(term):
-        t=set(re.findall(r"[\\w\\u0900-\\u097F-]+",str(term).lower()))
+        t=set(re.findall(r"[\w\u0900-\u097F-]+",str(term).lower()))
         b1=bool(t & bw); r1=bool(t & rw)
         if b1 and not r1: return "bull"
         if r1 and not b1: return "bear"
