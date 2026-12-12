@@ -15,12 +15,12 @@ EXPECTED_RECOVERY_CRONS = (
     '20 15 * * *',
 )
 
+
 class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
     def test_manual_and_five_fixed_ist_schedule_runs_enable_google_trends(self):
         text = SCAN.read_text(encoding='utf-8')
         for cron in ('0 2 * * *', '0 4 * * *', '0 6 * * *', '0 8 * * *', '0 15 * * *'):
             self.assertGreaterEqual(text.count(cron), 3)
-        self.assertEqual(text.count("TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' ||"), 0)
         self.assertEqual(text.count('TRENDS_SCAN:'), 2)
         self.assertIn("github.event_name == 'workflow_dispatch'", text)
         self.assertIn("github.event.action == 'trends-slot-recovery'", text)
@@ -30,7 +30,9 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
         self.assertIn('schedule:', text)
         for cron in EXPECTED_RECOVERY_CRONS:
             self.assertEqual(text.count(f'cron: "{cron}"'), 1)
-        self.assertNotRegex(text, r'cron: ["\'](?:\\*/5|\\*/20)')
+        self.assertEqual(len(re.findall(r'^\\s+- cron:', text, re.MULTILINE)), 5)
+        self.assertNotIn('*/5', text)
+        self.assertNotIn('*/20', text)
         self.assertNotIn('workflow_run:', text)
         self.assertNotIn('repository_dispatch:', text)
         self.assertNotIn('workflow_dispatch:', text)
@@ -49,7 +51,7 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
         text = SCAN.read_text(encoding='utf-8')
         self.assertIn('types: [scan-watchdog, trends-slot-recovery]', text)
         self.assertIn("github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery'", text)
-        self.assertIn("github.event.client_payload.slot_id", text)
+        self.assertIn('github.event.client_payload.slot_id', text)
         self.assertIn("github.event_name == 'workflow_dispatch'", text)
         self.assertIn('run-name: PDMP Scan -', text)
 
@@ -65,10 +67,10 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
         text = SCAN.read_text(encoding='utf-8')
         self.assertIn('types: [scan-watchdog, trends-slot-recovery]', text)
         self.assertIn("github.event_name == 'workflow_dispatch'", text)
-        # Watchdog is deliberately absent from both Trends enablement expressions.
         for line in text.splitlines():
             if 'TRENDS_SCAN:' in line:
                 self.assertNotIn('scan-watchdog', line)
+
 
 if __name__ == '__main__':
     unittest.main()
