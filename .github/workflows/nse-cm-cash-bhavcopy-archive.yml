@@ -80,6 +80,12 @@ on:
     - cron: "30 21 * * 0-4" # 03:00 IST (Monday-Friday IST; previous UTC day)
     - cron: "30 22 * * 0-4" # 04:00 IST (Monday-Friday IST; previous UTC day)
   workflow_dispatch:
+    inputs:
+      backfill_260_sessions:
+        description: "Fetch missing official NSE CM Bhavcopy sessions until 260 validated sessions are archived"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -91,7 +97,7 @@ concurrency:
 jobs:
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -127,6 +133,19 @@ jobs:
         run: |
           python -m py_compile evaluate_cash_basket_forward.py
           python -m unittest discover -s tests -p "test_evaluate_cash_basket_forward.py" -v
+      - name: Backfill 260 validated NSE CM trading sessions when explicitly requested
+        if: github.event_name == 'workflow_dispatch' && inputs.backfill_260_sessions
+        run: |
+          python nse_cm_bhavcopy_archive.py --backfill-sessions 260
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          archive = json.loads(Path("nse_cm_bhavcopy_archive.json").read_text(encoding="utf-8"))
+          dates = {row.get("date") for row in archive.get("records", []) if isinstance(row, dict)}
+          print(f"VALIDATED_NSE_CM_SESSIONS={len(dates)}")
+          if len(dates) < 260:
+              raise SystemExit("260-session NSE CM backfill incomplete; refusing success.")
+          PY
       - name: Attempt one dated official NSE CM UDiFF archive
         if: github.event_name != 'pull_request'
         continue-on-error: true
