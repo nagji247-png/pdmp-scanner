@@ -16,6 +16,11 @@ class TrendsSlotGraceTests(unittest.TestCase):
         now = dt.datetime(2026, 11, 30, 8, 15, tzinfo=self.IST)
         self.assertTrue(trends_slot_is_on_time("0730", now, self.LABELS))
 
+    def test_wrong_time_scheduled_event_is_rejected_for_its_named_slot(self):
+        # A cron label for 20:30 must not trigger a Trends fetch at 13:01 IST.
+        now = dt.datetime(2026, 11, 30, 13, 1, tzinfo=self.IST)
+        self.assertFalse(trends_slot_is_on_time("2030", now, self.LABELS))
+
     def test_slot_after_45_minute_grace_is_missed(self):
         now = dt.datetime(2026, 11, 30, 8, 15, 1, tzinfo=self.IST)
         self.assertFalse(trends_slot_is_on_time("0730", now, self.LABELS))
