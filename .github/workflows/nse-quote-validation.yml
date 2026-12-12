@@ -28,6 +28,7 @@ jobs:
       - name: Test official NSE daily MCAP ZIP parser
         run: python -m unittest discover -s tests -p "test_trinetra_nse_market_cap_report.py" -v
       # Live NSE archive access is diagnostic only; network/IP rate limits must not block parser validation.
+      # Live NSE archive access is diagnostic only; network/IP rate limits must not block parser validation.
       - name: Diagnostic live NSE daily MCAP archive probe
         if: always()
         continue-on-error: true
@@ -38,10 +39,20 @@ jobs:
           import trinetra_data as data
           result = data.get_nse_market_caps(today=dt.datetime.now(dt.timezone.utc).date(), lookback_days=10)
           caps = result.get("market_caps") or {}
+          with open("trinetra-data.json", encoding="utf-8") as handle:
+              snapshot = json.load(handle)
+          companies = snapshot.get("companies") or []
+          matched = [c for c in companies if str(c.get("symbol") or "").upper() in caps]
+          missing_after_nse = [c for c in companies if str(c.get("symbol") or "").upper() not in caps]
+          below_1000cr = [c for c in matched if caps[str(c.get("symbol") or "").upper()] < 10_000_000_000]
           print("NSE_LIVE_MCAP_PROBE " + json.dumps({
               "source": result.get("source"),
               "as_of": result.get("as_of"),
               "accepted_eq_listed_symbols": len(caps),
+              "existing_universe": len(companies),
+              "universe_symbols_matched_by_nse": len(matched),
+              "market_cap_missing_after_nse_overlay": len(missing_after_nse),
+              "below_1000_crore_after_nse_overlay": len(below_1000cr),
               "sample_symbols": sorted(caps)[:12],
               "status": "DATA_RETURNED" if caps else "NO_LIVE_DATA",
           }, ensure_ascii=False))
