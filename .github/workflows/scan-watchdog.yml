@@ -76,6 +76,27 @@ jobs:
                   raw = response.read()
                   return json.loads(raw.decode("utf-8")) if raw else {}
 
+          run_history = None
+          active = []
+
+          def load_scan_history():
+              # Resolve the PDMP Scan workflow by its stable file path; never hardcode its ID.
+              scan_workflow = api(f"/repos/{repo}/actions/workflows/scan.yml")
+              workflow_id = scan_workflow.get("id")
+              if not workflow_id:
+                  raise RuntimeError("PDMP Scan workflow ID could not be resolved")
+              response = api(
+                  f"/repos/{repo}/actions/workflows/{workflow_id}/runs?per_page=50"
+              )
+              history = response.get("workflow_runs", [])
+              active_runs = [
+                  run for run in history
+                  if run.get("status") in (
+                      "queued", "in_progress", "waiting", "requested", "pending"
+                  )
+              ]
+              return history, active_runs
+
           try:
               # Read and validate the complete public data.json; reader retries transient failures.
               from watchdog_data_reader import read_json_object
