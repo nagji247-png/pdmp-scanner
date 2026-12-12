@@ -90,7 +90,7 @@ STOCK_ALIASES = {
 # "again" में "gain" नहीं गिना जाता, क्योंकि वह शब्द के बीच में है।
 POS = {"rally": 2, "rallies": 2, "surge": 2, "record high": 2, "bullish": 2, "gain": 1,
        "jump": 1, "rise": 1, "rose": 1, "climb": 1, "rebound": 1, "higher": 1, "profit": 1,
-       "beat": 1, "upgrade": 2, "buy": 1}
+       "beat": 1, "upgrade": 2, "buy": 1, "soar": 2, "outperform": 2, "advance": 1}
 NEG = {"crash": 2, "slump": 2, "bearish": 2, "plunge": 2, "tumble": 2, "fall": 1, "fell": 1,
        "slid": 1, "slip": 1, "dip": 1, "drag": 1, "loss": 1, "drop": 1, "decline": 1,
        "weigh": 1, "lower": 1, "sell-off": 2, "selloff": 2, "downgrade": 2, "miss": 1}
