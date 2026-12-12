@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 import unittest
 from unittest.mock import patch
 
-from fetch_and_score import INDEXES, fetch_news_snapshot, news_refresh_due, select_news_headlines
+from fetch_and_score import INDEXES, fetch_news_snapshot, headline_score, news_refresh_due, select_news_headlines
 
 
 class NewsFetchCacheTests(unittest.TestCase):
@@ -18,6 +18,9 @@ class NewsFetchCacheTests(unittest.TestCase):
             "published_at": self.published,
         }]
 
+
+    def test_positive_market_language_is_classified(self):
+        self.assertEqual(headline_score("Nifty soars as banking shares outperform; advances continue"), 5)
 
     def test_index_news_queries_cover_each_index_and_related_shares(self):
         self.assertIn("Nifty 50 stocks", INDEXES["NIFTY"][1])
