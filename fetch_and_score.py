@@ -125,7 +125,6 @@ TERM_CHUNK = 4
 MIN_SIDE_PCT = 0.01
 TRENDS_RETRIES = 1  # 429 पर उसी स्लॉट में अतिरिक्त retry नहीं
 TRENDS_MAX_AGE_MINUTES = 180  # asset-specific snapshots की सीमा
-CROWD_TRENDS_MAX_AGE_MINUTES = 120  # Crowd Mood की अधिकतम source-age: 2 घंटे
 NEWS_FETCH_COOLDOWN_MINUTES = 30  # Google News RSS cooldown
 NEWS_HEADLINE_LIMIT = 8  # Maximum headlines retained for each instrument card
 # Run focused backup searches only when the primary RSS result is thin or stale.
@@ -7326,9 +7325,11 @@ def main():
                 trends.get("neutral_score_pct"),
             ) is not None
         )
-        if external_stamp is not None and (
-            not current_eligible or current_stamp is None or external_stamp > current_stamp
-        ):
+        same_scan_snapshot = bool(
+            current_stamp is not None and external_stamp is not None
+            and abs((external_stamp - current_stamp).total_seconds()) <= 60
+        )
+        if external_stamp is not None and current_eligible and same_scan_snapshot:
             external_trends["daily_slots"] = slot_state
             external_trends["daily_complete"] = all_slots_ok
             external_trends["daily_slot_summary"] = [
