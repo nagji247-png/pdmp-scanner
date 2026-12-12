@@ -277,7 +277,7 @@ jobs:
           git config user.name "pdmp-bot"
           git config user.email "bot@users.noreply.github.com"
           output_files=(
-            data.json market-activity-data.json history.csv signal_performance.json participant_oi_history.json participant_oi_backtest.json
+            data.json history.csv signal_performance.json participant_oi_history.json participant_oi_backtest.json
             participant_oi_backtest_summary.json market_signal_history.json crowd_mood_history.json
             contrarian.json crowd_events.json divergence_events.json signal_state.json signal_log.json
             mcx_silver.json mcx_gold.json mcx_crudeoil.json nifty_chart_data.json
