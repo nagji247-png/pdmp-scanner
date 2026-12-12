@@ -283,21 +283,7 @@ jobs:
             # Trends publication while committing this PDMP market-data snapshot.
             if [ -f data.json ] && git cat-file -e "origin/$GITHUB_REF_NAME:data.json" 2>/dev/null; then
               git show "origin/$GITHUB_REF_NAME:data.json" > /tmp/latest-trends-data.json
-              python - <<'PY'
-              import json
-              from pathlib import Path
-              local_path = Path("data.json")
-              latest_path = Path("/tmp/latest-trends-data.json")
-              if local_path.exists():
-                  local = json.loads(local_path.read_text(encoding="utf-8"))
-                  latest = json.loads(latest_path.read_text(encoding="utf-8"))
-                  for key in ("trends", "crowd_mood", "crowd_mood_seed"):
-                      if key in latest:
-                          local[key] = latest[key]
-                      else:
-                          local.pop(key, None)
-                  local_path.write_text(json.dumps(local, ensure_ascii=False, indent=2, allow_nan=False) + "\\n", encoding="utf-8")
-              PY
+              python -c 'import json; from pathlib import Path; p=Path("data.json"); q=Path("/tmp/latest-trends-data.json"); local=json.loads(p.read_text(encoding="utf-8")); latest=json.loads(q.read_text(encoding="utf-8")); [local.__setitem__(k, latest[k]) if k in latest else local.pop(k, None) for k in ("trends", "crowd_mood", "crowd_mood_seed")]; p.write_text(json.dumps(local, ensure_ascii=False, indent=2, allow_nan=False) + chr(10), encoding="utf-8")'
             fi
             for f in "${output_files[@]}"; do
               if [ -f "$f" ]; then git add "$f"; fi
