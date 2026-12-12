@@ -314,7 +314,7 @@ if(loading)return;
 loading=true;
 Promise.all([
 fetchJson("nse-fo-stock-sector-master.json?t="+Date.now(),"NSE master",15000),
-fetchJson("data.json?t="+Date.now(),"Market data",15000)
+fetchJson("market-activity-data.json?t="+Date.now(),"Market data",15000)
 ]).then(function(v){
 master=v[0];marketData=v[1];fpi={history:[]};drawings={snapshots:{},records:{}};
 render();
