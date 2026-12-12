@@ -267,9 +267,10 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertEqual(updated["crowd_mood"]["old_snapshot"], "same-slot")
         self.assertIn("refresh_error", updated["crowd_mood"])
 
-    def test_successful_scan_uses_validated_35_phrase_seed_and_separate_questions(self):
-        original_trends = {"ok": True, "legacy": "unchanged"}
+    def test_successful_scan_uses_one_timestamp_for_all_three_panels(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
+        original_trends = {"ok": True, "legacy": "unchanged",
+                           "source_data_time": stamp, "as_of": stamp}
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
@@ -305,6 +306,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             mood["valid_until_utc"],
         )
         self.assertTrue(mood["combined_ok"])
+        self.assertEqual(mood["source_data_time"], updated["trends"]["source_data_time"])
+        self.assertEqual(updated["trends"]["as_of"], mood["source_data_time"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
 
     def test_35_phrase_seed_rejects_wrong_direction_counts_but_accepts_until_next_schedule(self):
