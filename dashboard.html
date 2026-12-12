@@ -672,6 +672,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
 const REFRESH_MS = 5 * 60 * 1000;
 
 let scoreHistory = {};
+let lastRenderedDashboardData = null;
 let loading = false;
 
 // HTML में डाले जाने वाले टेक्स्ट को सुरक्षित करता है
@@ -4098,7 +4099,9 @@ async function load() {
       updatedEl.textContent = part("day") + " " + part("month") + " " + part("year") + " · " + time + " IST";
     }
 
-    scoreHistory = await loadHistory();
+    // Render the dashboard as soon as the primary data.json is ready.
+    // Historical sparkline data is non-critical and must not block first paint.
+    const dashboardDataForHistory = data;
     renderRange(data.range);
     renderCrowd(crowdRenderData);
     renderTrapDetector(crowdRenderData);
@@ -4113,6 +4116,16 @@ async function load() {
     renderSectorMap(data);
     renderNiftyPremiumRadar(data);
     renderFoPanel(data.participant_oi, data.instruments);
+
+    // Load score history in the background, then refresh only the cards that
+    // display sparklines. Do not delay the primary dashboard render.
+    loadHistory().then(history => {
+      scoreHistory = history;
+      if (lastRenderedDashboardData === dashboardDataForHistory) {
+        renderInstruments(data.instruments, data.participant_oi, data.updated);
+      }
+    });
+    lastRenderedDashboardData = dashboardDataForHistory;
   } catch (err) {
     document.getElementById("status").textContent = "डेटा लोड नहीं हुआ: " + err.message;
     const guard = document.getElementById("trade-guard");
