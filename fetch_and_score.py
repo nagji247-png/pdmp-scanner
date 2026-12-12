@@ -7265,15 +7265,18 @@ def main():
     # Main Score source. Select the newest valid observation; do not combine sources.
     # Capture a Crowd Mood-only seed from the fresh internal scan before Main Score
     # can select an external Trends source. Supplemental phrases run in this same scheduled PDMP job.
+    # Only a genuinely new successful scan may request Crowd Mood/Trap recomputation.
+    # A failed scheduled attempt keeps the previous three-panel snapshot untouched.
     isolated_crowd_mood_seed = (
         {
             "requested": True,
             "request_token": now_utc.isoformat(),
-            "ok": bool(trends.get("ok") and isinstance(trends.get("crowd_terms"), list)),
+            "ok": bool(trends.get("ok") and not trends.get("cached")
+                       and isinstance(trends.get("crowd_terms"), list)),
             "source_data_time": trends.get("source_data_time") or trends.get("as_of"),
             "terms": trends.get("crowd_terms") if isinstance(trends.get("crowd_terms"), list) else [],
         }
-        if trends_scan else
+        if trends_scan and trends.get("ok") and not trends.get("cached") else
         previous.get("crowd_mood_seed")
         if isinstance(previous.get("crowd_mood_seed"), dict)
         else {"requested": False, "ok": False, "terms": []}
