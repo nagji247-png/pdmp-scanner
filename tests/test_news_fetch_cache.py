@@ -28,12 +28,28 @@ class NewsFetchCacheTests(unittest.TestCase):
         self.assertIn("banking shares India", INDEXES["BANKNIFTY"][1])
 
     def test_card_headlines_are_capped_at_eight_without_padding(self):
-        headlines = [{"title": f"Headline {i}"} for i in range(15)]
-        selected = select_news_headlines(headlines)
+        headlines = [
+            {
+                "title": f"Headline {i}",
+                "published_at": (self.now - timedelta(hours=i)).isoformat().replace("+00:00", "Z"),
+            }
+            for i in range(15)
+        ]
+        selected = select_news_headlines(headlines, self.now)
         self.assertEqual(len(selected), 8)
         self.assertEqual(selected[0]["title"], "Headline 0")
         self.assertEqual(selected[-1]["title"], "Headline 7")
-        self.assertEqual(select_news_headlines(headlines[:5]), headlines[:5])
+        self.assertEqual(select_news_headlines(headlines[:5], self.now), headlines[:5])
+
+    def test_card_display_excludes_news_older_than_24h_or_without_publisher_time(self):
+        headlines = [
+            {"title": "Fresh", "published_at": (self.now - timedelta(hours=2)).isoformat()},
+            {"title": "At 24 hours", "published_at": (self.now - timedelta(hours=24)).isoformat()},
+            {"title": "Two days old", "published_at": (self.now - timedelta(hours=48)).isoformat()},
+            {"title": "Unknown timestamp"},
+        ]
+        selected = select_news_headlines(headlines, self.now)
+        self.assertEqual([item["title"] for item in selected], ["Fresh", "At 24 hours"])
 
     def test_recent_attempt_reuses_headlines_without_another_rss_request(self):
         previous = {
