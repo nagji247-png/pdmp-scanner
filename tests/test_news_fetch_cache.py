@@ -37,7 +37,7 @@ class NewsFetchCacheTests(unittest.TestCase):
 
     def test_recent_attempt_reuses_headlines_without_another_rss_request(self):
         previous = {
-            "news_fetch_attempted_at": (self.now - timedelta(minutes=30)).isoformat(),
+            "news_fetch_attempted_at": (self.now - timedelta(minutes=20)).isoformat(),
             "headlines": self.headlines,
         }
         with patch("fetch_and_score.fetch_news") as fetch:
@@ -61,6 +61,38 @@ class NewsFetchCacheTests(unittest.TestCase):
         self.assertEqual(snapshot["attempted_at"], "2026-11-17T13:30:00Z")
         self.assertIn("429", snapshot["error"])
 
+    def test_thin_primary_result_triggers_two_fallback_searches_and_combines_news(self):
+        extra_one = dict(self.headlines[0], title="Nifty 50 banks gain after policy update",
+                         published_at=(self.now - timedelta(hours=1)).isoformat().replace("+00:00", "Z"),
+                         age_h=1.0)
+        extra_two = dict(self.headlines[0], title="Nifty 50 stocks see fresh buying interest",
+                         published_at=(self.now - timedelta(hours=2)).isoformat().replace("+00:00", "Z"),
+                         age_h=2.0)
+        with patch("fetch_and_score.fetch_news", side_effect=[self.headlines, [extra_one], [extra_two]]) as fetch:
+            snapshot = fetch_news_snapshot(
+                "nifty news", {}, self.now,
+                extra_queries=["nifty market today", "nifty stocks news"],
+            )
+        self.assertEqual(fetch.call_count, 3)
+        self.assertEqual(snapshot["status"], "fresh")
+        self.assertEqual(len(snapshot["headlines"]), 3)
+        self.assertEqual(snapshot["headlines"][0]["title"], extra_one["title"])
+
+    def test_sufficient_recent_primary_result_skips_fallback_searches(self):
+        primary = [
+            dict(self.headlines[0], title=f"Nifty market headline number {i}",
+                 published_at=(self.now - timedelta(minutes=i + 1)).isoformat().replace("+00:00", "Z"),
+                 age_h=0.1)
+            for i in range(8)
+        ]
+        with patch("fetch_and_score.fetch_news", return_value=primary) as fetch:
+            snapshot = fetch_news_snapshot(
+                "nifty news", {}, self.now,
+                extra_queries=["fallback one", "fallback two"],
+            )
+        fetch.assert_called_once_with("nifty news")
+        self.assertEqual(len(snapshot["headlines"]), 8)
+
     def test_failed_fetch_without_previous_headlines_remains_unavailable(self):
         previous = {
             "news_fetch_attempted_at": (self.now - timedelta(hours=1)).isoformat(),
@@ -72,8 +104,8 @@ class NewsFetchCacheTests(unittest.TestCase):
         self.assertEqual(snapshot["headlines"], [])
 
     def test_refresh_is_due_after_cooldown_or_without_valid_attempt_timestamp(self):
-        recent = {"news_fetch_attempted_at": (self.now - timedelta(minutes=44)).isoformat()}
-        old = {"news_fetch_attempted_at": (self.now - timedelta(minutes=46)).isoformat()}
+        recent = {"news_fetch_attempted_at": (self.now - timedelta(minutes=20)).isoformat()}
+        old = {"news_fetch_attempted_at": (self.now - timedelta(minutes=31)).isoformat()}
         invalid = {"news_fetch_attempted_at": "not-a-timestamp"}
         self.assertFalse(news_refresh_due(recent, self.now))
         self.assertTrue(news_refresh_due(old, self.now))
