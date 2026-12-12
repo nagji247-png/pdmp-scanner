@@ -280,6 +280,8 @@ def main():
         parser.error("--backfill-days must be between 1 and 31")
     if args.backfill_sessions < 0 or args.backfill_sessions > KEEP_SESSIONS:
         parser.error(f"--backfill-sessions must be between 0 and {KEEP_SESSIONS}")
+    if args.backfill_sessions and not Path(args.calendar).is_file():
+        parser.error("--backfill-sessions requires a verified NSE exchange calendar")
     if args.max_downloads < 1 or args.max_downloads > 25:
         parser.error("--max-downloads must be between 1 and 25")
     if args.date and args.backfill_sessions:
