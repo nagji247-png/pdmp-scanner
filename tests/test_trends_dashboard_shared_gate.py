@@ -20,6 +20,9 @@ class SharedTrendsDashboardGateTests(unittest.TestCase):
             'mood.scan_status !== "success"',
             "trends.scan_id !== mood.scan_id",
             "trends.scan_started_at !== mood.scan_started_at",
+            "trends.scan_completed_at !== mood.scan_completed_at",
+            "trends.scheduled_slot_id !== mood.scheduled_slot_id",
+            "trends.scan_trigger !== mood.scan_trigger",
             "stamp >= boundaryUtc",
         ):
             self.assertIn(condition, text)
