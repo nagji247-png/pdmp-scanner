@@ -126,8 +126,24 @@ MIN_SIDE_PCT = 0.01
 TRENDS_RETRIES = 1  # 429 पर उसी स्लॉट में अतिरिक्त retry नहीं
 TRENDS_MAX_AGE_MINUTES = 180  # asset-specific snapshots की सीमा
 CROWD_TRENDS_MAX_AGE_MINUTES = 120  # Crowd Mood की अधिकतम source-age: 2 घंटे
-NEWS_FETCH_COOLDOWN_MINUTES = 45  # Google News RSS cooldown
+NEWS_FETCH_COOLDOWN_MINUTES = 30  # Google News RSS cooldown
 NEWS_HEADLINE_LIMIT = 8  # Maximum headlines retained for each instrument card
+# Run focused backup searches only when the primary RSS result is thin or stale.
+# These broaden discovery without filtering out otherwise valid headlines.
+NEWS_FALLBACK_QUERIES = {
+    "NIFTY": [
+        '"Nifty 50" market news India today',
+        '"Nifty 50" stocks earnings FII news',
+    ],
+    "SENSEX": [
+        '"BSE Sensex" market news today India',
+        'Sensex BSE stocks market news India',
+    ],
+    "BANKNIFTY": [
+        '"Bank Nifty" market news today India',
+        '"Nifty Bank" banking stocks news India',
+    ],
+}
 # बाज़ार पर असर वाली ट्रेंडिंग खबरें: हर विषय की एक खोज
 MARKET_NEWS_TOPICS = [
     ("भारतीय बाज़ार", "India stock market Nifty Sensex today"),
@@ -1404,8 +1420,12 @@ def refresh_news_headline_ages(headlines, now_utc):
     return refreshed
 
 
-def fetch_news_snapshot(query, previous_item=None, now_utc=None):
-    """Fetch headlines at most once per cooldown; preserve prior headlines on RSS errors."""
+def fetch_news_snapshot(query, previous_item=None, now_utc=None, extra_queries=None):
+    """Fetch primary RSS headlines and broaden discovery when results are thin or stale.
+
+    Extra searches are deliberately conditional to limit RSS load. All valid returned
+    headlines remain eligible; no hard age cutoff is applied here.
+    """
     now = now_utc or dt.datetime.now(dt.timezone.utc)
     if now.tzinfo is None:
         now = now.replace(tzinfo=dt.timezone.utc)
@@ -1422,10 +1442,37 @@ def fetch_news_snapshot(query, previous_item=None, now_utc=None):
         }
 
     try:
-        fresh = fetch_news(query)
-        fresh = dedupe_heads(fresh)
+        primary = fetch_news(query)
+        primary = dedupe_heads(primary)
+        latest_age = min(
+            (float(h.get("age_h")) for h in primary if h.get("age_h") is not None),
+            default=None,
+        )
+        should_broaden = len(primary) < NEWS_HEADLINE_LIMIT or (
+            latest_age is not None and latest_age > 12.0
+        )
+        fresh = list(primary)
+        fallback_successes = 0
+        if should_broaden:
+            for fallback_query in list(extra_queries or [])[:2]:
+                try:
+                    extra = fetch_news(fallback_query)
+                    if extra:
+                        fresh.extend(extra)
+                        fallback_successes += 1
+                except Exception as fallback_exc:
+                    print(
+                        f"NEWS_FALLBACK_FAILED error={str(fallback_exc)[:140]} "
+                        f"query={fallback_query[:90]!r}"
+                    )
+        fresh = dedupe_heads(refresh_news_headline_ages(fresh, now))
+        fresh.sort(key=lambda h: (h.get("age_h") is None, h.get("age_h") or 0))
         if not fresh:
             raise RuntimeError("Google News RSS returned no headlines")
+        print(
+            f"NEWS_DISCOVERY primary={len(primary)} fallback_successes={fallback_successes} "
+            f"combined={len(fresh)} broadened={should_broaden}"
+        )
         return {
             "headlines": fresh,
             "attempted_at": attempted_at,
@@ -3853,7 +3900,7 @@ def process(name, sym, query, kind, events, today_str, instruments, div_events, 
         compact_ist_time(PRICE_CACHE.get("BTC-USD_DATE")) if sym == "BTC-USD" else None
     )
 
-    news_snapshot = fetch_news_snapshot(query, previous_item=previous_item, now_utc=now_utc)
+    news_snapshot = fetch_news_snapshot(query, previous_item=previous_item, now_utc=now_utc, extra_queries=NEWS_FALLBACK_QUERIES.get(name, ()))
     heads = news_snapshot["headlines"]
     score = weighted_score(heads)
 
