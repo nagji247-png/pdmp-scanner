@@ -7351,7 +7351,11 @@ def main():
     # No time-based expiry: the previous successful snapshot remains visible until replaced.
     result["trends"] = trends
     result["crowd_mood_seed"] = isolated_crowd_mood_seed
-    result["crowd_mood"] = previous.get("crowd_mood", {"ok": False, "stale": False})
+    retained_crowd_mood = previous.get("crowd_mood", {"ok": False, "stale": False})
+    if isinstance(retained_crowd_mood, dict) and retained_crowd_mood.get("ok") is True:
+        retained_crowd_mood = dict(retained_crowd_mood)
+        retained_crowd_mood["stale"] = False
+    result["crowd_mood"] = retained_crowd_mood
     # Refresh asset-specific Search on scheduled slots and explicit manual scans.
     # Manual scans also run the six asset-scoped directional phrase batches so
     # BULLISH/BEARISH/NEUTRAL can be checked immediately. The helper stops on 429.
