@@ -1448,8 +1448,10 @@ def fetch_news_snapshot(query, previous_item=None, now_utc=None, extra_queries=N
             (float(h.get("age_h")) for h in primary if h.get("age_h") is not None),
             default=None,
         )
-        should_broaden = len(primary) < NEWS_HEADLINE_LIMIT or (
-            latest_age is not None and latest_age > 12.0
+        should_broaden = (
+            len(primary) < NEWS_HEADLINE_LIMIT
+            or latest_age is None
+            or latest_age > 12.0
         )
         fresh = list(primary)
         fallback_successes = 0
