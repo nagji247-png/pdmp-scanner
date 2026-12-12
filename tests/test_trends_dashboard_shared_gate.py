@@ -30,7 +30,9 @@ class SharedTrendsDashboardGateTests(unittest.TestCase):
         end = text.index("function renderCrowd", start)
         gate = text[start:end]
         self.assertIn('timeZone: "Asia/Kolkata"', gate)
-        self.assertIn("const slots = [450, 570, 690, 810, 1230]", gate)
+        self.assertIn('{ id: "0730", minute: 450 }', gate)
+        self.assertIn('trends.scan_trigger === "manual"', gate)
+        self.assertIn("trends.scan_completed_at", gate)
         self.assertNotIn("45 * 60 * 1000", gate)
 
 
