@@ -120,11 +120,11 @@ function loadMaster(){if(master)return Promise.resolve(master);return fetch("nse
 function loadData(force){
  if(!force&&marketDataPromise)return marketDataPromise;
  var sharedLoader=window.__TRINETRA_LOAD_MARKET_ACTIVITY_DATA__;
- if(typeof sharedLoader!=="function")return Promise.reject(Error("Market Activity data loader unavailable"));
+ var marketDataTask=typeof sharedLoader==="function"?sharedLoader(!!force):fetch("market-activity-data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("market data");return r.json();});
  var promise=Promise.all([
   loadMaster(),
   fetch("stock-company-data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("company cache");return r.json();}).catch(function(){return {stocks:{}};}),
-  sharedLoader(!!force)
+  marketDataTask
  ]).then(function(v){companyData=v[1]||{stocks:{}};marketData=v[2]||{instruments:{}};return marketData;});
  marketDataPromise=promise.catch(function(err){marketDataPromise=null;throw err;});
  return marketDataPromise;
