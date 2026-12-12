@@ -72,7 +72,7 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
 
     def test_crowd_mood_runs_in_original_and_recovery_trends_runs_only(self):
         text = SCAN.read_text(encoding='utf-8')
-        self.assertIn('name: Refresh Crowd Mood in the same scheduled Trends run', text)
+        self.assertIn('name: Refresh Crowd Mood in the same scheduled/manual Trends run', text)
         self.assertIn('run: python crowd_mood_v2.py', text)
         mood_start = text.index('name: Refresh Crowd Mood in the same scheduled Trends run')
         mood_end = text.find('\n      - name:', mood_start)
