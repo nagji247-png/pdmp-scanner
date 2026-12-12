@@ -388,16 +388,20 @@ def dedupe_heads(heads):
 
 
 def select_news_headlines(headlines, now_utc=None):
-    """Show at most eight publisher-timestamped headlines from the last 24 hours.
+    """Prefer the newest headlines, but do not hide older/undated news.
 
-    This is a card-display filter only. The News score continues to use the full
-    fetched headline set, preserving the existing scoring inputs.
+    The 24-hour window is used for discovery and experimental diagnostics, not
+    as a hard display cutoff. Keep up to eight available stories, newest first.
     """
-    recent = [
-        headline for headline in (headlines or [])
-        if _timestamped_news_age_hours(headline, now_utc) is not None
-    ]
-    return recent[:NEWS_HEADLINE_LIMIT]
+    def published_key(headline):
+        published = parse_utc_timestamp(headline.get("published_at")) if isinstance(headline, dict) else None
+        return (published is None, -(published.timestamp()) if published is not None else 0)
+
+    ordered = sorted(
+        [headline for headline in (headlines or []) if isinstance(headline, dict)],
+        key=published_key,
+    )
+    return ordered[:NEWS_HEADLINE_LIMIT]
 
 
 def weighted_score(heads):
