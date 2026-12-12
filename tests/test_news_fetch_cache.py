@@ -80,7 +80,7 @@ class NewsFetchCacheTests(unittest.TestCase):
 
     def test_sufficient_recent_primary_result_skips_fallback_searches(self):
         primary = [
-            dict(self.headlines[0], title=f"Nifty market headline number {i}",
+            dict(self.headlines[0], title=f"Nifty {["market", "bank", "stocks", "shares", "index", "futures", "options", "trading"][i]} headline {["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "theta", "omega"][i]}",
                  published_at=(self.now - timedelta(minutes=i + 1)).isoformat().replace("+00:00", "Z"),
                  age_h=0.1)
             for i in range(8)
