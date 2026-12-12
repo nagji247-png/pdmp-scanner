@@ -1538,18 +1538,26 @@ function isSharedTrendsReadingVisible(trends, mood, now = new Date()) {
   const part = type => Number(parts.find(item => item.type === type).value);
   const year = part("year"), month = part("month"), day = part("day");
   const minuteOfDay = part("hour") * 60 + part("minute");
-  const slots = [450, 570, 690, 810, 1230];
-  let boundary = slots.filter(value => value <= minuteOfDay).pop();
+  const slots = [
+    { id: "0730", minute: 450 }, { id: "0930", minute: 570 },
+    { id: "1130", minute: 690 }, { id: "1330", minute: 810 },
+    { id: "2030", minute: 1230 }
+  ];
+  let latest = slots.filter(item => item.minute <= minuteOfDay).pop();
   let boundaryDate = new Date(Date.UTC(year, month - 1, day));
-  if (boundary == null) {
-    boundary = 1230;
+  if (!latest) {
+    latest = slots[slots.length - 1];
     boundaryDate.setUTCDate(boundaryDate.getUTCDate() - 1);
   }
   const boundaryUtc = Date.UTC(
     boundaryDate.getUTCFullYear(), boundaryDate.getUTCMonth(),
-    boundaryDate.getUTCDate(), Math.floor(boundary / 60), boundary % 60
+    boundaryDate.getUTCDate(), Math.floor(latest.minute / 60), latest.minute % 60
   ) - 330 * 60 * 1000;
-  return stamp >= boundaryUtc;
+  if (trends.scan_trigger === "manual") {
+    const completed = Date.parse(trends.scan_completed_at || "");
+    return Number.isFinite(completed) && completed >= boundaryUtc;
+  }
+  return trends.scheduled_slot_id === latest.id && stamp >= boundaryUtc;
 }
 
 function renderCrowd(data) {
