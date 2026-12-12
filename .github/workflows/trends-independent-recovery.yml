@@ -1,4 +1,5 @@
 name: Google Trends Scheduled Trigger and Recovery
+run-name: Google Trends Schedule - ${{ github.event.schedule || github.event_name }}
 
 on:
   # 13:30 IST का स्वतंत्र प्राथमिक ट्रिगर; अन्य स्लॉट की 20-मिनट बाद एकबारगी जाँच।
