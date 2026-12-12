@@ -99,6 +99,7 @@ on:
     branches: [main]
 
 permissions:
+  actions: read
   contents: write
 
 # एक समय में एक ही रन चले, ताकि दो रन एक साथ push न करें
@@ -214,19 +215,30 @@ jobs:
           if not result.get("ok"):
               print("NSE FII/DII live check did not return a fresh payload.")
           PY
+      - name: Read actual GitHub workflow start timestamp
+        id: workflow_start
+        if: github.event_name != 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const response = await github.rest.actions.getWorkflowRun({
+              owner: context.repo.owner, repo: context.repo.repo, run_id: context.runId
+            });
+            core.setOutput('started_at', response.data.run_started_at || response.data.created_at);
       - name: Report Google Trends slot selection
         if: github.event_name != 'pull_request'
         env:
           EVENT_NAME: ${{ github.event_name }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
-          RUN_STARTED_AT: ${{ github.run_started_at }}
+          RUN_STARTED_AT: ${{ steps.workflow_start.outputs.started_at }}
           TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '3 2 * * *' || github.event.schedule == '3 4 * * *' || github.event.schedule == '3 6 * * *' || github.event.schedule == '3 15 * * *')) || (github.event_name == 'repository_dispatch' && github.event.action == 'scheduled-trends-recovery') }}
           TRENDS_SLOT: ${{ (github.event_name == 'repository_dispatch' && github.event.action == 'scheduled-trends-recovery' && github.event.client_payload.slot_id) || (github.event.schedule == '3 2 * * *' && '0730') || (github.event.schedule == '3 4 * * *' && '0930') || (github.event.schedule == '3 6 * * *' && '1130') || (github.event.schedule == '3 15 * * *' && '2030') || '' }}
         run: |
           echo "PDMP_EVENT=$EVENT_NAME"
           echo "SCHEDULE_CRON=${SCHEDULE_CRON:-manual-or-dispatch}"
-          echo "GITHUB_RUN_STARTED_AT_UTC=$RUN_STARTED_AT"
+          echo "RUN_STARTED_AT_UTC=$RUN_STARTED_AT"
           echo "STEP_TIME_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          echo "RUN_STARTED_AT_IST=$(TZ=Asia/Kolkata date -d "$RUN_STARTED_AT" +%Y-%m-%dT%H:%M:%S%z)"
           echo "STEP_TIME_IST=$(TZ=Asia/Kolkata date +%Y-%m-%dT%H:%M:%S%z)"
           echo "TRENDS_SCAN=$TRENDS_SCAN"
           echo "TRENDS_SLOT=${TRENDS_SLOT:-none}"
