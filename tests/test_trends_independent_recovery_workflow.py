@@ -36,7 +36,7 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
     def test_watchdog_and_manual_pdmp_runs_remain_non_trends_runs(self):
         text = SCAN.read_text(encoding="utf-8")
         self.assertIn("types: [scan-watchdog]", text)
-        self.assertNotIn("workflow_dispatch' ||", text)
+        self.assertNotIn("TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch'", text)
         self.assertNotIn("trends-slot-recovery", text)
 
 
