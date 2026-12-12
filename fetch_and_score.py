@@ -4975,8 +4975,8 @@ def _trends_once(timeframe="now 1-d", recent_points=24):
     base_df = base_df[TQ_BASE_TERMS].fillna(0)
     if float(base_df.values.max()) <= 0:
         raise ValueError("Google Trends का आधार डेटा शून्य है")
-    # दोनों timeframe में Google का आख़िरी वास्तविक observation 30 मिनट के भीतर होना चाहिए।
-    last_utc = _trends_observation_time(base_df, "Google Trends base", CROWD_TRENDS_MAX_AGE_MINUTES)
+    # Keep the actual Google observation timestamp; schedule, not a minute TTL, controls display.
+    last_utc = _trends_observation_time(base_df, "Google Trends base", None)
     source_data_time = last_utc.isoformat()
     # _trends_observation_time validated this exact source observation; keep
     # its provenance explicit so downstream freshness checks do not fail.
@@ -4992,12 +4992,9 @@ def _trends_once(timeframe="now 1-d", recent_points=24):
     for direction, terms in (("bull", BULL_TERMS), ("bear", BEAR_TERMS), ("neutral", NEUTRAL_TERMS)):
         for chunk in _chunks(terms, TERM_CHUNK):
             df = _trends_request(py, chunk, timeframe=timeframe)
-            chunk_time = _trends_observation_time(df, f"Google Trends {direction} keywords", CROWD_TRENDS_MAX_AGE_MINUTES)
-            if abs((chunk_time - last_utc).total_seconds()) > CROWD_TRENDS_MAX_AGE_MINUTES * 60:
-                raise ValueError(
-                    f"Google Trends {direction} keywords का observation base data से "
-                    "6 घंटे से अधिक अलग है"
-                )
+            chunk_time = _trends_observation_time(df, f"Google Trends {direction} keywords", None)
+            if chunk_time > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
+                raise ValueError(f"Google Trends {direction} keywords observation भविष्य में है")
             for term in chunk:
                 recent_ratio, average_ratio = _ratio(df, term, recent_points=recent_points)
                 queries[term.lower()] = {
@@ -5117,11 +5114,8 @@ def _trends_related_queries(timeframe="now 1-d"):
         # pytrends index naive UTC होता है।
         last_dt = last_dt.replace(tzinfo=dt.timezone.utc)
     last_utc = last_dt.astimezone(dt.timezone.utc)
-    age_minutes = (dt.datetime.now(dt.timezone.utc) - last_utc).total_seconds() / 60
-    if age_minutes < -10 or age_minutes > CROWD_TRENDS_MAX_AGE_MINUTES:
-        raise ValueError(
-            f"Google Trends का आख़िरी वास्तविक observation {age_minutes:.0f} मिनट पुराना/भविष्य का है (सीमा {CROWD_TRENDS_MAX_AGE_MINUTES} मिनट)"
-        )
+    if last_utc > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
+        raise ValueError("Google Trends का आख़िरी वास्तविक observation भविष्य में है")
     source_data_time = last_utc.isoformat()
 
     per_seed = []
@@ -7103,7 +7097,7 @@ def main():
     # A scheduled event is not a valid slot merely because its cron label matches.
     # Verify the actual GitHub run time before making any Google Trends requests.
     if trends_scan and slot_id in slot_labels and not trends_slot_is_on_time(slot_id, now_utc, slot_labels):
-        print("Google Trends schedule ignored: slot={} actual IST run time is outside its 45-minute window.".format(slot_id))
+        print("Google Trends schedule ignored: actual IST run time is outside this slot and before/after its next scheduled slot.".format(slot_id))
         trends_scan = False
 
     if trends_scan:
@@ -7195,7 +7189,7 @@ def main():
     slot_state = expire_pending_trends_slots(slot_state, now_utc, slot_labels)
 
     if trends_scan and slot_id in slot_labels:
-        _slot_in_grace = trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=45)
+        _slot_in_grace = trends_slot_is_on_time(slot_id, now_utc, slot_labels)
         _slot_has_valid_data = (
             trends.get("ok") and trends.get("source_data_time") and all(
                 isinstance(trends.get(k), (int, float))
