@@ -2,15 +2,15 @@ name: Google Trends Scheduled Trigger and Recovery
 run-name: Google Trends Schedule - ${{ github.event.schedule || github.event_name }}
 
 on:
-  # 13:30 IST का स्वतंत्र प्राथमिक ट्रिगर; अन्य स्लॉट की 20-मिनट बाद एकबारगी जाँच।
-  # IST: primary 13:30; recovery 07:50, 09:50, 11:50, 13:50, 20:50.
+  # 13:30 IST का स्वतंत्र प्राथमिक ट्रिगर 13:33 पर; अन्य स्लॉट की 23-मिनट बाद एकबारगी जाँच।
+  # IST: primary 13:33; recovery 07:53, 09:53, 11:53, 13:53, 20:53.
   schedule:
-    - cron: "0 8 * * *"
-    - cron: "20 2 * * *"
-    - cron: "20 4 * * *"
-    - cron: "20 6 * * *"
-    - cron: "20 8 * * *"
-    - cron: "20 15 * * *"
+    - cron: "3 8 * * *"
+    - cron: "23 2 * * *"
+    - cron: "23 4 * * *"
+    - cron: "23 6 * * *"
+    - cron: "23 8 * * *"
+    - cron: "23 15 * * *"
 
 permissions:
   actions: read
@@ -31,14 +31,19 @@ jobs:
         with:
           script: |
             const cronToSlot = {
-              "0 8 * * *": "1330",
-              "20 2 * * *": "0730",
-              "20 4 * * *": "0930",
-              "20 6 * * *": "1130",
-              "20 8 * * *": "1330",
-              "20 15 * * *": "2030",
+              "3 8 * * *": "1330",
+              "23 2 * * *": "0730",
+              "23 4 * * *": "0930",
+              "23 6 * * *": "1130",
+              "23 8 * * *": "1330",
+              "23 15 * * *": "2030",
             };
             const recoveryCron = context.payload.schedule;
+            const runResponse = await github.rest.actions.getWorkflowRun({ owner: context.repo.owner, repo: context.repo.repo, run_id: context.runId });
+            const now = new Date(runResponse.data.run_started_at || runResponse.data.created_at);
+            core.info(`SCHEDULE_CRON=${recoveryCron}`);
+            core.info(`GITHUB_RUN_STARTED_AT_UTC=${now.toISOString()}`);
+            core.info(`RUN_STARTED_IST=${new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", dateStyle: "short", timeStyle: "medium", hour12: false }).format(now)}`);
             const slot = cronToSlot[recoveryCron];
             if (!slot) {
               core.setOutput("recover", "false");
@@ -46,12 +51,34 @@ jobs:
               return;
             }
 
+            const slotTimes = { "0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "2030": "20:30" };
+            const [slotHour, slotMinute] = slotTimes[slot].split(":").map(Number);
+            const istParts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now);
+            const part = type => Number(istParts.find(item => item.type === type).value);
+            const currentMinute = part("hour") * 60 + part("minute");
+            const slotMinuteOfDay = slotHour * 60 + slotMinute;
+            const orderedSlotMinutes = [450, 570, 690, 810, 1230];
+            const nextMinuteRaw = orderedSlotMinutes.find(value => value > slotMinuteOfDay)
+              ?? orderedSlotMinutes[0];
+            const nextMinute = nextMinuteRaw > slotMinuteOfDay ? nextMinuteRaw : nextMinuteRaw + 1440;
+            const minutesAfterSlot = currentMinute - slotMinuteOfDay;
+            const minutesUntilNextSlot = nextMinute - currentMinute;
+            const isPrimaryTrigger = recoveryCron === "3 8 * * *";
+            const outsideAllowedWindow = minutesAfterSlot < (isPrimaryTrigger ? 0 : 20)
+              || minutesUntilNextSlot <= 0;
+            if (outsideAllowedWindow) {
+              core.setOutput("recover", "false");
+              core.setOutput("reason", `outside-schedule-slot-${minutesAfterSlot}m`);
+              core.info(`No dispatch: actual run is outside slot ${slot} and its next scheduled slot.`);
+              return;
+            }
+
             const originalCron = {
-              "0730": "0 2 * * *",
-              "0930": "0 4 * * *",
-              "1130": "0 6 * * *",
-              "1330": "0 8 * * *",
-              "2030": "0 15 * * *",
+              "0730": "3 2 * * *",
+              "0930": "3 4 * * *",
+              "1130": "3 6 * * *",
+              "1330": "3 8 * * *",
+              "2030": "3 15 * * *",
             }[slot];
 
             // The 13:30 primary trigger is intentionally independent of scan.yml.
@@ -81,10 +108,18 @@ jobs:
               istDate(new Date(run.created_at)) === today
             ).sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
 
-            if (matching && ["queued", "in_progress", "waiting", "pending"].includes(matching.status)) {
+            const dispatchRuns = await github.paginate(
+              github.rest.actions.listWorkflowRuns,
+              { owner: context.repo.owner, repo: context.repo.repo, workflow_id: "scan.yml", branch: "main", event: "repository_dispatch", per_page: 100 }
+            );
+            const activeDispatch = dispatchRuns.find(run =>
+              run.display_title === `PDMP Scan - recovery-${slot}` &&
+              ["queued", "in_progress", "waiting", "pending"].includes(run.status)
+            );
+            if ((matching && ["queued", "in_progress", "waiting", "pending"].includes(matching.status)) || activeDispatch) {
               core.setOutput("recover", "false");
-              core.setOutput("reason", "original-run-still-active");
-              core.info(`Original Trends slot run #${matching.run_number} is ${matching.status}; no duplicate dispatched.`);
+              core.setOutput("reason", "original-or-recovery-run-still-active");
+              core.info(`A Trends run for slot ${slot} is already active; no duplicate dispatched.`);
               return;
             }
 

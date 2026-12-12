@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 
-from fetch_and_score import compact_trends_slot_evidence, expire_pending_trends_slots, trends_slot_is_on_time
+from fetch_and_score import (compact_trends_slot_evidence, crowd_trends_within_freshness, expire_pending_trends_slots, trends_slot_is_on_time, trends_within_freshness)
 
 
 class TrendsSlotGraceTests(unittest.TestCase):
@@ -12,17 +12,33 @@ class TrendsSlotGraceTests(unittest.TestCase):
         now = dt.datetime(2026, 11, 30, 7, 30, tzinfo=self.IST)
         self.assertTrue(trends_slot_is_on_time("0730", now, self.LABELS))
 
-    def test_slot_within_45_minute_grace_is_accepted(self):
-        now = dt.datetime(2026, 11, 30, 8, 15, tzinfo=self.IST)
+    def test_slot_remains_valid_until_next_scheduled_slot(self):
+        now = dt.datetime(2026, 11, 30, 9, 0, tzinfo=self.IST)
         self.assertTrue(trends_slot_is_on_time("0730", now, self.LABELS))
 
-    def test_slot_after_45_minute_grace_is_missed(self):
-        now = dt.datetime(2026, 11, 30, 8, 15, 1, tzinfo=self.IST)
+    def test_wrong_time_scheduled_event_is_rejected_for_its_named_slot(self):
+        # A cron label for 20:30 must not trigger a Trends fetch at 13:01 IST.
+        now = dt.datetime(2026, 11, 30, 13, 1, tzinfo=self.IST)
+        self.assertFalse(trends_slot_is_on_time("2030", now, self.LABELS))
+
+    def test_previous_slot_expires_only_when_next_slot_begins(self):
+        now = dt.datetime(2026, 11, 30, 9, 30, tzinfo=self.IST)
         self.assertFalse(trends_slot_is_on_time("0730", now, self.LABELS))
 
     def test_delayed_evening_slot_is_missed(self):
         now = dt.datetime(2026, 11, 30, 17, 53, tzinfo=self.IST)
         self.assertFalse(trends_slot_is_on_time("0730", now, self.LABELS))
+
+    def test_google_trends_readings_do_not_expire_by_minute_age_or_valid_until(self):
+        now = dt.datetime(2026, 11, 30, 12, 0, tzinfo=dt.timezone.utc)
+        old_stamp = (now - dt.timedelta(hours=8)).isoformat()
+        trends = {"ok": True, "as_of": old_stamp}
+        crowd = {
+            "ok": True, "stale": False, "source_data_time": old_stamp,
+            "valid_until_utc": (now - dt.timedelta(hours=1)).isoformat(),
+        }
+        self.assertTrue(trends_within_freshness(trends, now))
+        self.assertTrue(crowd_trends_within_freshness(crowd, now))
 
     def test_removed_1500_slot_is_rejected(self):
         now = dt.datetime(2026, 11, 30, 15, 0, tzinfo=self.IST)
@@ -38,10 +54,13 @@ class TrendsSlotGraceTests(unittest.TestCase):
         result = expire_pending_trends_slots(state, now, self.LABELS)
         for slot_id, label in self.LABELS.items():
             with self.subTest(slot=slot_id):
+                if slot_id == "2030":
+                    self.assertNotIn(slot_id, result["slots"])
+                    continue
                 self.assertEqual(result["slots"][slot_id]["status"], "missed")
                 self.assertEqual(result["slots"][slot_id]["time"], label)
                 self.assertTrue(result["slots"][slot_id].get("checked_at"))
-                self.assertIn("45 मिनट", result["slots"][slot_id]["error"])
+                self.assertIn("अगला निर्धारित", result["slots"][slot_id]["error"])
 
     def test_expired_slot_becomes_missed_even_if_record_was_pending(self):
         now = dt.datetime(2026, 11, 30, 10, 1, tzinfo=self.IST)
@@ -75,7 +94,7 @@ class TrendsSlotGraceTests(unittest.TestCase):
 
     def test_missed_slot_is_preserved_in_compact_archive(self):
         checked_at = "2026-11-30T10:02:00+05:30"
-        reason = "निर्धारित समय के 45 मिनट बाद रन शुरू हुआ; यह स्लॉट दैनिक औसत में शामिल नहीं होगा"
+        reason = "अगला निर्धारित Trends स्लॉट शुरू हो गया; पिछली सफल Reading अगले सफल स्कैन तक बनी रहेगी"
         result = compact_trends_slot_evidence({
             "daily_slots": {
                 "date": "2026-11-30",

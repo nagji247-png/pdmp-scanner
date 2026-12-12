@@ -187,12 +187,16 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         )
         self.assertEqual(crowd.TREND_BASE_TERMS, ["nifty", "sensex"])
 
-    def test_invalid_requested_seed_hides_previous_crowd_mood_but_preserves_legacy_trends(self):
-        original_trends = {"ok": True, "bull_score_pct": 41.2, "bear_score_pct": 38.8}
+    def test_invalid_requested_seed_retains_previous_crowd_mood_and_legacy_trends(self):
+        original_trends = {"ok": True, "stale": False, "bull_score_pct": 41.2, "bear_score_pct": 38.8}
         data = {
             "trends": original_trends,
-            "crowd_mood_seed": {"requested": True},
-            "crowd_mood": {"ok": True, "bullish_pct": 70.0},
+            "crowd_mood_seed": {
+                "requested": True,
+                "previous_trends_snapshot": original_trends,
+                "previous_crowd_mood_snapshot": {"ok": True, "stale": True, "bullish_pct": 70.0},
+            },
+            "crowd_mood": {"ok": True, "stale": True, "bullish_pct": 70.0},
         }
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
@@ -200,34 +204,40 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(updated["trends"], original_trends)
-        self.assertFalse(updated["crowd_mood"]["ok"])
+        self.assertTrue(updated["crowd_mood"]["ok"])
+        self.assertFalse(updated["crowd_mood"]["stale"])
+        self.assertIn("refresh_error", updated["crowd_mood"])
         self.assertFalse(updated["crowd_mood_seed"]["requested"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "failed_35_phrase_validation")
 
-    def test_question_highlight_failure_does_not_hide_validated_35_phrase_mood(self):
+    def test_question_highlight_failure_rolls_back_all_three_panels(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
             + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
         )
-        data = {"trends": {"ok": True}, "crowd_mood_seed": {
-            "requested": True, "ok": True, "source_data_time": stamp, "terms": terms,
-        }}
+        previous_trends = {"ok": True, "stale": False, "old_snapshot": "same-slot"}
+        previous_mood = {"ok": True, "stale": False, "old_snapshot": "same-slot"}
+        data = {"trends": {"ok": True, "new_snapshot": "partial"},
+                "crowd_mood": previous_mood,
+                "crowd_mood_seed": {
+                    "requested": True, "ok": True, "source_data_time": stamp, "terms": terms,
+                    "previous_trends_snapshot": previous_trends,
+                    "previous_crowd_mood_snapshot": previous_mood,
+                }}
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(data), encoding="utf-8")
             with patch.object(crowd, "fetch_question_highlights", side_effect=RuntimeError("429")):
                 self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
-        mood = updated["crowd_mood"]
-        self.assertTrue(mood["ok"])
-        self.assertEqual(mood["source_scan"]["phrase_count"], 35)
-        self.assertFalse(mood["question_highlights"]["ok"])
-        self.assertFalse(mood["combined_ok"])
-        self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
+        self.assertEqual(updated["trends"], previous_trends)
+        self.assertEqual(updated["crowd_mood"]["old_snapshot"], "same-slot")
+        self.assertIn("refresh_error", updated["crowd_mood"])
+        self.assertEqual(updated["crowd_mood_seed"]["status"], "failed_35_phrase_validation")
 
-    def test_zero_interest_in_both_questions_keeps_mood_but_disables_combined_trap_score(self):
+    def test_zero_interest_in_both_questions_rolls_back_all_three_panels(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
@@ -239,22 +249,28 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             {"term": "kya share market girega", "direction": "bearish", "interest": 0},
             {"term": "kya share market upar jayega", "direction": "bullish", "interest": 0},
         ]}
-        data = {"trends": {"ok": True}, "crowd_mood_seed": {
-            "requested": True, "ok": True, "source_data_time": stamp, "terms": terms,
-        }}
+        previous_trends = {"ok": True, "stale": False, "old_snapshot": "same-slot"}
+        previous_mood = {"ok": True, "stale": False, "old_snapshot": "same-slot"}
+        data = {"trends": {"ok": True, "new_snapshot": "partial"}, "crowd_mood": previous_mood,
+                "crowd_mood_seed": {
+                    "requested": True, "ok": True, "source_data_time": stamp, "terms": terms,
+                    "previous_trends_snapshot": previous_trends,
+                    "previous_crowd_mood_snapshot": previous_mood,
+                }}
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(data), encoding="utf-8")
             with patch.object(crowd, "fetch_question_highlights", return_value=highlights):
                 self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
-        self.assertTrue(updated["crowd_mood"]["ok"])
-        self.assertTrue(updated["crowd_mood"]["question_highlights"]["ok"])
-        self.assertFalse(updated["crowd_mood"]["combined_ok"])
+        self.assertEqual(updated["trends"], previous_trends)
+        self.assertEqual(updated["crowd_mood"]["old_snapshot"], "same-slot")
+        self.assertIn("refresh_error", updated["crowd_mood"])
 
-    def test_successful_scan_uses_validated_35_phrase_seed_and_separate_questions(self):
-        original_trends = {"ok": True, "legacy": "unchanged"}
+    def test_successful_scan_uses_one_timestamp_for_all_three_panels(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
+        original_trends = {"ok": True, "legacy": "unchanged",
+                           "source_data_time": stamp, "as_of": stamp}
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
@@ -290,9 +306,11 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             mood["valid_until_utc"],
         )
         self.assertTrue(mood["combined_ok"])
+        self.assertEqual(mood["source_data_time"], updated["trends"]["source_data_time"])
+        self.assertEqual(updated["trends"]["as_of"], mood["source_data_time"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
 
-    def test_35_phrase_seed_rejects_wrong_direction_counts_and_stale_data(self):
+    def test_35_phrase_seed_rejects_wrong_direction_counts_but_accepts_until_next_schedule(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(15)]
@@ -302,15 +320,18 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "direction counts"):
             crowd._validated_35_phrase_seed({"requested": True, "ok": True,
                                              "source_data_time": stamp, "terms": terms})
-        stale = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)
+        two_hours_old = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2)
         good_terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
             + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
         )
-        with self.assertRaisesRegex(ValueError, "45-minute freshness"):
-            crowd._validated_35_phrase_seed({"requested": True, "ok": True,
-                                             "source_data_time": stale.isoformat(), "terms": good_terms})
+        accepted = crowd._validated_35_phrase_seed({
+            "requested": True, "ok": True,
+            "source_data_time": two_hours_old.isoformat(), "terms": good_terms
+        })
+        self.assertTrue(accepted["ok"])
+        self.assertEqual(accepted["source_data_time"], two_hours_old.isoformat())
 
     def test_non_trends_scan_does_not_trigger_extra_google_requests(self):
         data = {"trends": {"ok": True}, "crowd_mood_seed": {"requested": False}}
@@ -331,7 +352,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("data.crowd_mood || {}", crowd_render)
         self.assertIn('"now 1-d"', crowd_render)
         self.assertIn("now_1d_35_phrase_scan", crowd_render)
-        self.assertIn("qh.valid_until_utc", crowd_render)
+        self.assertNotIn("qh.valid_until_utc", crowd_render)
         self.assertNotIn("45 * 60 * 1000", crowd_render)
         self.assertNotIn("phrase_count === 35", crowd_render)
         self.assertIn("🔎 भीड़ के सवाल · Google Trends रुचि सूचकांक", crowd_render)
@@ -345,7 +366,9 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertNotIn("रुचि सूचकांक (NIFTY के सापेक्ष)", crowd_render)
         self.assertNotIn("data.trends || {}", crowd_render)
         self.assertIn("t.trap_combined_bearish_pct", trap_render)
-        self.assertIn("t.valid_until_utc", trap_render)
+        self.assertNotIn("t.valid_until_utc", trap_render)
+        self.assertIn("t.source_data_time", trap_render)
+        self.assertIn('(legacy.source_data_time || legacy.as_of) === t.source_data_time', trap_render)
         self.assertIn("t.trap_combined_bullish_pct", trap_render)
         trends_start = source.index("function renderTrends(t, combinedMood) {")
         trends_end = source.index("function renderContrarian(", trends_start)
@@ -353,6 +376,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("displayNeutralScore", trends_render)
         self.assertIn("displayBullScore", trends_render)
         self.assertIn("displayBearScore", trends_render)
+        self.assertIn("trendSourceTime = t.source_data_time || t.as_of", trends_render)
         self.assertIn("combinedMood.combined_basis", trends_render)
         self.assertIn("renderTrends(crowdRenderData.trends, crowdRenderData.crowd_mood)", source)
         self.assertIn("data.trends || {}", trap_render)

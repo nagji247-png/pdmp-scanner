@@ -125,7 +125,6 @@ TERM_CHUNK = 4
 MIN_SIDE_PCT = 0.01
 TRENDS_RETRIES = 1  # 429 पर उसी स्लॉट में अतिरिक्त retry नहीं
 TRENDS_MAX_AGE_MINUTES = 180  # asset-specific snapshots की सीमा
-CROWD_TRENDS_MAX_AGE_MINUTES = 120  # Crowd Mood की अधिकतम source-age: 2 घंटे
 NEWS_FETCH_COOLDOWN_MINUTES = 30  # Google News RSS cooldown
 NEWS_HEADLINE_LIMIT = 8  # Maximum headlines retained for each instrument card
 # Run focused backup searches only when the primary RSS result is thin or stale.
@@ -201,30 +200,41 @@ HISTORY_FILE = "history.csv"
 MARKET_SIGNAL_HISTORY_FILE = "market_signal_history.json"
 
 
-def trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=45):
-    """Return True only while a scheduled Trends slot is within its IST grace window."""
-    if slot_id not in slot_labels or not isinstance(now_utc, dt.datetime):
-        return False
+def _ist_slot_bounds(slot_id, run_time, slot_labels):
+    """Return this slot's [start, next-slot) window in IST; no minute-based TTL."""
+    if slot_id not in slot_labels or not isinstance(run_time, dt.datetime):
+        return None, None
     ist_tz = dt.timezone(dt.timedelta(hours=5, minutes=30))
-    run_time = now_utc
-    if run_time.tzinfo is None:
-        run_time = run_time.replace(tzinfo=dt.timezone.utc)
-    run_time = run_time.astimezone(ist_tz)
-    expected = dt.datetime.combine(
-        run_time.date(), dt.time.fromisoformat(slot_labels[slot_id]), tzinfo=ist_tz
-    )
-    delay_minutes = (run_time - expected).total_seconds() / 60
-    return 0 <= delay_minutes <= grace_minutes
+    local = run_time.replace(tzinfo=dt.timezone.utc) if run_time.tzinfo is None else run_time
+    local = local.astimezone(ist_tz)
+    ordered = sorted((dt.time.fromisoformat(label), key) for key, label in slot_labels.items())
+    start_time = dt.time.fromisoformat(slot_labels[slot_id])
+    start = dt.datetime.combine(local.date(), start_time, tzinfo=ist_tz)
+    next_times = [item_time for item_time, _ in ordered if item_time > start_time]
+    if next_times:
+        end = dt.datetime.combine(local.date(), next_times[0], tzinfo=ist_tz)
+    else:
+        first_time = ordered[0][0]
+        end = dt.datetime.combine(local.date() + dt.timedelta(days=1), first_time, tzinfo=ist_tz)
+    return start, end
 
 
-def expire_pending_trends_slots(slot_state, now_utc, slot_labels, grace_minutes=45):
-    """Mark absent/pending daily slots missed after their IST grace window."""
+def trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=None):
+    """Accept a slot from its scheduled IST time until the next scheduled slot."""
+    start, end = _ist_slot_bounds(slot_id, now_utc, slot_labels)
+    if start is None:
+        return False
+    local = now_utc.replace(tzinfo=dt.timezone.utc) if now_utc.tzinfo is None else now_utc
+    local = local.astimezone(start.tzinfo)
+    return start <= local < end
+
+
+def expire_pending_trends_slots(slot_state, now_utc, slot_labels, grace_minutes=None):
+    """Mark a pending slot missed only when the next scheduled slot begins."""
     if not isinstance(slot_state, dict) or not isinstance(now_utc, dt.datetime):
         return slot_state
     ist_tz = dt.timezone(dt.timedelta(hours=5, minutes=30))
-    run_time = now_utc
-    if run_time.tzinfo is None:
-        run_time = run_time.replace(tzinfo=dt.timezone.utc)
+    run_time = now_utc.replace(tzinfo=dt.timezone.utc) if now_utc.tzinfo is None else now_utc
     run_time = run_time.astimezone(ist_tz)
     if slot_state.get("date") != run_time.date().isoformat():
         return slot_state
@@ -237,16 +247,14 @@ def expire_pending_trends_slots(slot_state, now_utc, slot_labels, grace_minutes=
         status = current.get("status") if isinstance(current, dict) else None
         if status not in (None, "pending"):
             continue
-        expected = dt.datetime.combine(
-            run_time.date(), dt.time.fromisoformat(label), tzinfo=ist_tz
-        )
-        if (run_time - expected).total_seconds() <= grace_minutes * 60:
+        _, next_slot = _ist_slot_bounds(slot_id, run_time, slot_labels)
+        if next_slot is None or run_time < next_slot:
             continue
         records[slot_id] = {
             "time": label,
             "status": "missed",
             "checked_at": run_time.astimezone(dt.timezone.utc).isoformat(),
-            "error": "निर्धारित समय के 45 मिनट बाद तक स्लॉट रन दर्ज नहीं हुआ; यह स्लॉट दैनिक औसत में शामिल नहीं होगा",
+            "error": "अगला निर्धारित Trends स्लॉट शुरू हो गया; पिछली सफल Reading अगले सफल स्कैन तक बनी रहेगी",
         }
     return slot_state
 
@@ -4665,12 +4673,15 @@ def _trends_observation_time(df, label="Google Trends", max_age_minutes=None):
         last_dt = last_dt.replace(tzinfo=dt.timezone.utc)
     last_utc = last_dt.astimezone(dt.timezone.utc)
     age_minutes = (dt.datetime.now(dt.timezone.utc) - last_utc).total_seconds() / 60
-    max_age_minutes = TRENDS_MAX_AGE_MINUTES if max_age_minutes is None else max_age_minutes
-    if age_minutes < -10 or age_minutes > max_age_minutes:
-        raise ValueError(
-            f"{label}: आख़िरी वास्तविक observation {age_minutes:.0f} मिनट पुराना/भविष्य का है; "
-            f"सीमा {max_age_minutes} मिनट"
-        )
+    if max_age_minutes is not False:
+        max_age_minutes = TRENDS_MAX_AGE_MINUTES if max_age_minutes is None else max_age_minutes
+        if age_minutes < -10 or age_minutes > max_age_minutes:
+            raise ValueError(
+                f"{label}: आख़िरी वास्तविक observation {age_minutes:.0f} मिनट पुराना/भविष्य का है; "
+                f"सीमा {max_age_minutes} मिनट"
+            )
+    elif age_minutes < -10:
+        raise ValueError(f"{label}: आख़िरी वास्तविक observation भविष्य का है")
     return last_utc
 
 def _trends_snapshot_timestamp(observed, label="Google Trends"):
@@ -4966,8 +4977,8 @@ def _trends_once(timeframe="now 1-d", recent_points=24):
     base_df = base_df[TQ_BASE_TERMS].fillna(0)
     if float(base_df.values.max()) <= 0:
         raise ValueError("Google Trends का आधार डेटा शून्य है")
-    # दोनों timeframe में Google का आख़िरी वास्तविक observation 30 मिनट के भीतर होना चाहिए।
-    last_utc = _trends_observation_time(base_df, "Google Trends base", CROWD_TRENDS_MAX_AGE_MINUTES)
+    # Keep the actual Google observation timestamp; schedule, not a minute TTL, controls display.
+    last_utc = _trends_observation_time(base_df, "Google Trends base", False)
     source_data_time = last_utc.isoformat()
     # _trends_observation_time validated this exact source observation; keep
     # its provenance explicit so downstream freshness checks do not fail.
@@ -4983,12 +4994,9 @@ def _trends_once(timeframe="now 1-d", recent_points=24):
     for direction, terms in (("bull", BULL_TERMS), ("bear", BEAR_TERMS), ("neutral", NEUTRAL_TERMS)):
         for chunk in _chunks(terms, TERM_CHUNK):
             df = _trends_request(py, chunk, timeframe=timeframe)
-            chunk_time = _trends_observation_time(df, f"Google Trends {direction} keywords", CROWD_TRENDS_MAX_AGE_MINUTES)
-            if abs((chunk_time - last_utc).total_seconds()) > CROWD_TRENDS_MAX_AGE_MINUTES * 60:
-                raise ValueError(
-                    f"Google Trends {direction} keywords का observation base data से "
-                    "6 घंटे से अधिक अलग है"
-                )
+            chunk_time = _trends_observation_time(df, f"Google Trends {direction} keywords", False)
+            if chunk_time > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
+                raise ValueError(f"Google Trends {direction} keywords observation भविष्य में है")
             for term in chunk:
                 recent_ratio, average_ratio = _ratio(df, term, recent_points=recent_points)
                 queries[term.lower()] = {
@@ -5108,11 +5116,8 @@ def _trends_related_queries(timeframe="now 1-d"):
         # pytrends index naive UTC होता है।
         last_dt = last_dt.replace(tzinfo=dt.timezone.utc)
     last_utc = last_dt.astimezone(dt.timezone.utc)
-    age_minutes = (dt.datetime.now(dt.timezone.utc) - last_utc).total_seconds() / 60
-    if age_minutes < -10 or age_minutes > CROWD_TRENDS_MAX_AGE_MINUTES:
-        raise ValueError(
-            f"Google Trends का आख़िरी वास्तविक observation {age_minutes:.0f} मिनट पुराना/भविष्य का है (सीमा {CROWD_TRENDS_MAX_AGE_MINUTES} मिनट)"
-        )
+    if last_utc > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
+        raise ValueError("Google Trends का आख़िरी वास्तविक observation भविष्य में है")
     source_data_time = last_utc.isoformat()
 
     per_seed = []
@@ -6200,37 +6205,21 @@ def pick_with_fallback(fresh, prev):
     return fresh
 
 def trends_within_freshness(data, now_utc=None):
-    """Google Trends fetch timestamp की उम्र जाँचें; पुराना डेटा कभी ताज़ा न मानें।"""
-    if not data or not data.get("ok") or not data.get("as_of"):
+    """Validate the saved Google Trends timestamp; expiry is controlled by the next schedule."""
+    if not isinstance(data, dict) or not data.get("ok") or not data.get("as_of"):
         return False
-    try:
-        stamp = dt.datetime.fromisoformat(str(data["as_of"]).replace("Z", "+00:00"))
-        if stamp.tzinfo is None:
-            stamp = stamp.replace(tzinfo=dt.timezone.utc)
-        now = now_utc or dt.datetime.now(dt.timezone.utc)
-        age_minutes = (now - stamp.astimezone(dt.timezone.utc)).total_seconds() / 60
-        return -5 <= age_minutes <= TRENDS_MAX_AGE_MINUTES
-    except (TypeError, ValueError):
-        return False
+    stamp = parse_utc_timestamp(data.get("as_of"))
+    now = now_utc or dt.datetime.now(dt.timezone.utc)
+    return stamp is not None and stamp <= now + dt.timedelta(minutes=5)
 
 
 def crowd_trends_within_freshness(data, now_utc=None):
-    """Return True only for a valid Crowd Mood observation no older than two hours."""
+    """Validate a saved Crowd Mood reading without a fixed minute-based expiry."""
     if not isinstance(data, dict) or not data.get("ok") or data.get("stale"):
         return False
     stamp = parse_utc_timestamp(data.get("source_data_time") or data.get("as_of"))
     now = now_utc or dt.datetime.now(dt.timezone.utc)
-    if stamp is None:
-        return False
-    age_minutes = (now - stamp).total_seconds() / 60
-    if age_minutes < -5 or age_minutes > CROWD_TRENDS_MAX_AGE_MINUTES:
-        return False
-    valid_until_value = data.get("valid_until_utc")
-    if valid_until_value is not None:
-        valid_until = parse_utc_timestamp(valid_until_value)
-        if valid_until is None or now >= valid_until:
-            return False
-    return True
+    return stamp is not None and stamp <= now + dt.timedelta(minutes=5)
 
 
 def normalize_external_crowd_mood(payload, now_utc=None):
@@ -6263,14 +6252,6 @@ def normalize_external_crowd_mood(payload, now_utc=None):
     now = now_utc or dt.datetime.now(dt.timezone.utc)
     if stamp is None or stamp > now + dt.timedelta(minutes=5):
         return None
-    age_minutes = (now - stamp).total_seconds() / 60
-    if age_minutes < -5 or age_minutes > CROWD_TRENDS_MAX_AGE_MINUTES:
-        return None
-    valid_until_value = payload.get("valid_until_utc")
-    if valid_until_value is not None:
-        valid_until = parse_utc_timestamp(valid_until_value)
-        if valid_until is None or now >= valid_until:
-            return None
     bull, bear, neutral = (
         source.get("bull_score_pct"),
         source.get("bear_score_pct"),
@@ -7093,7 +7074,7 @@ def main():
         market_news["as_of"] = updated
     result["market_news"] = market_news
 
-    # Google Trends केवल workflow के चार तय स्लॉट पर चलाएँ: 09:15, 11:00, 13:00 और 19:00 IST.
+    # Google Trends केवल पाँच तय IST स्लॉट पर चलाएँ: 07:30, 09:30, 11:30, 13:30 और 20:30.
     # बाकी हर 30-मिनट वाले PDMP रन में पिछली रीडिंग को दोबारा fetch न करें।
     previous_trends = previous.get("trends") or {}
     previous_crowd_terms = previous_trends.get("crowd_terms") or []
@@ -7113,6 +7094,13 @@ def main():
         os.getenv("TRENDS_SCAN", "false").lower() == "true"
         and not component_shadow_scan
     )
+    slot_id = os.getenv("TRENDS_SLOT", "").strip()
+    slot_labels = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "2030": "20:30"}
+    # A scheduled event is not a valid slot merely because its cron label matches.
+    # Verify the actual GitHub run time before making any Google Trends requests.
+    if trends_scan and slot_id in slot_labels and not trends_slot_is_on_time(slot_id, now_utc, slot_labels):
+        print("Google Trends schedule ignored: slot={} actual IST run time is outside this slot and before/after its next scheduled slot.".format(slot_id))
+        trends_scan = False
 
     if trends_scan:
         # No persistent/next-slot cooldown: each scheduled or manual scan gets
@@ -7125,34 +7113,35 @@ def main():
             trends["cached"] = False
             trends["refresh_policy_hours"] = None
         else:
-            trends = {
-                "ok": False, "stale": False, "cached": False,
-                "error": fresh_trends.get("error", "Google Trends की नई reading उपलब्ध नहीं")
-            }
-            if is_google_trends_rate_limited(trends.get("error")):
+            prior_error = fresh_trends.get("error", "Google Trends की नई reading उपलब्ध नहीं")
+            if previous_trends.get("ok") and previous_trends_has_scores and not previous_trends_all_zero:
+                trends = dict(previous_trends)
+                trends["cached"] = True
+                trends["stale"] = False
+                trends["refresh_error"] = prior_error
+                trends["refresh_policy_hours"] = None
+                print("GOOGLE_TRENDS_REFRESH_FAILED: keeping previous successful scheduled reading")
+            else:
+                trends = {
+                    "ok": False, "stale": False, "cached": False,
+                    "error": prior_error
+                }
+            if is_google_trends_rate_limited(prior_error):
                 print(
-                    "Google Trends 429 retries exhausted; this scan failed; "
+                    "Google Trends 429 retries exhausted; previous successful reading retained; "
                     "no persistent cooldown was created"
                 )
     elif previous_trends.get("ok") and previous_trends_has_scores and not previous_trends_all_zero:
-        if trends_within_freshness(previous_trends, now_utc):
-            trends = dict(previous_trends)
-            trends["cached"] = True
-            trends["stale"] = False
-            trends["refresh_policy_hours"] = None
-        else:
-            trends = {
-                "ok": False, "stale": True, "cached": False,
-                "error": f"आख़िरी सफल Google Trends reading {TRENDS_MAX_AGE_MINUTES} मिनट से पुरानी है; पुराना मूड छिपाया गया"
-            }
+        trends = dict(previous_trends)
+        trends["cached"] = True
+        trends["stale"] = False
+        trends["refresh_policy_hours"] = None
     else:
         trends = {
             "ok": False, "stale": False, "cached": False,
             "error": "नई Google Trends reading उपलब्ध नहीं; अगला तय स्कैन आने पर जाँच होगी"
         }
     # पाँच निर्धारित IST स्लॉट का दैनिक हिसाब; किसी एक स्लॉट की विफलता पर Crowd प्रतिशत नहीं दिखेंगे।
-    slot_id = os.getenv("TRENDS_SLOT", "").strip()
-    slot_labels = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "2030": "20:30"}
     slot_date = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
     prior_slot_state = previous_trends.get("daily_slots") or {}
     if prior_slot_state.get("date") != slot_date:
@@ -7192,18 +7181,17 @@ def main():
             _expected = dt.datetime.combine(
                 _local_stamp.date(), dt.time.fromisoformat(slot_labels[_key]), tzinfo=ist_tz
             )
-            # आख़िरी observation स्लॉट से 6 घंटे से ज़्यादा पुराना या
-            # स्लॉट के 15 मिनट से ज़्यादा आगे का हो तो success न गिनें।
+            # Reject only impossible future observations; slot age is not a freshness TTL.
             observation_lag = (_expected - _local_stamp).total_seconds() / 60
-            if observation_lag < -15 or observation_lag > TRENDS_MAX_AGE_MINUTES:
+            if observation_lag < -15:
                 slot_state["slots"].pop(_key, None)
                 continue
 
     # सामान्य scan भी expired slots को बंद करे; Trends schedule event न आने पर pending न अटके।
-    slot_state = expire_pending_trends_slots(slot_state, now_utc, slot_labels, grace_minutes=45)
+    slot_state = expire_pending_trends_slots(slot_state, now_utc, slot_labels)
 
     if trends_scan and slot_id in slot_labels:
-        _slot_in_grace = trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=45)
+        _slot_in_grace = trends_slot_is_on_time(slot_id, now_utc, slot_labels)
         _slot_has_valid_data = (
             trends.get("ok") and trends.get("source_data_time") and all(
                 isinstance(trends.get(k), (int, float))
@@ -7214,7 +7202,7 @@ def main():
             slot_state["slots"][slot_id] = {
                 "time": slot_labels[slot_id], "status": "missed",
                 "checked_at": now_utc.isoformat(),
-                "error": "निर्धारित समय के 45 मिनट बाद रन शुरू हुआ; यह स्लॉट दैनिक औसत में शामिल नहीं होगा",
+                "error": "यह स्लॉट अगले निर्धारित स्लॉट से पहले शुरू नहीं हुआ; इसे सफल Reading नहीं माना गया",
             }
         elif _slot_has_valid_data:
             slot_state["slots"][slot_id] = {
@@ -7245,11 +7233,8 @@ def main():
         isinstance(slot_records.get(key), dict) and slot_records[key].get("status") == "success"
         for key in required_slots
     )
-    # A failed scheduled refresh must hide the previous Crowd Mood reading.
-    # Do not resurrect an earlier successful slot after the current attempt fails.
-    main_score_trends_refresh_failed = bool(
-        not trends.get("external_source_valid") and trends_scan and not trends.get("ok")
-    )
+    # Keep the last successful scheduled reading visible until a newer slot succeeds.
+    main_score_trends_refresh_failed = False
 
     trends["daily_slots"] = slot_state
     trends["daily_complete"] = all_slots_ok
@@ -7258,29 +7243,11 @@ def main():
          "status": slot_records.get(key, {}).get("status", "pending")}
         for key in required_slots
     ]
-    if all_slots_ok and trends_scan and slot_id in slot_labels:
-        for field, output_key in (
-            ("bull_pct", "bull_score_pct"),
-            ("bear_pct", "bear_score_pct"),
-            ("neutral_pct", "neutral_score_pct"),
-        ):
-            trends[output_key] = round(
-                sum(float(slot_records[key][field]) for key in required_slots) / 5, 1
-            )
-        trends["crowd_bull_pct"] = round(
-            sum(float(slot_records[key].get("crowd_pct") or 0) for key in required_slots) / 5, 1
-        )
-        trends["ok"] = True
-        trends["stale"] = False
-        trends["daily_label"] = "पाँच निर्धारित स्लॉट का औसत"
-        trends["as_of"] = slot_records["2030"].get("source_data_time")
-    elif not all_slots_ok:
-        # निर्धारित स्लॉट का दैनिक औसत अधूरा हो तो भी इसी रन की ताज़ा,
-        # timestamp-validated reading को Crowd Score से न हटाएँ।
-        # Manual verification runs (बिना slot_id) भी अपना ताज़ा score दिखाएँ।
-        if not trends.get("ok"):
-            trends["stale"] = False
-        trends["daily_label"] = "दैनिक औसत अधूरा — नवीनतम सफल रीडिंग"
+    # All three dashboard panels use one scan's values; never average different slots.
+    if trends.get("ok"):
+        trends["daily_label"] = "नवीनतम सफल निर्धारित रीडिंग"
+    else:
+        trends["daily_label"] = "पिछली सफल रीडिंग — अगला निर्धारित स्कैन बाकी"
         failed = [slot_labels[key] for key in required_slots
                   if slot_records.get(key, {}).get("status") == "failed"]
         missed = [slot_labels[key] for key in required_slots
@@ -7300,15 +7267,20 @@ def main():
     # Main Score source. Select the newest valid observation; do not combine sources.
     # Capture a Crowd Mood-only seed from the fresh internal scan before Main Score
     # can select an external Trends source. Supplemental phrases run in this same scheduled PDMP job.
+    # Only a genuinely new successful scan may request Crowd Mood/Trap recomputation.
+    # A failed scheduled attempt keeps the previous three-panel snapshot untouched.
     isolated_crowd_mood_seed = (
         {
             "requested": True,
             "request_token": now_utc.isoformat(),
-            "ok": bool(trends.get("ok") and isinstance(trends.get("crowd_terms"), list)),
+            "ok": bool(trends.get("ok") and not trends.get("cached")
+                       and isinstance(trends.get("crowd_terms"), list)),
             "source_data_time": trends.get("source_data_time") or trends.get("as_of"),
             "terms": trends.get("crowd_terms") if isinstance(trends.get("crowd_terms"), list) else [],
+            "previous_trends_snapshot": dict(previous_trends) if isinstance(previous_trends, dict) else {},
+            "previous_crowd_mood_snapshot": previous.get("crowd_mood") if isinstance(previous.get("crowd_mood"), dict) else {},
         }
-        if trends_scan else
+        if trends_scan and trends.get("ok") and not trends.get("cached") else
         previous.get("crowd_mood_seed")
         if isinstance(previous.get("crowd_mood_seed"), dict)
         else {"requested": False, "ok": False, "terms": []}
@@ -7355,9 +7327,11 @@ def main():
                 trends.get("neutral_score_pct"),
             ) is not None
         )
-        if external_stamp is not None and (
-            not current_eligible or current_stamp is None or external_stamp > current_stamp
-        ):
+        same_scan_snapshot = bool(
+            current_stamp is not None and external_stamp is not None
+            and external_stamp == current_stamp
+        )
+        if external_stamp is not None and current_eligible and same_scan_snapshot:
             external_trends["daily_slots"] = slot_state
             external_trends["daily_complete"] = all_slots_ok
             external_trends["daily_slot_summary"] = [
@@ -7376,22 +7350,14 @@ def main():
                 f"at {external_trends['source_data_time']}"
             )
 
-    # Enforce the same hard two-hour Crowd Mood limit for both internal and external
-    # sources before publishing; expired values must not reach the dashboard or score.
-    if trends.get("ok") and not crowd_trends_within_freshness(trends, now_utc):
-        trends = dict(trends)
-        trends["ok"] = False
-        trends["stale"] = True
-        trends["error"] = "Crowd Mood की source reading 120 मिनट से पुरानी या valid_until सीमा पार है; पुराना मूड छिपाया गया"
-
+    # No time-based expiry: the previous successful snapshot remains visible until replaced.
     result["trends"] = trends
     result["crowd_mood_seed"] = isolated_crowd_mood_seed
-    # A scheduled Trends attempt hides the prior Crowd Mood immediately; the same
-    # scheduled PDMP job publishes the new 35-phrase result. Non-Trends scans retain it.
-    result["crowd_mood"] = (
-        {"ok": False, "stale": False, "error": "नई Crowd Mood reading तैयार हो रही है"}
-        if trends_scan else previous.get("crowd_mood", {"ok": False, "stale": False})
-    )
+    retained_crowd_mood = previous.get("crowd_mood", {"ok": False, "stale": False})
+    if isinstance(retained_crowd_mood, dict) and retained_crowd_mood.get("ok") is True:
+        retained_crowd_mood = dict(retained_crowd_mood)
+        retained_crowd_mood["stale"] = False
+    result["crowd_mood"] = retained_crowd_mood
     # Refresh asset-specific Search on scheduled slots and explicit manual scans.
     # Manual scans also run the six asset-scoped directional phrase batches so
     # BULLISH/BEARISH/NEUTRAL can be checked immediately. The helper stops on 429.
