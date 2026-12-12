@@ -3410,6 +3410,7 @@ async function load() {
     const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
+    window.__TRINETRA_DASHBOARD_DATA__ = data;
     updateTradeGuard(data);
 
     // Crowd Mood, Trap Detector, and Trends panel use the PDMP-published
