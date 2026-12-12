@@ -548,6 +548,7 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
         previous_mood = data.get("crowd_mood") or {}
         if isinstance(previous_mood, dict) and previous_mood.get("ok") is True:
             previous_mood = dict(previous_mood)
+            previous_mood["stale"] = False
             previous_mood["refresh_error"] = (
                 f"{type(exc).__name__}: {str(exc)[:220]}"
             )
