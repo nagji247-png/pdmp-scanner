@@ -129,7 +129,7 @@ class NSECashBhavcopyArchiveTests(unittest.TestCase):
     def test_backfill_refuses_dates_outside_verified_calendar_years(self):
         calendar = {"calendar_years": [2026], "holidays": [], "special_sessions": {}}
         with self.assertRaisesRegex(ValueError, "not verified"):
-            cm.backfill_candidates({"records": []}, "2026-01-02", 2, calendar)
+            cm.backfill_candidates({"records": []}, "2026-01-01", 2, calendar)
 
     def test_small_or_empty_equity_universe_rejected(self):
         with self.assertRaisesRegex(ValueError, "implausibly small"):
