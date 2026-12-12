@@ -23,7 +23,7 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
             self.assertGreaterEqual(text.count(cron), 3)
         self.assertEqual(text.count('TRENDS_SCAN:'), 2)
         self.assertIn("github.event_name == 'workflow_dispatch'", text)
-        self.assertIn("github.event.action == 'trends-slot-recovery'", text)
+        self.assertIn("github.event.action == 'scheduled-trends-recovery'", text)
 
     def test_recovery_has_exactly_one_check_twenty_minutes_after_each_slot(self):
         text = RECOVERY.read_text(encoding='utf-8')
@@ -45,12 +45,14 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
         self.assertIn('publishedStatus === "success"', text)
         self.assertIn('original-run-still-active', text)
         self.assertIn('createDispatchEvent', text)
-        self.assertIn('trends-slot-recovery', text)
+        self.assertIn('scheduled-trends-recovery', text)
+        self.assertIn('scheduled-trends-recovery', text)
 
     def test_recovery_dispatch_is_the_only_nonmanual_non_schedule_trends_path(self):
         text = SCAN.read_text(encoding='utf-8')
-        self.assertIn('types: [scan-watchdog, trends-slot-recovery]', text)
-        self.assertIn("github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery'", text)
+        self.assertIn('types: [scan-watchdog, scheduled-trends-recovery]', text)
+        self.assertNotIn("github.event.action == 'scan-watchdog'", text)
+        self.assertIn("github.event_name == 'repository_dispatch' && github.event.action == 'scheduled-trends-recovery'", text)
         self.assertIn('github.event.client_payload.slot_id', text)
         self.assertIn("github.event_name == 'workflow_dispatch'", text)
         self.assertIn('run-name: PDMP Scan -', text)
@@ -60,12 +62,12 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
         self.assertIn('name: Refresh Crowd Mood in the same scheduled Trends run', text)
         self.assertIn('run: python crowd_mood_v2.py', text)
         self.assertIn('continue-on-error: true', text)
-        self.assertIn("github.event.action == 'trends-slot-recovery'", text)
+        self.assertIn("github.event.action == 'scheduled-trends-recovery'", text)
         self.assertFalse(CROWD_REFRESH.exists())
 
     def test_watchdog_and_normal_pdmp_scans_do_not_request_trends(self):
         text = SCAN.read_text(encoding='utf-8')
-        self.assertIn('types: [scan-watchdog, trends-slot-recovery]', text)
+        self.assertIn('types: [scan-watchdog, scheduled-trends-recovery]', text)
         self.assertIn("github.event_name == 'workflow_dispatch'", text)
         for line in text.splitlines():
             if 'TRENDS_SCAN:' in line:
