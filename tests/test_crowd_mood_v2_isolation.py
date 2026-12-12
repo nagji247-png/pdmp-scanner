@@ -375,6 +375,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("displayNeutralScore", trends_render)
         self.assertIn("displayBullScore", trends_render)
         self.assertIn("displayBearScore", trends_render)
+        self.assertIn("trendSourceTime = t.source_data_time || t.as_of", trends_render)
         self.assertIn("combinedMood.combined_basis", trends_render)
         self.assertIn("renderTrends(crowdRenderData.trends, crowdRenderData.crowd_mood)", source)
         self.assertIn("data.trends || {}", trap_render)
