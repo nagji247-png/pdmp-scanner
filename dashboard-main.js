@@ -923,7 +923,15 @@ function card(name, d, participantOI, observedAt) {
   const sign = hasChange && Number(d.change_pct) > 0 ? "+" : "";
   const sScore = (shownScore > 0 ? "+" : "") + shownScore;
 
-  const allHeads = d.headlines || [];
+  const allHeads = (d.headlines || []).slice().sort((a, b) => {
+    const aTime = Date.parse(a && a.published_at || "");
+    const bTime = Date.parse(b && b.published_at || "");
+    const aValid = Number.isFinite(aTime), bValid = Number.isFinite(bTime);
+    if (aValid && bValid) return bTime - aTime;
+    if (aValid) return -1;
+    if (bValid) return 1;
+    return 0;
+  }).slice(0, 8);
   const heads = allHeads.map(h => `
     <div class="hl">
       <div class="hl-title"><span class="hl-score ${scoreClass(h.score)}">${h.score > 0 ? "+" : ""}${h.score}</span>${h.link ? `<a href="${esc(h.link)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>` : esc(h.title)}</div>
@@ -948,7 +956,7 @@ function card(name, d, participantOI, observedAt) {
     ? renderComponentBreakdown(d.component_breakdown, observedAt, name) : "";
   const posN = Number(d.pos_n || 0);
   const negN = Number(d.neg_n || 0);
-  const hTotal = posN + negN;
+  const hTotal = positiveHeads.length + negativeHeads.length;
   const goldPrice = d.price != null && Number.isFinite(Number(d.price))
     ? "₹" + Number(d.price).toLocaleString("en-IN", {maximumFractionDigits: 2, minimumFractionDigits: 2}) : "—";
   const goldChange = d.change_pct != null && Number.isFinite(Number(d.change_pct))

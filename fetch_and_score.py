@@ -90,7 +90,7 @@ STOCK_ALIASES = {
 # "again" में "gain" नहीं गिना जाता, क्योंकि वह शब्द के बीच में है।
 POS = {"rally": 2, "rallies": 2, "surge": 2, "record high": 2, "bullish": 2, "gain": 1,
        "jump": 1, "rise": 1, "rose": 1, "climb": 1, "rebound": 1, "higher": 1, "profit": 1,
-       "beat": 1, "upgrade": 2, "buy": 1}
+       "beat": 1, "upgrade": 2, "buy": 1, "soar": 2, "outperform": 2, "advance": 1}
 NEG = {"crash": 2, "slump": 2, "bearish": 2, "plunge": 2, "tumble": 2, "fall": 1, "fell": 1,
        "slid": 1, "slip": 1, "dip": 1, "drag": 1, "loss": 1, "drop": 1, "decline": 1,
        "weigh": 1, "lower": 1, "sell-off": 2, "selloff": 2, "downgrade": 2, "miss": 1}
@@ -387,9 +387,21 @@ def dedupe_heads(heads):
     return [h for _, h in kept]
 
 
-def select_news_headlines(headlines):
-    """Keep the configured number of newest, already-deduplicated headlines for display."""
-    return list(headlines or [])[:NEWS_HEADLINE_LIMIT]
+def select_news_headlines(headlines, now_utc=None):
+    """Prefer the newest headlines, but do not hide older/undated news.
+
+    The 24-hour window is used for discovery and experimental diagnostics, not
+    as a hard display cutoff. Keep up to eight available stories, newest first.
+    """
+    def published_key(headline):
+        published = parse_utc_timestamp(headline.get("published_at")) if isinstance(headline, dict) else None
+        return (published is None, -(published.timestamp()) if published is not None else 0)
+
+    ordered = sorted(
+        [headline for headline in (headlines or []) if isinstance(headline, dict)],
+        key=published_key,
+    )
+    return ordered[:NEWS_HEADLINE_LIMIT]
 
 
 def weighted_score(heads):
@@ -1502,28 +1514,36 @@ def fetch_news_snapshot(query, previous_item=None, now_utc=None, extra_queries=N
             (float(h.get("age_h")) for h in primary if h.get("age_h") is not None),
             default=None,
         )
-        should_broaden = (
-            len(primary) < NEWS_HEADLINE_LIMIT
-            or latest_age is None
-            or latest_age > 12.0
-        )
-        fresh = list(primary)
+        fresh = refresh_news_headline_ages(list(primary), now)
+        fresh = dedupe_heads(fresh)
+
+        def recent_count(items):
+            return sum(
+                1 for headline in items
+                if _timestamped_news_age_hours(headline, now) is not None
+            )
+
+        # A long RSS feed can still contain only 1–3 current stories followed
+        # by yesterday's articles. Broaden based on usable recent stories,
+        # not the raw feed length. Stop as soon as the card has eight recent
+        # headlines so we do not make unnecessary Google News requests.
+        should_broaden = recent_count(fresh) < NEWS_HEADLINE_LIMIT
         fallback_successes = 0
         if should_broaden:
             for fallback_query in list(extra_queries or [])[:2]:
                 try:
                     extra = fetch_news(fallback_query)
                     if extra:
-                        fresh.extend(extra)
+                        fresh = dedupe_heads(fresh + refresh_news_headline_ages(extra, now))
                         fallback_successes += 1
+                    if recent_count(fresh) >= NEWS_HEADLINE_LIMIT:
+                        break
                 except Exception as fallback_exc:
                     print(
                         f"NEWS_FALLBACK_FAILED error={str(fallback_exc)[:140]} "
                         f"query={fallback_query[:90]!r}"
                     )
-        fresh = refresh_news_headline_ages(fresh, now)
         fresh.sort(key=lambda h: (h.get("age_h") is None, h.get("age_h") or 0))
-        fresh = dedupe_heads(fresh)
         if not fresh:
             raise RuntimeError("Google News RSS returned no headlines")
         print(

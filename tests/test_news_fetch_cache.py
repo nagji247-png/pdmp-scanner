@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 import unittest
 from unittest.mock import patch
 
-from fetch_and_score import INDEXES, fetch_news_snapshot, news_refresh_due, select_news_headlines
+from fetch_and_score import INDEXES, fetch_news_snapshot, headline_score, news_refresh_due, select_news_headlines
 
 
 class NewsFetchCacheTests(unittest.TestCase):
@@ -19,6 +19,9 @@ class NewsFetchCacheTests(unittest.TestCase):
         }]
 
 
+    def test_positive_market_language_is_classified(self):
+        self.assertEqual(headline_score("Nifty soars as banking shares outperform; advances continue"), 5)
+
     def test_index_news_queries_cover_each_index_and_related_shares(self):
         self.assertIn("Nifty 50 stocks", INDEXES["NIFTY"][1])
         self.assertIn("Nifty 50 companies", INDEXES["NIFTY"][1])
@@ -28,12 +31,31 @@ class NewsFetchCacheTests(unittest.TestCase):
         self.assertIn("banking shares India", INDEXES["BANKNIFTY"][1])
 
     def test_card_headlines_are_capped_at_eight_without_padding(self):
-        headlines = [{"title": f"Headline {i}"} for i in range(15)]
-        selected = select_news_headlines(headlines)
+        headlines = [
+            {
+                "title": f"Headline {i}",
+                "published_at": (self.now - timedelta(hours=i)).isoformat().replace("+00:00", "Z"),
+            }
+            for i in range(15)
+        ]
+        selected = select_news_headlines(headlines, self.now)
         self.assertEqual(len(selected), 8)
         self.assertEqual(selected[0]["title"], "Headline 0")
         self.assertEqual(selected[-1]["title"], "Headline 7")
-        self.assertEqual(select_news_headlines(headlines[:5]), headlines[:5])
+        self.assertEqual(select_news_headlines(headlines[:5], self.now), headlines[:5])
+
+    def test_card_display_keeps_older_and_undated_news_when_recent_items_are_few(self):
+        headlines = [
+            {"title": "Fresh", "published_at": (self.now - timedelta(hours=2)).isoformat()},
+            {"title": "At 24 hours", "published_at": (self.now - timedelta(hours=24)).isoformat()},
+            {"title": "Two days old", "published_at": (self.now - timedelta(hours=48)).isoformat()},
+            {"title": "Unknown timestamp"},
+        ]
+        selected = select_news_headlines(headlines, self.now)
+        self.assertEqual(
+            [item["title"] for item in selected],
+            ["Fresh", "At 24 hours", "Two days old", "Unknown timestamp"],
+        )
 
     def test_recent_attempt_reuses_headlines_without_another_rss_request(self):
         previous = {
@@ -77,6 +99,52 @@ class NewsFetchCacheTests(unittest.TestCase):
         self.assertEqual(snapshot["status"], "fresh")
         self.assertEqual(len(snapshot["headlines"]), 3)
         self.assertEqual(snapshot["headlines"][0]["title"], extra_one["title"])
+
+    def test_stale_majority_triggers_fallback_even_when_primary_feed_is_long(self):
+        old_items = [
+            dict(self.headlines[0], title="Old " + ["amber comet archive", "birch canyon ledger", "copper desert journal", "dawn forest report", "ember glacier record", "frost harbor review", "granite island bulletin", "hazel jungle digest", "ivory kettle memo", "jade lantern update", "khaki meadow brief", "linen mountain dispatch"][i],
+                 published_at=(self.now - timedelta(hours=30 + i)).isoformat().replace("+00:00", "Z"),
+                 age_h=30 + i)
+            for i in range(12)
+        ]
+        recent = [
+            dict(self.headlines[0], title="Recent " + ["silver river update", "violet window signal", "marble ocean notice"][i],
+                 published_at=(self.now - timedelta(hours=i + 1)).isoformat().replace("+00:00", "Z"),
+                 age_h=i + 1)
+            for i in range(3)
+        ]
+        fallback = [
+            dict(self.headlines[0], title="Fallback " + ["copper mountain bulletin", "crystal garden release", "velvet engine summary", "willow planet note", "yellow zebra analysis"][i],
+                 published_at=(self.now - timedelta(hours=i + 4)).isoformat().replace("+00:00", "Z"),
+                 age_h=i + 4)
+            for i in range(5)
+        ]
+        with patch("fetch_and_score.fetch_news", side_effect=[old_items + recent, fallback]) as fetch:
+            snapshot = fetch_news_snapshot(
+                "nifty news", {}, self.now,
+                extra_queries=["focused fallback", "second fallback"],
+            )
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(snapshot["status"], "fresh")
+        self.assertEqual(sum(1 for h in snapshot["headlines"] if h["age_h"] <= 24), 8)
+
+    def test_fallback_stops_after_eight_recent_headlines(self):
+        primary = [
+            dict(self.headlines[0], title="Primary " + ["amber market signal", "birch share outlook", "copper bank report", "dawn index update", "ember trade summary", "frost finance brief"][i],
+                 published_at=(self.now - timedelta(hours=i + 1)).isoformat().replace("+00:00", "Z"),
+                 age_h=i + 1)
+            for i in range(6)
+        ]
+        fallback = [
+            dict(self.headlines[0], title="Fallback " + ["cobalt river shares", "violet forest futures"][i],
+                 published_at=(self.now - timedelta(hours=i + 7)).isoformat().replace("+00:00", "Z"),
+                 age_h=i + 7)
+            for i in range(2)
+        ]
+        with patch("fetch_and_score.fetch_news", side_effect=[primary, fallback]) as fetch:
+            fetch_news_snapshot("nifty news", {}, self.now,
+                                extra_queries=["focused fallback", "second fallback"])
+        self.assertEqual(fetch.call_count, 2)
 
     def test_sufficient_recent_primary_result_skips_fallback_searches(self):
         categories = ["market", "bank", "stocks", "shares", "index", "futures", "options", "trading"]
