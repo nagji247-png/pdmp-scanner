@@ -191,7 +191,6 @@ SKIP_EVENTS = False
 # official NSE equity holidays plus notified special sessions (all times IST).
 EXCHANGE_CALENDAR_FILE = "exchange_calendar.json"
 DATA_FILE = "data.json"
-MARKET_ACTIVITY_DATA_FILE = "market-activity-data.json"
 EVENTS_FILE = "contrarian.json"
 CROWD_FILE = "crowd_events.json"
 DIV_FILE = "divergence_events.json"
@@ -199,27 +198,6 @@ SIG_STATE_FILE = "signal_state.json"
 SIG_LOG_FILE = "signal_log.json"
 HISTORY_FILE = "history.csv"
 MARKET_SIGNAL_HISTORY_FILE = "market_signal_history.json"
-
-
-def build_market_activity_data_payload(result):
-    """Keep NSE stock quotes in a deferred, Market Activity-only snapshot."""
-    instruments = result.get("instruments") or {}
-    return {
-        "updated": result.get("updated"),
-        "retail_mood": result.get("retail_mood"),
-        "instruments": {
-            symbol: asset for symbol, asset in instruments.items()
-            if isinstance(asset, dict) and asset.get("type") == "stock"
-        },
-        "market_activity_quotes": result.get("market_activity_quotes") or {},
-    }
-
-
-def build_dashboard_data_payload(result):
-    """Return the primary dashboard snapshot without deferred Market Activity quotes."""
-    payload = dict(result)
-    payload.pop("market_activity_quotes", None)
-    return payload
 
 
 def _ist_slot_bounds(slot_id, run_time, slot_labels):
@@ -6945,7 +6923,7 @@ def main():
         activity_master = load_json("nse-fo-stock-sector-master.json", {})
         activity_symbols = sorted((activity_master.get("stocks") or {}).keys())
         activity_quotes = fetch_nse_market_activity_bulk_quotes(activity_symbols)
-        cached_activity = previous.get("market_activity_quotes") or (load_json(MARKET_ACTIVITY_DATA_FILE, {}).get("market_activity_quotes") or {})
+        cached_activity = previous.get("market_activity_quotes") or {}
         if not activity_quotes.get("instruments"):
             if cached_nse_eod_bhavdata_is_current(cached_activity):
                 activity_quotes = cached_activity
@@ -7569,13 +7547,8 @@ def main():
     with open(PARTICIPANT_HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(clean(participant_oi_history), f, ensure_ascii=False, indent=2, allow_nan=False)
 
-    market_activity_payload = build_market_activity_data_payload(result)
-    with open(MARKET_ACTIVITY_DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(market_activity_payload, f, ensure_ascii=False, indent=2, allow_nan=False)
-
-    dashboard_payload = build_dashboard_data_payload(result)
     with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(dashboard_payload, f, ensure_ascii=False, indent=2, allow_nan=False)
+        json.dump(result, f, ensure_ascii=False, indent=2, allow_nan=False)
     with open(EVENTS_FILE, "w", encoding="utf-8") as f:
         json.dump(events, f, ensure_ascii=False, indent=2, allow_nan=False)
     with open(CROWD_FILE, "w", encoding="utf-8") as f:
