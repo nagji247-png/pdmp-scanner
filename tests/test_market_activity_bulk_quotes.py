@@ -176,5 +176,37 @@ NOT_IN_MASTER,EQ,13-Nov-2026,10,10,11,9,11,11,10,100,1,5,50,50
         self.assertTrue(fetch_and_score.market_activity_snapshot_is_fresh({"source_timestamp": "13-Nov-2026 15:30:00"}, now=self.now))
         self.assertFalse(fetch_and_score.market_activity_snapshot_is_fresh({"source_timestamp": "10-Nov-2026 15:30:00"}, now=self.now))
 
+    def test_dashboard_and_market_activity_payloads_are_separated(self):
+        source = {
+            "updated": "2026-12-12T12:00:00Z",
+            "retail_mood": {"label": "test"},
+            "instruments": {
+                "NIFTY": {"type": "index", "headlines": ["large index payload"]},
+                "RELIANCE": {"type": "stock", "headlines": ["stock news"]},
+            },
+            "market_activity_quotes": {
+                "source": "NSE EOD",
+                "instruments": {"AAA": {"type": "stock", "price": 123}},
+            },
+            "trends": {"bullish": 10},
+        }
+        activity = fetch_and_score.build_market_activity_data_payload(source)
+        dashboard = fetch_and_score.build_dashboard_data_payload(source)
+        self.assertEqual(set(activity), {"updated", "retail_mood", "instruments", "market_activity_quotes"})
+        self.assertEqual(set(activity["instruments"]), {"RELIANCE"})
+        self.assertEqual(activity["market_activity_quotes"]["instruments"]["AAA"]["price"], 123)
+        self.assertNotIn("market_activity_quotes", dashboard)
+        self.assertIn("trends", dashboard)
+        self.assertIn("NIFTY", dashboard["instruments"])
+        self.assertIn("market_activity_quotes", source)  # helpers must not mutate the source snapshot
+
+    def test_market_activity_payload_keeps_empty_quote_snapshot_shape(self):
+        payload = fetch_and_score.build_market_activity_data_payload({
+            "updated": "2026-12-12T12:00:00Z",
+            "instruments": {"NIFTY": {"type": "index"}},
+        })
+        self.assertEqual(payload["instruments"], {})
+        self.assertEqual(payload["market_activity_quotes"], {})
+
 if __name__ == "__main__":
     unittest.main()
