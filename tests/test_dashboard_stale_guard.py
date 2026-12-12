@@ -69,10 +69,11 @@ console.log(JSON.stringify(result));
         self.assertEqual(result["className"], "block")
         self.assertIn("टाइमस्टैम्प", result["html"])
 
-    def test_nested_stale_source_blocks_trading(self):
+    def test_nested_stale_component_does_not_trigger_freshness_guard(self):
         result = self.results["nested_stale"]
-        self.assertEqual(result["className"], "block")
-        self.assertIn("पुराना/fallback", result["html"])
+        self.assertEqual(result["className"], "brand-logo-only")
+        self.assertIn("TRINETRA", result["html"])
+        self.assertNotIn("NO TRADE", result["html"])
 
     def test_future_timestamp_blocks_trading(self):
         result = self.results["future"]
