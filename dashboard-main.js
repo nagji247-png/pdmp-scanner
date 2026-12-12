@@ -1522,7 +1522,10 @@ function isSharedTrendsReadingVisible(trends, mood, now = new Date()) {
       || trends.stale || mood.stale
       || trends.scan_status !== "success" || mood.scan_status !== "success"
       || !trends.scan_id || trends.scan_id !== mood.scan_id
-      || !trends.scan_started_at || trends.scan_started_at !== mood.scan_started_at) {
+      || !trends.scan_started_at || trends.scan_started_at !== mood.scan_started_at
+      || !trends.scan_completed_at || trends.scan_completed_at !== mood.scan_completed_at
+      || trends.scheduled_slot_id !== mood.scheduled_slot_id
+      || trends.scan_trigger !== mood.scan_trigger) {
     return false;
   }
   const stamp = Date.parse(trends.scan_started_at);
