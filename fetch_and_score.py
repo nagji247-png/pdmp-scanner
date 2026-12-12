@@ -201,6 +201,27 @@ HISTORY_FILE = "history.csv"
 MARKET_SIGNAL_HISTORY_FILE = "market_signal_history.json"
 
 
+def build_market_activity_data_payload(result):
+    """Keep NSE stock quotes in a deferred, Market Activity-only snapshot."""
+    instruments = result.get("instruments") or {}
+    return {
+        "updated": result.get("updated"),
+        "retail_mood": result.get("retail_mood"),
+        "instruments": {
+            symbol: asset for symbol, asset in instruments.items()
+            if isinstance(asset, dict) and asset.get("type") == "stock"
+        },
+        "market_activity_quotes": result.get("market_activity_quotes") or {},
+    }
+
+
+def build_dashboard_data_payload(result):
+    """Return the primary dashboard snapshot without deferred Market Activity quotes."""
+    payload = dict(result)
+    payload.pop("market_activity_quotes", None)
+    return payload
+
+
 def _ist_slot_bounds(slot_id, run_time, slot_labels):
     """Return this slot's [start, next-slot) window in IST; no minute-based TTL."""
     if slot_id not in slot_labels or not isinstance(run_time, dt.datetime):
@@ -7548,20 +7569,11 @@ def main():
     with open(PARTICIPANT_HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(clean(participant_oi_history), f, ensure_ascii=False, indent=2, allow_nan=False)
 
-    market_activity_payload = {
-        "updated": result.get("updated"),
-        "retail_mood": result.get("retail_mood"),
-        "instruments": {
-            symbol: asset for symbol, asset in (result.get("instruments") or {}).items()
-            if isinstance(asset, dict) and asset.get("type") == "stock"
-        },
-        "market_activity_quotes": result.get("market_activity_quotes") or {},
-    }
+    market_activity_payload = build_market_activity_data_payload(result)
     with open(MARKET_ACTIVITY_DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(market_activity_payload, f, ensure_ascii=False, indent=2, allow_nan=False)
 
-    dashboard_payload = dict(result)
-    dashboard_payload.pop("market_activity_quotes", None)
+    dashboard_payload = build_dashboard_data_payload(result)
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(dashboard_payload, f, ensure_ascii=False, indent=2, allow_nan=False)
     with open(EVENTS_FILE, "w", encoding="utf-8") as f:
