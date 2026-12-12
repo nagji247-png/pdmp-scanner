@@ -219,13 +219,15 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
+          RUN_STARTED_AT: ${{ github.run_started_at }}
           TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '3 2 * * *' || github.event.schedule == '3 4 * * *' || github.event.schedule == '3 6 * * *' || github.event.schedule == '3 15 * * *')) || (github.event_name == 'repository_dispatch' && github.event.action == 'scheduled-trends-recovery') }}
           TRENDS_SLOT: ${{ (github.event_name == 'repository_dispatch' && github.event.action == 'scheduled-trends-recovery' && github.event.client_payload.slot_id) || (github.event.schedule == '3 2 * * *' && '0730') || (github.event.schedule == '3 4 * * *' && '0930') || (github.event.schedule == '3 6 * * *' && '1130') || (github.event.schedule == '3 15 * * *' && '2030') || '' }}
         run: |
           echo "PDMP_EVENT=$EVENT_NAME"
           echo "SCHEDULE_CRON=${SCHEDULE_CRON:-manual-or-dispatch}"
-          echo "RUN_STARTED_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          echo "RUN_STARTED_IST=$(TZ=Asia/Kolkata date +%Y-%m-%dT%H:%M:%S%z)"
+          echo "GITHUB_RUN_STARTED_AT_UTC=$RUN_STARTED_AT"
+          echo "STEP_TIME_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          echo "STEP_TIME_IST=$(TZ=Asia/Kolkata date +%Y-%m-%dT%H:%M:%S%z)"
           echo "TRENDS_SCAN=$TRENDS_SCAN"
           echo "TRENDS_SLOT=${TRENDS_SLOT:-none}"
           if [ "$TRENDS_SCAN" = "true" ]; then
