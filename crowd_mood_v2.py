@@ -551,7 +551,9 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
         previous_trends = seed.get("previous_trends_snapshot") or {}
         previous_mood = seed.get("previous_crowd_mood_snapshot") or {}
         if isinstance(previous_trends, dict) and previous_trends.get("ok") is True:
-            data["trends"] = dict(previous_trends)
+            previous_trends = dict(previous_trends)
+            previous_trends["stale"] = False
+            data["trends"] = previous_trends
         else:
             data["trends"] = {
                 "ok": False, "stale": False,
