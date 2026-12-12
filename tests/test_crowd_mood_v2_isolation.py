@@ -188,7 +188,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertEqual(crowd.TREND_BASE_TERMS, ["nifty", "sensex"])
 
     def test_invalid_requested_seed_retains_previous_crowd_mood_and_legacy_trends(self):
-        original_trends = {"ok": True, "bull_score_pct": 41.2, "bear_score_pct": 38.8}
+        original_trends = {"ok": True, "stale": False, "bull_score_pct": 41.2, "bear_score_pct": 38.8}
         data = {
             "trends": original_trends,
             "crowd_mood_seed": {
@@ -217,7 +217,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
             + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
         )
-        previous_trends = {"ok": True, "old_snapshot": "same-slot"}
+        previous_trends = {"ok": True, "stale": False, "old_snapshot": "same-slot"}
         previous_mood = {"ok": True, "stale": False, "old_snapshot": "same-slot"}
         data = {"trends": {"ok": True, "new_snapshot": "partial"},
                 "crowd_mood": previous_mood,
