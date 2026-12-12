@@ -2666,11 +2666,12 @@ function renderInstruments(instruments, participantOI, observedAt) {
 function renderTrends(t, combinedMood) {
   const box = document.getElementById("trends");
   if (!t) t = { ok: false, error: "अभी कोई Trends डेटा नहीं" };
+  const trendSourceTime = t.source_data_time || t.as_of;
   const failed = !t.ok || !!t.stale;
   const stale = t.stale
     ? `<div class="warn">यह reading तय सीमा से पुरानी है; पुराना मूड छिपाया गया है।</div>`
     : (t.cached
-      ? `<div class="sub">हाल की सफल Google Trends reading · स्रोत समय: ${esc(istTime(t.as_of))}</div>`
+      ? `<div class="sub">हाल की सफल Google Trends reading · स्रोत समय: ${esc(istTime(trendSourceTime))}</div>`
       : "");
   const pctText = value => value == null || !Number.isFinite(Number(value)) ? "डेटा नहीं" : Number(value).toFixed(1) + "%";
   const bullScore = Number(t.bull_score_pct);
@@ -2748,7 +2749,7 @@ function renderTrends(t, combinedMood) {
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
       <div class="sub" style="margin-top:8px">यहाँ दिखे तीन-भाग प्रतिशत: पुराना तीन-भाग Trends mix 50% + दोनों सवालों की रुचि 50%। CROWD TRAP DETECTOR में अलग दिशात्मक 50/50 गणना है।</div>
       <div class="sub" style="margin-top:5px">Crowd Bull % का आधार अलग है: केवल BULLISH + BEARISH। इसलिए Crowd Bull % और इस तीन-भाग विभाजन की सीधे तुलना न करें।</div>
-      <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${t.as_of ? "स्रोत समय: "+esc(istTime(t.as_of))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
+      <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${trendSourceTime ? "स्रोत समय: "+esc(istTime(trendSourceTime))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
     </details>`;
   const ct = failed ? [] : (t.crowd_terms || []);
   // Termux snapshots provide the current 24-hour value as "now"; legacy feeds use "today_pct".
@@ -2776,7 +2777,7 @@ function renderTrends(t, combinedMood) {
   const fearGreedDetails = hasFearGreed ? `
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
-      <div class="sub" style="margin-top:8px">स्रोत: Google Trends · आज की सापेक्ष खोज-रुचि · स्रोत समय: ${t.as_of ? esc(istTime(t.as_of))+" IST" : "उपलब्ध नहीं"}</div>
+      <div class="sub" style="margin-top:8px">स्रोत: Google Trends · आज की सापेक्ष खोज-रुचि · स्रोत समय: ${trendSourceTime ? esc(istTime(trendSourceTime))+" IST" : "उपलब्ध नहीं"}</div>
       ${daySummary}
     </details>` : "";
 
