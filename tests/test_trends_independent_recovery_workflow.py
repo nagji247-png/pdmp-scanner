@@ -70,11 +70,11 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
         self.assertIn("github.event_name == 'workflow_dispatch'", text)
         self.assertIn('run-name: PDMP Scan -', text)
 
-    def test_crowd_mood_runs_in_original_and_recovery_trends_runs_only(self):
+    def test_crowd_mood_runs_in_original_recovery_and_manual_trends_runs(self):
         text = SCAN.read_text(encoding='utf-8')
         self.assertIn('name: Refresh Crowd Mood in the same scheduled/manual Trends run', text)
         self.assertIn('run: python crowd_mood_v2.py', text)
-        mood_start = text.index('name: Refresh Crowd Mood in the same scheduled Trends run')
+        mood_start = text.index('name: Refresh Crowd Mood in the same scheduled/manual Trends run')
         mood_end = text.find('\n      - name:', mood_start)
         mood_step = text[mood_start:mood_end if mood_end >= 0 else None]
         self.assertNotIn('continue-on-error:', mood_step)
