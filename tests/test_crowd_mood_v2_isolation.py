@@ -278,7 +278,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         )
         seed = {"requested": True, "ok": True, "source_data_time": stamp, "terms": terms}
         highlights = {"ok": True, "source_timeframe": "now 1-d", "anchor": "nifty",
-                      "source_data_time": stamp, "items": [
+                      "source_data_time": (dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=3)).isoformat(),
+                      "items": [
             {"term": "kya share market girega", "direction": "bearish", "interest": 72},
             {"term": "kya share market upar jayega", "direction": "bullish", "interest": 38},
         ]}
@@ -301,6 +302,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             crowd.next_crowd_mood_slot_utc(dt.datetime.now(dt.timezone.utc)),
         )
         self.assertEqual(mood["question_highlights"]["items"], highlights["items"])
+        self.assertEqual(mood["question_highlights"]["source_data_time"], mood["source_data_time"])
         self.assertEqual(
             mood["question_highlights"]["valid_until_utc"],
             mood["valid_until_utc"],
