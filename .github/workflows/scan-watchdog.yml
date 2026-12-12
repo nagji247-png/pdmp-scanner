@@ -76,98 +76,34 @@ jobs:
                   raw = response.read()
                   return json.loads(raw.decode("utf-8")) if raw else {}
 
-          try:
-              from watchdog_trends_recovery import trends_slot_recovery_eligible
+          run_history = None
+          active = []
 
+          def load_scan_history():
+              # Resolve the PDMP Scan workflow by its stable file path; never hardcode its ID.
+              scan_workflow = api(f"/repos/{repo}/actions/workflows/scan.yml")
+              workflow_id = scan_workflow.get("id")
+              if not workflow_id:
+                  raise RuntimeError("PDMP Scan workflow ID could not be resolved")
+              response = api(
+                  f"/repos/{repo}/actions/workflows/{workflow_id}/runs?per_page=50"
+              )
+              history = response.get("workflow_runs", [])
+              active_runs = [
+                  run for run in history
+                  if run.get("status") in (
+                      "queued", "in_progress", "waiting", "requested", "pending"
+                  )
+              ]
+              return history, active_runs
+
+          try:
               # Read and validate the complete public data.json; reader retries transient failures.
               from watchdog_data_reader import read_json_object
 
               source_url = f"https://raw.githubusercontent.com/{repo}/main/data.json"
               data, byte_count = read_json_object(source_url)
               print(f"Read data.json successfully: {byte_count} bytes.")
-
-              # Recover a missed Google Trends slot even when the ordinary
-              # PDMP data snapshot is still fresh. The 5-minute watchdog is
-              # the fallback if GitHub drops/delays the primary cron event.
-              ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
-              now_ist = dt.datetime.now(dt.timezone.utc).astimezone(ist)
-              slot_times = {
-                  "0730": dt.time(7, 30),
-                  "0930": dt.time(9, 30),
-                  "1130": dt.time(11, 30),
-                  "1330": dt.time(13, 30),
-                  "2030": dt.time(20, 30),
-              }
-              trends = data.get("trends") if isinstance(data.get("trends"), dict) else {}
-              daily_slots = trends.get("daily_slots") if isinstance(trends.get("daily_slots"), dict) else {}
-              slot_records = daily_slots.get("slots") if daily_slots.get("date") == now_ist.date().isoformat() else {}
-              run_history = None
-              active = []
-              last_trends_dispatch = None
-
-              def load_scan_history():
-                  scan_workflow = api(f"/repos/{repo}/actions/workflows/scan.yml")
-                  workflow_id = scan_workflow.get("id")
-                  if not workflow_id:
-                      raise RuntimeError("PDMP Scan workflow ID could not be resolved")
-                  response = api(f"/repos/{repo}/actions/workflows/{workflow_id}/runs?per_page=50")
-                  history = response.get("workflow_runs", [])
-                  active_runs = [
-                      run for run in history
-                      if run.get("status") in ("queued", "in_progress", "waiting", "requested", "pending")
-                  ]
-                  last_dispatch = None
-                  for run in history:
-                      if (run.get("event") != "repository_dispatch"
-                              or run.get("display_title") != "trends-slot-recovery"):
-                          continue
-                      created = run.get("created_at")
-                      if not created:
-                          continue
-                      try:
-                          stamp = dt.datetime.fromisoformat(created.replace("Z", "+00:00")).astimezone(ist)
-                      except (TypeError, ValueError):
-                          continue
-                      if last_dispatch is None or stamp > last_dispatch:
-                          last_dispatch = stamp
-                  return history, active_runs, last_dispatch
-
-              for slot_id, slot_time in slot_times.items():
-                  scheduled = dt.datetime.combine(now_ist.date(), slot_time, tzinfo=ist)
-                  minutes_late = (now_ist - scheduled).total_seconds() / 60
-                  record = slot_records.get(slot_id) if isinstance(slot_records, dict) else None
-                  if not (0 <= minutes_late <= 45):
-                      continue
-                  if isinstance(record, dict) and str(record.get("status", "")).strip().lower() not in {"pending", "failed"}:
-                      continue
-                  if run_history is None:
-                      run_history, active, last_trends_dispatch = load_scan_history()
-                  if not trends_slot_recovery_eligible(
-                      slot_id=slot_id,
-                      now_ist=now_ist,
-                      scheduled_ist=scheduled,
-                      record=record,
-                      grace_minutes=45,
-                      retry_cooldown_minutes=45,
-                      last_recovery_dispatch_ist=last_trends_dispatch,
-                  ):
-                      continue
-
-                  if run_history is None:
-                      run_history, active, last_trends_dispatch = load_scan_history()
-                  if active:
-                      print("A PDMP Scan is already queued or running; Trends slot recovery deferred.")
-                      raise SystemExit(0)
-
-                  api(f"/repos/{repo}/dispatches", method="POST", payload={
-                      "event_type": "trends-slot-recovery",
-                      "client_payload": {
-                          "trends_slot": slot_id,
-                          "reason": f"scheduled Google Trends slot {slot_id} missing from today's published data",
-                      },
-                  })
-                  print(f"Missed Google Trends slot {slot_id} recovered by watchdog.")
-                  raise SystemExit(0)
 
               updated = data.get("updated")
               if not updated:
@@ -189,7 +125,7 @@ jobs:
 
               # Load scan history only when a stale-data recovery is actually needed.
               if run_history is None:
-                  run_history, active, last_trends_dispatch = load_scan_history()
+                  run_history, active = load_scan_history()
               if active:
                   print("A PDMP Scan is already queued or running; duplicate dispatch skipped.")
                   raise SystemExit(0)
