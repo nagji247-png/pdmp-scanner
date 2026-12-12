@@ -3,7 +3,7 @@
 The official NSE equity list is used for listed-symbol discovery. Yahoo Finance
 is best-effort for fundamentals; missing or blocked fields stay null, never guessed.
 """
-import csv, io, json, os, datetime as dt
+import csv, io, json, os, datetime as dt, zipfile
 from urllib.parse import urlparse
 import requests
 import yfinance as yf
@@ -53,6 +53,56 @@ def get_universe():
                 last="NSE CSV headers were not recognized"
         except Exception as e: last=str(e)
     raise RuntimeError("NSE official equity list unavailable: "+str(last))
+
+def get_nse_market_caps(today=None, lookback_days=10):
+    """Read NSE's official daily PR-bundle MCAP report as the primary source."""
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    session = requests.Session()
+    session.headers.update(HEADERS)
+    last_error = None
+    for offset in range(lookback_days):
+        day = today - dt.timedelta(days=offset)
+        if day.weekday() >= 5:
+            continue
+        ddmmyy = day.strftime("%d%m%y")
+        ddmmyyyy = day.strftime("%d%m%Y")
+        mon = day.strftime("%b").upper()
+        urls = [
+            f"https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR{ddmmyy}.zip",
+            f"https://nsearchives.nseindia.com/content/historical/EQUITIES/{day.year}/{mon}/PR{ddmmyy}.zip",
+        ]
+        for url in urls:
+            try:
+                response = session.get(url, timeout=30)
+                response.raise_for_status()
+                if not response.content.startswith(b"PK"):
+                    continue
+                with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+                    member = next((name for name in archive.namelist()
+                                   if name.rsplit("/", 1)[-1].lower() == f"mcap{ddmmyyyy}.csv".lower()), None)
+                    if not member:
+                        continue
+                    raw = archive.read(member).decode("utf-8-sig", errors="replace")
+                caps = {}
+                for row in csv.DictReader(io.StringIO(raw)):
+                    normalized = {
+                        "".join(ch.lower() for ch in str(key or "") if ch.isalnum()): value
+                        for key, value in row.items()
+                    }
+                    symbol = str(normalized.get("symbol") or "").strip().upper()
+                    series = str(normalized.get("series") or "EQ").strip().upper()
+                    category = str(normalized.get("category") or "LISTED").strip().upper()
+                    raw_cap = normalized.get("marketcaprs") or normalized.get("marketcapitalisationrs") or normalized.get("marketcapitalizationrs")
+                    cap = num(raw_cap)
+                    if symbol and series == "EQ" and category in ("LISTED", "L") and cap is not None and cap > 0:
+                        caps[symbol] = cap
+                if caps:
+                    return {"market_caps": caps, "as_of": day.isoformat(), "source": "NSE official PR MCAP report"}
+            except Exception as exc:
+                last_error = str(exc)[:240]
+    print("NSE official MCAP report unavailable:", last_error or "no recent report found", flush=True)
+    return {"market_caps": {}, "as_of": None, "source": None}
+
 
 def fundamentals(symbol):
     result={"price":None,"market_cap":None,"pe":None,"eps":None,"roe":None,
@@ -137,6 +187,21 @@ def main():
         if c.get("sector") and not c.get("sector_source"):
             c["sector_source"]="NSE curated mapping"
 
+    # NSE's daily MCAP report is authoritative and updates every covered symbol,
+    # independently of the rotating Yahoo fundamentals batch.
+    nse_mcap = get_nse_market_caps()
+    nse_caps = nse_mcap["market_caps"]
+    for c in companies:
+        f = c.get("fundamentals")
+        if not isinstance(f, dict):
+            f = {}
+            c["fundamentals"] = f
+        cap = nse_caps.get(c["symbol"].upper())
+        if cap is not None:
+            f["market_cap"] = cap
+            f["market_cap_source"] = "NSE official PR MCAP report"
+            f["market_cap_as_of"] = nse_mcap["as_of"]
+
     # One-time correction: older builds multiplied Yahoo dividendYield by 100.
     # Stored values are percentage points already; convert old records once.
     if previous.get("dividend_yield_scale_version") != 2:
@@ -162,7 +227,22 @@ def main():
     for index,c in enumerate(batch,1):
         print(f"Fundamentals batch {index}/{len(batch)}: {c['symbol']}",flush=True)
         fresh=fundamentals(c["symbol"])
-        c["fundamentals"]=fresh
+        old_f = c.get("fundamentals") if isinstance(c.get("fundamentals"), dict) else {}
+        merged = dict(old_f)
+        # Keep last-known non-null values when a secondary provider omits fields.
+        for key, value in fresh.items():
+            if value is not None:
+                merged[key] = value
+        # NSE MCAP always wins; Yahoo is a fallback only when NSE has no row.
+        nse_cap = nse_caps.get(c["symbol"].upper())
+        if nse_cap is not None:
+            merged["market_cap"] = nse_cap
+            merged["market_cap_source"] = "NSE official PR MCAP report"
+            merged["market_cap_as_of"] = nse_mcap["as_of"]
+        elif fresh.get("market_cap") is not None and not str(merged.get("market_cap_source") or "").startswith("NSE"):
+            merged["market_cap_source"] = "Yahoo Finance (fallback only)"
+            merged["market_cap_as_of"] = fresh.get("as_of")
+        c["fundamentals"] = merged
         if not c.get("sector") and fresh.get("sector"):
             c["sector"]=fresh["sector"]
             c["sector_source"]="Yahoo Finance company profile"
@@ -176,7 +256,9 @@ def main():
     total_attempts=previous_total+len(batch)
     data={"generated_at":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
           "dividend_yield_scale_version":2,
-          "source":"NSE official listed equity CSV; Yahoo Finance best-effort fundamentals and sector/industry",
+          "source":"NSE official listed equity CSV and daily PR MCAP report; Yahoo Finance fallback for missing market cap and secondary fundamentals",
+          "market_cap_source":"NSE official PR MCAP report (primary); Yahoo Finance fallback only when NSE row is missing",
+          "market_cap_as_of":nse_mcap["as_of"],
           "companies_count":len(companies),"companies":companies,
           "fundamentals_progress":{
               "batch_size":batch_size,"last_symbol":last_done,
