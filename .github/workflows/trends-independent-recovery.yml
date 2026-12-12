@@ -1,148 +1,136 @@
-name: Google Trends Independent Recovery
+name: Google Trends Scheduled Recovery
 
 on:
-  # Independent checks after each official IST slot: +5, +15, +30, +40 minutes.
-  # These checks only read data.json and Actions status; they do not call Google Trends.
+  # हर मूल Google Trends स्लॉट के ठीक 20 मिनट बाद केवल एक जाँच।
+  # IST: 07:50, 09:50, 11:50, 13:50, 20:50.
   schedule:
-    - cron: "5,15,30,40 2,4,6,8,15 * * *"
-  workflow_dispatch:
+    - cron: "20 2 * * *"
+    - cron: "20 4 * * *"
+    - cron: "20 6 * * *"
+    - cron: "20 8 * * *"
+    - cron: "20 15 * * *"
 
 permissions:
   actions: read
   contents: write
 
+# एक ही स्लॉट की दो Recovery एक साथ न चलें।
 concurrency:
-  group: google-trends-independent-recovery
+  group: trends-scheduled-recovery-${{ github.event.schedule }}
   cancel-in-progress: false
 
 jobs:
-  recover-missed-trends-slot:
+  recover:
     runs-on: ubuntu-latest
     steps:
-      - name: Check published slot and dispatch only if needed
+      - name: Check original scheduled PDMP Trends run and published slot
+        id: check
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const cronToSlot = {
+              "20 2 * * *": "0730",
+              "20 4 * * *": "0930",
+              "20 6 * * *": "1130",
+              "20 8 * * *": "1330",
+              "20 15 * * *": "2030",
+            };
+            const recoveryCron = context.payload.schedule;
+            const slot = cronToSlot[recoveryCron];
+            if (!slot) {
+              core.setOutput("recover", "false");
+              core.setOutput("reason", "unknown-recovery-slot");
+              return;
+            }
+
+            const originalCron = {
+              "0730": "0 2 * * *",
+              "0930": "0 4 * * *",
+              "1130": "0 6 * * *",
+              "1330": "0 8 * * *",
+              "2030": "0 15 * * *",
+            }[slot];
+
+            // GitHub's scheduled event may be delayed. Look for the exact
+            // original cron run; never treat an unrelated 30-minute PDMP run
+            // as the Trends slot run.
+            const runs = await github.paginate(
+              github.rest.actions.listWorkflowRuns,
+              {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                workflow_id: "scan.yml",
+                branch: "main",
+                event: "schedule",
+                per_page: 100,
+              }
+            );
+            const istDate = value => {
+              const parts = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+              }).formatToParts(value);
+              const part = type => parts.find(item => item.type === type).value;
+              return `${part("year")}-${part("month")}-${part("day")}`;
+            };
+            const today = istDate(new Date());
+            const matching = runs.filter(run =>
+              run.display_title === `PDMP Scan - ${originalCron}` &&
+              istDate(new Date(run.created_at)) === today
+            ).sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
+
+            if (matching && ["queued", "in_progress", "waiting", "pending"].includes(matching.status)) {
+              core.setOutput("recover", "false");
+              core.setOutput("reason", "original-run-still-active");
+              core.info(`Original Trends slot run #${matching.run_number} is ${matching.status}; no duplicate dispatched.`);
+              return;
+            }
+
+            // A successful workflow is not enough: verify the exact slot's
+            // validated Trends result was actually committed to data.json.
+            let publishedStatus = "pending";
+            try {
+              const response = await github.rest.repos.getContent({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                path: "data.json",
+                ref: "main",
+              });
+              const raw = Buffer.from(response.data.content, "base64").toString("utf8");
+              const data = JSON.parse(raw);
+              const daily = data?.trends?.daily_slots;
+              if (daily?.date === today) {
+                publishedStatus = daily?.slots?.[slot]?.status || "pending";
+              }
+            } catch (error) {
+              core.warning(`Could not verify published Trends slot: ${error.message}`);
+            }
+
+            if (publishedStatus === "success") {
+              core.setOutput("recover", "false");
+              core.setOutput("reason", "slot-already-published");
+              core.info(`Trends slot ${slot} is already published successfully.`);
+              return;
+            }
+
+            core.setOutput("recover", "true");
+            core.setOutput("slot", slot);
+            core.setOutput("reason", `slot-status-${publishedStatus}`);
+            core.info(`Trends slot ${slot} is ${publishedStatus}; dispatching exactly one recovery scan.`);
+
+      - name: Start one PDMP Trends recovery scan
+        if: steps.check.outputs.recover == 'true'
+        uses: actions/github-script@v7
         env:
-          GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
-        run: |
-          python - <<'PY'
-          import datetime as dt
-          import json
-          import os
-          import urllib.request
-
-          repo = os.environ["REPOSITORY"]
-          token = os.environ["GH_TOKEN"]
-          api_root = "https://api.github.com"
-          ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
-          utc = dt.timezone.utc
-          now = dt.datetime.now(utc).astimezone(ist)
-          slots = {
-              "0730": dt.time(7, 30),
-              "0930": dt.time(9, 30),
-              "1130": dt.time(11, 30),
-              "1330": dt.time(13, 30),
-              "2030": dt.time(20, 30),
-          }
-
-          def api(path, method="GET", payload=None):
-              body = json.dumps(payload).encode("utf-8") if payload is not None else None
-              request = urllib.request.Request(
-                  api_root + path, data=body, method=method,
-                  headers={
-                      "Accept": "application/vnd.github+json",
-                      "Authorization": "Bearer " + token,
-                      "X-GitHub-Api-Version": "2022-11-28",
-                      "User-Agent": "trinetra-google-trends-independent-recovery",
-                      "Content-Type": "application/json",
-                  },
-              )
-              with urllib.request.urlopen(request, timeout=20) as response:
-                  raw = response.read()
-                  return json.loads(raw.decode("utf-8")) if raw else {}
-
-          # This workflow is scheduled only at +5/+15/+30/+40 minutes.
-          eligible = []
-          for slot_id, clock in slots.items():
-              scheduled = dt.datetime.combine(now.date(), clock, tzinfo=ist)
-              delay = (now - scheduled).total_seconds() / 60
-              if 0 <= delay <= 45:
-                  eligible.append((slot_id, scheduled, delay))
-          if not eligible:
-              print("No Google Trends slot is inside its recovery window.")
-              raise SystemExit(0)
-
-          slot_id, scheduled, delay = max(eligible, key=lambda item: item[1])
-          raw_url = f"https://raw.githubusercontent.com/{repo}/main/data.json"
-          req = urllib.request.Request(raw_url, headers={"User-Agent": "trinetra-trends-recovery"})
-          with urllib.request.urlopen(req, timeout=20) as response:
-              data = json.loads(response.read().decode("utf-8"))
-
-          trends = data.get("trends") if isinstance(data.get("trends"), dict) else {}
-          daily = trends.get("daily_slots") if isinstance(trends.get("daily_slots"), dict) else {}
-          records = daily.get("slots") if isinstance(daily.get("slots"), dict) else {}
-          record = records.get(slot_id) if daily.get("date") == now.date().isoformat() else None
-
-          def valid_success(item):
-              if not isinstance(item, dict) or item.get("status") != "success":
-                  return False
-              stamp = item.get("source_data_time")
-              if not stamp:
-                  return False
-              try:
-                  observed = dt.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
-                  if observed.tzinfo is None:
-                      observed = observed.replace(tzinfo=utc)
-                  observed = observed.astimezone(ist)
-              except (TypeError, ValueError):
-                  return False
-              return scheduled <= observed <= now + dt.timedelta(minutes=5)
-
-          if valid_success(record):
-              print(f"Google Trends slot {slot_id} already has a verified successful reading; no recovery.")
-              raise SystemExit(0)
-
-          workflow = api(f"/repos/{repo}/actions/workflows/scan.yml")
-          workflow_id = workflow.get("id")
-          if not workflow_id:
-              raise RuntimeError("PDMP Scan workflow ID could not be resolved")
-          history = api(f"/repos/{repo}/actions/workflows/{workflow_id}/runs?per_page=50").get("workflow_runs", [])
-          active = [
-              run for run in history
-              if run.get("status") in ("queued", "in_progress", "waiting", "requested", "pending")
-          ]
-          if active:
-              print("A PDMP Scan is already queued or running; independent recovery will not duplicate it.")
-              raise SystemExit(0)
-
-          recent_recoveries = []
-          for run in history:
-              if run.get("event") != "repository_dispatch" or run.get("display_title") != "trends-slot-recovery":
-                  continue
-              created = run.get("created_at")
-              if not created:
-                  continue
-              try:
-                  stamp = dt.datetime.fromisoformat(created.replace("Z", "+00:00")).astimezone(ist)
-              except (TypeError, ValueError):
-                  continue
-              age = (now - stamp).total_seconds() / 60
-              if 0 <= age <= 45:
-                  recent_recoveries.append((stamp, run))
-          if len(recent_recoveries) >= 3:
-              print(f"Recovery attempt limit reached for slot {slot_id}; no more than 3 dispatches per slot window.")
-              raise SystemExit(0)
-          if recent_recoveries:
-              last_stamp = max(item[0] for item in recent_recoveries)
-              if (now - last_stamp).total_seconds() < 8 * 60:
-                  print("A Trends recovery was dispatched less than 8 minutes ago; cooldown prevents duplicate requests.")
-                  raise SystemExit(0)
-
-          api(f"/repos/{repo}/dispatches", method="POST", payload={
-              "event_type": "trends-slot-recovery",
-              "client_payload": {
-                  "trends_slot": slot_id,
-                  "reason": f"independent scheduled recovery at +{int(delay)} minutes; no verified successful reading for slot {slot_id}",
+          TRENDS_SLOT: ${{ steps.check.outputs.slot }}
+        with:
+          script: |
+            await github.rest.repos.createDispatchEvent({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              event_type: "scheduled-trends-recovery",
+              client_payload: {
+                slot_id: process.env.TRENDS_SLOT,
+                recovery_source: "scheduled-trends-recovery",
               },
-          })
-          print(f"Independent Google Trends recovery dispatched for slot {slot_id} at +{delay:.1f} minutes.")
-          PY
+            });
+            core.info(`Dispatched one recovery PDMP Trends scan for slot ${process.env.TRENDS_SLOT}.`);

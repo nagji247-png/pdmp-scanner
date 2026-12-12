@@ -15,7 +15,9 @@ class WatchdogWorkflowConfigTests(unittest.TestCase):
         self.assertIn('event_type": "scan-watchdog"', watchdog)
         self.assertIn("repository_dispatch:", scan)
         self.assertIn("scan-watchdog", scan)
-        self.assertIn("trends-slot-recovery", scan)
+        self.assertIn("scheduled-trends-recovery", scan)
+        # Legacy watchdog recovery must not trigger an extra Google Trends scan.
+        self.assertNotIn("trends-slot-recovery", scan)
 
     def test_workflow_run_scan_checks_out_latest_main_not_archive_run_sha(self):
         scan = Path(".github/workflows/scan.yml").read_text(encoding="utf-8")
