@@ -2190,6 +2190,7 @@ function classifyThreeWayCrowdMood(t) {
 function renderCrowd(data) {
   const box = document.getElementById("crowd");
   const t = data.crowd_mood || {};
+  const trends = data.trends || {};
   const hs = data.headline_split || { pos: 0, neg: 0 };
   const cs = data.crowd_stats || { tracked: 0, trap: 0, followed: 0 };
 
@@ -2197,12 +2198,15 @@ function renderCrowd(data) {
   const hasFreshOneDayMood = t.ok === true && !t.stale
     && t.source_timeframe === "now 1-d"
     && t.today_basis === "now_1d_35_phrase_scan"
-    && Number.isFinite(Date.parse(t.source_data_time || ""));
+    && Number.isFinite(Date.parse(t.source_data_time || ""))
+    && trends.ok === true && !trends.stale
+    && (trends.source_data_time || trends.as_of) === t.source_data_time;
   if (hasFreshOneDayMood) {
     const qh = t.question_highlights || {};
     const qStamp = Date.parse(qh.source_data_time || "");
     const qFresh = qh.ok === true && qh.source_timeframe === "now 1-d"
       && qh.anchor === "nifty" && Number.isFinite(qStamp)
+      && qh.source_data_time === t.source_data_time
       && qStamp <= Date.now() + 5 * 60 * 1000
       && Array.isArray(qh.items) && qh.items.length === 2;
     const qItems = qFresh ? qh.items : [];
@@ -2275,6 +2279,7 @@ function renderTrapDetector(data) {
     && Number.isFinite(Date.parse(t.source_data_time || ""))
     && qh.ok === true && qh.source_timeframe === "now 1-d"
     && qh.anchor === "nifty" && Number.isFinite(qStamp)
+    && qh.source_data_time === t.source_data_time
     && qStamp <= Date.now() + 5 * 60 * 1000
     && Array.isArray(qh.items) && qh.items.length === 2;
   const mainValues = [legacy.bull_score_pct, legacy.bear_score_pct, legacy.neutral_score_pct].map(Number);
@@ -2669,11 +2674,9 @@ function renderTrends(t, combinedMood) {
   if (!t) t = { ok: false, error: "अभी कोई Trends डेटा नहीं" };
   const trendSourceTime = t.source_data_time || t.as_of;
   const failed = !t.ok || !!t.stale;
-  const stale = t.stale
-    ? `<div class="warn">यह reading तय सीमा से पुरानी है; पुराना मूड छिपाया गया है।</div>`
-    : (t.cached
-      ? `<div class="sub">हाल की सफल Google Trends reading · स्रोत समय: ${esc(istTime(trendSourceTime))}</div>`
-      : "");
+  const stale = t.cached
+    ? `<div class="sub">आख़िरी सफल Google Trends reading · अगले निर्धारित स्कैन तक मान्य · स्रोत समय: ${esc(istTime(trendSourceTime))}</div>`
+    : "";
   const pctText = value => value == null || !Number.isFinite(Number(value)) ? "डेटा नहीं" : Number(value).toFixed(1) + "%";
   const bullScore = Number(t.bull_score_pct);
   const bearScore = Number(t.bear_score_pct);
@@ -2681,13 +2684,16 @@ function renderTrends(t, combinedMood) {
   // 7-दिन related-query sample को आज का live crowd mood न दिखाएँ।
   const hasCurrentMood = !failed && t.today_bull_pct != null
     && t.today_basis !== "related_queries_7d"
-    && Number.isFinite(Number(t.today_bull_pct));
+    && Number.isFinite(Number(t.today_bull_pct))
+    && combinedMood && combinedMood.ok === true && !combinedMood.stale
+    && (combinedMood.source_data_time || combinedMood.as_of) === trendSourceTime;
   const questionData = combinedMood && combinedMood.question_highlights || {};
   const questionStamp = Date.parse(questionData.source_data_time || "");
   const questionFresh = !!combinedMood && combinedMood.ok === true && !combinedMood.stale
     && Number.isFinite(Date.parse(combinedMood.source_data_time || ""))
     && questionData.ok === true && questionData.source_timeframe === "now 1-d"
     && questionData.anchor === "nifty" && Number.isFinite(questionStamp)
+    && questionData.source_data_time === combinedMood.source_data_time
     && questionStamp <= Date.now() + 5 * 60 * 1000
     && Array.isArray(questionData.items) && questionData.items.length === 2;
   const combinedValues = combinedMood ? [
