@@ -187,7 +187,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         )
         self.assertEqual(crowd.TREND_BASE_TERMS, ["nifty", "sensex"])
 
-    def test_invalid_requested_seed_retains_previous_crowd_mood_and_legacy_trends(self):
+    def test_invalid_requested_seed_hides_previous_crowd_mood_and_legacy_trends(self):
         original_trends = {"ok": True, "stale": False, "bull_score_pct": 41.2, "bear_score_pct": 38.8}
         data = {
             "trends": original_trends,
@@ -203,14 +203,14 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             path.write_text(json.dumps(data), encoding="utf-8")
             self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
-        self.assertEqual(updated["trends"], original_trends)
-        self.assertTrue(updated["crowd_mood"]["ok"])
-        self.assertFalse(updated["crowd_mood"]["stale"])
-        self.assertIn("refresh_error", updated["crowd_mood"])
+        self.assertFalse(updated["trends"]["ok"])
+        self.assertFalse(updated["crowd_mood"]["ok"])
+        self.assertEqual(updated["trends"]["scan_status"], "failed")
+        self.assertEqual(updated["crowd_mood"]["scan_status"], "failed")
         self.assertFalse(updated["crowd_mood_seed"]["requested"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "failed_35_phrase_validation")
 
-    def test_question_highlight_failure_rolls_back_all_three_panels(self):
+    def test_question_highlight_failure_hides_all_three_panels(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
@@ -232,12 +232,13 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             with patch.object(crowd, "fetch_question_highlights", side_effect=RuntimeError("429")):
                 self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
-        self.assertEqual(updated["trends"], previous_trends)
-        self.assertEqual(updated["crowd_mood"]["old_snapshot"], "same-slot")
-        self.assertIn("refresh_error", updated["crowd_mood"])
+        self.assertFalse(updated["trends"]["ok"])
+        self.assertFalse(updated["crowd_mood"]["ok"])
+        self.assertEqual(updated["trends"]["scan_status"], "failed")
+        self.assertEqual(updated["crowd_mood"]["scan_status"], "failed")
         self.assertEqual(updated["crowd_mood_seed"]["status"], "failed_35_phrase_validation")
 
-    def test_zero_interest_in_both_questions_rolls_back_all_three_panels(self):
+    def test_zero_interest_in_both_questions_hides_all_three_panels(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
@@ -263,9 +264,10 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             with patch.object(crowd, "fetch_question_highlights", return_value=highlights):
                 self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
-        self.assertEqual(updated["trends"], previous_trends)
-        self.assertEqual(updated["crowd_mood"]["old_snapshot"], "same-slot")
-        self.assertIn("refresh_error", updated["crowd_mood"])
+        self.assertFalse(updated["trends"]["ok"])
+        self.assertFalse(updated["crowd_mood"]["ok"])
+        self.assertEqual(updated["trends"]["scan_status"], "failed")
+        self.assertEqual(updated["crowd_mood"]["scan_status"], "failed")
 
     def test_successful_scan_uses_one_timestamp_for_all_three_panels(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
