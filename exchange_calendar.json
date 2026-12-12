@@ -3,14 +3,67 @@
   "segment": "equities",
   "timezone": "Asia/Kolkata",
   "calendar_year": 2026,
-  "source": "NSE India official 2026 equity holidays, Budget-day F&O and Muhurat trading circulars",
+  "source": "NSE India official Capital Market trading-holiday circulars for 2025 and 2026, plus official special-session circulars",
   "source_urls": [
+    "https://nsearchives.nseindia.com/content/circulars/CMTR65587.pdf",
     "https://www.nseindia.com/resources/exchange-communication-holidays?apiversion=v2",
     "https://nsearchives.nseindia.com/content/circulars/FAOP76940.pdf",
     "https://nsearchives.nseindia.com/content/circulars/FAOP72352.pdf",
     "https://nsearchives.nseindia.com/content/circulars/CMTR72349.pdf"
   ],
   "holidays": [
+    {
+      "date": "2025-02-26",
+      "name": "Mahashivratri"
+    },
+    {
+      "date": "2025-03-14",
+      "name": "Holi"
+    },
+    {
+      "date": "2025-03-31",
+      "name": "Id-Ul-Fitr (Ramadan Eid)"
+    },
+    {
+      "date": "2025-04-10",
+      "name": "Shri Mahavir Jayanti"
+    },
+    {
+      "date": "2025-04-14",
+      "name": "Dr. Baba Saheb Ambedkar Jayanti"
+    },
+    {
+      "date": "2025-04-18",
+      "name": "Good Friday"
+    },
+    {
+      "date": "2025-05-01",
+      "name": "Maharashtra Day"
+    },
+    {
+      "date": "2025-08-15",
+      "name": "Independence Day"
+    },
+    {
+      "date": "2025-08-27",
+      "name": "Ganesh Chaturthi"
+    },
+    {
+      "date": "2025-10-02",
+      "name": "Mahatma Gandhi Jayanti/Dussehra"
+    },
+    {
+      "date": "2025-10-22",
+      "name": "Diwali-Balipratipada"
+    },
+    {
+      "date": "2025-11-05",
+      "name": "Prakash Gurpurb Sri Guru Nanak Dev"
+    },
+    {
+      "date": "2025-12-25",
+      "name": "Christmas"
+    },
     {
       "date": "2026-01-15",
       "name": "Municipal Corporation Election - Maharashtra"
@@ -95,6 +148,14 @@
       "regular_start": "14:20",
       "regular_end": "15:40",
       "source_circular": "NSE/FAOP/76940 and NSE/CMTR/76941"
+    },
+    "2025-10-21": {
+      "name": "Diwali Laxmi Pujan (special Muhurat session)",
+      "source_circular": "NSE/CMTR/65587"
     }
-  }
+  },
+  "calendar_years": [
+    2025,
+    2026
+  ]
 }
