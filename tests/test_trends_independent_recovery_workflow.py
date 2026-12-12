@@ -9,6 +9,7 @@ CROWD_REFRESH = ROOT / '.github' / 'workflows' / 'crowd-mood-v2-refresh.yml'
 WATCHDOG = ROOT / '.github' / 'workflows' / 'scan-watchdog.yml'
 
 EXPECTED_RECOVERY_CRONS = (
+    '0 8 * * *',
     '20 2 * * *',
     '20 4 * * *',
     '20 6 * * *',
@@ -20,8 +21,10 @@ EXPECTED_RECOVERY_CRONS = (
 class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
     def test_manual_and_five_fixed_ist_schedule_runs_enable_google_trends(self):
         text = SCAN.read_text(encoding='utf-8')
-        for cron in ('0 2 * * *', '0 4 * * *', '0 6 * * *', '0 8 * * *', '0 15 * * *'):
+        for cron in ('0 2 * * *', '0 4 * * *', '0 6 * * *', '0 15 * * *'):
             self.assertGreaterEqual(text.count(cron), 3)
+        self.assertNotIn('cron: "0 8 * * *"', text)
+        self.assertIn("github.event.action == 'scheduled-trends-recovery'", text)
         self.assertEqual(text.count('TRENDS_SCAN:'), 2)
         self.assertIn("github.event_name == 'workflow_dispatch'", text)
         self.assertIn("github.event.action == 'scheduled-trends-recovery'", text)
@@ -31,7 +34,8 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
         self.assertIn('schedule:', text)
         for cron in EXPECTED_RECOVERY_CRONS:
             self.assertEqual(text.count(f'cron: "{cron}"'), 1)
-        self.assertEqual(len(re.findall(r'^\s+- cron:', text, re.MULTILINE)), 5)
+        self.assertEqual(len(re.findall(r'^\s+- cron:', text, re.MULTILINE)), 6)
+        self.assertIn('"0 8 * * *": "1330"', text)
         self.assertNotIn('*/5', text)
         self.assertNotIn('*/20', text)
         self.assertNotIn('workflow_run:', text)
