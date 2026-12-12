@@ -219,7 +219,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
-          TRENDS_SCAN: ${{ github.event_name == 'schedule' && (github.event.schedule == '0 2 * * *' || github.event.schedule == '0 4 * * *' || github.event.schedule == '0 6 * * *' || github.event.schedule == '0 8 * * *' || github.event.schedule == '0 15 * * *') }}
+          TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '0 2 * * *' || github.event.schedule == '0 4 * * *' || github.event.schedule == '0 6 * * *' || github.event.schedule == '0 8 * * *' || github.event.schedule == '0 15 * * *') }}
           TRENDS_SLOT: ${{ (github.event.schedule == '0 2 * * *' && '0730') || (github.event.schedule == '0 4 * * *' && '0930') || (github.event.schedule == '0 6 * * *' && '1130') || (github.event.schedule == '0 8 * * *' && '1330') || (github.event.schedule == '0 15 * * *' && '2030') || '' }}
         run: |
           echo "PDMP_EVENT=$EVENT_NAME"
@@ -233,9 +233,9 @@ jobs:
           fi
       - name: Run PDMP scan
         env:
-          # केवल पाँच तय schedule स्लॉट पर Google Trends चलेगा।
-          # Manual, सामान्य 30-मिनट, watchdog, archive-trigger, PR और code-push runs पर Trends बंद रहेगा।
-          TRENDS_SCAN: ${{ github.event_name == 'schedule' && (github.event.schedule == '0 2 * * *' || github.event.schedule == '0 4 * * *' || github.event.schedule == '0 6 * * *' || github.event.schedule == '0 8 * * *' || github.event.schedule == '0 15 * * *') }}
+# Manual PDMP run और पाँच तय schedule स्लॉट पर Google Trends चलेगा।
+# सामान्य 30-मिनट, watchdog, archive-trigger, PR और code-push runs पर Trends बंद रहेगा।
+          TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '0 2 * * *' || github.event.schedule == '0 4 * * *' || github.event.schedule == '0 6 * * *' || github.event.schedule == '0 8 * * *' || github.event.schedule == '0 15 * * *') }}
           TRENDS_SLOT: ${{ (github.event.schedule == '0 2 * * *' && '0730') || (github.event.schedule == '0 4 * * *' && '0930') || (github.event.schedule == '0 6 * * *' && '1130') || (github.event.schedule == '0 8 * * *' && '1330') || (github.event.schedule == '0 15 * * *' && '2030') || '' }}
         if: github.event_name != 'pull_request'
         run: python fetch_and_score.py
