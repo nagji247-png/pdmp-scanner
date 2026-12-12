@@ -7199,11 +7199,10 @@ def main():
             )
         )
         if not _slot_in_grace:
-            slot_state["slots"][slot_id] = {
-                "time": slot_labels[slot_id], "status": "missed",
-                "checked_at": now_utc.isoformat(),
-                "error": "यह स्लॉट अगले निर्धारित स्लॉट से पहले शुरू नहीं हुआ; इसे सफल Reading नहीं माना गया",
-            }
+            # An early/misrouted GitHub schedule event is not a missed slot.
+            # Only expire_pending_trends_slots() may mark a slot missed, and
+            # only after the next scheduled slot has actually begun.
+            print("Google Trends slot result ignored; keeping slot pending: {}".format(slot_id))
         elif _slot_has_valid_data:
             slot_state["slots"][slot_id] = {
                 "time": slot_labels[slot_id], "status": "success",
