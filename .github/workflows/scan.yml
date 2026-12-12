@@ -11,11 +11,16 @@ on:
       - "tests/test_watchdog_schedule.py"
       - ".github/workflows/auto-validation-master.yml"
       - "fetch_and_score.py"
+      - "trends_independent_scan.py"
+      - "dashboard-main.js"
       - "google_trends_request_audit.py"
       - "tools/google_trends_browser_probe.py"
       - "data_only_test_score.py"
       - "data_only_weight_validation.py"
       - "tests/test_trends_slot_grace.py"
+      - "tests/test_trends_failed_scan_hides_previous.py"
+      - "tests/test_trends_independent_recovery_workflow.py"
+      - "tests/test_trends_dashboard_shared_gate.py"
       - "tests/test_trends_timestamp_basis.py"
       - "signal_performance.py"
       - "signal-performance.js"
@@ -50,6 +55,12 @@ on:
     branches: [main]
     paths:
       - "fetch_and_score.py"
+      - "trends_independent_scan.py"
+      - "dashboard-main.js"
+      - "crowd_mood_v2.py"
+      - "tests/test_trends_failed_scan_hides_previous.py"
+      - "tests/test_trends_independent_recovery_workflow.py"
+      - "tests/test_trends_dashboard_shared_gate.py"
       - "data_only_test_score.py"
       - "data_only_weight_validation.py"
       - "tests/test_trends_slot_grace.py"
@@ -120,8 +131,9 @@ jobs:
       - name: Validate Python syntax and market-data tests
         run: |
           node --check signal-performance.js
+          node --check dashboard-main.js
           node --check cloudflare/external-watchdog/worker.js
-          python -m py_compile nifty_chart_data.py google_trends_request_audit.py fetch_and_score.py tools/google_trends_browser_probe.py signal_performance.py provisional_component_scoring.py client_futures_promotion.py crowd_mood_intraday.py crowd_trap_detector.py backtest_participant_oi.py summarize_participant_oi_backtest.py stock_basket_freshness.py
+          python -m py_compile trends_independent_scan.py crowd_mood_v2.py nifty_chart_data.py google_trends_request_audit.py fetch_and_score.py tools/google_trends_browser_probe.py signal_performance.py provisional_component_scoring.py client_futures_promotion.py crowd_mood_intraday.py crowd_trap_detector.py backtest_participant_oi.py summarize_participant_oi_backtest.py stock_basket_freshness.py
           python -m unittest discover -s tests -p 'test_fii_dii_fetch.py' -v
           python -m unittest discover -s tests -p 'test_auto_validation_controller.py' -v
           python -m unittest discover -s tests -p 'test_watchdog_schedule.py' -v
@@ -135,6 +147,9 @@ jobs:
           python -m unittest discover -s tests -p 'test_client_futures_forward_validation.py' -v
           python -m unittest discover -s tests -p 'test_client_futures_promotion.py' -v
           python -m unittest discover -s tests -p 'test_trends_slot_grace.py' -v
+          python -m unittest discover -s tests -p 'test_trends_failed_scan_hides_previous.py' -v
+          python -m unittest discover -s tests -p 'test_trends_independent_recovery_workflow.py' -v
+          python -m unittest discover -s tests -p 'test_trends_dashboard_shared_gate.py' -v
           python -m unittest discover -s tests -p 'test_trends_independent_recovery_workflow.py' -v
           python -m unittest discover -s tests -p 'test_trends_timestamp_basis.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_policy.py' -v
