@@ -1,5 +1,5 @@
 name: PDMP Scan
-run-name: PDMP Scan - ${{ github.event.schedule || (github.event.action == 'scheduled-trends-recovery' && format('recovery-{0}', github.event.client_payload.slot_id)) || github.event_name }}
+run-name: PDMP Scan - ${{ github.event.schedule || github.event_name }}
 
 on:
   # कोड/स्कैन वर्कफ़्लो बदलने पर तुरंत एक सत्यापन स्कैन चलाएँ।
@@ -11,11 +11,16 @@ on:
       - "tests/test_watchdog_schedule.py"
       - ".github/workflows/auto-validation-master.yml"
       - "fetch_and_score.py"
+      - "trends_independent_scan.py"
+      - "dashboard-main.js"
       - "google_trends_request_audit.py"
       - "tools/google_trends_browser_probe.py"
       - "data_only_test_score.py"
       - "data_only_weight_validation.py"
       - "tests/test_trends_slot_grace.py"
+      - "tests/test_trends_failed_scan_hides_previous.py"
+      - "tests/test_trends_independent_recovery_workflow.py"
+      - "tests/test_trends_dashboard_shared_gate.py"
       - "tests/test_trends_timestamp_basis.py"
       - "signal_performance.py"
       - "signal-performance.js"
@@ -50,6 +55,12 @@ on:
     branches: [main]
     paths:
       - "fetch_and_score.py"
+      - "trends_independent_scan.py"
+      - "dashboard-main.js"
+      - "crowd_mood_v2.py"
+      - "tests/test_trends_failed_scan_hides_previous.py"
+      - "tests/test_trends_independent_recovery_workflow.py"
+      - "tests/test_trends_dashboard_shared_gate.py"
       - "data_only_test_score.py"
       - "data_only_weight_validation.py"
       - "tests/test_trends_slot_grace.py"
@@ -79,16 +90,12 @@ on:
     - cron: "30 8 * * 1-5"
     - cron: "45 9 * * 1-5"
     # Google Trends स्लॉट (IST): 07:30, 09:30, 11:30, 20:30; cron UTC के :03 मिनट पर रखा गया है। 13:30 स्वतंत्र workflow से 13:33 पर ट्रिगर होगा।
-    - cron: "3 2 * * *"
-    - cron: "3 4 * * *"
-    - cron: "3 6 * * *"
-    - cron: "3 15 * * *"
     # Daily participant OI research/backtest after EOD archive refresh (20:45 IST).
     - cron: "15 15 * * *"
   workflow_dispatch:
-  # Watchdog dispatches are normal PDMP scans and never request Google Trends.
+  # Watchdog dispatches remain normal PDMP scans; Trends has its own workflow.
   repository_dispatch:
-    types: [scan-watchdog, scheduled-trends-recovery]
+    types: [scan-watchdog]
   # GITHUB_TOKEN archive commits do not trigger other workflows. Run a normal
   # no-Trends PDMP refresh after official cash-basket or index-option EOD archives complete.
   workflow_run:
@@ -120,12 +127,20 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - run: pip install yfinance feedparser requests pytrends curl_cffi
+      - run: pip install yfinance feedparser requests pytrends curl_cffi pyyaml
       - name: Validate Python syntax and market-data tests
         run: |
           node --check signal-performance.js
+          node --check dashboard-main.js
           node --check cloudflare/external-watchdog/worker.js
-          python -m py_compile nifty_chart_data.py google_trends_request_audit.py fetch_and_score.py tools/google_trends_browser_probe.py signal_performance.py provisional_component_scoring.py client_futures_promotion.py crowd_mood_intraday.py crowd_trap_detector.py backtest_participant_oi.py summarize_participant_oi_backtest.py stock_basket_freshness.py
+          python - <<'PY'
+          import yaml
+          for path in (".github/workflows/scan.yml", ".github/workflows/trends-independent-recovery.yml"):
+              with open(path, encoding="utf-8") as handle:
+                  yaml.load(handle, Loader=yaml.BaseLoader)
+              print("WORKFLOW_YAML_OK=" + path)
+          PY
+          python -m py_compile trends_independent_scan.py crowd_mood_v2.py nifty_chart_data.py google_trends_request_audit.py fetch_and_score.py tools/google_trends_browser_probe.py signal_performance.py provisional_component_scoring.py client_futures_promotion.py crowd_mood_intraday.py crowd_trap_detector.py backtest_participant_oi.py summarize_participant_oi_backtest.py stock_basket_freshness.py
           python -m unittest discover -s tests -p 'test_fii_dii_fetch.py' -v
           python -m unittest discover -s tests -p 'test_auto_validation_controller.py' -v
           python -m unittest discover -s tests -p 'test_watchdog_schedule.py' -v
@@ -139,7 +154,9 @@ jobs:
           python -m unittest discover -s tests -p 'test_client_futures_forward_validation.py' -v
           python -m unittest discover -s tests -p 'test_client_futures_promotion.py' -v
           python -m unittest discover -s tests -p 'test_trends_slot_grace.py' -v
+          python -m unittest discover -s tests -p 'test_trends_failed_scan_hides_previous.py' -v
           python -m unittest discover -s tests -p 'test_trends_independent_recovery_workflow.py' -v
+          python -m unittest discover -s tests -p 'test_trends_dashboard_shared_gate.py' -v
           python -m unittest discover -s tests -p 'test_trends_timestamp_basis.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_policy.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_audit.py' -v
@@ -225,39 +242,12 @@ jobs:
               owner: context.repo.owner, repo: context.repo.repo, run_id: context.runId
             });
             core.setOutput('started_at', response.data.run_started_at || response.data.created_at);
-      - name: Report Google Trends slot selection
-        if: github.event_name != 'pull_request'
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          SCHEDULE_CRON: ${{ github.event.schedule }}
-          RUN_STARTED_AT: ${{ steps.workflow_start.outputs.started_at }}
-          TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '3 2 * * *' || github.event.schedule == '3 4 * * *' || github.event.schedule == '3 6 * * *' || github.event.schedule == '3 15 * * *')) || (github.event_name == 'repository_dispatch' && github.event.action == 'scheduled-trends-recovery') }}
-          TRENDS_SLOT: ${{ (github.event_name == 'repository_dispatch' && github.event.action == 'scheduled-trends-recovery' && github.event.client_payload.slot_id) || (github.event.schedule == '3 2 * * *' && '0730') || (github.event.schedule == '3 4 * * *' && '0930') || (github.event.schedule == '3 6 * * *' && '1130') || (github.event.schedule == '3 15 * * *' && '2030') || '' }}
-        run: |
-          echo "PDMP_EVENT=$EVENT_NAME"
-          echo "SCHEDULE_CRON=${SCHEDULE_CRON:-manual-or-dispatch}"
-          echo "RUN_STARTED_AT_UTC=$RUN_STARTED_AT"
-          echo "STEP_TIME_UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          echo "RUN_STARTED_AT_IST=$(TZ=Asia/Kolkata date -d "$RUN_STARTED_AT" +%Y-%m-%dT%H:%M:%S%z)"
-          echo "STEP_TIME_IST=$(TZ=Asia/Kolkata date +%Y-%m-%dT%H:%M:%S%z)"
-          echo "TRENDS_SCAN=$TRENDS_SCAN"
-          echo "TRENDS_SLOT=${TRENDS_SLOT:-none}"
-          if [ "$TRENDS_SCAN" = "true" ]; then
-            echo "Google Trends requests are enabled for this run."
-          else
-            echo "Google Trends requests are intentionally skipped for this run."
-          fi
       - name: Run PDMP scan
         env:
-# Manual PDMP run और पाँच तय schedule स्लॉट पर Google Trends चलेगा।
-# सामान्य 30-मिनट, watchdog, archive-trigger, PR और code-push runs पर Trends बंद रहेगा।
-          TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '3 2 * * *' || github.event.schedule == '3 4 * * *' || github.event.schedule == '3 6 * * *' || github.event.schedule == '3 15 * * *')) || (github.event_name == 'repository_dispatch' && github.event.action == 'scheduled-trends-recovery') }}
-          TRENDS_SLOT: ${{ (github.event_name == 'repository_dispatch' && github.event.action == 'scheduled-trends-recovery' && github.event.client_payload.slot_id) || (github.event.schedule == '3 2 * * *' && '0730') || (github.event.schedule == '3 4 * * *' && '0930') || (github.event.schedule == '3 6 * * *' && '1130') || (github.event.schedule == '3 15 * * *' && '2030') || '' }}
+          TRENDS_SCAN: "false"
+          TRENDS_SLOT: ""
         if: github.event_name != 'pull_request'
         run: python fetch_and_score.py
-      - name: Refresh Crowd Mood in the same scheduled/manual Trends run
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '3 2 * * *' || github.event.schedule == '3 4 * * *' || github.event.schedule == '3 6 * * *' || github.event.schedule == '3 15 * * *')) || (github.event_name == 'repository_dispatch' && github.event.action == 'scheduled-trends-recovery')
-        run: python crowd_mood_v2.py
       - name: Refresh NIFTY 5-minute chart archive
         if: github.event_name != 'pull_request'
         run: python nifty_chart_data.py
@@ -289,6 +279,26 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin "$GITHUB_REF_NAME"
             git reset --mixed "origin/$GITHUB_REF_NAME"
+            # Trends owns these top-level fields. Preserve the latest independent
+            # Trends publication while committing this PDMP market-data snapshot.
+            if [ -f data.json ] && git cat-file -e "origin/$GITHUB_REF_NAME:data.json" 2>/dev/null; then
+              git show "origin/$GITHUB_REF_NAME:data.json" > /tmp/latest-trends-data.json
+              python - <<'PY'
+              import json
+              from pathlib import Path
+              local_path = Path("data.json")
+              latest_path = Path("/tmp/latest-trends-data.json")
+              if local_path.exists():
+                  local = json.loads(local_path.read_text(encoding="utf-8"))
+                  latest = json.loads(latest_path.read_text(encoding="utf-8"))
+                  for key in ("trends", "crowd_mood", "crowd_mood_seed"):
+                      if key in latest:
+                          local[key] = latest[key]
+                      else:
+                          local.pop(key, None)
+                  local_path.write_text(json.dumps(local, ensure_ascii=False, indent=2, allow_nan=False) + "\\n", encoding="utf-8")
+              PY
+            fi
             for f in "${output_files[@]}"; do
               if [ -f "$f" ]; then git add "$f"; fi
             done

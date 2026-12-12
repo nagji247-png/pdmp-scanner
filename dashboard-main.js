@@ -1517,14 +1517,61 @@ function classifyThreeWayCrowdMood(t) {
   return { state: "NEUTRAL", direction: "NEUTRAL", color: "#aab4c4", extreme: false, bull, bear, neutral, directionalBullPct };
 }
 
+function isSharedTrendsReadingVisible(trends, mood, now = new Date()) {
+  if (!trends || !mood || trends.ok !== true || mood.ok !== true
+      || trends.stale || mood.stale
+      || trends.scan_status !== "success" || mood.scan_status !== "success"
+      || !trends.scan_id || trends.scan_id !== mood.scan_id
+      || !trends.scan_started_at || trends.scan_started_at !== mood.scan_started_at
+      || !trends.scan_completed_at || trends.scan_completed_at !== mood.scan_completed_at
+      || trends.scheduled_slot_id !== mood.scheduled_slot_id
+      || trends.scan_trigger !== mood.scan_trigger) {
+    return false;
+  }
+  const stamp = Date.parse(trends.scan_started_at);
+  if (!Number.isFinite(stamp) || stamp > now.getTime() + 5 * 60 * 1000) return false;
+
+  // A reading belongs to the current slot window only if its scan began
+  // at/after the most recent IST boundary. This also hides a missed slot
+  // automatically, without a polling workflow or 45-minute TTL.
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit",
+    day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(now);
+  const part = type => Number(parts.find(item => item.type === type).value);
+  const year = part("year"), month = part("month"), day = part("day");
+  const minuteOfDay = part("hour") * 60 + part("minute");
+  const slots = [
+    { id: "0730", minute: 450 }, { id: "0930", minute: 570 },
+    { id: "1130", minute: 690 }, { id: "1330", minute: 810 },
+    { id: "2030", minute: 1230 }
+  ];
+  let latest = slots.filter(item => item.minute <= minuteOfDay).pop();
+  let boundaryDate = new Date(Date.UTC(year, month - 1, day));
+  if (!latest) {
+    latest = slots[slots.length - 1];
+    boundaryDate.setUTCDate(boundaryDate.getUTCDate() - 1);
+  }
+  const boundaryUtc = Date.UTC(
+    boundaryDate.getUTCFullYear(), boundaryDate.getUTCMonth(),
+    boundaryDate.getUTCDate(), Math.floor(latest.minute / 60), latest.minute % 60
+  ) - 330 * 60 * 1000;
+  if (trends.scan_trigger === "manual") {
+    const completed = Date.parse(trends.scan_completed_at || "");
+    return Number.isFinite(completed) && completed >= boundaryUtc;
+  }
+  return trends.scheduled_slot_id === latest.id && stamp >= boundaryUtc;
+}
+
 function renderCrowd(data) {
   const box = document.getElementById("crowd");
   const t = data.crowd_mood || {};
   const hs = data.headline_split || { pos: 0, neg: 0 };
   const cs = data.crowd_stats || { tracked: 0, trap: 0, followed: 0 };
+  const sharedTrendsVisible = isSharedTrendsReadingVisible(data.trends, t);
 
   let moodHtml;
-  const hasFreshOneDayMood = t.ok === true && !t.stale
+  const hasFreshOneDayMood = sharedTrendsVisible && t.ok === true && !t.stale
     && t.source_timeframe === "now 1-d"
     && t.today_basis === "now_1d_35_phrase_scan"
     && Number.isFinite(Date.parse(t.source_data_time || ""));
@@ -1577,11 +1624,11 @@ function renderCrowd(data) {
         ${questionHtml}
       `;
     } else {
-      moodHtml = '<div class="warn" style="font-size:20px;font-weight:900">NO TRADE — DATA UNAVAILABLE</div><div class="sub">Crowd Mood प्रतिशत सत्यापन में असफल।</div>';
+      moodHtml = '<div class="sub" style="font-weight:900">भीड़ का मूड अभी उपलब्ध नहीं है।</div><div class="sub">Google Trends की नई रीडिंग सत्यापन में सफल नहीं हुई।</div>';
     }
   } else {
-    const why = "नई Related Queries रीडिंग सत्यापन में सफल नहीं हुई; अगली निर्धारित Google Trends जाँच तक मूड नहीं दिखाया जाएगा।";
-    moodHtml = `<div class="warn" style="font-size:20px;font-weight:900">NO TRADE — DATA UNAVAILABLE</div><div class="sub">${esc(why)}</div>`;
+    const why = "नई 35-keyword Google Trends रीडिंग सत्यापन में सफल नहीं हुई; अगले तय स्कैन तक मूड छिपा रहेगा।";
+    moodHtml = `<div class="sub" style="font-weight:900">भीड़ का मूड अभी उपलब्ध नहीं है।</div><div class="sub">${esc(why)}</div>`;
   }
 
   const hTotal = hs.pos + hs.neg;
@@ -1601,7 +1648,8 @@ function renderTrapDetector(data) {
   const legacy = data.trends || {};
   const qh = t.question_highlights || {};
   const qStamp = Date.parse(qh.source_data_time || "");
-  const qFresh = t.ok === true && !t.stale
+  const sharedTrendsVisible = isSharedTrendsReadingVisible(legacy, t);
+  const qFresh = sharedTrendsVisible && t.ok === true && !t.stale
     && Number.isFinite(Date.parse(t.source_data_time || ""))
     && qh.ok === true && qh.source_timeframe === "now 1-d"
     && qh.anchor === "nifty" && Number.isFinite(qStamp)
@@ -1998,7 +2046,8 @@ function renderTrends(t, combinedMood) {
   const box = document.getElementById("trends");
   if (!t) t = { ok: false, error: "अभी कोई Trends डेटा नहीं" };
   const trendSourceTime = t.source_data_time || t.as_of;
-  const failed = !t.ok || !!t.stale;
+  const sharedTrendsVisible = isSharedTrendsReadingVisible(t, combinedMood);
+  const failed = !t.ok || !!t.stale || !sharedTrendsVisible;
   const stale = t.stale
     ? `<div class="warn">यह reading तय सीमा से पुरानी है; पुराना मूड छिपाया गया है।</div>`
     : (t.cached

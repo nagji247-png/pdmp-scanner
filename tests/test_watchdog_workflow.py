@@ -9,15 +9,15 @@ class WatchdogWorkflowConfigTests(unittest.TestCase):
         self.assertIn('scan_workflow.get("id")', watchdog)
         self.assertNotIn("workflow_id=389470309", watchdog)
 
-    def test_watchdog_recovery_event_is_accepted_by_pdmp_scan(self):
+    def test_watchdog_dispatch_runs_pdmp_without_trends_recovery(self):
         watchdog = Path(".github/workflows/scan-watchdog.yml").read_text(encoding="utf-8")
         scan = Path(".github/workflows/scan.yml").read_text(encoding="utf-8")
         self.assertIn('event_type": "scan-watchdog"', watchdog)
         self.assertIn("repository_dispatch:", scan)
         self.assertIn("scan-watchdog", scan)
-        self.assertIn("scheduled-trends-recovery", scan)
-        # Legacy watchdog recovery must not trigger an extra Google Trends scan.
+        self.assertNotIn("scheduled-trends-recovery", scan)
         self.assertNotIn("trends-slot-recovery", scan)
+        # Watchdog remains enabled, but it must never dispatch a Trends scan.
 
     def test_workflow_run_scan_checks_out_latest_main_not_archive_run_sha(self):
         scan = Path(".github/workflows/scan.yml").read_text(encoding="utf-8")

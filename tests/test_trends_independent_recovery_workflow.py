@@ -3,100 +3,64 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SCAN = ROOT / '.github' / 'workflows' / 'scan.yml'
-RECOVERY = ROOT / '.github' / 'workflows' / 'trends-independent-recovery.yml'
-CROWD_REFRESH = ROOT / '.github' / 'workflows' / 'crowd-mood-v2-refresh.yml'
-WATCHDOG = ROOT / '.github' / 'workflows' / 'scan-watchdog.yml'
-
-EXPECTED_RECOVERY_CRONS = (
-    '3 8 * * *',
-    '23 2 * * *',
-    '23 4 * * *',
-    '23 6 * * *',
-    '23 8 * * *',
-    '23 15 * * *',
-)
+SCAN = ROOT / ".github" / "workflows" / "scan.yml"
+INDEPENDENT = ROOT / ".github" / "workflows" / "trends-independent-recovery.yml"
+WATCHDOG = ROOT / ".github" / "workflows" / "scan-watchdog.yml"
 
 
-class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
-    def test_manual_and_five_fixed_ist_schedule_runs_enable_google_trends(self):
-        text = SCAN.read_text(encoding='utf-8')
-        for cron in ('3 2 * * *', '3 4 * * *', '3 6 * * *', '3 15 * * *'):
-            self.assertGreaterEqual(text.count(cron), 3)
-        self.assertNotIn('cron: "0 8 * * *"', text)
-        self.assertIn("github.event.action == 'scheduled-trends-recovery'", text)
-        self.assertEqual(text.count('TRENDS_SCAN:'), 2)
-        self.assertIn("github.event_name == 'workflow_dispatch'", text)
-        self.assertIn("github.event.action == 'scheduled-trends-recovery'", text)
-
-    def test_recovery_has_one_check_23_minutes_after_each_slot(self):
-        text = RECOVERY.read_text(encoding='utf-8')
-        self.assertIn('schedule:', text)
-        for cron in EXPECTED_RECOVERY_CRONS:
+class IndependentGoogleTrendsWorkflowTests(unittest.TestCase):
+    def test_independent_workflow_has_exact_five_ist_schedule_and_manual_trigger(self):
+        text = INDEPENDENT.read_text(encoding="utf-8")
+        expected = ("0 2 * * *", "0 4 * * *", "0 6 * * *", "0 8 * * *", "0 15 * * *")
+        self.assertIn("workflow_dispatch:", text)
+        self.assertEqual(len(re.findall(r'^\s+- cron:', text, re.MULTILINE)), 5)
+        for cron in expected:
             self.assertEqual(text.count(f'cron: "{cron}"'), 1)
-        self.assertEqual(len(re.findall(r'^\s+- cron:', text, re.MULTILINE)), 6)
-        self.assertIn('"3 8 * * *": "1330"', text)
-        self.assertNotIn('*/5', text)
-        self.assertNotIn('*/20', text)
-        self.assertIn('minutesAfterSlot < (isPrimaryTrigger ? 0 : 20)', text)
-        self.assertIn('minutesUntilNextSlot <= 0', text)
-        self.assertNotIn('> 45', text)
-        self.assertIn('isPrimaryTrigger', text)
-        self.assertIn('getWorkflowRun', text)
-        self.assertIn('run_started_at', text)
-        self.assertIn('getWorkflowRun', text)
-        self.assertNotIn('workflow_run:', text)
-        self.assertNotIn('repository_dispatch:', text)
-        self.assertNotIn('workflow_dispatch:', text)
+        self.assertNotIn("repository_dispatch:", text)
+        self.assertNotIn("workflow_run:", text)
+        self.assertNotIn("*/5", text)
+        self.assertNotIn("*/20", text)
+        self.assertNotIn("createDispatchEvent", text)
+        self.assertIn("python trends_independent_scan.py", text)
 
-    def test_recovery_checks_slot_publication_and_active_original_run(self):
-        text = RECOVERY.read_text(encoding='utf-8')
-        self.assertIn('listWorkflowRuns', text)
-        self.assertIn('display_title', text)
-        self.assertIn('daily_slots', text)
-        self.assertIn('publishedStatus === "success"', text)
-        self.assertIn('original-or-recovery-run-still-active', text)
-        self.assertIn('event: "repository_dispatch"', text)
-        self.assertIn('createDispatchEvent', text)
-        self.assertIn('scheduled-trends-recovery', text)
-        self.assertIn('scheduled-trends-recovery', text)
+    def test_pdmp_scan_no_longer_triggers_google_trends(self):
+        text = SCAN.read_text(encoding="utf-8")
+        self.assertIn('types: [scan-watchdog]', text)
+        self.assertNotIn("scheduled-trends-recovery", text)
+        self.assertNotIn("Refresh Crowd Mood in the same scheduled/manual Trends run", text)
+        self.assertNotIn('cron: "3 2 * * *"', text)
+        self.assertNotIn('cron: "3 4 * * *"', text)
+        self.assertNotIn('cron: "3 6 * * *"', text)
+        self.assertNotIn('cron: "3 15 * * *"', text)
+        self.assertIn('TRENDS_SCAN: "false"', text)
+        self.assertIn("Run PDMP scan", text)
+        self.assertIn("scan-watchdog", text)
 
-    def test_recovery_dispatch_is_the_only_nonmanual_non_schedule_trends_path(self):
-        text = SCAN.read_text(encoding='utf-8')
-        self.assertIn('types: [scan-watchdog, scheduled-trends-recovery]', text)
-        self.assertNotIn("github.event.action == 'scan-watchdog'", text)
-        self.assertIn("github.event_name == 'repository_dispatch' && github.event.action == 'scheduled-trends-recovery'", text)
-        self.assertIn('github.event.client_payload.slot_id', text)
-        self.assertIn("github.event_name == 'workflow_dispatch'", text)
-        self.assertIn('run-name: PDMP Scan -', text)
+    def test_watchdog_and_pdmp_data_commits_preserve_latest_trends_fields(self):
+        scan = SCAN.read_text(encoding="utf-8")
+        self.assertIn('("trends", "crowd_mood", "crowd_mood_seed")', scan)
+        watchdog = WATCHDOG.read_text(encoding="utf-8")
+        self.assertNotIn("scheduled-trends-recovery", watchdog)
+        self.assertNotIn("TRENDS_SCAN", watchdog)
 
-    def test_crowd_mood_runs_in_original_recovery_and_manual_trends_runs(self):
-        text = SCAN.read_text(encoding='utf-8')
-        self.assertIn('name: Refresh Crowd Mood in the same scheduled/manual Trends run', text)
-        self.assertIn('run: python crowd_mood_v2.py', text)
-        mood_start = text.index('name: Refresh Crowd Mood in the same scheduled/manual Trends run')
-        mood_end = text.find('\n      - name:', mood_start)
-        mood_step = text[mood_start:mood_end if mood_end >= 0 else None]
-        self.assertNotIn('continue-on-error:', mood_step)
-        self.assertIn("github.event.action == 'scheduled-trends-recovery'", text)
-        self.assertIn("github.event_name == 'workflow_dispatch'", text)
-        self.assertFalse(CROWD_REFRESH.exists())
+    def test_independent_publisher_merges_into_latest_pdmp_snapshot_without_refetch(self):
+        text = INDEPENDENT.read_text(encoding="utf-8")
+        self.assertIn("git show origin/main:data.json", text)
+        self.assertIn('("trends", "crowd_mood", "crowd_mood_seed")', text)
+        self.assertIn("no Trends refetch", text)
+        self.assertIn("cancel-in-progress: false", text)
 
-    def test_legacy_watchdog_has_no_google_trends_recovery_or_dispatch(self):
-        text = WATCHDOG.read_text(encoding='utf-8')
-        self.assertNotIn('trends_slot_recovery_eligible', text)
-        self.assertNotIn('trends-slot-recovery', text)
-        self.assertNotIn('TRENDS_SCAN', text)
-        self.assertNotIn('Google Trends slot', text)
-
-    def test_watchdog_and_normal_pdmp_scans_do_not_request_trends(self):
-        text = SCAN.read_text(encoding='utf-8')
-        self.assertIn('types: [scan-watchdog, scheduled-trends-recovery]', text)
-        self.assertIn("github.event_name == 'workflow_dispatch'", text)
-        for line in text.splitlines():
-            if 'TRENDS_SCAN:' in line:
-                self.assertNotIn('scan-watchdog', line)
+    def test_independent_script_has_no_pdmp_main_or_recovery_dispatch(self):
+        script = (ROOT / "trends_independent_scan.py").read_text(encoding="utf-8")
+        self.assertIn("fas.fetch_trends()", script)
+        self.assertIn("crowd_mood_v2.refresh_data_file(DATA_PATH)", script)
+        self.assertIn("delay_minutes > 15", script)
+        self.assertIn("TRENDS_NO_RETRY", (ROOT / "fetch_and_score.py").read_text(encoding="utf-8"))
+        self.assertIn('TRENDS_NO_RETRY: "1"', INDEPENDENT.read_text(encoding="utf-8"))
+        self.assertNotIn("fas.main()", script)
+        self.assertNotIn("createDispatchEvent", script)
+        self.assertNotIn("time.sleep", script)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()
