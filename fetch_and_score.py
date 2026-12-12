@@ -387,9 +387,17 @@ def dedupe_heads(heads):
     return [h for _, h in kept]
 
 
-def select_news_headlines(headlines):
-    """Keep the configured number of newest, already-deduplicated headlines for display."""
-    return list(headlines or [])[:NEWS_HEADLINE_LIMIT]
+def select_news_headlines(headlines, now_utc=None):
+    """Show at most eight publisher-timestamped headlines from the last 24 hours.
+
+    This is a card-display filter only. The News score continues to use the full
+    fetched headline set, preserving the existing scoring inputs.
+    """
+    recent = [
+        headline for headline in (headlines or [])
+        if _timestamped_news_age_hours(headline, now_utc) is not None
+    ]
+    return recent[:NEWS_HEADLINE_LIMIT]
 
 
 def weighted_score(heads):
