@@ -3407,9 +3407,12 @@ async function load() {
   if (loading) return;
   loading = true;
   try {
-    const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
+    const dashboardDataPromise = fetch("data.json?t=" + Date.now(), { cache: "no-store" }).then(res => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    });
+    window.__TRINETRA_DASHBOARD_DATA_PROMISE__ = dashboardDataPromise;
+    const data = await dashboardDataPromise;
     window.__TRINETRA_DASHBOARD_DATA__ = data;
     updateTradeGuard(data);
 
