@@ -59,7 +59,8 @@ def main() -> int:
                 "ok": False, "stale": False, "scan_status": "failed",
                 "scan_id": scan_id, "scan_started_at": now.isoformat(),
                 "scan_completed_at": now.isoformat(),
-                "scheduled_slot_id": slot_id, "error": error,
+                "scheduled_slot_id": slot_id,
+                "scan_trigger": "scheduled" if slot_id else "manual", "error": error,
                 "question_highlights": {"ok": False, "items": []},
             }
             data["crowd_mood_seed"] = {"requested": False, "status": "failed", "scan_id": scan_id}
@@ -131,6 +132,7 @@ def main() -> int:
             panel["scan_started_at"] = now.isoformat()
             panel["scan_completed_at"] = completed_at
             panel["scheduled_slot_id"] = slot_id
+            panel["scan_trigger"] = "scheduled" if slot_id else "manual"
             panel["scan_status"] = "failed"
         DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         print(f"TRINETRA_INDEPENDENT_TRENDS_FAILED scan_id={scan_id} reason=crowd_mood_validation")
@@ -140,6 +142,7 @@ def main() -> int:
         panel["scan_started_at"] = now.isoformat()
         panel["scan_completed_at"] = completed_at
         panel["scheduled_slot_id"] = slot_id
+        panel["scan_trigger"] = "scheduled" if slot_id else "manual"
         panel["scan_status"] = "success"
     data["trends"]["scan_trigger"] = "scheduled" if slot_id else "manual"
     data["crowd_mood_seed"] = {"requested": False, "status": "complete", "scan_id": scan_id}
