@@ -1465,8 +1465,9 @@ def fetch_news_snapshot(query, previous_item=None, now_utc=None, extra_queries=N
                         f"NEWS_FALLBACK_FAILED error={str(fallback_exc)[:140]} "
                         f"query={fallback_query[:90]!r}"
                     )
-        fresh = dedupe_heads(refresh_news_headline_ages(fresh, now))
+        fresh = refresh_news_headline_ages(fresh, now)
         fresh.sort(key=lambda h: (h.get("age_h") is None, h.get("age_h") or 0))
+        fresh = dedupe_heads(fresh)
         if not fresh:
             raise RuntimeError("Google News RSS returned no headlines")
         print(
