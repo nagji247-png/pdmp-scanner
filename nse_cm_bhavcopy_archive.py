@@ -246,31 +246,71 @@ def main():
     parser.add_argument("--date", help="One NSE session date YYYY-MM-DD; defaults to a rolling recent window")
     parser.add_argument("--backfill-days", type=int, default=7,
                         help="Retry every missing exchange session in this many calendar days")
+    parser.add_argument("--backfill-sessions", type=int, default=0,
+                        help="Capture until this many successful NSE sessions are retained; weekdays only, up to 500 calendar days")
     parser.add_argument("--archive", default=str(ARCHIVE_PATH))
     parser.add_argument("--calendar", default="exchange_calendar.json")
     args = parser.parse_args()
     if args.backfill_days < 1 or args.backfill_days > 31:
         parser.error("--backfill-days must be between 1 and 31")
+    if args.backfill_sessions < 0 or args.backfill_sessions > KEEP_SESSIONS:
+        parser.error(f"--backfill-sessions must be between 0 and {KEEP_SESSIONS}")
+    if args.date and args.backfill_sessions:
+        parser.error("--date and --backfill-sessions cannot be used together")
     path = Path(args.archive)
     archive = load_archive(path)
     calendar_path = Path(args.calendar)
     calendar = json.loads(calendar_path.read_text(encoding="utf-8")) if calendar_path.exists() else None
+    results = []
+    changed = False
     if args.date:
         dates = [parse_date(args.date)]
+    elif args.backfill_sessions:
+        # Walk backward over weekdays until the archive contains the requested
+        # number of real, validated NSE sessions. Older holidays not present in
+        # the current-year calendar are harmless 404/unavailable dates; they
+        # never count toward the requested session total.
+        existing_dates = {
+            str(item.get("date")) for item in archive.get("records", [])
+            if isinstance(item, dict) and item.get("date")
+        }
+        target = min(args.backfill_sessions, KEEP_SESSIONS)
+        day = latest_completed_session_date()
+        calendar_days = 0
+        special_sessions = calendar.get("special_sessions", {}) if isinstance(calendar, dict) else {}
+        while len(existing_dates) < target and calendar_days < 500:
+            is_candidate_session = day.weekday() < 5 or day.isoformat() in special_sessions
+            if is_candidate_session and day.isoformat() not in existing_dates:
+                try:
+                    result = capture_one(archive, day, calendar=calendar)
+                    if result.get("status") == "captured":
+                        changed = True
+                        existing_dates.add(day.isoformat())
+                except Exception as exc:
+                    result = {"date": day.isoformat(), "status": "unavailable",
+                              "error": str(exc), "date_attempts": 1}
+                results.append(result)
+            day -= dt.timedelta(days=1)
+            calendar_days += 1
+        if len(existing_dates) < target:
+            results.append({
+                "status": "backfill_incomplete",
+                "requested_sessions": target,
+                "available_sessions": len(existing_dates),
+                "calendar_days_examined": calendar_days,
+            })
     else:
         today = latest_completed_session_date()
         dates = [today - dt.timedelta(days=offset)
                  for offset in range(args.backfill_days - 1, -1, -1)]
-    results = []
-    changed = False
-    for trade_date in dates:
-        try:
-            result = capture_one(archive, trade_date, calendar=calendar)
-            changed = changed or result.get("status") == "captured"
-        except Exception as exc:
-            result = {"date": trade_date.isoformat(), "status": "unavailable",
-                      "error": str(exc), "date_attempts": 1}
-        results.append(result)
+        for trade_date in dates:
+            try:
+                result = capture_one(archive, trade_date, calendar=calendar)
+                changed = changed or result.get("status") == "captured"
+            except Exception as exc:
+                result = {"date": trade_date.isoformat(), "status": "unavailable",
+                          "error": str(exc), "date_attempts": 1}
+            results.append(result)
     if changed:
         write_archive_atomic(path, archive)
     print(json.dumps({
@@ -279,7 +319,9 @@ def main():
         "unavailable": sum(item.get("status") == "unavailable" for item in results),
         "research_only": True, "included_in_asset_final": False,
     }, ensure_ascii=False, sort_keys=True))
-    return 1 if any(item.get("status") == "unavailable" for item in results) else 0
+    incomplete = any(item.get("status") == "backfill_incomplete" for item in results)
+    unavailable = any(item.get("status") == "unavailable" for item in results)
+    return 1 if incomplete or (unavailable and not args.backfill_sessions) else 0
 
 
 if __name__ == "__main__":
