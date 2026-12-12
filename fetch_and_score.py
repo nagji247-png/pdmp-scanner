@@ -7329,7 +7329,7 @@ def main():
         )
         same_scan_snapshot = bool(
             current_stamp is not None and external_stamp is not None
-            and abs((external_stamp - current_stamp).total_seconds()) <= 60
+            and external_stamp == current_stamp
         )
         if external_stamp is not None and current_eligible and same_scan_snapshot:
             external_trends["daily_slots"] = slot_state
