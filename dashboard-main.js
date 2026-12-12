@@ -1624,7 +1624,7 @@ function renderCrowd(data) {
       moodHtml = '<div class="sub" style="font-weight:900">भीड़ का मूड अभी उपलब्ध नहीं है।</div><div class="sub">Google Trends की नई रीडिंग सत्यापन में सफल नहीं हुई।</div>';
     }
   } else {
-    const why = "नई Related Queries रीडिंग सत्यापन में सफल नहीं हुई; अगली निर्धारित Google Trends जाँच तक मूड नहीं दिखाया जाएगा।";
+    const why = "नई 35-keyword Google Trends रीडिंग सत्यापन में सफल नहीं हुई; अगले तय स्कैन तक मूड छिपा रहेगा।";
     moodHtml = `<div class="sub" style="font-weight:900">भीड़ का मूड अभी उपलब्ध नहीं है।</div><div class="sub">${esc(why)}</div>`;
   }
 
