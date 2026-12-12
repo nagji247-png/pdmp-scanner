@@ -249,7 +249,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             {"term": "kya share market girega", "direction": "bearish", "interest": 0},
             {"term": "kya share market upar jayega", "direction": "bullish", "interest": 0},
         ]}
-        previous_trends = {"ok": True, "old_snapshot": "same-slot"}
+        previous_trends = {"ok": True, "stale": False, "old_snapshot": "same-slot"}
         previous_mood = {"ok": True, "stale": False, "old_snapshot": "same-slot"}
         data = {"trends": {"ok": True, "new_snapshot": "partial"}, "crowd_mood": previous_mood,
                 "crowd_mood_seed": {
