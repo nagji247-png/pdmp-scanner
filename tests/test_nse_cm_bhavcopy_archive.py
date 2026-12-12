@@ -115,6 +115,18 @@ class NSECashBhavcopyArchiveTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "implausibly small"):
             cm.normalize_equity_rows([self.row()], "2026-11-06")
 
+    def test_backfill_sessions_argument_accepts_260_and_rejects_above_retention(self):
+        with patch("sys.argv", ["nse_cm_bhavcopy_archive.py", "--backfill-sessions", "260",
+                                "--archive", "/tmp/nonexistent-trinetra-test-archive.json"]):
+            with patch.object(cm, "latest_completed_session_date", return_value=cm.dt.date(2026, 11, 6)):
+                with patch.object(cm, "capture_one", return_value={"date": "2026-11-06", "status": "captured"}):
+                    # The mocked one-date capture cannot satisfy 260 sessions within 500 days;
+                    # the command must fail closed rather than claim completion.
+                    self.assertEqual(cm.main(), 1)
+        with patch("sys.argv", ["nse_cm_bhavcopy_archive.py", "--backfill-sessions", "261"]):
+            with self.assertRaises(SystemExit):
+                cm.main()
+
 
 if __name__ == "__main__":
     unittest.main()
