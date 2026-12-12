@@ -14,6 +14,7 @@ class MarketActivityDashboardTests(unittest.TestCase):
         cls.fpi_script = (ROOT / "fpi-sector-tilt.js").read_text(encoding="utf-8")
         cls.master = json.loads((ROOT / "nse-fo-stock-sector-master.json").read_text(encoding="utf-8"))
         cls.drawings = json.loads((ROOT / "stock-chart-drawings.json").read_text(encoding="utf-8"))
+        cls.market_data = json.loads((ROOT / "market-activity-data.json").read_text(encoding="utf-8"))
 
     def test_verified_fno_master_is_218_stocks_across_18_sectors(self):
         self.assertEqual(len(self.master["stocks"]), 218)
@@ -34,7 +35,14 @@ class MarketActivityDashboardTests(unittest.TestCase):
         self.assertIn("Optional Drawing API unavailable", self.market_activity)
         self.assertIn("function fetchJson(url,label,timeoutMs)", self.market_activity)
         self.assertIn('fetchJson("nse-fo-stock-sector-master.json?t="+Date.now(),"NSE master",15000)', self.market_activity)
-        self.assertIn('fetchJson("data.json?t="+Date.now(),"Market data",15000)', self.market_activity)
+        self.assertIn('fetchJson("market-activity-data.json?t="+Date.now(),"Market data",15000)', self.market_activity)
+        self.assertNotIn('fetchJson("data.json?t="+Date.now(),"Market data",15000)', self.market_activity)
+        self.assertIn('fetch("market-activity-data.json?t="+Date.now(),{cache:"no-store"})', self.fpi_script)
+        self.assertNotIn('fetch("data.json?t="+Date.now(),{cache:"no-store"})', self.fpi_script)
+        self.assertIn("market_activity_quotes", self.market_data)
+        self.assertIn("instruments", self.market_data)
+        self.assertIn("updated", self.market_data)
+        self.assertIn("retail_mood", self.market_data)
         self.assertIn('fetchJson("fpi-sector-data.json?t="+Date.now(),"FPI data",12000)', self.market_activity)
         self.assertIn("FPI and drawings are supplementary: neither may delay the sector radar.", self.market_activity)
         self.assertIn("window.__TRINETRA_MA_STARTED__=true;", self.market_activity)
