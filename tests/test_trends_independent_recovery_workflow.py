@@ -30,7 +30,7 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
         self.assertIn('schedule:', text)
         for cron in EXPECTED_RECOVERY_CRONS:
             self.assertEqual(text.count(f'cron: "{cron}"'), 1)
-        self.assertEqual(len(re.findall(r'^\\s+- cron:', text, re.MULTILINE)), 5)
+        self.assertEqual(len(re.findall(r'^\s+- cron:', text, re.MULTILINE)), 5)
         self.assertNotIn('*/5', text)
         self.assertNotIn('*/20', text)
         self.assertNotIn('workflow_run:', text)
