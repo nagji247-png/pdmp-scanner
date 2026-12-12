@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build TRINETRA's free-data company universe snapshot.
-The official NSE equity list is used for listed-symbol discovery. Yahoo Finance
-is best-effort for fundamentals; missing or blocked fields stay null, never guessed.
+The official NSE equity list and daily PR MCAP report are primary sources.
+Yahoo Finance is a secondary fallback for missing market cap and other fundamentals.
 """
 import csv, io, json, os, datetime as dt, zipfile
 from urllib.parse import urlparse
@@ -242,6 +242,8 @@ def main():
         elif fresh.get("market_cap") is not None and not str(merged.get("market_cap_source") or "").startswith("NSE"):
             merged["market_cap_source"] = "Yahoo Finance (fallback only)"
             merged["market_cap_as_of"] = fresh.get("as_of")
+        elif merged.get("market_cap") is not None and not merged.get("market_cap_source"):
+            merged["market_cap_source"] = "Yahoo Finance (legacy fallback; source date unknown)"
         c["fundamentals"] = merged
         if not c.get("sector") and fresh.get("sector"):
             c["sector"]=fresh["sector"]
