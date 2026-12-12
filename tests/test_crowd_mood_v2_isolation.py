@@ -187,7 +187,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         )
         self.assertEqual(crowd.TREND_BASE_TERMS, ["nifty", "sensex"])
 
-    def test_invalid_requested_seed_hides_previous_crowd_mood_but_preserves_legacy_trends(self):
+    def test_invalid_requested_seed_retains_previous_crowd_mood_and_legacy_trends(self):
         original_trends = {"ok": True, "bull_score_pct": 41.2, "bear_score_pct": 38.8}
         data = {
             "trends": original_trends,
@@ -200,7 +200,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(updated["trends"], original_trends)
-        self.assertFalse(updated["crowd_mood"]["ok"])
+        self.assertTrue(updated["crowd_mood"]["ok"])
+        self.assertIn("refresh_error", updated["crowd_mood"])
         self.assertFalse(updated["crowd_mood_seed"]["requested"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "failed_35_phrase_validation")
 
