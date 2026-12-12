@@ -55,7 +55,7 @@ jobs:
       # If the matching CM file is missing, fetch only that exact exchange date before
       # deciding whether the combined report can be rebuilt and published.
       - name: Catch up NSE CM Cash archive to latest successful OI session
-        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.name == 'NSE Index Option OI EOD Archive'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.name == 'NSE Index Option OI EOD Archive')
         continue-on-error: true
         run: |
           python - <<'PY'
