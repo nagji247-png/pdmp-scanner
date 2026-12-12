@@ -157,7 +157,6 @@ jobs:
           python -m unittest discover -s tests -p 'test_trends_failed_scan_hides_previous.py' -v
           python -m unittest discover -s tests -p 'test_trends_independent_recovery_workflow.py' -v
           python -m unittest discover -s tests -p 'test_trends_dashboard_shared_gate.py' -v
-          python -m unittest discover -s tests -p 'test_trends_independent_recovery_workflow.py' -v
           python -m unittest discover -s tests -p 'test_trends_timestamp_basis.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_policy.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_audit.py' -v
