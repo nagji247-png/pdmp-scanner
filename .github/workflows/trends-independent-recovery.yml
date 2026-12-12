@@ -61,9 +61,8 @@ jobs:
             const nextMinuteRaw = orderedSlotMinutes.find(value => value > slotMinuteOfDay)
               ?? orderedSlotMinutes[0];
             const nextMinute = nextMinuteRaw > slotMinuteOfDay ? nextMinuteRaw : nextMinuteRaw + 1440;
-            const currentMinuteAdjusted = currentMinute < slotMinuteOfDay ? currentMinute + 1440 : currentMinute;
-            const minutesAfterSlot = currentMinuteAdjusted - slotMinuteOfDay;
-            const minutesUntilNextSlot = nextMinute - currentMinuteAdjusted;
+            const minutesAfterSlot = currentMinute - slotMinuteOfDay;
+            const minutesUntilNextSlot = nextMinute - currentMinute;
             const isPrimaryTrigger = recoveryCron === "3 8 * * *";
             const outsideAllowedWindow = minutesAfterSlot < (isPrimaryTrigger ? 0 : 20)
               || minutesUntilNextSlot <= 0;
