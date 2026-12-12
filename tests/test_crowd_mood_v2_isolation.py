@@ -292,7 +292,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertTrue(mood["combined_ok"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
 
-    def test_35_phrase_seed_rejects_wrong_direction_counts_and_stale_data(self):
+    def test_35_phrase_seed_rejects_wrong_direction_counts_but_accepts_until_next_schedule(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(15)]
@@ -302,15 +302,18 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "direction counts"):
             crowd._validated_35_phrase_seed({"requested": True, "ok": True,
                                              "source_data_time": stamp, "terms": terms})
-        stale = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)
+        two_hours_old = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2)
         good_terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
             + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
         )
-        with self.assertRaisesRegex(ValueError, "45-minute freshness"):
-            crowd._validated_35_phrase_seed({"requested": True, "ok": True,
-                                             "source_data_time": stale.isoformat(), "terms": good_terms})
+        accepted = crowd._validated_35_phrase_seed({
+            "requested": True, "ok": True,
+            "source_data_time": two_hours_old.isoformat(), "terms": good_terms
+        })
+        self.assertTrue(accepted["ok"])
+        self.assertEqual(accepted["source_data_time"], two_hours_old.isoformat())
 
     def test_non_trends_scan_does_not_trigger_extra_google_requests(self):
         data = {"trends": {"ok": True}, "crowd_mood_seed": {"requested": False}}
