@@ -79,6 +79,7 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
         mood_step = text[mood_start:mood_end if mood_end >= 0 else None]
         self.assertNotIn('continue-on-error:', mood_step)
         self.assertIn("github.event.action == 'scheduled-trends-recovery'", text)
+        self.assertIn("github.event_name == 'workflow_dispatch'", text)
         self.assertFalse(CROWD_REFRESH.exists())
 
     def test_legacy_watchdog_has_no_google_trends_recovery_or_dispatch(self):
