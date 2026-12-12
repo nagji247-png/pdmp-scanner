@@ -67,6 +67,34 @@ class TrendsSlotGraceTests(unittest.TestCase):
         self.assertEqual(result["slots"]["0930"]["error"], "original failure")
         self.assertEqual(result["slots"]["1130"]["error"], "original missed")
 
+    def test_late_run_preserves_existing_terminal_slot_results(self):
+        from fetch_and_score import mark_trends_slot_missed_if_unrecorded
+
+        now = dt.datetime(2026, 11, 30, 20, 0, tzinfo=self.IST)
+        original = {
+            "0915": {"status": "success", "source_data_time": "2026-11-30T09:20:00+05:30"},
+            "1100": {"status": "failed", "error": "original failure"},
+            "1300": {"status": "missed", "error": "original missed"},
+        }
+        state = {"date": "2026-11-30", "slots": {key: dict(value) for key, value in original.items()}}
+        result = mark_trends_slot_missed_if_unrecorded(state, "0915", "09:15", now)
+        result = mark_trends_slot_missed_if_unrecorded(result, "1100", "11:00", now)
+        result = mark_trends_slot_missed_if_unrecorded(result, "1300", "13:00", now)
+        self.assertEqual(result["slots"], original)
+
+    def test_late_run_marks_only_missing_or_pending_slot_missed(self):
+        from fetch_and_score import mark_trends_slot_missed_if_unrecorded
+
+        now = dt.datetime(2026, 11, 30, 10, 1, tzinfo=self.IST)
+        state = {"date": "2026-11-30", "slots": {"0915": {"status": "pending"}}}
+        result = mark_trends_slot_missed_if_unrecorded(state, "0915", "09:15", now)
+        self.assertEqual(result["slots"]["0915"]["status"], "missed")
+        self.assertTrue(result["slots"]["0915"].get("checked_at"))
+
+        empty = {"date": "2026-11-30", "slots": {}}
+        result = mark_trends_slot_missed_if_unrecorded(empty, "0915", "09:15", now)
+        self.assertEqual(result["slots"]["0915"]["status"], "missed")
+
     def test_other_day_state_is_not_modified(self):
         now = dt.datetime(2026, 11, 30, 21, 30, tzinfo=self.IST)
         state = {"date": "2026-11-29", "slots": {}}
