@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 
-from fetch_and_score import compact_trends_slot_evidence, expire_pending_trends_slots, trends_slot_is_on_time
+from fetch_and_score import (compact_trends_slot_evidence, crowd_trends_within_freshness, expire_pending_trends_slots, trends_slot_is_on_time, trends_within_freshness)
 
 
 class TrendsSlotGraceTests(unittest.TestCase):
@@ -28,6 +28,17 @@ class TrendsSlotGraceTests(unittest.TestCase):
     def test_delayed_evening_slot_is_missed(self):
         now = dt.datetime(2026, 11, 30, 17, 53, tzinfo=self.IST)
         self.assertFalse(trends_slot_is_on_time("0730", now, self.LABELS))
+
+    def test_google_trends_readings_do_not_expire_by_minute_age_or_valid_until(self):
+        now = dt.datetime(2026, 11, 30, 12, 0, tzinfo=dt.timezone.utc)
+        old_stamp = (now - dt.timedelta(hours=8)).isoformat()
+        trends = {"ok": True, "as_of": old_stamp}
+        crowd = {
+            "ok": True, "stale": False, "source_data_time": old_stamp,
+            "valid_until_utc": (now - dt.timedelta(hours=1)).isoformat(),
+        }
+        self.assertTrue(trends_within_freshness(trends, now))
+        self.assertTrue(crowd_trends_within_freshness(crowd, now))
 
     def test_removed_1500_slot_is_rejected(self):
         now = dt.datetime(2026, 11, 30, 15, 0, tzinfo=self.IST)
