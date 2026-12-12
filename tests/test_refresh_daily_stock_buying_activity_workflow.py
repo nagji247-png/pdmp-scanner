@@ -13,6 +13,8 @@ class DailyStockBuyingActivityWorkflowTests(unittest.TestCase):
         self.assertLess(catchup, freshness)
         section = workflow[catchup:freshness]
         self.assertIn("github.event.workflow_run.name == 'NSE Index Option OI EOD Archive'", section)
+        self.assertIn("github.event_name == 'push'", section)
+        self.assertIn("github.event_name == 'workflow_dispatch'", section)
         self.assertIn('target = oi_dates[-1] if oi_dates else None', section)
         self.assertIn('if not target or target in cm_dates:', section)
         self.assertIn('"nse_cm_bhavcopy_archive.py", "--date", target', section)
