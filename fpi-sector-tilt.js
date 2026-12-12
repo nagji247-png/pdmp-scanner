@@ -2,7 +2,7 @@
 "use strict";
 var box=document.getElementById("fpi-sector-tilt");
 if(!box)return;
-var master=null,companyData={stocks:{}},marketData={instruments:{}},overlay=null,body=null,activeSector="",lastView=null;
+var master=null,companyData={stocks:{}},marketData={instruments:{}},marketDataPromise=null,marketDataRefreshTimer=null,overlay=null,body=null,activeSector="",lastView=null;
 function stockQuote(symbol){var instruments=marketData&&marketData.instruments||{},bulk=marketData&&marketData.market_activity_quotes&&marketData.market_activity_quotes.instruments||{};var q=instruments[symbol];if(q&&q.type==="stock")return q;q=bulk[symbol];return q&&q.type==="stock"?q:{};}
 var css=document.createElement("style");
 css.textContent=[
@@ -53,7 +53,7 @@ function onKey(e){if(e.key==="Escape")close();}
 function setTitle(value,back){overlay.querySelector("[data-fpi-title]").textContent=value;overlay.querySelector("[data-fpi-back]").hidden=!back;}
 function openSector(sector){
  activeSector=sector;ensureOverlay();setTitle(sector+" · सेक्टर स्टॉक",false);
- if(!master){body.innerHTML='<div class="fpi-stock-empty">NSE सेक्टर मास्टर लोड हो रहा है…</div>';loadMaster().then(function(){if(overlay)renderSector(sector);}).catch(function(){if(body)body.innerHTML='<div class="fpi-stock-empty">सेक्टर मास्टर उपलब्ध नहीं।</div>';});return;}
+ if(!master||!marketData||!marketData.market_activity_quotes){body.innerHTML='<div class="fpi-stock-empty">NSE सेक्टर और भाव डेटा लोड हो रहा है…</div>';loadData().then(function(){if(overlay)renderSector(sector);if(!marketDataRefreshTimer)marketDataRefreshTimer=window.setInterval(function(){loadData(true);},5*60*1000);}).catch(function(){if(body)body.innerHTML='<div class="fpi-stock-empty">सेक्टर/भाव डेटा उपलब्ध नहीं। दोबारा खोलकर प्रयास करें।</div>';});return;}
  renderSector(sector);
 }
 function renderSector(sector){
@@ -116,11 +116,18 @@ function renderStock(symbol){
  body.innerHTML='<div class="fpi-detail-panel"><h4>'+esc(companyName)+' · NSE: '+esc(symbol)+'</h4><div class="fpi-detail-grid"><div class="fpi-detail-stat"><b>'+priceText+'</b><span>अंतिम उपलब्ध भाव</span></div><div class="fpi-detail-stat"><b>'+changeRupeesText+'</b><span>आज का बदलाव ₹ में</span></div><div class="fpi-detail-stat"><b>'+changeText+'</b><span>आज का बदलाव % में</span></div><div class="fpi-detail-stat"><b>'+missing(previousClose)+'</b><span>पिछला बंद भाव</span></div></div><p class="fpi-detail-foot">भाव तारीख़: '+missing(quoteDate)+quoteTimeText+' · स्रोत: '+missing(quoteSource)+'</p></div>'+panels;
  overlay.querySelector("[data-fpi-back]").hidden=false;
 }
-function loadMaster(){return fetch("nse-fo-stock-sector-master.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("NSE master HTTP "+r.status);return r.json();}).then(function(v){master=v;return v;});}
-function loadData(){
- var tasks=[loadMaster(),fetch("stock-company-data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("company cache");return r.json();}).catch(function(){return {stocks:{}};}),fetch("market-activity-data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("market data");return r.json();}).catch(function(){return {instruments:{}};})];
- Promise.all(tasks).then(function(v){companyData=v[1]||{stocks:{}};marketData=v[2]||{instruments:{}};}).catch(function(){});
+function loadMaster(){if(master)return Promise.resolve(master);return fetch("nse-fo-stock-sector-master.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("NSE master HTTP "+r.status);return r.json();}).then(function(v){master=v;return v;});}
+function loadData(force){
+ if(!force&&marketDataPromise)return marketDataPromise;
+ var sharedLoader=window.__TRINETRA_LOAD_MARKET_ACTIVITY_DATA__;
+ if(typeof sharedLoader!=="function")return Promise.reject(Error("Market Activity data loader unavailable"));
+ var promise=Promise.all([
+  loadMaster(),
+  fetch("stock-company-data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("company cache");return r.json();}).catch(function(){return {stocks:{}};}),
+  sharedLoader(!!force)
+ ]).then(function(v){companyData=v[1]||{stocks:{}};marketData=v[2]||{instruments:{}};return marketData;});
+ marketDataPromise=promise.catch(function(err){marketDataPromise=null;throw err;});
+ return marketDataPromise;
 }
 box.addEventListener("click",function(e){var eye=e.target.closest("[data-fpi-sector-eye]");if(eye){e.preventDefault();e.stopPropagation();openSector(eye.getAttribute("data-fpi-sector-eye"));return;}var stock=e.target.closest("[data-fpi-stock]");if(stock){renderStock(stock.getAttribute("data-fpi-stock"));}});
-loadData();window.setInterval(loadData,5*60*1000);
 })();
