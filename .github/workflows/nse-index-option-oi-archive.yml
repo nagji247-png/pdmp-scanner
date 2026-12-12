@@ -83,7 +83,8 @@ jobs:
             echo "latest_session_ok=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Latest completed NSE EOD session is not yet available; scheduled retry will continue."
           fi
-      # Final bounded batch uses only the remaining count needed to stop exactly at 80 sessions.
+      # Controlled historical recovery: select newest known gaps first; cap each batch at five sessions.
+      # Continue bounded historical recovery until the archive reaches the script's 260-session retention cap.
       - name: Repair legacy OI-only sessions, then backfill older NSE option sessions
         if: (github.event_name == 'schedule' && github.event.schedule == '30 16 * * 1-5') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-archive-repair]'))
         run: |
@@ -106,11 +107,26 @@ jobs:
               stock_ok = isinstance(row.get("stock_futures"), dict) and bool(row["stock_futures"])
               if not (options_ok and stock_ok):
                   incomplete.append(str(row.get("date", "")))
-          repair_dates = [day for day in incomplete if len(day) == 10][:5]
+          # Reconcile archive holes against the already-verified NSE close-date ledger.
+          # This catches missing sessions inside the archive (for example Muhurat),
+          # not only dates older than the current oldest OI record.
+          close_archive = json.loads(Path("nse_index_close_archive.json").read_text(encoding="utf-8"))
+          close_dates = sorted({
+              str(row.get("date")) for row in close_archive.get("records", [])
+              if isinstance(row, dict) and len(str(row.get("date") or "")) == 10
+          })
+          missing_close_dates = [day for day in close_dates if day not in set(dates)]
+          # Repair the newest known holes first so recent audit coverage is
+          # restored promptly; older gaps remain queued for subsequent batches.
+          repair_candidates = {
+              day for day in incomplete + missing_close_dates
+              if len(day) == 10
+          }
+          repair_dates = sorted(repair_candidates, reverse=True)[:5]
           print("REPAIR_DATES=" + ",".join(repair_dates))
           if repair_dates:
-              print("HISTORY_MODE=repair_legacy_records")
-          elif len(dates) >= 80:
+              print("HISTORY_MODE=repair_legacy_or_close_archive_gaps")
+          elif len(dates) >= 260:
               print("HISTORY_MODE=target_reached")
           elif not dates:
               print("HISTORY_MODE=no_archive_cursor")
@@ -118,7 +134,7 @@ jobs:
               oldest = dt.date.fromisoformat(dates[0])
               end = oldest - dt.timedelta(days=1)
               start = end - dt.timedelta(days=21)
-              remaining = max(0, 80 - len(dates))
+              remaining = max(0, 260 - len(dates))
               batch_size = min(5, remaining)
               print("HISTORY_MODE=older_backfill")
               print(f"HISTORY_START={start.isoformat()}")
@@ -129,7 +145,7 @@ jobs:
           PY
           source "$RUNNER_TEMP/nse_oi_history_window.env"
           if [ -n "$REPAIR_DATES" ]; then
-            echo "Repairing up to five legacy OI-only sessions before extending history: $REPAIR_DATES"
+            echo "Repairing up to five legacy OI-only sessions or missing close-archive dates: $REPAIR_DATES"
             IFS=',' read -ra DAYS <<< "$REPAIR_DATES"
             for index in "${!DAYS[@]}"; do
               day="${DAYS[$index]}"
@@ -143,7 +159,7 @@ jobs:
               fi
             done
           elif [ "$HISTORY_MODE" = "target_reached" ]; then
-            echo "Historical OI target already reached (80 sessions); no older NSE requests."
+            echo "Historical OI target already reached (260 sessions); no older NSE requests."
           elif [ "$HISTORY_MODE" = "older_backfill" ]; then
             echo "Historical OI batch: $HISTORY_START to $HISTORY_END; at most five NSE sessions, 3-second request spacing."
             if python nse_index_option_oi_archive.py \
