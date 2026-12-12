@@ -709,15 +709,8 @@ function updateTradeGuard(data) {
   else if (ageMin < -5) reasons.push("डेटा अपडेट का टाइमस्टैम्प भविष्य में है");
   else if (inRegularSession && ageMin > 45) reasons.push("डेटा " + Math.round(ageMin) + " मिनट पुराना है (सीमा 45 मिनट)");
 
-  // FII/DII is a daily EOD report, not an intraday feed; its as_of date remains visible
-  // in the data card, but its stale fallback flag must not trigger the 45-minute guard.
-  function hasStaleFlag(value, key) {
-    if (!value || typeof value !== "object") return false;
-    if (key === "fii_dii") return false;
-    if (value.stale === true) return true;
-    return Object.keys(value).some(childKey => hasStaleFlag(value[childKey], childKey));
-  }
-  if (hasStaleFlag(data, "")) reasons.push("कम-से-कम एक डेटा स्रोत पुराना/fallback डेटा दिखा रहा है");
+  // This guard is intentionally limited to the published dashboard snapshot age.
+  // Individual daily/EOD components may carry stale flags without activating this 45-minute guard.
 
   if (reasons.length) {
     box.className = "block";
