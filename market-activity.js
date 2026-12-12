@@ -340,10 +340,12 @@ if(stack[stack.length-1].type==="stock")render();
 }).catch(function(err){var message=err&&err.message?err.message:"अज्ञात त्रुटि";root.innerHTML='<div class="ma-empty">Market Activity लोड/रेंडर नहीं हो पाया। कारण: '+esc(message)+'</div>';if(window.console&&console.error)console.error("Market Activity load/render failed",err);}).finally(function(){loading=false;});
 }
 function startMarketActivity(){
+window.__TRINETRA_MA_LAZY_WAITING__=false;
 load(false);
 window.setInterval(function(){load(true);},5*60*1000);
 }
 if("IntersectionObserver" in window){
+window.__TRINETRA_MA_LAZY_WAITING__=true;
 var activityObserver=new IntersectionObserver(function(entries){
 if(entries.some(function(entry){return entry.isIntersecting;})){
 activityObserver.disconnect();
