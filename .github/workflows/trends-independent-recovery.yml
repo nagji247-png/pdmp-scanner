@@ -127,7 +127,7 @@ jobs:
             await github.rest.repos.createDispatchEvent({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              event_type: "trends-slot-recovery",
+              event_type: "scheduled-trends-recovery",
               client_payload: {
                 slot_id: process.env.TRENDS_SLOT,
                 recovery_source: "scheduled-trends-recovery",
