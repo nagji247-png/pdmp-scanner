@@ -6,6 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCAN = ROOT / '.github' / 'workflows' / 'scan.yml'
 RECOVERY = ROOT / '.github' / 'workflows' / 'trends-independent-recovery.yml'
 CROWD_REFRESH = ROOT / '.github' / 'workflows' / 'crowd-mood-v2-refresh.yml'
+WATCHDOG = ROOT / '.github' / 'workflows' / 'scan-watchdog.yml'
 
 EXPECTED_RECOVERY_CRONS = (
     '20 2 * * *',
@@ -64,6 +65,13 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
         self.assertIn('continue-on-error: true', text)
         self.assertIn("github.event.action == 'scheduled-trends-recovery'", text)
         self.assertFalse(CROWD_REFRESH.exists())
+
+    def test_legacy_watchdog_has_no_google_trends_recovery_or_dispatch(self):
+        text = WATCHDOG.read_text(encoding='utf-8')
+        self.assertNotIn('trends_slot_recovery_eligible', text)
+        self.assertNotIn('trends-slot-recovery', text)
+        self.assertNotIn('TRENDS_SCAN', text)
+        self.assertNotIn('Google Trends slot', text)
 
     def test_watchdog_and_normal_pdmp_scans_do_not_request_trends(self):
         text = SCAN.read_text(encoding='utf-8')
