@@ -69,16 +69,10 @@ on:
       - "exchange_calendar.json"
       - ".github/workflows/nse-cm-cash-bhavcopy-archive.yml"
   schedule:
-    # Primary official EOD capture plus bounded recovery checks if NSE publishes late.
+    # One primary EOD run and one next-morning recovery run. Each run
+    # requests at most five missing historical dates, once per date per run.
     - cron: "30 14 * * 1-5" # 20:00 IST
-    - cron: "15 15 * * 1-5" # 20:45 IST
-    - cron: "0 16 * * 1-5"  # 21:30 IST
-    - cron: "30 16 * * 1-5" # 22:00 IST
-    - cron: "0 17 * * 1-5"  # 22:30 IST
-    - cron: "0 18 * * 1-5"  # 23:30 IST
-    # Morning catch-up retries for the previous completed session if NSE published late.
     - cron: "30 21 * * 0-4" # 03:00 IST (Monday-Friday IST; previous UTC day)
-    - cron: "30 22 * * 0-4" # 04:00 IST (Monday-Friday IST; previous UTC day)
   workflow_dispatch:
 
 permissions:
@@ -127,22 +121,11 @@ jobs:
         run: |
           python -m py_compile evaluate_cash_basket_forward.py
           python -m unittest discover -s tests -p "test_evaluate_cash_basket_forward.py" -v
-      - name: Attempt one dated official NSE CM UDiFF archive
+      - name: Backfill up to five missing dates from the latest 260 NSE sessions
         if: github.event_name != 'pull_request'
         continue-on-error: true
         run: |
-          for attempt in 1 2; do
-            echo "Attempt ${attempt}/2: nse_cm_bhavcopy_archive.py --backfill-days 7"
-            if python nse_cm_bhavcopy_archive.py --backfill-days 7; then
-              exit 0
-            fi
-            if [ "$attempt" -eq 1 ]; then
-              echo "First attempt failed; retrying once after 2 minutes."
-              sleep 120
-            fi
-          done
-          echo "Both attempts failed for nse_cm_bhavcopy_archive.py --backfill-days 7"
-          exit 1
+          python nse_cm_bhavcopy_archive.py --backfill-sessions 260 --max-downloads 5
       - name: Fetch one dated official BSE CM UDiFF archive
         if: github.event_name != 'pull_request'
         continue-on-error: true

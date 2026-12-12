@@ -76,10 +76,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_bse_cm_bhavcopy_archive.py' -v
           python -m unittest discover -s tests -p 'test_run_three_index_cash_basket.py' -v
           python -m unittest discover -s tests -p 'test_stock_basket_freshness.py' -v
-      - name: Retry only missing official NSE CM EOD sessions
-        if: github.event_name != 'pull_request'
-        continue-on-error: true
-        run: python nse_cm_bhavcopy_archive.py --backfill-days 7
+      # NSE CM historical capture is owned by nse-cm-cash-bhavcopy-archive.yml.
+      # Do not issue a second overlapping CM request from this basket workflow.
       - name: Retry only missing official BSE CM EOD sessions
         if: github.event_name != 'pull_request'
         continue-on-error: true

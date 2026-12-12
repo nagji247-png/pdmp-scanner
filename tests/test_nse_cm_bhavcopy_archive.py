@@ -111,6 +111,26 @@ class NSECashBhavcopyArchiveTests(unittest.TestCase):
         self.assertTrue(cm.is_exchange_session("2026-11-08", calendar))
         self.assertTrue(cm.is_exchange_session("2026-11-09", calendar))
 
+    def test_260_session_backfill_skips_weekends_holidays_and_existing_dates(self):
+        calendar = {
+            "calendar_years": [2025, 2026],
+            "holidays": [{"date": "2026-12-10", "name": "Test NSE holiday"}],
+            "special_sessions": {"2026-12-06": {"name": "Special Sunday session"}},
+        }
+        archive = {"records": [{"date": "2026-12-09"}]}
+        candidates = cm.backfill_candidates(
+            archive, "2026-12-11", 5, calendar
+        )
+        self.assertEqual(
+            [day.isoformat() for day in candidates],
+            ["2026-12-06", "2026-12-07", "2026-12-08", "2026-12-11"],
+        )
+
+    def test_backfill_refuses_dates_outside_verified_calendar_years(self):
+        calendar = {"calendar_years": [2026], "holidays": [], "special_sessions": {}}
+        with self.assertRaisesRegex(ValueError, "not verified"):
+            cm.backfill_candidates({"records": []}, "2026-01-01", 2, calendar)
+
     def test_small_or_empty_equity_universe_rejected(self):
         with self.assertRaisesRegex(ValueError, "implausibly small"):
             cm.normalize_equity_rows([self.row()], "2026-11-06")

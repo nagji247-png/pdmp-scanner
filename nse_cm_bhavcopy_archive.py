@@ -210,6 +210,9 @@ def load_archive(path):
 def is_exchange_session(trade_date, calendar):
     day = parse_date(trade_date)
     key = day.isoformat()
+    supported_years = calendar.get("calendar_years") if isinstance(calendar, dict) else None
+    if supported_years and day.year not in {int(year) for year in supported_years}:
+        raise ValueError(f"NSE exchange calendar not verified for {day.year}")
     special_sessions = calendar.get("special_sessions", {}) if isinstance(calendar, dict) else {}
     if key in special_sessions:
         return True
@@ -219,6 +222,26 @@ def is_exchange_session(trade_date, calendar):
         if isinstance(item, dict) and item.get("date")
     }
     return day.weekday() < 5 and key not in holiday_dates
+
+
+def backfill_candidates(archive, latest_date, target_sessions, calendar):
+    """Return missing dates within the latest N verified NSE sessions, oldest first."""
+    if target_sessions < 1 or target_sessions > KEEP_SESSIONS:
+        raise ValueError(f"target_sessions must be between 1 and {KEEP_SESSIONS}")
+    existing = {
+        str(item.get("date"))
+        for item in archive.get("records", [])
+        if isinstance(item, dict) and item.get("date")
+    }
+    selected = []
+    cursor = parse_date(latest_date)
+    while len(selected) < target_sessions:
+        if not is_exchange_session(cursor, calendar):
+            cursor -= dt.timedelta(days=1)
+            continue
+        selected.append(cursor)
+        cursor -= dt.timedelta(days=1)
+    return [day for day in reversed(selected) if day.isoformat() not in existing]
 
 
 def capture_one(archive, trade_date, calendar=None):
@@ -245,18 +268,34 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", help="One NSE session date YYYY-MM-DD; defaults to a rolling recent window")
     parser.add_argument("--backfill-days", type=int, default=7,
-                        help="Retry every missing exchange session in this many calendar days")
+                        help="Legacy rolling calendar-day scan (maximum 31 days)")
+    parser.add_argument("--backfill-sessions", type=int, default=0,
+                        help="Fill missing dates within the latest N verified NSE trading sessions")
+    parser.add_argument("--max-downloads", type=int, default=5,
+                        help="Maximum missing NSE dates requested in this run")
     parser.add_argument("--archive", default=str(ARCHIVE_PATH))
     parser.add_argument("--calendar", default="exchange_calendar.json")
     args = parser.parse_args()
     if args.backfill_days < 1 or args.backfill_days > 31:
         parser.error("--backfill-days must be between 1 and 31")
+    if args.backfill_sessions < 0 or args.backfill_sessions > KEEP_SESSIONS:
+        parser.error(f"--backfill-sessions must be between 0 and {KEEP_SESSIONS}")
+    if args.backfill_sessions and not Path(args.calendar).is_file():
+        parser.error("--backfill-sessions requires a verified NSE exchange calendar")
+    if args.max_downloads < 1 or args.max_downloads > 25:
+        parser.error("--max-downloads must be between 1 and 25")
+    if args.date and args.backfill_sessions:
+        parser.error("--date and --backfill-sessions cannot be used together")
     path = Path(args.archive)
     archive = load_archive(path)
     calendar_path = Path(args.calendar)
     calendar = json.loads(calendar_path.read_text(encoding="utf-8")) if calendar_path.exists() else None
     if args.date:
         dates = [parse_date(args.date)]
+    elif args.backfill_sessions:
+        dates = backfill_candidates(
+            archive, latest_completed_session_date(), args.backfill_sessions, calendar
+        )[:args.max_downloads]
     else:
         today = latest_completed_session_date()
         dates = [today - dt.timedelta(days=offset)
@@ -277,6 +316,8 @@ def main():
         "results": results, "archive_sessions": len(archive.get("records", [])),
         "captured": sum(item.get("status") == "captured" for item in results),
         "unavailable": sum(item.get("status") == "unavailable" for item in results),
+        "target_sessions": args.backfill_sessions or None,
+        "max_downloads": args.max_downloads,
         "research_only": True, "included_in_asset_final": False,
     }, ensure_ascii=False, sort_keys=True))
     return 1 if any(item.get("status") == "unavailable" for item in results) else 0
