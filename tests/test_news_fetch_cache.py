@@ -44,7 +44,7 @@ class NewsFetchCacheTests(unittest.TestCase):
         self.assertEqual(selected[-1]["title"], "Headline 7")
         self.assertEqual(select_news_headlines(headlines[:5], self.now), headlines[:5])
 
-    def test_card_display_excludes_news_older_than_24h_or_without_publisher_time(self):
+    def test_card_display_keeps_older_and_undated_news_when_recent_items_are_few(self):
         headlines = [
             {"title": "Fresh", "published_at": (self.now - timedelta(hours=2)).isoformat()},
             {"title": "At 24 hours", "published_at": (self.now - timedelta(hours=24)).isoformat()},
@@ -52,7 +52,10 @@ class NewsFetchCacheTests(unittest.TestCase):
             {"title": "Unknown timestamp"},
         ]
         selected = select_news_headlines(headlines, self.now)
-        self.assertEqual([item["title"] for item in selected], ["Fresh", "At 24 hours"])
+        self.assertEqual(
+            [item["title"] for item in selected],
+            ["Fresh", "At 24 hours", "Two days old", "Unknown timestamp"],
+        )
 
     def test_recent_attempt_reuses_headlines_without_another_rss_request(self):
         previous = {
