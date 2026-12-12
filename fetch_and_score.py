@@ -7157,6 +7157,9 @@ def main():
             trends["stale"] = False
             trends["as_of"] = fresh_trends.get("source_data_time")
             trends["cached"] = False
+            trends["scan_status"] = "success"
+            trends["scan_id"] = os.getenv("TRENDS_SCAN_ID") or now_utc.isoformat()
+            trends["scheduled_slot_id"] = slot_id or None
             trends["refresh_policy_hours"] = None
         else:
             # A failed scheduled/manual attempt must never resurrect the previous
@@ -7167,7 +7170,7 @@ def main():
                 "ok": False, "stale": False, "cached": False,
                 "error": prior_error,
                 "scan_status": "failed",
-                "scan_id": os.getenv("TRENDS_SCAN_ID", ""),
+                "scan_id": os.getenv("TRENDS_SCAN_ID") or now_utc.isoformat(),
                 "scheduled_slot_id": slot_id or None,
             }
             print("GOOGLE_TRENDS_REFRESH_FAILED: previous reading deliberately hidden")
