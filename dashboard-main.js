@@ -1613,11 +1613,11 @@ function renderCrowd(data) {
         ${questionHtml}
       `;
     } else {
-      moodHtml = '<div class="warn" style="font-size:20px;font-weight:900">NO TRADE — DATA UNAVAILABLE</div><div class="sub">Crowd Mood प्रतिशत सत्यापन में असफल।</div>';
+      moodHtml = '<div class="sub" style="font-weight:900">भीड़ का मूड अभी उपलब्ध नहीं है।</div><div class="sub">Google Trends की नई रीडिंग सत्यापन में सफल नहीं हुई।</div>';
     }
   } else {
     const why = "नई Related Queries रीडिंग सत्यापन में सफल नहीं हुई; अगली निर्धारित Google Trends जाँच तक मूड नहीं दिखाया जाएगा।";
-    moodHtml = `<div class="warn" style="font-size:20px;font-weight:900">NO TRADE — DATA UNAVAILABLE</div><div class="sub">${esc(why)}</div>`;
+    moodHtml = `<div class="sub" style="font-weight:900">भीड़ का मूड अभी उपलब्ध नहीं है।</div><div class="sub">${esc(why)}</div>`;
   }
 
   const hTotal = hs.pos + hs.neg;
