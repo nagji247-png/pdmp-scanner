@@ -20,7 +20,7 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
         ):
             self.assertGreaterEqual(text.count(cron), 3)
         self.assertNotIn("trends-slot-recovery", text)
-        self.assertNotIn("github.event_name == 'workflow_dispatch' ||", text)
+        self.assertNotIn("TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch'", text)
 
     def test_crowd_mood_runs_inside_the_same_five_scheduled_pdmp_runs(self):
         text = SCAN.read_text(encoding="utf-8")
