@@ -74,7 +74,7 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
         text = SCAN.read_text(encoding='utf-8')
         self.assertIn('name: Refresh Crowd Mood in the same scheduled Trends run', text)
         self.assertIn('run: python crowd_mood_v2.py', text)
-        self.assertIn('continue-on-error: true', text)
+        self.assertNotIn('continue-on-error: true', text)
         self.assertIn("github.event.action == 'scheduled-trends-recovery'", text)
         self.assertFalse(CROWD_REFRESH.exists())
 
