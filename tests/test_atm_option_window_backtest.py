@@ -74,7 +74,9 @@ class ATMOptionWindowBacktestTests(unittest.TestCase):
             ]
         result = score_window(previous, current, "NIFTY", 24500, 5)
         self.assertFalse(result["available"])
-        self.assertEqual(result["reason"], "non_contiguous_strike_ladder")
+        self.assertEqual(result["reason"], "incomplete_contract_pair")
+        self.assertTrue(any(row["strike"] == 24500 and row["availability"] == "MISSING_BOTH"
+                            for row in result["missing_contracts"]))
 
     def test_incomplete_strike_coverage_fails_closed(self):
         previous = make_record("2026-11-16", "2026-11-24")
@@ -86,6 +88,9 @@ class ATMOptionWindowBacktestTests(unittest.TestCase):
         result = score_window(previous, current, "NIFTY", 24500, 10)
         self.assertFalse(result["available"])
         self.assertEqual(result["reason"], "incomplete_contract_pair")
+        self.assertTrue(any(row["strike"] == 24500 and row["side"] == "PE"
+                            and row["availability"] == "MISSING_CURRENT"
+                            for row in result["missing_contracts"]))
 
     def test_missing_leg_does_not_shift_or_expand_the_listed_strike_window(self):
         previous = make_record("2026-11-16", "2026-11-24")
@@ -162,6 +167,58 @@ class ATMOptionWindowBacktestTests(unittest.TestCase):
         self.assertIn("distance_atm_1_2", summary)
         self.assertIn("distance_atm_3_5", summary)
         self.assertNotIn("distance_atm_6_10", summary)
+
+
+    def test_expected_grid_is_preserved_when_both_sides_of_a_strike_are_absent(self):
+        previous = make_record("2026-11-16", "2026-11-24")
+        current = make_record("2026-11-17", "2026-11-24", 1, 10)
+        for record in (previous, current):
+            record["option_contracts"]["NIFTY"]["contracts"] = [
+                row for row in record["option_contracts"]["NIFTY"]["contracts"]
+                if row["strike"] != 24500
+            ]
+        result = score_window(previous, current, "NIFTY", 24500, 5)
+        self.assertFalse(result["available"])
+        self.assertEqual(result["expected_contract_count"], 22)
+        self.assertEqual(result["missing_contract_count"], 2)
+        self.assertEqual({row["availability"] for row in result["missing_contracts"]}, {"MISSING_BOTH"})
+
+    def test_date_index_ledger_explains_missing_oi_and_missing_closes(self):
+        days = [f"2026-11-{day:02d}" for day in range(10, 16)]
+        oi_records = [
+            make_record(days[i], "2026-11-24", 0 if i == 0 else 1, 0 if i == 0 else 10)
+            for i in (0, 1, 3, 4, 5)
+        ]
+        closes = []
+        for i, day in enumerate(days):
+            indices = {"Nifty 50": 24500 + i, "Nifty Bank": 52000 + i}
+            closes.append({"date": day, "indices": indices})
+        oi_report = build_report({"records": oi_records}, {"records": closes})
+        oi_ledger = oi_report["by_asset"]["NIFTY"]["date_index_ledger"]
+        oi_skips = {row["signal_date"]: row["reasons"] for row in oi_ledger
+                    if row["status"] == "SKIPPED"}
+        self.assertIn("missing_current_OI", oi_skips[days[2]])
+        self.assertIn("missing_previous_OI", oi_skips[days[3]])
+
+        complete_oi = [make_record(day, "2026-11-24", i, i * 10)
+                       for i, day in enumerate(days)]
+        close_records = []
+        for i, day in enumerate(days):
+            indices = {"Nifty 50": 24500 + i, "Nifty Bank": 52000 + i}
+            if day == days[2]:
+                indices.pop("Nifty 50")
+            if day == days[3]:
+                indices.pop("Nifty Bank")
+            close_records.append({"date": day, "indices": indices})
+        close_report = build_report({"records": complete_oi}, {"records": close_records})
+        nifty_ledger = close_report["by_asset"]["NIFTY"]["date_index_ledger"]
+        bank_ledger = close_report["by_asset"]["BANKNIFTY"]["date_index_ledger"]
+        nifty_skips = {row["signal_date"]: row["reasons"] for row in nifty_ledger
+                       if row["status"] == "SKIPPED"}
+        bank_skips = {row["signal_date"]: row["reasons"] for row in bank_ledger
+                      if row["status"] == "SKIPPED"}
+        self.assertIn("missing_spot_close", nifty_skips[days[2]])
+        self.assertIn("missing_next_session_close", bank_skips[days[2]])
 
     def test_report_uses_next_archived_session_close_and_stays_research_only(self):
         previous = make_record("2026-11-16", "2026-11-24")
