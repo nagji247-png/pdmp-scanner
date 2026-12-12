@@ -65,10 +65,17 @@ jobs:
                 per_page: 100,
               }
             );
-            const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+            const istDate = value => {
+              const parts = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+              }).formatToParts(value);
+              const part = type => parts.find(item => item.type === type).value;
+              return `${part("year")}-${part("month")}-${part("day")}`;
+            };
+            const today = istDate(new Date());
             const matching = runs.filter(run =>
               run.display_title === `PDMP Scan - ${originalCron}` &&
-              new Date(run.created_at).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }) === today
+              istDate(new Date(run.created_at)) === today
             ).sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
 
             if (matching && ["queued", "in_progress", "waiting", "pending"].includes(matching.status)) {
