@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - "market-activity.js"
+      - "market-activity-data.json"
       - "fpi-sector-tilt.js"
       - "tests/test_market_activity_dashboard.py"
       - ".github/workflows/market-activity-validation.yml"

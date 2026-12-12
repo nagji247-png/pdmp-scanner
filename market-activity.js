@@ -309,12 +309,22 @@ var settled=false,timer=window.setTimeout(function(){if(!settled){settled=true;r
 fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw Error(label+" HTTP "+r.status);return r.json();}).then(function(value){if(!settled){settled=true;window.clearTimeout(timer);resolve(value);}},function(err){if(!settled){settled=true;window.clearTimeout(timer);reject(err);}});
 });
 }
-function load(){
+
+function loadMarketActivityData(force){
+if(force||!window.__TRINETRA_MARKET_ACTIVITY_DATA_PROMISE__){
+var promise=fetchJson("market-activity-data.json?t="+Date.now(),"Market data",15000);
+window.__TRINETRA_MARKET_ACTIVITY_DATA_PROMISE__=promise;
+promise.catch(function(){if(window.__TRINETRA_MARKET_ACTIVITY_DATA_PROMISE__===promise)window.__TRINETRA_MARKET_ACTIVITY_DATA_PROMISE__=null;});
+}
+return window.__TRINETRA_MARKET_ACTIVITY_DATA_PROMISE__;
+}
+window.__TRINETRA_LOAD_MARKET_ACTIVITY_DATA__=loadMarketActivityData;
+function load(force){
 if(loading)return;
 loading=true;
 Promise.all([
 fetchJson("nse-fo-stock-sector-master.json?t="+Date.now(),"NSE master",15000),
-fetchJson("data.json?t="+Date.now(),"Market data",15000)
+loadMarketActivityData(!!force)
 ]).then(function(v){
 master=v[0];marketData=v[1];fpi={history:[]};drawings={snapshots:{},records:{}};
 render();
@@ -329,5 +339,21 @@ if(stack[stack.length-1].type==="stock")render();
 }).catch(function(err){if(window.console&&console.warn)console.warn("Optional Drawing API unavailable",err);});
 }).catch(function(err){var message=err&&err.message?err.message:"अज्ञात त्रुटि";root.innerHTML='<div class="ma-empty">Market Activity लोड/रेंडर नहीं हो पाया। कारण: '+esc(message)+'</div>';if(window.console&&console.error)console.error("Market Activity load/render failed",err);}).finally(function(){loading=false;});
 }
-load();window.setInterval(load,5*60*1000);
+function startMarketActivity(){
+window.__TRINETRA_MA_LAZY_WAITING__=false;
+load(false);
+window.setInterval(function(){load(true);},5*60*1000);
+}
+if("IntersectionObserver" in window){
+window.__TRINETRA_MA_LAZY_WAITING__=true;
+var activityObserver=new IntersectionObserver(function(entries){
+if(entries.some(function(entry){return entry.isIntersecting;})){
+activityObserver.disconnect();
+startMarketActivity();
+}
+},{rootMargin:"350px 0px"});
+activityObserver.observe(root);
+}else{
+startMarketActivity();
+}
 })();
