@@ -26,9 +26,12 @@ class SharedTrendsDashboardGateTests(unittest.TestCase):
 
     def test_gate_uses_ist_schedule_boundaries_not_45_minute_expiry(self):
         text = DASHBOARD.read_text(encoding="utf-8")
-        self.assertIn('timeZone: "Asia/Kolkata"', text)
-        self.assertIn("const slots = [450, 570, 690, 810, 1230]", text)
-        self.assertNotIn("45 * 60 * 1000", text)
+        start = text.index("function isSharedTrendsReadingVisible")
+        end = text.index("function renderCrowd", start)
+        gate = text[start:end]
+        self.assertIn('timeZone: "Asia/Kolkata"', gate)
+        self.assertIn("const slots = [450, 570, 690, 810, 1230]", gate)
+        self.assertNotIn("45 * 60 * 1000", gate)
 
 
 if __name__ == "__main__":
