@@ -1510,28 +1510,36 @@ def fetch_news_snapshot(query, previous_item=None, now_utc=None, extra_queries=N
             (float(h.get("age_h")) for h in primary if h.get("age_h") is not None),
             default=None,
         )
-        should_broaden = (
-            len(primary) < NEWS_HEADLINE_LIMIT
-            or latest_age is None
-            or latest_age > 12.0
-        )
-        fresh = list(primary)
+        fresh = refresh_news_headline_ages(list(primary), now)
+        fresh = dedupe_heads(fresh)
+
+        def recent_count(items):
+            return sum(
+                1 for headline in items
+                if _timestamped_news_age_hours(headline, now) is not None
+            )
+
+        # A long RSS feed can still contain only 1–3 current stories followed
+        # by yesterday's articles. Broaden based on usable recent stories,
+        # not the raw feed length. Stop as soon as the card has eight recent
+        # headlines so we do not make unnecessary Google News requests.
+        should_broaden = recent_count(fresh) < NEWS_HEADLINE_LIMIT
         fallback_successes = 0
         if should_broaden:
             for fallback_query in list(extra_queries or [])[:2]:
                 try:
                     extra = fetch_news(fallback_query)
                     if extra:
-                        fresh.extend(extra)
+                        fresh = dedupe_heads(fresh + refresh_news_headline_ages(extra, now))
                         fallback_successes += 1
+                    if recent_count(fresh) >= NEWS_HEADLINE_LIMIT:
+                        break
                 except Exception as fallback_exc:
                     print(
                         f"NEWS_FALLBACK_FAILED error={str(fallback_exc)[:140]} "
                         f"query={fallback_query[:90]!r}"
                     )
-        fresh = refresh_news_headline_ages(fresh, now)
         fresh.sort(key=lambda h: (h.get("age_h") is None, h.get("age_h") or 0))
-        fresh = dedupe_heads(fresh)
         if not fresh:
             raise RuntimeError("Google News RSS returned no headlines")
         print(
