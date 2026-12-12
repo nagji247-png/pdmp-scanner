@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T02:41Z",
+  "updated": "2026-12-12T02:42Z",
   "instruments": {
     "NIFTY": {
       "type": "index",
@@ -21,7 +21,7 @@
           "source": "Univest",
           "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE04TE1XM3ZDTDdObElWaW9lbmFDQ3BITWlTTzB0b2plbnlhRnRPOHVhcGIzWGItSzdGRjEzMDA4eFY5THI0TnlkdjlzWVRqa3IwOThRLVNzQWE4ZTl5Y0VESFIxck96ZTJKTkh4LW04WQ?oc=5",
           "score": 0,
-          "age_h": 8.3,
+          "age_h": 8.4,
           "published_at": "2026-12-11T18:20:45Z"
         },
         {
@@ -77,7 +77,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPanhQdG5zMkJrXzNtZUk5UGN6NW9rTFQyQk9UOHk0Yzhsb0NMYUxBdVpxa3JoNDhxVnRqT3p3cU5hck9RcTZjTk5CcG4tQjRya19sbXk1X0QzYk9vWmhzckVzUE1hN3dCQWxDQmtzQ2xLNllDclVDZXVEY05KaVRnRVZPeGZxUlZMVHlrR1FwNjJjc0liNjBtVTBtV3d1RUQwRTljQ253QlBtc19KNUFReW0xWG4xejhwdG5fd3BvV2JtZzNYeTctMDRmQTFMYWduV2YwZ9IB2gFBVV95cUxNZkg1RFNZLTdBbjNJNXg2eTU3a1lOdHkyRjN2d2NlOGNBZWJaVncydFpCMUw3enRISFdXWktUTUpxaTN5QkVsMXdaVlFCdXNlRHdIdG51SVh1dkRDTnlTcG9VaWtEUXlCbHQ0cUpxd21QX2VLVHpVbDh3ZmFQWTFEamgtb2VsZ1p4QUNJZDd1TmZzc2Rrd3ZOeEpWd1lkanNJUFptTzdpSC1kMTIyRWlSczFzb2JFRTZnT2lvNnBfMXU2b3dGcm1IYXk1ODI5Y1ZkdFBNRDR6S1paZw?oc=5",
           "score": 0,
-          "age_h": 42.5,
+          "age_h": 42.6,
           "published_at": "2026-12-10T08:08:26Z"
         }
       ],
@@ -128,7 +128,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-11T18:20:45Z",
             "oldest_headline_published_at": "2026-12-11T04:59:30Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -142,7 +142,7 @@
               "Univest"
             ],
             "query": "\"Nifty 50\" OR \"Nifty 50 stocks\" OR \"Nifty index\" OR \"Nifty 50 companies\"",
-            "newest_headline_age_h": 8.34,
+            "newest_headline_age_h": 8.36,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -5440,12 +5440,12 @@
     },
     "SENSEX": {
       "type": "index",
-      "change_pct": null,
-      "price": null,
-      "price_time": null,
+      "change_pct": 0.91,
+      "price": 84605.19,
+      "price_time": "03:42 PM IST · पिछला बंद भाव",
       "price_as_of": "2026-12-11",
       "price_unit": "",
-      "price_source": null,
+      "price_source": "Google Finance direct SENSEX quote · पिछला बंद भाव",
       "news_query": "\"BSE Sensex\" OR \"Sensex index\" OR \"Sensex stocks\" OR \"BSE 30 companies\"",
       "news_fetch_attempted_at": "2026-12-12T02:37:22.575923Z",
       "news_fetch_status": "cached",
@@ -5559,7 +5559,7 @@
             "source_date": "2026-12-12",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-11T21:43:16Z",
             "oldest_headline_published_at": "2026-12-11T08:24:38Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -5569,7 +5569,7 @@
               "Yahoo Finance UK"
             ],
             "query": "\"BSE Sensex\" OR \"Sensex index\" OR \"Sensex stocks\" OR \"BSE 30 companies\"",
-            "newest_headline_age_h": 4.97,
+            "newest_headline_age_h": 4.98,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -6705,7 +6705,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-11T18:06:27Z",
             "oldest_headline_published_at": "2026-12-11T09:23:23Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -6719,7 +6719,7 @@
               "Univest"
             ],
             "query": "\"Bank Nifty\" OR \"Nifty Bank\" OR \"Bank Nifty stocks\" OR \"banking shares India\"",
-            "newest_headline_age_h": 8.58,
+            "newest_headline_age_h": 8.6,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -12986,7 +12986,7 @@
             "source_date": "2026-12-12",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-12T01:16:16Z",
             "oldest_headline_published_at": "2026-12-11T04:25:05Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -13002,7 +13002,7 @@
               "The Times of India"
             ],
             "query": "gold price",
-            "newest_headline_age_h": 1.42,
+            "newest_headline_age_h": 1.43,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -13243,7 +13243,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5yOXc0eDJ0bDA2M2YxREVtaUl5bEZnSUFPeVNFci1tcFgtUEZZb3hZdlFpRU1JMnh2ejBseTdHaGJXd3pucV9qOUdfbC1HMTA?oc=5",
           "score": 0,
-          "age_h": 4.2,
+          "age_h": 4.3,
           "published_at": "2026-12-11T22:26:37Z"
         },
         {
@@ -13251,7 +13251,7 @@
           "source": "Kitco",
           "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONnh5a0tVeDhVQTVTTkx1TFl4SkZBMnRxQ2gyeVNLTDBOUVB3dEFiWEZQMDljZVNjQTBkeHFMQUlsSGJDUHExd05pdHEwN3kyRHZocUhZTkZMeFE0cndUVTdpalR1cXB2d3RJaFlXYWJIMHlWc0lwQVRlZDEtdkNGVWY5cmpxUW9QMjdXME16TlQybk55QTNYZ2VEeHBUR01lZ084QTVNY0dZUWZsMXJISk1HdW9tR1U?oc=5",
           "score": -1,
-          "age_h": 4.6,
+          "age_h": 4.7,
           "published_at": "2026-12-11T22:02:29Z"
         },
         {
@@ -13283,7 +13283,7 @@
           "source": "FXStreet",
           "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOT01HbzdGQ0RnQnh2NXFqTk95eU9jdTNCckZ0MHZGN21WUTJrMzEwODRrY0pyTWhXNGlMNm55YTBlS0NUcjRaZ0MyNGJKTTdVLURrNTM3RlBkSmpTT3p3V09zQ0pjd2dXaDVXTkIyZ04zaHFfeEVLeERRcFhCUmJQNUlEa0ZhaElxX0hiMUZRQjRPcFZhTXBrNlc3TEFhNHgtRGlKZzVKZmZuRnMyY05tV3VRQUNOOTA?oc=5",
           "score": 0,
-          "age_h": 15.0,
+          "age_h": 15.1,
           "published_at": "2026-12-11T11:39:06Z"
         },
         {
@@ -13345,7 +13345,7 @@
             "source_date": "2026-12-12",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-11T22:26:37Z",
             "oldest_headline_published_at": "2026-12-11T07:42:40Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -13359,7 +13359,7 @@
               "Zee Business"
             ],
             "query": "silver price",
-            "newest_headline_age_h": 4.25,
+            "newest_headline_age_h": 4.26,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -13901,9 +13901,9 @@
     },
     "BITCOIN": {
       "type": "index",
-      "change_pct": 0.87,
-      "price": 47342.52,
-      "price_time": "8.11 AM IST",
+      "change_pct": 0.9,
+      "price": 47356.4,
+      "price_time": "8.12 AM IST",
       "price_as_of": "2026-12-12",
       "price_unit": "",
       "price_source": "Coinbase BTC-USD latest executed trade",
@@ -13951,7 +13951,7 @@
           "source": "Fortune",
           "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9FR3EtalNIdlBTUy1CWDRKVGRmUkQxV3lady1QdDlSWUt3SVJReU9xZmxIT0d3RUNMbExzZFlROE83OHFHcFFwMEswQXQ5V2o1dGF4VGFtYlhxald0cFpEbzlTbW8wS1U?oc=5",
           "score": 0,
-          "age_h": 13.4,
+          "age_h": 13.5,
           "published_at": "2026-12-11T13:15:00Z"
         },
         {
@@ -14005,7 +14005,7 @@
             "source_date": "2026-12-12",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-12T02:10:37Z",
             "oldest_headline_published_at": "2026-12-11T05:47:58Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14020,7 +14020,7 @@
               "WSJ"
             ],
             "query": "bitcoin price",
-            "newest_headline_age_h": 0.51,
+            "newest_headline_age_h": 0.53,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -14216,10 +14216,10 @@
       "type": "index",
       "change_pct": 1.09,
       "price": 23587.96,
-      "price_time": "5:15 PM ET",
+      "price_time": null,
       "price_as_of": "2026-12-11",
       "price_unit": "",
-      "price_source": "Google Finance direct NASDAQ quote · पिछला बंद भाव",
+      "price_source": "Yahoo Finance · LAST CLOSING PRICE",
       "news_query": "Nasdaq stock market",
       "news_fetch_attempted_at": "2026-12-12T02:37:22.575923Z",
       "news_fetch_status": "cached",
@@ -14264,7 +14264,7 @@
           "source": "Investing.com India",
           "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOLURNZTF2QWdEWE01M1pHVVFadE1vc0Zfb3JRZGNrZ0pYajcyS1JVczVUZmJaS2o2QVU4dUVUUml3QnVUR0pKWmxibGJzeV8wZW4xQ21tc0pDbTdnTmc3YTY1OUNLOGw1VXhUNDJHcExWdTh4bE44UzZQSWd6ZjR0TnkyQi1ZV0hJRlBDdDdQR0lyeG1oTHA5RjhKczR2XzByYnRkSDNCNm5LOXVWU0hQR2s0bVRHcHRVSnVoN0xDaDZaTnQx?oc=5",
           "score": 0,
-          "age_h": 4.5,
+          "age_h": 4.6,
           "published_at": "2026-12-11T22:08:30Z"
         },
         {
@@ -14318,7 +14318,7 @@
             "source_date": "2026-12-12",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-12T01:16:40Z",
             "oldest_headline_published_at": "2026-12-11T16:05:13Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14330,7 +14330,7 @@
               "Reuters"
             ],
             "query": "Nasdaq stock market",
-            "newest_headline_age_h": 1.41,
+            "newest_headline_age_h": 1.43,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -14590,7 +14590,7 @@
           "source": "Investing.com India",
           "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPM3BFUDN5QkJ5Zzdub1M5Q0wyRGZuVnVhc1hMdFYzN2U3Z3BnNG5zNWM3WVRlV0txaEhMVFdvb3NHaGkyajlRcUExbHRUd2tMOEhZaEZJeG9uLTkxM0Jya2d2YVBiUzhxUWRNQkJlOWtlaXVOSk5lYWxLU3ppeWZpS3R1b0ZJMXlEUVFIUGhtcWU4MUd0MHdBMENKdTREd3g1cUJ0OEFIN3E3dnRZYmtsSVRvZzQwS3VRQXR5bHphclQ4Y05yXzlRZm4xZy1Wem9SMEJtWg?oc=5",
           "score": 0,
-          "age_h": 5.1,
+          "age_h": 5.2,
           "published_at": "2026-12-11T21:33:10Z"
         },
         {
@@ -14628,7 +14628,7 @@
             "source_date": "2026-12-12",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-11T23:52:00Z",
             "oldest_headline_published_at": "2026-12-11T21:20:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14644,7 +14644,7 @@
               "WSJ"
             ],
             "query": "Dow Jones stock market",
-            "newest_headline_age_h": 2.82,
+            "newest_headline_age_h": 2.84,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -14948,7 +14948,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-11T17:43:17Z",
             "oldest_headline_published_at": "2026-12-11T06:24:31Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14962,7 +14962,7 @@
               "Reuters"
             ],
             "query": "Reliance Industries share",
-            "newest_headline_age_h": 8.97,
+            "newest_headline_age_h": 8.98,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -15214,7 +15214,7 @@
           "source": "TradingView",
           "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUDNHWjRKbzlrM3oyc3VkQnpnTUYzMDhPNU5USmF1TUJyckVrM0NoVkxJUWhtMG1Ba2tTa2ZiTXJxOG1Ib042ckJoWFpHYkNHaW9qc3BBWi1JMXIzbUQxT2dSYTJJYmoyWklBWFJhaUlHNzVIRjQzRXNDSjEtNXlrMXNnRFpLai12R1lpWHY5dTdYbVl1RmZyUklYOGxvQ3ZNV19n?oc=5",
           "score": 0,
-          "age_h": 67.5,
+          "age_h": 67.6,
           "published_at": "2026-12-09T07:09:00Z"
         },
         {
@@ -15260,7 +15260,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-11T11:34:41Z",
             "oldest_headline_published_at": "2026-12-11T06:06:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -15272,7 +15272,7 @@
               "Upstox"
             ],
             "query": "HDFC Bank share",
-            "newest_headline_age_h": 15.11,
+            "newest_headline_age_h": 15.13,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -15570,7 +15570,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-11T13:47:21Z",
             "oldest_headline_published_at": "2026-12-11T05:41:53Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -15581,7 +15581,7 @@
               "scanx.trade"
             ],
             "query": "Tata Motors Passenger Vehicles share",
-            "newest_headline_age_h": 12.9,
+            "newest_headline_age_h": 12.92,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -15879,7 +15879,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-11T11:02:00Z",
             "oldest_headline_published_at": "2026-12-11T11:02:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -15888,7 +15888,7 @@
               "Univest"
             ],
             "query": "Hindalco share",
-            "newest_headline_age_h": 15.66,
+            "newest_headline_age_h": 15.67,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -16140,7 +16140,7 @@
           "source": "NDTV Profit",
           "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQSFJYdVRRV05lc1B1R0xDTWNGV29MR0I3bVlkc2t1aVlvNHpVMXFPRmFnNV9qSG5XMHJ6UDJqYlVWLXBYdUdhUzR4Q1pyU3VIUW1MaDNSOHFKNDFHeFB2bWNySnpaN2czVW5TdnM0bW5wcm8wZEV3aWtYbW51TUhEdUM1dUZqVFc2eUFsVlJqbDltUUJIbGNDSGlZQXNwNEM0b19WZi1Wdy1LanZDZVlDaEZfamFBMHhxQ3gzMlFJc1lrc3VCZDlVeFU3X2NjNnlpWTFkT0pLSWlSZWVWSU1ROXlJc05xc3FabWZ6LXpEZ3hKV2JfOHUxaXVjV1pOaHJvcm9NMXhkcFgyN3p6WUdYb0VyOEV0Sl8xQzdZNFNUb9IBpwJBVV95cUxNOENueDFwTEVUYWlPTjJSQTAxZGF1cVl4VXdDYnFETVBFMDltMVk3RVdYRTYtYXVxY1A4Zkd4cUFIN1NDTENTcDdKcTBzS09PYTJ0b1VMZ29DWXltaktzRkxqaWNCTjZ6bm1lUU5Vb0JCOFhrWXZqSnctUldNelJTZ3JBRWVCSWhmV3AwdldRQnhfalBwZW9zcFE4eG9DMGxOTWNWMnNPMkd2T0JtTEUyc1ozUmRieXZ2OExFZ0piMVo2VkoxZGd4ZVNPOXlnc1IwZzlnS3oxS2RNc1JFbWppQU12MExIZFJCSWJVelF3Zi1ENlRPZ1dNS1BoaEVZUUZlOEpnT09oTWo1OUdHaERENjBVUjAyZUtHUlM5SGNBV1BfamZDRkJB?oc=5",
           "score": 0,
-          "age_h": 121.4,
+          "age_h": 121.5,
           "published_at": "2026-12-07T01:14:22Z"
         },
         {
@@ -16429,7 +16429,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNDN0R0wwSFVjLXZqOFdMb2kyQ1RfTGVZendpeklOaUl6RDctdnE4Tl9QaFhZVTNBOFF2LTBuamFkTUtLRnBPcVIxZHZXUDQ2M080bExBRllpRTRtWExZc3RVYVAwMDFULUpib3dlMXBpWDZiMkNuX0JnZ2FFRk80aHpVR05XVHhPRG9FamZrWUZJVFVJd1ZwVjhaV2FLVGxmaTVtMi1VLXJWZ2c5UTNjWFV0ZXo3dGJ2YTNQRGRGbXJhSXZt0gHKAUFVX3lxTE1NN0hJYkVNWUJ2R1RzQlc4ckhYN01zU3FlQ2E1dlJEZUtTVmxvVW8xMWwwQkVCSW5SQTd3SXh2OG9WY1Fack0xQnhFZXhYbkQ1M2hHSVNsTlZlMXBfWWhyLWV5Z1g4cFN5XzNyRS1ZWm9DVmloRHlKb09ndjR5RDhaUm9VYWVoOElfTVJlZVJZNDBVRFBzN2RJblBEb1kwaUNfWFQwY2ExbDNYQTJYbEZVNDBpdm1mSWg4dmwwbVhqUldpZzhDczhDOEE?oc=5",
           "score": 0,
-          "age_h": 48.1,
+          "age_h": 48.2,
           "published_at": "2026-12-10T02:32:57Z"
         },
         {
@@ -16445,7 +16445,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNc0RYVE1VaDR5eGxPd2hCaWstYUFaaEE2emlNWUV6RVZyVV96Mm8ybEFWdnZqVm9nTGhNQnBiOUpiemFtX21QdUd4c3ZvdUUtN1N3YWhYRUt4VGs0U2s0OUM3RFYtMTBxZUVIc0NVbzdhMnl3c2E5RDMySEFYYm82X0EtaDd1cWxlaFZHbWJLVW5mUWRPVEU3RnRaaGpRSF9TVDdYeGVkb0tFWTBQTVBtMzQ5RGhhTEpUQ0NwQVZpWFdKWjQyeDVXUGJLMNIB0AFBVV95cUxQVUl0djUyRkZIcTBnZUtHNGJqVVdPR0hkaHMzMEdoQm10RHdmNkhKR0R2S0plYUtWQzBJRFN3UUR0YzdwR0hrczNaQk5GcFdzcjZMWmlmZUZROXBiWjhIcVRRWlk3RFFPQXdldTUwUkdGaWtaYlY3aVVMeHR6YUYyX004SWxWSXlZY2hXQVk5VUs3M2pkQzFWSVp6N3ZnLWIwb0lPRU1zMUNCLU9BT2FyMVZvbUxIaDBFM0dLcWJ5by1ULVdTOUJoc0ZNS09mMkFV?oc=5",
           "score": 0,
-          "age_h": 119.8,
+          "age_h": 119.9,
           "published_at": "2026-12-07T02:51:00Z"
         }
       ],
@@ -16718,7 +16718,7 @@
           "source": "scanx.trade",
           "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYm9ZQnlqLWFNcU1MWUtUQXNyLWRkX3BvRnJneGFEQnZKNVdPRnNTTndwbi1GTmhJd2xydGcyczA3cEYzcTYwZjd5bDNoZWZkd2hIREFzSnRBejFUMy04cTZKaGttWF9BMkItcFM4ZmhwaW1ONkVfRnRwTUhTZW1ydEROWlkyX2JOWVIzNjZzaXI4SDZEcy04RDJHcGdZX1NPSk0td3NZZi1GLWROdmV6Mg?oc=5",
           "score": 0,
-          "age_h": 112.1,
+          "age_h": 112.2,
           "published_at": "2026-12-07T10:32:53Z"
         },
         {
@@ -16764,7 +16764,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-11T08:37:30Z",
             "oldest_headline_published_at": "2026-12-11T05:40:26Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -16774,7 +16774,7 @@
               "Howl.Link"
             ],
             "query": "Eicher Motors share",
-            "newest_headline_age_h": 18.06,
+            "newest_headline_age_h": 18.08,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -16986,7 +16986,7 @@
           "source": "The Economic Times",
           "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxOOWNyNW5VWXZvUmtzV1NqSFF4UFh1UXc5eXdfSTdaS1JtWkhrVjhycTc0ejVydGtMUGFwbXRybVAtMGRraFY2WTJpUC14SmVWd09YVVlRZGhiSVhfNGwtSkpxYmxTMTdrVkZ1R183NUpnQThqZ2VsVS12eU9EVVpXWll5VTlYVmpsc0hBaEF5R3FIMlBYTDFFd0ktV2hIRTA1cm9XWFd1RERLNHh6cWhqVF9xc19zQnkzWW5mckU2Q0VZcEFCZzZqV0Q5U1JOVFhJdnQxRWlwWmpjVWlXQ3NTelYxck4wc0llVTZ6YjlxdmNSdlBsUURtbm01S1pMMXFmeWduTFdEa3lpNE82ZUZF?oc=5",
           "score": 2,
-          "age_h": 13.7,
+          "age_h": 13.8,
           "published_at": "2026-12-11T12:56:40Z"
         },
         {
@@ -17078,7 +17078,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-11T12:56:40Z",
             "oldest_headline_published_at": "2026-12-11T12:56:40Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -17087,7 +17087,7 @@
               "The Economic Times"
             ],
             "query": "Apollo Hospitals share",
-            "newest_headline_age_h": 13.74,
+            "newest_headline_age_h": 13.76,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -17315,7 +17315,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOX0p0S0lMUG01ZVp0MzlKbDh3S1FENzE5cE40a3lWSGVVR2trWGJPTWhNVGxuRWJOVG00aGIwSlloNTNrM0dGbnNvcjVwcjRkZVBZMFpJWkozYXZBLXprcl9zUVFRblVET0g4andQQnc5QWpyUms3ZzBPRVZ1T0MwT1plcEJJYktBWHBFNWhiQW5KbHVQVmtMZWZxalhpTnp2STBUSDVCLTFZVVlMR010OTg3NDRjeGNTLWpPTTZwYTBJY1JqTER3bHFKN2RmMUhXbkNJSnk3TQ?oc=5",
           "score": 0,
-          "age_h": 15.5,
+          "age_h": 15.6,
           "published_at": "2026-12-11T11:08:43Z"
         },
         {
@@ -17331,7 +17331,7 @@
           "source": "Crypto News",
           "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5hWUZvbE95UkJSZm5EbFFIM1ZQLV9SM1VrdDlWSXV0ZFFzNmNRZFFrWnNpMEFvWW9OZ1NURWVfR1h2bTVSNHR5aXhiVnkxZHBxQ19MeE9xVUhpenkyZnV6dlZ4cW9kNDRtTUsyOEIxU1ZiaUpCY2JUYUVR?oc=5",
           "score": -1,
-          "age_h": 17.9,
+          "age_h": 18.0,
           "published_at": "2026-12-11T08:44:38Z"
         },
         {
@@ -17385,7 +17385,7 @@
             "source_date": "2026-12-11",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-12T02:41Z",
+            "observed_at": "2026-12-12T02:42Z",
             "newest_headline_published_at": "2026-12-11T16:27:56Z",
             "oldest_headline_published_at": "2026-12-11T05:31:40Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -17400,7 +17400,7 @@
               "scanx.trade"
             ],
             "query": "SBI share",
-            "newest_headline_age_h": 10.22,
+            "newest_headline_age_h": 10.24,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -64491,7 +64491,7 @@
     "fii": -444.45,
     "dii": 1272.32,
     "stale": false,
-    "as_of_run": "2026-12-12T02:41Z"
+    "as_of_run": "2026-12-12T02:42Z"
   },
   "participant_oi": {
     "ok": true,
@@ -64855,7 +64855,7 @@
         "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE4zbmNDa2NEZl91bGJockN4Ykg5SWYtSml2S0dKbElHV1NSdms1bUFhSjlmM3VaOFNZNC1FWjdVaVlzaFlHcmJFT0ZFdVMwUkptdU9QbzNiMDdhSFVqQzRtX1dn?oc=5",
         "score": 0,
         "impact": "तटस्थ",
-        "age_h": 13.4
+        "age_h": 13.5
       },
       {
         "topic": "कच्चा तेल",
@@ -64873,7 +64873,7 @@
         "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOYmdUc3BJLUlscVFoRnk1bkZ3dDFfRjM5b1N6ZTFxYVc4R2xlb29ERjdZb0RxVy02ZXh3OVJNOEotMGpGMDRtcGI2bGRRRFJPTmlOUmFqdnBWYS1XaUFHQlR1SmtaWkRQaTJJWXF2cmtYLVBfeU1JRURXZXA3YWhKbkFxUWp4VHljX0ZiQmpDT29aOUZzVTUtSkxET19ZWGhCcmI4NW0zV3NrS2hTaFgweExiWHNxY0JzbHdvNXZhNmFldTZ1RnNn0gHOAUFVX3lxTE9tNjFSMVhrV2ozUTl2RHc0VFV0ZHd0TW1NNW9xcmFvZG1qWWRaMVQxRzNzOVc5aGJFVUpqQjV6OTZmWWNwNnUyY19VM3M4SkZMUzlPYmhTc2dleFZ3QlVhSjE3RWFfbFZTUGV2WGxNNjhTOTYydk9FalBsYm90d0xsTWRsTEt5Zm5ILWk1bVR6LTRwQjdKM254VEV0YmtnNEYwSmprVjdkbjZRUk84TEdvOVE4TDR2NWVBWVY5RE9QZlUyYVBycDk4TzZ1czBn?oc=5",
         "score": 0,
         "impact": "तटस्थ",
-        "age_h": 14.9
+        "age_h": 15.0
       },
       {
         "topic": "कच्चा तेल",
@@ -64886,16 +64886,16 @@
       },
       {
         "topic": "भारतीय बाज़ार",
-        "title": "Stock Market Today Live Updates: Sensex rises 765.42 points to settle at 84,605.19; Nifty above 25,920",
-        "source": "The Times of India",
-        "link": "https://news.google.com/rss/articles/CBMitgJBVV95cUxPZG9uOWFrdmVzSjhQVWZTWVB6UnNjSjBqVHVKZnVkbWpKTC1Dbk9LanFwTXVSSHBBTm9CODJsNjRncmRYUVAtMkZ4WGYtdnhhVmNranFXYTF4VTFHUTJPVGgyb001ZXE0d2puX0M2QUdmdUlwMHpLQmI3cFVTMmNMQk1BbXU4dXd3aWZUV1NJSmYxWnNKZldxSnlFOGlnR3VlZ1dxMEFWbkxuWkxaYU9VdENERkhiMnpJUW9vbkNCVi1DWFZ1YkpiMWdscV8weWhGdVBqaG1zYWZqTU1LMjRNZXk2NFZLNmgxNGZHa3J0a2lIQmRVbkFLM19ZaGdodUhyYkc0LWNPbHJlX3ZpNHo0MnVhaWJUbVBGb21SVklQcG1DbHFCSGFSVjhoR1pwaDhOdnRRRDRB0gG7AkFVX3lxTFA0MVFha1ZiZk52dFJJSDlTZVl5ZE1kbS10ZUFjX1BTZ2Y5c18tUDlOaF9aaHJkZXcyTU94UEttdUNpZmkzU3lKVWJFT0s3RDluR0I1TGlfMXpycFJQa3pRVDFPX2otNkJSd0FQdlhwaTl3bDJCU0ZpMlllTllWZEhZMkJ5LVdOZVFrTngxQl9FYi1WdWdwSTNKRzdlc2QteHF3UFFGWURaUGRmVWhEMkRwbkFOX1FCaTVDU1YyakNBam1fcGVkMVJNQll6RHZUOFA5Y1RfRlp3U01WRHVESXlpSXpLemlEN2pxQk1Vck1kLWxPSjRqTkxFQWRRUWU0cGJqWGJkbnhSaGkwY3lmMll6UGZ6SlFQbGZUZ2VRU2hZd2Q4YnEyQ1VUYWxrQ2FhNzFxbG91aWxaOWsxYw?oc=5",
-        "score": 1,
+        "title": "Closing Bell: Nifty above 25,900, Sensex gains 766 pts led by auto, banking stocks; IT drags",
+        "source": "Moneycontrol.com",
+        "link": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQUF9ncUpXRnVWR1ZGdWVUWHlKTFNlTEd3bVFkaVhsWVNGcDZVbUI0N0ZldkNZRHBSZmhCd1FGYXdhLWl0anBnT3MxUjhReTVkOWRTNXBDeklMbFZfLVF0c0wwSnJRaFhUbTlhNnh0bnFKc0tiMzdUR1RTcVdNUm9lQzFieUlnYndBLVdSVm5JbGRiT2pHUmQ0dDRySF9jWVhxTXc5Z1JfUFBNS3VlU3dEX3VCaFBKaHV0cEI3eDhVcHo4ZFFrckRtU3h0SVNKVDBOaWMwNFlEYXNlWml4RENPQXh5dTZFckhLcTA5WlN5YXFtdlFBamZET3BDejdTWHd2LVN4dXVjYXprbjlHVXVZUDVObllfR0tOTWgtd3lBcEhZYnPSAagCQVVfeXFMUHdCRzc0TmpNeVRJVTNmbFN1UUVFczJ1TENhazNXdFpYaDMwY05Jbl9PWF9lRTcyUXhMOGZqSlpBMEs3dm1zVmNkRG50bHBOX1ZCdjJoYWs0b1ZNclNGQ2FHbU9RSFBrUkhSRzdjeHpnS1BWLUZMcEhoalhnNW5EU3owNzJoTWFlUjhWTV8wTTRqUmM2NFo1WUJRZ1FfTjA2S041NURIOTlYOFJIMVdRV2VPV1F5LTVZV01LcG1LcGsyTW5fZ0JqYjVzaXRYblVTejI1My1mWXUxMjAycHJ6ektkekUzREFieG13eGJJb2FXUEloV3paNF9NRU9KVUxSak4yUDhlNERpVzc0cmpqQ1lOY2dyVDJkMndQSFZMeWtrNktuZlNzUmY?oc=5",
+        "score": 0,
         "impact": "तटस्थ",
         "age_h": 15.9
       }
     ],
     "stale": false,
-    "as_of": "2026-12-12T02:41Z"
+    "as_of": "2026-12-12T02:42Z"
   },
   "trends": {
     "ok": true,
@@ -69122,10 +69122,10 @@
         "vol_data": false,
         "held_minutes": 250,
         "price_at_change": 25942.5508,
-        "price_after": null,
-        "move_pct": null,
-        "after_minutes": null,
-        "direction": null
+        "price_after": 25942.5508,
+        "move_pct": 0.0,
+        "after_minutes": 1,
+        "direction": "लगभग स्थिर"
       },
       {
         "time": "2026-12-12T02:41Z",
@@ -69138,10 +69138,10 @@
         "vol_data": false,
         "held_minutes": 40,
         "price_at_change": 64602.25,
-        "price_after": null,
-        "move_pct": null,
-        "after_minutes": null,
-        "direction": null
+        "price_after": 64602.25,
+        "move_pct": 0.0,
+        "after_minutes": 1,
+        "direction": "लगभग स्थिर"
       }
     ],
     "watch": [
