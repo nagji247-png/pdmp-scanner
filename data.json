@@ -65262,7 +65262,7 @@
     "daily_status_note": "दैनिक औसत अधूरा (समय-सीमा पार: 09:30, 11:30, 13:30; बाकी: 07:30, 20:30)"
   },
   "crowd_mood_seed": {
-    "requested": true,
+    "requested": false,
     "request_token": "2026-12-12T01:16:19.105187+00:00",
     "ok": true,
     "source_data_time": "2026-12-12T01:12:00+00:00",
@@ -65547,12 +65547,343 @@
         "today_pct": null,
         "yesterday_pct": null
       }
-    ]
+    ],
+    "status": "complete"
   },
   "crowd_mood": {
-    "ok": false,
+    "ok": true,
     "stale": false,
-    "error": "नई Crowd Mood reading तैयार हो रही है"
+    "source": "Google Trends · PDMP validated 35-phrase NIFTY scan",
+    "source_data_time": "2026-12-12T01:12:00+00:00",
+    "valid_until_utc": "2026-12-12T02:00:00+00:00",
+    "source_timeframe": "now 1-d",
+    "today_basis": "now_1d_35_phrase_scan",
+    "bullish_pct": 51.2,
+    "bearish_pct": 48.8,
+    "bull_score_pct": 1.7,
+    "bear_score_pct": 1.6,
+    "neutral_score_pct": 96.6,
+    "state": "BULLISH",
+    "crowd_bull_pct": 51.2,
+    "crowd_label": "BULLISH",
+    "bull_sum_pct": 0.42,
+    "bear_sum_pct": 0.4,
+    "neutral_sum_pct": 23.54,
+    "crowd_terms": [
+      {
+        "term": "nifty today",
+        "dir": "neutral",
+        "now": 15.77,
+        "avg": 15.77,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "sensex live",
+        "dir": "neutral",
+        "now": 5.48,
+        "avg": 5.48,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "stock market today",
+        "dir": "neutral",
+        "now": 2.29,
+        "avg": 2.29,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "शेयर बाजार में गिरावट",
+        "dir": "bear",
+        "now": 0.1,
+        "avg": 0.1,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "stocks to buy",
+        "dir": "bull",
+        "now": 0.08,
+        "avg": 0.08,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "share market tezi",
+        "dir": "bull",
+        "now": 0.08,
+        "avg": 0.08,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "sensex crash",
+        "dir": "bear",
+        "now": 0.08,
+        "avg": 0.08,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "nifty rally",
+        "dir": "bull",
+        "now": 0.06,
+        "avg": 0.06,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "nifty fall",
+        "dir": "bear",
+        "now": 0.06,
+        "avg": 0.06,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "Nifty buy on dip",
+        "dir": "bull",
+        "now": 0.05,
+        "avg": 0.05,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market fall",
+        "dir": "bear",
+        "now": 0.05,
+        "avg": 0.05,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market crash",
+        "dir": "bear",
+        "now": 0.05,
+        "avg": 0.05,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "सेंसेक्स में तेजी",
+        "dir": "bull",
+        "now": 0.03,
+        "avg": 0.03,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "निफ्टी ऊपर जाएगा",
+        "dir": "bull",
+        "now": 0.03,
+        "avg": 0.03,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "शेयर खरीदने चाहिए",
+        "dir": "bull",
+        "now": 0.03,
+        "avg": 0.03,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market recovery",
+        "dir": "bull",
+        "now": 0.02,
+        "avg": 0.02,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "stock market rally",
+        "dir": "bull",
+        "now": 0.02,
+        "avg": 0.02,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market upar jayega",
+        "dir": "bull",
+        "now": 0.02,
+        "avg": 0.02,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "बाजार में गिरावट",
+        "dir": "bear",
+        "now": 0.02,
+        "avg": 0.02,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "nifty correction",
+        "dir": "bear",
+        "now": 0.02,
+        "avg": 0.02,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "stock market crash",
+        "dir": "bear",
+        "now": 0.02,
+        "avg": 0.02,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market rally",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "nifty breakout",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "stock market gains",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "निफ्टी में तेजी",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "sensex rally",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "nifty record high",
+        "dir": "bull",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market correction",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "बाजार में बिकवाली",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "sensex correction",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "nifty sell on rise",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "तेजी पर बिकवाली",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "सेंसेक्स में भारी गिरावट",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "market girawat",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      },
+      {
+        "term": "शेयर बाज़ार गिरावट",
+        "dir": "bear",
+        "now": 0.0,
+        "avg": 0.0,
+        "today_pct": null,
+        "yesterday_pct": null
+      }
+    ],
+    "queries_total": 35,
+    "source_scan": {
+      "phrase_count": 35,
+      "bullish_phrase_count": 16,
+      "bearish_phrase_count": 16,
+      "neutral_phrase_count": 3,
+      "request_groups_total": 10,
+      "requests_completed": 10,
+      "route": "pdmp_validated_10_group_35_keyword_scan"
+    },
+    "formula": "each phrase contributes its NIFTY-anchor-relative 24h search weight to its approved bull/bear/neutral group; directional mood normalizes bull versus bear only",
+    "question_highlights": {
+      "ok": true,
+      "source_timeframe": "now 1-d",
+      "anchor": "nifty",
+      "source_data_time": "2026-12-12T01:20:00+00:00",
+      "items": [
+        {
+          "term": "kya share market girega",
+          "direction": "bearish",
+          "interest": 0.0
+        },
+        {
+          "term": "kya share market upar jayega",
+          "direction": "bullish",
+          "interest": 0.0
+        }
+      ],
+      "basis": "separate_nifty_anchor_relative_question_interest_not_in_35_phrase_percentages",
+      "valid_until_utc": "2026-12-12T02:00:00+00:00"
+    },
+    "combined_ok": false,
+    "combined_basis": "equal_weight_three_way_search_mix_and_question_interest"
   },
   "component_score_method": {
     "mode": "per_asset_verified_components_shadow",
