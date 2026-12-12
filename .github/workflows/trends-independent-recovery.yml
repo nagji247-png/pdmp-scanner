@@ -1,9 +1,10 @@
-name: Google Trends Scheduled Recovery
+name: Google Trends Scheduled Trigger and Recovery
 
 on:
-  # हर मूल Google Trends स्लॉट के ठीक 20 मिनट बाद केवल एक जाँच।
-  # IST: 07:50, 09:50, 11:50, 13:50, 20:50.
+  # 13:30 IST का स्वतंत्र प्राथमिक ट्रिगर; अन्य स्लॉट की 20-मिनट बाद एकबारगी जाँच।
+  # IST: primary 13:30; recovery 07:50, 09:50, 11:50, 13:50, 20:50.
   schedule:
+    - cron: "0 8 * * *"
     - cron: "20 2 * * *"
     - cron: "20 4 * * *"
     - cron: "20 6 * * *"
@@ -29,6 +30,7 @@ jobs:
         with:
           script: |
             const cronToSlot = {
+              "0 8 * * *": "1330",
               "20 2 * * *": "0730",
               "20 4 * * *": "0930",
               "20 6 * * *": "1130",
@@ -51,9 +53,9 @@ jobs:
               "2030": "0 15 * * *",
             }[slot];
 
-            // GitHub's scheduled event may be delayed. Look for the exact
-            // original cron run; never treat an unrelated 30-minute PDMP run
-            // as the Trends slot run.
+            // The 13:30 primary trigger is intentionally independent of scan.yml.
+            // Other recovery checks look for the exact original scan cron run;
+            // never treat an unrelated 30-minute PDMP run as the Trends slot run.
             const runs = await github.paginate(
               github.rest.actions.listWorkflowRuns,
               {
