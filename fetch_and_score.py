@@ -7074,7 +7074,7 @@ def main():
         market_news["as_of"] = updated
     result["market_news"] = market_news
 
-    # Google Trends केवल workflow के चार तय स्लॉट पर चलाएँ: 09:15, 11:00, 13:00 और 19:00 IST.
+    # Google Trends केवल पाँच तय IST स्लॉट पर चलाएँ: 07:30, 09:30, 11:30, 13:30 और 20:30.
     # बाकी हर 30-मिनट वाले PDMP रन में पिछली रीडिंग को दोबारा fetch न करें।
     previous_trends = previous.get("trends") or {}
     previous_crowd_terms = previous_trends.get("crowd_terms") or []
@@ -7099,7 +7099,7 @@ def main():
     # A scheduled event is not a valid slot merely because its cron label matches.
     # Verify the actual GitHub run time before making any Google Trends requests.
     if trends_scan and slot_id in slot_labels and not trends_slot_is_on_time(slot_id, now_utc, slot_labels):
-        print("Google Trends schedule ignored: actual IST run time is outside this slot and before/after its next scheduled slot.".format(slot_id))
+        print("Google Trends schedule ignored: slot={} actual IST run time is outside this slot and before/after its next scheduled slot.".format(slot_id))
         trends_scan = False
 
     if trends_scan:
