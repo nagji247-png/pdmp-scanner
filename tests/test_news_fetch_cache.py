@@ -96,19 +96,19 @@ class NewsFetchCacheTests(unittest.TestCase):
 
     def test_stale_majority_triggers_fallback_even_when_primary_feed_is_long(self):
         old_items = [
-            dict(self.headlines[0], title=f"Old Nifty market headline {i}",
+            dict(self.headlines[0], title=f"Old amber comet archive article {i} delta",
                  published_at=(self.now - timedelta(hours=30 + i)).isoformat().replace("+00:00", "Z"),
                  age_h=30 + i)
             for i in range(12)
         ]
         recent = [
-            dict(self.headlines[0], title=f"Recent unique Nifty story {i}",
+            dict(self.headlines[0], title=f"Recent silver river update {i} bravo",
                  published_at=(self.now - timedelta(hours=i + 1)).isoformat().replace("+00:00", "Z"),
                  age_h=i + 1)
             for i in range(3)
         ]
         fallback = [
-            dict(self.headlines[0], title=f"Fallback unique Nifty story {i}",
+            dict(self.headlines[0], title=f"Fallback copper mountain bulletin {i} charlie",
                  published_at=(self.now - timedelta(hours=i + 4)).isoformat().replace("+00:00", "Z"),
                  age_h=i + 4)
             for i in range(5)
@@ -124,13 +124,13 @@ class NewsFetchCacheTests(unittest.TestCase):
 
     def test_fallback_stops_after_eight_recent_headlines(self):
         primary = [
-            dict(self.headlines[0], title=f"Recent primary story {i}",
+            dict(self.headlines[0], title=f"Recent primary amber market {i} delta",
                  published_at=(self.now - timedelta(hours=i + 1)).isoformat().replace("+00:00", "Z"),
                  age_h=i + 1)
             for i in range(6)
         ]
         fallback = [
-            dict(self.headlines[0], title=f"Recent fallback story {i}",
+            dict(self.headlines[0], title=f"Fallback cobalt river shares {i} echo",
                  published_at=(self.now - timedelta(hours=i + 7)).isoformat().replace("+00:00", "Z"),
                  age_h=i + 7)
             for i in range(2)
