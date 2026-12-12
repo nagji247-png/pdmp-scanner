@@ -2,33 +2,42 @@ import pathlib
 import unittest
 
 
-WORKFLOW = pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "trends-independent-recovery.yml"
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SCAN = ROOT / ".github" / "workflows" / "scan.yml"
+RECOVERY = ROOT / ".github" / "workflows" / "trends-independent-recovery.yml"
+CROWD_REFRESH = ROOT / ".github" / "workflows" / "crowd-mood-v2-refresh.yml"
 
 
-class IndependentTrendsRecoveryWorkflowTests(unittest.TestCase):
-    def test_backup_checks_run_after_all_five_ist_slots(self):
-        text = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn('- cron: "5,15,30,40 2,4,6,8,15 * * *"', text)
+class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
+    def test_only_the_five_fixed_ist_schedule_crons_enable_google_trends(self):
+        text = SCAN.read_text(encoding="utf-8")
+        for cron in (
+            'github.event.schedule == \'0 2 * * *\'',
+            'github.event.schedule == \'0 4 * * *\'',
+            'github.event.schedule == \'0 6 * * *\'',
+            'github.event.schedule == \'0 8 * * *\'',
+            'github.event.schedule == \'0 15 * * *\'',
+        ):
+            self.assertGreaterEqual(text.count(cron), 3)
+        self.assertNotIn("trends-slot-recovery", text)
+        self.assertNotIn("github.event_name == 'workflow_dispatch' ||", text)
 
-    def test_recovery_is_dispatch_only_and_does_not_call_google_directly(self):
-        text = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn('event_type": "trends-slot-recovery"', text)
-        self.assertIn("raw.githubusercontent.com", text)
-        self.assertNotIn("trends.google.com", text)
-        self.assertNotIn("pytrends", text)
+    def test_crowd_mood_runs_inside_the_same_five_scheduled_pdmp_runs(self):
+        text = SCAN.read_text(encoding="utf-8")
+        self.assertIn("name: Refresh Crowd Mood in the same scheduled Trends run", text)
+        self.assertIn("run: python crowd_mood_v2.py", text)
+        self.assertIn("continue-on-error: true", text)
+        self.assertIn("github.event_name == 'schedule' &&", text)
 
-    def test_duplicate_and_invalid_recovery_is_guarded(self):
-        text = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("if valid_success(record):", text)
-        self.assertIn("if active:", text)
-        self.assertIn("len(recent_recoveries) >= 3", text)
-        self.assertIn("8 * 60", text)
+    def test_extra_polling_and_recovery_workflows_are_removed(self):
+        self.assertFalse(RECOVERY.exists())
+        self.assertFalse(CROWD_REFRESH.exists())
 
-    def test_only_allowlisted_slots_can_be_recovered(self):
-        text = WORKFLOW.read_text(encoding="utf-8")
-        for slot in ('"0730"', '"0930"', '"1130"', '"1330"', '"2030"'):
-            self.assertIn(slot, text)
-        self.assertNotIn('"1500"', text)
+    def test_watchdog_and_manual_pdmp_runs_remain_non_trends_runs(self):
+        text = SCAN.read_text(encoding="utf-8")
+        self.assertIn("types: [scan-watchdog]", text)
+        self.assertNotIn("workflow_dispatch' ||", text)
+        self.assertNotIn("trends-slot-recovery", text)
 
 
 if __name__ == "__main__":
