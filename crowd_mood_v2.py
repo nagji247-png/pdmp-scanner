@@ -484,6 +484,8 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
     # A failed scheduled run must hide the previous Crowd Mood immediately.
     try:
         mood = _validated_35_phrase_seed(seed)
+        mood["scan_id"] = str(seed.get("scan_id") or seed.get("request_token") or "")
+        mood["scheduled_slot_id"] = seed.get("scheduled_slot_id")
         # The validated 35-phrase scan is the primary Crowd Mood source.
         # Question Highlights are supplemental: their failure must hide the
         # Trap Detector inputs, not discard a valid 35-phrase Mood reading.
@@ -548,32 +550,25 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             f"combined={mood.get('combined_ok') is True}"
         )
     except Exception as exc:
-        previous_trends = seed.get("previous_trends_snapshot") or {}
-        previous_mood = seed.get("previous_crowd_mood_snapshot") or {}
-        if isinstance(previous_trends, dict) and previous_trends.get("ok") is True:
-            previous_trends = dict(previous_trends)
-            previous_trends["stale"] = False
-            data["trends"] = previous_trends
-        else:
-            data["trends"] = {
-                "ok": False, "stale": False,
-                "error": "एक ही समय की तीनों Google Trends readings उपलब्ध नहीं हुईं",
-            }
-        if isinstance(previous_mood, dict) and previous_mood.get("ok") is True:
-            previous_mood = dict(previous_mood)
-            previous_mood["stale"] = False
-            previous_mood["refresh_error"] = f"{type(exc).__name__}: {str(exc)[:220]}"
-            data["crowd_mood"] = previous_mood
-            print("CROWD_MOOD_35_PHRASE_FAILED: previous three-panel snapshot restored")
-        else:
-            data["crowd_mood"] = {
-                "ok": False, "stale": False,
-                "error": f"Crowd Mood 35-phrase validation failed: {type(exc).__name__}: {str(exc)[:220]}",
-                "question_highlights": {"ok": False, "items": []},
-            }
-        seed["requested"] = False
-        seed["status"] = "failed_35_phrase_validation"
-        print(f"CROWD_MOOD_35_PHRASE_FAILED reason={type(exc).__name__}: {str(exc)[:320]}")
+        # Never restore an older snapshot after this requested scan failed.
+        # All three dashboard panels must become unavailable together.
+        error = f"{type(exc).__name__}: {str(exc)[:220]}"
+        data["trends"] = {
+            "ok": False, "stale": False, "cached": False,
+            "scan_status": "failed",
+            "scan_id": str(seed.get("scan_id") or seed.get("request_token") or ""),
+            "scheduled_slot_id": seed.get("scheduled_slot_id"),
+            "error": error,
+        }
+        data["crowd_mood"] = {
+            "ok": False, "stale": False,
+            "scan_status": "failed",
+            "scan_id": str(seed.get("scan_id") or seed.get("request_token") or ""),
+            "scheduled_slot_id": seed.get("scheduled_slot_id"),
+            "error": f"Crowd Mood 35-phrase validation failed: {error}",
+            "question_highlights": {"ok": False, "items": []},
+        }
+        print(f"CROWD_MOOD_35_PHRASE_FAILED: {error}")
 
     seed.pop("previous_trends_snapshot", None)
     seed.pop("previous_crowd_mood_snapshot", None)
