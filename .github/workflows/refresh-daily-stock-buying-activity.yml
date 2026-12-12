@@ -48,6 +48,8 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
+      - name: Install NSE archive dependency
+        run: python -m pip install requests
 
       # OI EOD archive is the reliable trigger for the newest completed F&O session.
       # If the matching CM file is missing, fetch only that exact exchange date before
