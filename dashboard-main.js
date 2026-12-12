@@ -923,13 +923,15 @@ function card(name, d, participantOI, observedAt) {
   const sign = hasChange && Number(d.change_pct) > 0 ? "+" : "";
   const sScore = (shownScore > 0 ? "+" : "") + shownScore;
 
-  const nowMs = Date.now();
-  const allHeads = (d.headlines || []).filter(h => {
-    const publishedMs = Date.parse(h && h.published_at || "");
-    if (!Number.isFinite(publishedMs)) return false;
-    const ageMs = nowMs - publishedMs;
-    return ageMs >= -5 * 60 * 1000 && ageMs <= 24 * 60 * 60 * 1000;
-  });
+  const allHeads = (d.headlines || []).slice().sort((a, b) => {
+    const aTime = Date.parse(a && a.published_at || "");
+    const bTime = Date.parse(b && b.published_at || "");
+    const aValid = Number.isFinite(aTime), bValid = Number.isFinite(bTime);
+    if (aValid && bValid) return bTime - aTime;
+    if (aValid) return -1;
+    if (bValid) return 1;
+    return 0;
+  }).slice(0, 8);
   const heads = allHeads.map(h => `
     <div class="hl">
       <div class="hl-title"><span class="hl-score ${scoreClass(h.score)}">${h.score > 0 ? "+" : ""}${h.score}</span>${h.link ? `<a href="${esc(h.link)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>` : esc(h.title)}</div>
