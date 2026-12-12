@@ -25,7 +25,7 @@ class MarketActivityDashboardTests(unittest.TestCase):
     def test_market_activity_remains_separate_and_pre_fpi_drilldown(self):
         self.assertIn('id="market-activity"', self.dashboard)
         self.assertIn('src="dashboard-main.js?v=1" defer></script>', self.dashboard)
-        self.assertIn('src="market-activity.js?v=20"', self.dashboard)
+        self.assertIn('src="market-activity.js?v=21"', self.dashboard)
         self.assertIn('id="fpi-sector-tilt"', self.dashboard)
         self.assertLess(self.dashboard.index('id="fpi-sector-tilt"'),
                         self.dashboard.index('id="market-activity-panel"'))
@@ -45,6 +45,11 @@ class MarketActivityDashboardTests(unittest.TestCase):
         self.assertIn("retail_mood", self.market_data)
         self.assertIn('fetchJson("fpi-sector-data.json?t="+Date.now(),"FPI data",12000)', self.market_activity)
         self.assertIn("FPI and drawings are supplementary: neither may delay the sector radar.", self.market_activity)
+        self.assertIn('if("IntersectionObserver" in window)', self.market_activity)
+        self.assertIn('activityObserver.observe(root)', self.market_activity)
+        self.assertIn("window.__TRINETRA_LOAD_MARKET_ACTIVITY_DATA__=loadMarketActivityData", self.market_activity)
+        self.assertIn("window.__TRINETRA_LOAD_MARKET_ACTIVITY_DATA__", self.fpi_script)
+        self.assertNotIn("loadData();window.setInterval", self.fpi_script)
         self.assertIn("window.__TRINETRA_MA_STARTED__=true;", self.market_activity)
         self.assertIn("Market Activity अभी शुरू नहीं हो पाया।", self.dashboard)
         self.assertNotIn("KNOW YOUR STOCK", self.market_activity)
@@ -64,12 +69,12 @@ class MarketActivityDashboardTests(unittest.TestCase):
         self.assertNotIn("Object.keys(marketData&&marketData.instruments||{}).filter", self.market_activity)
         self.assertIn("coverageCaution(d,s.rows.length)", self.market_activity)
         self.assertIn("दिशा केवल उपलब्ध ", self.market_activity)
-        self.assertIn("src=\"market-activity.js?v=20\"", self.dashboard)
+        self.assertIn("src=\"market-activity.js?v=21\"", self.dashboard)
 
     def test_fpi_eye_is_inline_between_sector_name_and_net_amount(self):
         self.assertIn('class="fpi-eye" data-fpi-sector-eye=', self.dashboard_main)
         self.assertIn('title="इस सेक्टर के स्टॉक देखें">👁️</button><b class="', self.dashboard_main)
-        self.assertIn('<script src="fpi-sector-tilt.js?v=8" defer></script>', self.dashboard)
+        self.assertIn('<script src="fpi-sector-tilt.js?v=9" defer></script>', self.dashboard)
 
     def test_fpi_sector_popup_uses_verified_sector_master(self):
         for text in ("nse-fo-stock-sector-master.json", "data-fpi-sector-eye",
@@ -94,7 +99,7 @@ class MarketActivityDashboardTests(unittest.TestCase):
                      "Price & Trading Activity", "पुराना रिकॉर्ड",
                      "डेटा उपलब्ध नहीं", "TradingView Chart खोलें"):
             self.assertIn(text, self.fpi_script)
-        self.assertIn("window.setInterval(loadData,5*60*1000)", self.fpi_script)
+        self.assertIn("window.setInterval(function(){loadData(true);},5*60*1000)", self.fpi_script)
 
 
     def test_latest_activity_alerts_reserve_visible_slots_for_high_watch_and_flow(self):
