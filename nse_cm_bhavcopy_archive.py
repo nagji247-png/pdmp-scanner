@@ -277,8 +277,10 @@ def main():
         target = min(args.backfill_sessions, KEEP_SESSIONS)
         day = latest_completed_session_date()
         calendar_days = 0
+        special_sessions = calendar.get("special_sessions", {}) if isinstance(calendar, dict) else {}
         while len(existing_dates) < target and calendar_days < 500:
-            if day.weekday() < 5 and day.isoformat() not in existing_dates:
+            is_candidate_session = day.weekday() < 5 or day.isoformat() in special_sessions
+            if is_candidate_session and day.isoformat() not in existing_dates:
                 try:
                     result = capture_one(archive, day, calendar=calendar)
                     if result.get("status") == "captured":
