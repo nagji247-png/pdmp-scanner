@@ -15,7 +15,7 @@ class WatchdogWorkflowConfigTests(unittest.TestCase):
         self.assertIn('event_type": "scan-watchdog"', watchdog)
         self.assertIn("repository_dispatch:", scan)
         self.assertIn("scan-watchdog", scan)
-        self.assertIn("scheduled-trends-recovery", scan)
+        self.assertNotIn("scheduled-trends-recovery", scan)
         # Legacy watchdog recovery must not trigger an extra Google Trends scan.
         self.assertNotIn("trends-slot-recovery", scan)
 
