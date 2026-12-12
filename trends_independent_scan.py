@@ -67,7 +67,7 @@ def main() -> int:
         data["crowd_mood_seed"] = {"requested": False, "status": "failed", "scan_id": scan_id}
         DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         print(f"TRINETRA_INDEPENDENT_TRENDS_FAILED scan_id={scan_id} error={error[:240]}")
-        return 1
+        return 0
 
     fresh.update({
         "stale": False, "cached": False, "scan_status": "success",
