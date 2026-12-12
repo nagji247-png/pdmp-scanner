@@ -7299,7 +7299,7 @@ def main():
     # A separately published, fully validated 24h Crowd Mood reading is also a
     # Main Score source. Select the newest valid observation; do not combine sources.
     # Capture a Crowd Mood-only seed from the fresh internal scan before Main Score
-    # can select an external Trends source. Supplemental phrases run in a separate workflow.
+    # can select an external Trends source. Supplemental phrases run in this same scheduled PDMP job.
     isolated_crowd_mood_seed = (
         {
             "requested": True,
@@ -7386,8 +7386,8 @@ def main():
 
     result["trends"] = trends
     result["crowd_mood_seed"] = isolated_crowd_mood_seed
-    # A scheduled Trends attempt hides the prior Crowd Mood immediately; a separate
-    # bounded workflow publishes the new 50-phrase result. Non-Trends scans retain it.
+    # A scheduled Trends attempt hides the prior Crowd Mood immediately; the same
+    # scheduled PDMP job publishes the new 35-phrase result. Non-Trends scans retain it.
     result["crowd_mood"] = (
         {"ok": False, "stale": False, "error": "नई Crowd Mood reading तैयार हो रही है"}
         if trends_scan else previous.get("crowd_mood", {"ok": False, "stale": False})
