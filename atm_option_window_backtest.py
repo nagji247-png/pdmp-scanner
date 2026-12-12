@@ -81,20 +81,18 @@ def score_window(previous_record, signal_record, symbol, spot_close, steps):
     current_strikes = sorted({strike for exp, strike, _side in current if exp == expiry})
     if not current_strikes: return {"available": False, "reason": "no_listed_strikes_for_expiry"}
     atm = min(current_strikes, key=lambda strike: (abs(strike - spot_close), strike))
-    atm_index = current_strikes.index(atm)
-    selected = current_strikes[max(0, atm_index-steps):atm_index+steps+1]
-    required = 2*steps+1
     expected_step = EXPECTED_STRIKE_STEP.get(symbol)
     if expected_step is None:
         return {"available": False, "reason": "unknown_official_strike_step", "expiry": expiry}
-    if any(abs((right-left)-expected_step) > 1e-6 for left, right in zip(selected, selected[1:])):
-        return {"available": False, "reason": "non_contiguous_strike_ladder",
-                "atm_strike": atm, "selected_strikes": selected,
-                "expected_strike_step": expected_step, "expiry": expiry}
-    if len(selected) != required:
+    required = 2*steps+1
+    # Keep the ATM rule unchanged (nearest listed current strike to official
+    # spot close), but construct the expected grid mathematically. A wholly
+    # absent strike must remain visible instead of disappearing from the ladder.
+    selected = [round(atm + offset*expected_step, 4) for offset in range(-steps, steps+1)]
+    if selected[0] < current_strikes[0] or selected[-1] > current_strikes[-1]:
         return {"available": False, "reason": "insufficient_symmetric_strike_coverage",
-                "atm_strike": atm, "available_strikes": len(selected), "required_strikes": required,
-                "expiry": expiry}
+                "atm_strike": atm, "selected_strikes": selected,
+                "required_strikes": required, "expiry": expiry}
     totals = {side: {"bullish_oi_change": 0, "bearish_oi_change": 0, "classified_contracts": 0}
               for side in ("CE", "PE")}
     category_totals, matched = {}, 0
@@ -107,7 +105,7 @@ def score_window(previous_record, signal_record, symbol, spot_close, steps):
                           "classified_contracts": 0} for side in ("CE", "PE")}}
         for name, low, high in DISTANCE_BANDS if high <= steps
     }
-    contract_details = []
+    contract_details, expected_contracts, missing_contracts = [], [], []
     for strike_index, strike in enumerate(selected):
         distance = abs(strike_index - steps)
         band_name = next(name for name, low, high in DISTANCE_BANDS if low <= distance <= high)
@@ -115,8 +113,17 @@ def score_window(previous_record, signal_record, symbol, spot_close, steps):
         for side in ("CE", "PE"):
             key = (expiry, strike, side)
             before, after = previous.get(key), current.get(key)
-            if before is None or after is None:
-                return {"available": False, "reason": "incomplete_contract_pair", "expiry": expiry}
+            if before is None and after is None: availability = "MISSING_BOTH"
+            elif before is None: availability = "MISSING_PREVIOUS"
+            elif after is None: availability = "MISSING_CURRENT"
+            else: availability = "MATCHED"
+            expected = {"expiry": expiry, "strike": strike, "side": side,
+                "distance_from_atm_steps": distance, "distance_band": band_name,
+                "availability": availability}
+            expected_contracts.append(expected)
+            if availability != "MATCHED":
+                missing_contracts.append(expected)
+                continue
             matched += 1
             band["matched_contracts"] += 1
             premium_change = after["close"] - before["close"]
@@ -177,11 +184,22 @@ def score_window(previous_record, signal_record, symbol, spot_close, steps):
     bull = sum(x["bullish_oi_change"] for x in totals.values())
     bear = sum(x["bearish_oi_change"] for x in totals.values())
     net, classified = bull-bear, sum(x["classified_contracts"] for x in totals.values())
+    if missing_contracts:
+        return {"available": False, "reason": "incomplete_contract_pair",
+            "expiry": expiry, "spot_close": round(spot_close, 6), "atm_strike": atm,
+            "window_steps_each_side": steps, "selected_strikes": selected,
+            "expected_contract_count": len(expected_contracts),
+            "matched_contracts": matched, "missing_contract_count": len(missing_contracts),
+            "expected_contracts": expected_contracts, "missing_contracts": missing_contracts,
+            "contract_details": contract_details}
     result = {"available": classified > 0,
         "reason": None if classified else "no_contracts_with_nonzero_premium_and_OI_changes",
         "expiry": expiry, "spot_close": round(spot_close, 6), "atm_strike": atm,
         "window_steps_each_side": steps, "selected_strikes": selected,
-        "matched_contracts": matched, "classified_contracts": classified,
+        "expected_contract_count": len(expected_contracts),
+        "matched_contracts": matched, "missing_contract_count": 0,
+        "expected_contracts": expected_contracts, "missing_contracts": [],
+        "classified_contracts": classified,
         "classification_coverage_pct": round(100*classified/matched, 2) if matched else 0,
         "bullish_oi_change_quantity": bull, "bearish_oi_change_quantity": bear,
         "net_bullish_minus_bearish_quantity": net,
