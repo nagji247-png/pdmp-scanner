@@ -51,12 +51,14 @@ def main() -> int:
             data["trends"] = {
                 "ok": False, "stale": False, "cached": False,
                 "scan_status": "failed", "scan_id": scan_id,
-                "scan_started_at": now.isoformat(), "scheduled_slot_id": slot_id,
+                "scan_started_at": now.isoformat(), "scan_completed_at": now.isoformat(),
+                "scheduled_slot_id": slot_id,
                 "scan_trigger": "scheduled", "error": error,
             }
             data["crowd_mood"] = {
                 "ok": False, "stale": False, "scan_status": "failed",
                 "scan_id": scan_id, "scan_started_at": now.isoformat(),
+                "scan_completed_at": now.isoformat(),
                 "scheduled_slot_id": slot_id, "error": error,
                 "question_highlights": {"ok": False, "items": []},
             }
@@ -85,13 +87,14 @@ def main() -> int:
         data["trends"] = {
             "ok": False, "stale": False, "cached": False,
             "scan_status": "failed", "scan_id": scan_id,
-            "scan_started_at": now.isoformat(),
+            "scan_started_at": now.isoformat(), "scan_completed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
             "scheduled_slot_id": slot_id, "scan_trigger": "scheduled" if slot_id else "manual",
             "error": error,
         }
         data["crowd_mood"] = {
             "ok": False, "stale": False, "scan_status": "failed",
             "scan_id": scan_id, "scan_started_at": now.isoformat(),
+            "scan_completed_at": data["trends"]["scan_completed_at"],
             "scheduled_slot_id": slot_id, "error": error,
             "question_highlights": {"ok": False, "items": []},
         }
@@ -121,12 +124,21 @@ def main() -> int:
         raise SystemExit("Crowd Mood refresh did not process the requested Trends scan")
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     mood = data.get("crowd_mood") or {}
+    completed_at = dt.datetime.now(dt.timezone.utc).isoformat()
     if mood.get("ok") is not True or mood.get("combined_ok") is not True:
+        for panel in (data.get("trends") or {}, mood):
+            panel["scan_id"] = scan_id
+            panel["scan_started_at"] = now.isoformat()
+            panel["scan_completed_at"] = completed_at
+            panel["scheduled_slot_id"] = slot_id
+            panel["scan_status"] = "failed"
+        DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\\n", encoding="utf-8")
         print(f"TRINETRA_INDEPENDENT_TRENDS_FAILED scan_id={scan_id} reason=crowd_mood_validation")
         return 0
     for panel in (data.get("trends") or {}, mood):
         panel["scan_id"] = scan_id
         panel["scan_started_at"] = now.isoformat()
+        panel["scan_completed_at"] = completed_at
         panel["scheduled_slot_id"] = slot_id
         panel["scan_status"] = "success"
     data["trends"]["scan_trigger"] = "scheduled" if slot_id else "manual"
