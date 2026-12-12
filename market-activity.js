@@ -311,10 +311,13 @@ fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw Error(label+" HTTP
 }
 
 function loadMarketActivityData(force){
+var current=window.__TRINETRA_DASHBOARD_DATA__;
+if(current&&current.market_activity_quotes)return Promise.resolve(current);
+if(window.__TRINETRA_DASHBOARD_DATA_PROMISE__)return window.__TRINETRA_DASHBOARD_DATA_PROMISE__;
 if(force||!window.__TRINETRA_MARKET_ACTIVITY_DATA_PROMISE__){
-var promise=fetchJson("market-activity-data.json?t="+Date.now(),"Market data",15000);
+var promise=fetchJson("data.json?t="+Date.now(),"Dashboard data",15000);
 window.__TRINETRA_MARKET_ACTIVITY_DATA_PROMISE__=promise;
-promise.catch(function(){if(window.__TRINETRA_MARKET_ACTIVITY_DATA_PROMISE__===promise)window.__TRINETRA_MARKET_ACTIVITY_DATA_PROMISE__=null;});
+promise.then(function(value){window.__TRINETRA_DASHBOARD_DATA__=value;}).catch(function(){if(window.__TRINETRA_MARKET_ACTIVITY_DATA_PROMISE__===promise)window.__TRINETRA_MARKET_ACTIVITY_DATA_PROMISE__=null;});
 }
 return window.__TRINETRA_MARKET_ACTIVITY_DATA_PROMISE__;
 }
