@@ -54,12 +54,13 @@ class TrendsSlotGraceTests(unittest.TestCase):
         result = expire_pending_trends_slots(state, now, self.LABELS)
         for slot_id, label in self.LABELS.items():
             with self.subTest(slot=slot_id):
-                expected = "pending" if slot_id == "2030" else "missed"
-                self.assertEqual(result["slots"][slot_id]["status"], expected)
+                if slot_id == "2030":
+                    self.assertNotIn(slot_id, result["slots"])
+                    continue
+                self.assertEqual(result["slots"][slot_id]["status"], "missed")
                 self.assertEqual(result["slots"][slot_id]["time"], label)
-                if expected == "missed":
-                    self.assertTrue(result["slots"][slot_id].get("checked_at"))
-                    self.assertIn("अगला निर्धारित", result["slots"][slot_id]["error"])
+                self.assertTrue(result["slots"][slot_id].get("checked_at"))
+                self.assertIn("अगला निर्धारित", result["slots"][slot_id]["error"])
 
     def test_expired_slot_becomes_missed_even_if_record_was_pending(self):
         now = dt.datetime(2026, 11, 30, 10, 1, tzinfo=self.IST)
