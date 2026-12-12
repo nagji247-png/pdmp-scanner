@@ -94,6 +94,52 @@ class NewsFetchCacheTests(unittest.TestCase):
         self.assertEqual(len(snapshot["headlines"]), 3)
         self.assertEqual(snapshot["headlines"][0]["title"], extra_one["title"])
 
+    def test_stale_majority_triggers_fallback_even_when_primary_feed_is_long(self):
+        old_items = [
+            dict(self.headlines[0], title=f"Old Nifty market headline {i}",
+                 published_at=(self.now - timedelta(hours=30 + i)).isoformat().replace("+00:00", "Z"),
+                 age_h=30 + i)
+            for i in range(12)
+        ]
+        recent = [
+            dict(self.headlines[0], title=f"Recent unique Nifty story {i}",
+                 published_at=(self.now - timedelta(hours=i + 1)).isoformat().replace("+00:00", "Z"),
+                 age_h=i + 1)
+            for i in range(3)
+        ]
+        fallback = [
+            dict(self.headlines[0], title=f"Fallback unique Nifty story {i}",
+                 published_at=(self.now - timedelta(hours=i + 4)).isoformat().replace("+00:00", "Z"),
+                 age_h=i + 4)
+            for i in range(5)
+        ]
+        with patch("fetch_and_score.fetch_news", side_effect=[old_items + recent, fallback]) as fetch:
+            snapshot = fetch_news_snapshot(
+                "nifty news", {}, self.now,
+                extra_queries=["focused fallback", "second fallback"],
+            )
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(snapshot["status"], "fresh")
+        self.assertEqual(sum(1 for h in snapshot["headlines"] if h["age_h"] <= 24), 8)
+
+    def test_fallback_stops_after_eight_recent_headlines(self):
+        primary = [
+            dict(self.headlines[0], title=f"Recent primary story {i}",
+                 published_at=(self.now - timedelta(hours=i + 1)).isoformat().replace("+00:00", "Z"),
+                 age_h=i + 1)
+            for i in range(6)
+        ]
+        fallback = [
+            dict(self.headlines[0], title=f"Recent fallback story {i}",
+                 published_at=(self.now - timedelta(hours=i + 7)).isoformat().replace("+00:00", "Z"),
+                 age_h=i + 7)
+            for i in range(2)
+        ]
+        with patch("fetch_and_score.fetch_news", side_effect=[primary, fallback]) as fetch:
+            fetch_news_snapshot("nifty news", {}, self.now,
+                                extra_queries=["focused fallback", "second fallback"])
+        self.assertEqual(fetch.call_count, 2)
+
     def test_sufficient_recent_primary_result_skips_fallback_searches(self):
         categories = ["market", "bank", "stocks", "shares", "index", "futures", "options", "trading"]
         markers = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "theta", "omega"]
