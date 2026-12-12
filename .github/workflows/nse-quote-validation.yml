@@ -27,6 +27,25 @@ jobs:
         run: python -m py_compile fetch_and_score.py trinetra_data.py backtest_participant_oi.py
       - name: Test official NSE daily MCAP ZIP parser
         run: python -m unittest discover -s tests -p "test_trinetra_nse_market_cap_report.py" -v
+      # Live NSE archive access is diagnostic only; network/IP rate limits must not block parser validation.
+      - name: Diagnostic live NSE daily MCAP archive probe
+        if: always()
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json
+          import datetime as dt
+          import trinetra_data as data
+          result = data.get_nse_market_caps(today=dt.datetime.now(dt.timezone.utc).date(), lookback_days=10)
+          caps = result.get("market_caps") or {}
+          print("NSE_LIVE_MCAP_PROBE " + json.dumps({
+              "source": result.get("source"),
+              "as_of": result.get("as_of"),
+              "accepted_eq_listed_symbols": len(caps),
+              "sample_symbols": sorted(caps)[:12],
+              "status": "DATA_RETURNED" if caps else "NO_LIVE_DATA",
+          }, ensure_ascii=False))
+          PY
       - name: Test NSE market activity bulk and EOD quote parsing
         run: python -m unittest discover -s tests -p "test_market_activity_bulk_quotes.py" -v
       - name: Verify Google Trends 24-hour-only policy
