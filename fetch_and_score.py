@@ -7159,24 +7159,18 @@ def main():
             trends["cached"] = False
             trends["refresh_policy_hours"] = None
         else:
+            # A failed scheduled/manual attempt must never resurrect the previous
+            # successful reading. The next-slot visibility rule is enforced by
+            # the shared dashboard gate; this run publishes an explicit failure.
             prior_error = fresh_trends.get("error", "Google Trends की नई reading उपलब्ध नहीं")
-            if previous_trends.get("ok") and previous_trends_has_scores and not previous_trends_all_zero:
-                trends = dict(previous_trends)
-                trends["cached"] = True
-                trends["stale"] = False
-                trends["refresh_error"] = prior_error
-                trends["refresh_policy_hours"] = None
-                print("GOOGLE_TRENDS_REFRESH_FAILED: keeping previous successful scheduled reading")
-            else:
-                trends = {
-                    "ok": False, "stale": False, "cached": False,
-                    "error": prior_error
-                }
-            if is_google_trends_rate_limited(prior_error):
-                print(
-                    "Google Trends 429 retries exhausted; previous successful reading retained; "
-                    "no persistent cooldown was created"
-                )
+            trends = {
+                "ok": False, "stale": False, "cached": False,
+                "error": prior_error,
+                "scan_status": "failed",
+                "scan_id": os.getenv("TRENDS_SCAN_ID", ""),
+                "scheduled_slot_id": slot_id or None,
+            }
+            print("GOOGLE_TRENDS_REFRESH_FAILED: previous reading deliberately hidden")
     elif previous_trends.get("ok") and previous_trends_has_scores and not previous_trends_all_zero:
         trends = dict(previous_trends)
         trends["cached"] = True
@@ -7287,14 +7281,14 @@ def main():
         {
             "requested": True,
             "request_token": now_utc.isoformat(),
-            "ok": bool(trends.get("ok") and not trends.get("cached")
+            "scan_id": trends.get("scan_id") or os.getenv("TRENDS_SCAN_ID", ""),
+            "scheduled_slot_id": slot_id or None,
+            "ok": bool(trends_scan and trends.get("ok") and not trends.get("cached")
                        and isinstance(trends.get("crowd_terms"), list)),
             "source_data_time": trends.get("source_data_time") or trends.get("as_of"),
             "terms": trends.get("crowd_terms") if isinstance(trends.get("crowd_terms"), list) else [],
-            "previous_trends_snapshot": dict(previous_trends) if isinstance(previous_trends, dict) else {},
-            "previous_crowd_mood_snapshot": previous.get("crowd_mood") if isinstance(previous.get("crowd_mood"), dict) else {},
         }
-        if trends_scan and trends.get("ok") and not trends.get("cached") else
+        if trends_scan else
         previous.get("crowd_mood_seed")
         if isinstance(previous.get("crowd_mood_seed"), dict)
         else {"requested": False, "ok": False, "terms": []}
