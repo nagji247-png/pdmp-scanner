@@ -33,6 +33,37 @@ def main() -> int:
         raise SystemExit(f"Unsupported trigger for independent Trends scan: {event_name}")
 
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    if event_name == "schedule":
+        if slot_id is None:
+            raise SystemExit(f"Unrecognized scheduled Trends cron: {cron}")
+        slot_minutes = {"0730": 450, "0930": 570, "1130": 690, "1330": 810, "2030": 1230}
+        local_now = now.astimezone(ZoneInfo("Asia/Kolkata"))
+        current_minute = local_now.hour * 60 + local_now.minute
+        expected_minute = slot_minutes[slot_id]
+        later = [value for value in slot_minutes.values() if value > expected_minute]
+        next_minute = min(later) if later else expected_minute + 1440
+        delay_minutes = current_minute - expected_minute
+        if delay_minutes < 0 or delay_minutes > 15 or current_minute >= next_minute:
+            error = (
+                f"Scheduled slot {slot_id} arrived outside its one-time 15-minute "
+                f"execution window (actual IST {local_now:%H:%M}); no Google request made."
+            )
+            data["trends"] = {
+                "ok": False, "stale": False, "cached": False,
+                "scan_status": "failed", "scan_id": scan_id,
+                "scan_started_at": now.isoformat(), "scheduled_slot_id": slot_id,
+                "scan_trigger": "scheduled", "error": error,
+            }
+            data["crowd_mood"] = {
+                "ok": False, "stale": False, "scan_status": "failed",
+                "scan_id": scan_id, "scan_started_at": now.isoformat(),
+                "scheduled_slot_id": slot_id, "error": error,
+                "question_highlights": {"ok": False, "items": []},
+            }
+            data["crowd_mood_seed"] = {"requested": False, "status": "failed", "scan_id": scan_id}
+            DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\\n", encoding="utf-8")
+            print(f"TRINETRA_INDEPENDENT_TRENDS_SKIPPED scan_id={scan_id} reason=outside_slot_window")
+            return 0
     data["trends"] = {
         "ok": False, "stale": False, "cached": False,
         "scan_status": "running", "scan_id": scan_id,
