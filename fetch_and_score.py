@@ -259,6 +259,52 @@ def expire_pending_trends_slots(slot_state, now_utc, slot_labels, grace_minutes=
     return slot_state
 
 
+def record_trends_slot_result(slot_state, slot_id, now_utc, slot_labels, trends):
+    """Record a slot result only when the actual IST time belongs to that slot."""
+    if not isinstance(slot_state, dict) or slot_id not in slot_labels:
+        return slot_state
+    if not trends_slot_is_on_time(slot_id, now_utc, slot_labels):
+        # Early/misrouted schedule events must not create false missed records.
+        return slot_state
+    records = slot_state.setdefault("slots", {})
+    if not isinstance(records, dict):
+        records = {}
+        slot_state["slots"] = records
+    valid = (
+        isinstance(trends, dict)
+        and trends.get("ok")
+        and trends.get("source_data_time")
+        and all(
+            isinstance(trends.get(key), (int, float))
+            for key in ("bull_score_pct", "bear_score_pct", "neutral_score_pct")
+        )
+    )
+    if valid:
+        records[slot_id] = {
+            "time": slot_labels[slot_id], "status": "success",
+            "source_data_time": trends.get("source_data_time"),
+            "basis": trends.get("today_basis"),
+            "timeframe": trends.get("source_timeframe"),
+            "bull_pct": trends.get("bull_score_pct"),
+            "bear_pct": trends.get("bear_score_pct"),
+            "neutral_pct": trends.get("neutral_score_pct"),
+            "crowd_pct": trends.get("crowd_bull_pct"),
+            "today_bull_pct": trends.get("today_bull_pct"),
+            "today_label": trends.get("today_label"),
+            "bull_sum_pct": trends.get("bull_sum_pct"),
+            "bear_sum_pct": trends.get("bear_sum_pct"),
+            "crowd_terms": trends.get("crowd_terms") or [],
+        }
+    else:
+        records[slot_id] = {
+            "time": slot_labels[slot_id], "status": "failed",
+            "checked_at": now_utc.isoformat(),
+            "error": trends.get("error", "इस स्लॉट में वैध Google Trends डेटा नहीं मिला")
+            if isinstance(trends, dict) else "इस स्लॉट में वैध Google Trends डेटा नहीं मिला",
+        }
+    return slot_state
+
+
 def clean(obj):
     """NaN या infinity को 0 से बदलता है, ताकि JSON फ़ाइल सही बने।"""
     if isinstance(obj, float):
@@ -7191,40 +7237,9 @@ def main():
     slot_state = expire_pending_trends_slots(slot_state, now_utc, slot_labels)
 
     if trends_scan and slot_id in slot_labels:
-        _slot_in_grace = trends_slot_is_on_time(slot_id, now_utc, slot_labels)
-        _slot_has_valid_data = (
-            trends.get("ok") and trends.get("source_data_time") and all(
-                isinstance(trends.get(k), (int, float))
-                for k in ("bull_score_pct", "bear_score_pct", "neutral_score_pct")
-            )
+        slot_state = record_trends_slot_result(
+            slot_state, slot_id, now_utc, slot_labels, trends
         )
-        if not _slot_in_grace:
-            # An early/misrouted GitHub schedule event is not a missed slot.
-            # Only expire_pending_trends_slots() may mark a slot missed, and
-            # only after the next scheduled slot has actually begun.
-            print("Google Trends slot result ignored; keeping slot pending: {}".format(slot_id))
-        elif _slot_has_valid_data:
-            slot_state["slots"][slot_id] = {
-                "time": slot_labels[slot_id], "status": "success",
-                "source_data_time": trends.get("source_data_time"),
-                "basis": trends.get("today_basis"),
-                "timeframe": trends.get("source_timeframe"),
-                "bull_pct": trends.get("bull_score_pct"),
-                "bear_pct": trends.get("bear_score_pct"),
-                "neutral_pct": trends.get("neutral_score_pct"),
-                "crowd_pct": trends.get("crowd_bull_pct"),
-                "today_bull_pct": trends.get("today_bull_pct"),
-                "today_label": trends.get("today_label"),
-                "bull_sum_pct": trends.get("bull_sum_pct"),
-                "bear_sum_pct": trends.get("bear_sum_pct"),
-                "crowd_terms": trends.get("crowd_terms") or [],
-            }
-        else:
-            slot_state["slots"][slot_id] = {
-                "time": slot_labels[slot_id], "status": "failed",
-                "checked_at": now_utc.isoformat(),
-                "error": trends.get("error", "इस स्लॉट में वैध Google Trends डेटा नहीं मिला"),
-            }
 
     required_slots = ("0730", "0930", "1130", "1330", "2030")
     slot_records = slot_state["slots"]
