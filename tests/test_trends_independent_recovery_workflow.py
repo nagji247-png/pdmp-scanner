@@ -1,4 +1,5 @@
 import pathlib
+import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -6,29 +7,68 @@ SCAN = ROOT / '.github' / 'workflows' / 'scan.yml'
 RECOVERY = ROOT / '.github' / 'workflows' / 'trends-independent-recovery.yml'
 CROWD_REFRESH = ROOT / '.github' / 'workflows' / 'crowd-mood-v2-refresh.yml'
 
+EXPECTED_RECOVERY_CRONS = (
+    '20 2 * * *',
+    '20 4 * * *',
+    '20 6 * * *',
+    '20 8 * * *',
+    '20 15 * * *',
+)
+
 class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
     def test_manual_and_five_fixed_ist_schedule_runs_enable_google_trends(self):
         text = SCAN.read_text(encoding='utf-8')
         for cron in ('0 2 * * *', '0 4 * * *', '0 6 * * *', '0 8 * * *', '0 15 * * *'):
             self.assertGreaterEqual(text.count(cron), 3)
-        self.assertEqual(text.count("TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' ||"), 2)
+        self.assertEqual(text.count("TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' ||"), 0)
+        self.assertEqual(text.count('TRENDS_SCAN:'), 2)
+        self.assertIn("github.event_name == 'workflow_dispatch'", text)
+        self.assertIn("github.event.action == 'trends-slot-recovery'", text)
 
-    def test_crowd_mood_runs_inside_the_same_five_scheduled_pdmp_runs(self):
+    def test_recovery_has_exactly_one_check_twenty_minutes_after_each_slot(self):
+        text = RECOVERY.read_text(encoding='utf-8')
+        self.assertIn('schedule:', text)
+        for cron in EXPECTED_RECOVERY_CRONS:
+            self.assertEqual(text.count(f'cron: "{cron}"'), 1)
+        self.assertNotRegex(text, r'cron: ["\'](?:\\*/5|\\*/20)')
+        self.assertNotIn('workflow_run:', text)
+        self.assertNotIn('repository_dispatch:', text)
+        self.assertNotIn('workflow_dispatch:', text)
+
+    def test_recovery_checks_slot_publication_and_active_original_run(self):
+        text = RECOVERY.read_text(encoding='utf-8')
+        self.assertIn('listWorkflowRuns', text)
+        self.assertIn('display_title', text)
+        self.assertIn('daily_slots', text)
+        self.assertIn('publishedStatus === "success"', text)
+        self.assertIn('original-run-still-active', text)
+        self.assertIn('createDispatchEvent', text)
+        self.assertIn('trends-slot-recovery', text)
+
+    def test_recovery_dispatch_is_the_only_nonmanual_non_schedule_trends_path(self):
+        text = SCAN.read_text(encoding='utf-8')
+        self.assertIn('types: [scan-watchdog, trends-slot-recovery]', text)
+        self.assertIn("github.event_name == 'repository_dispatch' && github.event.action == 'trends-slot-recovery'", text)
+        self.assertIn("github.event.client_payload.slot_id", text)
+        self.assertIn("github.event_name == 'workflow_dispatch'", text)
+        self.assertIn('run-name: PDMP Scan -', text)
+
+    def test_crowd_mood_runs_in_original_and_recovery_trends_runs_only(self):
         text = SCAN.read_text(encoding='utf-8')
         self.assertIn('name: Refresh Crowd Mood in the same scheduled Trends run', text)
         self.assertIn('run: python crowd_mood_v2.py', text)
         self.assertIn('continue-on-error: true', text)
-        self.assertIn("github.event_name == 'schedule' &&", text)
-
-    def test_extra_polling_and_recovery_workflows_are_removed(self):
-        self.assertFalse(RECOVERY.exists())
+        self.assertIn("github.event.action == 'trends-slot-recovery'", text)
         self.assertFalse(CROWD_REFRESH.exists())
 
-    def test_watchdog_is_non_trends_but_manual_scan_is_allowed(self):
+    def test_watchdog_and_normal_pdmp_scans_do_not_request_trends(self):
         text = SCAN.read_text(encoding='utf-8')
-        self.assertIn('types: [scan-watchdog]', text)
-        self.assertNotIn('trends-slot-recovery', text)
-        self.assertIn("github.event_name == 'workflow_dispatch' ||", text)
+        self.assertIn('types: [scan-watchdog, trends-slot-recovery]', text)
+        self.assertIn("github.event_name == 'workflow_dispatch'", text)
+        # Watchdog is deliberately absent from both Trends enablement expressions.
+        for line in text.splitlines():
+            if 'TRENDS_SCAN:' in line:
+                self.assertNotIn('scan-watchdog', line)
 
 if __name__ == '__main__':
     unittest.main()
