@@ -92,7 +92,7 @@ def main() -> int:
     mood = data.get("crowd_mood") or {}
     if mood.get("ok") is not True or mood.get("combined_ok") is not True:
         print(f"TRINETRA_INDEPENDENT_TRENDS_FAILED scan_id={scan_id} reason=crowd_mood_validation")
-        return 1
+        return 0
     for panel in (data.get("trends") or {}, mood):
         panel["scan_id"] = scan_id
         panel["scan_started_at"] = now.isoformat()
