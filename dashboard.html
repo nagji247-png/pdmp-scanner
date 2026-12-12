@@ -2280,6 +2280,7 @@ function renderTrapDetector(data) {
   const mainValues = [legacy.bull_score_pct, legacy.bear_score_pct, legacy.neutral_score_pct].map(Number);
   const mainFresh = legacy.ok === true && !legacy.stale && legacy.today_bull_pct != null
     && legacy.today_basis !== "related_queries_7d"
+    && (legacy.source_data_time || legacy.as_of) === t.source_data_time
     && mainValues.every(value => Number.isFinite(value) && value >= 0 && value <= 100)
     && Math.abs(mainValues.reduce((sum, value) => sum + value, 0) - 100) <= 0.2;
   const bull = Number(t.trap_combined_bullish_pct);
