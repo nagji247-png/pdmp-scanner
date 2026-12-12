@@ -29,13 +29,13 @@ class ScheduledOnlyGoogleTrendsWorkflowTests(unittest.TestCase):
         self.assertIn("github.event_name == 'workflow_dispatch'", text)
         self.assertIn("github.event.action == 'scheduled-trends-recovery'", text)
 
-    def test_recovery_has_exactly_one_check_twenty_minutes_after_each_slot(self):
+    def test_recovery_has_one_check_23_minutes_after_each_slot(self):
         text = RECOVERY.read_text(encoding='utf-8')
         self.assertIn('schedule:', text)
         for cron in EXPECTED_RECOVERY_CRONS:
             self.assertEqual(text.count(f'cron: "{cron}"'), 1)
         self.assertEqual(len(re.findall(r'^\s+- cron:', text, re.MULTILINE)), 6)
-        self.assertIn('"0 8 * * *": "1330"', text)
+        self.assertIn('"3 8 * * *": "1330"', text)
         self.assertNotIn('*/5', text)
         self.assertNotIn('*/20', text)
         self.assertIn('minutesAfterSlot < 20 || minutesAfterSlot > 45', text)
