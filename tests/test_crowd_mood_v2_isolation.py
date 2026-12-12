@@ -210,7 +210,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertFalse(updated["crowd_mood_seed"]["requested"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "failed_35_phrase_validation")
 
-    def test_question_highlight_failure_does_not_hide_validated_35_phrase_mood(self):
+    def test_question_highlight_failure_rolls_back_all_three_panels(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
@@ -233,10 +233,11 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
                 self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(updated["trends"], previous_trends)
-        self.assertEqual(updated["crowd_mood"], previous_mood)
-        self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
+        self.assertEqual(updated["crowd_mood"]["old_snapshot"], "same-slot")
+        self.assertIn("refresh_error", updated["crowd_mood"])
+        self.assertEqual(updated["crowd_mood_seed"]["status"], "failed_35_phrase_validation")
 
-    def test_zero_interest_in_both_questions_keeps_mood_but_disables_combined_trap_score(self):
+    def test_zero_interest_in_both_questions_rolls_back_all_three_panels(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
@@ -263,7 +264,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
                 self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(updated["trends"], previous_trends)
-        self.assertEqual(updated["crowd_mood"], previous_mood)
+        self.assertEqual(updated["crowd_mood"]["old_snapshot"], "same-slot")
+        self.assertIn("refresh_error", updated["crowd_mood"])
 
     def test_successful_scan_uses_validated_35_phrase_seed_and_separate_questions(self):
         original_trends = {"ok": True, "legacy": "unchanged"}
