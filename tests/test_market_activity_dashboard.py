@@ -55,6 +55,7 @@ class MarketActivityDashboardTests(unittest.TestCase):
         self.assertIn('activityObserver.observe(root)', self.market_activity)
         self.assertIn("window.__TRINETRA_LOAD_MARKET_ACTIVITY_DATA__=loadMarketActivityData", self.market_activity)
         self.assertIn("window.__TRINETRA_LOAD_MARKET_ACTIVITY_DATA__", self.fpi_script)
+        self.assertIn("window.__TRINETRA_MA_LAZY_WAITING__===true", self.dashboard)
         self.assertNotIn("loadData();window.setInterval", self.fpi_script)
         self.assertIn("window.__TRINETRA_MA_STARTED__=true;", self.market_activity)
         self.assertIn("Market Activity अभी शुरू नहीं हो पाया।", self.dashboard)
