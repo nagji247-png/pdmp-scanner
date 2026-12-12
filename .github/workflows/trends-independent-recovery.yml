@@ -2,15 +2,15 @@ name: Google Trends Scheduled Trigger and Recovery
 run-name: Google Trends Schedule - ${{ github.event.schedule || github.event_name }}
 
 on:
-  # 13:30 IST का स्वतंत्र प्राथमिक ट्रिगर; अन्य स्लॉट की 20-मिनट बाद एकबारगी जाँच।
-  # IST: primary 13:30; recovery 07:50, 09:50, 11:50, 13:50, 20:50.
+  # 13:30 IST का स्वतंत्र प्राथमिक ट्रिगर 13:33 पर; अन्य स्लॉट की 23-मिनट बाद एकबारगी जाँच।
+  # IST: primary 13:33; recovery 07:53, 09:53, 11:53, 13:53, 20:53.
   schedule:
-    - cron: "0 8 * * *"
-    - cron: "20 2 * * *"
-    - cron: "20 4 * * *"
-    - cron: "20 6 * * *"
-    - cron: "20 8 * * *"
-    - cron: "20 15 * * *"
+    - cron: "3 8 * * *"
+    - cron: "23 2 * * *"
+    - cron: "23 4 * * *"
+    - cron: "23 6 * * *"
+    - cron: "23 8 * * *"
+    - cron: "23 15 * * *"
 
 permissions:
   actions: read
@@ -31,14 +31,18 @@ jobs:
         with:
           script: |
             const cronToSlot = {
-              "0 8 * * *": "1330",
-              "20 2 * * *": "0730",
-              "20 4 * * *": "0930",
-              "20 6 * * *": "1130",
-              "20 8 * * *": "1330",
-              "20 15 * * *": "2030",
+              "3 8 * * *": "1330",
+              "23 2 * * *": "0730",
+              "23 4 * * *": "0930",
+              "23 6 * * *": "1130",
+              "23 8 * * *": "1330",
+              "23 15 * * *": "2030",
             };
             const recoveryCron = context.payload.schedule;
+            const now = new Date();
+            core.info(`SCHEDULE_CRON=${recoveryCron}`);
+            core.info(`RUN_STARTED_UTC=${now.toISOString()}`);
+            core.info(`RUN_STARTED_IST=${new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", dateStyle: "short", timeStyle: "medium", hour12: false }).format(now)}`);
             const slot = cronToSlot[recoveryCron];
             if (!slot) {
               core.setOutput("recover", "false");
@@ -46,12 +50,24 @@ jobs:
               return;
             }
 
+            const slotTimes = { "0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "2030": "20:30" };
+            const [slotHour, slotMinute] = slotTimes[slot].split(":").map(Number);
+            const istParts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now);
+            const part = type => Number(istParts.find(item => item.type === type).value);
+            const minutesAfterSlot = part("hour") * 60 + part("minute") - (slotHour * 60 + slotMinute);
+            if (minutesAfterSlot < 20 || minutesAfterSlot > 45) {
+              core.setOutput("recover", "false");
+              core.setOutput("reason", `outside-recovery-window-${minutesAfterSlot}m`);
+              core.info(`No recovery: actual run is ${minutesAfterSlot} minutes from slot ${slot}.`);
+              return;
+            }
+
             const originalCron = {
-              "0730": "0 2 * * *",
-              "0930": "0 4 * * *",
-              "1130": "0 6 * * *",
-              "1330": "0 8 * * *",
-              "2030": "0 15 * * *",
+              "0730": "3 2 * * *",
+              "0930": "3 4 * * *",
+              "1130": "3 6 * * *",
+              "1330": "3 8 * * *",
+              "2030": "3 15 * * *",
             }[slot];
 
             // The 13:30 primary trigger is intentionally independent of scan.yml.
