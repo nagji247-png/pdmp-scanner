@@ -28,6 +28,8 @@ jobs:
       - name: Check original scheduled PDMP Trends run and published slot
         id: check
         uses: actions/github-script@v7
+        env:
+          RUN_STARTED_AT: ${{ github.run_started_at }}
         with:
           script: |
             const cronToSlot = {
@@ -39,9 +41,9 @@ jobs:
               "23 15 * * *": "2030",
             };
             const recoveryCron = context.payload.schedule;
-            const now = new Date();
+            const now = new Date(process.env.RUN_STARTED_AT || Date.now());
             core.info(`SCHEDULE_CRON=${recoveryCron}`);
-            core.info(`RUN_STARTED_UTC=${now.toISOString()}`);
+            core.info(`GITHUB_RUN_STARTED_AT_UTC=${now.toISOString()}`);
             core.info(`RUN_STARTED_IST=${new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", dateStyle: "short", timeStyle: "medium", hour12: false }).format(now)}`);
             const slot = cronToSlot[recoveryCron];
             if (!slot) {
