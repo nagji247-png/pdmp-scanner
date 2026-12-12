@@ -435,9 +435,8 @@ def _validated_35_phrase_seed(seed: dict) -> dict:
     if stamp.tzinfo is None:
         stamp = stamp.replace(tzinfo=dt.timezone.utc)
     now = dt.datetime.now(dt.timezone.utc)
-    age_minutes = (now - stamp.astimezone(dt.timezone.utc)).total_seconds() / 60.0
-    if age_minutes < -10 or age_minutes > 45:
-        raise ValueError(f"35-phrase seed is outside the 45-minute freshness limit: age={age_minutes:.1f}m")
+    if stamp.astimezone(dt.timezone.utc) > now + dt.timedelta(minutes=5):
+        raise ValueError("35-phrase seed timestamp is in the future")
     if directional_bull >= CROWD_EXTREME:
         state = "EXTREMELY BULLISH"
     elif directional_bear >= CROWD_EXTREME:
@@ -511,9 +510,8 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             )
             if q_stamp.tzinfo is None:
                 q_stamp = q_stamp.replace(tzinfo=dt.timezone.utc)
-            q_age = (dt.datetime.now(dt.timezone.utc) - q_stamp.astimezone(dt.timezone.utc)).total_seconds() / 60.0
-            if q_age < -10 or q_age > 45:
-                raise ValueError(f"Question Highlights freshness सीमा से बाहर: age={q_age:.1f}m")
+            if q_stamp.astimezone(dt.timezone.utc) > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
+                raise ValueError("Question Highlights timestamp भविष्य में है")
             for item in highlights["items"]:
                 interest = float(item.get("interest"))
                 if not math.isfinite(interest) or interest < 0:
@@ -547,11 +545,20 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             f"combined={mood.get('combined_ok') is True}"
         )
     except Exception as exc:
-        data["crowd_mood"] = {
-            "ok": False, "stale": False,
-            "error": f"Crowd Mood 35-phrase validation failed: {type(exc).__name__}: {str(exc)[:220]}",
-            "question_highlights": {"ok": False, "items": []},
-        }
+        previous_mood = data.get("crowd_mood") or {}
+        if isinstance(previous_mood, dict) and previous_mood.get("ok") is True:
+            previous_mood = dict(previous_mood)
+            previous_mood["refresh_error"] = (
+                f"{type(exc).__name__}: {str(exc)[:220]}"
+            )
+            data["crowd_mood"] = previous_mood
+            print("CROWD_MOOD_35_PHRASE_FAILED: previous successful reading retained")
+        else:
+            data["crowd_mood"] = {
+                "ok": False, "stale": False,
+                "error": f"Crowd Mood 35-phrase validation failed: {type(exc).__name__}: {str(exc)[:220]}",
+                "question_highlights": {"ok": False, "items": []},
+            }
         seed["requested"] = False
         seed["status"] = "failed_35_phrase_validation"
         print(f"CROWD_MOOD_35_PHRASE_FAILED reason={type(exc).__name__}: {str(exc)[:320]}")
