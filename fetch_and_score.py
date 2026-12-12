@@ -4674,12 +4674,15 @@ def _trends_observation_time(df, label="Google Trends", max_age_minutes=None):
         last_dt = last_dt.replace(tzinfo=dt.timezone.utc)
     last_utc = last_dt.astimezone(dt.timezone.utc)
     age_minutes = (dt.datetime.now(dt.timezone.utc) - last_utc).total_seconds() / 60
-    max_age_minutes = TRENDS_MAX_AGE_MINUTES if max_age_minutes is None else max_age_minutes
-    if age_minutes < -10 or age_minutes > max_age_minutes:
-        raise ValueError(
-            f"{label}: आख़िरी वास्तविक observation {age_minutes:.0f} मिनट पुराना/भविष्य का है; "
-            f"सीमा {max_age_minutes} मिनट"
-        )
+    if max_age_minutes is not False:
+        max_age_minutes = TRENDS_MAX_AGE_MINUTES if max_age_minutes is None else max_age_minutes
+        if age_minutes < -10 or age_minutes > max_age_minutes:
+            raise ValueError(
+                f"{label}: आख़िरी वास्तविक observation {age_minutes:.0f} मिनट पुराना/भविष्य का है; "
+                f"सीमा {max_age_minutes} मिनट"
+            )
+    elif age_minutes < -10:
+        raise ValueError(f"{label}: आख़िरी वास्तविक observation भविष्य का है")
     return last_utc
 
 def _trends_snapshot_timestamp(observed, label="Google Trends"):
@@ -4976,7 +4979,7 @@ def _trends_once(timeframe="now 1-d", recent_points=24):
     if float(base_df.values.max()) <= 0:
         raise ValueError("Google Trends का आधार डेटा शून्य है")
     # Keep the actual Google observation timestamp; schedule, not a minute TTL, controls display.
-    last_utc = _trends_observation_time(base_df, "Google Trends base", None)
+    last_utc = _trends_observation_time(base_df, "Google Trends base", False)
     source_data_time = last_utc.isoformat()
     # _trends_observation_time validated this exact source observation; keep
     # its provenance explicit so downstream freshness checks do not fail.
@@ -4992,7 +4995,7 @@ def _trends_once(timeframe="now 1-d", recent_points=24):
     for direction, terms in (("bull", BULL_TERMS), ("bear", BEAR_TERMS), ("neutral", NEUTRAL_TERMS)):
         for chunk in _chunks(terms, TERM_CHUNK):
             df = _trends_request(py, chunk, timeframe=timeframe)
-            chunk_time = _trends_observation_time(df, f"Google Trends {direction} keywords", None)
+            chunk_time = _trends_observation_time(df, f"Google Trends {direction} keywords", False)
             if chunk_time > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
                 raise ValueError(f"Google Trends {direction} keywords observation भविष्य में है")
             for term in chunk:
