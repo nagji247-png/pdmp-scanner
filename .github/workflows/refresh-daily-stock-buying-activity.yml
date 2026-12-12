@@ -16,6 +16,7 @@ on:
     paths:
       - "daily_stock_buying_activity.py"
       - "tests/test_daily_stock_buying_activity.py"
+      - "tests/test_refresh_daily_stock_buying_activity_workflow.py"
       - ".github/workflows/refresh-daily-stock-buying-activity.yml"
   schedule:
     # Evening retries after the official NSE CM/OI EOD capture windows.
@@ -47,6 +48,58 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
+      - name: Install NSE archive dependency
+        run: python -m pip install requests
+
+      # OI EOD archive is the reliable trigger for the newest completed F&O session.
+      # If the matching CM file is missing, fetch only that exact exchange date before
+      # deciding whether the combined report can be rebuilt and published.
+      - name: Catch up NSE CM Cash archive to latest successful OI session
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.name == 'NSE Index Option OI EOD Archive')
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          oi_path = Path("nse_index_option_oi.json")
+          cm_path = Path("nse_cm_bhavcopy_archive.json")
+          if not oi_path.is_file() or not cm_path.is_file():
+              print("Official NSE OI or CM archive is missing; existing scheduled capture remains responsible for recovery.")
+              raise SystemExit(0)
+
+          oi = json.loads(oi_path.read_text(encoding="utf-8"))
+          cm = json.loads(cm_path.read_text(encoding="utf-8"))
+          oi_dates = sorted({
+              str(row.get("date")) for row in oi.get("records", [])
+              if isinstance(row, dict) and row.get("date")
+          })
+          cm_dates = {
+              str(row.get("date")) for row in cm.get("records", [])
+              if isinstance(row, dict) and row.get("date")
+          }
+          target = oi_dates[-1] if oi_dates else None
+          print(f"LATEST_OI_SESSION={target}; LATEST_CM_SESSION={max(cm_dates) if cm_dates else 'unavailable'}")
+          if not target or target in cm_dates:
+              print("Matching NSE CM session is already archived; no additional CM request.")
+              raise SystemExit(0)
+
+          print(f"Attempting one official NSE CM capture for missing OI session {target}.")
+          capture = subprocess.run(
+              [sys.executable, "nse_cm_bhavcopy_archive.py", "--date", target],
+              check=False,
+          )
+          if capture.returncode != 0:
+              print("::warning::Matching NSE CM file is not yet available; report publication will remain blocked.")
+              raise SystemExit(0)
+
+          for script in ("nse_delivery_archive.py", "nse_bulk_block_deals.py"):
+              result = subprocess.run([sys.executable, script], check=False)
+              if result.returncode != 0:
+                  print(f"::warning::{script} did not complete; its coverage will remain independently marked.")
+          PY
 
       - name: Check whether the report is behind the latest OI archive
         id: freshness
@@ -101,6 +154,7 @@ jobs:
         run: |
           python -m py_compile daily_stock_buying_activity.py
           python -m unittest discover -s tests -p 'test_daily_stock_buying_activity.py' -v
+          python -m unittest discover -s tests -p 'test_refresh_daily_stock_buying_activity_workflow.py' -v
 
       - name: Rebuild report using the newly archived Futures OI
         if: github.event_name != 'pull_request' && steps.freshness.outputs.refresh == 'true'
