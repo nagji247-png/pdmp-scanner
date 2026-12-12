@@ -485,6 +485,7 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
     try:
         mood = _validated_35_phrase_seed(seed)
         mood["scan_id"] = str(seed.get("scan_id") or seed.get("request_token") or "")
+        mood["scan_started_at"] = seed.get("scan_started_at")
         mood["scheduled_slot_id"] = seed.get("scheduled_slot_id")
         # The validated 35-phrase scan is the primary Crowd Mood source.
         # Question Highlights are supplemental: their failure must hide the
@@ -557,6 +558,7 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             "ok": False, "stale": False, "cached": False,
             "scan_status": "failed",
             "scan_id": str(seed.get("scan_id") or seed.get("request_token") or ""),
+            "scan_started_at": seed.get("scan_started_at"),
             "scheduled_slot_id": seed.get("scheduled_slot_id"),
             "error": error,
         }
@@ -564,6 +566,7 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             "ok": False, "stale": False,
             "scan_status": "failed",
             "scan_id": str(seed.get("scan_id") or seed.get("request_token") or ""),
+            "scan_started_at": seed.get("scan_started_at"),
             "scheduled_slot_id": seed.get("scheduled_slot_id"),
             "error": f"Crowd Mood 35-phrase validation failed: {error}",
             "question_highlights": {"ok": False, "items": []},
