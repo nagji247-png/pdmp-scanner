@@ -7277,7 +7277,7 @@ def main():
                        and isinstance(trends.get("crowd_terms"), list)),
             "source_data_time": trends.get("source_data_time") or trends.get("as_of"),
             "terms": trends.get("crowd_terms") if isinstance(trends.get("crowd_terms"), list) else [],
-            "previous_trends_snapshot": previous.get("trends") if isinstance(previous.get("trends"), dict) else {},
+            "previous_trends_snapshot": dict(trends) if isinstance(trends, dict) else {},
             "previous_crowd_mood_snapshot": previous.get("crowd_mood") if isinstance(previous.get("crowd_mood"), dict) else {},
         }
         if trends_scan and trends.get("ok") and not trends.get("cached") else
