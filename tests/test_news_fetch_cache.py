@@ -96,19 +96,19 @@ class NewsFetchCacheTests(unittest.TestCase):
 
     def test_stale_majority_triggers_fallback_even_when_primary_feed_is_long(self):
         old_items = [
-            dict(self.headlines[0], title=f"Old amber comet archive article {i} delta",
+            dict(self.headlines[0], title="Old " + ["amber comet archive", "birch canyon ledger", "copper desert journal", "dawn forest report", "ember glacier record", "frost harbor review", "granite island bulletin", "hazel jungle digest", "ivory kettle memo", "jade lantern update", "khaki meadow brief", "linen mountain dispatch"][i],
                  published_at=(self.now - timedelta(hours=30 + i)).isoformat().replace("+00:00", "Z"),
                  age_h=30 + i)
             for i in range(12)
         ]
         recent = [
-            dict(self.headlines[0], title=f"Recent silver river update {i} bravo",
+            dict(self.headlines[0], title="Recent " + ["silver river update", "violet window signal", "marble ocean notice"][i],
                  published_at=(self.now - timedelta(hours=i + 1)).isoformat().replace("+00:00", "Z"),
                  age_h=i + 1)
             for i in range(3)
         ]
         fallback = [
-            dict(self.headlines[0], title=f"Fallback copper mountain bulletin {i} charlie",
+            dict(self.headlines[0], title="Fallback " + ["copper mountain bulletin", "crystal garden release", "velvet engine summary", "willow planet note", "yellow zebra analysis"][i],
                  published_at=(self.now - timedelta(hours=i + 4)).isoformat().replace("+00:00", "Z"),
                  age_h=i + 4)
             for i in range(5)
@@ -124,13 +124,13 @@ class NewsFetchCacheTests(unittest.TestCase):
 
     def test_fallback_stops_after_eight_recent_headlines(self):
         primary = [
-            dict(self.headlines[0], title=f"Recent primary amber market {i} delta",
+            dict(self.headlines[0], title="Primary " + ["amber market signal", "birch share outlook", "copper bank report", "dawn index update", "ember trade summary", "frost finance brief"][i],
                  published_at=(self.now - timedelta(hours=i + 1)).isoformat().replace("+00:00", "Z"),
                  age_h=i + 1)
             for i in range(6)
         ]
         fallback = [
-            dict(self.headlines[0], title=f"Fallback cobalt river shares {i} echo",
+            dict(self.headlines[0], title="Fallback " + ["cobalt river shares", "violet forest futures"][i],
                  published_at=(self.now - timedelta(hours=i + 7)).isoformat().replace("+00:00", "Z"),
                  age_h=i + 7)
             for i in range(2)
