@@ -923,7 +923,13 @@ function card(name, d, participantOI, observedAt) {
   const sign = hasChange && Number(d.change_pct) > 0 ? "+" : "";
   const sScore = (shownScore > 0 ? "+" : "") + shownScore;
 
-  const allHeads = d.headlines || [];
+  const nowMs = Date.now();
+  const allHeads = (d.headlines || []).filter(h => {
+    const publishedMs = Date.parse(h && h.published_at || "");
+    if (!Number.isFinite(publishedMs)) return false;
+    const ageMs = nowMs - publishedMs;
+    return ageMs >= -5 * 60 * 1000 && ageMs <= 24 * 60 * 60 * 1000;
+  });
   const heads = allHeads.map(h => `
     <div class="hl">
       <div class="hl-title"><span class="hl-score ${scoreClass(h.score)}">${h.score > 0 ? "+" : ""}${h.score}</span>${h.link ? `<a href="${esc(h.link)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>` : esc(h.title)}</div>
@@ -948,7 +954,7 @@ function card(name, d, participantOI, observedAt) {
     ? renderComponentBreakdown(d.component_breakdown, observedAt, name) : "";
   const posN = Number(d.pos_n || 0);
   const negN = Number(d.neg_n || 0);
-  const hTotal = posN + negN;
+  const hTotal = positiveHeads.length + negativeHeads.length;
   const goldPrice = d.price != null && Number.isFinite(Number(d.price))
     ? "₹" + Number(d.price).toLocaleString("en-IN", {maximumFractionDigits: 2, minimumFractionDigits: 2}) : "—";
   const goldChange = d.change_pct != null && Number.isFinite(Number(d.change_pct))
