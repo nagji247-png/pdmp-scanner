@@ -343,7 +343,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             fetch.assert_not_called()
 
     def test_dashboard_crowd_card_uses_related_queries_and_trap_detector_keeps_legacy_field(self):
-        source = Path("dashboard.html").read_text(encoding="utf-8")
+        source = Path("dashboard-main.js").read_text(encoding="utf-8")
         crowd_start = source.index("function renderCrowd(data) {")
         trap_start = source.index("function renderTrapDetector(data) {", crowd_start)
         crowd_render = source[crowd_start:trap_start]

@@ -10,7 +10,7 @@ class FpiStockTagTests(unittest.TestCase):
     def setUpClass(cls):
         if not shutil.which("node"):
             raise unittest.SkipTest("Node.js is required to execute the stock-tag helper")
-        html = Path("dashboard.html").read_text(encoding="utf-8")
+        html = Path("dashboard-main.js").read_text(encoding="utf-8")
         start = html.index("function renderStockFpiTags(dashboardData, payload, sectorMap) {")
         end = html.index("\n}\n\nfunction renderFpiSectorTilt", start) + 2
         function_source = html[start:end]

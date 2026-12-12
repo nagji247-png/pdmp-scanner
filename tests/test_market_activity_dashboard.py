@@ -9,6 +9,7 @@ class MarketActivityDashboardTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.dashboard = (ROOT / "dashboard.html").read_text(encoding="utf-8")
+        cls.dashboard_main = (ROOT / "dashboard-main.js").read_text(encoding="utf-8")
         cls.market_activity = (ROOT / "market-activity.js").read_text(encoding="utf-8")
         cls.fpi_script = (ROOT / "fpi-sector-tilt.js").read_text(encoding="utf-8")
         cls.master = json.loads((ROOT / "nse-fo-stock-sector-master.json").read_text(encoding="utf-8"))
@@ -22,6 +23,7 @@ class MarketActivityDashboardTests(unittest.TestCase):
 
     def test_market_activity_remains_separate_and_pre_fpi_drilldown(self):
         self.assertIn('id="market-activity"', self.dashboard)
+        self.assertIn('src="dashboard-main.js?v=1" defer></script>', self.dashboard)
         self.assertIn('src="market-activity.js?v=20"', self.dashboard)
         self.assertIn('id="fpi-sector-tilt"', self.dashboard)
         self.assertLess(self.dashboard.index('id="fpi-sector-tilt"'),
@@ -57,8 +59,8 @@ class MarketActivityDashboardTests(unittest.TestCase):
         self.assertIn("src=\"market-activity.js?v=20\"", self.dashboard)
 
     def test_fpi_eye_is_inline_between_sector_name_and_net_amount(self):
-        self.assertIn('class="fpi-eye" data-fpi-sector-eye=', self.dashboard)
-        self.assertIn('title="इस सेक्टर के स्टॉक देखें">👁️</button><b class="', self.dashboard)
+        self.assertIn('class="fpi-eye" data-fpi-sector-eye=', self.dashboard_main)
+        self.assertIn('title="इस सेक्टर के स्टॉक देखें">👁️</button><b class="', self.dashboard_main)
         self.assertIn('<script src="fpi-sector-tilt.js?v=8" defer></script>', self.dashboard)
 
     def test_fpi_sector_popup_uses_verified_sector_master(self):
@@ -95,9 +97,9 @@ class MarketActivityDashboardTests(unittest.TestCase):
         self.assertIn("selected.slice(0,8)", self.market_activity)
 
     def test_existing_dashboard_safety_and_refresh_hooks_remain(self):
-        self.assertIn("function updateTradeGuard(data)", self.dashboard)
-        self.assertIn("const REFRESH_MS = 5 * 60 * 1000", self.dashboard)
-        self.assertIn("NO TRADE", self.dashboard)
+        self.assertIn("function updateTradeGuard(data)", self.dashboard_main)
+        self.assertIn("const REFRESH_MS = 5 * 60 * 1000", self.dashboard_main)
+        self.assertIn("NO TRADE", self.dashboard_main)
 
     def test_radar_summary_cards_match_approved_four_card_visual_system(self):
         for marker in (

@@ -11,14 +11,14 @@ class DashboardStaleGuardTests(unittest.TestCase):
     def setUpClass(cls):
         if not shutil.which("node"):
             raise unittest.SkipTest("Node.js is required to execute the dashboard guard")
-        html = Path("dashboard.html").read_text(encoding="utf-8")
+        html = Path("dashboard-main.js").read_text(encoding="utf-8")
         start = html.index("function updateTradeGuard(data) {")
         end_marker = "\n}\n\nfunction classify"
         end = html.index(end_marker, start) + 2
         function_source = html[start:end]
         script = r"""
 const fs = require("fs");
-const html = fs.readFileSync("dashboard.html", "utf8");
+const html = fs.readFileSync("dashboard-main.js", "utf8");
 const start = html.indexOf("function updateTradeGuard(data) {");
 const end = html.indexOf("\n}\n\nfunction classify", start) + 2;
 const fn = html.slice(start, end);
