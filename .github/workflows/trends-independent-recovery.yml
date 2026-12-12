@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install Google Trends dependencies
-        run: pip install requests pytrends curl_cffi pandas
+        run: pip install yfinance feedparser requests pytrends curl_cffi pandas
       - name: Run exactly one independent Trends scan
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
