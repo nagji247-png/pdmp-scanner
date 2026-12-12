@@ -368,6 +368,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("t.trap_combined_bearish_pct", trap_render)
         self.assertNotIn("t.valid_until_utc", trap_render)
         self.assertIn("t.source_data_time", trap_render)
+        self.assertIn('(legacy.source_data_time || legacy.as_of) === t.source_data_time', trap_render)
         self.assertIn("t.trap_combined_bullish_pct", trap_render)
         trends_start = source.index("function renderTrends(t, combinedMood) {")
         trends_end = source.index("function renderContrarian(", trends_start)
