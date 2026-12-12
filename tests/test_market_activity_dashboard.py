@@ -59,8 +59,8 @@ class MarketActivityDashboardTests(unittest.TestCase):
         self.assertIn("src=\"market-activity.js?v=20\"", self.dashboard)
 
     def test_fpi_eye_is_inline_between_sector_name_and_net_amount(self):
-        self.assertIn('class="fpi-eye" data-fpi-sector-eye=', self.dashboard)
-        self.assertIn('title="इस सेक्टर के स्टॉक देखें">👁️</button><b class="', self.dashboard)
+        self.assertIn('class="fpi-eye" data-fpi-sector-eye=', self.dashboard_main)
+        self.assertIn('title="इस सेक्टर के स्टॉक देखें">👁️</button><b class="', self.dashboard_main)
         self.assertIn('<script src="fpi-sector-tilt.js?v=8" defer></script>', self.dashboard)
 
     def test_fpi_sector_popup_uses_verified_sector_master(self):
