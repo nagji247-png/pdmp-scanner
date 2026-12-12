@@ -1,5 +1,5 @@
 name: PDMP Scan
-run-name: PDMP Scan - ${{ github.event.schedule || (github.event.action == 'trends-slot-recovery' && format('recovery-{0}', github.event.client_payload.slot_id)) || github.event_name }}
+run-name: PDMP Scan - ${{ github.event.schedule || (github.event.action == 'scheduled-trends-recovery' && format('recovery-{0}', github.event.client_payload.slot_id)) || github.event_name }}
 
 on:
   # कोड/स्कैन वर्कफ़्लो बदलने पर तुरंत एक सत्यापन स्कैन चलाएँ।
@@ -89,7 +89,7 @@ on:
   workflow_dispatch:
   # Watchdog dispatches are normal PDMP scans and never request Google Trends.
   repository_dispatch:
-    types: [scan-watchdog, trends-slot-recovery]
+    types: [scan-watchdog, scheduled-trends-recovery]
   # GITHUB_TOKEN archive commits do not trigger other workflows. Run a normal
   # no-Trends PDMP refresh after official cash-basket or index-option EOD archives complete.
   workflow_run:
