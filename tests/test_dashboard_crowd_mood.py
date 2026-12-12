@@ -11,7 +11,7 @@ class DashboardThreeWayCrowdMoodTests(unittest.TestCase):
             raise unittest.SkipTest("Node.js is required to execute dashboard mood logic")
         script = r"""
 const fs = require("fs");
-const html = fs.readFileSync("dashboard.html", "utf8");
+const html = fs.readFileSync("dashboard-main.js", "utf8");
 const start = html.indexOf("function classifyThreeWayCrowdMood(t) {");
 const end = html.indexOf("\n}\n\nfunction renderCrowd", start) + 2;
 if (start < 0 || end < 2) throw new Error("three-way mood helper not found");
