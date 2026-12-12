@@ -55,15 +55,22 @@ jobs:
             const [slotHour, slotMinute] = slotTimes[slot].split(":").map(Number);
             const istParts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now);
             const part = type => Number(istParts.find(item => item.type === type).value);
-            const minutesAfterSlot = part("hour") * 60 + part("minute") - (slotHour * 60 + slotMinute);
+            const currentMinute = part("hour") * 60 + part("minute");
+            const slotMinuteOfDay = slotHour * 60 + slotMinute;
+            const orderedSlotMinutes = [450, 570, 690, 810, 1230];
+            const nextMinuteRaw = orderedSlotMinutes.find(value => value > slotMinuteOfDay)
+              ?? orderedSlotMinutes[0];
+            const nextMinute = nextMinuteRaw > slotMinuteOfDay ? nextMinuteRaw : nextMinuteRaw + 1440;
+            const currentMinuteAdjusted = currentMinute < slotMinuteOfDay ? currentMinute + 1440 : currentMinute;
+            const minutesAfterSlot = currentMinuteAdjusted - slotMinuteOfDay;
+            const minutesUntilNextSlot = nextMinute - currentMinuteAdjusted;
             const isPrimaryTrigger = recoveryCron === "3 8 * * *";
-            const outsideAllowedWindow = isPrimaryTrigger
-              ? (minutesAfterSlot < 0 || minutesAfterSlot > 45)
-              : (minutesAfterSlot < 20 || minutesAfterSlot > 45);
+            const outsideAllowedWindow = minutesAfterSlot < (isPrimaryTrigger ? 0 : 20)
+              || minutesUntilNextSlot <= 0;
             if (outsideAllowedWindow) {
               core.setOutput("recover", "false");
-              core.setOutput("reason", `outside-allowed-window-${minutesAfterSlot}m`);
-              core.info(`No dispatch: actual run is ${minutesAfterSlot} minutes from slot ${slot}.`);
+              core.setOutput("reason", `outside-schedule-slot-${minutesAfterSlot}m`);
+              core.info(`No dispatch: actual run is outside slot ${slot} and its next scheduled slot.`);
               return;
             }
 
