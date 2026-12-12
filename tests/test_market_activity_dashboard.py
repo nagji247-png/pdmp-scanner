@@ -25,8 +25,8 @@ class MarketActivityDashboardTests(unittest.TestCase):
 
     def test_market_activity_uses_single_dashboard_snapshot_and_pre_fpi_drilldown(self):
         self.assertIn('id="market-activity"', self.dashboard)
-        self.assertIn('src="dashboard-main.js?v=1" defer></script>', self.dashboard)
-        self.assertIn('src="market-activity.js?v=21"', self.dashboard)
+        self.assertIn('src="dashboard-main.js?v=2" defer></script>', self.dashboard)
+        self.assertIn('src="market-activity.js?v=22"', self.dashboard)
         self.assertIn('id="fpi-sector-tilt"', self.dashboard)
         self.assertLess(self.dashboard.index('id="fpi-sector-tilt"'),
                         self.dashboard.index('id="market-activity-panel"'))
@@ -39,6 +39,8 @@ class MarketActivityDashboardTests(unittest.TestCase):
         self.assertIn('fetchJson("data.json?t="+Date.now(),"Dashboard data",15000)', self.market_activity)
         self.assertIn('fetch("data.json?t="+Date.now(),{cache:"no-store"})', self.fpi_script)
         self.assertIn("window.__TRINETRA_DASHBOARD_DATA__", self.market_activity)
+        self.assertIn("window.__TRINETRA_DASHBOARD_DATA_PROMISE__", self.market_activity)
+        self.assertIn("window.__TRINETRA_DASHBOARD_DATA_PROMISE__ = dashboardDataPromise", self.dashboard_main)
         self.assertIn("market_activity_quotes", self.dashboard_data)
         self.assertIn("instruments", self.dashboard_data)
         self.assertGreaterEqual(
@@ -77,7 +79,7 @@ class MarketActivityDashboardTests(unittest.TestCase):
     def test_fpi_eye_is_inline_between_sector_name_and_net_amount(self):
         self.assertIn('class="fpi-eye" data-fpi-sector-eye=', self.dashboard_main)
         self.assertIn('title="इस सेक्टर के स्टॉक देखें">👁️</button><b class="', self.dashboard_main)
-        self.assertIn('<script src="fpi-sector-tilt.js?v=9" defer></script>', self.dashboard)
+        self.assertIn('<script src="fpi-sector-tilt.js?v=10" defer></script>', self.dashboard)
 
     def test_fpi_sector_popup_uses_verified_sector_master(self):
         for text in ("nse-fo-stock-sector-master.json", "data-fpi-sector-eye",
