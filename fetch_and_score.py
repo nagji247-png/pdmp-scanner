@@ -7113,6 +7113,13 @@ def main():
         os.getenv("TRENDS_SCAN", "false").lower() == "true"
         and not component_shadow_scan
     )
+    slot_id = os.getenv("TRENDS_SLOT", "").strip()
+    slot_labels = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "2030": "20:30"}
+    # A scheduled event is not a valid slot merely because its cron label matches.
+    # Verify the actual GitHub run time before making any Google Trends requests.
+    if trends_scan and slot_id in slot_labels and not trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=45):
+        print("Google Trends schedule ignored: slot={} actual IST run time is outside its 45-minute window.".format(slot_id))
+        trends_scan = False
 
     if trends_scan:
         # No persistent/next-slot cooldown: each scheduled or manual scan gets
@@ -7151,8 +7158,6 @@ def main():
             "error": "नई Google Trends reading उपलब्ध नहीं; अगला तय स्कैन आने पर जाँच होगी"
         }
     # पाँच निर्धारित IST स्लॉट का दैनिक हिसाब; किसी एक स्लॉट की विफलता पर Crowd प्रतिशत नहीं दिखेंगे।
-    slot_id = os.getenv("TRENDS_SLOT", "").strip()
-    slot_labels = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "2030": "20:30"}
     slot_date = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
     prior_slot_state = previous_trends.get("daily_slots") or {}
     if prior_slot_state.get("date") != slot_date:
