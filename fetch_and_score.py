@@ -6010,7 +6010,9 @@ def _google_trends_request_throttle(function):
                     time.sleep(wait_seconds)
                     remaining = ensure_budget("after_request_gap")
 
-            retry_delays = (120,)
+            # The independent scheduler sets TRENDS_NO_RETRY=1: one request
+            # per payload, with no automatic Google Trends retry.
+            retry_delays = () if os.getenv("TRENDS_NO_RETRY") == "1" else (120,)
             for attempt in range(len(retry_delays) + 1):
                 remaining = ensure_budget("http_request")
                 call_kwargs = dict(request_kwargs)
@@ -6038,11 +6040,13 @@ def _google_trends_request_throttle(function):
                         return response
                     if attempt >= len(retry_delays):
                         print(
-                            "GOOGLE_TRENDS_RATE_LIMIT_STOP: HTTP 429 after one retry; "
-                            "scan stopped without a next-slot cooldown"
+                            "GOOGLE_TRENDS_RATE_LIMIT_STOP: HTTP 429; "
+                            + ("automatic retry disabled; " if not retry_delays else "one retry exhausted; ")
+                            + "scan stopped without a next-slot cooldown"
                         )
                         raise requests.exceptions.HTTPError(
-                            "Google Trends HTTP 429 after one retry at 2 minutes",
+                            "Google Trends HTTP 429; automatic retry disabled" if not retry_delays
+                            else "Google Trends HTTP 429 after one retry at 2 minutes",
                             response=response,
                         )
                     delay = retry_delays[attempt]
@@ -6087,7 +6091,7 @@ def _google_trends_request_throttle(function):
             print(
                 "GOOGLE_TRENDS_HTTP_THROTTLE_SUMMARY "
                 f"google_requests={state['requests']} gap_seconds=15 "
-                f"retry_on_429=one_retry_retry_after_or_120s total_budget_seconds={budget_seconds}"
+                f"retry_on_429={'disabled' if os.getenv('TRENDS_NO_RETRY') == '1' else 'one_retry_retry_after_or_120s'} total_budget_seconds={budget_seconds}"
             )
             return result
         finally:
