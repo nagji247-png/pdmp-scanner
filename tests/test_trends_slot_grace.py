@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 
-from fetch_and_score import (compact_trends_slot_evidence, crowd_trends_within_freshness, expire_pending_trends_slots, trends_slot_is_on_time, trends_within_freshness)
+from fetch_and_score import (compact_trends_slot_evidence, crowd_trends_within_freshness, expire_pending_trends_slots, record_trends_slot_result, trends_slot_is_on_time, trends_within_freshness)
 
 
 class TrendsSlotGraceTests(unittest.TestCase):
@@ -75,6 +75,30 @@ class TrendsSlotGraceTests(unittest.TestCase):
         result = expire_pending_trends_slots(state, now, self.LABELS)
         self.assertNotIn("2030", result["slots"])
         self.assertFalse(trends_slot_is_on_time("2030", now, self.LABELS))
+
+    def test_early_scheduled_event_does_not_write_missed_slot(self):
+        # Reproduces the 20:30 cron being delivered at 13:01 IST.
+        now = dt.datetime(2026, 11, 30, 13, 1, tzinfo=self.IST)
+        state = {"date": "2026-11-30", "slots": {}}
+        result = record_trends_slot_result(
+            state, "2030", now, self.LABELS, {"ok": False, "error": "early event"}
+        )
+        self.assertNotIn("2030", result["slots"])
+
+    def test_valid_slot_records_success_or_failure(self):
+        now = dt.datetime(2026, 11, 30, 20, 35, tzinfo=self.IST)
+        success = {
+            "ok": True, "source_data_time": "2026-11-30T20:35:00+05:30",
+            "bull_score_pct": 40, "bear_score_pct": 35, "neutral_score_pct": 25,
+        }
+        state = {"date": "2026-11-30", "slots": {}}
+        result = record_trends_slot_result(state, "2030", now, self.LABELS, success)
+        self.assertEqual(result["slots"]["2030"]["status"], "success")
+        failed = record_trends_slot_result(
+            {"date": "2026-11-30", "slots": {}}, "2030", now, self.LABELS,
+            {"ok": False, "error": "fetch failed"}
+        )
+        self.assertEqual(failed["slots"]["2030"]["status"], "failed")
 
     def test_future_slot_stays_pending(self):
         now = dt.datetime(2026, 11, 30, 15, 30, tzinfo=self.IST)
