@@ -15,6 +15,7 @@ class MarketActivityDashboardTests(unittest.TestCase):
         cls.master = json.loads((ROOT / "nse-fo-stock-sector-master.json").read_text(encoding="utf-8"))
         cls.drawings = json.loads((ROOT / "stock-chart-drawings.json").read_text(encoding="utf-8"))
         cls.market_data = json.loads((ROOT / "market-activity-data.json").read_text(encoding="utf-8"))
+        cls.dashboard_data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
 
     def test_verified_fno_master_is_218_stocks_across_18_sectors(self):
         self.assertEqual(len(self.master["stocks"]), 218)
@@ -43,6 +44,11 @@ class MarketActivityDashboardTests(unittest.TestCase):
         self.assertIn("instruments", self.market_data)
         self.assertIn("updated", self.market_data)
         self.assertIn("retail_mood", self.market_data)
+        self.assertNotIn("market_activity_quotes", self.dashboard_data)
+        self.assertGreaterEqual(
+            len(self.market_data["market_activity_quotes"]["instruments"]),
+            len(self.master["stocks"])
+        )
         self.assertIn('fetchJson("fpi-sector-data.json?t="+Date.now(),"FPI data",12000)', self.market_activity)
         self.assertIn("FPI and drawings are supplementary: neither may delay the sector radar.", self.market_activity)
         self.assertIn('if("IntersectionObserver" in window)', self.market_activity)
