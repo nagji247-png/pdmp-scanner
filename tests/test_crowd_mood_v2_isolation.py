@@ -192,7 +192,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         data = {
             "trends": original_trends,
             "crowd_mood_seed": {"requested": True},
-            "crowd_mood": {"ok": True, "bullish_pct": 70.0},
+            "crowd_mood": {"ok": True, "stale": True, "bullish_pct": 70.0},
         }
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
@@ -201,6 +201,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(updated["trends"], original_trends)
         self.assertTrue(updated["crowd_mood"]["ok"])
+        self.assertFalse(updated["crowd_mood"]["stale"])
         self.assertIn("refresh_error", updated["crowd_mood"])
         self.assertFalse(updated["crowd_mood_seed"]["requested"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "failed_35_phrase_validation")
