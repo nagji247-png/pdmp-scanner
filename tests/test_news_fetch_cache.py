@@ -79,8 +79,10 @@ class NewsFetchCacheTests(unittest.TestCase):
         self.assertEqual(snapshot["headlines"][0]["title"], extra_one["title"])
 
     def test_sufficient_recent_primary_result_skips_fallback_searches(self):
+        categories = ["market", "bank", "stocks", "shares", "index", "futures", "options", "trading"]
+        markers = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "theta", "omega"]
         primary = [
-            dict(self.headlines[0], title=f"Nifty {["market", "bank", "stocks", "shares", "index", "futures", "options", "trading"][i]} headline {["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "theta", "omega"][i]}",
+            dict(self.headlines[0], title=f"Nifty {categories[i]} headline {markers[i]}",
                  published_at=(self.now - timedelta(minutes=i + 1)).isoformat().replace("+00:00", "Z"),
                  age_h=0.1)
             for i in range(8)
