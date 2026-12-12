@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Refresh the isolated TRINETRA Crowd Mood panel using Google Trends Related Queries.
+"""Build the three-panel Crowd Mood snapshot from one independent Trends scan.
 
-This runs after a requested PDMP Trends scan. It uses NIFTY/Sensex Top and
-Rising related queries, and never writes the legacy trends object used by
-Main Score or Trap Detector.
+The 35 approved NIFTY/Sensex phrases and two question highlights are validated
+as one scan. This module never starts the PDMP market-data pipeline.
 """
 from __future__ import annotations
 
@@ -571,6 +570,8 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             "error": f"Crowd Mood 35-phrase validation failed: {error}",
             "question_highlights": {"ok": False, "items": []},
         }
+        seed["requested"] = False
+        seed["status"] = "failed_35_phrase_validation"
         print(f"CROWD_MOOD_35_PHRASE_FAILED: {error}")
 
     seed.pop("previous_trends_snapshot", None)
