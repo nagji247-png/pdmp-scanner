@@ -517,6 +517,8 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
                 if not math.isfinite(interest) or interest < 0:
                     raise ValueError("Question Highlights रुचि मान अमान्य है")
             highlights = dict(highlights)
+            # One scan, one shared timestamp across all three dashboard panels.
+            highlights["source_data_time"] = mood["source_data_time"]
             highlights["valid_until_utc"] = mood["valid_until_utc"]
         except Exception as exc:
             highlights = {
