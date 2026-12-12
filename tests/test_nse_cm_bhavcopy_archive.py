@@ -119,11 +119,11 @@ class NSECashBhavcopyArchiveTests(unittest.TestCase):
         }
         archive = {"records": [{"date": "2026-12-09"}]}
         candidates = cm.backfill_candidates(
-            archive, "2026-12-11", 4, calendar
+            archive, "2026-12-11", 5, calendar
         )
         self.assertEqual(
             [day.isoformat() for day in candidates],
-            ["2026-12-06", "2026-12-08", "2026-12-11"],
+            ["2026-12-06", "2026-12-07", "2026-12-08", "2026-12-11"],
         )
 
     def test_backfill_refuses_dates_outside_verified_calendar_years(self):
