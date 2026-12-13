@@ -1526,10 +1526,6 @@ function classifyThreeWayCrowdMood(t) {
 }
 
 function isSharedTrendsReadingVisible(trends, mood, now = new Date()) {
-  // Keep the last successful shared reading visible between scheduled/manual
-  // scan attempts. A later failed attempt publishes scan_status=failed and
-  // hides it; ordinary PDMP refreshes preserve the matching successful pair.
-  // Do not expire a reading merely because the next slot boundary has passed.
   if (!trends || !mood || trends.ok !== true || mood.ok !== true
       || trends.stale || mood.stale
       || trends.scan_status !== "success" || mood.scan_status !== "success"
@@ -1542,10 +1538,59 @@ function isSharedTrendsReadingVisible(trends, mood, now = new Date()) {
   }
   const stamp = Date.parse(trends.scan_started_at);
   const completed = Date.parse(trends.scan_completed_at);
-  return Number.isFinite(stamp) && Number.isFinite(completed)
-    && stamp <= now.getTime() + 5 * 60 * 1000
-    && completed <= now.getTime() + 5 * 60 * 1000
-    && completed >= stamp;
+  if (!Number.isFinite(stamp) || !Number.isFinite(completed)
+      || stamp > now.getTime() + 5 * 60 * 1000
+      || completed > now.getTime() + 5 * 60 * 1000
+      || completed < stamp) return false;
+
+  const slots = [
+    { id: "0730", minute: 450 }, { id: "0930", minute: 570 },
+    { id: "1130", minute: 690 }, { id: "1330", minute: 810 },
+    { id: "2030", minute: 1230 }
+  ];
+  const istParts = value => {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit",
+      day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(value);
+    const part = type => Number(parts.find(item => item.type === type).value);
+    return {
+      year: part("year"), month: part("month"), day: part("day),
+      minute: part("hour") * 60 + part("minute")
+    };
+  };
+  const utcBoundary = (date, minute) => Date.UTC(
+    date.year, date.month - 1, date.day,
+    Math.floor(minute / 60), minute % 60
+  ) - 330 * 60 * 1000;
+  const today = istParts(now);
+
+  if (trends.scan_trigger === "manual") {
+    // A manual scan is visible immediately, regardless of whether it ran
+    // before or after a scheduled slot, but only until the next slot begins.
+    const manualTime = istParts(new Date(completed));
+    let next = slots.find(item => item.minute > manualTime.minute);
+    let nextDate = { year: manualTime.year, month: manualTime.month, day: manualTime.day };
+    if (!next) {
+      next = slots[0];
+      const tomorrow = new Date(Date.UTC(manualTime.year, manualTime.month - 1, manualTime.day + 1));
+      nextDate = { year: tomorrow.getUTCFullYear(), month: tomorrow.getUTCMonth() + 1, day: tomorrow.getUTCDate() };
+    }
+    return now.getTime() < utcBoundary(nextDate, next.minute);
+  }
+
+  // A scheduled reading is valid only for its own slot window. At the next
+  // scheduled boundary it disappears, even if that next scan never runs.
+  const latest = slots.filter(item => item.minute <= today.minute).pop();
+  let activeSlot = latest;
+  let activeDate = { year: today.year, month: today.month, day: today.day };
+  if (!activeSlot) {
+    activeSlot = slots[slots.length - 1];
+    const yesterday = new Date(Date.UTC(today.year, today.month - 1, today.day - 1));
+    activeDate = { year: yesterday.getUTCFullYear(), month: yesterday.getUTCMonth() + 1, day: yesterday.getUTCDate() };
+  }
+  const boundary = utcBoundary(activeDate, activeSlot.minute);
+  return trends.scheduled_slot_id === activeSlot.id && stamp >= boundary;
 }
 
 function renderCrowd(data) {
