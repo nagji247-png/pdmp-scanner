@@ -84,6 +84,10 @@ def build_stock_universe_filter(
         if not isinstance(company, dict) or not company.get("symbol"):
             continue
         symbol = str(company["symbol"]).strip().upper()
+        # NSE PERMITTED securities are tracked separately and must never leak
+        # into the main NSE LISTED eligible universe.
+        if symbol in cap_permitted_set:
+            continue
         fundamentals = company.get("fundamentals")
         fundamentals = fundamentals if isinstance(fundamentals, dict) else {}
         cap = fundamentals.get("market_cap")
@@ -113,6 +117,7 @@ def build_stock_universe_filter(
 
     return {
         "eligible_symbols": eligible,
+        "permitted_symbols": cap_permitted,
         "summary": {
             "market_cap_floor_rupees": MARKET_CAP_FLOOR_RUPEES,
             "market_cap_floor_crore": 500,
@@ -147,11 +152,19 @@ def write_eligible_universe(path, companies, filter_result, generated_at):
         if isinstance(company, dict)
         and str(company.get("symbol") or "").strip().upper() in allowed
     ]
+    permitted = set(filter_result.get("permitted_symbols", []))
+    permitted_companies = [
+        company for company in companies
+        if isinstance(company, dict)
+        and str(company.get("symbol") or "").strip().upper() in permitted
+    ]
     payload = {
         "generated_at": generated_at,
         "companies_count": len(selected),
         "source_companies_count": len(companies),
         "companies": selected,
+        "permitted_companies_count": len(permitted_companies),
+        "permitted_companies": permitted_companies,
         "stock_filter": filter_result["summary"],
     }
     target = Path(path)
