@@ -155,9 +155,9 @@ def append_session(archive, trade_date, source_url, payload, rows, fetched_at, r
     records = archive.setdefault("records", [])
     existing = next((item for item in records if item.get("date") == day), None)
     if existing:
-        if existing.get("sha256") == digest:
+        if existing.get("sha256") == digest and not replace_existing:
             return False
-        if not replace_existing:
+        if existing.get("sha256") != digest and not replace_existing:
             raise ValueError(f"archive already contains a different CM file for {day}")
         records.remove(existing)
     records.append({
@@ -285,25 +285,28 @@ def main():
         day = latest_completed_session_date()
         calendar_days = 0
         special_sessions = calendar.get("special_sessions", {}) if isinstance(calendar, dict) else {}
-        while len(existing_dates) < target and calendar_days < 500:
+        refreshed_dates = set()
+        while (len(refreshed_dates) < target if args.refresh_existing else len(existing_dates) < target) and calendar_days < 500:
             is_candidate_session = day.weekday() < 5 or day.isoformat() in special_sessions
-            if is_candidate_session and day.isoformat() not in existing_dates:
+            if is_candidate_session and (args.refresh_existing or day.isoformat() not in existing_dates):
                 try:
                     result = capture_one(archive, day, calendar=calendar, refresh_existing=args.refresh_existing)
                     if result.get("status") == "captured":
                         changed = True
                         existing_dates.add(day.isoformat())
+                        refreshed_dates.add(day.isoformat())
                 except Exception as exc:
                     result = {"date": day.isoformat(), "status": "unavailable",
                               "error": str(exc), "date_attempts": 1}
                 results.append(result)
             day -= dt.timedelta(days=1)
             calendar_days += 1
-        if len(existing_dates) < target:
+        completed_count = len(refreshed_dates) if args.refresh_existing else len(existing_dates)
+        if completed_count < target:
             results.append({
                 "status": "backfill_incomplete",
                 "requested_sessions": target,
-                "available_sessions": len(existing_dates),
+                "available_sessions": completed_count,
                 "calendar_days_examined": calendar_days,
             })
     else:
