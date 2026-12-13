@@ -42,7 +42,6 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
           TRENDS_SCAN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
-          TRENDS_NO_RETRY: "1"
         run: python trends_independent_scan.py
       - name: Publish only the Trends-owned data fields
         shell: bash
