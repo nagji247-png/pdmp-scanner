@@ -22,6 +22,7 @@ on:
       - "tests/test_trends_independent_recovery_workflow.py"
       - "tests/test_trends_dashboard_shared_gate.py"
       - "tests/test_trends_timestamp_basis.py"
+      - "tests/test_trends_scan_publish_contract.py"
       - "signal_performance.py"
       - "signal-performance.js"
       - "tests/test_signal_performance.py"
@@ -163,6 +164,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_trends_independent_recovery_workflow.py' -v
           python -m unittest discover -s tests -p 'test_trends_dashboard_shared_gate.py' -v
           python -m unittest discover -s tests -p 'test_trends_timestamp_basis.py' -v
+          python -m unittest discover -s tests -p 'test_trends_scan_publish_contract.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_policy.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_audit.py' -v
       # PR-only live check: validate the FII/DII NSE endpoint without running
@@ -284,6 +286,9 @@ jobs:
           TRENDS_SLOT: ${{ steps.trends_slot_selection.outputs.slot }}
         if: github.event_name != 'pull_request'
         run: python fetch_and_score.py
+      - name: Publish validated Google Trends Crowd Mood
+        if: github.event_name != 'pull_request'
+        run: python crowd_mood_v2.py
       - name: Refresh NIFTY 5-minute chart archive
         if: github.event_name != 'pull_request'
         run: python nifty_chart_data.py
@@ -297,6 +302,8 @@ jobs:
           python summarize_participant_oi_backtest.py
       - name: Commit results
         if: github.event_name != 'pull_request'
+        env:
+          TRENDS_SCAN_REQUESTED: ${{ steps.trends_slot_selection.outputs.enabled }}
         shell: bash
         run: |
           set -euo pipefail
@@ -315,11 +322,14 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin "$GITHUB_REF_NAME"
             git reset --mixed "origin/$GITHUB_REF_NAME"
-            # Trends owns these top-level fields. Preserve the latest independent
-            # Trends publication while committing this PDMP market-data snapshot.
-            if [ -f data.json ] && git cat-file -e "origin/$GITHUB_REF_NAME:data.json" 2>/dev/null; then
+            # Ordinary PDMP refreshes do not own Trends: preserve the newest
+            # independent publication. A manual/scheduled Trends run does own
+            # these fields, so keep its just-fetched and just-published snapshot.
+            if [ "$TRENDS_SCAN_REQUESTED" != "true" ] && [ -f data.json ] && git cat-file -e "origin/$GITHUB_REF_NAME:data.json" 2>/dev/null; then
               git show "origin/$GITHUB_REF_NAME:data.json" > /tmp/latest-trends-data.json
               python -c 'import json; from pathlib import Path; p=Path("data.json"); q=Path("/tmp/latest-trends-data.json"); local=json.loads(p.read_text(encoding="utf-8")); latest=json.loads(q.read_text(encoding="utf-8")); [local.__setitem__(k, latest[k]) if k in latest else local.pop(k, None) for k in ("trends", "crowd_mood", "crowd_mood_seed")]; p.write_text(json.dumps(local, ensure_ascii=False, indent=2, allow_nan=False) + chr(10), encoding="utf-8")'
+            else
+              echo "This PDMP run owns Google Trends; keeping its current publication."
             fi
             for f in "${output_files[@]}"; do
               if [ -f "$f" ]; then git add "$f"; fi

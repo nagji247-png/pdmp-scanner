@@ -483,8 +483,9 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
     # A failed scheduled run must hide the previous Crowd Mood immediately.
     try:
         mood = _validated_35_phrase_seed(seed)
-        mood["scan_id"] = str(seed.get("scan_id") or seed.get("request_token") or "")
-        mood["scan_started_at"] = seed.get("scan_started_at")
+        mood["scan_id"] = str(seed.get("scan_id") or seed.get("request_token") or seed.get("source_data_time") or "")
+        mood["scan_started_at"] = seed.get("scan_started_at") or seed.get("request_token") or seed.get("source_data_time")
+        mood["scan_trigger"] = str(seed.get("scan_trigger") or "scheduled")
         mood["scheduled_slot_id"] = seed.get("scheduled_slot_id")
         # The validated 35-phrase scan is the primary Crowd Mood source.
         # Question Highlights are supplemental: their failure must hide the
@@ -541,6 +542,19 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
         if combined.get("combined_ok") is not True:
             raise ValueError("तीनों Trends पैनलों के लिए Question Highlights सहित एक पूर्ण स्कैन उपलब्ध नहीं")
         mood.update(combined)
+        # One shared publication identity makes all three Dashboard panels
+        # accept only the exact same successful PDMP Trends scan.
+        completed_at = dt.datetime.now(dt.timezone.utc).isoformat()
+        mood["scan_completed_at"] = completed_at
+        mood["scan_status"] = "success"
+        trend_publication = data.get("trends")
+        if not isinstance(trend_publication, dict):
+            raise ValueError("PDMP का matching Trends publication object उपलब्ध नहीं")
+        for key in ("scan_id", "scan_started_at", "scan_trigger", "scheduled_slot_id"):
+            trend_publication[key] = mood.get(key)
+        trend_publication["scan_completed_at"] = completed_at
+        trend_publication["scan_status"] = "success"
+        data["trends"] = trend_publication
         data["crowd_mood"] = mood
         seed["requested"] = False
         seed["status"] = "complete"
@@ -553,20 +567,23 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
         # Never restore an older snapshot after this requested scan failed.
         # All three dashboard panels must become unavailable together.
         error = f"{type(exc).__name__}: {str(exc)[:220]}"
-        data["trends"] = {
-            "ok": False, "stale": False, "cached": False,
+        failed_completed_at = dt.datetime.now(dt.timezone.utc).isoformat()
+        failed_identity = {
             "scan_status": "failed",
             "scan_id": str(seed.get("scan_id") or seed.get("request_token") or ""),
-            "scan_started_at": seed.get("scan_started_at"),
+            "scan_started_at": seed.get("scan_started_at") or seed.get("request_token"),
+            "scan_completed_at": failed_completed_at,
+            "scan_trigger": str(seed.get("scan_trigger") or "scheduled"),
             "scheduled_slot_id": seed.get("scheduled_slot_id"),
+        }
+        data["trends"] = {
+            "ok": False, "stale": False, "cached": False,
+            **failed_identity,
             "error": error,
         }
         data["crowd_mood"] = {
             "ok": False, "stale": False,
-            "scan_status": "failed",
-            "scan_id": str(seed.get("scan_id") or seed.get("request_token") or ""),
-            "scan_started_at": seed.get("scan_started_at"),
-            "scheduled_slot_id": seed.get("scheduled_slot_id"),
+            **failed_identity,
             "error": f"Crowd Mood 35-phrase validation failed: {error}",
             "question_highlights": {"ok": False, "items": []},
         }
