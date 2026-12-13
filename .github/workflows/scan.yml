@@ -242,12 +242,24 @@ jobs:
               owner: context.repo.owner, repo: context.repo.repo, run_id: context.runId
             });
             core.setOutput('started_at', response.data.run_started_at || response.data.created_at);
+      - name: Report Google Trends slot selection
+        id: trends_slot_selection
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            echo "slot=auto" >> "$GITHUB_OUTPUT"
+            echo "Google Trends slot selection: automatic; fetch_and_score.py will resolve the latest eligible IST slot for this manual run."
+          else
+            echo "slot=" >> "$GITHUB_OUTPUT"
+            echo "Google Trends slot selection: not requested by this PDMP event; the independent five-slot workflow owns scheduled Trends scans."
+          fi
       - name: Run PDMP scan
         env:
           # Preserve the original manual PDMP behavior: a manual run also refreshes Google Trends.
           # Scheduled PDMP/data refreshes leave Trends to the independent five-slot workflow.
           TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
-          TRENDS_SLOT: ${{ github.event_name == 'workflow_dispatch' && 'auto' || '' }}
+          TRENDS_SLOT: ${{ steps.trends_slot_selection.outputs.slot }}
         if: github.event_name != 'pull_request'
         run: python fetch_and_score.py
       - name: Refresh NIFTY 5-minute chart archive
