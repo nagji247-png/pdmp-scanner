@@ -59,6 +59,41 @@ class StockUniverseFilterTests(unittest.TestCase):
         self.assertNotIn("FAIL", result["eligible_symbols"])
         self.assertEqual(result["summary"]["excluded_low_activity"][0]["active_days"], 19)
 
+    def test_be_and_bz_positive_volume_count_as_active_sessions_once_per_day(self):
+        records = []
+        start = __import__("datetime").date(2026, 10, 1)
+        for index in range(45):
+            day = start + __import__("datetime").timedelta(days=index)
+            # Keep all 45 archive dates non-empty so _validated_window
+            # treats them as validated sessions, even when no target symbol traded.
+            rows = [{"symbol": "SESSION_MARKER", "series": "EQ", "volume": 0}]
+            if index < 20:
+                rows.extend([
+                    {"symbol": "BE_ONLY", "series": "BE", "volume": 100},
+                    {"symbol": "BZ_ONLY", "series": "BZ", "volume": 100},
+                ])
+            # A symbol appearing in two listed series on one date must count
+            # as one active session, not two.
+            if index < 10:
+                rows.extend([
+                    {"symbol": "DOUBLE", "series": "BE", "volume": 100},
+                    {"symbol": "DOUBLE", "series": "BZ", "volume": 100},
+                ])
+            records.append({"date": day.isoformat(), "equity_rows": rows})
+        result = build_stock_universe_filter(
+            [company("BE_ONLY", 11_000_000_000),
+             company("BZ_ONLY", 11_000_000_000),
+             company("DOUBLE", 11_000_000_000)],
+            {"records": records}, market_cap_as_of="2026-12-11",
+        )
+        self.assertIn("BE_ONLY", result["eligible_symbols"])
+        self.assertIn("BZ_ONLY", result["eligible_symbols"])
+        self.assertEqual(
+            next(row["active_days"] for row in result["summary"]["excluded_low_activity"]
+                 if row["symbol"] == "DOUBLE"),
+            10,
+        )
+
     def test_zero_activity_is_excluded_when_full_window_exists(self):
         result = build_stock_universe_filter(
             [company("NO_TRADE", 11_000_000_000)],
