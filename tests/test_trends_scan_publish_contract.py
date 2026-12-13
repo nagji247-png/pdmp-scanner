@@ -1,0 +1,85 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import crowd_mood_v2
+
+
+class TrendsScanPublicationContractTests(unittest.TestCase):
+    def test_publisher_stamps_matching_identity_on_trends_and_crowd_mood(self):
+        started = "2026-12-13T08:00:00+00:00"
+        scan_id = "manual-scan-test-123"
+        seed = {
+            "requested": True,
+            "ok": True,
+            "scan_id": scan_id,
+            "scan_started_at": started,
+            "scan_trigger": "manual",
+            "scheduled_slot_id": None,
+            "source_data_time": started,
+            "terms": [],
+        }
+        data = {
+            "trends": {
+                "ok": True, "stale": False, "scan_status": "success",
+                "scan_id": scan_id, "scan_started_at": started,
+                "scan_trigger": "manual", "scheduled_slot_id": None,
+                "source_data_time": started,
+            },
+            "crowd_mood_seed": seed,
+            "crowd_mood": {"ok": False},
+        }
+        mood = {
+            "ok": True, "stale": False,
+            "source_data_time": started,
+            "valid_until_utc": "2026-12-13T10:00:00Z",
+            "source_timeframe": "now 1-d",
+            "today_basis": "now_1d_35_phrase_scan",
+            "bullish_pct": 50.0, "bearish_pct": 50.0,
+            "bull_score_pct": 45.0, "bear_score_pct": 45.0,
+            "neutral_score_pct": 10.0,
+        }
+        highlights = {
+            "ok": True, "source_timeframe": "now 1-d",
+            "anchor": crowd_mood_v2.ANCHOR,
+            "source_data_time": started,
+            "items": [
+                {**item, "interest": 25.0}
+                for item in crowd_mood_v2.QUESTION_HIGHLIGHTS
+            ],
+        }
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with patch.object(crowd_mood_v2, "_validated_35_phrase_seed", return_value=mood), patch.object(
+                crowd_mood_v2, "fetch_question_highlights", return_value=highlights
+            ), patch.object(
+                crowd_mood_v2, "_combined_question_score", return_value={"combined_ok": True}
+            ):
+                self.assertTrue(crowd_mood_v2.refresh_data_file(path))
+            saved = json.loads(path.read_text(encoding="utf-8"))
+
+        trends = saved["trends"]
+        published_mood = saved["crowd_mood"]
+        for key in ("scan_id", "scan_started_at", "scan_completed_at", "scan_trigger", "scheduled_slot_id"):
+            self.assertEqual(trends.get(key), published_mood.get(key), key)
+        self.assertEqual(trends["scan_id"], scan_id)
+        self.assertEqual(trends["scan_trigger"], "manual")
+        self.assertEqual(trends["scan_status"], "success")
+        self.assertEqual(published_mood["scan_status"], "success")
+        self.assertEqual(trends["scan_completed_at"], published_mood["scan_completed_at"])
+        self.assertTrue(trends["scan_completed_at"])
+
+    def test_pdmp_workflow_runs_publisher_and_preserves_local_trends_for_scan_runs(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/scan.yml").read_text(encoding="utf-8")
+        self.assertIn("run: python crowd_mood_v2.py", workflow)
+        self.assertIn("TRENDS_SCAN_REQUESTED: ${{ steps.trends_slot_selection.outputs.enabled }}", workflow)
+        self.assertIn('if [ "$TRENDS_SCAN_REQUESTED" != "true" ]', workflow)
+        self.assertIn("This PDMP run owns Google Trends; keeping its current publication.", workflow)
+
+
+if __name__ == "__main__":
+    unittest.main()
