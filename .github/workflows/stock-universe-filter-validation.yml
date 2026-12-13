@@ -7,6 +7,7 @@ on:
       - "trinetra_data.py"
       - "trinetra.html"
       - "tests/test_stock_universe_filter.py"
+      - "tests/test_trinetra_nse_market_cap_report.py"
       - ".github/workflows/trinetra-data.yml"
       - ".github/workflows/nse-cm-cash-bhavcopy-archive.yml"
 
@@ -22,11 +23,12 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install archive test dependency
-        run: python -m pip install requests
+        run: python -m pip install requests yfinance==1.8.0
       - name: Validate syntax and offline stock-filter tests
         run: |
           python -m py_compile stock_universe_filter.py trinetra_data.py nse_cm_bhavcopy_archive.py
           python -m unittest discover -s tests -p 'test_stock_universe_filter.py' -v
+          python -m unittest discover -s tests -p 'test_trinetra_nse_market_cap_report.py' -v
           python -m unittest discover -s tests -p 'test_nse_cm_bhavcopy_archive.py' -v
       - name: Validate workflow YAML
         run: |
