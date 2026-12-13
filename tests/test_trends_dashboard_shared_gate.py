@@ -23,19 +23,18 @@ class SharedTrendsDashboardGateTests(unittest.TestCase):
             "trends.scan_completed_at !== mood.scan_completed_at",
             "trends.scheduled_slot_id !== mood.scheduled_slot_id",
             "trends.scan_trigger !== mood.scan_trigger",
-            "stamp >= boundaryUtc",
         ):
             self.assertIn(condition, text)
 
-    def test_gate_uses_ist_schedule_boundaries_not_45_minute_expiry(self):
+    def test_successful_reading_persists_until_a_later_scan_attempt(self):
         text = DASHBOARD.read_text(encoding="utf-8")
         start = text.index("function isSharedTrendsReadingVisible")
         end = text.index("function renderCrowd", start)
         gate = text[start:end]
-        self.assertIn('timeZone: "Asia/Kolkata"', gate)
-        self.assertIn('{ id: "0730", minute: 450 }', gate)
-        self.assertIn('trends.scan_trigger === "manual"', gate)
-        self.assertIn("trends.scan_completed_at", gate)
+        self.assertIn("trends.scan_status !== \"success\"", gate)
+        self.assertIn("completed >= stamp", gate)
+        self.assertNotIn("boundaryUtc", gate)
+        self.assertNotIn("timeZone: \"Asia/Kolkata\"", gate)
         self.assertNotIn("45 * 60 * 1000", gate)
 
     def test_failed_or_hidden_reading_never_renders_cached_source_timestamp(self):
