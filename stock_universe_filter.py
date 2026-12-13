@@ -44,8 +44,6 @@ def _validated_window(archive, window=ACTIVITY_WINDOW_SESSIONS):
         if isinstance(rows, list) and rows:
             by_date[day] = record
     dates = sorted(by_date)[-window:]
-    if len(dates) != window:
-        return [], {}
     return dates, {day: by_date[day] for day in dates}
 
 
