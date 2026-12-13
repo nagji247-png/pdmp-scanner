@@ -7207,6 +7207,10 @@ def main():
             trends["cached"] = False
             trends["scan_status"] = "success"
             trends["scan_id"] = os.getenv("TRENDS_SCAN_ID") or now_utc.isoformat()
+            trends["scan_started_at"] = now_utc.isoformat()
+            trends["scan_trigger"] = (
+                "manual" if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" else "scheduled"
+            )
             trends["scheduled_slot_id"] = slot_id or None
             trends["refresh_policy_hours"] = None
         else:
@@ -7219,6 +7223,10 @@ def main():
                 "error": prior_error,
                 "scan_status": "failed",
                 "scan_id": os.getenv("TRENDS_SCAN_ID") or now_utc.isoformat(),
+                "scan_started_at": now_utc.isoformat(),
+                "scan_trigger": (
+                    "manual" if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" else "scheduled"
+                ),
                 "scheduled_slot_id": slot_id or None,
             }
             print("GOOGLE_TRENDS_REFRESH_FAILED: previous reading deliberately hidden")
@@ -7333,6 +7341,10 @@ def main():
             "requested": True,
             "request_token": now_utc.isoformat(),
             "scan_id": trends.get("scan_id") or os.getenv("TRENDS_SCAN_ID", ""),
+            "scan_started_at": trends.get("scan_started_at") or now_utc.isoformat(),
+            "scan_trigger": trends.get("scan_trigger") or (
+                "manual" if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" else "scheduled"
+            ),
             "scheduled_slot_id": slot_id or None,
             "ok": bool(trends_scan and trends.get("ok") and not trends.get("cached")
                        and isinstance(trends.get("crowd_terms"), list)),
