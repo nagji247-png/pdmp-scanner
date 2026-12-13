@@ -55,7 +55,7 @@ def get_universe():
         except Exception as e: last=str(e)
     raise RuntimeError("NSE official equity list unavailable: "+str(last))
 
-def get_nse_market_caps(today=None, lookback_days=10):
+def get_nse_market_caps(today=None, lookback_days=14):
     """Read NSE's official daily PR-bundle MCAP report as the primary source."""
     today = today or dt.datetime.now(dt.timezone.utc).date()
     session = requests.Session()
@@ -71,12 +71,19 @@ def get_nse_market_caps(today=None, lookback_days=10):
         urls = [
             f"https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR{ddmmyy}.zip",
             f"https://nsearchives.nseindia.com/content/historical/EQUITIES/{day.year}/{mon}/PR{ddmmyy}.zip",
+            f"https://archives.nseindia.com/archives/equities/bhavcopy/pr/PR{ddmmyy}.zip",
+            f"https://archives.nseindia.com/content/historical/EQUITIES/{day.year}/{mon}/PR{ddmmyy}.zip",
         ]
         for url in urls:
             try:
                 response = session.get(url, timeout=30)
                 response.raise_for_status()
                 if not response.content.startswith(b"PK"):
+                    last_error = (
+                        f"{url}: response is not ZIP "
+                        f"(HTTP {getattr(response, 'status_code', 'unknown')}, "
+                        f"Content-Type {getattr(response, 'headers', {}).get('Content-Type', 'unknown')})"
+                    )
                     continue
                 with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
                     member = next((name for name in archive.namelist()

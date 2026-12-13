@@ -26,6 +26,16 @@ class FakeSession:
         return FakeResponse(self.payload)
 
 
+class SequenceSession(FakeSession):
+    def __init__(self, payloads):
+        super().__init__(payloads)
+        self.payloads = list(payloads)
+
+    def get(self, url, timeout):
+        self.urls.append(url)
+        return FakeResponse(self.payloads.pop(0))
+
+
 def make_pr_zip():
     csv_text = (
         "Trade Date,Symbol,Series,Security Name,Category,Last Trade Date,"
@@ -62,6 +72,17 @@ class NseMarketCapReportTests(unittest.TestCase):
             "TOTAL": 5_000_000_000.0,
         })
         self.assertTrue(session.urls[0].endswith("/PR111226.zip"))
+
+    def test_falls_back_to_archives_host_when_nsearchives_is_not_a_zip(self):
+        session = SequenceSession([b"<html>temporary edge response</html>", b"<html>temporary edge response</html>", make_pr_zip()])
+        with patch.object(trinetra_data.requests, "Session", return_value=session):
+            result = trinetra_data.get_nse_market_caps(
+                today=dt.date(2026, 12, 11), lookback_days=1
+            )
+
+        self.assertEqual(result["as_of"], "2026-12-11")
+        self.assertIn("archives.nseindia.com", session.urls[2])
+        self.assertEqual(result["market_caps"]["ABC"], 9_000_000_000.0)
 
     def test_returns_empty_result_when_zip_has_no_expected_mcap_member(self):
         output = io.BytesIO()
