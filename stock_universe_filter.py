@@ -58,16 +58,22 @@ def build_stock_universe_filter(
     active_days = {}
     if activity_ready:
         for day in dates:
+            active_symbols_today = set()
             for row in sessions[day]["equity_rows"]:
                 if not isinstance(row, dict):
                     continue
                 symbol = str(row.get("symbol") or "").strip().upper()
+                series = str(row.get("series") or "EQ").strip().upper()
+                if series not in ("EQ", "BE", "BZ"):
+                    continue
                 try:
                     volume = float(row.get("volume") or 0)
                 except (TypeError, ValueError, OverflowError):
                     continue
                 if symbol and volume > 0:
-                    active_days[symbol] = active_days.get(symbol, 0) + 1
+                    active_symbols_today.add(symbol)
+            for symbol in active_symbols_today:
+                active_days[symbol] = active_days.get(symbol, 0) + 1
 
     eligible = []
     excluded_cap = []
