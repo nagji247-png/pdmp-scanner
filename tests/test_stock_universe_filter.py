@@ -107,6 +107,25 @@ class StockUniverseFilterTests(unittest.TestCase):
         self.assertFalse(result["summary"]["activity_filter_applied"])
         self.assertEqual(result["summary"]["activity_pending_sessions"], 1)
 
+    def test_dashboard_payload_separates_permitted_companies(self):
+        companies = [
+            company("LISTED_KEEP", 6_000_000_000),
+            company("PERMITTED", None, source=""),
+        ]
+        result = build_stock_universe_filter(
+            companies, archive_with_activity({"LISTED_KEEP": 45, "PERMITTED": 45}),
+            market_cap_as_of="2026-12-11",
+            market_cap_permitted_symbols=["PERMITTED"],
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "eligible.json"
+            payload = write_eligible_universe(
+                output, companies, result, "2026-12-13T00:00:00Z"
+            )
+            self.assertEqual([row["symbol"] for row in payload["companies"]], ["LISTED_KEEP"])
+            self.assertEqual([row["symbol"] for row in payload["permitted_companies"]], ["PERMITTED"])
+            self.assertEqual(payload["permitted_companies_count"], 1)
+
     def test_dashboard_payload_contains_only_eligible_symbols(self):
         companies = [company("KEEP", 6_000_000_000), company("DROP", 4_000_000_000)]
         result = build_stock_universe_filter(
