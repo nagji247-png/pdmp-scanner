@@ -32,7 +32,11 @@ def make_pr_zip():
         "Face Value,Issue Size,Close Price,Paid up value,Market Cap(Rs.)\n"
         "11-Dec-2026,RELIANCE,EQ,Reliance Industries,Listed,11-Dec-2026,10,100,1500,100,2000000000000\n"
         "11-Dec-2026,ABC,BE,ABC Ltd,Listed,11-Dec-2026,10,100,100,100,9000000000\n"
-        "11-Dec-2026,XYZ,EQ,XYZ Ltd,Permitted,11-Dec-2026,10,100,100,100,8000000000\n"
+        "11-Dec-2026,XYZ,BZ,XYZ Ltd,Listed,11-Dec-2026,10,100,100,100,7000000000\n"
+        "11-Dec-2026,PERM_EQ,EQ,Permitted EQ Ltd,Permitted,11-Dec-2026,10,100,100,100,8000000000\n"
+        "11-Dec-2026,PERM_BE,BE,Permitted BE Ltd,Permitted,11-Dec-2026,10,100,100,100,6000000000\n"
+        "11-Dec-2026,TOTAL,BE,Total Ltd,Listed,11-Dec-2026,10,100,100,100,5000000000\n"
+        "11-Dec-2026,TOTAL,,,,,,,,,512526738719470.80\n"
         "11-Dec-2026,BAD,EQ,Bad Cap Ltd,Listed,11-Dec-2026,10,100,100,100,NA\n"
     )
     output = io.BytesIO()
@@ -42,7 +46,7 @@ def make_pr_zip():
 
 
 class NseMarketCapReportTests(unittest.TestCase):
-    def test_reads_official_mcap_csv_and_filters_non_eq_or_non_listed_rows(self):
+    def test_reads_all_listed_series_excludes_permitted_and_footer_rows(self):
         session = FakeSession(make_pr_zip())
         with patch.object(trinetra_data.requests, "Session", return_value=session):
             result = trinetra_data.get_nse_market_caps(
@@ -51,7 +55,12 @@ class NseMarketCapReportTests(unittest.TestCase):
 
         self.assertEqual(result["as_of"], "2026-12-11")
         self.assertEqual(result["source"], "NSE official PR MCAP report")
-        self.assertEqual(result["market_caps"], {"RELIANCE": 2_000_000_000_000.0})
+        self.assertEqual(result["market_caps"], {
+            "RELIANCE": 2_000_000_000_000.0,
+            "ABC": 9_000_000_000.0,
+            "XYZ": 7_000_000_000.0,
+            "TOTAL": 5_000_000_000.0,
+        })
         self.assertTrue(session.urls[0].endswith("/PR111226.zip"))
 
     def test_returns_empty_result_when_zip_has_no_expected_mcap_member(self):
