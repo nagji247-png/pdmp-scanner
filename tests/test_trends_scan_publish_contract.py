@@ -73,7 +73,7 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
         self.assertEqual(trends["scan_completed_at"], published_mood["scan_completed_at"])
         self.assertTrue(trends["scan_completed_at"])
 
-    def test_question_highlight_failure_keeps_valid_35_phrase_reading(self):
+    def test_question_highlight_failure_hides_all_three_panels(self):
         started = "2026-12-13T08:00:00+00:00"
         seed = {
             "requested": True, "ok": True, "scan_id": "scan-question-fail",
@@ -106,11 +106,10 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
                 self.assertTrue(crowd_mood_v2.refresh_data_file(path))
             saved = json.loads(path.read_text(encoding="utf-8"))
 
-        self.assertTrue(saved["trends"]["ok"])
-        self.assertTrue(saved["crowd_mood"]["ok"])
-        self.assertEqual(saved["trends"]["scan_status"], "success")
-        self.assertEqual(saved["crowd_mood"]["scan_status"], "success")
-        self.assertFalse(saved["crowd_mood"]["combined_ok"])
+        self.assertFalse(saved["trends"]["ok"])
+        self.assertFalse(saved["crowd_mood"]["ok"])
+        self.assertEqual(saved["trends"]["scan_status"], "failed")
+        self.assertEqual(saved["crowd_mood"]["scan_status"], "failed")
         self.assertFalse(saved["crowd_mood"]["question_highlights"]["ok"])
 
     def test_pdmp_workflow_runs_publisher_and_preserves_local_trends_for_scan_runs(self):
