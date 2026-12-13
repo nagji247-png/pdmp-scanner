@@ -2153,7 +2153,9 @@ function renderTrends(t, combinedMood) {
       <div class="sub" style="margin-top:5px">Crowd Bull % का आधार अलग है: केवल BULLISH + BEARISH। इसलिए Crowd Bull % और इस तीन-भाग विभाजन की सीधे तुलना न करें।</div>
       <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${trendSourceTime ? "स्रोत समय: "+esc(istTime(displayTrendSourceTime))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
     </details>`;
-  const ct = failed ? [] : (t.crowd_terms || []);
+  // Keep the tracked keyword list visible whenever its own Trends payload is valid.
+  // The shared-reading gate controls mood scores, not whether fetched term rows exist.
+  const ct = (!t.ok || t.stale || !Array.isArray(t.crowd_terms)) ? [] : t.crowd_terms;
   // Termux snapshots provide the current 24-hour value as "now"; legacy feeds use "today_pct".
   const currentTrendPct = p => p.today_pct != null ? p.today_pct : p.now;
   const topOf = (dir) => {
