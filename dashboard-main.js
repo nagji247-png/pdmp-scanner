@@ -2212,6 +2212,7 @@ function renderTrends(t, combinedMood) {
     <div style="margin-top:12px;font-weight:700">Google Trends से मिले सभी ट्रैक किए गए शब्द</div>
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
+      <div class="sub" style="margin-top:6px">स्रोत समय: ${displayTrendSourceTime ? esc(istTime(displayTrendSourceTime)) + " IST" : "उपलब्ध नहीं"}</div>
       <div style="margin-top:6px">${allRows || '<div class="sub">कोई शब्द-डेटा नहीं</div>'}</div>
       <div class="sub" style="margin-top:10px">उभरती खोजें: ${spikes || 'कोई अलग rising-query सूची उपलब्ध नहीं'}</div>
       <div class="sub" style="margin-top:12px">महत्वपूर्ण: ये Google Trends के सापेक्ष रुचि-अनुपात हैं, वास्तविक लोगों की संख्या या सटीक search count नहीं। 0/डेटा नहीं कम खोज, नमूना सीमा या अनुपलब्ध डेटा की वजह से हो सकता है। यह retail search interest है; analyst/media sentiment अलग से समाचार शीर्षकों से मापा जाता है।</div>
