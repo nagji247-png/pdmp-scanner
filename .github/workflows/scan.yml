@@ -244,7 +244,9 @@ jobs:
             core.setOutput('started_at', response.data.run_started_at || response.data.created_at);
       - name: Run PDMP scan
         env:
-          TRENDS_SCAN: "false"
+          # Preserve the original manual PDMP behavior: a manual run also refreshes Google Trends.
+          # Scheduled PDMP/data refreshes leave Trends to the independent five-slot workflow.
+          TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
           TRENDS_SLOT: ""
         if: github.event_name != 'pull_request'
         run: python fetch_and_score.py

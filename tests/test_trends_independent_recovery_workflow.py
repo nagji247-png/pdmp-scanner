@@ -25,7 +25,7 @@ class IndependentGoogleTrendsWorkflowTests(unittest.TestCase):
         self.assertNotIn("createDispatchEvent", text)
         self.assertIn("python trends_independent_scan.py", text)
 
-    def test_pdmp_scan_no_longer_triggers_google_trends(self):
+    def test_manual_pdmp_run_restores_google_trends_but_scheduled_pdmp_does_not(self):
         text = SCAN.read_text(encoding="utf-8")
         self.assertIn('types: [scan-watchdog]', text)
         self.assertNotIn("scheduled-trends-recovery", text)
@@ -34,7 +34,8 @@ class IndependentGoogleTrendsWorkflowTests(unittest.TestCase):
         self.assertNotIn('cron: "3 4 * * *"', text)
         self.assertNotIn('cron: "3 6 * * *"', text)
         self.assertNotIn('cron: "3 15 * * *"', text)
-        self.assertIn('TRENDS_SCAN: "false"', text)
+        self.assertIn("github.event_name == 'workflow_dispatch' && 'true' || 'false'", text)
+        self.assertIn('TRENDS_SLOT: ""', text)
         self.assertIn("Run PDMP scan", text)
         self.assertIn("scan-watchdog", text)
 
