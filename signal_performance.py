@@ -373,12 +373,56 @@ def summarize(events):
     return summary
 
 
+
+def filter_ledger_events(events, company_symbols, eligible_symbols):
+    """Keep historical stock signals inside the current ₹1,000 Cr universe.
+
+    Sector-level signals remain, but their constituent price snapshots are
+    reduced to eligible companies so old low-cap members cannot affect scoring.
+    """
+    companies = {str(symbol).strip().upper() for symbol in company_symbols if str(symbol).strip()}
+    allowed = {str(symbol).strip().upper() for symbol in eligible_symbols if str(symbol).strip()}
+    kept = []
+    for event in events if isinstance(events, list) else []:
+        if not isinstance(event, dict):
+            continue
+        department = str(event.get("department") or "")
+        instrument = str(event.get("instrument") or "").strip().upper()
+        details = event.get("details") if isinstance(event.get("details"), dict) else {}
+        is_company = instrument in companies
+
+        if department == "DAILY STOCK BUYING ACTIVITY" and instrument not in allowed:
+            continue
+        if department == "LATEST ACTIVITY ALERTS":
+            kind = str(details.get("kind") or "").lower()
+            if (is_company or kind in ("high", "watch")) and instrument not in allowed:
+                continue
+        if department == "NEXT-SESSION REVERSAL" and is_company and instrument not in allowed:
+            continue
+
+        members = event.get("member_prices")
+        if isinstance(members, dict) and members:
+            filtered_members = {
+                str(symbol).strip().upper(): price
+                for symbol, price in members.items()
+                if str(symbol).strip().upper() in allowed
+            }
+            if department in ("MARKET ACTIVITY RADAR", "SECTOR ACTIVITY") and not filtered_members:
+                continue
+            event["member_prices"] = filtered_members
+        kept.append(event)
+    return kept
+
 def main():
     data = read_json(DATA, {})
     master = read_json(MASTER, {})
     daily = read_json(DAILY, {})
     contrarian = read_json(CONTRARIAN, [])
     fpi = read_json(Path("fpi-sector-data.json"), {})
+    universe_payload = read_json(Path("trinetra-data.json"), {})
+    universe_companies = universe_payload.get("companies") if isinstance(universe_payload, dict) else []
+    company_symbols = {str(row.get("symbol") or "").strip().upper() for row in universe_companies
+                       if isinstance(row, dict) and row.get("symbol")}
     eligible_payload = read_json(Path("trinetra-eligible-data.json"), {})
     eligible_companies = eligible_payload.get("companies") if isinstance(eligible_payload, dict) else None
     if not isinstance(eligible_companies, list) or not eligible_companies:
@@ -394,7 +438,8 @@ def main():
         print("SIGNAL_PERFORMANCE_SKIP invalid data.json updated timestamp")
         return
     ledger = load_ledger()
-    events = ledger["events"]
+    events = filter_ledger_events(ledger["events"], company_symbols, eligible_symbols)
+    ledger["events"] = events
     known_ids = {e.get("id") for e in events if isinstance(e, dict)}
     evaluate_pending(events, data, stamp)
     for event in collect_signals(data, master, daily, contrarian, fpi, stamp, eligible_symbols=eligible_symbols):
