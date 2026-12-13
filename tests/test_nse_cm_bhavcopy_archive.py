@@ -27,15 +27,17 @@ class NSECashBhavcopyArchiveTests(unittest.TestCase):
         self.assertEqual(cm.latest_completed_session_date(morning), cm.dt.date(2026, 11, 16))
         self.assertEqual(cm.latest_completed_session_date(evening), cm.dt.date(2026, 11, 17))
 
-    def test_normalizes_eq_rows_and_excludes_non_eq_rows(self):
+    def test_normalizes_eq_be_bz_rows_and_excludes_other_series(self):
         rows = [
             self.row(),
             self.row(TckrSymb="HDFCBANK", ISIN="INE040A01034"),
             self.row(TckrSymb="NIFTY", SctySrs="INDEX", ISIN=""),
             self.row(TckrSymb="ABC", SctySrs="BE", ISIN="INE000A01000"),
+            self.row(TckrSymb="XYZ", SctySrs="BZ", ISIN="INE000B01000"),
         ]
         result = cm.normalize_equity_rows(rows, "2026-11-06", min_rows=1)
-        self.assertEqual([x["symbol"] for x in result], ["HDFCBANK", "RELIANCE"])
+        self.assertEqual([x["symbol"] for x in result], ["ABC", "HDFCBANK", "RELIANCE", "XYZ"])
+        self.assertEqual({x["series"] for x in result}, {"EQ", "BE", "BZ"})
         self.assertEqual(result[1]["previous_close"], 1405)
         self.assertFalse(any("included_in_asset_final" in x for x in result))
 
@@ -44,6 +46,11 @@ class NSECashBhavcopyArchiveTests(unittest.TestCase):
             cm.normalize_equity_rows([self.row(TradDt="2026-11-05")], "2026-11-06", min_rows=1)
         with self.assertRaisesRegex(ValueError, "duplicate EQ"):
             cm.normalize_equity_rows([self.row(), self.row()], "2026-11-06", min_rows=1)
+        with self.assertRaisesRegex(ValueError, "duplicate BE"):
+            cm.normalize_equity_rows([
+                self.row(TckrSymb="ABC", SctySrs="BE", ISIN="INE000A01000"),
+                self.row(TckrSymb="ABC", SctySrs="BE", ISIN="INE000A01000"),
+            ], "2026-11-06", min_rows=1)
         with self.assertRaisesRegex(ValueError, "symbol or ISIN"):
             cm.normalize_equity_rows([self.row(ISIN="")], "2026-11-06", min_rows=1)
         with self.assertRaisesRegex(ValueError, "inconsistent OHLC"):
@@ -73,10 +80,16 @@ class NSECashBhavcopyArchiveTests(unittest.TestCase):
             b"zipbytes", rows, "2026-11-06T14:01:00Z"))
         self.assertEqual(len(archive["records"]), 1)
         self.assertFalse(archive["included_in_asset_final"])
+        self.assertIn("BE/BZ", archive["scope"])
+        self.assertEqual(archive["records"][0]["series_counts"], {"EQ": 1, "BE": 0, "BZ": 0})
         with self.assertRaisesRegex(ValueError, "different CM file"):
             cm.append_session(
                 archive, "2026-11-06", "https://archives.nseindia.com/test.zip",
                 b"different", rows, "2026-11-06T14:02:00Z")
+        self.assertTrue(cm.append_session(
+            archive, "2026-11-06", "https://archives.nseindia.com/test.zip",
+            b"different", rows, "2026-11-06T14:03:00Z", replace_existing=True))
+        self.assertEqual(archive["records"][0]["sha256"], cm.hashlib.sha256(b"different").hexdigest())
 
     def test_existing_date_skips_network(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -87,6 +100,19 @@ class NSECashBhavcopyArchiveTests(unittest.TestCase):
                 with patch.object(cm, "fetch_official_cm_bhavcopy") as fetch:
                     self.assertEqual(cm.main(), 0)
                     fetch.assert_not_called()
+
+    def test_refresh_existing_date_re_downloads_and_replaces_archive_record(self):
+        archive = {"records": [{"date": "2026-11-06", "sha256": "old"}]}
+        rows = cm.normalize_equity_rows([
+            self.row(TckrSymb="ABC", SctySrs="BE", ISIN="INE000A01000")
+        ], "2026-11-06", min_rows=1)
+        with patch.object(cm, "fetch_official_cm_bhavcopy", return_value=(b"new-zip", "https://nse.test/file")):
+            with patch.object(cm, "decode_cm_udiff_zip", return_value=[self.row(
+                TckrSymb="ABC", SctySrs="BE", ISIN="INE000A01000"
+            )]):
+                result = cm.capture_one(archive, "2026-11-06", refresh_existing=True)
+        self.assertEqual(result["status"], "captured")
+        self.assertEqual(archive["records"][0]["equity_rows"][0]["series"], "BE")
 
     def test_fetch_uses_exactly_one_official_request_without_mirror_retry(self):
         from unittest.mock import Mock
