@@ -22,6 +22,9 @@ class NewsFetchCacheTests(unittest.TestCase):
     def test_positive_market_language_is_classified(self):
         self.assertEqual(headline_score("Nifty soars as banking shares outperform; advances continue"), 5)
 
+    def test_cached_positive_headline_uses_current_sentiment_vocabulary(self):
+        self.assertEqual(headline_score("BFSI Weight in Nifty 50 Rises to 38.1%"), 1)
+
     def test_index_news_queries_cover_each_index_and_related_shares(self):
         self.assertIn("Nifty 50 stocks", INDEXES["NIFTY"][1])
         self.assertIn("Nifty 50 companies", INDEXES["NIFTY"][1])
@@ -68,6 +71,7 @@ class NewsFetchCacheTests(unittest.TestCase):
         self.assertEqual(snapshot["status"], "cached")
         self.assertEqual(snapshot["headlines"][0]["age_h"], 3.0)
         self.assertEqual(snapshot["headlines"][0]["published_at"], self.published)
+        self.assertEqual(snapshot["headlines"][0]["score"], 2)
         self.assertEqual(snapshot["attempted_at"], previous["news_fetch_attempted_at"])
 
     def test_rate_limit_preserves_previous_headlines_with_original_age(self):
