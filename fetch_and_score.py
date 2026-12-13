@@ -1476,6 +1476,9 @@ def refresh_news_headline_ages(headlines, now_utc):
         if not isinstance(headline, dict):
             continue
         item = dict(headline)
+        # Recompute sentiment from the publisher title on every refresh, including
+        # cached headlines. Older cached score fields may predate vocabulary fixes.
+        item["score"] = headline_score(str(item.get("title") or ""))
         published = parse_utc_timestamp(item.get("published_at"))
         if published is None:
             item["age_h"] = None
