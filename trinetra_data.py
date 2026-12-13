@@ -91,11 +91,14 @@ def get_nse_market_caps(today=None, lookback_days=10):
                         for key, value in row.items()
                     }
                     symbol = str(normalized.get("symbol") or "").strip().upper()
-                    series = str(normalized.get("series") or "EQ").strip().upper()
-                    category = str(normalized.get("category") or "LISTED").strip().upper()
+                    # NSE MCAP includes valid listed securities in multiple series
+                    # (not only EQ). Require explicit Series and Listed category so
+                    # report footer rows such as TOTAL are never treated as securities.
+                    series = str(normalized.get("series") or "").strip().upper()
+                    category = str(normalized.get("category") or "").strip().upper()
                     raw_cap = normalized.get("marketcaprs") or normalized.get("marketcapitalisationrs") or normalized.get("marketcapitalizationrs")
                     cap = num(raw_cap)
-                    if symbol and series == "EQ" and category in ("LISTED", "L") and cap is not None and cap > 0:
+                    if symbol and series and category in ("LISTED", "L") and cap is not None and cap > 0:
                         caps[symbol] = cap
                 if caps:
                     return {"market_caps": caps, "as_of": day.isoformat(), "source": "NSE official PR MCAP report"}
