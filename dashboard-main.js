@@ -2153,7 +2153,9 @@ function renderTrends(t, combinedMood) {
       <div class="sub" style="margin-top:5px">Crowd Bull % का आधार अलग है: केवल BULLISH + BEARISH। इसलिए Crowd Bull % और इस तीन-भाग विभाजन की सीधे तुलना न करें।</div>
       <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${trendSourceTime ? "स्रोत समय: "+esc(istTime(displayTrendSourceTime))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
     </details>`;
-  const ct = failed ? [] : (t.crowd_terms || []);
+  // Keep the tracked keyword list visible whenever its own Trends payload is valid.
+  // The shared-reading gate controls mood scores, not whether fetched term rows exist.
+  const ct = (!t.ok || t.stale || !Array.isArray(t.crowd_terms)) ? [] : t.crowd_terms;
   // Termux snapshots provide the current 24-hour value as "now"; legacy feeds use "today_pct".
   const currentTrendPct = p => p.today_pct != null ? p.today_pct : p.now;
   const topOf = (dir) => {
@@ -2210,6 +2212,7 @@ function renderTrends(t, combinedMood) {
     <div style="margin-top:12px;font-weight:700">Google Trends से मिले सभी ट्रैक किए गए शब्द</div>
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
+      <div class="sub" style="margin-top:6px">स्रोत समय: ${displayTrendSourceTime ? esc(istTime(displayTrendSourceTime)) + " IST" : "उपलब्ध नहीं"}</div>
       <div style="margin-top:6px">${allRows || '<div class="sub">कोई शब्द-डेटा नहीं</div>'}</div>
       <div class="sub" style="margin-top:10px">उभरती खोजें: ${spikes || 'कोई अलग rising-query सूची उपलब्ध नहीं'}</div>
       <div class="sub" style="margin-top:12px">महत्वपूर्ण: ये Google Trends के सापेक्ष रुचि-अनुपात हैं, वास्तविक लोगों की संख्या या सटीक search count नहीं। 0/डेटा नहीं कम खोज, नमूना सीमा या अनुपलब्ध डेटा की वजह से हो सकता है। यह retail search interest है; analyst/media sentiment अलग से समाचार शीर्षकों से मापा जाता है।</div>
