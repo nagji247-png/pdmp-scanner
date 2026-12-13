@@ -247,7 +247,7 @@ jobs:
           # Preserve the original manual PDMP behavior: a manual run also refreshes Google Trends.
           # Scheduled PDMP/data refreshes leave Trends to the independent five-slot workflow.
           TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
-          TRENDS_SLOT: ""
+          TRENDS_SLOT: ${{ github.event_name == 'workflow_dispatch' && 'auto' || '' }}
         if: github.event_name != 'pull_request'
         run: python fetch_and_score.py
       - name: Refresh NIFTY 5-minute chart archive
