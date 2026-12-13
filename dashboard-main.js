@@ -2064,7 +2064,8 @@ function renderTrends(t, combinedMood) {
   const sharedTrendsVisible = isSharedTrendsReadingVisible(t, combinedMood);
   const recovered = !sharedTrendsVisible && t.recovered_reading && t.recovered_reading.available === true
     && t.recovered_reading.run_id === 49084366150 ? t.recovered_reading : null;
-  const trendSourceTime = recovered ? recovered.source_data_time : (t.source_data_time || t.as_of);
+  const trendSourceTime = t.source_data_time || t.as_of;
+  const displayTrendSourceTime = recovered ? recovered.source_data_time : trendSourceTime;
   const failed = !t.ok || !!t.stale || !sharedTrendsVisible;
   // Never show a previous source timestamp when the current Trends reading failed
   // or is otherwise hidden. A timestamp is meaningful only with a visible reading.
@@ -2153,7 +2154,7 @@ function renderTrends(t, combinedMood) {
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
       <div class="sub" style="margin-top:8px">यहाँ दिखे तीन-भाग प्रतिशत: पुराना तीन-भाग Trends mix 50% + दोनों सवालों की रुचि 50%। CROWD TRAP DETECTOR में अलग दिशात्मक 50/50 गणना है।</div>
       <div class="sub" style="margin-top:5px">Crowd Bull % का आधार अलग है: केवल BULLISH + BEARISH। इसलिए Crowd Bull % और इस तीन-भाग विभाजन की सीधे तुलना न करें।</div>
-      <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${trendSourceTime ? "स्रोत समय: "+esc(istTime(trendSourceTime))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
+      <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${trendSourceTime ? "स्रोत समय: "+esc(istTime(displayTrendSourceTime))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
     </details>`;
   const ct = failed ? [] : (t.crowd_terms || []);
   // Termux snapshots provide the current 24-hour value as "now"; legacy feeds use "today_pct".
