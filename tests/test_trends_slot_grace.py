@@ -1,12 +1,28 @@
 import datetime as dt
 import unittest
 
-from fetch_and_score import (compact_trends_slot_evidence, crowd_trends_within_freshness, expire_pending_trends_slots, record_trends_slot_result, trends_slot_is_on_time, trends_within_freshness)
+from fetch_and_score import (compact_trends_slot_evidence, crowd_trends_within_freshness, expire_pending_trends_slots, record_trends_slot_result, select_current_trends_slot, trends_slot_is_on_time, trends_within_freshness)
 
 
 class TrendsSlotGraceTests(unittest.TestCase):
     IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
     LABELS = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "2030": "20:30"}
+
+    def test_manual_run_selects_latest_current_ist_slot(self):
+        cases = (
+            (dt.datetime(2026, 11, 30, 8, 15, tzinfo=self.IST), "0730"),
+            (dt.datetime(2026, 11, 30, 10, 5, tzinfo=self.IST), "0930"),
+            (dt.datetime(2026, 11, 30, 12, 45, tzinfo=self.IST), "1130"),
+            (dt.datetime(2026, 11, 30, 17, 0, tzinfo=self.IST), "1330"),
+            (dt.datetime(2026, 11, 30, 22, 0, tzinfo=self.IST), "2030"),
+        )
+        for now, expected in cases:
+            with self.subTest(now=now):
+                self.assertEqual(select_current_trends_slot(now, self.LABELS), expected)
+
+    def test_manual_run_before_first_daily_slot_does_not_claim_future_slot(self):
+        now = dt.datetime(2026, 11, 30, 6, 45, tzinfo=self.IST)
+        self.assertIsNone(select_current_trends_slot(now, self.LABELS))
 
     def test_slot_at_scheduled_time_is_accepted(self):
         now = dt.datetime(2026, 11, 30, 7, 30, tzinfo=self.IST)
