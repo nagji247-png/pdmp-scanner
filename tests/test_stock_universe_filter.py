@@ -94,7 +94,8 @@ class StockUniverseFilterTests(unittest.TestCase):
         self.assertEqual(result["summary"]["market_cap_permitted_symbols"], ["PERMITTED"])
         self.assertEqual(result["summary"]["market_cap_unknown_count"], 1)
         self.assertEqual(result["summary"]["market_cap_unknown_symbols"], ["TRULY_UNKNOWN"])
-        self.assertEqual(set(result["eligible_symbols"]), {"PERMITTED", "TRULY_UNKNOWN"})
+        self.assertEqual(result["eligible_symbols"], ["TRULY_UNKNOWN"])
+        self.assertEqual(result["permitted_symbols"], ["PERMITTED"])
 
     def test_activity_filter_waits_until_45_validated_sessions_exist(self):
         companies = [company("LOW_ACTIVITY", 6_000_000_000)]
@@ -105,6 +106,25 @@ class StockUniverseFilterTests(unittest.TestCase):
         self.assertIn("LOW_ACTIVITY", result["eligible_symbols"])
         self.assertFalse(result["summary"]["activity_filter_applied"])
         self.assertEqual(result["summary"]["activity_pending_sessions"], 1)
+
+    def test_dashboard_payload_separates_permitted_companies(self):
+        companies = [
+            company("LISTED_KEEP", 6_000_000_000),
+            company("PERMITTED", None, source=""),
+        ]
+        result = build_stock_universe_filter(
+            companies, archive_with_activity({"LISTED_KEEP": 45, "PERMITTED": 45}),
+            market_cap_as_of="2026-12-11",
+            market_cap_permitted_symbols=["PERMITTED"],
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "eligible.json"
+            payload = write_eligible_universe(
+                output, companies, result, "2026-12-13T00:00:00Z"
+            )
+            self.assertEqual([row["symbol"] for row in payload["companies"]], ["LISTED_KEEP"])
+            self.assertEqual([row["symbol"] for row in payload["permitted_companies"]], ["PERMITTED"])
+            self.assertEqual(payload["permitted_companies_count"], 1)
 
     def test_dashboard_payload_contains_only_eligible_symbols(self):
         companies = [company("KEEP", 6_000_000_000), company("DROP", 4_000_000_000)]
@@ -118,6 +138,8 @@ class StockUniverseFilterTests(unittest.TestCase):
                 output, companies, result, "2026-12-13T00:00:00Z"
             )
             self.assertEqual([row["symbol"] for row in payload["companies"]], ["KEEP"])
+            self.assertEqual(payload["permitted_companies"], [])
+            self.assertEqual(payload["permitted_companies_count"], 0)
             self.assertTrue(output.exists())
 
 
