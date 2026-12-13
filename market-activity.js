@@ -329,7 +329,7 @@ Promise.all([
 fetchJson("nse-fo-stock-sector-master.json?t="+Date.now(),"NSE master",15000),
 loadMarketActivityData(!!force),
 fetchJson("trinetra-eligible-data.json?t="+Date.now(),"₹1,000 Cr eligible universe",15000),
-fetchJson("sector-mapping-overrides.json?t="+Date.now(),"अतिरिक्त सेक्टर मैपिंग",15000)
+fetchJson("sector-mapping-overrides.json?t="+Date.now(),"अतिरिक्त सेक्टर मैपिंग",15000).catch(function(){return {stocks:{}};})
 ]).then(function(v){
 master=v[0];marketData=v[1];
 var sectorOverrides=v[3]&&v[3].stocks?v[3].stocks:{};
