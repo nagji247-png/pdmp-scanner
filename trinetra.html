@@ -51,13 +51,15 @@ async function loadCompanyUniverse(){
   if(!response.ok)throw new Error("कंपनी डेटा फ़ाइल उपलब्ध नहीं");
   const data=await response.json();
   if(!Array.isArray(data.companies))throw new Error("कंपनी सूची का प्रारूप गलत है");
-  allStocks=data.companies.map(c=>({symbol:c.symbol,name:c.name||c.symbol,sector:c.sector||"Unclassified",industry:c.industry||c.fundamentals?.industry||null,fundamentals:c.fundamentals||null,isin:c.isin}));
+  const eligibleSymbols=Array.isArray(data.eligible_symbols)?new Set(data.eligible_symbols):null;
+  const listedCompanies=(!filterPayloadAvailable&&eligibleSymbols)?data.companies.filter(c=>eligibleSymbols.has(String(c.symbol||"").trim().toUpperCase())):data.companies;
+  allStocks=listedCompanies.map(c=>({symbol:c.symbol,name:c.name||c.symbol,sector:c.sector||"Unclassified",industry:c.industry||c.fundamentals?.industry||null,fundamentals:c.fundamentals||null,isin:c.isin}));
   permittedStocks=(data.permitted_companies||[]).map(c=>({symbol:c.symbol,name:c.name||c.symbol,sector:c.sector||"Unclassified",industry:c.industry||c.fundamentals?.industry||null,fundamentals:c.fundamentals||null,isin:c.isin}));
   const known=new Set(sectors.map(s=>s.name));
   [...new Set(allStocks.map(s=>s.sector))].forEach(name=>{if(!known.has(name))sectors.push({name,count:null,stocks:[]})});
   companyDataLoaded=true;
   selectedSector="Unclassified";
-  document.getElementById("count-companies").textContent=(data.companies_count||allStocks.length)+" / "+(data.source_companies_count||data.companies_count||allStocks.length);
+  document.getElementById("count-companies").textContent=(data.companies_count||data.eligible_companies_count||allStocks.length)+" / "+(data.source_companies_count||data.companies_count||allStocks.length);
   document.getElementById("count-permitted").textContent=String(data.permitted_companies_count??permittedStocks.length);
   document.getElementById("permitted-inline-count").textContent=String(data.permitted_companies_count??permittedStocks.length);
   document.getElementById("count-links").textContent="0 verified";
