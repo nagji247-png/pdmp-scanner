@@ -26,7 +26,7 @@ class MarketActivityDashboardTests(unittest.TestCase):
     def test_market_activity_uses_single_dashboard_snapshot_and_pre_fpi_drilldown(self):
         self.assertIn('id="market-activity"', self.dashboard)
         self.assertIn('src="dashboard-main.js?v=2" defer></script>', self.dashboard)
-        self.assertIn('src="market-activity.js?v=23"', self.dashboard)
+        self.assertIn('src="market-activity.js?v=24"', self.dashboard)
         self.assertIn('id="fpi-sector-tilt"', self.dashboard)
         self.assertLess(self.dashboard.index('id="fpi-sector-tilt"'),
                         self.dashboard.index('id="market-activity-panel"'))
@@ -40,6 +40,8 @@ class MarketActivityDashboardTests(unittest.TestCase):
         self.assertIn('fetchJson("trinetra-eligible-data.json?t="+Date.now(),"₹1,000 Cr eligible universe",15000)', self.market_activity)
         self.assertIn("eligibleSymbols.has(s)", self.market_activity)
         self.assertIn("Market Activity fail-closed", self.market_activity)
+        self.assertIn("marketData=Object.assign({},v[1])", self.market_activity)
+        self.assertIn("marketData.market_activity_quotes=Object.assign({},v[1].market_activity_quotes||{})", self.market_activity)
         self.assertIn('fetch("data.json?t="+Date.now(),{cache:"no-store"})', self.fpi_script)
         self.assertIn("window.__TRINETRA_DASHBOARD_DATA__", self.market_activity)
         self.assertIn("window.__TRINETRA_DASHBOARD_DATA_PROMISE__", self.market_activity)
