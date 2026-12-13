@@ -72,6 +72,7 @@ class NseMarketCapReportTests(unittest.TestCase):
             "TOTAL": 5_000_000_000.0,
         })
         self.assertTrue(session.urls[0].endswith("/PR111226.zip"))
+        self.assertEqual(session.headers.get("Referer"), "https://www.nseindia.com/")
 
     def test_falls_back_to_archives_host_when_nsearchives_is_not_a_zip(self):
         session = SequenceSession([b"<html>temporary edge response</html>", b"<html>temporary edge response</html>", make_pr_zip()])
