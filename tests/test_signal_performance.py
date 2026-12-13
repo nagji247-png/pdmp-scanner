@@ -83,6 +83,27 @@ class SignalPerformanceTests(unittest.TestCase):
         reversal = next(e for e in events if e["department"] == "NEXT-SESSION REVERSAL")
         self.assertEqual(reversal["direction"], "BULLISH")
 
+    def test_historical_ledger_removes_noneligible_stocks_and_trims_sector_members(self):
+        from signal_performance import filter_ledger_events
+
+        events = [
+            {"department": "DAILY STOCK BUYING ACTIVITY", "instrument": "LOWCAP"},
+            {"department": "LATEST ACTIVITY ALERTS", "instrument": "LOWCAP",
+             "details": {"kind": "watch"}},
+            {"department": "NEXT-SESSION REVERSAL", "instrument": "LOWCAP"},
+            {"department": "NEXT-SESSION REVERSAL", "instrument": "NIFTY"},
+            {"department": "SECTOR ACTIVITY", "instrument": "Industrials",
+             "member_prices": {"ABC": 100, "LOWCAP": 50}},
+            {"department": "MARKET ACTIVITY RADAR", "instrument": "Energy",
+             "member_prices": {"LOWCAP": 50}},
+        ]
+        filtered = filter_ledger_events(events, {"ABC", "LOWCAP"}, {"ABC"})
+        self.assertEqual(
+            [(event["department"], event["instrument"]) for event in filtered],
+            [("NEXT-SESSION REVERSAL", "NIFTY"), ("SECTOR ACTIVITY", "Industrials")]
+        )
+        self.assertEqual(filtered[1]["member_prices"], {"ABC": 100})
+
     def test_summary_keeps_unverified_out_of_accuracy(self):
         events = [
             {"department": "MARKET ACTIVITY RADAR", "status": "CORRECT", "signed_return_pct": 2.0},
