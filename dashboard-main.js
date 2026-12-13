@@ -1555,7 +1555,7 @@ function isSharedTrendsReadingVisible(trends, mood, now = new Date()) {
     }).formatToParts(value);
     const part = type => Number(parts.find(item => item.type === type).value);
     return {
-      year: part("year"), month: part("month"), day: part("day),
+      year: part("year"), month: part("month"), day: part("day"),
       minute: part("hour") * 60 + part("minute")
     };
   };
