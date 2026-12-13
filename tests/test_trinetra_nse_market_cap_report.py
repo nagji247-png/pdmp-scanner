@@ -74,7 +74,7 @@ class NseMarketCapReportTests(unittest.TestCase):
         self.assertTrue(session.urls[0].endswith("/PR111226.zip"))
 
     def test_falls_back_to_archives_host_when_nsearchives_is_not_a_zip(self):
-        session = SequenceSession([b"<html>temporary edge response</html>", make_pr_zip()])
+        session = SequenceSession([b"<html>temporary edge response</html>", b"<html>temporary edge response</html>", make_pr_zip()])
         with patch.object(trinetra_data.requests, "Session", return_value=session):
             result = trinetra_data.get_nse_market_caps(
                 today=dt.date(2026, 12, 11), lookback_days=1
