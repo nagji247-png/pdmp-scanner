@@ -41,7 +41,6 @@ on:
       - "tests/test_provisional_component_scoring.py"
       - "tests/test_component_breakdown_integration.py"
       - ".github/workflows/scan-watchdog.yml"
-      - ".github/workflows/trends-independent-recovery.yml"
       - "tests/test_trends_independent_recovery_workflow.py"
       - ".github/workflows/external-watchdog-heartbeat.yml"
       - ".github/workflows/deploy-external-watchdog.yml"
@@ -141,7 +140,7 @@ jobs:
           node --check cloudflare/external-watchdog/worker.js
           python - <<'PY'
           import yaml
-          for path in (".github/workflows/scan.yml", ".github/workflows/trends-independent-recovery.yml"):
+          for path in (".github/workflows/scan.yml",):
               with open(path, encoding="utf-8") as handle:
                   yaml.load(handle, Loader=yaml.BaseLoader)
               print("WORKFLOW_YAML_OK=" + path)
