@@ -24,7 +24,7 @@ class GoogleTrendsRunsInsidePDMPWorkflowTests(unittest.TestCase):
             self.assertIn(f'"{cron}") slot="{slot}"', text)
         self.assertIn('if [[ "$EVENT_NAME" == "workflow_dispatch" ]]', text)
         self.assertIn('echo "enabled=true" >> "$GITHUB_OUTPUT"', text)
-        self.assertIn('echo "slot=auto" >> "$GITHUB_OUTPUT"', text)
+        self.assertIn('echo "slot=manual" >> "$GITHUB_OUTPUT"', text)
         self.assertIn("steps.trends_slot_selection.outputs.enabled", text)
         self.assertIn("steps.trends_slot_selection.outputs.slot", text)
         self.assertIn("Report Google Trends slot selection", text)
