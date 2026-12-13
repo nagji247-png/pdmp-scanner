@@ -49,7 +49,7 @@ class SharedTrendsDashboardGateTests(unittest.TestCase):
         start = text.index("function renderTrends(t, combinedMood)")
         end = text.index("\n}", start) + 2
         render = text[start:end]
-        self.assertIn("const failed = !t.ok || !!t.stale || !sharedTrendsVisible;", render)
+        self.assertIn("const failed = !recovered && (!t.ok || !!t.stale || !sharedTrendsVisible);", render)
         self.assertIn(": (!failed && t.cached", render)
         self.assertNotIn(": (t.cached", render)
 

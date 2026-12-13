@@ -1593,14 +1593,35 @@ function isSharedTrendsReadingVisible(trends, mood, now = new Date()) {
   return trends.scheduled_slot_id === activeSlot.id && stamp >= boundary;
 }
 
+function isRecoveredManualReadingVisible(reading, now = new Date()) {
+  if (!reading || reading.available !== true || reading.scan_status !== "success") return false;
+  const stamp = Date.parse(reading.source_data_time || "");
+  if (!Number.isFinite(stamp) || stamp > now.getTime() + 5 * 60 * 1000) return false;
+  const slots = [450, 570, 690, 810, 1230];
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date(stamp));
+  const get = type => Number(parts.find(item => item.type === type).value);
+  const readingMinute = get("hour") * 60 + get("minute");
+  const nextMinute = slots.find(minute => minute > readingMinute);
+  const day = new Date(Date.UTC(get("year"), get("month") - 1, get("day") + (nextMinute == null ? 1 : 0)));
+  const boundaryMinute = nextMinute == null ? slots[0] : nextMinute;
+  const boundary = Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(),
+    Math.floor(boundaryMinute / 60), boundaryMinute % 60) - 330 * 60 * 1000;
+  // Historical recovery is a manual reading: retain it only until the next scheduled slot.
+  return now.getTime() < boundary;
+}
+
 function renderCrowd(data) {
   const box = document.getElementById("crowd");
   const t = data.crowd_mood || {};
   const hs = data.headline_split || { pos: 0, neg: 0 };
   const cs = data.crowd_stats || { tracked: 0, trap: 0, followed: 0 };
   const sharedTrendsVisible = isSharedTrendsReadingVisible(data.trends, t);
-  const recovered = !sharedTrendsVisible && t.recovered_reading && t.recovered_reading.available === true
-    && t.recovered_reading.run_id === 49084366150 ? t.recovered_reading : null;
+  const recovered = !sharedTrendsVisible && t.recovered_reading
+    && t.recovered_reading.run_id === 49084366150
+    && isRecoveredManualReadingVisible(t.recovered_reading) ? t.recovered_reading : null;
 
   let moodHtml;
   const hasFreshOneDayMood = sharedTrendsVisible && t.ok === true && !t.stale
@@ -1608,8 +1629,10 @@ function renderCrowd(data) {
     && t.today_basis === "now_1d_35_phrase_scan"
     && Number.isFinite(Date.parse(t.source_data_time || ""));
   if (recovered) {
-    moodHtml = `<div class="mood-bar"><div class="mood-bull" style="width:${recovered.bullish_pct}%"></div><div class="mood-bear" style="width:${recovered.bearish_pct}%"></div></div>
-      <div class="mood-split" style="flex-wrap:wrap;gap:6px"><span class="pos">बुलिश ${Number(recovered.bullish_pct).toFixed(1)}%</span><span class="neg">बियरिश ${Number(recovered.bearish_pct).toFixed(1)}%</span><span class="sub">न्यूट्रल ${Number(recovered.neutral_pct).toFixed(1)}%</span></div>`;
+    moodHtml = `<div class="sub">सफल Manual Google Trends scan · स्रोत समय: ${esc(istTime(recovered.source_data_time))} IST</div>
+      <div class="mood-bar"><div class="mood-bull" style="width:${recovered.bullish_pct}%"></div><div class="mood-bear" style="width:${recovered.bearish_pct}%"></div></div>
+      <div class="mood-split" style="flex-wrap:wrap;gap:6px"><span class="pos">बुलिश ${Number(recovered.bullish_pct).toFixed(1)}%</span><span class="neg">बियरिश ${Number(recovered.bearish_pct).toFixed(1)}%</span><span class="sub">न्यूट्रल ${Number(recovered.neutral_pct).toFixed(1)}%</span></div>
+      <div class="sub" style="margin-top:6px">35 keywords · 10 groups · ऐतिहासिक रूप से सुरक्षित कुल परिणाम; individual keyword और सवालों के indices उपलब्ध नहीं हैं।</div>`;
   } else if (hasFreshOneDayMood) {
     const qh = t.question_highlights || {};
     const qStamp = Date.parse(qh.source_data_time || "");
@@ -2081,15 +2104,16 @@ function renderTrends(t, combinedMood) {
   const box = document.getElementById("trends");
   if (!t) t = { ok: false, error: "अभी कोई Trends डेटा नहीं" };
   const sharedTrendsVisible = isSharedTrendsReadingVisible(t, combinedMood);
-  const recovered = !sharedTrendsVisible && t.recovered_reading && t.recovered_reading.available === true
-    && t.recovered_reading.run_id === 49084366150 ? t.recovered_reading : null;
+  const recovered = !sharedTrendsVisible && t.recovered_reading
+    && t.recovered_reading.run_id === 49084366150
+    && isRecoveredManualReadingVisible(t.recovered_reading) ? t.recovered_reading : null;
   const trendSourceTime = t.source_data_time || t.as_of;
   const displayTrendSourceTime = recovered ? recovered.source_data_time : trendSourceTime;
-  const failed = !t.ok || !!t.stale || !sharedTrendsVisible;
+  const failed = !recovered && (!t.ok || !!t.stale || !sharedTrendsVisible);
   // Never show a previous source timestamp when the current Trends reading failed
   // or is otherwise hidden. A timestamp is meaningful only with a visible reading.
   const stale = recovered
-    ? ""
+    ? `<div class="sub">सफल Manual scan की सुरक्षित ऐतिहासिक Reading · स्रोत समय: ${esc(istTime(recovered.source_data_time))} IST · यह वर्तमान/live scan नहीं है।</div>`
     : (t.stale
       ? `<div class="warn">यह reading तय सीमा से पुरानी है; पुराना मूड छिपाया गया है।</div>`
       : (!failed && t.cached
@@ -2100,9 +2124,9 @@ function renderTrends(t, combinedMood) {
   const bearScore = recovered ? Number(recovered.bearish_pct) : Number(t.bear_score_pct);
   const neutralScore = recovered ? Number(recovered.neutral_pct) : Number(t.neutral_score_pct);
   // 7-दिन related-query sample को आज का live crowd mood न दिखाएँ।
-  const hasCurrentMood = !failed && t.today_bull_pct != null
+  const hasCurrentMood = recovered ? true : (!failed && t.today_bull_pct != null
     && t.today_basis !== "related_queries_7d"
-    && Number.isFinite(Number(t.today_bull_pct));
+    && Number.isFinite(Number(t.today_bull_pct)));
   const questionData = combinedMood && combinedMood.question_highlights || {};
   const questionStamp = Date.parse(questionData.source_data_time || "");
   const questionFresh = !!combinedMood && combinedMood.ok === true && !combinedMood.stale
@@ -2134,14 +2158,16 @@ function renderTrends(t, combinedMood) {
     ? [bullScore, bearScore, neutralScore].every(value => Number.isFinite(value) && value >= 0 && value <= 100)
     : hasCurrentMood && [t.bull_score_pct, t.bear_score_pct, t.neutral_score_pct]
       .every(value => value != null && Number.isFinite(Number(value)));
-  const fearValue = Number(t.bear_sum_pct);
-  const greedValue = Number(t.bull_sum_pct);
-  const hasFearGreed = hasCurrentMood && Number.isFinite(fearValue) && Number.isFinite(greedValue) && (fearValue + greedValue) > 0;
+  const fearValue = recovered ? Number(recovered.bearish_pct) : Number(t.bear_sum_pct);
+  const greedValue = recovered ? Number(recovered.bullish_pct) : Number(t.bull_sum_pct);
+  const hasFearGreed = recovered
+    ? [fearValue, greedValue].every(value => Number.isFinite(value) && value >= 0) && (fearValue + greedValue) > 0
+    : hasCurrentMood && Number.isFinite(fearValue) && Number.isFinite(greedValue) && (fearValue + greedValue) > 0;
   const fearShare = hasFearGreed ? fearValue / (fearValue + greedValue) * 100 : null;
   const greedShare = hasFearGreed ? 100 - fearShare : null;
   const fearGreedBlock = hasFearGreed ? `
     <div class="panel" style="padding:14px;margin-top:12px;background:#1b263b;border-color:#2a3b58">
-      <div style="font-weight:800;margin-bottom:10px">Fear vs greed search interest right now</div>
+      <div style="font-weight:800;margin-bottom:10px">Fear vs greed search interest${recovered ? " · recovered Manual scan" : " right now"}</div>
       <div style="display:flex;justify-content:space-between;gap:8px;font-weight:800;margin-bottom:7px">
         <span class="neg">Fear ${fearShare.toFixed(1)}%</span><span class="pos">Greed ${greedShare.toFixed(1)}%</span>
       </div>
@@ -2149,7 +2175,7 @@ function renderTrends(t, combinedMood) {
         <div style="width:${fearShare}%;background:#f04452"></div><div style="width:${greedShare}%;background:#16b364"></div>
       </div>
       <div style="font-weight:800;margin-top:9px">${Math.abs(fearShare-greedShare)<5 ? "BALANCED" : fearShare>greedShare ? "FEAR-LEANING" : "GREED-LEANING"}</div>
-      <div class="sub" style="margin-top:6px">Crash/fall खोज बनाम rally/rise खोज की आपसी सापेक्ष रुचि। यह वास्तविक खरीद/बिक्री या लोगों की संख्या नहीं है।</div>
+      <div class="sub" style="margin-top:6px">${recovered ? "पुराने सफल 35-keyword scan के कुल bearish बनाम bullish हिस्से से निकला अनुपात; स्रोत समय: " + esc(istTime(recovered.source_data_time)) + " IST।" : "Crash/fall खोज बनाम rally/rise खोज की आपसी सापेक्ष रुचि।"} यह वास्तविक खरीद/बिक्री या लोगों की संख्या नहीं है।</div>
     </div>` : "";
   const scoreBlock = hasScores ? `
     <div class="trends-score-layout">
@@ -2171,13 +2197,13 @@ function renderTrends(t, combinedMood) {
   const scoreDetails = `
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
-      <div class="sub" style="margin-top:8px">यहाँ दिखे तीन-भाग प्रतिशत: पुराना तीन-भाग Trends mix 50% + दोनों सवालों की रुचि 50%। CROWD TRAP DETECTOR में अलग दिशात्मक 50/50 गणना है।</div>
-      <div class="sub" style="margin-top:5px">Crowd Bull % का आधार अलग है: केवल BULLISH + BEARISH। इसलिए Crowd Bull % और इस तीन-भाग विभाजन की सीधे तुलना न करें।</div>
+      <div class="sub" style="margin-top:8px">${recovered ? "यह 13 दिसंबर के सफल Manual scan से सुरक्षित किया गया 35-keyword aggregate है: 16 bullish, 16 bearish और 3 neutral शब्दों के कुल प्रतिशत।" : "यहाँ दिखे तीन-भाग प्रतिशत: पुराना तीन-भाग Trends mix 50% + दोनों सवालों की रुचि 50%। CROWD TRAP DETECTOR में अलग दिशात्मक 50/50 गणना है।"}</div>
+      ${recovered ? '<div class="sub" style="margin-top:5px">Individual keyword values और दोनों सवालों के indices उस run के रिकॉर्ड में सुरक्षित नहीं मिले; इसलिए उन्हें नहीं दिखाया जा रहा।</div>' : '<div class="sub" style="margin-top:5px">Crowd Bull % का आधार अलग है: केवल BULLISH + BEARISH। इसलिए Crowd Bull % और इस तीन-भाग विभाजन की सीधे तुलना न करें।</div>'}
       <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${trendSourceTime ? "स्रोत समय: "+esc(istTime(displayTrendSourceTime))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
     </details>`;
   // Keep the tracked keyword list visible whenever its own Trends payload is valid.
   // The shared-reading gate controls mood scores, not whether fetched term rows exist.
-  const ct = (!t.ok || t.stale || !Array.isArray(t.crowd_terms)) ? [] : t.crowd_terms;
+  const ct = (recovered || !t.ok || t.stale || !Array.isArray(t.crowd_terms)) ? [] : t.crowd_terms;
   // Termux snapshots provide the current 24-hour value as "now"; legacy feeds use "today_pct".
   const currentTrendPct = p => p.today_pct != null ? p.today_pct : p.now;
   const topOf = (dir) => {
@@ -2194,8 +2220,8 @@ function renderTrends(t, combinedMood) {
   };
   const topRows = rowFor(topOf("bull")) + rowFor(topOf("bear"));
 
-  const todayBull = failed ? null : t.today_bull_pct;
-  const yesterdayBull = failed ? null : t.yesterday_bull_pct;
+  const todayBull = (failed || recovered) ? null : t.today_bull_pct;
+  const yesterdayBull = (failed || recovered) ? null : t.yesterday_bull_pct;
   // 7-दिन का related-search डेटा आज/कल की दिशा नहीं है; आज का अलग डेटा न हो तो प्रतिशत वाली लाइन छिपाएँ।
   const daySummary = todayBull == null ? "" : `
     <div class="sub" style="margin-top:12px">आज (${esc(t.today_date_ist || "IST")}) की दिशा: <b>बुलिश ${Number(todayBull).toFixed(1)}% · बियरिश ${(100 - Number(todayBull)).toFixed(1)}%</b> — ${esc(t.today_label || "")}</div>
@@ -2203,7 +2229,7 @@ function renderTrends(t, combinedMood) {
   const fearGreedDetails = hasFearGreed ? `
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
-      <div class="sub" style="margin-top:8px">स्रोत: Google Trends · आज की सापेक्ष खोज-रुचि · स्रोत समय: ${trendSourceTime ? esc(istTime(trendSourceTime))+" IST" : "उपलब्ध नहीं"}</div>
+      <div class="sub" style="margin-top:8px">स्रोत: Google Trends · ${recovered ? "ऐतिहासिक सफल Manual scan" : "आज की सापेक्ष खोज-रुचि"} · स्रोत समय: ${displayTrendSourceTime ? esc(istTime(displayTrendSourceTime))+" IST" : "उपलब्ध नहीं"}</div>
       ${daySummary}
     </details>` : "";
 
@@ -2220,7 +2246,7 @@ function renderTrends(t, combinedMood) {
     return `<div class="ev"><div>${esc(p.term)} ${tag}<div class="sub">${esc(t.today_date_ist || "आज")} (IST) ${pctText(currentPct)} · ${esc(t.yesterday_date_ist || "कल")} ${pctText(p.yesterday_pct)} · पिछले 24 घंटे ${pctText(p.now)} · ${esc(averageLabel)} ${pctText(p.avg)} (Nifty खोज के सापेक्ष)</div></div></div>`;
   }).join("");
 
-  const spikes = (failed ? [] : (t.spikes || [])).slice(0, 3).map(s => {
+  const spikes = ((failed || recovered) ? [] : (t.spikes || [])).slice(0, 3).map(s => {
     const tag = s.stock ? ` <span class="tag t-rev">${esc(s.stock)}</span>` : "";
     return `<span class="rq">${esc(s.query)}${tag}</span>`;
   }).join("");
@@ -2235,7 +2261,7 @@ function renderTrends(t, combinedMood) {
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
       <div class="sub" style="margin-top:6px">स्रोत समय: ${displayTrendSourceTime ? esc(istTime(displayTrendSourceTime)) + " IST" : "उपलब्ध नहीं"}</div>
-      <div style="margin-top:6px">${allRows || '<div class="sub">कोई शब्द-डेटा नहीं</div>'}</div>
+      <div style="margin-top:6px">${allRows || (recovered ? '<div class="sub">इस सफल Manual run के 35 शब्दों का कुल प्रतिशत सुरक्षित है; अलग-अलग keyword values लॉग में उपलब्ध नहीं हैं।</div>' : '<div class="sub">कोई शब्द-डेटा नहीं</div>')}</div>
       <div class="sub" style="margin-top:10px">उभरती खोजें: ${spikes || 'कोई अलग rising-query सूची उपलब्ध नहीं'}</div>
       <div class="sub" style="margin-top:12px">महत्वपूर्ण: ये Google Trends के सापेक्ष रुचि-अनुपात हैं, वास्तविक लोगों की संख्या या सटीक search count नहीं। 0/डेटा नहीं कम खोज, नमूना सीमा या अनुपलब्ध डेटा की वजह से हो सकता है। यह retail search interest है; analyst/media sentiment अलग से समाचार शीर्षकों से मापा जाता है।</div>
     </details>`;
