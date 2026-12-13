@@ -22,6 +22,7 @@ on:
       - "tests/test_trends_independent_recovery_workflow.py"
       - "tests/test_trends_dashboard_shared_gate.py"
       - "tests/test_trends_timestamp_basis.py"
+      - "tests/test_trends_scan_publish_contract.py"
       - "signal_performance.py"
       - "signal-performance.js"
       - "tests/test_signal_performance.py"
@@ -163,6 +164,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_trends_independent_recovery_workflow.py' -v
           python -m unittest discover -s tests -p 'test_trends_dashboard_shared_gate.py' -v
           python -m unittest discover -s tests -p 'test_trends_timestamp_basis.py' -v
+          python -m unittest discover -s tests -p 'test_trends_scan_publish_contract.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_policy.py' -v
           python -m unittest discover -s tests -p 'test_google_trends_request_audit.py' -v
       # PR-only live check: validate the FII/DII NSE endpoint without running
