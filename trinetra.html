@@ -48,7 +48,7 @@ async function loadCompanyUniverse(){
   if(!response.ok)response=await fetch("./trinetra-data.json",{cache:"no-store"});
   if(!response.ok)throw new Error("कंपनी डेटा फ़ाइल उपलब्ध नहीं");
   const data=await response.json();
-  if(!Array.isArray(data.companies)||!data.companies.length)throw new Error("कंपनी सूची खाली है");
+  if(!Array.isArray(data.companies))throw new Error("कंपनी सूची का प्रारूप गलत है");
   allStocks=data.companies.map(c=>({symbol:c.symbol,name:c.name||c.symbol,sector:c.sector||"Unclassified",industry:c.industry||c.fundamentals?.industry||null,fundamentals:c.fundamentals||null,isin:c.isin}));
   const known=new Set(sectors.map(s=>s.name));
   [...new Set(allStocks.map(s=>s.sector))].forEach(name=>{if(!known.has(name))sectors.push({name,count:null,stocks:[]})});
