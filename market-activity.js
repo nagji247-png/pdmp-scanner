@@ -330,7 +330,10 @@ fetchJson("nse-fo-stock-sector-master.json?t="+Date.now(),"NSE master",15000),
 loadMarketActivityData(!!force),
 fetchJson("trinetra-eligible-data.json?t="+Date.now(),"₹1,000 Cr eligible universe",15000)
 ]).then(function(v){
-master=v[0];marketData=v[1];
+master=v[0];marketData=Object.assign({},v[1]);
+marketData.instruments=Object.assign({},v[1].instruments||{});
+marketData.market_activity_quotes=Object.assign({},v[1].market_activity_quotes||{});
+marketData.market_activity_quotes.instruments=Object.assign({},v[1].market_activity_quotes&&v[1].market_activity_quotes.instruments||{});
 var eligibleRows=v[2]&&Array.isArray(v[2].companies)?v[2].companies:[];
 if(!eligibleRows.length)throw Error("₹1,000 Cr eligible universe unavailable or empty; Market Activity fail-closed");
 eligibleSymbols=new Set(eligibleRows.map(function(row){return String(row&&row.symbol||"").trim().toUpperCase();}).filter(Boolean));
