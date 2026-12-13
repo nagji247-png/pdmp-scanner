@@ -4,11 +4,18 @@ run-name: TRINETRA Trends - ${{ github.event.schedule || github.event_name }}
 on:
   # IST: 07:30, 09:30, 11:30, 13:30, 20:30 (UTC cron).
   schedule:
+    # Primary scans: IST 07:30, 09:30, 11:30, 13:30, 20:30.
     - cron: "0 2 * * *"
     - cron: "0 4 * * *"
     - cron: "0 6 * * *"
     - cron: "0 8 * * *"
     - cron: "0 15 * * *"
+    # One slot-aligned safety trigger (+10 min), only if the primary did not run.
+    - cron: "10 2 * * *"
+    - cron: "10 4 * * *"
+    - cron: "10 6 * * *"
+    - cron: "10 8 * * *"
+    - cron: "10 15 * * *"
   workflow_dispatch:
 
 permissions:

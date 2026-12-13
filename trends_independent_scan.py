@@ -20,7 +20,13 @@ SCHEDULE_TO_SLOT = {
     "0 6 * * *": "1130",
     "0 8 * * *": "1330",
     "0 15 * * *": "2030",
+    "10 2 * * *": "0730",
+    "10 4 * * *": "0930",
+    "10 6 * * *": "1130",
+    "10 8 * * *": "1330",
+    "10 15 * * *": "2030",
 }
+RECOVERY_SCHEDULES = {"10 2 * * *", "10 4 * * *", "10 6 * * *", "10 8 * * *", "10 15 * * *"}
 
 
 def main() -> int:
@@ -29,6 +35,8 @@ def main() -> int:
     event_name = os.getenv("GITHUB_EVENT_NAME", "")
     cron = os.getenv("GITHUB_EVENT_SCHEDULE", "")
     slot_id = SCHEDULE_TO_SLOT.get(cron) if event_name == "schedule" else None
+    is_recovery = event_name == "schedule" and cron in RECOVERY_SCHEDULES
+    trigger_label = "scheduled_recovery" if is_recovery else ("scheduled" if slot_id else "manual")
     if event_name not in ("schedule", "workflow_dispatch"):
         raise SystemExit(f"Unsupported trigger for independent Trends scan: {event_name}")
 
@@ -36,6 +44,22 @@ def main() -> int:
     if event_name == "schedule":
         if slot_id is None:
             raise SystemExit(f"Unrecognized scheduled Trends cron: {cron}")
+        # Primary and +10-minute safety trigger share one logical slot.
+        # Whichever starts first owns the single attempt for this IST date/slot.
+        prior = data.get("trends") or {}
+        prior_slot = str(prior.get("scheduled_slot_id") or "")
+        prior_started = str(prior.get("scan_started_at") or "")
+        try:
+            prior_date = dt.datetime.fromisoformat(prior_started.replace("Z", "+00:00")).astimezone(ZoneInfo("Asia/Kolkata")).date()
+        except (TypeError, ValueError):
+            prior_date = None
+        today_ist = now.astimezone(ZoneInfo("Asia/Kolkata")).date()
+        if prior_slot == slot_id and prior_date == today_ist:
+            print(
+                f"TRINETRA_INDEPENDENT_TRENDS_SKIPPED scan_id={scan_id} "
+                f"reason=slot_already_attempted slot={slot_id} trigger={trigger_label}"
+            )
+            return 0
         slot_minutes = {"0730": 450, "0930": 570, "1130": 690, "1330": 810, "2030": 1230}
         local_now = now.astimezone(ZoneInfo("Asia/Kolkata"))
         current_minute = local_now.hour * 60 + local_now.minute
@@ -43,9 +67,9 @@ def main() -> int:
         later = [value for value in slot_minutes.values() if value > expected_minute]
         next_minute = min(later) if later else expected_minute + 1440
         delay_minutes = current_minute - expected_minute
-        if delay_minutes < 0 or delay_minutes > 15 or current_minute >= next_minute:
+        if delay_minutes < 0 or delay_minutes > 25 or current_minute >= next_minute:
             error = (
-                f"Scheduled slot {slot_id} arrived outside its one-time 15-minute "
+                f"Scheduled slot {slot_id} arrived outside its one-time 25-minute "
                 f"execution window (actual IST {local_now:%H:%M}); no Google request made."
             )
             data["trends"] = {
@@ -53,14 +77,14 @@ def main() -> int:
                 "scan_status": "failed", "scan_id": scan_id,
                 "scan_started_at": now.isoformat(), "scan_completed_at": now.isoformat(),
                 "scheduled_slot_id": slot_id,
-                "scan_trigger": "scheduled", "error": error,
+                "scan_trigger": trigger_label, "error": error,
             }
             data["crowd_mood"] = {
                 "ok": False, "stale": False, "scan_status": "failed",
                 "scan_id": scan_id, "scan_started_at": now.isoformat(),
                 "scan_completed_at": now.isoformat(),
                 "scheduled_slot_id": slot_id,
-                "scan_trigger": "scheduled" if slot_id else "manual", "error": error,
+                "scan_trigger": trigger_label, "error": error,
                 "question_highlights": {"ok": False, "items": []},
             }
             data["crowd_mood_seed"] = {"requested": False, "status": "failed", "scan_id": scan_id}
@@ -72,7 +96,7 @@ def main() -> int:
         "scan_status": "running", "scan_id": scan_id,
         "scan_started_at": now.isoformat(),
         "scheduled_slot_id": slot_id,
-        "scan_trigger": "scheduled" if slot_id else "manual",
+        "scan_trigger": trigger_label,
     }
     data["crowd_mood"] = {
         "ok": False, "stale": False, "scan_status": "running",
@@ -89,7 +113,7 @@ def main() -> int:
             "ok": False, "stale": False, "cached": False,
             "scan_status": "failed", "scan_id": scan_id,
             "scan_started_at": now.isoformat(), "scan_completed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-            "scheduled_slot_id": slot_id, "scan_trigger": "scheduled" if slot_id else "manual",
+            "scheduled_slot_id": slot_id, "scan_trigger": trigger_label,
             "error": error,
         }
         data["crowd_mood"] = {
@@ -97,7 +121,7 @@ def main() -> int:
             "scan_id": scan_id, "scan_started_at": now.isoformat(),
             "scan_completed_at": data["trends"]["scan_completed_at"],
             "scheduled_slot_id": slot_id,
-            "scan_trigger": "scheduled" if slot_id else "manual", "error": error,
+            "scan_trigger": trigger_label, "error": error,
             "question_highlights": {"ok": False, "items": []},
         }
         data["crowd_mood_seed"] = {"requested": False, "status": "failed", "scan_id": scan_id}
@@ -109,7 +133,7 @@ def main() -> int:
         "stale": False, "cached": False, "scan_status": "success",
         "scan_id": scan_id, "scan_started_at": now.isoformat(),
         "scheduled_slot_id": slot_id,
-        "scan_trigger": "scheduled" if slot_id else "manual",
+        "scan_trigger": trigger_label,
         "as_of": fresh.get("source_data_time"),
     })
     data["trends"] = fresh
@@ -133,7 +157,7 @@ def main() -> int:
             panel["scan_started_at"] = now.isoformat()
             panel["scan_completed_at"] = completed_at
             panel["scheduled_slot_id"] = slot_id
-            panel["scan_trigger"] = "scheduled" if slot_id else "manual"
+            panel["scan_trigger"] = trigger_label
             panel["scan_status"] = "failed"
         DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         print(f"TRINETRA_INDEPENDENT_TRENDS_FAILED scan_id={scan_id} reason=crowd_mood_validation")
@@ -143,9 +167,9 @@ def main() -> int:
         panel["scan_started_at"] = now.isoformat()
         panel["scan_completed_at"] = completed_at
         panel["scheduled_slot_id"] = slot_id
-        panel["scan_trigger"] = "scheduled" if slot_id else "manual"
+        panel["scan_trigger"] = trigger_label
         panel["scan_status"] = "success"
-    data["trends"]["scan_trigger"] = "scheduled" if slot_id else "manual"
+    data["trends"]["scan_trigger"] = trigger_label
     data["crowd_mood_seed"] = {"requested": False, "status": "complete", "scan_id": scan_id}
     DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(
