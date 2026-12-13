@@ -36,10 +36,10 @@ def archive_with_activity(active_counts, sessions=45):
 
 
 class StockUniverseFilterTests(unittest.TestCase):
-    def test_500_crore_boundary_is_inclusive_and_low_cap_is_excluded(self):
+    def test_1000_crore_boundary_is_inclusive_and_low_cap_is_excluded(self):
         companies = [
-            company("AT_FLOOR", 5_000_000_000),
-            company("BELOW", 4_999_999_999),
+            company("AT_FLOOR", 10_000_000_000),
+            company("BELOW", 9_999_999_999),
         ]
         result = build_stock_universe_filter(
             companies, archive_with_activity({"AT_FLOOR": 20, "BELOW": 20}),
@@ -50,7 +50,7 @@ class StockUniverseFilterTests(unittest.TestCase):
         self.assertEqual(result["summary"]["excluded_market_cap_below_floor_symbols"], ["BELOW"])
 
     def test_20_of_45_is_included_and_19_of_45_is_excluded(self):
-        companies = [company("PASS", 6_000_000_000), company("FAIL", 6_000_000_000)]
+        companies = [company("PASS", 11_000_000_000), company("FAIL", 11_000_000_000)]
         result = build_stock_universe_filter(
             companies, archive_with_activity({"PASS": 20, "FAIL": 19}),
             market_cap_as_of="2026-12-11",
@@ -61,7 +61,7 @@ class StockUniverseFilterTests(unittest.TestCase):
 
     def test_zero_activity_is_excluded_when_full_window_exists(self):
         result = build_stock_universe_filter(
-            [company("NO_TRADE", 6_000_000_000)],
+            [company("NO_TRADE", 11_000_000_000)],
             archive_with_activity({"NO_TRADE": 0}),
             market_cap_as_of="2026-12-11",
         )
@@ -98,7 +98,7 @@ class StockUniverseFilterTests(unittest.TestCase):
         self.assertEqual(result["permitted_symbols"], ["PERMITTED"])
 
     def test_activity_filter_waits_until_45_validated_sessions_exist(self):
-        companies = [company("LOW_ACTIVITY", 6_000_000_000)]
+        companies = [company("LOW_ACTIVITY", 11_000_000_000)]
         result = build_stock_universe_filter(
             companies, archive_with_activity({"LOW_ACTIVITY": 0}, sessions=44),
             market_cap_as_of="2026-12-11",
@@ -109,7 +109,7 @@ class StockUniverseFilterTests(unittest.TestCase):
 
     def test_dashboard_payload_separates_permitted_companies(self):
         companies = [
-            company("LISTED_KEEP", 6_000_000_000),
+            company("LISTED_KEEP", 11_000_000_000),
             company("PERMITTED", None, source=""),
         ]
         result = build_stock_universe_filter(
@@ -127,7 +127,7 @@ class StockUniverseFilterTests(unittest.TestCase):
             self.assertEqual(payload["permitted_companies_count"], 1)
 
     def test_dashboard_payload_contains_only_eligible_symbols(self):
-        companies = [company("KEEP", 6_000_000_000), company("DROP", 4_000_000_000)]
+        companies = [company("KEEP", 11_000_000_000), company("DROP", 9_000_000_000)]
         result = build_stock_universe_filter(
             companies, archive_with_activity({"KEEP": 45, "DROP": 45}),
             market_cap_as_of="2026-12-11",
