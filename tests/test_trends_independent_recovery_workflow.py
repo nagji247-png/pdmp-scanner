@@ -35,7 +35,9 @@ class IndependentGoogleTrendsWorkflowTests(unittest.TestCase):
         self.assertNotIn('cron: "3 6 * * *"', text)
         self.assertNotIn('cron: "3 15 * * *"', text)
         self.assertIn("github.event_name == 'workflow_dispatch' && 'true' || 'false'", text)
-        self.assertIn("github.event_name == 'workflow_dispatch' && 'auto' || ''", text)
+        self.assertIn("Report Google Trends slot selection", text)
+        self.assertIn("steps.trends_slot_selection.outputs.slot", text)
+        self.assertIn('echo "slot=auto" >> "$GITHUB_OUTPUT"', text)
         self.assertIn("Run PDMP scan", text)
         self.assertIn("scan-watchdog", text)
 
