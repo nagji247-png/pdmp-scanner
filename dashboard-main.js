@@ -1593,14 +1593,35 @@ function isSharedTrendsReadingVisible(trends, mood, now = new Date()) {
   return trends.scheduled_slot_id === activeSlot.id && stamp >= boundary;
 }
 
+function isRecoveredManualReadingVisible(reading, now = new Date()) {
+  if (!reading || reading.available !== true || reading.scan_status !== "success") return false;
+  const stamp = Date.parse(reading.source_data_time || "");
+  if (!Number.isFinite(stamp) || stamp > now.getTime() + 5 * 60 * 1000) return false;
+  const slots = [450, 570, 690, 810, 1230];
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date(stamp));
+  const get = type => Number(parts.find(item => item.type === type).value);
+  const readingMinute = get("hour") * 60 + get("minute");
+  const nextMinute = slots.find(minute => minute > readingMinute);
+  const day = new Date(Date.UTC(get("year"), get("month") - 1, get("day") + (nextMinute == null ? 1 : 0)));
+  const boundaryMinute = nextMinute == null ? slots[0] : nextMinute;
+  const boundary = Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(),
+    Math.floor(boundaryMinute / 60), boundaryMinute % 60) - 330 * 60 * 1000;
+  // Historical recovery is a manual reading: retain it only until the next scheduled slot.
+  return now.getTime() < boundary;
+}
+
 function renderCrowd(data) {
   const box = document.getElementById("crowd");
   const t = data.crowd_mood || {};
   const hs = data.headline_split || { pos: 0, neg: 0 };
   const cs = data.crowd_stats || { tracked: 0, trap: 0, followed: 0 };
   const sharedTrendsVisible = isSharedTrendsReadingVisible(data.trends, t);
-  const recovered = !sharedTrendsVisible && t.recovered_reading && t.recovered_reading.available === true
-    && t.recovered_reading.run_id === 49084366150 ? t.recovered_reading : null;
+  const recovered = !sharedTrendsVisible && t.recovered_reading
+    && t.recovered_reading.run_id === 49084366150
+    && isRecoveredManualReadingVisible(t.recovered_reading) ? t.recovered_reading : null;
 
   let moodHtml;
   const hasFreshOneDayMood = sharedTrendsVisible && t.ok === true && !t.stale
@@ -2083,8 +2104,9 @@ function renderTrends(t, combinedMood) {
   const box = document.getElementById("trends");
   if (!t) t = { ok: false, error: "अभी कोई Trends डेटा नहीं" };
   const sharedTrendsVisible = isSharedTrendsReadingVisible(t, combinedMood);
-  const recovered = !sharedTrendsVisible && t.recovered_reading && t.recovered_reading.available === true
-    && t.recovered_reading.run_id === 49084366150 ? t.recovered_reading : null;
+  const recovered = !sharedTrendsVisible && t.recovered_reading
+    && t.recovered_reading.run_id === 49084366150
+    && isRecoveredManualReadingVisible(t.recovered_reading) ? t.recovered_reading : null;
   const trendSourceTime = t.source_data_time || t.as_of;
   const displayTrendSourceTime = recovered ? recovered.source_data_time : trendSourceTime;
   const failed = !recovered && (!t.ok || !!t.stale || !sharedTrendsVisible);
@@ -2145,7 +2167,7 @@ function renderTrends(t, combinedMood) {
   const greedShare = hasFearGreed ? 100 - fearShare : null;
   const fearGreedBlock = hasFearGreed ? `
     <div class="panel" style="padding:14px;margin-top:12px;background:#1b263b;border-color:#2a3b58">
-      <div style="font-weight:800;margin-bottom:10px">Fear vs greed search interest right now</div>
+      <div style="font-weight:800;margin-bottom:10px">Fear vs greed search interest${recovered ? " · recovered Manual scan" : " right now"}</div>
       <div style="display:flex;justify-content:space-between;gap:8px;font-weight:800;margin-bottom:7px">
         <span class="neg">Fear ${fearShare.toFixed(1)}%</span><span class="pos">Greed ${greedShare.toFixed(1)}%</span>
       </div>
