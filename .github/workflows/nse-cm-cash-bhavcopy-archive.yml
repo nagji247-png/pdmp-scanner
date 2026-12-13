@@ -136,7 +136,7 @@ jobs:
       - name: Backfill latest 45 validated NSE CM sessions for TRINETRA liquidity filter
         if: github.event_name == 'workflow_dispatch' && inputs.backfill_45_sessions
         run: |
-          python nse_cm_bhavcopy_archive.py --backfill-sessions 45
+          python nse_cm_bhavcopy_archive.py --backfill-sessions 45 --refresh-existing
           python - <<'PY'
           import json
           from pathlib import Path
@@ -146,8 +146,18 @@ jobs:
               if isinstance(row, dict) and isinstance(row.get("equity_rows"), list)
           })
           print(f"VALIDATED_NSE_CM_ACTIVITY_SESSIONS={len(dates)}")
+          series_totals = {"EQ": 0, "BE": 0, "BZ": 0}
+          for record in archive.get("records", []):
+              if record.get("date") not in dates:
+                  continue
+              counts = record.get("series_counts") or {}
+              for series in series_totals:
+                  series_totals[series] += int(counts.get(series, 0) or 0)
+          print("VALIDATED_NSE_CM_SERIES_TOTALS=" + json.dumps(series_totals, sort_keys=True))
           if len(dates) < 45:
               raise SystemExit("45-session NSE activity history incomplete; refusing to publish liquidity filter.")
+          if not (series_totals["BE"] or series_totals["BZ"]):
+              raise SystemExit("BE/BZ records missing from refreshed NSE archive; refusing to claim BE/BZ activity validation.")
           PY
       - name: Attempt one dated official NSE CM UDiFF archive
         if: github.event_name != 'pull_request'
