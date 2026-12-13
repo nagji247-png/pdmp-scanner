@@ -79,6 +79,23 @@ class StockUniverseFilterTests(unittest.TestCase):
         self.assertEqual(set(result["eligible_symbols"]), {"YAHOO_ONLY", "STALE_NSE"})
         self.assertEqual(result["summary"]["market_cap_unknown_count"], 2)
 
+    def test_permitted_symbols_are_separate_from_truly_unknown_caps(self):
+        companies = [
+            company("PERMITTED", None, source=""),
+            company("TRULY_UNKNOWN", None, source=""),
+        ]
+        result = build_stock_universe_filter(
+            companies,
+            archive_with_activity({"PERMITTED": 45, "TRULY_UNKNOWN": 45}),
+            market_cap_as_of="2026-12-11",
+            market_cap_permitted_symbols=["permitted"],
+        )
+        self.assertEqual(result["summary"]["market_cap_permitted_count"], 1)
+        self.assertEqual(result["summary"]["market_cap_permitted_symbols"], ["PERMITTED"])
+        self.assertEqual(result["summary"]["market_cap_unknown_count"], 1)
+        self.assertEqual(result["summary"]["market_cap_unknown_symbols"], ["TRULY_UNKNOWN"])
+        self.assertEqual(set(result["eligible_symbols"]), {"PERMITTED", "TRULY_UNKNOWN"})
+
     def test_activity_filter_waits_until_45_validated_sessions_exist(self):
         companies = [company("LOW_ACTIVITY", 6_000_000_000)]
         result = build_stock_universe_filter(

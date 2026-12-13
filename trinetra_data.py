@@ -93,6 +93,7 @@ def get_nse_market_caps(today=None, lookback_days=14):
                         continue
                     raw = archive.read(member).decode("utf-8-sig", errors="replace")
                 caps = {}
+                permitted_symbols = set()
                 for row in csv.DictReader(io.StringIO(raw)):
                     normalized = {
                         "".join(ch.lower() for ch in str(key or "") if ch.isalnum()): value
@@ -106,16 +107,20 @@ def get_nse_market_caps(today=None, lookback_days=14):
                     category = str(normalized.get("category") or "").strip().upper()
                     raw_cap = normalized.get("marketcaprs") or normalized.get("marketcapitalisationrs") or normalized.get("marketcapitalizationrs")
                     cap = num(raw_cap)
-                    if symbol and series and category in ("LISTED", "L") and cap is not None and cap > 0:
+                    if not symbol or not series or cap is None or cap <= 0:
+                        continue
+                    if category in ("LISTED", "L"):
                         caps[symbol] = cap
+                    elif category in ("PERMITTED", "P"):
+                        permitted_symbols.add(symbol)
                 if caps:
-                    print(f"NSE official MCAP report downloaded: date={day.isoformat()} url={url} member={member} symbols={len(caps)}", flush=True)
-                    return {"market_caps": caps, "as_of": day.isoformat(), "source": "NSE official PR MCAP report"}
+                    print(f"NSE official MCAP report downloaded: date={day.isoformat()} url={url} member={member} listed_symbols={len(caps)} permitted_symbols={len(permitted_symbols)}", flush=True)
+                    return {"market_caps": caps, "permitted_symbols": sorted(permitted_symbols), "as_of": day.isoformat(), "source": "NSE official PR MCAP report"}
                 last_error = f"{url}: MCAP CSV parsed but no valid LISTED market-cap rows were found"
             except Exception as exc:
                 last_error = str(exc)[:240]
     print("NSE official MCAP report unavailable:", last_error or "no recent report found", flush=True)
-    return {"market_caps": {}, "as_of": None, "source": None}
+    return {"market_caps": {}, "permitted_symbols": [], "as_of": None, "source": None}
 
 
 def fundamentals(symbol):
@@ -272,7 +277,10 @@ def main():
     total_attempts=previous_total+len(batch)
     generated_at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     activity_archive=load_nse_activity_archive(os.environ.get("NSE_CM_ACTIVITY_ARCHIVE", "nse_cm_bhavcopy_archive.json"))
-    stock_filter=build_stock_universe_filter(companies, activity_archive, market_cap_as_of=nse_mcap["as_of"])
+    stock_filter=build_stock_universe_filter(
+        companies, activity_archive, market_cap_as_of=nse_mcap["as_of"],
+        market_cap_permitted_symbols=nse_mcap.get("permitted_symbols", []),
+    )
     data={"generated_at":generated_at,
           "dividend_yield_scale_version":2,
           "source":"NSE official listed equity CSV and daily PR MCAP report; Yahoo Finance fallback for missing market cap and secondary fundamentals",

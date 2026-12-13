@@ -71,6 +71,7 @@ class NseMarketCapReportTests(unittest.TestCase):
             "XYZ": 7_000_000_000.0,
             "TOTAL": 5_000_000_000.0,
         })
+        self.assertEqual(result["permitted_symbols"], ["PERM_BE", "PERM_EQ"])
         self.assertTrue(session.urls[0].endswith("/PR111226.zip"))
         self.assertEqual(session.headers.get("Referer"), "https://www.nseindia.com/")
 
@@ -84,6 +85,7 @@ class NseMarketCapReportTests(unittest.TestCase):
         self.assertEqual(result["as_of"], "2026-12-11")
         self.assertIn("archives.nseindia.com", session.urls[2])
         self.assertEqual(result["market_caps"]["ABC"], 9_000_000_000.0)
+        self.assertEqual(result["permitted_symbols"], ["PERM_BE", "PERM_EQ"])
 
     def test_returns_empty_result_when_zip_has_no_expected_mcap_member(self):
         output = io.BytesIO()
@@ -95,6 +97,7 @@ class NseMarketCapReportTests(unittest.TestCase):
                 today=dt.date(2026, 12, 11), lookback_days=1
             )
         self.assertEqual(result["market_caps"], {})
+        self.assertEqual(result["permitted_symbols"], [])
         self.assertIsNone(result["as_of"])
 
 

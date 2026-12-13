@@ -47,7 +47,9 @@ def _validated_window(archive, window=ACTIVITY_WINDOW_SESSIONS):
     return dates, {day: by_date[day] for day in dates}
 
 
-def build_stock_universe_filter(companies, archive, market_cap_as_of=None):
+def build_stock_universe_filter(
+    companies, archive, market_cap_as_of=None, market_cap_permitted_symbols=None
+):
     """Return eligible symbols and an auditable summary; never infer missing data."""
     if not isinstance(companies, list):
         raise ValueError("companies must be a list")
@@ -71,6 +73,12 @@ def build_stock_universe_filter(companies, archive, market_cap_as_of=None):
     excluded_cap = []
     excluded_activity = []
     cap_unknown = []
+    cap_permitted = sorted({
+        str(symbol).strip().upper()
+        for symbol in (market_cap_permitted_symbols or [])
+        if str(symbol).strip()
+    })
+    cap_permitted_set = set(cap_permitted)
     activity_unknown = []
     for company in companies:
         if not isinstance(company, dict) or not company.get("symbol"):
@@ -91,7 +99,7 @@ def build_stock_universe_filter(companies, archive, market_cap_as_of=None):
         if official_current_cap and cap < MARKET_CAP_FLOOR_RUPEES:
             excluded_cap.append(symbol)
             continue
-        if not official_current_cap:
+        if not official_current_cap and symbol not in cap_permitted_set:
             cap_unknown.append(symbol)
 
         if activity_ready:
@@ -113,6 +121,8 @@ def build_stock_universe_filter(companies, archive, market_cap_as_of=None):
             "market_cap_filter_applied": bool(market_cap_as_of),
             "market_cap_unknown_count": len(cap_unknown),
             "market_cap_unknown_symbols": cap_unknown,
+            "market_cap_permitted_count": len(cap_permitted),
+            "market_cap_permitted_symbols": cap_permitted,
             "activity_window_sessions": ACTIVITY_WINDOW_SESSIONS,
             "minimum_active_sessions": MIN_ACTIVE_SESSIONS,
             "activity_window_dates": dates,
