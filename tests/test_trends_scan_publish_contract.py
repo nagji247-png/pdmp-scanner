@@ -73,6 +73,46 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
         self.assertEqual(trends["scan_completed_at"], published_mood["scan_completed_at"])
         self.assertTrue(trends["scan_completed_at"])
 
+    def test_question_highlight_failure_keeps_valid_35_phrase_reading(self):
+        started = "2026-12-13T08:00:00+00:00"
+        seed = {
+            "requested": True, "ok": True, "scan_id": "scan-question-fail",
+            "scan_started_at": started, "scan_trigger": "scheduled",
+            "scheduled_slot_id": "1330", "source_data_time": started, "terms": [],
+        }
+        data = {
+            "trends": {"ok": True, "stale": False, "scan_status": "success",
+                       "scan_id": seed["scan_id"], "scan_started_at": started,
+                       "scan_trigger": "scheduled", "scheduled_slot_id": "1330",
+                       "source_data_time": started},
+            "crowd_mood_seed": seed,
+        }
+        mood = {
+            "ok": True, "stale": False, "source_data_time": started,
+            "valid_until_utc": "2026-12-13T10:00:00Z",
+            "source_timeframe": "now 1-d", "today_basis": "now_1d_35_phrase_scan",
+            "bullish_pct": 50.0, "bearish_pct": 50.0,
+            "bull_score_pct": 45.0, "bear_score_pct": 45.0, "neutral_score_pct": 10.0,
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with patch.object(crowd_mood_v2, "_validated_35_phrase_seed", return_value=mood), patch.object(
+                crowd_mood_v2, "fetch_question_highlights", side_effect=RuntimeError("simulated question 429")
+            ), patch.object(
+                crowd_mood_v2, "_combined_question_score",
+                return_value={"combined_ok": False, "combined_basis": "equal_weight_three_way_search_mix_and_question_interest"}
+            ):
+                self.assertTrue(crowd_mood_v2.refresh_data_file(path))
+            saved = json.loads(path.read_text(encoding="utf-8"))
+
+        self.assertTrue(saved["trends"]["ok"])
+        self.assertTrue(saved["crowd_mood"]["ok"])
+        self.assertEqual(saved["trends"]["scan_status"], "success")
+        self.assertEqual(saved["crowd_mood"]["scan_status"], "success")
+        self.assertFalse(saved["crowd_mood"]["combined_ok"])
+        self.assertFalse(saved["crowd_mood"]["question_highlights"]["ok"])
+
     def test_pdmp_workflow_runs_publisher_and_preserves_local_trends_for_scan_runs(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/scan.yml").read_text(encoding="utf-8")
         self.assertIn("run: python crowd_mood_v2.py", workflow)
