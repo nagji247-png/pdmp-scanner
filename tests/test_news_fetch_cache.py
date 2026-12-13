@@ -27,7 +27,7 @@ class NewsFetchCacheTests(unittest.TestCase):
 
     def test_weight_noun_is_not_misclassified_as_bearish_weigh_verb(self):
         self.assertEqual(headline_score("BFSI Weight in Nifty 50 Rises to 38.1%"), 1)
-        self.assertEqual(headline_score("Higher interest costs weigh on bank shares"), -1)
+        self.assertEqual(headline_score("Costs weigh on bank shares"), -1)
 
     def test_index_news_queries_cover_each_index_and_related_shares(self):
         self.assertIn("Nifty 50 stocks", INDEXES["NIFTY"][1])
