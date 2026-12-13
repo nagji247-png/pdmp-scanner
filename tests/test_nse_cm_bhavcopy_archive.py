@@ -110,7 +110,8 @@ class NSECashBhavcopyArchiveTests(unittest.TestCase):
             with patch.object(cm, "decode_cm_udiff_zip", return_value=[self.row(
                 TckrSymb="ABC", SctySrs="BE", ISIN="INE000A01000"
             )]):
-                result = cm.capture_one(archive, "2026-11-06", refresh_existing=True)
+                with patch.object(cm, "normalize_equity_rows", return_value=rows):
+                    result = cm.capture_one(archive, "2026-11-06", refresh_existing=True)
         self.assertEqual(result["status"], "captured")
         self.assertEqual(archive["records"][0]["equity_rows"][0]["series"], "BE")
 
