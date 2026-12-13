@@ -64,7 +64,9 @@ class StockUniverseFilterTests(unittest.TestCase):
         start = __import__("datetime").date(2026, 10, 1)
         for index in range(45):
             day = start + __import__("datetime").timedelta(days=index)
-            rows = []
+            # Keep all 45 archive dates non-empty so _validated_window
+            # treats them as validated sessions, even when no target symbol traded.
+            rows = [{"symbol": "SESSION_MARKER", "series": "EQ", "volume": 0}]
             if index < 20:
                 rows.extend([
                     {"symbol": "BE_ONLY", "series": "BE", "volume": 100},
