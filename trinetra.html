@@ -43,7 +43,9 @@ document.getElementById("sector-search").addEventListener("input",renderSectors)
 renderSectors();renderStocks();renderNetwork();
 async function loadCompanyUniverse(){
  try{
-  const response=await fetch("./trinetra-data.json",{cache:"no-store"});
+  let response=await fetch("./trinetra-eligible-data.json",{cache:"no-store"});
+  let filterPayloadAvailable=response.ok;
+  if(!response.ok)response=await fetch("./trinetra-data.json",{cache:"no-store"});
   if(!response.ok)throw new Error("कंपनी डेटा फ़ाइल उपलब्ध नहीं");
   const data=await response.json();
   if(!Array.isArray(data.companies)||!data.companies.length)throw new Error("कंपनी सूची खाली है");
@@ -52,13 +54,20 @@ async function loadCompanyUniverse(){
   [...new Set(allStocks.map(s=>s.sector))].forEach(name=>{if(!known.has(name))sectors.push({name,count:null,stocks:[]})});
   companyDataLoaded=true;
   selectedSector="Unclassified";
-  document.getElementById("count-companies").textContent=data.companies_count||allStocks.length;
+  document.getElementById("count-companies").textContent=(data.companies_count||allStocks.length)+" / "+(data.source_companies_count||data.companies_count||allStocks.length);
   document.getElementById("count-links").textContent="0 verified";
   document.getElementById("count-strong").textContent="0 verified";
   document.getElementById("count-ipo").textContent="डेटा नहीं";
   document.getElementById("count-sources").textContent="2";
   renderSectors();renderStocks();renderNetwork();
-  document.querySelector(".warning").textContent="NSE सूची स्रोत से लोड हुई। Sector पहले NSE curated map, फिर Yahoo Finance company profile से भरा जाता है; जहाँ स्रोत उपलब्ध न हो वहाँ Unclassified रहेगा। कारोबारी संबंध अलग से सत्यापित होने पर ही दिखेंगे।";
+  const filter=data.stock_filter||{};
+  const capText=filter.market_cap_filter_applied
+    ? "₹500 करोड़ से कम NSE Market Cap वाले "+(filter.excluded_market_cap_below_floor_count||0)+" शेयर बाहर।"
+    : "NSE Market Cap फ़िल्टर का ताज़ा डेटा अभी उपलब्ध नहीं; अज्ञात Market Cap वाले शेयर सुरक्षित रूप से रखे गए हैं।";
+  const activityText=filter.activity_filter_applied
+    ? "45 सेशन में 20 से कम सक्रिय दिन वाले "+(filter.excluded_low_activity_count||0)+" शेयर बाहर।"
+    : "ट्रेडिंग गतिविधि फ़िल्टर लंबित: "+(filter.activity_pending_sessions??45)+" सत्यापित NSE सेशन बाकी।";
+  document.querySelector(".warning").textContent=(filterPayloadAvailable?"NSE सत्यापित फ़िल्टर वाली सूची लोड हुई। ":"फ़िल्टर वाली फ़ाइल अभी प्रकाशित नहीं; अस्थायी रूप से मूल सूची दिखाई जा रही है। ")+capText+" "+activityText+" Market Cap अज्ञात होने पर शेयर को बिना प्रमाण बाहर नहीं किया जाता।";
  }catch(e){
   document.getElementById("count-companies").textContent="डेटा नहीं";
   document.getElementById("count-links").textContent="—";
