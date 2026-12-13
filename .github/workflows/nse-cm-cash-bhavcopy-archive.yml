@@ -81,6 +81,12 @@ on:
     - cron: "30 22 * * 0-4" # 04:00 IST (Monday-Friday IST; previous UTC day)
   workflow_dispatch:
     inputs:
+      backfill_45_sessions:
+        description: "One-time: ensure the latest 45 validated NSE cash sessions are archived for the 20/45 liquidity filter"
+        required: false
+        type: boolean
+        default: true
+    inputs:
       backfill_260_sessions:
         description: "Fetch missing official NSE CM Bhavcopy sessions until 260 validated sessions are archived"
         required: false
@@ -145,6 +151,22 @@ jobs:
           print(f"VALIDATED_NSE_CM_SESSIONS={len(dates)}")
           if len(dates) < 260:
               raise SystemExit("260-session NSE CM backfill incomplete; refusing success.")
+          PY
+      - name: Backfill latest 45 validated NSE CM sessions for TRINETRA liquidity filter
+        if: github.event_name == 'workflow_dispatch' && inputs.backfill_45_sessions
+        run: |
+          python nse_cm_bhavcopy_archive.py --backfill-sessions 45
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          archive = json.loads(Path("nse_cm_bhavcopy_archive.json").read_text(encoding="utf-8"))
+          dates = sorted({
+              row.get("date") for row in archive.get("records", [])
+              if isinstance(row, dict) and isinstance(row.get("equity_rows"), list)
+          })
+          print(f"VALIDATED_NSE_CM_ACTIVITY_SESSIONS={len(dates)}")
+          if len(dates) < 45:
+              raise SystemExit("45-session NSE activity history incomplete; refusing to publish liquidity filter.")
           PY
       - name: Attempt one dated official NSE CM UDiFF archive
         if: github.event_name != 'pull_request'
