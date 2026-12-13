@@ -362,7 +362,7 @@ def headline_score(text):
         for k, v in words.items():
             # "weigh" is a verb, not the noun "weight"; plain prefix matching
             # otherwise labels headlines about sector weight as bearish.
-            pattern = r"(?<![a-z])weigh(?:s|ed|ing)?\\b" if k == "weigh" else r"(?<![a-z])" + re.escape(k)
+            pattern = r"(?<![a-z])weigh(?:s|ed|ing)?\b" if k == "weigh" else r"(?<![a-z])" + re.escape(k)
             for m in re.finditer(pattern, t):
                 negated = re.search(NEG_WORD_RE, t[:m.start()])
                 total += -sign * v if negated else sign * v
