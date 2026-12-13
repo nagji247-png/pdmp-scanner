@@ -73,7 +73,6 @@ async function loadCompanyUniverse(){
   document.getElementById("count-ipo").textContent="डेटा नहीं";
   document.getElementById("count-sources").textContent="2";
   renderSectors();renderStocks();renderPermittedStocks();renderNetwork();
-  const filter=data.stock_filter||{};
   const capText=filter.market_cap_filter_applied
     ? "₹500 करोड़ से कम NSE Market Cap वाले "+(filter.excluded_market_cap_below_floor_count||0)+" शेयर बाहर।"
     : "NSE Market Cap फ़िल्टर का ताज़ा डेटा अभी उपलब्ध नहीं; अज्ञात Market Cap वाले शेयर सुरक्षित रूप से रखे गए हैं।";
