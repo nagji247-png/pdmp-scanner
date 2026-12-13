@@ -483,8 +483,8 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
     # A failed scheduled run must hide the previous Crowd Mood immediately.
     try:
         mood = _validated_35_phrase_seed(seed)
-        mood["scan_id"] = str(seed.get("scan_id") or seed.get("request_token") or "")
-        mood["scan_started_at"] = seed.get("scan_started_at") or seed.get("request_token")
+        mood["scan_id"] = str(seed.get("scan_id") or seed.get("request_token") or seed.get("source_data_time") or "")
+        mood["scan_started_at"] = seed.get("scan_started_at") or seed.get("request_token") or seed.get("source_data_time")
         mood["scan_trigger"] = str(seed.get("scan_trigger") or "scheduled")
         mood["scheduled_slot_id"] = seed.get("scheduled_slot_id")
         # The validated 35-phrase scan is the primary Crowd Mood source.
@@ -539,9 +539,8 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             "neutral_score_pct": mood["neutral_score_pct"],
         }
         combined = _combined_question_score(mood, highlights, seed_mix)
-        # Question Highlights are supplemental. If they fail, keep the validated
-        # 35-phrase reading visible; the Trap Detector independently hides itself
-        # because its question inputs are not fresh/complete.
+        if combined.get("combined_ok") is not True:
+            raise ValueError("तीनों Trends पैनलों के लिए Question Highlights सहित एक पूर्ण स्कैन उपलब्ध नहीं")
         mood.update(combined)
         # One shared publication identity makes all three Dashboard panels
         # accept only the exact same successful PDMP Trends scan.
