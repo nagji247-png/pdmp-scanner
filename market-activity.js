@@ -328,13 +328,18 @@ loading=true;
 Promise.all([
 fetchJson("nse-fo-stock-sector-master.json?t="+Date.now(),"NSE master",15000),
 loadMarketActivityData(!!force),
-fetchJson("trinetra-eligible-data.json?t="+Date.now(),"₹1,000 Cr eligible universe",15000)
+fetchJson("trinetra-eligible-data.json?t="+Date.now(),"₹1,000 Cr eligible universe",15000),
+fetchJson("sector-mapping-overrides.json?t="+Date.now(),"अतिरिक्त सेक्टर मैपिंग",15000)
 ]).then(function(v){
 master=v[0];marketData=v[1];
+var sectorOverrides=v[3]&&v[3].stocks?v[3].stocks:{};
 var eligibleRows=v[2]&&Array.isArray(v[2].companies)?v[2].companies:[];
 if(!eligibleRows.length)throw Error("₹1,000 Cr eligible universe unavailable or empty; Market Activity fail-closed");
 eligibleSymbols=new Set(eligibleRows.map(function(row){return String(row&&row.symbol||"").trim().toUpperCase();}).filter(Boolean));
-var filteredMaster={};Object.keys(master.stocks||{}).forEach(function(symbol){if(eligibleSymbols.has(symbol))filteredMaster[symbol]=master.stocks[symbol];});master.stocks=filteredMaster;
+var filteredMaster={};Object.keys(master.stocks||{}).forEach(function(symbol){if(eligibleSymbols.has(symbol))filteredMaster[symbol]=master.stocks[symbol];});
+/* Sector-only mappings stay separate from the verified 218-symbol NSE F&O master. */
+Object.keys(sectorOverrides).forEach(function(symbol){if(eligibleSymbols.has(symbol)&&sectorOverrides[symbol]&&sectorOverrides[symbol].sector)filteredMaster[symbol]=sectorOverrides[symbol];});
+master.stocks=filteredMaster;
 if(marketData&&marketData.instruments)Object.keys(marketData.instruments).forEach(function(symbol){var q=marketData.instruments[symbol];if(q&&q.type==="stock"&&!eligibleSymbols.has(symbol))delete marketData.instruments[symbol];});
 if(marketData&&marketData.market_activity_quotes&&marketData.market_activity_quotes.instruments)Object.keys(marketData.market_activity_quotes.instruments).forEach(function(symbol){if(!eligibleSymbols.has(symbol))delete marketData.market_activity_quotes.instruments[symbol];});fpi={history:[]};drawings={snapshots:{},records:{}};
 render();
