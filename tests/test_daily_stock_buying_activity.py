@@ -613,5 +613,23 @@ class DailyStockBuyingActivityTests(unittest.TestCase):
         self.assertEqual(row["oi_change_pct"], 20.0)
         self.assertEqual(row["signal"], "LONG BUILD-UP")
 
+
+    def test_activity_report_excludes_symbols_outside_eligible_universe(self):
+        archive = {"records": [
+            {"date": "2026-11-16", "equity_rows": [
+                {"symbol": "ABC", "close": 100, "previous_close": 99, "volume": 1000},
+                {"symbol": "LOWCAP", "close": 100, "previous_close": 99, "volume": 1000},
+            ]},
+            {"date": "2026-11-17", "equity_rows": [
+                {"symbol": "ABC", "close": 102, "previous_close": 100, "volume": 3000},
+                {"symbol": "LOWCAP", "close": 102, "previous_close": 100, "volume": 3000},
+            ]},
+        ]}
+        report = build_report(archive, {"stocks": {"ABC": {}, "LOWCAP": {}}},
+                              eligible_symbols={"ABC"})
+        self.assertEqual({row["symbol"] for row in report["rows"]}, {"ABC"})
+        self.assertTrue(report["universe"]["eligible_universe_filter_applied"])
+        self.assertEqual(report["universe"]["eligible_universe_symbols"], 1)
+
 if __name__ == "__main__":
     unittest.main()
