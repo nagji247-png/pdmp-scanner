@@ -13,7 +13,7 @@ class SharedTrendsDashboardGateTests(unittest.TestCase):
         self.assertIn("isSharedTrendsReadingVisible(legacy, t)", text)
         self.assertIn("isSharedTrendsReadingVisible(t, combinedMood)", text)
 
-    def test_gate_requires_matching_scan_identity_and_success(self):
+    def test_gate_requires_matching_successful_scan_identity(self):
         text = DASHBOARD.read_text(encoding="utf-8")
         for condition in (
             'trends.scan_status !== "success"',
@@ -23,20 +23,26 @@ class SharedTrendsDashboardGateTests(unittest.TestCase):
             "trends.scan_completed_at !== mood.scan_completed_at",
             "trends.scheduled_slot_id !== mood.scheduled_slot_id",
             "trends.scan_trigger !== mood.scan_trigger",
-            "stamp >= boundaryUtc",
         ):
             self.assertIn(condition, text)
 
-    def test_gate_uses_ist_schedule_boundaries_not_45_minute_expiry(self):
+    def test_scheduled_reading_expires_at_next_slot_even_if_it_did_not_run(self):
         text = DASHBOARD.read_text(encoding="utf-8")
         start = text.index("function isSharedTrendsReadingVisible")
         end = text.index("function renderCrowd", start)
         gate = text[start:end]
+        self.assertIn("trends.scheduled_slot_id === activeSlot.id", gate)
+        self.assertIn("stamp >= boundary", gate)
         self.assertIn('timeZone: "Asia/Kolkata"', gate)
-        self.assertIn('{ id: "0730", minute: 450 }', gate)
+
+    def test_manual_reading_is_visible_until_next_scheduled_slot(self):
+        text = DASHBOARD.read_text(encoding="utf-8")
+        start = text.index("function isSharedTrendsReadingVisible")
+        end = text.index("function renderCrowd", start)
+        gate = text[start:end]
         self.assertIn('trends.scan_trigger === "manual"', gate)
-        self.assertIn("trends.scan_completed_at", gate)
-        self.assertNotIn("45 * 60 * 1000", gate)
+        self.assertIn("slots.find(item => item.minute > manualTime.minute)", gate)
+        self.assertIn("now.getTime() < utcBoundary(nextDate, next.minute)", gate)
 
     def test_failed_or_hidden_reading_never_renders_cached_source_timestamp(self):
         text = DASHBOARD.read_text(encoding="utf-8")

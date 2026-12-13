@@ -1537,38 +1537,60 @@ function isSharedTrendsReadingVisible(trends, mood, now = new Date()) {
     return false;
   }
   const stamp = Date.parse(trends.scan_started_at);
-  if (!Number.isFinite(stamp) || stamp > now.getTime() + 5 * 60 * 1000) return false;
+  const completed = Date.parse(trends.scan_completed_at);
+  if (!Number.isFinite(stamp) || !Number.isFinite(completed)
+      || stamp > now.getTime() + 5 * 60 * 1000
+      || completed > now.getTime() + 5 * 60 * 1000
+      || completed < stamp) return false;
 
-  // A reading belongs to the current slot window only if its scan began
-  // at/after the most recent IST boundary. This also hides a missed slot
-  // automatically, without a polling workflow or 45-minute TTL.
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit",
-    day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
-  }).formatToParts(now);
-  const part = type => Number(parts.find(item => item.type === type).value);
-  const year = part("year"), month = part("month"), day = part("day");
-  const minuteOfDay = part("hour") * 60 + part("minute");
   const slots = [
     { id: "0730", minute: 450 }, { id: "0930", minute: 570 },
     { id: "1130", minute: 690 }, { id: "1330", minute: 810 },
     { id: "2030", minute: 1230 }
   ];
-  let latest = slots.filter(item => item.minute <= minuteOfDay).pop();
-  let boundaryDate = new Date(Date.UTC(year, month - 1, day));
-  if (!latest) {
-    latest = slots[slots.length - 1];
-    boundaryDate.setUTCDate(boundaryDate.getUTCDate() - 1);
-  }
-  const boundaryUtc = Date.UTC(
-    boundaryDate.getUTCFullYear(), boundaryDate.getUTCMonth(),
-    boundaryDate.getUTCDate(), Math.floor(latest.minute / 60), latest.minute % 60
+  const istParts = value => {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit",
+      day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(value);
+    const part = type => Number(parts.find(item => item.type === type).value);
+    return {
+      year: part("year"), month: part("month"), day: part("day"),
+      minute: part("hour") * 60 + part("minute")
+    };
+  };
+  const utcBoundary = (date, minute) => Date.UTC(
+    date.year, date.month - 1, date.day,
+    Math.floor(minute / 60), minute % 60
   ) - 330 * 60 * 1000;
+  const today = istParts(now);
+
   if (trends.scan_trigger === "manual") {
-    const completed = Date.parse(trends.scan_completed_at || "");
-    return Number.isFinite(completed) && completed >= boundaryUtc;
+    // A manual scan is visible immediately, regardless of whether it ran
+    // before or after a scheduled slot, but only until the next slot begins.
+    const manualTime = istParts(new Date(completed));
+    let next = slots.find(item => item.minute > manualTime.minute);
+    let nextDate = { year: manualTime.year, month: manualTime.month, day: manualTime.day };
+    if (!next) {
+      next = slots[0];
+      const tomorrow = new Date(Date.UTC(manualTime.year, manualTime.month - 1, manualTime.day + 1));
+      nextDate = { year: tomorrow.getUTCFullYear(), month: tomorrow.getUTCMonth() + 1, day: tomorrow.getUTCDate() };
+    }
+    return now.getTime() < utcBoundary(nextDate, next.minute);
   }
-  return trends.scheduled_slot_id === latest.id && stamp >= boundaryUtc;
+
+  // A scheduled reading is valid only for its own slot window. At the next
+  // scheduled boundary it disappears, even if that next scan never runs.
+  const latest = slots.filter(item => item.minute <= today.minute).pop();
+  let activeSlot = latest;
+  let activeDate = { year: today.year, month: today.month, day: today.day };
+  if (!activeSlot) {
+    activeSlot = slots[slots.length - 1];
+    const yesterday = new Date(Date.UTC(today.year, today.month - 1, today.day - 1));
+    activeDate = { year: yesterday.getUTCFullYear(), month: yesterday.getUTCMonth() + 1, day: yesterday.getUTCDate() };
+  }
+  const boundary = utcBoundary(activeDate, activeSlot.minute);
+  return trends.scheduled_slot_id === activeSlot.id && stamp >= boundary;
 }
 
 function renderCrowd(data) {
