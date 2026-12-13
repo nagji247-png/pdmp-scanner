@@ -11,7 +11,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
-MARKET_CAP_FLOOR_RUPEES = 500 * 10_000_000
+MARKET_CAP_FLOOR_RUPEES = 1_000 * 10_000_000
 ACTIVITY_WINDOW_SESSIONS = 45
 MIN_ACTIVE_SESSIONS = 20
 
@@ -120,7 +120,7 @@ def build_stock_universe_filter(
         "permitted_symbols": cap_permitted,
         "summary": {
             "market_cap_floor_rupees": MARKET_CAP_FLOOR_RUPEES,
-            "market_cap_floor_crore": 500,
+            "market_cap_floor_crore": 1000,
             "market_cap_source_required": "NSE official PR MCAP report",
             "market_cap_as_of": market_cap_as_of,
             "market_cap_filter_applied": bool(market_cap_as_of),

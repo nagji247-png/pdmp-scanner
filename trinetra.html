@@ -69,7 +69,7 @@ async function loadCompanyUniverse(){
   renderSectors();renderStocks();renderPermittedStocks();renderNetwork();
   const filter=data.stock_filter||{};
   const capText=filter.market_cap_filter_applied
-    ? "₹500 करोड़ से कम NSE Market Cap वाले "+(filter.excluded_market_cap_below_floor_count||0)+" शेयर बाहर।"
+    ? "₹1,000 करोड़ से कम NSE Market Cap वाले "+(filter.excluded_market_cap_below_floor_count||0)+" शेयर बाहर।"
     : "NSE Market Cap फ़िल्टर का ताज़ा डेटा अभी उपलब्ध नहीं; अज्ञात Market Cap वाले शेयर सुरक्षित रूप से रखे गए हैं।";
   const activityText=filter.activity_filter_applied
     ? "45 सेशन में 20 से कम सक्रिय दिन वाले "+(filter.excluded_low_activity_count||0)+" शेयर बाहर।"
