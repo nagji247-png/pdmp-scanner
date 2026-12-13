@@ -1577,13 +1577,21 @@ function renderCrowd(data) {
   const hs = data.headline_split || { pos: 0, neg: 0 };
   const cs = data.crowd_stats || { tracked: 0, trap: 0, followed: 0 };
   const sharedTrendsVisible = isSharedTrendsReadingVisible(data.trends, t);
+  const recovered = !sharedTrendsVisible && t.recovered_reading && t.recovered_reading.available === true
+    && t.recovered_reading.run_id === 49084366150 ? t.recovered_reading : null;
 
   let moodHtml;
   const hasFreshOneDayMood = sharedTrendsVisible && t.ok === true && !t.stale
     && t.source_timeframe === "now 1-d"
     && t.today_basis === "now_1d_35_phrase_scan"
     && Number.isFinite(Date.parse(t.source_data_time || ""));
-  if (hasFreshOneDayMood) {
+  if (recovered) {
+    moodHtml = `<div class="sub" style="font-weight:900">🔎 सत्यापित पुरानी Google Trends reading · Run #${recovered.run_id}</div>
+      <div class="sub">स्रोत समय: ${esc(recovered.source_time_ist)} · ${recovered.keywords} keywords · ${recovered.groups} groups</div>
+      <div class="mood-bar"><div class="mood-bull" style="width:${recovered.bullish_pct}%"></div><div class="mood-bear" style="width:${recovered.bearish_pct}%"></div></div>
+      <div class="mood-split" style="flex-wrap:wrap;gap:6px"><span class="pos">बुलिश ${Number(recovered.bullish_pct).toFixed(1)}%</span><span class="neg">बियरिश ${Number(recovered.bearish_pct).toFixed(1)}%</span><span class="sub">न्यूट्रल ${Number(recovered.neutral_pct).toFixed(1)}%</span></div>
+      <div class="sub" style="margin-top:8px">यह पुरानी सफल Run से लॉग में सुरक्षित aggregate reading है, live reading नहीं। 35 अलग-अलग शब्दों के मान और दोनों सवालों के index उपलब्ध नहीं हैं।</div>`;
+  } else if (hasFreshOneDayMood) {
     const qh = t.question_highlights || {};
     const qStamp = Date.parse(qh.source_data_time || "");
     const qFresh = qh.ok === true && qh.source_timeframe === "now 1-d"
@@ -2053,20 +2061,25 @@ function renderInstruments(instruments, participantOI, observedAt) {
 function renderTrends(t, combinedMood) {
   const box = document.getElementById("trends");
   if (!t) t = { ok: false, error: "अभी कोई Trends डेटा नहीं" };
-  const trendSourceTime = t.source_data_time || t.as_of;
   const sharedTrendsVisible = isSharedTrendsReadingVisible(t, combinedMood);
+  const recovered = !sharedTrendsVisible && t.recovered_reading && t.recovered_reading.available === true
+    && t.recovered_reading.run_id === 49084366150 ? t.recovered_reading : null;
+  const trendSourceTime = t.source_data_time || t.as_of;
+  const displayTrendSourceTime = recovered ? recovered.source_data_time : trendSourceTime;
   const failed = !t.ok || !!t.stale || !sharedTrendsVisible;
   // Never show a previous source timestamp when the current Trends reading failed
   // or is otherwise hidden. A timestamp is meaningful only with a visible reading.
-  const stale = t.stale
-    ? `<div class="warn">यह reading तय सीमा से पुरानी है; पुराना मूड छिपाया गया है।</div>`
-    : (!failed && t.cached
-      ? `<div class="sub">हाल की सफल Google Trends reading · स्रोत समय: ${esc(istTime(trendSourceTime))}</div>`
-      : "");
+  const stale = recovered
+    ? `<div class="sub">सत्यापित पुरानी Google Trends reading · Run #${recovered.run_id} · स्रोत समय: ${esc(recovered.source_time_ist)} · live reading नहीं</div>`
+    : (t.stale
+      ? `<div class="warn">यह reading तय सीमा से पुरानी है; पुराना मूड छिपाया गया है।</div>`
+      : (!failed && t.cached
+        ? `<div class="sub">हाल की सफल Google Trends reading · स्रोत समय: ${esc(istTime(trendSourceTime))}</div>`
+        : ""));
   const pctText = value => value == null || !Number.isFinite(Number(value)) ? "डेटा नहीं" : Number(value).toFixed(1) + "%";
-  const bullScore = Number(t.bull_score_pct);
-  const bearScore = Number(t.bear_score_pct);
-  const neutralScore = Number(t.neutral_score_pct);
+  const bullScore = recovered ? Number(recovered.bullish_pct) : Number(t.bull_score_pct);
+  const bearScore = recovered ? Number(recovered.bearish_pct) : Number(t.bear_score_pct);
+  const neutralScore = recovered ? Number(recovered.neutral_pct) : Number(t.neutral_score_pct);
   // 7-दिन related-query sample को आज का live crowd mood न दिखाएँ।
   const hasCurrentMood = !failed && t.today_bull_pct != null
     && t.today_basis !== "related_queries_7d"
@@ -2098,8 +2111,10 @@ function renderTrends(t, combinedMood) {
     { label: "NEUTRAL", value: displayNeutralScore, className: "neutral-score" }
   ].reduce((best, item) => item.value > best.value ? item : best,
     { label: "NEUTRAL", value: displayNeutralScore, className: "neutral-score" });
-  const hasScores = hasCurrentMood && [t.bull_score_pct, t.bear_score_pct, t.neutral_score_pct]
-    .every(value => value != null && Number.isFinite(Number(value)));
+  const hasScores = recovered
+    ? [bullScore, bearScore, neutralScore].every(value => Number.isFinite(value) && value >= 0 && value <= 100)
+    : hasCurrentMood && [t.bull_score_pct, t.bear_score_pct, t.neutral_score_pct]
+      .every(value => value != null && Number.isFinite(Number(value)));
   const fearValue = Number(t.bear_sum_pct);
   const greedValue = Number(t.bull_sum_pct);
   const hasFearGreed = hasCurrentMood && Number.isFinite(fearValue) && Number.isFinite(greedValue) && (fearValue + greedValue) > 0;
@@ -2139,7 +2154,7 @@ function renderTrends(t, combinedMood) {
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
       <div class="sub" style="margin-top:8px">यहाँ दिखे तीन-भाग प्रतिशत: पुराना तीन-भाग Trends mix 50% + दोनों सवालों की रुचि 50%। CROWD TRAP DETECTOR में अलग दिशात्मक 50/50 गणना है।</div>
       <div class="sub" style="margin-top:5px">Crowd Bull % का आधार अलग है: केवल BULLISH + BEARISH। इसलिए Crowd Bull % और इस तीन-भाग विभाजन की सीधे तुलना न करें।</div>
-      <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${trendSourceTime ? "स्रोत समय: "+esc(istTime(trendSourceTime))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
+      <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${trendSourceTime ? "स्रोत समय: "+esc(istTime(displayTrendSourceTime))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
     </details>`;
   const ct = failed ? [] : (t.crowd_terms || []);
   // Termux snapshots provide the current 24-hour value as "now"; legacy feeds use "today_pct".
