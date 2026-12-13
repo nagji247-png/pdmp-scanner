@@ -28,6 +28,9 @@ class GoogleTrendsRunsInsidePDMPWorkflowTests(unittest.TestCase):
         self.assertIn("steps.trends_slot_selection.outputs.enabled", text)
         self.assertIn("steps.trends_slot_selection.outputs.slot", text)
         self.assertIn("Report Google Trends slot selection", text)
+        self.assertIn("Manual PDMP + Google Trends", text)
+        self.assertIn("Watchdog data refresh", text)
+        self.assertIn("Google Trends 13:30 IST", text)
 
     def test_no_extra_recovery_triggers_or_separate_trends_workflow(self):
         text = SCAN.read_text(encoding="utf-8")
