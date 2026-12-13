@@ -7,6 +7,7 @@ import csv, io, json, os, datetime as dt, zipfile
 from urllib.parse import urlparse
 import requests
 import yfinance as yf
+from stock_universe_filter import load_nse_activity_archive, build_stock_universe_filter, write_eligible_universe
 
 OUT = os.environ.get("TRINETRA_OUT", "trinetra-data.json")
 NSE_URLS = [
@@ -256,12 +257,18 @@ def main():
     last_done=batch[-1]["symbol"] if batch else last_symbol
     previous_total=int(progress.get("total_attempts",0) or 0)
     total_attempts=previous_total+len(batch)
-    data={"generated_at":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+    generated_at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    activity_archive=load_nse_activity_archive(os.environ.get("NSE_CM_ACTIVITY_ARCHIVE", "nse_cm_bhavcopy_archive.json"))
+    stock_filter=build_stock_universe_filter(companies, activity_archive, market_cap_as_of=nse_mcap["as_of"])
+    data={"generated_at":generated_at,
           "dividend_yield_scale_version":2,
           "source":"NSE official listed equity CSV and daily PR MCAP report; Yahoo Finance fallback for missing market cap and secondary fundamentals",
           "market_cap_source":"NSE official PR MCAP report (primary); Yahoo Finance fallback only when NSE row is missing",
           "market_cap_as_of":nse_mcap["as_of"],
           "companies_count":len(companies),"companies":companies,
+          "eligible_companies_count":len(stock_filter["eligible_symbols"]),
+          "eligible_symbols":stock_filter["eligible_symbols"],
+          "stock_filter":stock_filter["summary"],
           "fundamentals_progress":{
               "batch_size":batch_size,"last_symbol":last_done,
               "total_attempts":total_attempts,
@@ -270,6 +277,11 @@ def main():
           },
           "disclaimer":"Sector comes from the NSE curated map or Yahoo Finance company profile; unclassified companies remain unclassified until a profile is fetched. Yahoo insider/institutional ownership is not promoter/FII/DII shareholding. Missing fundamentals/holdings are null, not zero. Business relationships are not inferred from sector."}
     with open(OUT,"w",encoding="utf-8") as f: json.dump(data,f,ensure_ascii=False,separators=(",",":"))
-    print("Wrote",OUT,"with",len(companies),"NSE equity records; refreshed",len(batch),
-          "fundamentals records; cumulative attempts",total_attempts,flush=True)
+    eligible_out=os.environ.get("TRINETRA_ELIGIBLE_OUT","trinetra-eligible-data.json")
+    eligible_payload=write_eligible_universe(eligible_out, companies, stock_filter, generated_at)
+    print("Wrote",OUT,"with",len(companies),"source NSE equity records; wrote",
+          eligible_out,"with",eligible_payload["companies_count"],
+          "eligible records; refreshed",len(batch),"fundamentals records; cumulative attempts",
+          total_attempts,flush=True)
+    print("TRINETRA_STOCK_FILTER="+json.dumps(stock_filter["summary"],ensure_ascii=False,sort_keys=True),flush=True)
 if __name__=="__main__": main()
