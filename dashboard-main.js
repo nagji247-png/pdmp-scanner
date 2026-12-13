@@ -1586,11 +1586,8 @@ function renderCrowd(data) {
     && t.today_basis === "now_1d_35_phrase_scan"
     && Number.isFinite(Date.parse(t.source_data_time || ""));
   if (recovered) {
-    moodHtml = `<div class="sub" style="font-weight:900">🔎 सत्यापित पुरानी Google Trends reading · Run #${recovered.run_id}</div>
-      <div class="sub">स्रोत समय: ${esc(recovered.source_time_ist)} · ${recovered.keywords} keywords · ${recovered.groups} groups</div>
-      <div class="mood-bar"><div class="mood-bull" style="width:${recovered.bullish_pct}%"></div><div class="mood-bear" style="width:${recovered.bearish_pct}%"></div></div>
-      <div class="mood-split" style="flex-wrap:wrap;gap:6px"><span class="pos">बुलिश ${Number(recovered.bullish_pct).toFixed(1)}%</span><span class="neg">बियरिश ${Number(recovered.bearish_pct).toFixed(1)}%</span><span class="sub">न्यूट्रल ${Number(recovered.neutral_pct).toFixed(1)}%</span></div>
-      <div class="sub" style="margin-top:8px">यह पुरानी सफल Run से लॉग में सुरक्षित aggregate reading है, live reading नहीं। 35 अलग-अलग शब्दों के मान और दोनों सवालों के index उपलब्ध नहीं हैं।</div>`;
+    moodHtml = `<div class="mood-bar"><div class="mood-bull" style="width:${recovered.bullish_pct}%"></div><div class="mood-bear" style="width:${recovered.bearish_pct}%"></div></div>
+      <div class="mood-split" style="flex-wrap:wrap;gap:6px"><span class="pos">बुलिश ${Number(recovered.bullish_pct).toFixed(1)}%</span><span class="neg">बियरिश ${Number(recovered.bearish_pct).toFixed(1)}%</span><span class="sub">न्यूट्रल ${Number(recovered.neutral_pct).toFixed(1)}%</span></div>`;
   } else if (hasFreshOneDayMood) {
     const qh = t.question_highlights || {};
     const qStamp = Date.parse(qh.source_data_time || "");
@@ -2070,7 +2067,7 @@ function renderTrends(t, combinedMood) {
   // Never show a previous source timestamp when the current Trends reading failed
   // or is otherwise hidden. A timestamp is meaningful only with a visible reading.
   const stale = recovered
-    ? `<div class="sub">सत्यापित पुरानी Google Trends reading · Run #${recovered.run_id} · स्रोत समय: ${esc(recovered.source_time_ist)} · live reading नहीं</div>`
+    ? ""
     : (t.stale
       ? `<div class="warn">यह reading तय सीमा से पुरानी है; पुराना मूड छिपाया गया है।</div>`
       : (!failed && t.cached
