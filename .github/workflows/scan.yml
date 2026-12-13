@@ -1,5 +1,5 @@
 name: PDMP Scan
-run-name: PDMP Scan - ${{ github.event.schedule == '0 2 * * *' && 'Google Trends 07:30 IST' || github.event.schedule == '0 4 * * *' && 'Google Trends 09:30 IST' || github.event.schedule == '0 6 * * *' && 'Google Trends 11:30 IST' || github.event.schedule == '0 8 * * *' && 'Google Trends 13:30 IST' || github.event.schedule == '0 15 * * *' && 'Google Trends 20:30 IST' || github.event.schedule || github.event_name }}
+run-name: PDMP Scan - ${{ github.event.schedule == '0 2 * * *' && 'Google Trends 07:30 IST' || github.event.schedule == '0 4 * * *' && 'Google Trends 09:30 IST' || github.event.schedule == '0 6 * * *' && 'Google Trends 11:30 IST' || github.event.schedule == '0 8 * * *' && 'Google Trends 13:30 IST' || github.event.schedule == '0 15 * * *' && 'Google Trends 20:30 IST' || github.event_name == 'workflow_dispatch' && 'Manual PDMP + Google Trends' || github.event_name == 'repository_dispatch' && 'Watchdog data refresh' || github.event_name == 'workflow_run' && 'EOD archive refresh' || github.event_name == 'schedule' && 'Scheduled PDMP data refresh' || github.event_name }}
 
 on:
   # कोड/स्कैन वर्कफ़्लो बदलने पर तुरंत एक सत्यापन स्कैन चलाएँ।
