@@ -1,5 +1,13 @@
 name: Build TRINETRA company data
 on:
+  push:
+    branches: [main]
+    paths:
+      - "trinetra_data.py"
+      - "stock_universe_filter.py"
+      - "trinetra.html"
+      - "tests/test_stock_universe_filter.py"
+      - ".github/workflows/trinetra-data.yml"
   workflow_dispatch:
   schedule:
     - cron: "17 2,6,10 * * 1-5"
@@ -21,17 +29,21 @@ jobs:
           python-version: "3.11"
       - name: Install free data libraries
         run: python -m pip install requests yfinance==1.8.0
+      - name: Validate NSE stock-universe filter
+        run: |
+          python -m py_compile trinetra_data.py stock_universe_filter.py
+          python -m unittest discover -s tests -p 'test_stock_universe_filter.py' -v
       - name: Build company universe
         run: python trinetra_data.py
       - name: Commit updated data
         run: |
-          if [ -z "$(git status --porcelain -- trinetra-data.json)" ]; then
+          if [ -z "$(git status --porcelain -- trinetra-data.json trinetra-eligible-data.json)" ]; then
             echo "No data changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add trinetra-data.json
+          git add trinetra-data.json trinetra-eligible-data.json
           git commit -m "Refresh TRINETRA company data"
           # Another scheduled workflow may have pushed to main during this build.
           # Rebase the generated data commit on the latest branch before pushing.
