@@ -219,6 +219,21 @@ def _ist_slot_bounds(slot_id, run_time, slot_labels):
     return start, end
 
 
+def select_current_trends_slot(now_utc, slot_labels):
+    """Select the latest same-day IST slot for a manual scan; never assign a future slot."""
+    if not isinstance(now_utc, dt.datetime):
+        return None
+    ist_tz = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    local = now_utc.replace(tzinfo=dt.timezone.utc) if now_utc.tzinfo is None else now_utc
+    local = local.astimezone(ist_tz)
+    eligible = [
+        (dt.time.fromisoformat(label), slot_id)
+        for slot_id, label in slot_labels.items()
+        if dt.time.fromisoformat(label) <= local.timetz().replace(tzinfo=None)
+    ]
+    return max(eligible)[1] if eligible else None
+
+
 def trends_slot_is_on_time(slot_id, now_utc, slot_labels, grace_minutes=None):
     """Accept a slot from its scheduled IST time until the next scheduled slot."""
     start, end = _ist_slot_bounds(slot_id, now_utc, slot_labels)
@@ -7172,6 +7187,9 @@ def main():
     )
     slot_id = os.getenv("TRENDS_SLOT", "").strip()
     slot_labels = {"0730": "07:30", "0930": "09:30", "1130": "11:30", "1330": "13:30", "2030": "20:30"}
+    if trends_scan and slot_id == "auto":
+        slot_id = select_current_trends_slot(now_utc, slot_labels) or ""
+        print("Google Trends manual slot selection: {}".format(slot_id or "outside today's five slots"))
     # A scheduled event is not a valid slot merely because its cron label matches.
     # Verify the actual GitHub run time before making any Google Trends requests.
     if trends_scan and slot_id in slot_labels and not trends_slot_is_on_time(slot_id, now_utc, slot_labels):
