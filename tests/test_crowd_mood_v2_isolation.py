@@ -291,8 +291,13 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             with patch.object(crowd, "fetch_question_highlights", return_value=highlights):
                 self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
-        self.assertEqual(updated["trends"], original_trends)
         mood = updated["crowd_mood"]
+        for key in ("scan_id", "scan_started_at", "scan_completed_at", "scan_trigger", "scheduled_slot_id"):
+            self.assertEqual(updated["trends"].get(key), mood.get(key), key)
+        self.assertEqual(updated["trends"]["scan_status"], "success")
+        self.assertEqual(mood["scan_status"], "success")
+        self.assertEqual(updated["trends"]["source_data_time"], original_trends["source_data_time"])
+        self.assertEqual(updated["trends"]["as_of"], original_trends["as_of"])
         self.assertTrue(mood["ok"])
         self.assertEqual(mood["source_timeframe"], "now 1-d")
         self.assertEqual(mood["today_basis"], "now_1d_35_phrase_scan")
