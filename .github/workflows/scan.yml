@@ -1,5 +1,5 @@
 name: PDMP Scan
-run-name: PDMP Scan - ${{ github.event.schedule || github.event_name }}
+run-name: PDMP Scan - ${{ github.event.schedule == '0 2 * * *' && 'Google Trends 07:30 IST' || github.event.schedule == '0 4 * * *' && 'Google Trends 09:30 IST' || github.event.schedule == '0 6 * * *' && 'Google Trends 11:30 IST' || github.event.schedule == '0 8 * * *' && 'Google Trends 13:30 IST' || github.event.schedule == '0 15 * * *' && 'Google Trends 20:30 IST' || github.event.schedule || github.event_name }}
 
 on:
   # कोड/स्कैन वर्कफ़्लो बदलने पर तुरंत एक सत्यापन स्कैन चलाएँ।
@@ -89,7 +89,13 @@ on:
     - cron: "30 6 * * 1-5"
     - cron: "30 8 * * 1-5"
     - cron: "45 9 * * 1-5"
-    # Google Trends स्लॉट (IST): 07:30, 09:30, 11:30, 20:30; cron UTC के :03 मिनट पर रखा गया है। 13:30 स्वतंत्र workflow से 13:33 पर ट्रिगर होगा।
+    # Google Trends स्लॉट (IST): 07:30, 09:30, 11:30, 13:30, 20:30.
+    # सभी Trends scans इसी PDMP Scan workflow में चलते हैं।
+    - cron: "0 2 * * *"
+    - cron: "0 4 * * *"
+    - cron: "0 6 * * *"
+    - cron: "0 8 * * *"
+    - cron: "0 15 * * *"
     # Daily participant OI research/backtest after EOD archive refresh (20:45 IST).
     - cron: "15 15 * * *"
   workflow_dispatch:
@@ -245,20 +251,37 @@ jobs:
       - name: Report Google Trends slot selection
         id: trends_slot_selection
         if: github.event_name != 'pull_request'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
         shell: bash
         run: |
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
             echo "slot=auto" >> "$GITHUB_OUTPUT"
-            echo "Google Trends slot selection: automatic; fetch_and_score.py will resolve the latest eligible IST slot for this manual run."
+            echo "PDMP manual run: Google Trends scan enabled; latest eligible IST slot will be selected."
+            exit 0
+          fi
+          case "$EVENT_SCHEDULE" in
+            "0 2 * * *") slot="0730" ;;
+            "0 4 * * *") slot="0930" ;;
+            "0 6 * * *") slot="1130" ;;
+            "0 8 * * *") slot="1330" ;;
+            "0 15 * * *") slot="2030" ;;
+            *) slot="" ;;
+          esac
+          if [[ -n "$slot" ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "slot=$slot" >> "$GITHUB_OUTPUT"
+            echo "PDMP scheduled Google Trends scan enabled for IST slot $slot."
           else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
             echo "slot=" >> "$GITHUB_OUTPUT"
-            echo "Google Trends slot selection: not requested by this PDMP event; the independent five-slot workflow owns scheduled Trends scans."
+            echo "Regular PDMP refresh: Google Trends scan not requested."
           fi
       - name: Run PDMP scan
         env:
-          # Preserve the original manual PDMP behavior: a manual run also refreshes Google Trends.
-          # Scheduled PDMP/data refreshes leave Trends to the independent five-slot workflow.
-          TRENDS_SCAN: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+          TRENDS_SCAN: ${{ steps.trends_slot_selection.outputs.enabled }}
           TRENDS_SLOT: ${{ steps.trends_slot_selection.outputs.slot }}
         if: github.event_name != 'pull_request'
         run: python fetch_and_score.py
