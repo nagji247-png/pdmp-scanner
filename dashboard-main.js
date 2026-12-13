@@ -1526,6 +1526,10 @@ function classifyThreeWayCrowdMood(t) {
 }
 
 function isSharedTrendsReadingVisible(trends, mood, now = new Date()) {
+  // Keep the last successful shared reading visible between scheduled/manual
+  // scan attempts. A later failed attempt publishes scan_status=failed and
+  // hides it; ordinary PDMP refreshes preserve the matching successful pair.
+  // Do not expire a reading merely because the next slot boundary has passed.
   if (!trends || !mood || trends.ok !== true || mood.ok !== true
       || trends.stale || mood.stale
       || trends.scan_status !== "success" || mood.scan_status !== "success"
@@ -1537,38 +1541,11 @@ function isSharedTrendsReadingVisible(trends, mood, now = new Date()) {
     return false;
   }
   const stamp = Date.parse(trends.scan_started_at);
-  if (!Number.isFinite(stamp) || stamp > now.getTime() + 5 * 60 * 1000) return false;
-
-  // A reading belongs to the current slot window only if its scan began
-  // at/after the most recent IST boundary. This also hides a missed slot
-  // automatically, without a polling workflow or 45-minute TTL.
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit",
-    day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
-  }).formatToParts(now);
-  const part = type => Number(parts.find(item => item.type === type).value);
-  const year = part("year"), month = part("month"), day = part("day");
-  const minuteOfDay = part("hour") * 60 + part("minute");
-  const slots = [
-    { id: "0730", minute: 450 }, { id: "0930", minute: 570 },
-    { id: "1130", minute: 690 }, { id: "1330", minute: 810 },
-    { id: "2030", minute: 1230 }
-  ];
-  let latest = slots.filter(item => item.minute <= minuteOfDay).pop();
-  let boundaryDate = new Date(Date.UTC(year, month - 1, day));
-  if (!latest) {
-    latest = slots[slots.length - 1];
-    boundaryDate.setUTCDate(boundaryDate.getUTCDate() - 1);
-  }
-  const boundaryUtc = Date.UTC(
-    boundaryDate.getUTCFullYear(), boundaryDate.getUTCMonth(),
-    boundaryDate.getUTCDate(), Math.floor(latest.minute / 60), latest.minute % 60
-  ) - 330 * 60 * 1000;
-  if (trends.scan_trigger === "manual") {
-    const completed = Date.parse(trends.scan_completed_at || "");
-    return Number.isFinite(completed) && completed >= boundaryUtc;
-  }
-  return trends.scheduled_slot_id === latest.id && stamp >= boundaryUtc;
+  const completed = Date.parse(trends.scan_completed_at);
+  return Number.isFinite(stamp) && Number.isFinite(completed)
+    && stamp <= now.getTime() + 5 * 60 * 1000
+    && completed <= now.getTime() + 5 * 60 * 1000
+    && completed >= stamp;
 }
 
 function renderCrowd(data) {
