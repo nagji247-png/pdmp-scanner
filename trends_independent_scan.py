@@ -36,7 +36,7 @@ def main() -> int:
     cron = os.getenv("GITHUB_EVENT_SCHEDULE", "")
     slot_id = SCHEDULE_TO_SLOT.get(cron) if event_name == "schedule" else None
     is_recovery = event_name == "schedule" and cron in RECOVERY_SCHEDULES
-    trigger_label = "scheduled_recovery" if is_recovery else (trigger_label)
+    trigger_label = "scheduled_recovery" if is_recovery else ("scheduled" if slot_id else "manual")
     if event_name not in ("schedule", "workflow_dispatch"):
         raise SystemExit(f"Unsupported trigger for independent Trends scan: {event_name}")
 
@@ -67,9 +67,9 @@ def main() -> int:
         later = [value for value in slot_minutes.values() if value > expected_minute]
         next_minute = min(later) if later else expected_minute + 1440
         delay_minutes = current_minute - expected_minute
-        if delay_minutes < 0 or delay_minutes > 15 or current_minute >= next_minute:
+        if delay_minutes < 0 or delay_minutes > 25 or current_minute >= next_minute:
             error = (
-                f"Scheduled slot {slot_id} arrived outside its one-time 15-minute "
+                f"Scheduled slot {slot_id} arrived outside its one-time 25-minute "
                 f"execution window (actual IST {local_now:%H:%M}); no Google request made."
             )
             data["trends"] = {
@@ -77,7 +77,7 @@ def main() -> int:
                 "scan_status": "failed", "scan_id": scan_id,
                 "scan_started_at": now.isoformat(), "scan_completed_at": now.isoformat(),
                 "scheduled_slot_id": slot_id,
-                "scan_trigger": "scheduled", "error": error,
+                "scan_trigger": trigger_label, "error": error,
             }
             data["crowd_mood"] = {
                 "ok": False, "stale": False, "scan_status": "failed",
