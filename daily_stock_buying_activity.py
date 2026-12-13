@@ -147,7 +147,7 @@ def build_price_volume_outcomes(sessions, session_maps):
     return history, summary
 
 
-def build_report(archive, master, generated_at=None, fo_archive=None, delivery_archive=None, deals_archive=None, eligible_symbols=None):
+def build_report(archive, master, generated_at=None, fo_archive=None, delivery_archive=None, deals_archive=None, eligible_symbols=None, eligible_generated_at=None):
     records = archive.get("records") if isinstance(archive, dict) else None
     if not isinstance(records, list) or not records:
         raise ValueError("NSE CM archive has no usable sessions")
@@ -486,6 +486,7 @@ def build_report(archive, master, generated_at=None, fo_archive=None, delivery_a
             "nse_eq_symbols_scanned": len(latest["equity_rows"]),
             "eligible_universe_filter_applied": eligible_set is not None,
             "eligible_universe_symbols": len(eligible_set) if eligible_set is not None else None,
+            "eligible_universe_generated_at": eligible_generated_at,
             "eligible_eq_symbols_scanned": sum(1 for item in latest["equity_rows"] if str(item.get("symbol") or "").strip().upper() in eligible_set) if eligible_set is not None else len(latest["equity_rows"]),
             "qualifying_activity_rows": len(rows),
             "other_nse_rows": sum(row["category"] == "अन्य NSE" for row in rows),
@@ -565,7 +566,8 @@ def main():
         raise RuntimeError("₹1,000 Cr eligible universe contains no valid symbols; refusing to publish")
     report = build_report(read_json(Path(args.archive)), read_json(Path(args.master)),
                           fo_archive=fo_archive, delivery_archive=delivery_archive,
-                          deals_archive=deals_archive, eligible_symbols=eligible_symbols)
+                          deals_archive=deals_archive, eligible_symbols=eligible_symbols,
+                          eligible_generated_at=eligible_payload.get('generated_at'))
     target = Path(args.output)
     temporary = target.with_suffix(target.suffix + ".tmp")
     temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
