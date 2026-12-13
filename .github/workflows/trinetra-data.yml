@@ -7,6 +7,7 @@ on:
       - "stock_universe_filter.py"
       - "trinetra.html"
       - "tests/test_stock_universe_filter.py"
+      - "tests/test_trinetra_nse_market_cap_report.py"
       - ".github/workflows/trinetra-data.yml"
   workflow_dispatch:
   schedule:
@@ -33,6 +34,7 @@ jobs:
         run: |
           python -m py_compile trinetra_data.py stock_universe_filter.py
           python -m unittest discover -s tests -p 'test_stock_universe_filter.py' -v
+          python -m unittest discover -s tests -p 'test_trinetra_nse_market_cap_report.py' -v
       - name: Build company universe
         run: python trinetra_data.py
       - name: Commit updated data
