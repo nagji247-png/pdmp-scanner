@@ -63,7 +63,7 @@ class MarketActivityDashboardTests(unittest.TestCase):
         self.assertNotIn("KNOW YOUR STOCK", self.market_activity)
         self.assertNotIn("data-fpi-sector-eye", self.market_activity)
 
-    def test_natcop harm_sector_override_is_separate_from_verified_fno_master(self):
+    def test_natcopharm_sector_override_is_separate_from_verified_fno_master(self):
         override = json.loads((ROOT / "sector-mapping-overrides.json").read_text(encoding="utf-8"))
         self.assertEqual(override["stocks"]["NATCOPHARM"]["sector"], "Healthcare")
         self.assertEqual(override["stocks"]["NATCOPHARM"]["industry"], "Pharmaceuticals & Biotechnology")
