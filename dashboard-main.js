@@ -2056,9 +2056,11 @@ function renderTrends(t, combinedMood) {
   const trendSourceTime = t.source_data_time || t.as_of;
   const sharedTrendsVisible = isSharedTrendsReadingVisible(t, combinedMood);
   const failed = !t.ok || !!t.stale || !sharedTrendsVisible;
+  // Never show a previous source timestamp when the current Trends reading failed
+  // or is otherwise hidden. A timestamp is meaningful only with a visible reading.
   const stale = t.stale
     ? `<div class="warn">यह reading तय सीमा से पुरानी है; पुराना मूड छिपाया गया है।</div>`
-    : (t.cached
+    : (!failed && t.cached
       ? `<div class="sub">हाल की सफल Google Trends reading · स्रोत समय: ${esc(istTime(trendSourceTime))}</div>`
       : "");
   const pctText = value => value == null || !Number.isFinite(Number(value)) ? "डेटा नहीं" : Number(value).toFixed(1) + "%";
