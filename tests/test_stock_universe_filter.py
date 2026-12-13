@@ -94,7 +94,7 @@ class StockUniverseFilterTests(unittest.TestCase):
         self.assertEqual(result["summary"]["market_cap_permitted_symbols"], ["PERMITTED"])
         self.assertEqual(result["summary"]["market_cap_unknown_count"], 1)
         self.assertEqual(result["summary"]["market_cap_unknown_symbols"], ["TRULY_UNKNOWN"])
-        self.assertEqual(set(result["eligible_symbols"]), {"PERMITTED", "TRULY_UNKNOWN"})
+        self.assertEqual(result["eligible_symbols"], ["TRULY_UNKNOWN"])
 
     def test_activity_filter_waits_until_45_validated_sessions_exist(self):
         companies = [company("LOW_ACTIVITY", 6_000_000_000)]
@@ -106,11 +106,17 @@ class StockUniverseFilterTests(unittest.TestCase):
         self.assertFalse(result["summary"]["activity_filter_applied"])
         self.assertEqual(result["summary"]["activity_pending_sessions"], 1)
 
-    def test_dashboard_payload_contains_only_eligible_symbols(self):
-        companies = [company("KEEP", 6_000_000_000), company("DROP", 4_000_000_000)]
+    def test_dashboard_payload_separates_eligible_and_permitted_companies(self):
+        companies = [
+            company("KEEP", 6_000_000_000),
+            company("DROP", 4_000_000_000),
+            company("PERMITTED", None, source=""),
+        ]
         result = build_stock_universe_filter(
-            companies, archive_with_activity({"KEEP": 45, "DROP": 45}),
+            companies,
+            archive_with_activity({"KEEP": 45, "DROP": 45, "PERMITTED": 45}),
             market_cap_as_of="2026-12-11",
+            market_cap_permitted_symbols=["PERMITTED"],
         )
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "eligible.json"
@@ -118,6 +124,11 @@ class StockUniverseFilterTests(unittest.TestCase):
                 output, companies, result, "2026-12-13T00:00:00Z"
             )
             self.assertEqual([row["symbol"] for row in payload["companies"]], ["KEEP"])
+            self.assertEqual(
+                [row["symbol"] for row in payload["permitted_companies"]],
+                ["PERMITTED"],
+            )
+            self.assertEqual(payload["permitted_companies_count"], 1)
             self.assertTrue(output.exists())
 
 
