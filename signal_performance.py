@@ -144,7 +144,7 @@ def collect_signals(data, master, daily, contrarian, fpi, stamp, eligible_symbol
     quotes = quote_map(data)
     if allowed is not None:
         quotes = {symbol: quote for symbol, quote in quotes.items()
-                  if quote.get("type") != "stock" or symbol in allowed}
+                  if not isinstance(quote, dict) or quote.get("type") != "stock" or symbol in allowed}
     known = master.get("stocks") if isinstance(master.get("stocks"), dict) else {}
     sectors = {}
     for symbol, info in known.items():
@@ -250,7 +250,7 @@ def collect_signals(data, master, daily, contrarian, fpi, stamp, eligible_symbol
 
     if isinstance(daily, dict) and parse_date(daily.get("as_of")) == signal_date:
         for row in daily.get("rows") or []:
-            if not isinstance(row, dict):
+            if not isinstance(row, dict) or (allowed is not None and str(row.get("symbol") or "").strip().upper() not in allowed):
                 continue
             direction = direction_for_daily(row)
             price = number(row.get("price"))
@@ -268,6 +268,8 @@ def collect_signals(data, master, daily, contrarian, fpi, stamp, eligible_symbol
         if not event_stamp or event_stamp.date() != signal_date or abs((stamp - event_stamp).total_seconds()) > 30 * 60:
             continue
         symbol = str(item.get("instrument") or "")
+        if allowed is not None and symbol.upper() not in allowed and symbol.upper() not in {"NIFTY", "SENSEX", "BANKNIFTY"}:
+            continue
         event_quote = quotes.get(symbol) or {}
         price = valid_price(event_quote) if parse_date(event_quote.get("price_as_of")) == signal_date else None
         score = number(item.get("score"))
