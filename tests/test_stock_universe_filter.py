@@ -94,7 +94,8 @@ class StockUniverseFilterTests(unittest.TestCase):
         self.assertEqual(result["summary"]["market_cap_permitted_symbols"], ["PERMITTED"])
         self.assertEqual(result["summary"]["market_cap_unknown_count"], 1)
         self.assertEqual(result["summary"]["market_cap_unknown_symbols"], ["TRULY_UNKNOWN"])
-        self.assertEqual(set(result["eligible_symbols"]), {"PERMITTED", "TRULY_UNKNOWN"})
+        self.assertEqual(result["eligible_symbols"], ["TRULY_UNKNOWN"])
+        self.assertEqual(result["permitted_symbols"], ["PERMITTED"])
 
     def test_activity_filter_waits_until_45_validated_sessions_exist(self):
         companies = [company("LOW_ACTIVITY", 6_000_000_000)]
@@ -118,6 +119,8 @@ class StockUniverseFilterTests(unittest.TestCase):
                 output, companies, result, "2026-12-13T00:00:00Z"
             )
             self.assertEqual([row["symbol"] for row in payload["companies"]], ["KEEP"])
+            self.assertEqual(payload["permitted_companies"], [])
+            self.assertEqual(payload["permitted_companies_count"], 0)
             self.assertTrue(output.exists())
 
 
