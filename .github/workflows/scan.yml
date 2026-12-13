@@ -257,8 +257,8 @@ jobs:
         run: |
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
-            echo "slot=auto" >> "$GITHUB_OUTPUT"
-            echo "PDMP manual run: Google Trends scan enabled; latest eligible IST slot will be selected."
+            echo "slot=manual" >> "$GITHUB_OUTPUT"
+            echo "PDMP manual run: Google Trends scan enabled; Google Trends scan will run immediately without assigning a scheduled slot."
             exit 0
           fi
           case "$EVENT_SCHEDULE" in
