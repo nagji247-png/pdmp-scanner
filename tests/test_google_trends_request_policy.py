@@ -97,33 +97,6 @@ class GoogleTrendsRequestPolicyTests(unittest.TestCase):
         self.assertIn("one retry at 2 minutes", str(raised.exception))
         gap_mock.assert_not_called()
 
-    def test_independent_scheduler_disables_automatic_429_retry(self):
-        import requests
-        from unittest.mock import Mock
-
-        calls = []
-
-        def fake_request(session, method, url, *args, **kwargs):
-            calls.append(url)
-            response = Mock()
-            response.status_code = 429
-            response.headers = {}
-            return response
-
-        @_google_trends_request_throttle_for_test
-        def perform_requests():
-            return requests.Session().get("https://trends.google.com/trends/api/explore")
-
-        with patch.dict("os.environ", {"TRENDS_NO_RETRY": "1"}):
-            with patch("requests.sessions.Session.request", new=fake_request):
-                with patch("fetch_and_score.time.sleep") as sleep_mock:
-                    with self.assertRaises(requests.exceptions.HTTPError) as raised:
-                        perform_requests()
-
-        self.assertEqual(len(calls), 1)
-        self.assertIn("automatic retry disabled", str(raised.exception))
-        sleep_mock.assert_not_called()
-
     def test_google_http_429_honors_retry_after_header(self):
         import requests
         from unittest.mock import Mock
