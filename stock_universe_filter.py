@@ -102,6 +102,10 @@ def build_stock_universe_filter(
         if not official_current_cap and symbol not in cap_permitted_set:
             cap_unknown.append(symbol)
 
+        # NSE PERMITTED securities are kept outside the Listed eligible universe.
+        if symbol in cap_permitted_set:
+            continue
+
         if activity_ready:
             count = active_days.get(symbol, 0)
             if count < MIN_ACTIVE_SESSIONS:
@@ -147,11 +151,19 @@ def write_eligible_universe(path, companies, filter_result, generated_at):
         if isinstance(company, dict)
         and str(company.get("symbol") or "").strip().upper() in allowed
     ]
+    permitted = set(filter_result["summary"].get("market_cap_permitted_symbols", []))
+    permitted_selected = [
+        company for company in companies
+        if isinstance(company, dict)
+        and str(company.get("symbol") or "").strip().upper() in permitted
+    ]
     payload = {
         "generated_at": generated_at,
         "companies_count": len(selected),
         "source_companies_count": len(companies),
         "companies": selected,
+        "permitted_companies_count": len(permitted_selected),
+        "permitted_companies": permitted_selected,
         "stock_filter": filter_result["summary"],
     }
     target = Path(path)
