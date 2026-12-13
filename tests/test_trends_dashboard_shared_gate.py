@@ -41,7 +41,7 @@ class SharedTrendsDashboardGateTests(unittest.TestCase):
     def test_failed_or_hidden_reading_never_renders_cached_source_timestamp(self):
         text = DASHBOARD.read_text(encoding="utf-8")
         start = text.index("function renderTrends(t, combinedMood)")
-        end = text.index("\\n}", start) + 2
+        end = text.index("\n}", start) + 2
         render = text[start:end]
         self.assertIn("const failed = !t.ok || !!t.stale || !sharedTrendsVisible;", render)
         self.assertIn(": (!failed && t.cached", render)
