@@ -9,6 +9,7 @@ on:
     workflows:
       - "NSE Index Option OI EOD Archive"
       - "NSE CM Cash Bhavcopy EOD Archive"
+      - "Build TRINETRA company data"
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -119,6 +120,8 @@ jobs:
               oi = json.loads(oi_path.read_text(encoding="utf-8"))
               cm = json.loads(cm_path.read_text(encoding="utf-8"))
               report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
+              eligible_path = Path("trinetra-eligible-data.json")
+              eligible = json.loads(eligible_path.read_text(encoding="utf-8")) if eligible_path.is_file() else {}
               oi_dates = [
                   str(row.get("date"))
                   for row in oi.get("records", [])
@@ -134,6 +137,8 @@ jobs:
               diagnostics = report.get("strong_diagnostics") or {}
               report_oi_date = diagnostics.get("current_fo_record_date")
               report_cash_date = report.get("as_of")
+              report_eligible_generated_at = (report.get("universe") or {}).get("eligible_universe_generated_at")
+              eligible_generated_at = eligible.get("generated_at")
               fresh = bool(
                   report_path.is_file()
                   and latest_oi_date
@@ -141,12 +146,16 @@ jobs:
                   and latest_cm_date == latest_oi_date
                   and report_cash_date == latest_cm_date
                   and report_oi_date == latest_cm_date
+                  and eligible_generated_at
+                  and report_eligible_generated_at == eligible_generated_at
               )
               print("refresh=" + ("false" if fresh else "true"))
               print("latest_cm_date=" + str(latest_cm_date or "unavailable"))
               print("latest_oi_date=" + str(latest_oi_date or "unavailable"))
               print("report_cash_date=" + str(report_cash_date or "unavailable"))
               print("report_oi_date=" + str(report_oi_date or "unavailable"))
+              print("eligible_generated_at=" + str(eligible_generated_at or "unavailable"))
+              print("report_eligible_generated_at=" + str(report_eligible_generated_at or "unavailable"))
           PY
 
       - name: Validate Daily Stock Buying Activity code and tests
