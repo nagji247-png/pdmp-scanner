@@ -6944,6 +6944,46 @@ def main():
     sig_log = load_json(SIG_LOG_FILE, [])
     previous = load_json(DATA_FILE, {})
 
+    # Reuse the already validated NSE eligible universe. Do not retrain or
+    # recalculate eligibility in the scanner; fail closed if its exact rules
+    # or source evidence are missing/incomplete.
+    eligible_payload = load_json("trinetra-eligible-data.json", {})
+    eligible_rows = eligible_payload.get("companies") if isinstance(eligible_payload, dict) else None
+    stock_filter = eligible_payload.get("stock_filter") if isinstance(eligible_payload, dict) else None
+    if not isinstance(eligible_rows, list) or not eligible_rows or not isinstance(stock_filter, dict):
+        raise RuntimeError("Validated ₹1,000 Cr / 20-of-45 NSE eligible universe unavailable; stock scan stopped fail-closed")
+    if (
+        stock_filter.get("market_cap_floor_crore") != 1000
+        or stock_filter.get("activity_window_sessions") != 45
+        or stock_filter.get("minimum_active_sessions") != 20
+        or stock_filter.get("market_cap_filter_applied") is not True
+        or stock_filter.get("activity_filter_applied") is not True
+        or stock_filter.get("market_cap_unknown_count") != 0
+        or stock_filter.get("activity_unknown_count") != 0
+        or stock_filter.get("activity_pending_sessions") != 0
+    ):
+        raise RuntimeError("NSE eligible universe does not prove the required ₹1,000 Cr and 20/45 rules; stock scan stopped fail-closed")
+    eligible_symbols = {
+        str(row.get("symbol") or "").strip().upper()
+        for row in eligible_rows if isinstance(row, dict) and row.get("symbol")
+    }
+    if not eligible_symbols or len(eligible_symbols) != len(eligible_rows):
+        raise RuntimeError("NSE eligible universe has missing or duplicate symbols; stock scan stopped fail-closed")
+    eligible_stock_defs = {
+        name: (sym, query) for name, (sym, query) in STOCKS.items()
+        if str(sym).split(".")[0].strip().upper() in eligible_symbols
+    }
+    eligible_opportunity_defs = {
+        name: (sym, label) for name, (sym, label) in OPP_STOCKS.items()
+        if str(sym).split(".")[0].strip().upper() in eligible_symbols
+    }
+    print(
+        "NSE ELIGIBLE STOCK FILTER "
+        f"eligible={len(eligible_symbols)} "
+        f"watchlist={len(eligible_stock_defs)}/{len(STOCKS)} "
+        f"opportunity={len(eligible_opportunity_defs)}/{len(OPP_STOCKS)}"
+    )
+
     # Resolve the exchange calendar before publishing the flag or processing signals.
     # Previously result captured the previous global SKIP_EVENTS value (often False),
     # then updated SKIP_EVENTS afterward; weekend scans were therefore mislabeled open.
@@ -6956,7 +6996,7 @@ def main():
         process(name, sym, query, "index", events, today_str, result["instruments"],
                 div_events, all_returns, previous_item=previous_instruments.get(name), now_utc=now_utc)
 
-    for name, (sym, query) in STOCKS.items():
+    for name, (sym, query) in eligible_stock_defs.items():
         process(name, sym, query, "stock", events, today_str, result["instruments"],
                 div_events, all_returns, previous_item=previous_instruments.get(name), now_utc=now_utc)
 
@@ -7038,17 +7078,18 @@ def main():
     try:
         slot_now = stock_refresh_slot(now_utc)
         prev_sa = previous.get("stock_analysis") or {}
-        expected_keys = set(STOCKS.keys()) | set(OPP_STOCKS.keys())
-        if (prev_sa and slot_now and previous.get("stock_analysis_slot") == slot_now
-                and set(prev_sa.keys()) == expected_keys):
-            # इसी स्लॉट का डेटा पहले से है: कंपनी के आँकड़े दोबारा नहीं माँगते
-            result["stock_analysis"] = prev_sa
+        expected_keys = set(eligible_stock_defs.keys()) | set(eligible_opportunity_defs.keys())
+        filtered_prev_sa = {k: v for k, v in prev_sa.items() if k in expected_keys}
+        if (filtered_prev_sa and slot_now and previous.get("stock_analysis_slot") == slot_now
+                and set(filtered_prev_sa.keys()) == expected_keys):
+            # इसी स्लॉट का डेटा पहले से है: योग्य कंपनियों के आँकड़े दोबारा नहीं माँगते
+            result["stock_analysis"] = filtered_prev_sa
             result["stock_analysis_slot"] = slot_now
             result["stock_analysis_as_of"] = previous.get("stock_analysis_as_of")
         else:
             result["stock_analysis"] = {}
-            sector_universe = {k: (v[0], v[1]) for k, v in STOCKS.items()}
-            for k, (sym, _n) in OPP_STOCKS.items():
+            sector_universe = {k: (v[0], v[1]) for k, v in eligible_stock_defs.items()}
+            for k, (sym, _n) in eligible_opportunity_defs.items():
                 sector_universe[k] = (sym, _n)
             for name, (sym, _q) in sector_universe.items():
                 price = result["instruments"].get(name, {}).get("price")
@@ -7056,28 +7097,33 @@ def main():
             result["stock_analysis_slot"] = slot_now
             result["stock_analysis_as_of"] = updated
         prev_opp = previous.get("opportunity") or {}
-        if prev_opp and slot_now and previous.get("opportunity_slot") == slot_now:
-            result["opportunity"] = prev_opp
+        expected_opp_keys = set(eligible_opportunity_defs.keys())
+        filtered_prev_opp = {k: v for k, v in prev_opp.items() if k in expected_opp_keys}
+        if (filtered_prev_opp and slot_now and previous.get("opportunity_slot") == slot_now
+                and set(filtered_prev_opp.keys()) == expected_opp_keys):
+            result["opportunity"] = filtered_prev_opp
             result["opportunity_slot"] = slot_now
             result["opportunity_as_of"] = previous.get("opportunity_as_of")
         else:
             market_1y = None
-            try:
-                mh = yf.Ticker("^NSEI").history(period="1y", interval="1d")["Close"].dropna()
-                if len(mh) >= 200 and float(mh.iloc[0]) > 0:
-                    market_1y = round((float(mh.iloc[-1]) / float(mh.iloc[0]) - 1) * 100, 2)
-            except Exception:
-                market_1y = None
-            raws = {k: opportunity_raw(sym) for k, (sym, _n) in OPP_STOCKS.items()}
-            for k, (sym, _n) in OPP_STOCKS.items():
+            raws = {k: opportunity_raw(sym) for k, (sym, _n) in eligible_opportunity_defs.items()}
+            if raws:
+                try:
+                    mh = yf.Ticker("^NSEI").history(period="1y", interval="1d")["Close"].dropna()
+                    if len(mh) >= 200 and float(mh.iloc[0]) > 0:
+                        market_1y = round((float(mh.iloc[-1]) / float(mh.iloc[0]) - 1) * 100, 2)
+                except Exception:
+                    market_1y = None
+            for k, (sym, _n) in eligible_opportunity_defs.items():
                 r = raws[k]
                 holding = r.pop("_holding", {}) if isinstance(r, dict) else {}
                 if r.get("ok"):
                     r.update(opportunity_extra(sym, market_1y, holding))
-            score_opportunities(raws)
+            if raws:
+                score_opportunities(raws)
             for k, r in raws.items():
                 r.pop("growth_factor", None)  # scoring-only field; keep Dashboard growth details unchanged
-                r["name"] = OPP_STOCKS[k][1]
+                r["name"] = eligible_opportunity_defs[k][1]
             result["opportunity"] = raws
             result["opportunity_slot"] = slot_now
             result["opportunity_as_of"] = updated
