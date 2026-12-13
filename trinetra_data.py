@@ -14,7 +14,7 @@ NSE_URLS = [
     "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
     "https://archives.nseindia.com/content/equities/EQUITY_L.csv",
 ]
-HEADERS = {"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36","Accept":"text/csv,*/*"}
+HEADERS = {"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36","Accept":"text/csv,*/*","Referer":"https://www.nseindia.com/"}
 SECTOR_MAP = {
 "RELIANCE":"Energy & Power","NTPC":"Energy & Power","POWERGRID":"Energy & Power","COALINDIA":"Energy & Power","ONGC":"Energy & Power","TATAPOWER":"Energy & Power","ADANIGREEN":"Energy & Power","JSWENERGY":"Energy & Power",
 "BEL":"Industrials & Defence","HAL":"Industrials & Defence","BHEL":"Industrials & Defence","LT":"Industrials & Defence","MAZDOCK":"Industrials & Defence","BDL":"Industrials & Defence","CUMMINSIND":"Industrials & Defence",
@@ -89,6 +89,7 @@ def get_nse_market_caps(today=None, lookback_days=14):
                     member = next((name for name in archive.namelist()
                                    if name.rsplit("/", 1)[-1].lower() == f"mcap{ddmmyyyy}.csv".lower()), None)
                     if not member:
+                        last_error = f"{url}: ZIP is valid but expected MCAP member mcap{ddmmyyyy}.csv is absent; members={archive.namelist()[:12]}"
                         continue
                     raw = archive.read(member).decode("utf-8-sig", errors="replace")
                 caps = {}
@@ -108,7 +109,9 @@ def get_nse_market_caps(today=None, lookback_days=14):
                     if symbol and series and category in ("LISTED", "L") and cap is not None and cap > 0:
                         caps[symbol] = cap
                 if caps:
+                    print(f"NSE official MCAP report downloaded: date={day.isoformat()} url={url} member={member} symbols={len(caps)}", flush=True)
                     return {"market_caps": caps, "as_of": day.isoformat(), "source": "NSE official PR MCAP report"}
+                last_error = f"{url}: MCAP CSV parsed but no valid LISTED market-cap rows were found"
             except Exception as exc:
                 last_error = str(exc)[:240]
     print("NSE official MCAP report unavailable:", last_error or "no recent report found", flush=True)
