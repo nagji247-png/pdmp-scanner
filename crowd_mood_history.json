@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Daily extreme crowd events and scan-time index quote evidence; research only",
-  "updated_at": "2026-12-13T07:08:00+00:00",
+  "updated_at": "2026-12-13T07:12:00+00:00",
   "events": [
     {
       "event_key": "2026-10-20|legacy|EXTREME_BEARISH",
@@ -1251,6 +1251,25 @@
         "NIFTY"
       ],
       "legacy_outcome_not_imported": true,
+      "outcomes": {},
+      "research_only": true
+    },
+    {
+      "event_key": "2026-12-13|EXTREME_BEARISH",
+      "market_date": "2026-12-13",
+      "captured_at_utc": "2026-12-13T07:12:00+00:00",
+      "trends_source_timestamp_utc": "2026-12-13T07:12:00+00:00",
+      "basis": "now_1d_anchor_relative",
+      "bull_pct": 3.7,
+      "bear_pct": 20.6,
+      "neutral_pct": 75.7,
+      "directional_bull_share_pct": 15.23,
+      "mood": "EXTREME_BEARISH",
+      "index_scope": [
+        "NIFTY",
+        "SENSEX",
+        "BANKNIFTY"
+      ],
       "outcomes": {},
       "research_only": true
     }
@@ -54155,6 +54174,48 @@
     },
     {
       "captured_at_utc": "2026-12-13T07:08:00+00:00",
+      "scan_market_date": "2026-12-13",
+      "market_date": "2026-12-11",
+      "index": "BANKNIFTY",
+      "price": 64552.9,
+      "price_as_of": "11/12/2026",
+      "price_time": "03:40 PM IST",
+      "quote_market_date": "2026-12-11",
+      "quote_kind": "closing",
+      "price_source": "NSE India allIndices API · पिछला बंद भाव",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-13T07:12:00+00:00",
+      "scan_market_date": "2026-12-13",
+      "market_date": "2026-12-11",
+      "index": "NIFTY",
+      "price": 25921.8,
+      "price_as_of": "11/12/2026",
+      "price_time": "03:40 PM IST",
+      "quote_market_date": "2026-12-11",
+      "quote_kind": "closing",
+      "price_source": "NSE India allIndices API · पिछला बंद भाव",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-13T07:12:00+00:00",
+      "scan_market_date": "2026-12-13",
+      "market_date": "2026-12-11",
+      "index": "SENSEX",
+      "price": 84605.19,
+      "price_as_of": "2026-12-11",
+      "price_time": "03:42 PM IST · पिछला बंद भाव",
+      "quote_market_date": "2026-12-11",
+      "quote_kind": "closing",
+      "price_source": "Google Finance direct SENSEX quote · पिछला बंद भाव",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-13T07:12:00+00:00",
       "scan_market_date": "2026-12-13",
       "market_date": "2026-12-11",
       "index": "BANKNIFTY",
