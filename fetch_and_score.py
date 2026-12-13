@@ -6945,30 +6945,38 @@ def main():
     previous = load_json(DATA_FILE, {})
 
     # Reuse the already validated NSE eligible universe. Do not retrain or
-    # recalculate eligibility in the scanner; fail closed if its exact rules
-    # or source evidence are missing/incomplete.
+    # recalculate eligibility in the scanner. If it is unavailable/incomplete,
+    # skip stock-only work while allowing index/news/dashboard refresh to continue.
     eligible_payload = load_json("trinetra-eligible-data.json", {})
     eligible_rows = eligible_payload.get("companies") if isinstance(eligible_payload, dict) else None
     stock_filter = eligible_payload.get("stock_filter") if isinstance(eligible_payload, dict) else None
-    if not isinstance(eligible_rows, list) or not eligible_rows or not isinstance(stock_filter, dict):
-        raise RuntimeError("Validated ₹1,000 Cr / 20-of-45 NSE eligible universe unavailable; stock scan stopped fail-closed")
-    if (
-        stock_filter.get("market_cap_floor_crore") != 1000
-        or stock_filter.get("activity_window_sessions") != 45
-        or stock_filter.get("minimum_active_sessions") != 20
-        or stock_filter.get("market_cap_filter_applied") is not True
-        or stock_filter.get("activity_filter_applied") is not True
-        or stock_filter.get("market_cap_unknown_count") != 0
-        or stock_filter.get("activity_unknown_count") != 0
-        or stock_filter.get("activity_pending_sessions") != 0
-    ):
-        raise RuntimeError("NSE eligible universe does not prove the required ₹1,000 Cr and 20/45 rules; stock scan stopped fail-closed")
-    eligible_symbols = {
-        str(row.get("symbol") or "").strip().upper()
-        for row in eligible_rows if isinstance(row, dict) and row.get("symbol")
-    }
-    if not eligible_symbols or len(eligible_symbols) != len(eligible_rows):
-        raise RuntimeError("NSE eligible universe has missing or duplicate symbols; stock scan stopped fail-closed")
+    eligible_universe_valid = (
+        isinstance(eligible_rows, list) and bool(eligible_rows)
+        and isinstance(stock_filter, dict)
+        and stock_filter.get("market_cap_floor_crore") == 1000
+        and stock_filter.get("activity_window_sessions") == 45
+        and stock_filter.get("minimum_active_sessions") == 20
+        and stock_filter.get("market_cap_filter_applied") is True
+        and stock_filter.get("activity_filter_applied") is True
+        and stock_filter.get("market_cap_unknown_count") == 0
+        and stock_filter.get("activity_unknown_count") == 0
+        and stock_filter.get("activity_pending_sessions") == 0
+    )
+    eligible_symbols = set()
+    if eligible_universe_valid:
+        eligible_symbols = {
+            str(row.get("symbol") or "").strip().upper()
+            for row in eligible_rows if isinstance(row, dict) and row.get("symbol")
+        }
+        eligible_universe_valid = (
+            bool(eligible_symbols) and len(eligible_symbols) == len(eligible_rows)
+        )
+    if not eligible_universe_valid:
+        eligible_symbols = set()
+        print(
+            "NSE ELIGIBLE STOCK FILTER UNAVAILABLE: skipping stock-only processing; "
+            "index, news and other dashboard refreshes continue"
+        )
     eligible_stock_defs = {
         name: (sym, query) for name, (sym, query) in STOCKS.items()
         if str(sym).split(".")[0].strip().upper() in eligible_symbols
@@ -6979,7 +6987,7 @@ def main():
     }
     print(
         "NSE ELIGIBLE STOCK FILTER "
-        f"eligible={len(eligible_symbols)} "
+        f"valid={eligible_universe_valid} eligible={len(eligible_symbols)} "
         f"watchlist={len(eligible_stock_defs)}/{len(STOCKS)} "
         f"opportunity={len(eligible_opportunity_defs)}/{len(OPP_STOCKS)}"
     )
