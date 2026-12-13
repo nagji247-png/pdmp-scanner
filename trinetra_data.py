@@ -289,6 +289,8 @@ def main():
           "companies_count":len(companies),"companies":companies,
           "eligible_companies_count":len(stock_filter["eligible_symbols"]),
           "eligible_symbols":stock_filter["eligible_symbols"],
+          "permitted_symbols":stock_filter.get("permitted_symbols", []),
+          "permitted_companies":[c for c in companies if c.get("symbol","").strip().upper() in set(stock_filter.get("permitted_symbols", []))],
           "stock_filter":stock_filter["summary"],
           "fundamentals_progress":{
               "batch_size":batch_size,"last_symbol":last_done,
