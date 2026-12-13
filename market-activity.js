@@ -2,7 +2,7 @@
 "use strict";
 window.__TRINETRA_MA_STARTED__=true;
 var root=document.getElementById("market-activity");if(!root)return;
-var master=null,fpi=null,marketData=null,drawings={snapshots:{}},searchTerm="",stack=[{type:"home",scroll:0}],loading=false,viewRoot=root,popupLayer=null,popupBody=null,bodyOverflowBefore="";
+var master=null,fpi=null,marketData=null,eligibleSymbols=null,drawings={snapshots:{}},searchTerm="",stack=[{type:"home",scroll:0}],loading=false,viewRoot=root,popupLayer=null,popupBody=null,bodyOverflowBefore="";
 var css=[
 ".market-activity-box{min-width:0;color:#e7f2ff}",
 ".ma-kicker{font-size:10px;letter-spacing:1px;color:#6cecff;font-weight:900;margin:14px 0 6px}",
@@ -60,7 +60,7 @@ function money(v){var x=n(v);return x===null?"डेटा उपलब्ध �
 function latestFpi(){var h=fpi&&Array.isArray(fpi.history)?fpi.history:[];return h[0]||null;}
 function fpiMap(){var o={},x=latestFpi();(x&&Array.isArray(x.sectors)?x.sectors:[]).forEach(function(s){if(s&&s.name)o[s.name]=n(s.net_equity_cr);});return o;}
 function quote(s){var q=marketData&&marketData.instruments?marketData.instruments[s]:null;if(q&&q.type==="stock")return q;var bulk=marketData&&marketData.market_activity_quotes&&marketData.market_activity_quotes.instruments?marketData.market_activity_quotes.instruments[s]:null;return bulk&&bulk.type==="stock"?bulk:null;}
-function stockRows(sector){var known=master.stocks||{},symbols=Object.keys(known);if(sector==="सेक्टर मैपिंग उपलब्ध नहीं"){var quotes=marketData&&marketData.market_activity_quotes&&marketData.market_activity_quotes.instruments||{};symbols=symbols.concat(Object.keys(quotes).filter(function(s){return !known[s];}));}return symbols.filter(function(s){var info=known[s];return (info?(info.sector||"सेक्टर उपलब्ध नहीं"):"सेक्टर मैपिंग उपलब्ध नहीं")===sector;}).sort().map(function(s){return {symbol:s,info:known[s]||{sector:"सेक्टर मैपिंग उपलब्ध नहीं",industry:"इंडस्ट्री/सेक्टर मैपिंग उपलब्ध नहीं"},q:quote(s)};});}
+function stockRows(sector){var known=master.stocks||{},symbols=Object.keys(known);if(sector==="सेक्टर मैपिंग उपलब्ध नहीं"){var quotes=marketData&&marketData.market_activity_quotes&&marketData.market_activity_quotes.instruments||{};symbols=symbols.concat(Object.keys(quotes).filter(function(s){return !known[s];}));}return symbols.filter(function(s){if(!eligibleSymbols||!eligibleSymbols.has(s))return false;var info=known[s];return (info?(info.sector||"सेक्टर उपलब्ध नहीं"):"सेक्टर मैपिंग उपलब्ध नहीं")===sector;}).sort().map(function(s){return {symbol:s,info:known[s]||{sector:"सेक्टर मैपिंग उपलब्ध नहीं",industry:"इंडस्ट्री/सेक्टर मैपिंग उपलब्ध नहीं"},q:quote(s)};});}
 function stats(rows){var d={up:0,down:0,flat:0,newsUp:0,newsDown:0,newsN:0};rows.forEach(function(r){var c=r.q&&n(r.q.change_pct);if(c!==null){if(c>0)d.up++;else if(c<0)d.down++;else d.flat++;}if(r.q&&(n(r.q.pos_n)!==null||n(r.q.neg_n)!==null)){d.newsN++;d.newsUp+=Number(r.q.pos_n||0);d.newsDown+=Number(r.q.neg_n||0);}});d.covered=d.up+d.down+d.flat;return d;}
 function fpiDeltaMap(){var h=fpi&&Array.isArray(fpi.history)?fpi.history:[],out={};if(h.length<2)return out;var now={},prev={};(h[0].sectors||[]).forEach(function(s){if(s&&s.name)now[s.name]=n(s.net_equity_cr);});(h[1].sectors||[]).forEach(function(s){if(s&&s.name)prev[s.name]=n(s.net_equity_cr);});Object.keys(now).forEach(function(name){if(now[name]!==null&&prev[name]!==undefined&&prev[name]!==null)out[name]=now[name]-prev[name];});return out;}
 function sectorOrder(s){var d=s.d;if(!d.covered)return 1;return d.up>d.down?0:d.down>d.up?2:1;}
@@ -95,7 +95,7 @@ window.addEventListener("popstate",function(){if(stack.length>1){stack.pop();ren
 window.addEventListener("keydown",function(e){if(e.key==="Escape"&&popupLayer){goBack();}});
 root.addEventListener("click",function(e){var close=e.target.closest("[data-close-view]");if(close){goBack();return;}var back=e.target.closest("[data-back]");if(back){goBack();return;}var radar=e.target.closest("[data-radar]");if(radar){push({type:"radar",kind:radar.getAttribute("data-radar"),scroll:0});return;}var sec=e.target.closest("[data-sector]");if(sec){push({type:"sector",name:sec.getAttribute("data-sector"),scroll:0});return;}var stk=e.target.closest("[data-stock]");if(stk){push({type:"stock",symbol:stk.getAttribute("data-stock"),sector:stk.getAttribute("data-sector-name")||"",scroll:0});return;}});
 function renderHome(){
-var sectors=allSectors(),universe=Object.assign({},master.stocks||{},marketData&&marketData.market_activity_quotes&&marketData.market_activity_quotes.instruments||{}),symbols=Object.keys(universe),bull=sectors.filter(function(s){return sectorOrder(s)===0;}).length,bear=sectors.filter(function(s){return sectorOrder(s)===2;}).length;
+var sectors=allSectors(),universe=Object.assign({},master.stocks||{},marketData&&marketData.market_activity_quotes&&marketData.market_activity_quotes.instruments||{}),symbols=Object.keys(universe).filter(function(s){return eligibleSymbols&&eligibleSymbols.has(s);}),bull=sectors.filter(function(s){return sectorOrder(s)===0;}).length,bear=sectors.filter(function(s){return sectorOrder(s)===2;}).length;
 var unusual=[];sectors.forEach(function(s){s.rows.forEach(function(r){var c=r.q&&n(r.q.change_pct);if(c!==null&&Math.abs(c)>=1)unusual.push({sector:s.name,row:r,change:c,date:r.q.price_as_of||"तारीख़ उपलब्ध नहीं"});});});
 unusual.sort(function(a,b){return Math.abs(b.change)-Math.abs(a.change)||a.row.symbol.localeCompare(b.row.symbol);});
 var fpiDelta=fpiDeltaMap(),fpiChanged=Object.keys(fpiDelta).filter(function(k){return fpiDelta[k]!==0;}).length;
@@ -327,9 +327,16 @@ if(loading)return;
 loading=true;
 Promise.all([
 fetchJson("nse-fo-stock-sector-master.json?t="+Date.now(),"NSE master",15000),
-loadMarketActivityData(!!force)
+loadMarketActivityData(!!force),
+fetchJson("trinetra-eligible-data.json?t="+Date.now(),"₹1,000 Cr eligible universe",15000)
 ]).then(function(v){
-master=v[0];marketData=v[1];fpi={history:[]};drawings={snapshots:{},records:{}};
+master=v[0];marketData=v[1];
+var eligibleRows=v[2]&&Array.isArray(v[2].companies)?v[2].companies:[];
+if(!eligibleRows.length)throw Error("₹1,000 Cr eligible universe unavailable or empty; Market Activity fail-closed");
+eligibleSymbols=new Set(eligibleRows.map(function(row){return String(row&&row.symbol||"").trim().toUpperCase();}).filter(Boolean));
+var filteredMaster={};Object.keys(master.stocks||{}).forEach(function(symbol){if(eligibleSymbols.has(symbol))filteredMaster[symbol]=master.stocks[symbol];});master.stocks=filteredMaster;
+if(marketData&&marketData.instruments)Object.keys(marketData.instruments).forEach(function(symbol){var q=marketData.instruments[symbol];if(q&&q.type==="stock"&&!eligibleSymbols.has(symbol))delete marketData.instruments[symbol];});
+if(marketData&&marketData.market_activity_quotes&&marketData.market_activity_quotes.instruments)Object.keys(marketData.market_activity_quotes.instruments).forEach(function(symbol){if(!eligibleSymbols.has(symbol))delete marketData.market_activity_quotes.instruments[symbol];});fpi={history:[]};drawings={snapshots:{},records:{}};
 render();
 loading=false;
 /* FPI and drawings are supplementary: neither may delay the sector radar. */

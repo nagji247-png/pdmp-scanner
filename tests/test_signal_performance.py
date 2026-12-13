@@ -95,5 +95,25 @@ class SignalPerformanceTests(unittest.TestCase):
         self.assertEqual(row["unverified"], 1)
 
 
+
+    def test_collect_signals_uses_only_eligible_stock_symbols(self):
+        stamp = datetime(2026, 11, 25, 10, 0, tzinfo=IST)
+        data = {
+            "updated": stamp.isoformat(),
+            "instruments": {
+                "ABC": {"type": "stock", "price": 100, "change_pct": 2.5, "price_as_of": "25/11/2026"},
+                "LOWCAP": {"type": "stock", "price": 100, "change_pct": -2.5, "price_as_of": "25/11/2026"},
+            },
+        }
+        events = collect_signals(
+            data, {"stocks": {"ABC": {"sector": "Industrials"}, "LOWCAP": {"sector": "Industrials"}}},
+            {}, [], {}, stamp, eligible_symbols={"ABC"}
+        )
+        self.assertTrue(events)
+        self.assertTrue(all(event["instrument"] != "LOWCAP" for event in events))
+        sector_events = [event for event in events if event["department"] == "SECTOR ACTIVITY"]
+        self.assertEqual(len(sector_events), 1)
+        self.assertEqual(set(sector_events[0]["member_prices"]), {"ABC"})
+
 if __name__ == "__main__":
     unittest.main()

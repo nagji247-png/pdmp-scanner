@@ -147,7 +147,7 @@ def build_price_volume_outcomes(sessions, session_maps):
     return history, summary
 
 
-def build_report(archive, master, generated_at=None, fo_archive=None, delivery_archive=None, deals_archive=None):
+def build_report(archive, master, generated_at=None, fo_archive=None, delivery_archive=None, deals_archive=None, eligible_symbols=None, eligible_generated_at=None):
     records = archive.get("records") if isinstance(archive, dict) else None
     if not isinstance(records, list) or not records:
         raise ValueError("NSE CM archive has no usable sessions")
@@ -162,7 +162,11 @@ def build_report(archive, master, generated_at=None, fo_archive=None, delivery_a
     latest = sessions[-1]
     latest_date = dt.date.fromisoformat(str(latest["date"]))
     prior_sessions = [item for item in sessions[:-1] if item.get("equity_rows")]
+    eligible_set = ({str(symbol).strip().upper() for symbol in eligible_symbols if str(symbol).strip()}
+                    if eligible_symbols is not None else None)
     fno_symbols = set((master.get("stocks") or {}).keys())
+    if eligible_set is not None:
+        fno_symbols &= eligible_set
     history = {}
     for session in prior_sessions[-20:]:
         for row in session["equity_rows"]:
@@ -250,7 +254,7 @@ def build_report(archive, master, generated_at=None, fo_archive=None, delivery_a
     rows = []
     for item in latest["equity_rows"]:
         symbol = str(item.get("symbol") or "").upper()
-        if not symbol:
+        if not symbol or (eligible_set is not None and symbol not in eligible_set):
             continue
         close = finite_number(item.get("close"))
         previous = finite_number(item.get("previous_close"))
@@ -480,6 +484,10 @@ def build_report(archive, master, generated_at=None, fo_archive=None, delivery_a
         "universe": {
             "fno_symbols_in_master": len(fno_symbols),
             "nse_eq_symbols_scanned": len(latest["equity_rows"]),
+            "eligible_universe_filter_applied": eligible_set is not None,
+            "eligible_universe_symbols": len(eligible_set) if eligible_set is not None else None,
+            "eligible_universe_generated_at": eligible_generated_at,
+            "eligible_eq_symbols_scanned": sum(1 for item in latest["equity_rows"] if str(item.get("symbol") or "").strip().upper() in eligible_set) if eligible_set is not None else len(latest["equity_rows"]),
             "qualifying_activity_rows": len(rows),
             "other_nse_rows": sum(row["category"] == "अन्य NSE" for row in rows),
         },
@@ -537,6 +545,7 @@ def main():
     parser.add_argument("--archive", default=str(ARCHIVE))
     parser.add_argument("--master", default=str(MASTER))
     parser.add_argument("--output", default=str(OUTPUT))
+    parser.add_argument("--eligible", default="trinetra-eligible-data.json")
     parser.add_argument("--fo-archive", default="nse_index_option_oi.json")
     parser.add_argument("--delivery-archive", default="nse_delivery_archive.json")
     parser.add_argument("--deals-archive", default="nse_bulk_block_deals.json")
@@ -547,9 +556,18 @@ def main():
     fo_archive = read_json(fo_path) if fo_path.exists() else None
     delivery_archive = read_json(delivery_path) if delivery_path.exists() else None
     deals_archive = read_json(deals_path) if deals_path.exists() else None
+    eligible_payload = read_json(Path(args.eligible))
+    eligible_companies = eligible_payload.get("companies") if isinstance(eligible_payload, dict) else None
+    if not isinstance(eligible_companies, list) or not eligible_companies:
+        raise RuntimeError("₹1,000 Cr eligible universe is missing or empty; refusing to publish an unfiltered activity report")
+    eligible_symbols = {str(row.get("symbol") or "").strip().upper() for row in eligible_companies
+                        if isinstance(row, dict) and row.get("symbol")}
+    if not eligible_symbols:
+        raise RuntimeError("₹1,000 Cr eligible universe contains no valid symbols; refusing to publish")
     report = build_report(read_json(Path(args.archive)), read_json(Path(args.master)),
                           fo_archive=fo_archive, delivery_archive=delivery_archive,
-                          deals_archive=deals_archive)
+                          deals_archive=deals_archive, eligible_symbols=eligible_symbols,
+                          eligible_generated_at=eligible_payload.get('generated_at'))
     target = Path(args.output)
     temporary = target.with_suffix(target.suffix + ".tmp")
     temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")

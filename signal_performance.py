@@ -137,12 +137,19 @@ def make_event(department, instrument, direction, signal_date, stamp, price=None
     }
 
 
-def collect_signals(data, master, daily, contrarian, fpi, stamp):
+def collect_signals(data, master, daily, contrarian, fpi, stamp, eligible_symbols=None):
     signal_date = stamp.date()
+    allowed = ({str(symbol).strip().upper() for symbol in eligible_symbols if str(symbol).strip()}
+               if eligible_symbols is not None else None)
     quotes = quote_map(data)
+    if allowed is not None:
+        quotes = {symbol: quote for symbol, quote in quotes.items()
+                  if not isinstance(quote, dict) or quote.get("type") != "stock" or symbol in allowed}
     known = master.get("stocks") if isinstance(master.get("stocks"), dict) else {}
     sectors = {}
     for symbol, info in known.items():
+        if allowed is not None and symbol not in allowed:
+            continue
         sector = (info or {}).get("sector") or "सेक्टर उपलब्ध नहीं"
         quote = quotes.get(symbol) or {}
         price = valid_price(quote)
@@ -151,7 +158,7 @@ def collect_signals(data, master, daily, contrarian, fpi, stamp):
     # Keep non-F&O NSE cash shares in the same unmapped bucket used by the radar.
     bulk = (data.get("market_activity_quotes") or {}).get("instruments") or {}
     for symbol, q in bulk.items():
-        if symbol not in known and isinstance(q, dict) and q.get("type") == "stock":
+        if symbol not in known and (allowed is None or symbol in allowed) and isinstance(q, dict) and q.get("type") == "stock":
             price = valid_price(q)
             if price is not None and price > 0 and parse_date(q.get("price_as_of")) == signal_date:
                 sectors.setdefault("सेक्टर मैपिंग उपलब्ध नहीं", {})[symbol] = price
@@ -176,7 +183,7 @@ def collect_signals(data, master, daily, contrarian, fpi, stamp):
     # Build the same ranked HIGH / WATCH / FLOW alert candidates shown by the dashboard.
     candidates = []
     for symbol, q in quotes.items():
-        if not isinstance(q, dict) or q.get("type") != "stock" or parse_date(q.get("price_as_of")) != signal_date:
+        if (allowed is not None and symbol not in allowed) or not isinstance(q, dict) or q.get("type") != "stock" or parse_date(q.get("price_as_of")) != signal_date:
             continue
         change = number(q.get("change_pct"))
         if change is None:
@@ -243,7 +250,7 @@ def collect_signals(data, master, daily, contrarian, fpi, stamp):
 
     if isinstance(daily, dict) and parse_date(daily.get("as_of")) == signal_date:
         for row in daily.get("rows") or []:
-            if not isinstance(row, dict):
+            if not isinstance(row, dict) or (allowed is not None and str(row.get("symbol") or "").strip().upper() not in allowed):
                 continue
             direction = direction_for_daily(row)
             price = number(row.get("price"))
@@ -261,6 +268,8 @@ def collect_signals(data, master, daily, contrarian, fpi, stamp):
         if not event_stamp or event_stamp.date() != signal_date or abs((stamp - event_stamp).total_seconds()) > 30 * 60:
             continue
         symbol = str(item.get("instrument") or "")
+        if allowed is not None and symbol.upper() not in allowed and symbol.upper() not in {"NIFTY", "SENSEX", "BANKNIFTY"}:
+            continue
         event_quote = quotes.get(symbol) or {}
         price = valid_price(event_quote) if parse_date(event_quote.get("price_as_of")) == signal_date else None
         score = number(item.get("score"))
@@ -370,6 +379,16 @@ def main():
     daily = read_json(DAILY, {})
     contrarian = read_json(CONTRARIAN, [])
     fpi = read_json(Path("fpi-sector-data.json"), {})
+    eligible_payload = read_json(Path("trinetra-eligible-data.json"), {})
+    eligible_companies = eligible_payload.get("companies") if isinstance(eligible_payload, dict) else None
+    if not isinstance(eligible_companies, list) or not eligible_companies:
+        print("SIGNAL_PERFORMANCE_SKIP ₹1,000 Cr eligible universe missing or empty")
+        return
+    eligible_symbols = {str(row.get("symbol") or "").strip().upper() for row in eligible_companies
+                        if isinstance(row, dict) and row.get("symbol")}
+    if not eligible_symbols:
+        print("SIGNAL_PERFORMANCE_SKIP no valid eligible symbols")
+        return
     stamp = parse_stamp(data.get("updated"))
     if not stamp:
         print("SIGNAL_PERFORMANCE_SKIP invalid data.json updated timestamp")
@@ -378,7 +397,7 @@ def main():
     events = ledger["events"]
     known_ids = {e.get("id") for e in events if isinstance(e, dict)}
     evaluate_pending(events, data, stamp)
-    for event in collect_signals(data, master, daily, contrarian, fpi, stamp):
+    for event in collect_signals(data, master, daily, contrarian, fpi, stamp, eligible_symbols=eligible_symbols):
         if event["id"] not in known_ids:
             events.append(event)
             known_ids.add(event["id"])
