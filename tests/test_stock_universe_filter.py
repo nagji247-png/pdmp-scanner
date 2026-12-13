@@ -1,0 +1,108 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from stock_universe_filter import (
+    ACTIVITY_WINDOW_SESSIONS,
+    MIN_ACTIVE_SESSIONS,
+    build_stock_universe_filter,
+    write_eligible_universe,
+)
+
+
+def company(symbol, cap, cap_date="2026-12-11", source="NSE official PR MCAP report"):
+    return {
+        "symbol": symbol,
+        "fundamentals": {
+            "market_cap": cap,
+            "market_cap_source": source,
+            "market_cap_as_of": cap_date,
+        },
+    }
+
+
+def archive_with_activity(active_counts, sessions=45):
+    records = []
+    start = __import__("datetime").date(2026, 10, 1)
+    for index in range(sessions):
+        day = start + __import__("datetime").timedelta(days=index)
+        # Unique ISO dates are enough for this unit fixture; session-calendar
+        # validation is performed by the official archive capture workflow.
+        rows = []
+        for symbol, count in active_counts.items():
+            rows.append({"symbol": symbol, "volume": 100 if index < count else 0})
+        records.append({"date": day.isoformat(), "equity_rows": rows})
+    return {"records": records}
+
+
+class StockUniverseFilterTests(unittest.TestCase):
+    def test_500_crore_boundary_is_inclusive_and_low_cap_is_excluded(self):
+        companies = [
+            company("AT_FLOOR", 5_000_000_000),
+            company("BELOW", 4_999_999_999),
+        ]
+        result = build_stock_universe_filter(
+            companies, archive_with_activity({"AT_FLOOR": 20, "BELOW": 20}),
+            market_cap_as_of="2026-12-11",
+        )
+        self.assertIn("AT_FLOOR", result["eligible_symbols"])
+        self.assertNotIn("BELOW", result["eligible_symbols"])
+        self.assertEqual(result["summary"]["excluded_market_cap_below_floor_symbols"], ["BELOW"])
+
+    def test_20_of_45_is_included_and_19_of_45_is_excluded(self):
+        companies = [company("PASS", 6_000_000_000), company("FAIL", 6_000_000_000)]
+        result = build_stock_universe_filter(
+            companies, archive_with_activity({"PASS": 20, "FAIL": 19}),
+            market_cap_as_of="2026-12-11",
+        )
+        self.assertIn("PASS", result["eligible_symbols"])
+        self.assertNotIn("FAIL", result["eligible_symbols"])
+        self.assertEqual(result["summary"]["excluded_low_activity"][0]["active_days"], 19)
+
+    def test_zero_activity_is_excluded_when_full_window_exists(self):
+        result = build_stock_universe_filter(
+            [company("NO_TRADE", 6_000_000_000)],
+            archive_with_activity({"NO_TRADE": 0}),
+            market_cap_as_of="2026-12-11",
+        )
+        self.assertEqual(result["eligible_symbols"], [])
+
+    def test_missing_or_stale_official_market_cap_is_not_guessed(self):
+        companies = [
+            company("YAHOO_ONLY", 9_000_000_000, source="Yahoo Finance (fallback only)"),
+            company("STALE_NSE", 9_000_000_000, cap_date="2026-12-10"),
+        ]
+        result = build_stock_universe_filter(
+            companies, archive_with_activity({"YAHOO_ONLY": 45, "STALE_NSE": 45}),
+            market_cap_as_of="2026-12-11",
+        )
+        self.assertEqual(set(result["eligible_symbols"]), {"YAHOO_ONLY", "STALE_NSE"})
+        self.assertEqual(result["summary"]["market_cap_unknown_count"], 2)
+
+    def test_activity_filter_waits_until_45_validated_sessions_exist(self):
+        companies = [company("LOW_ACTIVITY", 6_000_000_000)]
+        result = build_stock_universe_filter(
+            companies, archive_with_activity({"LOW_ACTIVITY": 0}, sessions=44),
+            market_cap_as_of="2026-12-11",
+        )
+        self.assertIn("LOW_ACTIVITY", result["eligible_symbols"])
+        self.assertFalse(result["summary"]["activity_filter_applied"])
+        self.assertEqual(result["summary"]["activity_pending_sessions"], 1)
+
+    def test_dashboard_payload_contains_only_eligible_symbols(self):
+        companies = [company("KEEP", 6_000_000_000), company("DROP", 4_000_000_000)]
+        result = build_stock_universe_filter(
+            companies, archive_with_activity({"KEEP": 45, "DROP": 45}),
+            market_cap_as_of="2026-12-11",
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "eligible.json"
+            payload = write_eligible_universe(
+                output, companies, result, "2026-12-13T00:00:00Z"
+            )
+            self.assertEqual([row["symbol"] for row in payload["companies"]], ["KEEP"])
+            self.assertTrue(output.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
