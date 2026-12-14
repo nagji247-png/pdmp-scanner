@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T12:22:00+05:30",
+  "updated_at": "2026-12-14T13:06:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -88695,6 +88695,29 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-14|COALINDIA|BEARISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "COALINDIA",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-14",
+      "signal_time_ist": "2026-12-14T13:06:00+05:30",
+      "entry_price": 387.25,
+      "member_prices": {},
+      "source": "NSE India direct quote API",
+      "details": {
+        "kind": "watch",
+        "change_pct": -0.59,
+        "positive_news": 2,
+        "negative_news": 0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -88713,12 +88736,12 @@
       "sample_size": 140
     },
     "LATEST ACTIVITY ALERTS": {
-      "total": 242,
+      "total": 243,
       "correct": 36,
       "incorrect": 36,
       "flat": 0,
       "unverified": 130,
-      "pending": 40,
+      "pending": 41,
       "accuracy_pct": 50.0,
       "average_profit_pct": 3.2932,
       "average_loss_pct": 2.4314,
