@@ -1,0 +1,101 @@
+name: Diagnostic NSE sector classification probe
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/nse-sector-classification-probe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install isolated HTTP client
+        run: pip install curl_cffi
+      - name: Probe NSE company-level secInfo for 10 fixed symbols
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json
+          import time
+          from urllib.parse import quote_plus
+          from curl_cffi import requests
+
+          symbols = [
+              "RELIANCE", "HDFCBANK", "TCS", "INFY", "SBIN",
+              "NATCOPHARM", "ITC", "LT", "MARUTI", "SUNPHARMA",
+          ]
+          session = requests.Session(impersonate="chrome")
+          headers = {
+              "Accept": "application/json, text/plain, */*",
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+              "Cache-Control": "no-cache",
+          }
+          try:
+              warm = session.get("https://www.nseindia.com", headers=headers, timeout=20)
+              print("NSE_HOME_STATUS", warm.status_code)
+          except Exception as exc:
+              print("NSE_WARMUP_ERROR", str(exc)[:240])
+
+          fields = ("macro", "sector", "industryInfo", "basicIndustry")
+          results = []
+          for symbol in symbols:
+              page = "https://www.nseindia.com/get-quotes/equity?symbol=" + quote_plus(symbol)
+              url = (
+                  "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi"
+                  "?functionName=getSymbolData&marketType=N&series=EQ&symbol=" + quote_plus(symbol)
+              )
+              try:
+                  session.get(page, headers={**headers, "Referer": "https://www.nseindia.com/"}, timeout=20)
+                  response = session.get(
+                      url,
+                      headers={**headers, "Referer": page, "X-Requested-With": "XMLHttpRequest"},
+                      timeout=20,
+                  )
+                  response.raise_for_status()
+                  payload = response.json()
+                  rows = payload.get("equityResponse") if isinstance(payload, dict) else None
+                  entry = next(
+                      (row for row in (rows or [])
+                       if isinstance(row, dict)
+                       and str((row.get("metaData") or {}).get("symbol") or
+                               (row.get("secInfo") or {}).get("symbol") or "").upper() == symbol),
+                      None,
+                  )
+                  sec = (entry or {}).get("secInfo") or {}
+                  values = {key: sec.get(key) for key in fields}
+                  result = {
+                      "symbol": symbol,
+                      "http_status": response.status_code,
+                      "symbol_matched": bool(entry),
+                      "secInfo_present": bool(sec),
+                      "classification": values,
+                      "all_four_nonempty": all(
+                          isinstance(values[key], str) and values[key].strip() for key in fields
+                      ),
+                  }
+              except Exception as exc:
+                  result = {"symbol": symbol, "error": str(exc)[:240], "all_four_nonempty": False}
+              results.append(result)
+              print("NSE_SECTOR_PROBE " + json.dumps(result, ensure_ascii=False))
+              time.sleep(1.5)
+
+          matched = sum(1 for row in results if row.get("symbol_matched"))
+          complete = sum(1 for row in results if row.get("all_four_nonempty"))
+          print("NSE_SECTOR_PROBE_SUMMARY " + json.dumps({
+              "requested": len(symbols),
+              "symbol_matched": matched,
+              "all_four_nonempty": complete,
+              "status": "FOUR_LEVEL_DATA_RETURNED" if complete == len(symbols)
+                        else "PARTIAL_OR_UNAVAILABLE",
+              "note": "Diagnostic only; no repository data, sector map, dashboard, or production workflow is changed."
+          }, ensure_ascii=False))
+          PY
