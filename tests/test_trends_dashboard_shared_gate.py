@@ -26,23 +26,25 @@ class SharedTrendsDashboardGateTests(unittest.TestCase):
         ):
             self.assertIn(condition, text)
 
-    def test_scheduled_reading_expires_at_next_slot_even_if_it_did_not_run(self):
+    def test_reading_is_not_expired_by_clock_when_scheduled_slot_is_missed(self):
         text = DASHBOARD.read_text(encoding="utf-8")
         start = text.index("function isSharedTrendsReadingVisible")
         end = text.index("function renderCrowd", start)
         gate = text[start:end]
-        self.assertIn("trends.scheduled_slot_id === activeSlot.id", gate)
-        self.assertIn("stamp >= boundary", gate)
-        self.assertIn('timeZone: "Asia/Kolkata"', gate)
+        self.assertIn("return true;", gate)
+        self.assertIn("another scheduled scan actually", gate)
+        self.assertNotIn("activeSlot", gate)
+        self.assertNotIn("utcBoundary", gate)
 
-    def test_manual_reading_is_visible_until_next_scheduled_slot(self):
+    def test_manual_reading_remains_visible_until_next_scan_result(self):
         text = DASHBOARD.read_text(encoding="utf-8")
         start = text.index("function isSharedTrendsReadingVisible")
         end = text.index("function renderCrowd", start)
         gate = text[start:end]
-        self.assertIn('trends.scan_trigger === "manual"', gate)
-        self.assertIn("slots.find(item => item.minute > manualTime.minute)", gate)
-        self.assertIn("now.getTime() < utcBoundary(nextDate, next.minute)", gate)
+        self.assertIn("Manual scans follow the same rule", gate)
+        self.assertIn('trends.scan_status !== "success"', gate)
+        self.assertIn('mood.scan_status !== "success"', gate)
+        self.assertIn("return true;", gate)
 
     def test_failed_or_hidden_reading_never_renders_cached_source_timestamp(self):
         text = DASHBOARD.read_text(encoding="utf-8")
