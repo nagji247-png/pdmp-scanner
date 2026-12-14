@@ -3247,6 +3247,7 @@ function renderParticipantFuturesAnalysis(po) {
     const current = index >= 0 ? records[index] : null;
     return {
       date: current ? current.date : null,
+      index,
       label: offset === 0 ? "आज" : "−" + offset,
       current
     };
@@ -3260,47 +3261,60 @@ function renderParticipantFuturesAnalysis(po) {
     const net = longValue - shortValue;
     return Number.isFinite(net) ? net : null;
   };
+  // Build a running total from the oldest visible session to today.
+  // Daily delta is the change in Net Position versus the immediately previous NSE session.
   const rows = keys.map(key => {
-    const cells = columns.map(column => {
-      const row = column.current && column.current.participants && column.current.participants[key];
+    const runningByDate = new Map();
+    const oldestFirst = columns.slice().reverse();
+    let runningTotal = null;
+    oldestFirst.forEach((column, position) => {
       const net = netFor(column, key);
-      const longValue = row && Number.isFinite(Number(row.future_index_long)) ? Number(row.future_index_long) : null;
-      const shortValue = row && Number.isFinite(Number(row.future_index_short)) ? Number(row.future_index_short) : null;
-      const tone = net == null ? "neutral" : net > 0 ? "bull" : net < 0 ? "bear" : "neutral";
-      const color = tone === "bull" ? "#2ecc71" : tone === "bear" ? "#ff6678" : "#f1c40f";
-      const tint = tone === "bull" ? "rgba(46,204,113,.13)" : tone === "bear" ? "rgba(255,102,120,.13)" : "rgba(241,196,15,.10)";
-      const edge = tone === "bull" ? "#2ecc71" : tone === "bear" ? "#ff6678" : "#c5a63b";
-      const status = net == null ? "DATA N/A" : net > 0 ? "NET LONG" : net < 0 ? "NET SHORT" : "NET FLAT";
-      const title = column.date
-        ? column.date + " · Long " + signed(longValue) + " · Short " + signed(shortValue) + " · Net " + signed(net)
-        : "इस तारीख का NSE इतिहास उपलब्ध नहीं";
-      return '<td title="' + esc(title) + '" style="min-width:105px;padding:8px 6px;text-align:center;border-bottom:1px solid #203653;border-right:1px solid #1b2d48;white-space:nowrap;background:' + tint + ';box-shadow:inset 0 2px 0 ' + edge + '">' +
-        '<div style="font-size:9px;font-weight:900;letter-spacing:.25px;color:' + color + '">' + status + '</div>' +
-        '<div style="font-size:12px;font-weight:900;color:#e8f5ff;margin-top:5px">' + signed(net) + '</div></td>';
+      const recordIndex = column.index;
+      const previousColumn = recordIndex > 0 ? { current: records[recordIndex - 1] } : null;
+      const previousNet = previousColumn ? netFor(previousColumn, key) : null;
+      const dailyDelta = net != null && previousNet != null ? net - previousNet : null;
+      if (position === 0) runningTotal = net;
+      else if (runningTotal != null && dailyDelta != null) runningTotal += dailyDelta;
+      else runningTotal = null;
+      if (runningTotal != null && net != null && Math.abs(runningTotal - net) > 0.5) runningTotal = null;
+      runningByDate.set(column.date, { dailyDelta, total: runningTotal });
+    });
+    const cells = columns.map(column => {
+      const values = column.date ? runningByDate.get(column.date) : null;
+      const delta = values ? values.dailyDelta : null;
+      const total = values ? values.total : null;
+      const tone = total == null ? "neutral" : total > 0 ? "bull" : total < 0 ? "bear" : "neutral";
+      const color = tone === "bull" ? "#35c98a" : tone === "bear" ? "#ff7885" : "#d7b64b";
+      const deltaColor = delta == null || delta === 0 ? "#91a4bc" : delta > 0 ? "#35c98a" : "#ff7885";
+      const arrow = delta == null || delta === 0 ? "•" : delta > 0 ? "↑" : "↓";
+      const title = column.date ? column.date + " · दैनिक Net बदलाव " + signed(delta) + " · संचयी Net " + signed(total) : "इस तारीख का NSE इतिहास उपलब्ध नहीं";
+      return '<td title="' + esc(title) + '" style="min-width:78px;padding:5px 4px;text-align:center;border-bottom:1px solid #203653;white-space:nowrap">' +
+        '<div style="font-size:9px;font-weight:800;color:' + deltaColor + '">' + arrow + ' ' + signed(delta) + '</div>' +
+        '<div style="font-size:12px;font-weight:900;color:' + color + ';margin-top:3px">' + signed(total) + '</div></td>';
     }).join("");
-    return '<tr><th scope="row" style="position:sticky;left:0;z-index:1;background:#101d34;text-align:left;padding:8px;border-bottom:1px solid #203653;min-width:76px">' +
-      '<div style="font-size:13px;font-weight:900;color:#e8f5ff">' + key + '</div><div style="font-size:9px;color:#8fa8c5;font-weight:400">' + labels[key] + '</div></th>' + cells + '</tr>';
+    return '<tr><th scope="row" style="position:sticky;left:0;z-index:1;background:#101d34;text-align:left;padding:6px 7px;border-bottom:1px solid #203653;min-width:66px">' +
+      '<div style="font-size:12px;font-weight:900;color:#e8f5ff">' + key + '</div><div style="font-size:9px;color:#8fa8c5;font-weight:400">' + labels[key] + '</div></th>' + cells + '</tr>';
   }).join("");
   const headings = columns.map(column =>
-    '<th style="min-width:105px;padding:7px 6px;text-align:center;background:#142541;color:#a9c8e8;font-size:10px;border-right:1px solid #203653;white-space:nowrap">' +
-    '<div>' + column.label + '</div><div style="font-weight:500;margin-top:2px">' + dateShort(column.date) + '</div></th>'
+    '<th style="min-width:78px;padding:5px 4px;text-align:center;background:#142541;color:#a9c8e8;font-size:9px;border-bottom:1px solid #29415f;white-space:nowrap">' +
+    '<div style="font-weight:800">' + column.label + '</div><div style="font-weight:500;margin-top:2px">' + dateShort(column.date) + '</div></th>'
   ).join("");
   const rangeLabel = currentIndex >= 0
     ? dateShort(records[Math.max(0, currentIndex - 15)].date) + " से " + dateShort(records[currentIndex].date)
     : "इतिहास में आज की तारीख का रिकॉर्ड नहीं मिला";
-  return '<div style="margin-top:12px;padding:12px;border:1px solid #21476f;border-radius:12px;background:linear-gradient(145deg,rgba(10,30,57,.95),rgba(9,17,37,.96))">' +
-    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
-    '<div><div style="font-size:13px;font-weight:900;color:#dceeff;letter-spacing:.35px">CLIENT FUTURES · PARTICIPANT OI ANALYSIS</div>' +
-    '<div class="sub" style="margin-top:3px">NSE Participant-wise Index Futures · आज + पिछले 15 कारोबारी सत्र</div></div>' +
-    '<span style="font-size:10px;color:#65d9ff;border:1px solid #285078;border-radius:5px;padding:4px 7px">NSE DATA</span></div>' +
-    '<div style="font-size:10px;color:#9db4d0;margin:8px 0">हर सेल में उस तारीख का कुल Net Position (Long − Short) · ' + esc(rangeLabel) + '</div>' +
-    '<div style="overflow-x:auto;max-width:100%;border:1px solid #203653;border-radius:8px;-webkit-overflow-scrolling:touch">' +
-    '<table style="border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:11px"><thead><tr>' +
-    '<th style="position:sticky;left:0;z-index:2;background:#142541;text-align:left;padding:7px;min-width:76px;color:#a9c8e8">GROUP</th>' + headings +
+  return '<div style="margin-top:10px">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px">' +
+    '<div><div style="font-size:12px;font-weight:900;color:#dceeff;letter-spacing:.3px">CLIENT FUTURES · PARTICIPANT OI TRACKER</div>' +
+    '<div class="sub" style="font-size:10px;margin-top:2px">NSE Index Futures · आज + पिछले 15 कारोबारी सत्र</div></div>' +
+    '<span style="font-size:9px;color:#65d9ff;font-weight:800;letter-spacing:.4px">NSE DATA</span></div>' +
+    '<div style="font-size:9px;color:#9db4d0;margin:4px 0 6px">ऊपर दैनिक बदलाव (Δ) · नीचे लगातार जुड़ा कुल Net Position · ' + esc(rangeLabel) + '</div>' +
+    '<div style="overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch">' +
+    '<table style="border-collapse:collapse;width:max-content;min-width:100%;font-size:10px"><thead><tr>' +
+    '<th style="position:sticky;left:0;z-index:2;background:#142541;text-align:left;padding:5px 7px;min-width:66px;color:#a9c8e8;border-bottom:1px solid #29415f">GROUP</th>' + headings +
     '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:10px;color:#9db4d0">' +
-    '<span style="color:#2ecc71;font-weight:800">+ NET LONG</span><span style="color:#ff6678;font-weight:800">− NET SHORT</span><span style="color:#f1c40f;font-weight:800">0 NET FLAT</span>' +
-    '</div><div style="font-size:10px;line-height:1.5;color:#8fa8c5;margin-top:7px">Net Position = Index Futures Long − Index Futures Short. हर तारीख का अपना EOD कुल दिखाया गया है, दैनिक बदलाव नहीं। यह participant positioning का संदर्भ है, बाजार की पक्की दिशा नहीं। डेटा न होने पर अनुमान नहीं दिखेगा।</div>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:9px;color:#9db4d0">' +
+    '<span style="color:#35c98a;font-weight:800">↑ बदलाव बढ़ा / NET LONG</span><span style="color:#ff7885;font-weight:800">↓ बदलाव घटा / NET SHORT</span>' +
+    '</div><div style="font-size:9px;line-height:1.45;color:#8fa8c5;margin-top:5px">संचयी कुल सबसे पुरानी दिखाई गई तारीख के Net Position से शुरू होकर हर सत्र के दैनिक बदलाव को जोड़ता है। दैनिक बदलाव = आज का Net − पिछले सत्र का Net। इतिहास अधूरा या गणना मेल न खाने पर कुल नहीं दिखाया जाएगा। यह participant positioning है, बाजार की पक्की दिशा नहीं।</div>' +
     '</div>';
 }
 
