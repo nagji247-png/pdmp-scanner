@@ -90,7 +90,7 @@ STOCK_ALIASES = {
 # "again" में "gain" नहीं गिना जाता, क्योंकि वह शब्द के बीच में है।
 POS = {"rally": 2, "rallies": 2, "surge": 2, "record high": 2, "bullish": 2, "gain": 1,
        "jump": 1, "rise": 1, "rose": 1, "climb": 1, "rebound": 1, "higher": 1, "profit": 1,
-       "beat": 1, "upgrade": 2, "buy": 1, "soar": 2, "outperform": 2, "advance": 1}
+       "beat": 1, "upgrade": 2, "buy": 1}
 NEG = {"crash": 2, "slump": 2, "bearish": 2, "plunge": 2, "tumble": 2, "fall": 1, "fell": 1,
        "slid": 1, "slip": 1, "dip": 1, "drag": 1, "loss": 1, "drop": 1, "decline": 1,
        "weigh": 1, "lower": 1, "sell-off": 2, "selloff": 2, "downgrade": 2, "miss": 1}
@@ -125,24 +125,8 @@ TERM_CHUNK = 4
 MIN_SIDE_PCT = 0.01
 TRENDS_RETRIES = 1  # 429 पर उसी स्लॉट में अतिरिक्त retry नहीं
 TRENDS_MAX_AGE_MINUTES = 180  # asset-specific snapshots की सीमा
-NEWS_FETCH_COOLDOWN_MINUTES = 30  # Google News RSS cooldown
-NEWS_HEADLINE_LIMIT = 8  # Maximum headlines retained for each instrument card
-# Run focused backup searches only when the primary RSS result is thin or stale.
-# These broaden discovery without filtering out otherwise valid headlines.
-NEWS_FALLBACK_QUERIES = {
-    "NIFTY": [
-        '"Nifty 50" market news India today',
-        '"Nifty 50" stocks earnings FII news',
-    ],
-    "SENSEX": [
-        '"BSE Sensex" market news today India',
-        'Sensex BSE stocks market news India',
-    ],
-    "BANKNIFTY": [
-        '"Bank Nifty" market news today India',
-        '"Nifty Bank" banking stocks news India',
-    ],
-}
+NEWS_FETCH_COOLDOWN_MINUTES = 45  # Google News RSS cooldown
+NEWS_HEADLINE_LIMIT = 12  # Maximum headlines retained for each instrument card
 # बाज़ार पर असर वाली ट्रेंडिंग खबरें: हर विषय की एक खोज
 MARKET_NEWS_TOPICS = [
     ("भारतीय बाज़ार", "India stock market Nifty Sensex today"),
@@ -375,14 +359,10 @@ def headline_score(text):
     total = 0
     for words, sign in ((POS, 1), (NEG, -1)):
         for k, v in words.items():
-            # "weigh" is a verb, not the noun "weight"; plain prefix matching
-            # otherwise labels headlines about sector weight as bearish.
-            pattern = r"(?<![a-z])weigh(?:s|ed|ing)?\b" if k == "weigh" else r"(?<![a-z])" + re.escape(k)
-            for m in re.finditer(pattern, t):
+            for m in re.finditer(r"(?<![a-z])" + re.escape(k), t):
                 negated = re.search(NEG_WORD_RE, t[:m.start()])
                 total += -sign * v if negated else sign * v
     return total
-
 
 def _title_tokens(t):
     return set(re.findall(r"[a-z]{3,}", t.lower()))
@@ -405,22 +385,9 @@ def dedupe_heads(heads):
     return [h for _, h in kept]
 
 
-def select_news_headlines(headlines, now_utc=None):
-    """Prefer the newest headlines, but do not hide older/undated news.
-
-    The 24-hour window is used for discovery and experimental diagnostics, not
-    as a hard display cutoff. Keep up to eight available stories, newest first.
-    """
-    def published_key(headline):
-        published = parse_utc_timestamp(headline.get("published_at")) if isinstance(headline, dict) else None
-        return (published is None, -(published.timestamp()) if published is not None else 0)
-
-    ordered = sorted(
-        [headline for headline in (headlines or []) if isinstance(headline, dict)],
-        key=published_key,
-    )
-    return ordered[:NEWS_HEADLINE_LIMIT]
-
+def select_news_headlines(headlines):
+    """Keep the configured number of newest, already-deduplicated headlines for display."""
+    return list(headlines or [])[:NEWS_HEADLINE_LIMIT]
 
 def weighted_score(heads):
     """हर खबर का वज़न = स्रोत-वज़न × ताज़गी-वज़न। पूरे इंस्ट्रूमेंट का स्कोर औसत × 5।"""
@@ -1494,9 +1461,6 @@ def refresh_news_headline_ages(headlines, now_utc):
         if not isinstance(headline, dict):
             continue
         item = dict(headline)
-        # Recompute sentiment from the publisher title on every refresh, including
-        # cached headlines. Older cached score fields may predate vocabulary fixes.
-        item["score"] = headline_score(str(item.get("title") or ""))
         published = parse_utc_timestamp(item.get("published_at"))
         if published is None:
             item["age_h"] = None
@@ -1506,13 +1470,8 @@ def refresh_news_headline_ages(headlines, now_utc):
         refreshed.append(item)
     return refreshed
 
-
-def fetch_news_snapshot(query, previous_item=None, now_utc=None, extra_queries=None):
-    """Fetch primary RSS headlines and broaden discovery when results are thin or stale.
-
-    Extra searches are deliberately conditional to limit RSS load. All valid returned
-    headlines remain eligible; no hard age cutoff is applied here.
-    """
+def fetch_news_snapshot(query, previous_item=None, now_utc=None):
+    """Fetch headlines at most once per cooldown; preserve prior headlines on RSS errors."""
     now = now_utc or dt.datetime.now(dt.timezone.utc)
     if now.tzinfo is None:
         now = now.replace(tzinfo=dt.timezone.utc)
@@ -1529,48 +1488,10 @@ def fetch_news_snapshot(query, previous_item=None, now_utc=None, extra_queries=N
         }
 
     try:
-        primary = fetch_news(query)
-        primary = dedupe_heads(primary)
-        latest_age = min(
-            (float(h.get("age_h")) for h in primary if h.get("age_h") is not None),
-            default=None,
-        )
-        fresh = refresh_news_headline_ages(list(primary), now)
+        fresh = fetch_news(query)
         fresh = dedupe_heads(fresh)
-
-        def recent_count(items):
-            return sum(
-                1 for headline in items
-                if _timestamped_news_age_hours(headline, now) is not None
-            )
-
-        # A long RSS feed can still contain only 1–3 current stories followed
-        # by yesterday's articles. Broaden based on usable recent stories,
-        # not the raw feed length. Stop as soon as the card has eight recent
-        # headlines so we do not make unnecessary Google News requests.
-        should_broaden = recent_count(fresh) < NEWS_HEADLINE_LIMIT
-        fallback_successes = 0
-        if should_broaden:
-            for fallback_query in list(extra_queries or [])[:2]:
-                try:
-                    extra = fetch_news(fallback_query)
-                    if extra:
-                        fresh = dedupe_heads(fresh + refresh_news_headline_ages(extra, now))
-                        fallback_successes += 1
-                    if recent_count(fresh) >= NEWS_HEADLINE_LIMIT:
-                        break
-                except Exception as fallback_exc:
-                    print(
-                        f"NEWS_FALLBACK_FAILED error={str(fallback_exc)[:140]} "
-                        f"query={fallback_query[:90]!r}"
-                    )
-        fresh.sort(key=lambda h: (h.get("age_h") is None, h.get("age_h") or 0))
         if not fresh:
             raise RuntimeError("Google News RSS returned no headlines")
-        print(
-            f"NEWS_DISCOVERY primary={len(primary)} fallback_successes={fallback_successes} "
-            f"combined={len(fresh)} broadened={should_broaden}"
-        )
         return {
             "headlines": fresh,
             "attempted_at": attempted_at,
@@ -3998,7 +3919,7 @@ def process(name, sym, query, kind, events, today_str, instruments, div_events, 
         compact_ist_time(PRICE_CACHE.get("BTC-USD_DATE")) if sym == "BTC-USD" else None
     )
 
-    news_snapshot = fetch_news_snapshot(query, previous_item=previous_item, now_utc=now_utc, extra_queries=NEWS_FALLBACK_QUERIES.get(name, ()))
+    news_snapshot = fetch_news_snapshot(query, previous_item=previous_item, now_utc=now_utc)
     heads = news_snapshot["headlines"]
     score = weighted_score(heads)
 
