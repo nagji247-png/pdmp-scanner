@@ -3210,11 +3210,12 @@ async function loadClientFuturesValidation() {
   renderClientFuturesValidation(await clientFuturesValidationPromise);
 }
 
-let participantOiPeriod = "1d";
+let participantOiPeriod = 1;
 
 function setParticipantOiPeriod(period) {
-  if (period !== "1d" && period !== "3d") return;
-  participantOiPeriod = period;
+  const value = Number(period);
+  if (!Number.isInteger(value) || value < 1 || value > 15) return;
+  participantOiPeriod = value;
   renderFoPanel(foLast.po, foLast.inst);
 }
 
@@ -3223,6 +3224,27 @@ function renderParticipantFuturesAnalysis(po) {
   if (!po || !po.ok || !participants) {
     return '<div class="hl-meta">NSE participant-wise Index Futures डेटा उपलब्ध नहीं है।</div>';
   }
+
+  // Existing NSE EOD history is a static JSON file; it does not trigger a new NSE/API request.
+  if (!foParticipantHistory && !foParticipantHistoryPromise) {
+    loadFoParticipantHistory().then(() => {
+      if (foLast.po === po) renderFoPanel(foLast.po, foLast.inst);
+    });
+  }
+
+  const records = foParticipantHistory && Array.isArray(foParticipantHistory.records)
+    ? foParticipantHistory.records.filter(record => record && record.date && record.participants)
+        .slice().sort((a, b) => a.date.localeCompare(b.date))
+    : [];
+  const currentDate = po.date || "";
+  let currentIndex = records.findIndex(record => record.date === currentDate);
+  if (currentIndex < 0 && records.length && records[records.length - 1].date === currentDate) {
+    currentIndex = records.length - 1;
+  }
+  const currentRecord = currentIndex >= 0 ? records[currentIndex] : null;
+  const earlierRecord = currentIndex >= participantOiPeriod
+    ? records[currentIndex - participantOiPeriod] : null;
+
   const keys = ["FII", "DII", "PRO", "CLIENT"];
   const labels = {
     FII: "विदेशी संस्थान",
@@ -3231,13 +3253,9 @@ function renderParticipantFuturesAnalysis(po) {
     CLIENT: "क्लाइंट"
   };
   const changeFor = (key, field) => {
-    if (participantOiPeriod === "1d") {
-      const row = po.changes && po.changes.ok && po.changes.by_group && po.changes.by_group[key];
-      return row && row[field] != null && Number.isFinite(Number(row[field])) ? Number(row[field]) : null;
-    }
-    const earlier = po.two_days_ago && po.two_days_ago.participants && po.two_days_ago.participants[key];
-    const current = participants[key];
-    if (!earlier || !current || current[field] == null || earlier[field] == null) return null;
+    const current = currentRecord && currentRecord.participants[key];
+    const earlier = earlierRecord && earlierRecord.participants[key];
+    if (!current || !earlier || current[field] == null || earlier[field] == null) return null;
     const value = Number(current[field]) - Number(earlier[field]);
     return Number.isFinite(value) ? value : null;
   };
@@ -3264,21 +3282,21 @@ function renderParticipantFuturesAnalysis(po) {
       '<div><div style="font-size:10px;color:#8fa8c5">SHORT बदलाव</div><div style="font-size:19px;font-weight:800;color:' + valueTone(shortChange) + ';white-space:nowrap">' + signed(shortChange) + '</div></div>' +
       '</div></div>';
   }).join("");
-  const periodLabel = participantOiPeriod === "1d"
-    ? "पिछले कारोबारी दिन से बदलाव"
-    : "तीन कारोबारी सत्रों का कुल बदलाव";
-  const dateLabel = participantOiPeriod === "1d"
-    ? ((po.changes && po.changes.prev_date) || "पिछला कारोबारी दिन") + " → " + (po.date || "आज")
-    : ((po.two_days_ago && po.two_days_ago.date) || "तीन सत्र पहले") + " → " + (po.date || "आज");
-  const button = (period, label) => '<button type="button" onclick="setParticipantOiPeriod(\'' + period + '\')" style="flex:1;padding:8px 10px;border-radius:7px;border:1px solid ' +
-    (participantOiPeriod === period ? "#24e5ff" : "#31506d") + ';background:' + (participantOiPeriod === period ? "#12334a" : "#0b1730") +
-    ';color:' + (participantOiPeriod === period ? "#8ff3ff" : "#b9c9df") + ';font-size:11px;font-weight:800">' + label + '</button>';
+  const periodLabel = participantOiPeriod + " कारोबारी सत्रों का कुल बदलाव";
+  const dateLabel = earlierRecord && currentRecord
+    ? earlierRecord.date + " → " + currentRecord.date
+    : "इस अवधि के लिए पर्याप्त ऐतिहासिक डेटा उपलब्ध नहीं";
+  const options = Array.from({ length: 15 }, (_, i) => {
+    const days = i + 1;
+    return '<option value="' + days + '"' + (participantOiPeriod === days ? ' selected' : '') + '>' + days + ' DAY' + (days > 1 ? 'S' : '') + '</option>';
+  }).join("");
   return '<div style="margin-top:12px;padding:12px;border:1px solid #21476f;border-radius:12px;background:linear-gradient(145deg,rgba(10,30,57,.95),rgba(9,17,37,.96))">' +
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
     '<div><div style="font-size:13px;font-weight:900;color:#dceeff;letter-spacing:.35px">CLIENT FUTURES · PARTICIPANT OI ANALYSIS</div>' +
     '<div class="sub" style="margin-top:3px">NSE Participant-wise Index Futures</div></div>' +
     '<span style="font-size:10px;color:#65d9ff;border:1px solid #285078;border-radius:5px;padding:4px 7px">NSE DATA</span></div>' +
-    '<div style="display:flex;gap:7px;margin-top:10px">' + button("1d", "1 DAY") + button("3d", "3 DAYS") + '</div>' +
+    '<div style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap"><label for="participantOiPeriodSelect" style="font-size:11px;color:#9db4d0">अवधि चुनें</label>' +
+    '<select id="participantOiPeriodSelect" onchange="setParticipantOiPeriod(this.value)" style="flex:1;min-width:110px;padding:8px 10px;border-radius:7px;border:1px solid #31506d;background:#0b1730;color:#b9eaff;font-size:12px;font-weight:800">' + options + '</select></div>' +
     '<div style="font-size:11px;color:#9db4d0;margin:8px 0 7px">' + periodLabel + ' · ' + esc(dateLabel) + '</div>' +
     '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">' + cards + '</div>' +
     '<div style="font-size:10px;line-height:1.5;color:#8fa8c5;margin-top:9px">Long बढ़े + Short घटे = Bullish झुकाव · Long घटे + Short बढ़े = Bearish झुकाव। दोनों एक ही दिशा में बदलें तो Mixed। यह participant position-change संकेत है, बाजार की पक्की दिशा नहीं।</div>' +
