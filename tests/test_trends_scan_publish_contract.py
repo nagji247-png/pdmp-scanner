@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import crowd_mood_v2
+import fetch_and_score as fas
 
 
 class TrendsScanPublicationContractTests(unittest.TestCase):
@@ -118,6 +119,36 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
         self.assertIn("TRENDS_SCAN_REQUESTED: ${{ steps.trends_slot_selection.outputs.enabled }}", workflow)
         self.assertIn('if [ "$TRENDS_SCAN_REQUESTED" != "true" ]', workflow)
         self.assertIn("This PDMP run owns Google Trends; keeping its current publication.", workflow)
+
+
+    def test_failed_manual_trends_scan_preserves_previous_publication(self):
+        previous_seed = {"requested": False, "ok": False, "terms": []}
+        previous_trends = {
+            "ok": True, "scan_id": "last-success", "scan_trigger": "scheduled",
+            "scheduled_slot_id": "1330", "crowd_terms": [{"term": "nifty", "now": 1}],
+        }
+        seed = fas.build_isolated_crowd_mood_seed(
+            trends=previous_trends, trends_scan=True, fresh_trends={"ok": False, "error": "429"},
+            now_utc=__import__("datetime").datetime(2026, 12, 14, tzinfo=__import__("datetime").timezone.utc),
+            slot_id="", event_name="workflow_dispatch", previous_seed=previous_seed,
+        )
+        self.assertIs(seed["requested"], False)
+        self.assertEqual(seed["status"], "manual_scan_failed_preserved_previous")
+
+    def test_failed_scheduled_trends_scan_requests_failure_publication(self):
+        import datetime as dt
+        now = dt.datetime(2026, 12, 14, tzinfo=dt.timezone.utc)
+        failed_trends = {
+            "ok": False, "scan_id": "scheduled-failure", "scan_trigger": "scheduled",
+            "scheduled_slot_id": "1330", "scan_started_at": now.isoformat(),
+        }
+        seed = fas.build_isolated_crowd_mood_seed(
+            trends=failed_trends, trends_scan=True, fresh_trends={"ok": False, "error": "429"},
+            now_utc=now, slot_id="1330", event_name="schedule", previous_seed=None,
+        )
+        self.assertIs(seed["requested"], True)
+        self.assertIs(seed["ok"], False)
+        self.assertEqual(seed["scan_id"], "scheduled-failure")
 
 
 if __name__ == "__main__":
