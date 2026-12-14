@@ -6850,6 +6850,36 @@ def update_market_signal_history(result):
         json.dump(clean(archive), f, ensure_ascii=False, indent=2, allow_nan=False)
 
 
+def build_isolated_crowd_mood_seed(trends, trends_scan, fresh_trends, now_utc, slot_id, event_name, previous_seed):
+    """Request Crowd Mood publication only for successful scans or failed scheduled slots."""
+    if not trends_scan:
+        return previous_seed if isinstance(previous_seed, dict) else {"requested": False, "ok": False, "terms": []}
+
+    successful = isinstance(fresh_trends, dict) and fresh_trends.get("ok") is True
+    if not successful and event_name == "workflow_dispatch":
+        # Manual failures do not replace or invalidate the previous scheduled/manual publication.
+        return {
+            "requested": False, "ok": False,
+            "status": "manual_scan_failed_preserved_previous",
+            "scan_id": os.getenv("TRENDS_SCAN_ID") or now_utc.isoformat(),
+        }
+
+    terms = trends.get("crowd_terms") if isinstance(trends.get("crowd_terms"), list) else []
+    return {
+        "requested": True,
+        "request_token": now_utc.isoformat(),
+        "scan_id": trends.get("scan_id") or os.getenv("TRENDS_SCAN_ID", ""),
+        "scan_started_at": trends.get("scan_started_at") or now_utc.isoformat(),
+        "scan_trigger": trends.get("scan_trigger") or (
+            "manual" if event_name == "workflow_dispatch" else "scheduled"
+        ),
+        "scheduled_slot_id": slot_id or None,
+        "ok": successful and len(terms) == 35,
+        "source_data_time": trends.get("source_data_time") or trends.get("as_of"),
+        "terms": terms,
+    }
+
+
 def main():
     global SKIP_EVENTS
     mcx_updated = refresh_mcx_market_watch_quotes()
@@ -7189,22 +7219,26 @@ def main():
             trends["scheduled_slot_id"] = slot_id or None
             trends["refresh_policy_hours"] = None
         else:
-            # A failed scheduled/manual attempt must never resurrect the previous
-            # successful reading. The next-slot visibility rule is enforced by
-            # the shared dashboard gate; this run publishes an explicit failure.
             prior_error = fresh_trends.get("error", "Google Trends की नई reading उपलब्ध नहीं")
-            trends = {
-                "ok": False, "stale": False, "cached": False,
-                "error": prior_error,
-                "scan_status": "failed",
-                "scan_id": os.getenv("TRENDS_SCAN_ID") or now_utc.isoformat(),
-                "scan_started_at": now_utc.isoformat(),
-                "scan_trigger": (
-                    "manual" if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" else "scheduled"
-                ),
-                "scheduled_slot_id": slot_id or None,
-            }
-            print("GOOGLE_TRENDS_REFRESH_FAILED: previous reading deliberately hidden")
+            manual_attempt = os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
+            if manual_attempt and previous_trends.get("ok") and previous_trends_has_scores and not previous_trends_all_zero:
+                # A failed manual attempt is not the next scheduled slot.
+                # Keep the last successful publication; the Dashboard's existing
+                # slot boundary will expire it at the next scheduled Trends time.
+                trends = dict(previous_trends)
+                print("GOOGLE_TRENDS_MANUAL_FAILED: preserving previous reading until next scheduled slot")
+            else:
+                # A failed scheduled slot must hide the previous reading.
+                trends = {
+                    "ok": False, "stale": False, "cached": False,
+                    "error": prior_error,
+                    "scan_status": "failed",
+                    "scan_id": os.getenv("TRENDS_SCAN_ID") or now_utc.isoformat(),
+                    "scan_started_at": now_utc.isoformat(),
+                    "scan_trigger": "scheduled",
+                    "scheduled_slot_id": slot_id or None,
+                }
+                print("GOOGLE_TRENDS_SCHEDULED_FAILED: previous reading deliberately hidden")
     elif previous_trends.get("ok") and previous_trends_has_scores and not previous_trends_all_zero:
         trends = dict(previous_trends)
         trends["cached"] = True
@@ -7311,25 +7345,14 @@ def main():
     # can select an external Trends source. Supplemental phrases run in this same scheduled PDMP job.
     # Only a genuinely new successful scan may request Crowd Mood/Trap recomputation.
     # A failed scheduled attempt keeps the previous three-panel snapshot untouched.
-    isolated_crowd_mood_seed = (
-        {
-            "requested": True,
-            "request_token": now_utc.isoformat(),
-            "scan_id": trends.get("scan_id") or os.getenv("TRENDS_SCAN_ID", ""),
-            "scan_started_at": trends.get("scan_started_at") or now_utc.isoformat(),
-            "scan_trigger": trends.get("scan_trigger") or (
-                "manual" if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" else "scheduled"
-            ),
-            "scheduled_slot_id": slot_id or None,
-            "ok": bool(trends_scan and trends.get("ok") and not trends.get("cached")
-                       and isinstance(trends.get("crowd_terms"), list)),
-            "source_data_time": trends.get("source_data_time") or trends.get("as_of"),
-            "terms": trends.get("crowd_terms") if isinstance(trends.get("crowd_terms"), list) else [],
-        }
-        if trends_scan else
-        previous.get("crowd_mood_seed")
-        if isinstance(previous.get("crowd_mood_seed"), dict)
-        else {"requested": False, "ok": False, "terms": []}
+    isolated_crowd_mood_seed = build_isolated_crowd_mood_seed(
+        trends=trends,
+        trends_scan=trends_scan,
+        fresh_trends=fresh_trends if trends_scan else {},
+        now_utc=now_utc,
+        slot_id=slot_id,
+        event_name=os.getenv("GITHUB_EVENT_NAME", ""),
+        previous_seed=previous.get("crowd_mood_seed"),
     )
 
     external_trends = normalize_external_crowd_mood(
