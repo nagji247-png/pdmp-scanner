@@ -3236,51 +3236,47 @@ function renderParticipantFuturesAnalysis(po) {
     CLIENT: "क्लाइंट"
   };
   const signed = value => value == null ? "—" : (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toLocaleString("en-IN");
-  const classify = (longChange, shortChange) => {
-    if (longChange == null || shortChange == null) return { text: "DATA N/A", arrow: "—", tone: "neutral" };
-    if (longChange > 0 && shortChange < 0) return { text: "BULLISH", arrow: "↑", tone: "bull" };
-    if (longChange < 0 && shortChange > 0) return { text: "BEARISH", arrow: "↓", tone: "bear" };
-    return { text: "MIXED", arrow: "↔", tone: "neutral" };
-  };
   const dateShort = value => {
     if (!value) return "—";
     const parts = value.split("-");
     return parts.length === 3 ? parts[2] + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(parts[1])-1] : value;
   };
+  // आज + पिछले 15 कारोबारी सत्र: हर कॉलम में उस तारीख का actual Net Position.
   const columns = Array.from({ length: 16 }, (_, offset) => {
     const index = currentIndex - offset;
     const current = index >= 0 ? records[index] : null;
-    const previous = index > 0 ? records[index - 1] : null;
     return {
       date: current ? current.date : null,
       label: offset === 0 ? "आज" : "−" + offset,
-      current,
-      previous
+      current
     };
   });
-  const valueFor = (column, key, field) => {
-    const now = column.current && column.current.participants && column.current.participants[key];
-    const before = column.previous && column.previous.participants && column.previous.participants[key];
-    if (!now || !before || now[field] == null || before[field] == null) return null;
-    const value = Number(now[field]) - Number(before[field]);
-    return Number.isFinite(value) ? value : null;
+  const netFor = (column, key) => {
+    const row = column.current && column.current.participants && column.current.participants[key];
+    if (!row) return null;
+    const longValue = Number(row.future_index_long);
+    const shortValue = Number(row.future_index_short);
+    if (!Number.isFinite(longValue) || !Number.isFinite(shortValue)) return null;
+    const net = longValue - shortValue;
+    return Number.isFinite(net) ? net : null;
   };
-  const toneColor = tone => tone === "bull" ? "#2ecc71" : tone === "bear" ? "#ff6678" : "#f1c40f";
   const rows = keys.map(key => {
     const cells = columns.map(column => {
-      const longChange = valueFor(column, key, "future_index_long");
-      const shortChange = valueFor(column, key, "future_index_short");
-      const signal = classify(longChange, shortChange);
-      const color = toneColor(signal.tone);
+      const row = column.current && column.current.participants && column.current.participants[key];
+      const net = netFor(column, key);
+      const longValue = row && Number.isFinite(Number(row.future_index_long)) ? Number(row.future_index_long) : null;
+      const shortValue = row && Number.isFinite(Number(row.future_index_short)) ? Number(row.future_index_short) : null;
+      const tone = net == null ? "neutral" : net > 0 ? "bull" : net < 0 ? "bear" : "neutral";
+      const color = tone === "bull" ? "#2ecc71" : tone === "bear" ? "#ff6678" : "#f1c40f";
+      const tint = tone === "bull" ? "rgba(46,204,113,.13)" : tone === "bear" ? "rgba(255,102,120,.13)" : "rgba(241,196,15,.10)";
+      const edge = tone === "bull" ? "#2ecc71" : tone === "bear" ? "#ff6678" : "#c5a63b";
+      const status = net == null ? "DATA N/A" : net > 0 ? "NET LONG" : net < 0 ? "NET SHORT" : "NET FLAT";
       const title = column.date
-        ? column.date + " · Long " + signed(longChange) + " · Short " + signed(shortChange) + " · " + signal.text
+        ? column.date + " · Long " + signed(longValue) + " · Short " + signed(shortValue) + " · Net " + signed(net)
         : "इस तारीख का NSE इतिहास उपलब्ध नहीं";
-      const tint = signal.tone === "bull" ? "rgba(46,204,113,.13)" : signal.tone === "bear" ? "rgba(255,102,120,.13)" : "rgba(241,196,15,.10)";
-      const edge = signal.tone === "bull" ? "#2ecc71" : signal.tone === "bear" ? "#ff6678" : "#c5a63b";
-      return '<td title="' + esc(title) + '" style="min-width:105px;padding:7px 6px;text-align:center;border-bottom:1px solid #203653;border-right:1px solid #1b2d48;white-space:nowrap;background:' + tint + ';box-shadow:inset 0 2px 0 ' + edge + '">' +
-        '<div style="display:inline-block;font-size:10px;font-weight:900;letter-spacing:.25px;color:' + color + ';padding:3px 7px;border-radius:10px;background:rgba(0,0,0,.20)">' + signal.arrow + ' ' + signal.text + '</div>' +
-        '<div style="font-size:10px;color:#d7e5f5;margin-top:6px">L <b>' + signed(longChange) + '</b></div>' +
-        '<div style="font-size:10px;color:#d7e5f5">S <b>' + signed(shortChange) + '</b></div></td>';
+      return '<td title="' + esc(title) + '" style="min-width:105px;padding:8px 6px;text-align:center;border-bottom:1px solid #203653;border-right:1px solid #1b2d48;white-space:nowrap;background:' + tint + ';box-shadow:inset 0 2px 0 ' + edge + '">' +
+        '<div style="font-size:9px;font-weight:900;letter-spacing:.25px;color:' + color + '">' + status + '</div>' +
+        '<div style="font-size:12px;font-weight:900;color:#e8f5ff;margin-top:5px">' + signed(net) + '</div></td>';
     }).join("");
     return '<tr><th scope="row" style="position:sticky;left:0;z-index:1;background:#101d34;text-align:left;padding:8px;border-bottom:1px solid #203653;min-width:76px">' +
       '<div style="font-size:13px;font-weight:900;color:#e8f5ff">' + key + '</div><div style="font-size:9px;color:#8fa8c5;font-weight:400">' + labels[key] + '</div></th>' + cells + '</tr>';
@@ -3297,14 +3293,14 @@ function renderParticipantFuturesAnalysis(po) {
     '<div><div style="font-size:13px;font-weight:900;color:#dceeff;letter-spacing:.35px">CLIENT FUTURES · PARTICIPANT OI ANALYSIS</div>' +
     '<div class="sub" style="margin-top:3px">NSE Participant-wise Index Futures · आज + पिछले 15 कारोबारी सत्र</div></div>' +
     '<span style="font-size:10px;color:#65d9ff;border:1px solid #285078;border-radius:5px;padding:4px 7px">NSE DATA</span></div>' +
-    '<div style="font-size:10px;color:#9db4d0;margin:8px 0">हर सेल में उस कारोबारी दिन का Long Δ / Short Δ और संकेत · ' + esc(rangeLabel) + '</div>' +
+    '<div style="font-size:10px;color:#9db4d0;margin:8px 0">हर सेल में उस तारीख का कुल Net Position (Long − Short) · ' + esc(rangeLabel) + '</div>' +
     '<div style="overflow-x:auto;max-width:100%;border:1px solid #203653;border-radius:8px;-webkit-overflow-scrolling:touch">' +
     '<table style="border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:11px"><thead><tr>' +
     '<th style="position:sticky;left:0;z-index:2;background:#142541;text-align:left;padding:7px;min-width:76px;color:#a9c8e8">GROUP</th>' + headings +
     '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:10px;color:#9db4d0">' +
-    '<span style="color:#2ecc71;font-weight:800">↑ BULLISH</span><span style="color:#ff6678;font-weight:800">↓ BEARISH</span><span style="color:#f1c40f;font-weight:800">↔ MIXED</span>' +
-    '</div><div style="font-size:10px;line-height:1.5;color:#8fa8c5;margin-top:7px">हर दिन का बदलाव पिछले उपलब्ध NSE कारोबारी सत्र से निकाला गया है। यह participant position-change संकेत है, बाजार की पक्की दिशा नहीं। डेटा न होने पर अनुमान नहीं दिखेगा।</div>' +
+    '<span style="color:#2ecc71;font-weight:800">+ NET LONG</span><span style="color:#ff6678;font-weight:800">− NET SHORT</span><span style="color:#f1c40f;font-weight:800">0 NET FLAT</span>' +
+    '</div><div style="font-size:10px;line-height:1.5;color:#8fa8c5;margin-top:7px">Net Position = Index Futures Long − Index Futures Short. हर तारीख का अपना EOD कुल दिखाया गया है, दैनिक बदलाव नहीं। यह participant positioning का संदर्भ है, बाजार की पक्की दिशा नहीं। डेटा न होने पर अनुमान नहीं दिखेगा।</div>' +
     '</div>';
 }
 
