@@ -3210,15 +3210,6 @@ async function loadClientFuturesValidation() {
   renderClientFuturesValidation(await clientFuturesValidationPromise);
 }
 
-let participantOiPeriod = 1;
-
-function setParticipantOiPeriod(period) {
-  const value = Number(period);
-  if (!Number.isInteger(value) || value < 1 || value > 15) return;
-  participantOiPeriod = value;
-  renderFoPanel(foLast.po, foLast.inst);
-}
-
 function renderParticipantFuturesAnalysis(po) {
   const participants = po && po.participants;
   if (!po || !po.ok || !participants) {
@@ -3236,15 +3227,7 @@ function renderParticipantFuturesAnalysis(po) {
     ? foParticipantHistory.records.filter(record => record && record.date && record.participants)
         .slice().sort((a, b) => a.date.localeCompare(b.date))
     : [];
-  const currentDate = po.date || "";
-  let currentIndex = records.findIndex(record => record.date === currentDate);
-  if (currentIndex < 0 && records.length && records[records.length - 1].date === currentDate) {
-    currentIndex = records.length - 1;
-  }
-  const currentRecord = currentIndex >= 0 ? records[currentIndex] : null;
-  const earlierRecord = currentIndex >= participantOiPeriod
-    ? records[currentIndex - participantOiPeriod] : null;
-
+  const currentIndex = records.findIndex(record => record.date === (po.date || ""));
   const keys = ["FII", "DII", "PRO", "CLIENT"];
   const labels = {
     FII: "विदेशी संस्थान",
@@ -3252,54 +3235,74 @@ function renderParticipantFuturesAnalysis(po) {
     PRO: "प्रोप्राइटरी ट्रेडर",
     CLIENT: "क्लाइंट"
   };
-  const changeFor = (key, field) => {
-    const current = currentRecord && currentRecord.participants[key];
-    const earlier = earlierRecord && earlierRecord.participants[key];
-    if (!current || !earlier || current[field] == null || earlier[field] == null) return null;
-    const value = Number(current[field]) - Number(earlier[field]);
-    return Number.isFinite(value) ? value : null;
-  };
   const signed = value => value == null ? "—" : (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toLocaleString("en-IN");
   const classify = (longChange, shortChange) => {
-    if (longChange == null || shortChange == null) return { text: "डेटा नहीं", tone: "neutral" };
-    if (longChange > 0 && shortChange < 0) return { text: "BULLISH", tone: "bull" };
-    if (longChange < 0 && shortChange > 0) return { text: "BEARISH", tone: "bear" };
-    return { text: "MIXED", tone: "neutral" };
+    if (longChange == null || shortChange == null) return { text: "DATA N/A", arrow: "—", tone: "neutral" };
+    if (longChange > 0 && shortChange < 0) return { text: "BULLISH", arrow: "↑", tone: "bull" };
+    if (longChange < 0 && shortChange > 0) return { text: "BEARISH", arrow: "↓", tone: "bear" };
+    return { text: "MIXED", arrow: "↔", tone: "neutral" };
   };
-  const cards = keys.map(key => {
-    const longChange = changeFor(key, "future_index_long");
-    const shortChange = changeFor(key, "future_index_short");
-    const signal = classify(longChange, shortChange);
-    const tone = signal.tone === "bull" ? "#2ecc71" : signal.tone === "bear" ? "#ff6678" : "#f1c40f";
-    const valueTone = value => value == null ? "#8a90a8" : value > 0 ? "#2ecc71" : value < 0 ? "#ff6678" : "#aab";
-    return '<div style="background:#111b32;border:1px solid #244363;border-radius:10px;padding:10px;min-width:0">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
-      '<b style="font-size:13px;color:#e8f5ff">' + key + '</b>' +
-      '<span style="font-size:10px;font-weight:800;letter-spacing:.4px;color:' + tone + ';border:1px solid ' + tone + ';border-radius:5px;padding:3px 6px">' + signal.text + '</span></div>' +
-      '<div style="font-size:10px;color:#8fa8c5;margin-top:2px">' + labels[key] + '</div>' +
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">' +
-      '<div><div style="font-size:10px;color:#8fa8c5">LONG बदलाव</div><div style="font-size:19px;font-weight:800;color:' + valueTone(longChange) + ';white-space:nowrap">' + signed(longChange) + '</div></div>' +
-      '<div><div style="font-size:10px;color:#8fa8c5">SHORT बदलाव</div><div style="font-size:19px;font-weight:800;color:' + valueTone(shortChange) + ';white-space:nowrap">' + signed(shortChange) + '</div></div>' +
-      '</div></div>';
+  const dateShort = value => {
+    if (!value) return "—";
+    const parts = value.split("-");
+    return parts.length === 3 ? parts[2] + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(parts[1])-1] : value;
+  };
+  const columns = Array.from({ length: 16 }, (_, offset) => {
+    const index = currentIndex - offset;
+    const current = index >= 0 ? records[index] : null;
+    const previous = index > 0 ? records[index - 1] : null;
+    return {
+      date: current ? current.date : null,
+      label: offset === 0 ? "आज" : offset + "D",
+      current,
+      previous
+    };
+  });
+  const valueFor = (column, key, field) => {
+    const now = column.current && column.current.participants && column.current.participants[key];
+    const before = column.previous && column.previous.participants && column.previous.participants[key];
+    if (!now || !before || now[field] == null || before[field] == null) return null;
+    const value = Number(now[field]) - Number(before[field]);
+    return Number.isFinite(value) ? value : null;
+  };
+  const toneColor = tone => tone === "bull" ? "#2ecc71" : tone === "bear" ? "#ff6678" : "#f1c40f";
+  const rows = keys.map(key => {
+    const cells = columns.map(column => {
+      const longChange = valueFor(column, key, "future_index_long");
+      const shortChange = valueFor(column, key, "future_index_short");
+      const signal = classify(longChange, shortChange);
+      const color = toneColor(signal.tone);
+      const title = column.date
+        ? column.date + " · Long " + signed(longChange) + " · Short " + signed(shortChange) + " · " + signal.text
+        : "इस तारीख का NSE इतिहास उपलब्ध नहीं";
+      return '<td title="' + esc(title) + '" style="min-width:105px;padding:7px 6px;text-align:center;border-bottom:1px solid #203653;border-right:1px solid #1b2d48;white-space:nowrap">' +
+        '<div style="font-size:13px;font-weight:900;color:' + color + '">' + signal.arrow + ' ' + signal.text + '</div>' +
+        '<div style="font-size:10px;color:#8fa8c5;margin-top:4px">L ' + signed(longChange) + '</div>' +
+        '<div style="font-size:10px;color:#8fa8c5">S ' + signed(shortChange) + '</div></td>';
+    }).join("");
+    return '<tr><th scope="row" style="position:sticky;left:0;z-index:1;background:#101d34;text-align:left;padding:8px;border-bottom:1px solid #203653;min-width:76px">' +
+      '<div style="font-size:13px;font-weight:900;color:#e8f5ff">' + key + '</div><div style="font-size:9px;color:#8fa8c5;font-weight:400">' + labels[key] + '</div></th>' + cells + '</tr>';
   }).join("");
-  const periodLabel = participantOiPeriod + " कारोबारी सत्रों का कुल बदलाव";
-  const dateLabel = earlierRecord && currentRecord
-    ? earlierRecord.date + " → " + currentRecord.date
-    : "इस अवधि के लिए पर्याप्त ऐतिहासिक डेटा उपलब्ध नहीं";
-  const options = Array.from({ length: 15 }, (_, i) => {
-    const days = i + 1;
-    return '<option value="' + days + '"' + (participantOiPeriod === days ? ' selected' : '') + '>' + days + ' DAY' + (days > 1 ? 'S' : '') + '</option>';
-  }).join("");
+  const headings = columns.map(column =>
+    '<th style="min-width:105px;padding:7px 6px;text-align:center;background:#142541;color:#a9c8e8;font-size:10px;border-right:1px solid #203653;white-space:nowrap">' +
+    '<div>' + column.label + '</div><div style="font-weight:500;margin-top:2px">' + dateShort(column.date) + '</div></th>'
+  ).join("");
+  const rangeLabel = currentIndex >= 0
+    ? dateShort(records[Math.max(0, currentIndex - 15)].date) + " से " + dateShort(records[currentIndex].date)
+    : "इतिहास में आज की तारीख का रिकॉर्ड नहीं मिला";
   return '<div style="margin-top:12px;padding:12px;border:1px solid #21476f;border-radius:12px;background:linear-gradient(145deg,rgba(10,30,57,.95),rgba(9,17,37,.96))">' +
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
     '<div><div style="font-size:13px;font-weight:900;color:#dceeff;letter-spacing:.35px">CLIENT FUTURES · PARTICIPANT OI ANALYSIS</div>' +
-    '<div class="sub" style="margin-top:3px">NSE Participant-wise Index Futures</div></div>' +
+    '<div class="sub" style="margin-top:3px">NSE Participant-wise Index Futures · आज + पिछले 15 कारोबारी सत्र</div></div>' +
     '<span style="font-size:10px;color:#65d9ff;border:1px solid #285078;border-radius:5px;padding:4px 7px">NSE DATA</span></div>' +
-    '<div style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap"><label for="participantOiPeriodSelect" style="font-size:11px;color:#9db4d0">अवधि चुनें</label>' +
-    '<select id="participantOiPeriodSelect" onchange="setParticipantOiPeriod(this.value)" style="flex:1;min-width:110px;padding:8px 10px;border-radius:7px;border:1px solid #31506d;background:#0b1730;color:#b9eaff;font-size:12px;font-weight:800">' + options + '</select></div>' +
-    '<div style="font-size:11px;color:#9db4d0;margin:8px 0 7px">' + periodLabel + ' · ' + esc(dateLabel) + '</div>' +
-    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">' + cards + '</div>' +
-    '<div style="font-size:10px;line-height:1.5;color:#8fa8c5;margin-top:9px">Long बढ़े + Short घटे = Bullish झुकाव · Long घटे + Short बढ़े = Bearish झुकाव। दोनों एक ही दिशा में बदलें तो Mixed। यह participant position-change संकेत है, बाजार की पक्की दिशा नहीं।</div>' +
+    '<div style="font-size:10px;color:#9db4d0;margin:8px 0">हर सेल में उस कारोबारी दिन का Long Δ / Short Δ और संकेत · ' + esc(rangeLabel) + '</div>' +
+    '<div style="overflow-x:auto;max-width:100%;border:1px solid #203653;border-radius:8px;-webkit-overflow-scrolling:touch">' +
+    '<table style="border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:11px"><thead><tr>' +
+    '<th style="position:sticky;left:0;z-index:2;background:#142541;text-align:left;padding:7px;min-width:76px;color:#a9c8e8">GROUP</th>' + headings +
+    '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:10px;color:#9db4d0">' +
+    '<span style="color:#2ecc71;font-weight:800">↑ BULLISH</span><span style="color:#ff6678;font-weight:800">↓ BEARISH</span><span style="color:#f1c40f;font-weight:800">↔ MIXED</span>' +
+    '</div><div style="font-size:10px;line-height:1.5;color:#8fa8c5;margin-top:7px">हर दिन का बदलाव पिछले उपलब्ध NSE कारोबारी सत्र से निकाला गया है। यह participant position-change संकेत है, बाजार की पक्की दिशा नहीं। डेटा न होने पर अनुमान नहीं दिखेगा।</div>' +
     '</div>';
 }
 
