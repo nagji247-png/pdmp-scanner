@@ -37,9 +37,9 @@ from nifty_premium_radar import build_previous_session_levels
 # ---- इंडेक्स और कमोडिटी ----
 # (yfinance सिंबल, न्यूज़ खोज शब्द)
 INDEXES = {
-    "NIFTY": ("^NSEI", '"Nifty 50" OR "Nifty 50 stocks" OR "Nifty index" OR "Nifty 50 companies"'),
-    "SENSEX": ("^BSESN", '"BSE Sensex" OR "Sensex index" OR "Sensex stocks" OR "BSE 30 companies"'),
-    "BANKNIFTY": ("^NSEBANK", '"Bank Nifty" OR "Nifty Bank" OR "Bank Nifty stocks" OR "banking shares India"'),
+    "NIFTY": ("^NSEI", '"Nifty 50" OR Nifty index OR Nifty 50 stocks India'),
+    "SENSEX": ("^BSESN", '"BSE Sensex" OR Sensex index India'),
+    "BANKNIFTY": ("^NSEBANK", '"Bank Nifty" OR Nifty Bank index OR banking index India'),
     "USDINR": ("INR=X", "USD INR exchange rate India"),
     "GOLD": ("GC=F", "gold price"),
     "SILVER": ("SI=F", "silver price"),
