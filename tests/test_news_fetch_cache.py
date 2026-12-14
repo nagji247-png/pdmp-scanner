@@ -35,8 +35,12 @@ class NewsFetchCacheTests(unittest.TestCase):
 
     def test_reference_headline_vocabulary_and_negation_are_used(self):
         self.assertEqual(
-            headline_score("Nifty soars as banking shares outperform; advances continue"),
+            headline_score("Nifty rally as banking shares gain; upgrade recommendation"),
             5,
+        )
+        self.assertEqual(
+            headline_score("Nifty soars as shares outperform; advances continue"),
+            0,
         )
         self.assertEqual(headline_score("BFSI Weight in Nifty 50 Rises to 38.1%"), 0)
         self.assertEqual(headline_score("Costs weigh on bank shares"), -1)
