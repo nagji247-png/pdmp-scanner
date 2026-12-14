@@ -46,13 +46,19 @@ class NewsFetchCacheTests(unittest.TestCase):
         self.assertEqual(headline_score("Costs weigh on bank shares"), -1)
         self.assertEqual(headline_score("Nifty fails to rally"), -2)
 
-    def test_index_news_queries_cover_each_index_and_related_shares(self):
-        self.assertIn("Nifty 50 stocks", INDEXES["NIFTY"][1])
-        self.assertIn("Nifty 50 companies", INDEXES["NIFTY"][1])
-        self.assertIn("Sensex stocks", INDEXES["SENSEX"][1])
-        self.assertIn("BSE 30 companies", INDEXES["SENSEX"][1])
-        self.assertIn("Bank Nifty stocks", INDEXES["BANKNIFTY"][1])
-        self.assertIn("banking shares India", INDEXES["BANKNIFTY"][1])
+    def test_index_news_queries_match_original_python_reference_exactly(self):
+        self.assertEqual(
+            INDEXES["NIFTY"][1],
+            '"Nifty 50" OR Nifty index OR Nifty 50 stocks India',
+        )
+        self.assertEqual(
+            INDEXES["SENSEX"][1],
+            '"BSE Sensex" OR Sensex index India',
+        )
+        self.assertEqual(
+            INDEXES["BANKNIFTY"][1],
+            '"Bank Nifty" OR Nifty Bank index OR banking index India',
+        )
 
     def test_card_headlines_keep_newest_feed_order_and_reference_limit(self):
         headlines = [
