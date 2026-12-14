@@ -3253,7 +3253,7 @@ function renderParticipantFuturesAnalysis(po) {
     const previous = index > 0 ? records[index - 1] : null;
     return {
       date: current ? current.date : null,
-      label: offset === 0 ? "आज" : offset + "D",
+      label: offset === 0 ? "आज" : "−" + offset,
       current,
       previous
     };
@@ -3275,10 +3275,12 @@ function renderParticipantFuturesAnalysis(po) {
       const title = column.date
         ? column.date + " · Long " + signed(longChange) + " · Short " + signed(shortChange) + " · " + signal.text
         : "इस तारीख का NSE इतिहास उपलब्ध नहीं";
-      return '<td title="' + esc(title) + '" style="min-width:105px;padding:7px 6px;text-align:center;border-bottom:1px solid #203653;border-right:1px solid #1b2d48;white-space:nowrap">' +
-        '<div style="font-size:13px;font-weight:900;color:' + color + '">' + signal.arrow + ' ' + signal.text + '</div>' +
-        '<div style="font-size:10px;color:#8fa8c5;margin-top:4px">L ' + signed(longChange) + '</div>' +
-        '<div style="font-size:10px;color:#8fa8c5">S ' + signed(shortChange) + '</div></td>';
+      const tint = signal.tone === "bull" ? "rgba(46,204,113,.13)" : signal.tone === "bear" ? "rgba(255,102,120,.13)" : "rgba(241,196,15,.10)";
+      const edge = signal.tone === "bull" ? "#2ecc71" : signal.tone === "bear" ? "#ff6678" : "#c5a63b";
+      return '<td title="' + esc(title) + '" style="min-width:105px;padding:7px 6px;text-align:center;border-bottom:1px solid #203653;border-right:1px solid #1b2d48;white-space:nowrap;background:' + tint + ';box-shadow:inset 0 2px 0 ' + edge + '">' +
+        '<div style="display:inline-block;font-size:10px;font-weight:900;letter-spacing:.25px;color:' + color + ';padding:3px 7px;border-radius:10px;background:rgba(0,0,0,.20)">' + signal.arrow + ' ' + signal.text + '</div>' +
+        '<div style="font-size:10px;color:#d7e5f5;margin-top:6px">L <b>' + signed(longChange) + '</b></div>' +
+        '<div style="font-size:10px;color:#d7e5f5">S <b>' + signed(shortChange) + '</b></div></td>';
     }).join("");
     return '<tr><th scope="row" style="position:sticky;left:0;z-index:1;background:#101d34;text-align:left;padding:8px;border-bottom:1px solid #203653;min-width:76px">' +
       '<div style="font-size:13px;font-weight:900;color:#e8f5ff">' + key + '</div><div style="font-size:9px;color:#8fa8c5;font-weight:400">' + labels[key] + '</div></th>' + cells + '</tr>';
