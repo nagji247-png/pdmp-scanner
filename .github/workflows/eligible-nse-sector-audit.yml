@@ -1,0 +1,37 @@
+name: Eligible universe NSE sector classification audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "0 = all eligible companies missing sector mapping; use 10 for a small test"
+        required: false
+        default: "0"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install isolated NSE HTTP client
+        run: pip install curl_cffi
+      - name: Collect NSE four-level classification
+        env:
+          NSE_SECTOR_AUDIT_LIMIT: ${{ inputs.limit }}
+        run: python scripts/audit_eligible_nse_sectors.py
+      - name: Upload auditable NSE classification results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: eligible-nse-sector-audit
+          path: nse-eligible-sector-audit.json
+          if-no-files-found: warn
+          retention-days: 14
