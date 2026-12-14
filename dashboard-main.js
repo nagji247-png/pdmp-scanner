@@ -3210,6 +3210,81 @@ async function loadClientFuturesValidation() {
   renderClientFuturesValidation(await clientFuturesValidationPromise);
 }
 
+let participantOiPeriod = "1d";
+
+function setParticipantOiPeriod(period) {
+  if (period !== "1d" && period !== "3d") return;
+  participantOiPeriod = period;
+  renderFoPanel(foLast.po, foLast.inst);
+}
+
+function renderParticipantFuturesAnalysis(po) {
+  const participants = po && po.participants;
+  if (!po || !po.ok || !participants) {
+    return '<div class="hl-meta">NSE participant-wise Index Futures डेटा उपलब्ध नहीं है।</div>';
+  }
+  const keys = ["FII", "DII", "PRO", "CLIENT"];
+  const labels = {
+    FII: "विदेशी संस्थान",
+    DII: "घरेलू संस्थान",
+    PRO: "प्रोप्राइटरी ट्रेडर",
+    CLIENT: "क्लाइंट"
+  };
+  const changeFor = (key, field) => {
+    if (participantOiPeriod === "1d") {
+      const row = po.changes && po.changes.ok && po.changes.by_group && po.changes.by_group[key];
+      return row && row[field] != null && Number.isFinite(Number(row[field])) ? Number(row[field]) : null;
+    }
+    const earlier = po.two_days_ago && po.two_days_ago.participants && po.two_days_ago.participants[key];
+    const current = participants[key];
+    if (!earlier || !current || current[field] == null || earlier[field] == null) return null;
+    const value = Number(current[field]) - Number(earlier[field]);
+    return Number.isFinite(value) ? value : null;
+  };
+  const signed = value => value == null ? "—" : (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toLocaleString("en-IN");
+  const classify = (longChange, shortChange) => {
+    if (longChange == null || shortChange == null) return { text: "डेटा नहीं", tone: "neutral" };
+    if (longChange > 0 && shortChange < 0) return { text: "BULLISH", tone: "bull" };
+    if (longChange < 0 && shortChange > 0) return { text: "BEARISH", tone: "bear" };
+    return { text: "MIXED", tone: "neutral" };
+  };
+  const cards = keys.map(key => {
+    const longChange = changeFor(key, "future_index_long");
+    const shortChange = changeFor(key, "future_index_short");
+    const signal = classify(longChange, shortChange);
+    const tone = signal.tone === "bull" ? "#2ecc71" : signal.tone === "bear" ? "#ff6678" : "#f1c40f";
+    const valueTone = value => value == null ? "#8a90a8" : value > 0 ? "#2ecc71" : value < 0 ? "#ff6678" : "#aab";
+    return '<div style="background:#111b32;border:1px solid #244363;border-radius:10px;padding:10px;min-width:0">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
+      '<b style="font-size:13px;color:#e8f5ff">' + key + '</b>' +
+      '<span style="font-size:10px;font-weight:800;letter-spacing:.4px;color:' + tone + ';border:1px solid ' + tone + ';border-radius:5px;padding:3px 6px">' + signal.text + '</span></div>' +
+      '<div style="font-size:10px;color:#8fa8c5;margin-top:2px">' + labels[key] + '</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">' +
+      '<div><div style="font-size:10px;color:#8fa8c5">LONG बदलाव</div><div style="font-size:19px;font-weight:800;color:' + valueTone(longChange) + ';white-space:nowrap">' + signed(longChange) + '</div></div>' +
+      '<div><div style="font-size:10px;color:#8fa8c5">SHORT बदलाव</div><div style="font-size:19px;font-weight:800;color:' + valueTone(shortChange) + ';white-space:nowrap">' + signed(shortChange) + '</div></div>' +
+      '</div></div>';
+  }).join("");
+  const periodLabel = participantOiPeriod === "1d"
+    ? "पिछले कारोबारी दिन से बदलाव"
+    : "तीन कारोबारी सत्रों का कुल बदलाव";
+  const dateLabel = participantOiPeriod === "1d"
+    ? ((po.changes && po.changes.prev_date) || "पिछला कारोबारी दिन") + " → " + (po.date || "आज")
+    : ((po.two_days_ago && po.two_days_ago.date) || "तीन सत्र पहले") + " → " + (po.date || "आज");
+  const button = (period, label) => '<button type="button" onclick="setParticipantOiPeriod(\'' + period + '\')" style="flex:1;padding:8px 10px;border-radius:7px;border:1px solid ' +
+    (participantOiPeriod === period ? "#24e5ff" : "#31506d") + ';background:' + (participantOiPeriod === period ? "#12334a" : "#0b1730") +
+    ';color:' + (participantOiPeriod === period ? "#8ff3ff" : "#b9c9df") + ';font-size:11px;font-weight:800">' + label + '</button>';
+  return '<div style="margin-top:12px;padding:12px;border:1px solid #21476f;border-radius:12px;background:linear-gradient(145deg,rgba(10,30,57,.95),rgba(9,17,37,.96))">' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
+    '<div><div style="font-size:13px;font-weight:900;color:#dceeff;letter-spacing:.35px">CLIENT FUTURES · PARTICIPANT OI ANALYSIS</div>' +
+    '<div class="sub" style="margin-top:3px">NSE Participant-wise Index Futures</div></div>' +
+    '<span style="font-size:10px;color:#65d9ff;border:1px solid #285078;border-radius:5px;padding:4px 7px">NSE DATA</span></div>' +
+    '<div style="display:flex;gap:7px;margin-top:10px">' + button("1d", "1 DAY") + button("3d", "3 DAYS") + '</div>' +
+    '<div style="font-size:11px;color:#9db4d0;margin:8px 0 7px">' + periodLabel + ' · ' + esc(dateLabel) + '</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">' + cards + '</div>' +
+    '<div style="font-size:10px;line-height:1.5;color:#8fa8c5;margin-top:9px">Long बढ़े + Short घटे = Bullish झुकाव · Long घटे + Short बढ़े = Bearish झुकाव। दोनों एक ही दिशा में बदलें तो Mixed। यह participant position-change संकेत है, बाजार की पक्की दिशा नहीं।</div>' +
+    '</div>';
+}
+
 function renderFoPanel(po, instData) {
   foLast = { po: po || null, inst: instData || null };
   const box = document.getElementById("foPanel");
@@ -3309,6 +3384,7 @@ function renderFoPanel(po, instData) {
       ${card("retail", "RETAIL BUILDUP (CLIENT)", retailBody)}
       ${card("inst", "F&amp;O INSTITUTIONAL (FII + DII)", instBody)}
     </div>
+    ${renderParticipantFuturesAnalysis(po)}
     <div id="foDetail"></div>
     <div class="sub" style="margin-top:8px">PCR / OI बदलाव: ${dash} (option chain का स्रोत नहीं जुड़ा)</div>`;
   renderFoDetail();
@@ -3527,7 +3603,11 @@ async function load() {
     renderNews(data.market_news);
     renderSectorMap(data);
     renderNiftyPremiumRadar(data);
-    renderFoPanel(data.participant_oi, data.instruments);
+    const participantOiForFo = data.participant_oi ? {
+      ...data.participant_oi,
+      two_days_ago: data.participant_oi_two_days_ago || null
+    } : null;
+    renderFoPanel(participantOiForFo, data.instruments);
 
     // Load score history in the background, then refresh only the cards that
     // display sparklines. Do not delay the primary dashboard render.
