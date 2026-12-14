@@ -1,32 +1,32 @@
 {
   "NIFTY": {
-    "score": 2.1,
+    "score": 2.4,
     "sent": 1,
-    "price_dir": 1,
+    "price_dir": -1,
     "vwap_side": null,
     "vol_hi": null,
     "vol_ok": false,
-    "price_now": 25942.5508,
+    "price_now": 25930.5508,
     "price_source": "Yahoo Finance",
     "last_30m": {
-      "start": "2026-12-11T09:30:00Z",
-      "end": "2026-12-11T10:00:00Z",
-      "open": 25920.0508,
-      "high": 25953.9004,
-      "low": 25901.1992,
-      "close": 25942.5508,
+      "start": "2026-12-14T03:30:00Z",
+      "end": "2026-12-14T04:00:00Z",
+      "open": 25989.1504,
+      "high": 26045.0508,
+      "low": 25897.1504,
+      "close": 25930.5508,
       "volume": 0.0,
-      "change_pct": 0.0868,
-      "direction": 1
+      "change_pct": -0.2255,
+      "direction": -1
     },
     "session_open_close": {
-      "market_date": "2026-12-11",
-      "open": 25590.3496,
-      "latest_close": 25942.5508,
-      "change_pct": 1.3763,
-      "direction": 1,
-      "status": "complete",
-      "last_bar_end": "2026-12-11T10:00:00Z",
+      "market_date": "2026-12-14",
+      "open": 25989.1504,
+      "latest_close": 25930.5508,
+      "change_pct": -0.2255,
+      "direction": -1,
+      "status": "in_progress",
+      "last_bar_end": "2026-12-14T04:00:00Z",
       "source": "Yahoo Finance / verified broker OHLC"
     },
     "completed_30m_bars": [
@@ -601,39 +601,50 @@
         "volume": 0.0,
         "change_pct": 0.0868,
         "direction": 1
+      },
+      {
+        "start": "2026-12-14T03:30:00Z",
+        "end": "2026-12-14T04:00:00Z",
+        "open": 25989.1504,
+        "high": 26045.0508,
+        "low": 25897.1504,
+        "close": 25930.5508,
+        "volume": 0.0,
+        "change_pct": -0.2255,
+        "direction": -1
       }
     ],
-    "time": "2026-12-14T03:46Z",
-    "since": "2026-12-14T03:46Z"
+    "time": "2026-12-14T04:21Z",
+    "since": "2026-12-14T04:21Z"
   },
   "BANKNIFTY": {
-    "score": 3.5,
+    "score": 3.2,
     "sent": 1,
-    "price_dir": 1,
+    "price_dir": -1,
     "vwap_side": null,
     "vol_hi": null,
     "vol_ok": false,
-    "price_now": 64602.25,
+    "price_now": 64429.8516,
     "price_source": "Yahoo Finance",
     "last_30m": {
-      "start": "2026-12-11T09:30:00Z",
-      "end": "2026-12-11T10:00:00Z",
-      "open": 64454.9492,
-      "high": 64630.1484,
-      "low": 64417.5508,
-      "close": 64602.25,
+      "start": "2026-12-14T03:30:00Z",
+      "end": "2026-12-14T04:00:00Z",
+      "open": 64626.5508,
+      "high": 64669.6484,
+      "low": 64307.75,
+      "close": 64429.8516,
       "volume": 0.0,
-      "change_pct": 0.2285,
-      "direction": 1
+      "change_pct": -0.3044,
+      "direction": -1
     },
     "session_open_close": {
-      "market_date": "2026-12-11",
-      "open": 63531.5508,
-      "latest_close": 64602.25,
-      "change_pct": 1.6853,
-      "direction": 1,
-      "status": "complete",
-      "last_bar_end": "2026-12-11T10:00:00Z",
+      "market_date": "2026-12-14",
+      "open": 64626.5508,
+      "latest_close": 64429.8516,
+      "change_pct": -0.3044,
+      "direction": -1,
+      "status": "in_progress",
+      "last_bar_end": "2026-12-14T04:00:00Z",
       "source": "Yahoo Finance / verified broker OHLC"
     },
     "completed_30m_bars": [
@@ -1208,39 +1219,50 @@
         "volume": 0.0,
         "change_pct": 0.2285,
         "direction": 1
+      },
+      {
+        "start": "2026-12-14T03:30:00Z",
+        "end": "2026-12-14T04:00:00Z",
+        "open": 64626.5508,
+        "high": 64669.6484,
+        "low": 64307.75,
+        "close": 64429.8516,
+        "volume": 0.0,
+        "change_pct": -0.3044,
+        "direction": -1
       }
     ],
-    "time": "2026-12-14T03:46Z",
-    "since": "2026-12-14T03:46Z"
+    "time": "2026-12-14T04:21Z",
+    "since": "2026-12-14T04:21Z"
   },
   "RELIANCE": {
-    "score": 1.4,
-    "sent": 1,
-    "price_dir": -1,
-    "vwap_side": -1,
+    "score": 0.3,
+    "sent": 0,
+    "price_dir": 1,
+    "vwap_side": 1,
     "vol_hi": false,
     "vol_ok": true,
-    "price_now": 1284.7,
+    "price_now": 1291.4,
     "price_source": "Yahoo Finance",
     "last_30m": {
-      "start": "2026-12-11T09:30:00Z",
-      "end": "2026-12-11T10:00:00Z",
-      "open": 1287.1,
-      "high": 1287.4,
-      "low": 1283.4,
-      "close": 1284.7,
-      "volume": 846105.0,
-      "change_pct": -0.1865,
-      "direction": -1
+      "start": "2026-12-14T03:30:00Z",
+      "end": "2026-12-14T04:00:00Z",
+      "open": 1286.1,
+      "high": 1291.5,
+      "low": 1279.3,
+      "close": 1291.4,
+      "volume": 818947.0,
+      "change_pct": 0.4121,
+      "direction": 1
     },
     "session_open_close": {
-      "market_date": "2026-12-11",
-      "open": 1273.5,
-      "latest_close": 1284.7,
-      "change_pct": 0.8795,
+      "market_date": "2026-12-14",
+      "open": 1286.1,
+      "latest_close": 1291.4,
+      "change_pct": 0.4121,
       "direction": 1,
-      "status": "complete",
-      "last_bar_end": "2026-12-11T10:00:00Z",
+      "status": "in_progress",
+      "last_bar_end": "2026-12-14T04:00:00Z",
       "source": "Yahoo Finance / verified broker OHLC"
     },
     "completed_30m_bars": [
@@ -1815,39 +1837,50 @@
         "volume": 846105.0,
         "change_pct": -0.1865,
         "direction": -1
+      },
+      {
+        "start": "2026-12-14T03:30:00Z",
+        "end": "2026-12-14T04:00:00Z",
+        "open": 1286.1,
+        "high": 1291.5,
+        "low": 1279.3,
+        "close": 1291.4,
+        "volume": 818947.0,
+        "change_pct": 0.4121,
+        "direction": 1
       }
     ],
-    "time": "2026-12-14T03:46Z",
-    "since": "2026-12-14T03:46Z"
+    "time": "2026-12-14T04:21Z",
+    "since": "2026-12-14T04:21Z"
   },
   "HDFCBANK": {
     "score": 1.9,
     "sent": 1,
-    "price_dir": 1,
-    "vwap_side": 1,
+    "price_dir": -1,
+    "vwap_side": -1,
     "vol_hi": false,
     "vol_ok": true,
-    "price_now": 871.35,
+    "price_now": 873.5,
     "price_source": "Yahoo Finance",
     "last_30m": {
-      "start": "2026-12-11T09:30:00Z",
-      "end": "2026-12-11T10:00:00Z",
-      "open": 870.0,
-      "high": 872.55,
-      "low": 868.8,
-      "close": 871.35,
-      "volume": 3192255.0,
-      "change_pct": 0.1552,
-      "direction": 1
+      "start": "2026-12-14T03:30:00Z",
+      "end": "2026-12-14T04:00:00Z",
+      "open": 874.55,
+      "high": 879.85,
+      "low": 871.2,
+      "close": 873.5,
+      "volume": 1189169.0,
+      "change_pct": -0.1201,
+      "direction": -1
     },
     "session_open_close": {
-      "market_date": "2026-12-11",
-      "open": 849.0,
-      "latest_close": 871.35,
-      "change_pct": 2.6325,
-      "direction": 1,
-      "status": "complete",
-      "last_bar_end": "2026-12-11T10:00:00Z",
+      "market_date": "2026-12-14",
+      "open": 874.55,
+      "latest_close": 873.5,
+      "change_pct": -0.1201,
+      "direction": -1,
+      "status": "in_progress",
+      "last_bar_end": "2026-12-14T04:00:00Z",
       "source": "Yahoo Finance / verified broker OHLC"
     },
     "completed_30m_bars": [
@@ -2422,9 +2455,20 @@
         "volume": 3192255.0,
         "change_pct": 0.1552,
         "direction": 1
+      },
+      {
+        "start": "2026-12-14T03:30:00Z",
+        "end": "2026-12-14T04:00:00Z",
+        "open": 874.55,
+        "high": 879.85,
+        "low": 871.2,
+        "close": 873.5,
+        "volume": 1189169.0,
+        "change_pct": -0.1201,
+        "direction": -1
       }
     ],
-    "time": "2026-12-14T03:46Z",
-    "since": "2026-12-14T02:39Z"
+    "time": "2026-12-14T04:21Z",
+    "since": "2026-12-14T04:21Z"
   }
 }
