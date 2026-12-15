@@ -97,6 +97,12 @@ def build_index_component(symbol, spot_rows, futures_rows, aliases):
             "futures_date": trade_date,
             "spot_close": spot,
         }
+    previous_records = [row for row in spot_rows if str(row.get("date", "")) < trade_date]
+    previous_record = latest_by_date(previous_records)
+    previous_spot = find_close(previous_record, aliases) if previous_record else None
+    if previous_spot is None:
+        return {"status": "incomplete", "date": trade_date, "reason": "previous_spot_close_missing"}
+    spot_change_pct = (spot - previous_spot) / previous_spot * 100.0
     session_day = dt.date.fromisoformat(trade_date)
     eligible = []
     for row in contracts:
@@ -117,6 +123,8 @@ def build_index_component(symbol, spot_rows, futures_rows, aliases):
         "status": "raw_ready",
         "date": trade_date,
         "spot_close": spot,
+        "previous_spot_close": previous_spot,
+        "spot_change_pct": round(spot_change_pct, 4),
         "spot_source": spot_record.get("source"),
         "futures_source": future_record.get("source"),
         "front_expiry": expiry.isoformat(),
@@ -151,7 +159,16 @@ def build_sensex_component(close_data, futures_data):
     if not contracts:
         return {"status": "missing_futures_oi", "date": futures_record.get("date"),
                 "spot_close": finite(close_record.get("close"))}
-    session_day = dt.date.fromisoformat(str(futures_record["date"]))
+    trade_date = str(futures_record["date"])
+    previous_records = [row for row in (close_data.get("records") or [])
+                        if str(row.get("date", "")) < trade_date]
+    previous_record = latest_by_date(previous_records)
+    previous_close = finite(previous_record.get("close")) if previous_record else None
+    current_close = finite(close_record.get("close"))
+    if previous_close is None or current_close is None:
+        return {"status": "incomplete", "date": trade_date, "reason": "previous_spot_close_missing"}
+    spot_change_pct = (current_close - previous_close) / previous_close * 100.0
+    session_day = dt.date.fromisoformat(trade_date)
     eligible = []
     for row in contracts:
         try:
@@ -168,7 +185,9 @@ def build_sensex_component(close_data, futures_data):
     pct = change / previous_oi * 100.0 if previous_oi > 0 else None
     return {
         "status": "raw_ready", "date": str(futures_record["date"]),
-        "spot_close": finite(close_record.get("close")),
+        "spot_close": current_close,
+        "previous_spot_close": previous_close,
+        "spot_change_pct": round(spot_change_pct, 4),
         "spot_source": close_record.get("source"),
         "futures_source": futures_record.get("source"),
         "front_expiry": expiry.isoformat(), "futures_close": finite(front.get("close")),
