@@ -7,6 +7,7 @@ on:
     paths:
       - "market_mood_index.py"
       - "bse_sensex_futures_archive.py"
+      - "nse_index_futures_archive.py"
       - "tests/test_bse_sensex_futures_archive.py"
       - "market-mood-index.js"
       - "tests/test_market_mood_index.py"
@@ -15,6 +16,7 @@ on:
     paths:
       - "market_mood_index.py"
       - "bse_sensex_futures_archive.py"
+      - "nse_index_futures_archive.py"
       - "tests/test_bse_sensex_futures_archive.py"
       - "market-mood-index.js"
       - "tests/test_market_mood_index.py"
@@ -52,35 +54,49 @@ jobs:
           python -m py_compile market_mood_index.py bse_sensex_futures_archive.py
           python -m unittest discover -s tests -p 'test_market_mood_index.py' -v
           python -m unittest discover -s tests -p 'test_bse_sensex_futures_archive.py' -v
+      - name: Select latest exchange spot session
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        id: session
+        shell: bash
+        run: |
+          SESSION_DATE=$(python - <<'PY'
+          import json
+          from pathlib import Path
+          nse = json.loads(Path("nse_index_close_archive.json").read_text(encoding="utf-8"))
+          bse = json.loads(Path("bse_sensex_close_archive.json").read_text(encoding="utf-8"))
+          nse_dates = {str(row.get("date")) for row in nse.get("records", []) if row.get("date")}
+          bse_dates = {str(row.get("date")) for row in bse.get("records", []) if row.get("date")}
+          common = sorted(nse_dates & bse_dates)
+          if not common:
+              raise SystemExit("NO_COMMON_NSE_BSE_SPOT_SESSION")
+          print(common[-1])
+          PY
+          )
+          echo "date=$SESSION_DATE" >> "$GITHUB_OUTPUT"
+      - name: Capture NSE index front-month futures OI
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: python nse_index_futures_archive.py --date "${{ steps.session.outputs.date }}"
       - name: Capture BSE SENSEX front-month futures OI
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
-        shell: bash
-        run: |
-          BSE_DATE=$(python - <<'PY'
-          import json
-          from pathlib import Path
-          data = json.loads(Path("bse_sensex_close_archive.json").read_text(encoding="utf-8"))
-          dates = [str(row.get("date")) for row in data.get("records", []) if row.get("date")]
-          if not dates:
-              raise SystemExit("BSE_SENSEX_CLOSE_ARCHIVE_HAS_NO_DATES")
-          print(max(dates))
-          PY
-          )
-          python bse_sensex_futures_archive.py --date "$BSE_DATE"
+        run: python bse_sensex_futures_archive.py --date "${{ steps.session.outputs.date }}"
       - name: Build date-audited MMI raw inputs
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python market_mood_index.py
       - name: Commit MMI raw data snapshot
         if: github.event_name != 'pull_request'
         run: |
-          if [ -z "$(git status --porcelain -- market_mood_index.json)" ]; then
+          if [ -z "$(git status --porcelain -- market_mood_index.json nse_index_futures_archive.json bse_sensex_futures_archive.json)" ]; then
             echo "MMI raw input snapshot unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add market_mood_index.json
+          if [ -f nse_index_futures_archive.json ]; then
+            git add nse_index_futures_archive.json
+          fi
           if [ -f bse_sensex_futures_archive.json ]; then
             git add bse_sensex_futures_archive.json
           fi
