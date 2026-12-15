@@ -31,7 +31,9 @@
       "open_interest": 11736075,
       "change_in_oi": 177840,
       "change_in_oi_pct": 1.5389,
-      "oi_scope": "front_month_only"
+      "oi_scope": "front_month_only",
+      "previous_spot_close": 25719.45,
+      "spot_change_pct": 0.7868
     },
     "banknifty_price_oi": {
       "status": "raw_ready",
@@ -44,14 +46,18 @@
       "open_interest": 1719420,
       "change_in_oi": 9840,
       "change_in_oi_pct": 0.5756,
-      "oi_scope": "front_month_only"
+      "oi_scope": "front_month_only",
+      "previous_spot_close": 63869.55,
+      "spot_change_pct": 1.0699
     },
     "sensex_price_oi": {
       "status": "missing_futures_oi",
       "date": "2026-12-11",
       "spot_close": 84605.19,
       "spot_source": "BSE official SENSEX historical index archive",
-      "spot_research_only": true
+      "spot_research_only": true,
+      "previous_spot_close": 83839.77,
+      "spot_change_pct": 0.913
     }
   },
   "rules": {
