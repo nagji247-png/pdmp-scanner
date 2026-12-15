@@ -128,10 +128,21 @@ def build_index_component(symbol, spot_rows, futures_rows, aliases, target_date=
     oi_change = int(front["change_in_oi"])
     previous_oi = oi - oi_change
     oi_change_pct = (oi_change / previous_oi * 100.0) if previous_oi > 0 else None
+    spot_research_only = bool(spot_record.get("research_only")) or spot_record.get("score_eligible") is False
     futures_research_only = bool(future_record.get("research_only")) or future_record.get("score_eligible") is False
+    research_only = spot_research_only or futures_research_only
+    if spot_research_only and futures_research_only:
+        status = "research_only_spot_and_futures"
+    elif spot_research_only:
+        status = "research_only_spot"
+    elif futures_research_only:
+        status = "research_only_futures"
+    else:
+        status = "raw_ready"
     return {
-        "status": "research_only_futures" if futures_research_only else "raw_ready",
+        "status": status,
         "date": trade_date,
+        "spot_research_only": spot_research_only,
         "futures_research_only": futures_research_only,
         "spot_close": spot,
         "previous_spot_close": previous_spot,
