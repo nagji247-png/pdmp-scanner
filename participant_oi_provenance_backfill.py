@@ -48,7 +48,7 @@ def parse_nse_participant_csv(raw_bytes):
     lines = [line for line in text.splitlines() if line.strip()]
     header_at = next(
         (i for i, line in enumerate(lines)
-         if "clienttype" in _norm(line) or "participant" in _norm(line)),
+         if "clienttype" in _norm(line) or "participanttype" in _norm(line)),
         None,
     )
     if header_at is None:
