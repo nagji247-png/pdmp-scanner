@@ -9,6 +9,7 @@ on:
       - "bse_sensex_futures_archive.py"
       - "nse_index_futures_archive.py"
       - "nse_index_futures_backfill.py"
+      - "tests/test_nse_index_futures_backfill.py"
       - "tests/test_bse_sensex_futures_archive.py"
       - "market-mood-index.js"
       - "tests/test_market_mood_index.py"
@@ -56,6 +57,7 @@ jobs:
           python -m py_compile market_mood_index.py nse_index_futures_archive.py nse_index_futures_backfill.py bse_sensex_futures_archive.py
           python -m unittest discover -s tests -p 'test_market_mood_index.py' -v
           python -m unittest discover -s tests -p 'test_bse_sensex_futures_archive.py' -v
+          python -m unittest discover -s tests -p 'test_nse_index_futures_backfill.py' -v
       - name: Select latest exchange spot session
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         id: session
