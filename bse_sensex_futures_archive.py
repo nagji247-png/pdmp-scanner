@@ -118,7 +118,9 @@ def append_record(path, day, source_url, payload, contracts, captured_at=None):
         "date": str(day), "source": SOURCE, "source_url": source_url,
         "sha256": hashlib.sha256(payload).hexdigest(),
         "captured_at": captured_at or dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
-        "contract_count": len(contracts), "contracts": contracts, "score_eligible": True,
+        "contract_count": len(contracts), "contracts": contracts,
+        # Diagnostic-only until the live endpoint and historical series are validated.
+        "research_only": True, "score_eligible": False,
     })
     records.sort(key=lambda row: row["date"])
     data["records"] = records[-260:]
