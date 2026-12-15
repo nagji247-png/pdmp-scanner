@@ -21,7 +21,7 @@
       "client_counted_separately": false
     },
     "nifty_price_oi": {
-      "status": "raw_ready",
+      "status": "research_only_futures",
       "date": "2026-12-11",
       "spot_close": 25921.8,
       "spot_source": "NSE official Daily Snapshot (ind_close_all)",
@@ -33,10 +33,11 @@
       "change_in_oi_pct": 1.5389,
       "oi_scope": "front_month_only",
       "previous_spot_close": 25719.45,
-      "spot_change_pct": 0.7868
+      "spot_change_pct": 0.7868,
+      "futures_research_only": true
     },
     "banknifty_price_oi": {
-      "status": "raw_ready",
+      "status": "research_only_futures",
       "date": "2026-12-11",
       "spot_close": 64552.9,
       "spot_source": "NSE official Daily Snapshot (ind_close_all)",
@@ -48,7 +49,8 @@
       "change_in_oi_pct": 0.5756,
       "oi_scope": "front_month_only",
       "previous_spot_close": 63869.55,
-      "spot_change_pct": 1.0699
+      "spot_change_pct": 1.0699,
+      "futures_research_only": true
     },
     "sensex_price_oi": {
       "status": "missing_futures_oi",
