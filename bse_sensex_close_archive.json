@@ -2,9 +2,9 @@
   "schema_version": 1,
   "source": "BSE official SENSEX historical index archive",
   "requested_from": "2026-11-12",
-  "requested_to": "2026-12-14",
-  "sha256": "227b1e073a3905a315ec9a2b64c98f12afbcc510c1dfade2c777baf7ca05d6e8",
-  "captured_at_utc": "2026-12-15T13:49:34+00:00",
+  "requested_to": "2026-12-15",
+  "sha256": "4664b7c24003d49d460573f7a5b17b219cbcae9946343698096b817b64adf400",
+  "captured_at_utc": "2026-12-15T15:38:12+00:00",
   "records": [
     {
       "date": "2026-11-12",
@@ -177,6 +177,14 @@
     {
       "date": "2026-12-14",
       "close": 84602.55,
+      "source": "BSE official SENSEX historical index archive",
+      "source_url": "https://api.bseindia.com/BseIndiaAPI/api/ProduceCSVForDate/w?strIndex=SENSEX&dtFromDate=12%2F11%2F2026&dtToDate=15%2F12%2F2026&period=D",
+      "research_only": true,
+      "score_eligible": false
+    },
+    {
+      "date": "2026-12-15",
+      "close": 84459.91,
       "source": "BSE official SENSEX historical index archive",
       "source_url": "https://api.bseindia.com/BseIndiaAPI/api/ProduceCSVForDate/w?strIndex=SENSEX&dtFromDate=12%2F11%2F2026&dtToDate=15%2F12%2F2026&period=D",
       "research_only": true,
