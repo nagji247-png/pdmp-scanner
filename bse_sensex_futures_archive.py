@@ -105,8 +105,12 @@ def fetch_bhavcopy(day, session=None):
     url = BASE_URL.format(date=target.strftime("%Y%m%d"))
     client = session or requests.Session()
     response = client.get(url, headers=HEADERS, timeout=(10, 30))
+    if response.status_code == 404:
+        raise FileNotFoundError(f"BSE SENSEX futures bhavcopy not published for {target.isoformat()}")
     if response.status_code != 200 or not response.content:
         raise RuntimeError(f"BSE SENSEX futures bhavcopy HTTP {response.status_code}")
+    if response.content.lstrip().startswith(b"<"):
+        raise FileNotFoundError(f"BSE returned its not-published page for {target.isoformat()}")
     return response.content, response.url or url
 
 
