@@ -20,6 +20,12 @@
         " / Futures " + (item.futures_date || "--");
     }
     if (item.status === "missing_futures_oi") return "Futures OI उपलब्ध नहीं";
+    if (item.status === "research_only_spot_close") {
+      return "BSE Spot research-only · Price " +
+        (Number.isFinite(Number(item.spot_change_pct)) ? (Number(item.spot_change_pct) > 0 ? "+" : "") + Number(item.spot_change_pct).toFixed(2) + "%" : "--") +
+        " · OI Δ " + (Number.isFinite(Number(item.change_in_oi_pct)) ? (Number(item.change_in_oi_pct) > 0 ? "+" : "") + Number(item.change_in_oi_pct).toFixed(2) + "%" : "--") +
+        " · " + (item.date || "--");
+    }
     if (item.status !== "raw_ready") return "डेटा सत्यापन लंबित";
     if (key === "participant_futures") {
       var p = item.participants || {};
