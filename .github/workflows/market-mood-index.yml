@@ -12,6 +12,7 @@ on:
       - "tests/test_nse_index_futures_backfill.py"
       - "tests/test_bse_sensex_futures_archive.py"
       - "market-mood-index.js"
+      - "dashboard.html"
       - "tests/test_market_mood_index.py"
       - ".github/workflows/market-mood-index.yml"
   pull_request:
@@ -23,6 +24,7 @@ on:
       - "nse_index_futures_backfill.py"
       - "tests/test_bse_sensex_futures_archive.py"
       - "market-mood-index.js"
+      - "dashboard.html"
       - "tests/test_market_mood_index.py"
       - ".github/workflows/market-mood-index.yml"
       - "bse_sensex_futures_archive.json"
