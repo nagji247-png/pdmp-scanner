@@ -76,8 +76,8 @@ class MarketMoodIndexInputTests(unittest.TestCase):
             }), encoding="utf-8")
             (root / "bse_sensex_close_archive.json").write_text(json.dumps({
                 "records": [
-                    {"date": "2026-12-10", "close": 83839.77, "source": "BSE official", "research_only": True},
-                    {"date": "2026-12-11", "close": 84605.19, "source": "BSE official", "research_only": True}
+                    {"date": "2026-12-10", "close": 83839.77, "source": "BSE official", "research_only": False},
+                    {"date": "2026-12-11", "close": 84605.19, "source": "BSE official", "research_only": False}
                 ]
             }), encoding="utf-8")
             (root / "bse_sensex_futures_archive.json").write_text(json.dumps({
