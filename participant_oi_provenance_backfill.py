@@ -164,6 +164,18 @@ def audit_archive(archive, max_requests=MAX_REQUESTS_PER_RUN, getter=None, now=N
         if isinstance(row, dict)
         and row.get("provenance_status", "legacy_unverified") in ("legacy_unverified", None, "")
     )
+    verified_total = sum(
+        1 for row in records
+        if isinstance(row, dict) and row.get("provenance_status") == "sha256_verified"
+    )
+    mismatched_total = sum(
+        1 for row in records
+        if isinstance(row, dict) and row.get("provenance_status") == "mismatch"
+    )
+    unavailable_total = sum(
+        1 for row in records
+        if isinstance(row, dict) and row.get("provenance_status") == "source_unavailable"
+    )
     archive["provenance_backfill"] = {
         "last_run_at": now.isoformat(),
         "max_requests_per_run": MAX_REQUESTS_PER_RUN,
@@ -171,7 +183,11 @@ def audit_archive(archive, max_requests=MAX_REQUESTS_PER_RUN, getter=None, now=N
         "verified_this_run": verified,
         "mismatched_this_run": mismatched,
         "unavailable_this_run": unavailable,
+        "verified_total": verified_total,
+        "mismatched_total": mismatched_total,
+        "source_unavailable_total": unavailable_total,
         "remaining_legacy_unverified": remaining,
+        "remaining_unverified_total": len(records) - verified_total,
         "policy": "exact-date NSE official CSV; compare FII/DII/PRO/CLIENT index-futures long and short; never overwrite archived values",
     }
     return archive
