@@ -128,9 +128,11 @@ def build_index_component(symbol, spot_rows, futures_rows, aliases, target_date=
     oi_change = int(front["change_in_oi"])
     previous_oi = oi - oi_change
     oi_change_pct = (oi_change / previous_oi * 100.0) if previous_oi > 0 else None
+    futures_research_only = bool(future_record.get("research_only")) or future_record.get("score_eligible") is False
     return {
-        "status": "raw_ready",
+        "status": "research_only_futures" if futures_research_only else "raw_ready",
         "date": trade_date,
+        "futures_research_only": futures_research_only,
         "spot_close": spot,
         "previous_spot_close": previous_spot,
         "spot_change_pct": round(spot_change_pct, 4),
@@ -199,10 +201,13 @@ def build_sensex_component(close_data, futures_data, target_date=None):
     previous_oi = oi - change
     pct = change / previous_oi * 100.0 if previous_oi > 0 else None
     spot_is_research_only = bool(close_record.get("research_only")) or close_record.get("score_eligible") is False
+    futures_research_only = bool(futures_record.get("research_only")) or futures_record.get("score_eligible") is False
+    research_only = spot_is_research_only or futures_research_only
     return {
-        "status": "research_only_spot_close" if spot_is_research_only else "raw_ready",
+        "status": "research_only" if research_only else "raw_ready",
         "date": str(futures_record["date"]),
         "spot_research_only": spot_is_research_only,
+        "futures_research_only": futures_research_only,
         "spot_close": current_close,
         "previous_spot_close": previous_close,
         "spot_change_pct": round(spot_change_pct, 4),
