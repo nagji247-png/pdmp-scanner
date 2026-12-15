@@ -3362,23 +3362,41 @@ def fetch_participant_oi(base_date=None, lookback_days=7):
             }
             colmap = {out: next((fields[k] for k in aliases if k in fields), None)
                       for out, aliases in wanted.items()}
-            if not any(colmap.values()):
-                last_error = "NSE CSV position columns not recognized"
+            # MMI depends on exact index-futures long/short totals. Do not
+            # silently turn a missing column or blank cell into a zero net.
+            required_mmi_fields = ("future_index_long", "future_index_short")
+            missing_mmi_fields = [name for name in required_mmi_fields if not colmap.get(name)]
+            if missing_mmi_fields:
+                last_error = "NSE CSV missing required MMI columns: " + ", ".join(missing_mmi_fields)
                 continue
             participants = {}
+            invalid_mmi_rows = []
             for row in rows:
                 label = str(row.get(type_key, "")).strip().lower()
                 if label not in ("client", "dii", "fii", "pro"):
                     continue
                 item = {}
                 for out, col in colmap.items():
+                    raw_value = str(row.get(col, "") if col else "").replace(",", "").strip()
                     try:
-                        item[out] = int(float(str(row.get(col, "0")).replace(",", ""))) if col else None
-                    except (ValueError, TypeError):
+                        parsed = float(raw_value) if raw_value else None
+                        item[out] = (int(parsed) if parsed is not None and math.isfinite(parsed)
+                                     and parsed.is_integer() and parsed >= 0 else None)
+                    except (ValueError, TypeError, OverflowError):
                         item[out] = None
+                if item.get("future_index_long") is None or item.get("future_index_short") is None:
+                    invalid_mmi_rows.append(label.upper())
+                    continue
                 for prefix in ("future_index", "index_call", "index_put", "future_stock"):
-                    item[prefix + "_net"] = (item.get(prefix + "_long") or 0) - (item.get(prefix + "_short") or 0)
+                    long_value, short_value = item.get(prefix + "_long"), item.get(prefix + "_short")
+                    item[prefix + "_net"] = (
+                        long_value - short_value
+                        if long_value is not None and short_value is not None else None
+                    )
                 participants[label.upper()] = item
+            if invalid_mmi_rows:
+                last_error = "NSE CSV has missing/invalid index-futures Long/Short for: " + ", ".join(invalid_mmi_rows)
+                continue
             if len(participants) < 4:
                 last_error = "NSE CSV missing participant rows"
                 continue
