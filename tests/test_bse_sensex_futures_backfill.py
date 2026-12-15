@@ -21,7 +21,8 @@ class BSESensexFuturesBackfillTests(unittest.TestCase):
                 {"date": "2026-12-14"},
             ]})
             self.write_json(archive, {"records": [{
-                "date": "2026-12-10", "contracts": []
+                "date": "2026-12-10", "contracts": [],
+                "research_only": True, "score_eligible": False
             }]})
             def fake_fetch(day):
                 return b"payload-" + day.encode(), "https://bse.test/" + day
