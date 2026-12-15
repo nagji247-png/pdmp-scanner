@@ -609,6 +609,16 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
 <div id="trade-guard" role="status" aria-label="TRINETRA"><div class="mini-brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="ng3" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#9b4dff"/><stop offset=".52" stop-color="#20d9ff"/><stop offset="1" stop-color="#75fff0"/></linearGradient></defs><path d="M7 50 Q50 3 93 50 Q50 97 7 50Z" fill="none" stroke="url(#ng3)" stroke-width="5"/><circle cx="48" cy="50" r="15" fill="none" stroke="url(#ng3)" stroke-width="5"/><circle cx="48" cy="50" r="6" fill="#dffcff"/><path d="M23 75 L43 57 L54 66 L84 25 M68 27 L84 25 L82 42" fill="none" stroke="url(#ng3)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-title"><span>TRINETRA</span> <i>— The Market Seer</i><div class="brand-hi">त्रिनेत्र</div></div></div>
 
 
+
+
+<section class="panel range-panel"><h2>📏 Nifty: अगले सत्र की संभावित रेंज</h2><div class="box" id="range"></div></section>
+
+<section class="panel flow-panel"><h2>🏦 संस्थागत प्रवाह (FII / DII) <span id="last-updated" class="last-updated">-- --- ---- · --:-- -- IST</span></h2><div class="box" id="flow"></div></section>
+
+<section class="panel indexes-panel"><h2>📊 भारतीय इंडेक्स <span style="margin-left:10px;color:#ffd54a;font-size:12px;font-weight:900">कार्ड पर क्लिक करो चार्ट खुलेंगे</span></h2><div class="grid" id="indexes"></div></section>
+
+<section class="panel" style="grid-column:1 / -1"><h2>🧾 F&amp;O और संस्थागत स्थिति (NSE, कल का डेटा)</h2><div class="box" id="foPanel"></div></section>
+
 <style id="trinetra-market-mood-index-gauge-style">
 #market-mood-index-panel{
     --bg-dark: #030a18;
@@ -1300,13 +1310,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
 <p class="mmi-pending-note">News Sentiment और Google Trends शामिल नहीं हैं। CLIENT को अलग से नहीं गिना जाएगा। वेटेज अभी स्वीकृत नहीं हैं।</p>
 </section>
 
-<section class="panel range-panel"><h2>📏 Nifty: अगले सत्र की संभावित रेंज</h2><div class="box" id="range"></div></section>
 
-<section class="panel flow-panel"><h2>🏦 संस्थागत प्रवाह (FII / DII) <span id="last-updated" class="last-updated">-- --- ---- · --:-- -- IST</span></h2><div class="box" id="flow"></div></section>
-
-<section class="panel indexes-panel"><h2>📊 भारतीय इंडेक्स <span style="margin-left:10px;color:#ffd54a;font-size:12px;font-weight:900">कार्ड पर क्लिक करो चार्ट खुलेंगे</span></h2><div class="grid" id="indexes"></div></section>
-
-<section class="panel" style="grid-column:1 / -1"><h2>🧾 F&amp;O और संस्थागत स्थिति (NSE, कल का डेटा)</h2><div class="box" id="foPanel"></div></section>
 
 <section class="panel global-panel"><h2>🌍 वैश्विक संदर्भ (भारत पर असर के लिए)</h2><div class="grid" id="global"></div></section>
 
