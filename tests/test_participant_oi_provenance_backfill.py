@@ -79,6 +79,23 @@ class ParticipantOIProvenanceBackfillTests(unittest.TestCase):
         self.assertEqual(len(calls), 3)
         self.assertEqual(result["provenance_backfill"]["checked_this_run"], 3)
         self.assertEqual(result["provenance_backfill"]["remaining_legacy_unverified"], 2)
+        self.assertIn("15012027", calls[0])
+        self.assertIn("13012027", calls[2])
+
+    def test_source_unavailable_records_are_retried_before_older_legacy(self):
+        records = [
+            {"date": "2026-12-10", "provenance_status": "legacy_unverified",
+             "participants": self.records[0]["participants"]},
+            {"date": "2026-12-15", "provenance_status": "source_unavailable",
+             "participants": self.records[0]["participants"]},
+        ]
+        calls = []
+        def getter(url, **kwargs):
+            calls.append(url)
+            return Mock(status_code=200, content=CSV.encode())
+        result = audit_archive({"records": records}, getter=getter, pause_seconds=0)
+        self.assertIn("15122026", calls[0])
+        self.assertEqual(result["records"][1]["provenance_status"], "sha256_verified")
 
     def test_unavailable_source_is_not_marked_verified(self):
         response = Mock(status_code=404, content=b"")
