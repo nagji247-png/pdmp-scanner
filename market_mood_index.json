@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-15T00:00:00+00:00",
+  "source_policy": "official exchange sources only; no News Sentiment or Google Trends",
+  "status": "incomplete",
+  "aligned_session": null,
+  "score": null,
+  "score_status": "not_calculated_weights_and_normalization_not_approved",
+  "components": {
+    "participant_futures": {
+      "status": "raw_ready",
+      "date": "2026-12-14",
+      "source": "NSE official participant-wise OI",
+      "unit": "contracts",
+      "participants": {
+        "FII": -86149,
+        "DII": 14064,
+        "PRO": -11529
+      },
+      "combined_net": -93614,
+      "client_counted_separately": false
+    },
+    "nifty_price_oi": {
+      "status": "raw_ready",
+      "date": "2026-12-11",
+      "spot_close": 25921.8,
+      "spot_source": "NSE official Daily Snapshot (ind_close_all)",
+      "futures_source": "NSE official F&O UDiFF Common Bhavcopy Final · IDF",
+      "front_expiry": "2026-12-29",
+      "futures_close": 26016.7,
+      "open_interest": 11736075,
+      "change_in_oi": 177840,
+      "change_in_oi_pct": 1.5389,
+      "oi_scope": "front_month_only"
+    },
+    "banknifty_price_oi": {
+      "status": "raw_ready",
+      "date": "2026-12-11",
+      "spot_close": 64552.9,
+      "spot_source": "NSE official Daily Snapshot (ind_close_all)",
+      "futures_source": "NSE official F&O UDiFF Common Bhavcopy Final · IDF",
+      "front_expiry": "2026-12-29",
+      "futures_close": 64816,
+      "open_interest": 1719420,
+      "change_in_oi": 9840,
+      "change_in_oi_pct": 0.5756,
+      "oi_scope": "front_month_only"
+    },
+    "sensex_price_oi": {
+      "status": "missing_futures_oi",
+      "date": "2026-12-11",
+      "spot_close": 84605.19,
+      "spot_source": "BSE official SENSEX historical index archive",
+      "spot_research_only": true
+    }
+  },
+  "rules": {
+    "participant_inputs": [
+      "FII",
+      "DII",
+      "PRO"
+    ],
+    "client_counted_separately": false,
+    "index_futures_oi": "front month only; expiry must not be before trade date",
+    "same_session_required": true,
+    "news_sentiment_included": false,
+    "google_trends_included": false
+  }
+}
