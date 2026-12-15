@@ -609,7 +609,8 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
 <div id="trade-guard" role="status" aria-label="TRINETRA"><div class="mini-brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="ng3" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#9b4dff"/><stop offset=".52" stop-color="#20d9ff"/><stop offset="1" stop-color="#75fff0"/></linearGradient></defs><path d="M7 50 Q50 3 93 50 Q50 97 7 50Z" fill="none" stroke="url(#ng3)" stroke-width="5"/><circle cx="48" cy="50" r="15" fill="none" stroke="url(#ng3)" stroke-width="5"/><circle cx="48" cy="50" r="6" fill="#dffcff"/><path d="M23 75 L43 57 L54 66 L84 25 M68 27 L84 25 L82 42" fill="none" stroke="url(#ng3)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-title"><span>TRINETRA</span> <i>— The Market Seer</i><div class="brand-hi">त्रिनेत्र</div></div></div>
 
 
-<style id="trinetra-market-mood-index-gauge-style">#market-mood-index-panel{
+<style id="trinetra-market-mood-index-gauge-style">
+#market-mood-index-panel{
     --bg-dark: #030a18;
     --neon-blue: #00a8ff;
     --neon-cyan: #00e5ff;
@@ -618,23 +619,9 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
     --bull-green: #4dff4d;
     --bear-red: #ff3b3b;
     --neutral-yellow: #ffd000;
-  }#market-mood-index-panel *{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }#market-mood-index-panel{
-    background: radial-gradient(circle at top, #041126 0%, #01040a 70%);
-    color: #fff;
-    font-family: 'Rajdhani', 'Noto Sans Devanagari', sans-serif;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding: 16px 12px;
-    gap: 16px;
-    overflow-x: hidden;
-  }#market-mood-index-panel .mmi-card{
+  }
+/* Main Outer Frame */
+#market-mood-index-panel .mmi-card{
     width: 100%;
     max-width: 760px;
     background: radial-gradient(circle at 35% 45%, #071e3d 0%, #020814 70%);
@@ -644,7 +631,9 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
     padding: 16px;
     position: relative;
     overflow: hidden;
-  }#market-mood-index-panel .mmi-header{
+  }
+/* Header Bar */
+#market-mood-index-panel .mmi-header{
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -654,17 +643,20 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
     padding: 10px 18px;
     margin-bottom: 18px;
     box-shadow: 0 0 14px rgba(0, 168, 255, 0.25);
-  }#market-mood-index-panel .header-left{
+  }
+#market-mood-index-panel .header-left{
     display: flex;
     align-items: center;
     gap: 12px;
     min-width: 0;
-  }#market-mood-index-panel .trishul-icon{
+  }
+#market-mood-index-panel .trishul-icon{
     width: 34px;
     height: 34px;
     flex-shrink: 0;
     filter: drop-shadow(0 0 6px rgba(245, 197, 66, 0.85));
-  }#market-mood-index-panel .mmi-title{
+  }
+#market-mood-index-panel .mmi-title{
     font-family: 'Cinzel', serif;
     font-size: clamp(14px, 3.6vw, 27px);
     font-weight: 900;
@@ -672,35 +664,44 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
     color: #eef6ff;
     text-shadow: 0 0 12px rgba(0, 195, 255, 0.55);
     white-space: nowrap;
-  }#market-mood-index-panel .header-right{
+  }
+#market-mood-index-panel .header-right{
     display: flex;
     align-items: center;
     gap: 14px;
     flex-shrink: 0;
-  }#market-mood-index-panel .header-divider{
+  }
+#market-mood-index-panel .header-divider{
     width: 2px;
     height: 26px;
     background: linear-gradient(to bottom, transparent, var(--gold), transparent);
-  }#market-mood-index-panel .nse-tag{
+  }
+#market-mood-index-panel .nse-tag{
     font-size: clamp(11px, 2.4vw, 17px);
     font-weight: 700;
     color: #7cc6ff;
     letter-spacing: 1.2px;
     white-space: nowrap;
-  }#market-mood-index-panel .mmi-body{
+  }
+/* Two-Column Side-by-Side Body (Always 2 Columns on Mobile & Desktop) */
+#market-mood-index-panel .mmi-body{
     display: grid;
     grid-template-columns: 1.32fr 0.98fr;
     gap: clamp(8px, 2.4vw, 18px);
     align-items: center;
-  }#market-mood-index-panel .mmi-body > *{
+  }
+#market-mood-index-panel .mmi-body > *{
     min-width: 0;
-  }#market-mood-index-panel .gauge-wrapper{
+  }
+/* Left Gauge Section */
+#market-mood-index-panel .gauge-wrapper{
     display: flex;
     flex-direction: column;
     align-items: center;
     position: relative;
     width: 100%;
-  }#market-mood-index-panel .gauge-ring{
+  }
+#market-mood-index-panel .gauge-ring{
     width: 100%;
     max-width: 380px;
     aspect-ratio: 1 / 1;
@@ -715,13 +716,16 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
     justify-content: center;
     align-items: center;
     container-type: inline-size;
-  }#market-mood-index-panel .gauge-svg{
+  }
+#market-mood-index-panel .gauge-svg{
     width: 100%;
     height: 100%;
     display: block;
     position: relative;
     z-index: 2;
-  }#market-mood-index-panel .score-overlay{
+  }
+/* Score & Badge Overlay - Strictly Scaled to Gauge Width */
+#market-mood-index-panel .score-overlay{
     position: absolute;
     bottom: 8.5%;
     left: 0;
@@ -731,22 +735,26 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
     align-items: center;
     z-index: 3;
     pointer-events: none;
-  }#market-mood-index-panel .score-box{
+  }
+#market-mood-index-panel .score-box{
     display: flex;
     align-items: baseline;
     gap: 3px;
     line-height: 1;
-  }#market-mood-index-panel .score-num{
+  }
+#market-mood-index-panel .score-num{
     font-size: clamp(24px, 18.5cqi, 68px);
     font-weight: 800;
     color: var(--bull-green);
     text-shadow: 0 0 18px rgba(77, 255, 77, 0.85);
     transition: color 0.3s ease, text-shadow 0.3s ease;
-  }#market-mood-index-panel .score-max{
+  }
+#market-mood-index-panel .score-max{
     font-size: clamp(10px, 6.8cqi, 24px);
     font-weight: 600;
     color: #d6e4f0;
-  }#market-mood-index-panel .mood-badge{
+  }
+#market-mood-index-panel .mood-badge{
     margin-top: 2.5%;
     padding: 1.5% 9%;
     font-family: 'Cinzel', serif;
@@ -760,34 +768,42 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
     box-shadow: 0 0 16px rgba(77, 255, 77, 0.5);
     text-shadow: 0 0 10px rgba(77, 255, 77, 0.8);
     transition: all 0.3s ease;
-  }#market-mood-index-panel .om-divider{
+  }
+/* Om Divider */
+#market-mood-index-panel .om-divider{
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     width: 85%;
     margin-top: 10px;
-  }#market-mood-index-panel .gold-line{
+  }
+#market-mood-index-panel .gold-line{
     flex: 1;
     height: 2px;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  }#market-mood-index-panel .om-symbol{
+  }
+#market-mood-index-panel .om-symbol{
     font-size: 28px;
     color: var(--gold);
     text-shadow: 0 0 12px rgba(245, 197, 66, 0.85);
     line-height: 1;
-  }#market-mood-index-panel .side-panel{
+  }
+/* Right Side Panel */
+#market-mood-index-panel .side-panel{
     display: flex;
     flex-direction: column;
     gap: 14px;
     width: 100%;
-  }#market-mood-index-panel .info-box{
+  }
+#market-mood-index-panel .info-box{
     background: linear-gradient(180deg, rgba(7, 22, 48, 0.92), rgba(3, 10, 24, 0.96));
     border: 1.5px solid rgba(0, 168, 255, 0.65);
     border-radius: 16px;
     padding: 14px 16px;
     box-shadow: 0 0 15px rgba(0, 168, 255, 0.2), inset 0 0 12px rgba(0, 168, 255, 0.08);
-  }#market-mood-index-panel .box-header{
+  }
+#market-mood-index-panel .box-header{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -798,7 +814,8 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
     font-size: 19px;
     font-weight: 700;
     color: var(--gold);
-  }#market-mood-index-panel .contrib-row{
+  }
+#market-mood-index-panel .contrib-row{
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -806,18 +823,22 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     font-size: 15px;
     font-weight: 600;
-  }#market-mood-index-panel .contrib-row:last-child{
+  }
+#market-mood-index-panel .contrib-row:last-child{
     border-bottom: none;
     padding-bottom: 2px;
-  }#market-mood-index-panel .contrib-label{
+  }
+#market-mood-index-panel .contrib-label{
     color: #e2eefc;
     line-height: 1.25;
-  }#market-mood-index-panel .contrib-val{
+  }
+#market-mood-index-panel .contrib-val{
     color: var(--gold);
     font-size: 19px;
     font-weight: 700;
     white-space: nowrap;
-  }#market-mood-index-panel .source-header{
+  }
+#market-mood-index-panel .source-header{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -826,12 +847,15 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
     font-weight: 700;
     color: #eef6ff;
     margin-bottom: 6px;
-  }#market-mood-index-panel .source-value{
+  }
+#market-mood-index-panel .source-value{
     text-align: center;
     font-size: 17px;
     font-weight: 700;
     color: #cde4ff;
-  }#market-mood-index-panel .mmi-footer{
+  }
+/* Footer Bar */
+#market-mood-index-panel .mmi-footer{
     margin-top: 16px;
     background: linear-gradient(180deg, rgba(8, 28, 60, 0.88), rgba(3, 12, 28, 0.96));
     border: 1.5px solid var(--neon-blue);
@@ -842,162 +866,132 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
     justify-content: center;
     gap: 14px;
     box-shadow: 0 0 16px rgba(0, 168, 255, 0.3);
-  }#market-mood-index-panel .cyan-line{
+  }
+#market-mood-index-panel .cyan-line{
     flex: 1;
     max-width: 75px;
     height: 2px;
     background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
-  }#market-mood-index-panel .footer-text{
+  }
+#market-mood-index-panel .footer-text{
     font-size: clamp(14px, 3.2vw, 22px);
     font-weight: 700;
     text-align: center;
     color: #ffffff;
-  }#market-mood-index-panel .preview-controls{
-    width: 100%;
-    max-width: 760px;
-    background: rgba(6, 20, 42, 0.9);
-    border: 1px solid rgba(0, 168, 255, 0.45);
-    border-radius: 16px;
-    padding: 12px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }#market-mood-index-panel .control-top{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }#market-mood-index-panel .control-label{
-    font-size: 14px;
-    font-weight: 700;
-    color: #9ed2ff;
-  }#market-mood-index-panel .preset-btns{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }#market-mood-index-panel .preset-btn{
-    background: linear-gradient(180deg, #0d2b57, #061733);
-    color: #e6f2ff;
-    border: 1px solid rgba(0, 168, 255, 0.55);
-    border-radius: 8px;
-    padding: 5px 10px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }#market-mood-index-panel .preset-btn:hover{
-    background: #123e7d;
-    border-color: var(--neon-cyan);
-    box-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
-  }#market-mood-index-panel .slider-row{
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }#market-mood-index-panel #score-slider{
+  }
+/* Interactive Testing Controls */
+#market-mood-index-panel #score-slider{
     flex: 1;
     accent-color: var(--neon-cyan);
     cursor: pointer;
-  }#market-mood-index-panel .slider-val{
-    min-width: 34px;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--gold);
-  }@media (max-width: 600px){#market-mood-index-panel{
-      padding: 8px 6px;
-      gap: 10px;
-    }#market-mood-index-panel .mmi-card{
+  }
+/* Mobile Responsive: Keep Desktop Side-by-Side Layout Proportionally Scaled */
+@media (max-width: 600px){
+#market-mood-index-panel .mmi-card{
       padding: 10px 8px;
       border-radius: 16px;
-    }#market-mood-index-panel .mmi-header{
+    }
+#market-mood-index-panel .mmi-header{
       padding: 7px 10px;
       margin-bottom: 10px;
       border-radius: 10px;
-    }#market-mood-index-panel .header-left{
+    }
+#market-mood-index-panel .header-left{
       gap: 6px;
-    }#market-mood-index-panel .trishul-icon{
+    }
+#market-mood-index-panel .trishul-icon{
       width: 22px;
       height: 22px;
-    }#market-mood-index-panel .mmi-title{
+    }
+#market-mood-index-panel .mmi-title{
       font-size: clamp(12px, 3.8vw, 18px);
       letter-spacing: 0.4px;
-    }#market-mood-index-panel .header-right{
+    }
+#market-mood-index-panel .header-right{
       gap: 6px;
-    }#market-mood-index-panel .header-divider{
+    }
+#market-mood-index-panel .header-divider{
       height: 18px;
-    }#market-mood-index-panel .nse-tag{
+    }
+#market-mood-index-panel .nse-tag{
       font-size: clamp(9.5px, 2.6vw, 13px);
       letter-spacing: 0.5px;
-    }#market-mood-index-panel .mmi-body{
+    }
+#market-mood-index-panel .mmi-body{
       grid-template-columns: 1.32fr 0.98fr;
       gap: 7px;
-    }#market-mood-index-panel .gauge-ring{
+    }
+#market-mood-index-panel .gauge-ring{
       border-width: 3px;
-    }#market-mood-index-panel .mood-badge{
+    }
+#market-mood-index-panel .mood-badge{
       border-width: 1.5px;
       letter-spacing: 1px;
-    }#market-mood-index-panel .om-divider{
+    }
+#market-mood-index-panel .om-divider{
       margin-top: 6px;
       gap: 6px;
-    }#market-mood-index-panel .om-symbol{
+    }
+#market-mood-index-panel .om-symbol{
       font-size: 18px;
-    }#market-mood-index-panel .side-panel{
+    }
+#market-mood-index-panel .side-panel{
       gap: 7px;
-    }#market-mood-index-panel .info-box{
+    }
+#market-mood-index-panel .info-box{
       padding: 7px 8px;
       border-radius: 11px;
-    }#market-mood-index-panel .box-header{
+    }
+#market-mood-index-panel .box-header{
       font-size: clamp(11px, 3.3vw, 15px);
       padding-bottom: 5px;
       margin-bottom: 5px;
       gap: 4px;
-    }#market-mood-index-panel .box-header svg,#market-mood-index-panel .source-header svg{
+    }
+#market-mood-index-panel .box-header svg,
+#market-mood-index-panel .source-header svg{
       width: 13px;
       height: 13px;
       flex-shrink: 0;
-    }#market-mood-index-panel .contrib-row{
+    }
+#market-mood-index-panel .contrib-row{
       padding: 4px 0;
       font-size: clamp(9px, 2.5vw, 12.5px);
       gap: 4px;
-    }#market-mood-index-panel .contrib-label{
+    }
+#market-mood-index-panel .contrib-label{
       line-height: 1.15;
-    }#market-mood-index-panel .contrib-val{
+    }
+#market-mood-index-panel .contrib-val{
       font-size: clamp(10.5px, 3.1vw, 15px);
-    }#market-mood-index-panel .source-header{
+    }
+#market-mood-index-panel .source-header{
       font-size: clamp(10.5px, 3.1vw, 14px);
       margin-bottom: 2px;
       gap: 4px;
-    }#market-mood-index-panel .source-value{
+    }
+#market-mood-index-panel .source-value{
       font-size: clamp(10.5px, 2.9vw, 14px);
-    }#market-mood-index-panel .mmi-footer{
+    }
+#market-mood-index-panel .mmi-footer{
       margin-top: 10px;
       padding: 8px 10px;
       border-radius: 10px;
       gap: 8px;
-    }#market-mood-index-panel .cyan-line{
+    }
+#market-mood-index-panel .cyan-line{
       max-width: 32px;
-    }#market-mood-index-panel .footer-text{
+    }
+#market-mood-index-panel .footer-text{
       font-size: clamp(11.5px, 3.4vw, 16px);
-    }#market-mood-index-panel .preview-controls{
-      padding: 10px 12px;
-      border-radius: 12px;
-    }#market-mood-index-panel .preset-btn{
-      padding: 4px 8px;
-      font-size: 11px;
-    }}
+    }
+}
+
 #market-mood-index-panel{grid-column:1/-1!important;width:100%;margin:10px 0 16px;}
 #market-mood-index-panel .mmi-card{max-width:760px;margin:0 auto;}
-#market-mood-index-panel .mmi-body{grid-template-columns:1.32fr .98fr;}
-#market-mood-index-panel .side-panel{min-width:0;}
-#market-mood-index-panel .score-num{color:#d6e4f0;text-shadow:0 0 12px rgba(0,168,255,.55);}
-#market-mood-index-panel .mood-badge{color:#ffd000;border-color:#ffd000;background:linear-gradient(180deg,rgba(75,60,10,.88),rgba(30,22,5,.96));box-shadow:0 0 12px rgba(255,208,0,.35);text-shadow:0 0 8px rgba(255,208,0,.6);}
 #market-mood-index-panel .mmi-pending-note{margin-top:10px;text-align:center;color:#ffd000;font:700 12px system-ui,sans-serif;letter-spacing:.5px;}
-@media(max-width:600px){#market-mood-index-panel .mmi-body{grid-template-columns:1.32fr .98fr;gap:7px;}#market-mood-index-panel .mmi-card{max-width:100%;}}
-@media(max-width:360px){#market-mood-index-panel .mmi-title{font-size:11px;}}
 </style>
-<section class="panel" id="market-mood-index-panel" aria-labelledby="market-mood-index-title"><!-- Main Market Mood Index Card -->
+<section class="panel" id="market-mood-index-panel" aria-labelledby="market-mood-index-title">
 <div class="mmi-card">
   <!-- Header -->
   <div class="mmi-header">
@@ -1298,9 +1292,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
   <!-- Footer Bar -->
   <div class="mmi-footer">
     <div class="cyan-line"></div>
-    <div class="footer-text" id="mmi-footer-text">
-      बाज़ार का मूड: डेटा सत्यापन लंबित
-    </div>
+    <div class="footer-text" id="mmi-footer-text">बाज़ार का मूड: डेटा सत्यापन लंबित</div>
     <div class="cyan-line"></div>
   </div>
 </div>
