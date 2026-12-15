@@ -9,7 +9,6 @@ import argparse
 import csv
 import datetime as dt
 import hashlib
-import io
 import json
 import re
 import time
