@@ -1,19 +1,19 @@
 {
   "status": "exploratory_only",
-  "generated_at_utc": "2026-12-15T13:12:01+00:00",
+  "generated_at_utc": "2026-12-15T13:50:57+00:00",
   "oi_source": "NSE official participant-wise EOD OI CSV archive",
   "oi_scope_warning": "NSE participant-wise OI is aggregate Index F&O participant totals, not separate NIFTY/SENSEX/BANKNIFTY participant OI. The same aggregate OI features are tested independently against each index price series.",
   "oi_first_date": "2025-06-16",
-  "oi_last_date": "2026-12-14",
-  "oi_sessions": 369,
+  "oi_last_date": "2026-12-15",
+  "oi_sessions": 370,
   "archive_validation": {
-    "archive_rows": 369,
-    "valid_oi_sessions": 369,
+    "archive_rows": 370,
+    "valid_oi_sessions": 370,
     "duplicate_oi_dates": 0,
     "out_of_order_rows": 0,
     "invalid_rows": 0,
     "first_date": "2025-06-16",
-    "last_date": "2026-12-14"
+    "last_date": "2026-12-15"
   },
   "data_adequacy": {
     "research_target_sessions": 250,
@@ -41,8 +41,8 @@
       "ohlc_first_date": "2024-12-16",
       "ohlc_last_date": "2026-12-15",
       "incomplete_current_session_excluded_date": null,
-      "price_sessions_in_oi_date_range": 370,
-      "oi_dates_matching_price_calendar": 367,
+      "price_sessions_in_oi_date_range": 371,
+      "oi_dates_matching_price_calendar": 368,
       "missing_oi_sessions_inside_price_range": 3,
       "missing_oi_dates_sample": [
         "2025-06-19",
@@ -55,14 +55,14 @@
         "2026-11-08"
       ],
       "oi_to_price_date_match_pct": 99.46,
-      "aligned_oi_dates": 363,
+      "aligned_oi_dates": 364,
       "nonconsecutive_oi_pairs_skipped": 1,
       "unmatched_oi_pairs_skipped": 4,
       "aligned_first_date": "2025-06-17",
-      "aligned_last_date": "2026-12-14",
+      "aligned_last_date": "2026-12-15",
       "regime_definition": "As of signal date t: bull if close > SMA20 and SMA20(t) > SMA20(t-5); bear if close < SMA20 and SMA20(t) < SMA20(t-5); otherwise sideways. Only data available through t is used.",
       "regime_counts_on_aligned_dates": {
-        "bull": 154,
+        "bull": 155,
         "bear": 112,
         "sideways": 97,
         "unknown": 0
@@ -25006,8 +25006,8 @@
       "ohlc_first_date": "2024-12-16",
       "ohlc_last_date": "2026-12-15",
       "incomplete_current_session_excluded_date": null,
-      "price_sessions_in_oi_date_range": 370,
-      "oi_dates_matching_price_calendar": 367,
+      "price_sessions_in_oi_date_range": 371,
+      "oi_dates_matching_price_calendar": 368,
       "missing_oi_sessions_inside_price_range": 3,
       "missing_oi_dates_sample": [
         "2025-06-19",
@@ -25020,14 +25020,14 @@
         "2026-11-08"
       ],
       "oi_to_price_date_match_pct": 99.46,
-      "aligned_oi_dates": 363,
+      "aligned_oi_dates": 364,
       "nonconsecutive_oi_pairs_skipped": 1,
       "unmatched_oi_pairs_skipped": 4,
       "aligned_first_date": "2025-06-17",
-      "aligned_last_date": "2026-12-14",
+      "aligned_last_date": "2026-12-15",
       "regime_definition": "As of signal date t: bull if close > SMA20 and SMA20(t) > SMA20(t-5); bear if close < SMA20 and SMA20(t) < SMA20(t-5); otherwise sideways. Only data available through t is used.",
       "regime_counts_on_aligned_dates": {
-        "bull": 148,
+        "bull": 149,
         "bear": 121,
         "sideways": 94,
         "unknown": 0
@@ -49971,8 +49971,8 @@
       "ohlc_first_date": "2024-12-16",
       "ohlc_last_date": "2026-12-15",
       "incomplete_current_session_excluded_date": null,
-      "price_sessions_in_oi_date_range": 370,
-      "oi_dates_matching_price_calendar": 367,
+      "price_sessions_in_oi_date_range": 371,
+      "oi_dates_matching_price_calendar": 368,
       "missing_oi_sessions_inside_price_range": 3,
       "missing_oi_dates_sample": [
         "2025-06-19",
@@ -49985,14 +49985,14 @@
         "2026-11-08"
       ],
       "oi_to_price_date_match_pct": 99.46,
-      "aligned_oi_dates": 363,
+      "aligned_oi_dates": 364,
       "nonconsecutive_oi_pairs_skipped": 1,
       "unmatched_oi_pairs_skipped": 4,
       "aligned_first_date": "2025-06-17",
-      "aligned_last_date": "2026-12-14",
+      "aligned_last_date": "2026-12-15",
       "regime_definition": "As of signal date t: bull if close > SMA20 and SMA20(t) > SMA20(t-5); bear if close < SMA20 and SMA20(t) < SMA20(t-5); otherwise sideways. Only data available through t is used.",
       "regime_counts_on_aligned_dates": {
-        "bull": 167,
+        "bull": 168,
         "bear": 110,
         "sideways": 86,
         "unknown": 0
@@ -74931,10 +74931,10 @@
   "index_errors": {},
   "price_source": "Yahoo Finance daily Open/Close (^NSEI), 2-year window",
   "nifty_ohlc_sessions": 494,
-  "aligned_oi_dates": 363,
+  "aligned_oi_dates": 364,
   "nonconsecutive_oi_pairs_skipped": 1,
   "aligned_first_date": "2025-06-17",
-  "aligned_last_date": "2026-12-14",
+  "aligned_last_date": "2026-12-15",
   "target_definition": "OI known after EOD on date t; entry next trading session open; exit at the close of session 1, 3, or 5 counted from that next session. No same-day close entry.",
   "metrics": [
     {
