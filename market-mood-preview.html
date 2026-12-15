@@ -35,6 +35,7 @@
     min-height: 100vh;
     padding: 16px 12px;
     gap: 16px;
+    overflow-x: hidden;
   }
 
   /* Main Outer Frame */
@@ -67,6 +68,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
   }
 
   .trishul-icon {
@@ -78,17 +80,19 @@
 
   .mmi-title {
     font-family: 'Cinzel', serif;
-    font-size: clamp(16px, 3.6vw, 27px);
+    font-size: clamp(14px, 3.6vw, 27px);
     font-weight: 900;
     letter-spacing: 1px;
     color: #eef6ff;
     text-shadow: 0 0 12px rgba(0, 195, 255, 0.55);
+    white-space: nowrap;
   }
 
   .header-right {
     display: flex;
     align-items: center;
     gap: 14px;
+    flex-shrink: 0;
   }
 
   .header-divider {
@@ -98,19 +102,23 @@
   }
 
   .nse-tag {
-    font-size: clamp(12px, 2.4vw, 17px);
+    font-size: clamp(11px, 2.4vw, 17px);
     font-weight: 700;
     color: #7cc6ff;
     letter-spacing: 1.2px;
     white-space: nowrap;
   }
 
-  /* Two-Column Responsive Body */
+  /* Two-Column Side-by-Side Body (Always 2 Columns on Mobile & Desktop) */
   .mmi-body {
     display: grid;
-    grid-template-columns: 1.35fr 0.95fr;
-    gap: 18px;
+    grid-template-columns: 1.32fr 0.98fr;
+    gap: clamp(8px, 2.4vw, 18px);
     align-items: center;
+  }
+
+  .mmi-body > * {
+    min-width: 0;
   }
 
   /* Left Gauge Section */
@@ -119,6 +127,7 @@
     flex-direction: column;
     align-items: center;
     position: relative;
+    width: 100%;
   }
 
   .gauge-ring {
@@ -126,78 +135,48 @@
     max-width: 380px;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
+    clip-path: circle(50% at 50% 50%);
+    overflow: hidden;
     background: radial-gradient(circle at center, #082347 0%, #030a17 65%, #01040a 100%);
     border: 4px solid #d4af37;
-    box-shadow: 0 0 24px rgba(212, 175, 55, 0.38), inset 0 0 32px rgba(0, 168, 255, 0.32);
+    box-shadow: 0 0 22px rgba(212, 175, 55, 0.4), inset 0 0 30px rgba(0, 168, 255, 0.32);
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
-  }
-
-  /* Built-in Glowing Lord Shiva Inline SVG Background */
-  .shiva-bg {
-    position: absolute;
-    width: 66%;
-    height: 66%;
-    top: 13%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1;
-    opacity: 0.92;
-    pointer-events: none;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    -webkit-mask-image: radial-gradient(circle at 50% 46%, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0.85) 62%, rgba(0, 0, 0, 0) 88%);
-    mask-image: radial-gradient(circle at 50% 46%, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0.85) 62%, rgba(0, 0, 0, 0) 88%);
-    filter: drop-shadow(0 0 18px rgba(0, 168, 255, 0.65));
-  }
-
-  .shiva-bg img#shiva-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 20%;
-    border-radius: 50%;
-    mix-blend-mode: lighten;
-    display: none;
-  }
-
-  .shiva-bg svg#shiva-svg {
-    width: 100%;
-    height: 100%;
-    mix-blend-mode: screen;
+    container-type: inline-size;
   }
 
   .gauge-svg {
     width: 100%;
     height: 100%;
+    display: block;
     position: relative;
     z-index: 2;
   }
 
-  /* Score & Mood Badge Overlay */
+  /* Score & Badge Overlay - Strictly Scaled to Gauge Width */
   .score-overlay {
     position: absolute;
-    bottom: 10%;
+    bottom: 8.5%;
+    left: 0;
+    right: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     z-index: 3;
-    width: 100%;
+    pointer-events: none;
   }
 
   .score-box {
     display: flex;
     align-items: baseline;
-    gap: 4px;
+    gap: 3px;
     line-height: 1;
   }
 
   .score-num {
-    font-size: clamp(46px, 9.5vw, 68px);
+    font-size: clamp(24px, 18.5cqi, 68px);
     font-weight: 800;
     color: var(--bull-green);
     text-shadow: 0 0 18px rgba(77, 255, 77, 0.85);
@@ -205,20 +184,20 @@
   }
 
   .score-max {
-    font-size: clamp(18px, 3.8vw, 25px);
+    font-size: clamp(10px, 6.8cqi, 24px);
     font-weight: 600;
     color: #d6e4f0;
   }
 
   .mood-badge {
-    margin-top: 5px;
-    padding: 4px 28px;
+    margin-top: 2.5%;
+    padding: 1.5% 9%;
     font-family: 'Cinzel', serif;
-    font-size: clamp(17px, 3.8vw, 25px);
+    font-size: clamp(10px, 6.8cqi, 25px);
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     color: var(--bull-green);
-    background: linear-gradient(180deg, rgba(15, 65, 25, 0.85), rgba(5, 25, 10, 0.95));
+    background: linear-gradient(180deg, rgba(15, 65, 25, 0.88), rgba(5, 25, 10, 0.96));
     border: 2px solid var(--bull-green);
     clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
     box-shadow: 0 0 16px rgba(77, 255, 77, 0.5);
@@ -254,6 +233,7 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
+    width: 100%;
   }
 
   .info-box {
@@ -301,6 +281,7 @@
     color: var(--gold);
     font-size: 19px;
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .source-header {
@@ -343,21 +324,20 @@
   }
 
   .footer-text {
-    font-size: clamp(15px, 3.2vw, 22px);
+    font-size: clamp(14px, 3.2vw, 22px);
     font-weight: 700;
     text-align: center;
     color: #ffffff;
   }
 
-  /* Interactive Preview Control Bar */
+  /* Interactive Testing Controls */
   .preview-controls {
     width: 100%;
     max-width: 760px;
-    background: rgba(6, 20, 44, 0.92);
-    border: 1.5px solid rgba(0, 168, 255, 0.5);
+    background: rgba(6, 20, 42, 0.9);
+    border: 1px solid rgba(0, 168, 255, 0.45);
     border-radius: 16px;
-    padding: 14px 18px;
-    box-shadow: 0 0 18px rgba(0, 168, 255, 0.2);
+    padding: 12px 16px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -365,95 +345,201 @@
 
   .control-top {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
     gap: 8px;
   }
 
   .control-label {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
-    color: #8fd3ff;
-    letter-spacing: 0.5px;
+    color: #9ed2ff;
   }
 
   .preset-btns {
     display: flex;
-    gap: 8px;
     flex-wrap: wrap;
+    gap: 6px;
   }
 
   .preset-btn {
-    background: rgba(10, 34, 70, 0.9);
+    background: linear-gradient(180deg, #0d2b57, #061733);
+    color: #e6f2ff;
     border: 1px solid rgba(0, 168, 255, 0.55);
-    color: #dff2ff;
-    padding: 5px 12px;
     border-radius: 8px;
+    padding: 5px 10px;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
   .preset-btn:hover {
-    background: rgba(0, 168, 255, 0.25);
+    background: #123e7d;
     border-color: var(--neon-cyan);
-    transform: translateY(-1px);
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
   }
 
   .slider-row {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
   }
 
-  input[type="range"] {
+  #score-slider {
     flex: 1;
-    -webkit-appearance: none;
-    appearance: none;
-    height: 8px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #ff1e1e 0%, #ff9900 35%, #ffd000 50%, #a6ff00 70%, #00e600 100%);
-    outline: none;
-    cursor: pointer;
-  }
-
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--gold);
-    border: 2px solid #fff;
-    box-shadow: 0 0 12px rgba(245, 197, 66, 0.9);
+    accent-color: var(--neon-cyan);
     cursor: pointer;
   }
 
   .slider-val {
-    min-width: 44px;
+    min-width: 34px;
     text-align: center;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 800;
     color: var(--gold);
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(245, 197, 66, 0.45);
-    border-radius: 8px;
-    padding: 3px 8px;
   }
 
-  /* Mobile Responsive */
-  @media (max-width: 640px) {
-    .mmi-body {
-      grid-template-columns: 1fr;
+  /* Mobile Responsive: Keep Desktop Side-by-Side Layout Proportionally Scaled */
+  @media (max-width: 600px) {
+    body {
+      padding: 8px 6px;
+      gap: 10px;
     }
+
+    .mmi-card {
+      padding: 10px 8px;
+      border-radius: 16px;
+    }
+
     .mmi-header {
-      padding: 10px 12px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      border-radius: 10px;
     }
+
+    .header-left {
+      gap: 6px;
+    }
+
+    .trishul-icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    .mmi-title {
+      font-size: clamp(12px, 3.8vw, 18px);
+      letter-spacing: 0.4px;
+    }
+
+    .header-right {
+      gap: 6px;
+    }
+
+    .header-divider {
+      height: 18px;
+    }
+
+    .nse-tag {
+      font-size: clamp(9.5px, 2.6vw, 13px);
+      letter-spacing: 0.5px;
+    }
+
+    .mmi-body {
+      grid-template-columns: 1.32fr 0.98fr;
+      gap: 7px;
+    }
+
     .gauge-ring {
-      max-width: 315px;
+      border-width: 3px;
+    }
+
+    .mood-badge {
+      border-width: 1.5px;
+      letter-spacing: 1px;
+    }
+
+    .om-divider {
+      margin-top: 6px;
+      gap: 6px;
+    }
+
+    .om-symbol {
+      font-size: 18px;
+    }
+
+    .side-panel {
+      gap: 7px;
+    }
+
+    .info-box {
+      padding: 7px 8px;
+      border-radius: 11px;
+    }
+
+    .box-header {
+      font-size: clamp(11px, 3.3vw, 15px);
+      padding-bottom: 5px;
+      margin-bottom: 5px;
+      gap: 4px;
+    }
+
+    .box-header svg,
+    .source-header svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .contrib-row {
+      padding: 4px 0;
+      font-size: clamp(9px, 2.5vw, 12.5px);
+      gap: 4px;
+    }
+
+    .contrib-label {
+      line-height: 1.15;
+    }
+
+    .contrib-val {
+      font-size: clamp(10.5px, 3.1vw, 15px);
+    }
+
+    .source-header {
+      font-size: clamp(10.5px, 3.1vw, 14px);
+      margin-bottom: 2px;
+      gap: 4px;
+    }
+
+    .source-value {
+      font-size: clamp(10.5px, 2.9vw, 14px);
+    }
+
+    .mmi-footer {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      gap: 8px;
+    }
+
+    .cyan-line {
+      max-width: 32px;
+    }
+
+    .footer-text {
+      font-size: clamp(11.5px, 3.4vw, 16px);
+    }
+
+    .preview-controls {
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .preset-btn {
+      padding: 4px 8px;
+      font-size: 11px;
     }
   }
 </style>
@@ -491,168 +577,181 @@
     <!-- Left Column: Gauge -->
     <div class="gauge-wrapper">
       <div class="gauge-ring">
-        <!-- Detailed Digital-Painting-Style Lord Shiva Portrait + Optional Custom Image -->
-        <div class="shiva-bg" aria-hidden="true">
-          <img
-            id="shiva-img"
-            src="shiva.png"
-            alt="Mahadev"
-            onload="this.style.display='block'; document.getElementById('shiva-svg').style.display='none';"
-            onerror="this.style.display='none'; document.getElementById('shiva-svg').style.display='block';"
-          />
-          <svg id="shiva-svg" viewBox="0 0 240 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <!-- Deep Atmospheric Cosmic Aura -->
-              <radialGradient id="cosmicAura" cx="50%" cy="46%" r="52%">
-                <stop offset="0%" stop-color="#1ca3ff" stop-opacity="0.65"/>
-                <stop offset="38%" stop-color="#0055cc" stop-opacity="0.42"/>
-                <stop offset="72%" stop-color="#021b4d" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#010714" stop-opacity="0"/>
-              </radialGradient>
-
-              <!-- Realistic Sculpted Blue Skin Shading -->
-              <radialGradient id="faceLight" cx="50%" cy="38%" r="58%">
-                <stop offset="0%" stop-color="#6fd2ff"/>
-                <stop offset="32%" stop-color="#2286e8"/>
-                <stop offset="68%" stop-color="#0c4296"/>
-                <stop offset="100%" stop-color="#041842"/>
-              </radialGradient>
-
-              <!-- Cheek & Brow Highlight -->
-              <linearGradient id="noseBridge" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#a8e6ff" stop-opacity="0.9"/>
-                <stop offset="60%" stop-color="#38a6ff" stop-opacity="0.6"/>
-                <stop offset="100%" stop-color="#0c4296" stop-opacity="0.1"/>
-              </linearGradient>
-
-              <!-- Deep Neck & Shoulder Gradient -->
-              <linearGradient id="bodyShade" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#1769c7"/>
-                <stop offset="45%" stop-color="#083075"/>
-                <stop offset="100%" stop-color="#020b21"/>
-              </linearGradient>
-
-              <!-- Flowing Jata Hair Gradient -->
-              <linearGradient id="jataDark" x1="20%" y1="0%" x2="80%" y2="100%">
-                <stop offset="0%" stop-color="#124a94"/>
-                <stop offset="50%" stop-color="#051c45"/>
-                <stop offset="100%" stop-color="#010817"/>
-              </linearGradient>
-
-              <!-- Hair Rim Highlight -->
-              <linearGradient id="hairRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#7ce0ff" stop-opacity="0.9"/>
-                <stop offset="50%" stop-color="#1e88e5" stop-opacity="0.5"/>
-                <stop offset="100%" stop-color="#003380" stop-opacity="0"/>
-              </linearGradient>
-
-              <!-- Soft Glow Filters -->
-              <filter id="softBlur" x="-25%" y="-25%" width="150%" height="150%">
-                <feGaussianBlur stdDeviation="4"/>
-              </filter>
-              <filter id="divineGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="2.2" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-
-            <!-- Background Cosmic Mist -->
-            <circle cx="120" cy="112" r="112" fill="url(#cosmicAura)"/>
-            <ellipse cx="120" cy="92" rx="58" ry="64" fill="#00a8ff" opacity="0.16" filter="url(#softBlur)"/>
-
-            <!-- Back Layer Flowing Hair (Jata) -->
-            <path d="M120 34 C90 34, 70 58, 62 94 C48 118, 30 138, 18 168 C38 162, 52 150, 64 134 C54 156, 44 176, 36 198 C60 186, 76 168, 86 148 L154 148 C164 168, 180 186, 204 198 C196 176, 186 156, 176 134 C188 150, 202 162, 222 168 C210 138, 192 118, 178 94 C170 58, 150 34, 120 34 Z" fill="url(#jataDark)"/>
-
-            <!-- Flowing Hair Strands with Atmospheric Blue Rim Light -->
-            <g fill="none" stroke="url(#hairRim)" stroke-linecap="round">
-              <path d="M84 62 C64 82, 56 112, 34 148" stroke-width="2.2" opacity="0.7"/>
-              <path d="M80 78 C64 102, 54 132, 42 168" stroke-width="1.6" opacity="0.55"/>
-              <path d="M86 96 C74 122, 66 146, 56 176" stroke-width="1.4" opacity="0.45"/>
-              <path d="M156 62 C176 82, 184 112, 206 148" stroke-width="2.2" opacity="0.7"/>
-              <path d="M160 78 C176 102, 186 132, 198 168" stroke-width="1.6" opacity="0.55"/>
-              <path d="M154 96 C166 122, 174 146, 184 176" stroke-width="1.4" opacity="0.45"/>
-            </g>
-
-            <!-- Top Jata Joot (Sculpted Hair Bun) -->
-            <path d="M98 48 C94 26, 106 16, 120 16 C134 16, 146 26, 142 48 C136 56, 104 56, 98 48 Z" fill="url(#jataDark)" stroke="#40bfff" stroke-width="1" stroke-opacity="0.5"/>
-            <path d="M104 34 Q120 26 136 34" fill="none" stroke="#7ce0ff" stroke-width="1.2" opacity="0.65"/>
-            <path d="M101 42 Q120 35 139 42" fill="none" stroke="#48b8ff" stroke-width="1.1" opacity="0.5"/>
-
-            <!-- Bright White Crescent Moon (Chandra) -->
-            <path d="M142 22 A14 14 0 1 0 161 38 A10.5 10.5 0 1 1 142 22 Z" fill="#f0fbff" filter="url(#divineGlow)"/>
-
-            <!-- Neck, Collarbone & Shoulders -->
-            <path d="M100 140 L100 164 C78 172, 56 188, 46 218 L194 218 C184 188, 162 172, 140 164 L140 140 Z" fill="url(#bodyShade)"/>
-            <!-- Neck Shadow Under Chin -->
-            <path d="M102 144 Q120 158 138 144 L136 156 Q120 166 104 156 Z" fill="#020c24" opacity="0.75"/>
-            <!-- Subtle Rudraksha / Garland Accent -->
-            <path d="M94 168 Q120 186 146 168" fill="none" stroke="#5ecaff" stroke-width="2.6" stroke-dasharray="3.2 3.2" opacity="0.75"/>
-
-            <!-- Ears with Kundal Glow -->
-            <path d="M88 94 C81 95, 81 114, 89 118" fill="#0d47a1" stroke="#5ecaff" stroke-width="1" opacity="0.85"/>
-            <path d="M152 94 C159 95, 159 114, 151 118" fill="#0d47a1" stroke="#5ecaff" stroke-width="1" opacity="0.85"/>
-            <circle cx="85" cy="117" r="3.2" fill="none" stroke="#7ce0ff" stroke-width="1.2" opacity="0.7"/>
-            <circle cx="155" cy="117" r="3.2" fill="none" stroke="#7ce0ff" stroke-width="1.2" opacity="0.7"/>
-
-            <!-- Realistic Sculpted Face Contour -->
-            <path d="M88 76 C88 52, 152 52, 152 76 C152 104, 147 126, 136 140 C129 149, 111 149, 104 140 C93 126, 88 104, 88 76 Z" fill="url(#faceLight)"/>
-
-            <!-- Cheekbone & Jaw Soft Shading -->
-            <path d="M89 96 C92 118, 98 134, 108 142 C100 132, 95 116, 94 98 Z" fill="#031233" opacity="0.55"/>
-            <path d="M151 96 C148 118, 142 134, 132 142 C140 132, 145 116, 146 98 Z" fill="#031233" opacity="0.55"/>
-            <ellipse cx="104" cy="110" rx="10" ry="6" fill="#6fd2ff" opacity="0.22" filter="url(#softBlur)"/>
-            <ellipse cx="136" cy="110" rx="10" ry="6" fill="#6fd2ff" opacity="0.22" filter="url(#softBlur)"/>
-
-            <!-- Glowing White Tripundra (3 Tilak Lines) -->
-            <path d="M102 72 Q120 68.5 138 72" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" filter="url(#divineGlow)"/>
-            <path d="M99 78 Q120 74.5 141 78" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" filter="url(#divineGlow)"/>
-            <path d="M103 84 Q120 80.5 137 84" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" filter="url(#divineGlow)"/>
-
-            <!-- Vertical Third Eye (Trinetra) Mark -->
-            <ellipse cx="120" cy="78" rx="2.6" ry="6.2" fill="#ff3b3b" stroke="#ffd84d" stroke-width="1" filter="url(#divineGlow)"/>
-            <ellipse cx="120" cy="78" rx="1" ry="3.2" fill="#fff5b8"/>
-
-            <!-- Sculpted Eyebrows -->
-            <path d="M95 95 Q105 90 114 95" fill="none" stroke="#041a47" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M126 95 Q135 90 145 95" fill="none" stroke="#041a47" stroke-width="2.4" stroke-linecap="round"/>
-
-            <!-- Upper Eyelid Soft Shadow -->
-            <path d="M96 101 Q105 97 114 101" fill="none" stroke="#0a3a8a" stroke-width="1.6" opacity="0.7"/>
-            <path d="M126 101 Q135 97 144 101" fill="none" stroke="#0a3a8a" stroke-width="1.6" opacity="0.7"/>
-
-            <!-- Serene Closed Meditating Eyes -->
-            <path d="M96 103 Q105 109.5 114 103.5" fill="none" stroke="#020f2b" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M126 103.5 Q135 109.5 144 103" fill="none" stroke="#020f2b" stroke-width="2.4" stroke-linecap="round"/>
-            <!-- Subtle Lower Lash Highlight -->
-            <path d="M98 106 Q105 110.5 112 106" fill="none" stroke="#7ce0ff" stroke-width="0.8" opacity="0.45"/>
-            <path d="M128 106 Q135 110.5 142 106" fill="none" stroke="#7ce0ff" stroke-width="0.8" opacity="0.45"/>
-
-            <!-- Realistic Nose Bridge & Tip -->
-            <path d="M120 96 L118 117 Q120 121 122 117 Z" fill="url(#noseBridge)"/>
-            <path d="M115 118 Q120 122.5 125 118" fill="none" stroke="#052157" stroke-width="1.6" stroke-linecap="round"/>
-
-            <!-- Serene Meditating Lips -->
-            <path d="M110 130 Q115 127.5 120 129.5 Q125 127.5 130 130" fill="none" stroke="#051c47" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M111 130.5 Q120 135 129 130.5" fill="#0d4ca3" stroke="#04173d" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M115 132.2 Q120 133.8 125 132.2" fill="none" stroke="#7ce0ff" stroke-width="0.9" opacity="0.55"/>
-
-            <!-- Soft Chin Highlight -->
-            <ellipse cx="120" cy="141" rx="7" ry="3.5" fill="#7ce0ff" opacity="0.28" filter="url(#softBlur)"/>
-          </svg>
-        </div>
-
-        <!-- Gauge SVG Arcs & Dynamic Needle -->
+        <!-- Main Gauge SVG (Contains Strictly Clipped Mahadev Portrait + Arcs + Needle) -->
         <svg class="gauge-svg" viewBox="0 0 360 360">
           <defs>
+            <!-- Strict Inner Circle Clip Path (Well inside r=122 arcs & gold ring) -->
+            <clipPath id="shivaInnerClip">
+              <circle cx="180" cy="180" r="106"/>
+            </clipPath>
+
+            <!-- Soft Radial Fade Mask so Portrait Blends Seamlessly into Dark Dial -->
+            <radialGradient id="shivaMaskGrad" cx="50%" cy="46%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset="62%" stop-color="#ffffff" stop-opacity="0.92"/>
+              <stop offset="85%" stop-color="#ffffff" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+            <mask id="shivaFadeMask">
+              <rect x="70" y="70" width="220" height="220" fill="url(#shivaMaskGrad)"/>
+            </mask>
+
+            <!-- Deep Atmospheric Cosmic Aura -->
+            <radialGradient id="cosmicAura" cx="50%" cy="45%" r="50%">
+              <stop offset="0%" stop-color="#1ca3ff" stop-opacity="0.72"/>
+              <stop offset="42%" stop-color="#0055cc" stop-opacity="0.42"/>
+              <stop offset="76%" stop-color="#021b4d" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#010714" stop-opacity="0"/>
+            </radialGradient>
+
+            <!-- Realistic Sculpted Blue Skin Shading -->
+            <radialGradient id="faceLight" cx="50%" cy="38%" r="58%">
+              <stop offset="0%" stop-color="#7ce0ff"/>
+              <stop offset="32%" stop-color="#2286e8"/>
+              <stop offset="68%" stop-color="#0c4296"/>
+              <stop offset="100%" stop-color="#041842"/>
+            </radialGradient>
+
+            <!-- Nose Bridge Highlight -->
+            <linearGradient id="noseBridge" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#b5ecff" stop-opacity="0.92"/>
+              <stop offset="60%" stop-color="#38a6ff" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#0c4296" stop-opacity="0.1"/>
+            </linearGradient>
+
+            <!-- Neck & Shoulders Gradient -->
+            <linearGradient id="bodyShade" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1769c7"/>
+              <stop offset="48%" stop-color="#083075"/>
+              <stop offset="100%" stop-color="#020b21"/>
+            </linearGradient>
+
+            <!-- Flowing Jata Hair Gradient -->
+            <linearGradient id="jataDark" x1="20%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stop-color="#124a94"/>
+              <stop offset="50%" stop-color="#051c45"/>
+              <stop offset="100%" stop-color="#010817"/>
+            </linearGradient>
+
+            <!-- Hair Rim Highlight -->
+            <linearGradient id="hairRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7ce0ff" stop-opacity="0.9"/>
+              <stop offset="50%" stop-color="#1e88e5" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#003380" stop-opacity="0"/>
+            </linearGradient>
+
+            <!-- Golden Needle Gradient -->
             <linearGradient id="needleGrad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#fff5b8"/>
               <stop offset="50%" stop-color="#f5c542"/>
               <stop offset="100%" stop-color="#9e6b05"/>
             </linearGradient>
+
+            <!-- Glow Filters -->
+            <filter id="softBlur" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="3.5"/>
+            </filter>
+            <filter id="divineGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
           </defs>
+
+          <!-- STRICTLY CLIPPED MAHADEV LAYER (Locked inside r=106 inner circle) -->
+          <g clip-path="url(#shivaInnerClip)" mask="url(#shivaFadeMask)">
+            <!-- Optional User-Uploaded Custom Shiva Image -->
+            <image
+              id="customShivaImg"
+              x="74"
+              y="74"
+              width="212"
+              height="212"
+              preserveAspectRatio="xMidYMid slice"
+              style="display:none; opacity:0.88;"
+            />
+
+            <!-- Built-in Rich Neon-Blue Mahadev SVG Portrait (Centered at x=180, y=155) -->
+            <g id="mahadev-svg-group" transform="translate(86, 68) scale(0.7833)">
+              <!-- Cosmic Aura -->
+              <circle cx="120" cy="112" r="112" fill="url(#cosmicAura)"/>
+              <ellipse cx="120" cy="92" rx="58" ry="64" fill="#00a8ff" opacity="0.18" filter="url(#softBlur)"/>
+
+              <!-- Flowing Hair (Jata) -->
+              <path d="M120 34 C90 34, 70 58, 62 94 C48 118, 30 138, 18 168 C38 162, 52 150, 64 134 C54 156, 44 176, 36 198 C60 186, 76 168, 86 148 L154 148 C164 168, 180 186, 204 198 C196 176, 186 156, 176 134 C188 150, 202 162, 222 168 C210 138, 192 118, 178 94 C170 58, 150 34, 120 34 Z" fill="url(#jataDark)"/>
+
+              <!-- Hair Strands with Blue Rim Light -->
+              <g fill="none" stroke="url(#hairRim)" stroke-linecap="round">
+                <path d="M84 62 C64 82, 56 112, 34 148" stroke-width="2.2" opacity="0.72"/>
+                <path d="M80 78 C64 102, 54 132, 42 168" stroke-width="1.6" opacity="0.58"/>
+                <path d="M86 96 C74 122, 66 146, 56 176" stroke-width="1.4" opacity="0.45"/>
+                <path d="M156 62 C176 82, 184 112, 206 148" stroke-width="2.2" opacity="0.72"/>
+                <path d="M160 78 C176 102, 186 132, 198 168" stroke-width="1.6" opacity="0.58"/>
+                <path d="M154 96 C166 122, 174 146, 184 176" stroke-width="1.4" opacity="0.45"/>
+              </g>
+
+              <!-- Top Jata Joot (Hair Bun) -->
+              <path d="M98 48 C94 26, 106 16, 120 16 C134 16, 146 26, 142 48 C136 56, 104 56, 98 48 Z" fill="url(#jataDark)" stroke="#40bfff" stroke-width="1" stroke-opacity="0.55"/>
+              <path d="M104 34 Q120 26 136 34" fill="none" stroke="#7ce0ff" stroke-width="1.2" opacity="0.65"/>
+              <path d="M101 42 Q120 35 139 42" fill="none" stroke="#48b8ff" stroke-width="1.1" opacity="0.5"/>
+
+              <!-- Crescent Moon (Chandra) on Top-Right of Hair Bun -->
+              <path d="M142 22 A14 14 0 1 0 161 38 A10.5 10.5 0 1 1 142 22 Z" fill="#f0fbff" filter="url(#divineGlow)"/>
+
+              <!-- Neck, Collarbone & Shoulders -->
+              <path d="M100 140 L100 164 C78 172, 56 188, 46 218 L194 218 C184 188, 162 172, 140 164 L140 140 Z" fill="url(#bodyShade)"/>
+              <path d="M102 144 Q120 158 138 144 L136 156 Q120 166 104 156 Z" fill="#020c24" opacity="0.75"/>
+              <path d="M94 168 Q120 186 146 168" fill="none" stroke="#5ecaff" stroke-width="2.6" stroke-dasharray="3.2 3.2" opacity="0.75"/>
+
+              <!-- Ears with Kundal -->
+              <path d="M88 94 C81 95, 81 114, 89 118" fill="#0d47a1" stroke="#5ecaff" stroke-width="1" opacity="0.85"/>
+              <path d="M152 94 C159 95, 159 114, 151 118" fill="#0d47a1" stroke="#5ecaff" stroke-width="1" opacity="0.85"/>
+              <circle cx="85" cy="117" r="3.2" fill="none" stroke="#7ce0ff" stroke-width="1.2" opacity="0.7"/>
+              <circle cx="155" cy="117" r="3.2" fill="none" stroke="#7ce0ff" stroke-width="1.2" opacity="0.7"/>
+
+              <!-- Sculpted Face Contour -->
+              <path d="M88 76 C88 52, 152 52, 152 76 C152 104, 147 126, 136 140 C129 149, 111 149, 104 140 C93 126, 88 104, 88 76 Z" fill="url(#faceLight)"/>
+
+              <!-- Cheekbone & Jaw Soft Shading -->
+              <path d="M89 96 C92 118, 98 134, 108 142 C100 132, 95 116, 94 98 Z" fill="#031233" opacity="0.55"/>
+              <path d="M151 96 C148 118, 142 134, 132 142 C140 132, 145 116, 146 98 Z" fill="#031233" opacity="0.55"/>
+              <ellipse cx="104" cy="110" rx="10" ry="6" fill="#6fd2ff" opacity="0.22" filter="url(#softBlur)"/>
+              <ellipse cx="136" cy="110" rx="10" ry="6" fill="#6fd2ff" opacity="0.22" filter="url(#softBlur)"/>
+
+              <!-- Glowing White Tripundra (3 Tilak Lines) -->
+              <path d="M102 72 Q120 68.5 138 72" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" filter="url(#divineGlow)"/>
+              <path d="M99 78 Q120 74.5 141 78" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" filter="url(#divineGlow)"/>
+              <path d="M103 84 Q120 80.5 137 84" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" filter="url(#divineGlow)"/>
+
+              <!-- Vertical Third Eye (Trinetra) -->
+              <ellipse cx="120" cy="78" rx="2.6" ry="6.2" fill="#ff3b3b" stroke="#ffd84d" stroke-width="1" filter="url(#divineGlow)"/>
+              <ellipse cx="120" cy="78" rx="1" ry="3.2" fill="#fff5b8"/>
+
+              <!-- Sculpted Eyebrows -->
+              <path d="M95 95 Q105 90 114 95" fill="none" stroke="#041a47" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M126 95 Q135 90 145 95" fill="none" stroke="#041a47" stroke-width="2.4" stroke-linecap="round"/>
+
+              <!-- Serene Closed Meditating Eyes -->
+              <path d="M96 101 Q105 97 114 101" fill="none" stroke="#0a3a8a" stroke-width="1.5" opacity="0.7"/>
+              <path d="M126 101 Q135 97 144 101" fill="none" stroke="#0a3a8a" stroke-width="1.5" opacity="0.7"/>
+              <path d="M96 103 Q105 109.5 114 103.5" fill="none" stroke="#020f2b" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M126 103.5 Q135 109.5 144 103" fill="none" stroke="#020f2b" stroke-width="2.4" stroke-linecap="round"/>
+
+              <!-- Nose Bridge & Tip -->
+              <path d="M120 96 L118 117 Q120 121 122 117 Z" fill="url(#noseBridge)"/>
+              <path d="M115 118 Q120 122.5 125 118" fill="none" stroke="#052157" stroke-width="1.6" stroke-linecap="round"/>
+
+              <!-- Calm Meditating Lips -->
+              <path d="M110 130 Q115 127.5 120 129.5 Q125 127.5 130 130" fill="none" stroke="#051c47" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M111 130.5 Q120 135 129 130.5" fill="#0d4ca3" stroke="#04173d" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M115 132.2 Q120 133.8 125 132.2" fill="none" stroke="#7ce0ff" stroke-width="0.9" opacity="0.55"/>
+
+              <!-- Soft Chin Highlight -->
+              <ellipse cx="120" cy="141" rx="7" ry="3.5" fill="#7ce0ff" opacity="0.28" filter="url(#softBlur)"/>
+            </g>
+          </g>
 
           <!-- 4 Colored Gauge Segments (Center: 180, 185 | Radius: 122) -->
           <!-- 0-25 Red -->
@@ -760,10 +859,10 @@
   <div class="control-top">
     <span class="control-label">🎛️ लाइव प्रीव्यू टेस्टर (स्कोर बदलें):</span>
     <div class="preset-btns">
-      <button class="preset-btn" onclick="setScore(22)">Bearish (22)</button>
+      <button class="preset-btn" onclick="setScore(25)">Bearish (25)</button>
       <button class="preset-btn" onclick="setScore(50)">Neutral (50)</button>
       <button class="preset-btn" onclick="setScore(68)">Bullish (68)</button>
-      <button class="preset-btn" onclick="setScore(90)">Strong Bull (90)</button>
+      <button class="preset-btn" onclick="setScore(88)">Extreme Bull (88)</button>
       <button class="preset-btn" onclick="document.getElementById('shiva-file-input').click()">महादेव फोटो चुनें (shiva.png)</button>
       <input type="file" id="shiva-file-input" accept="image/*" style="display:none;" onchange="loadShivaImage(event)">
     </div>
@@ -797,18 +896,18 @@
     let label = 'NEUTRAL';
     let hindiWord = 'न्यूट्रल';
     let color = '#ffd000';
-    let bg = 'linear-gradient(180deg, rgba(75, 60, 10, 0.85), rgba(30, 22, 5, 0.95))';
+    let bg = 'linear-gradient(180deg, rgba(75, 60, 10, 0.88), rgba(30, 22, 5, 0.96))';
 
     if (score >= 60) {
       label = 'BULLISH';
       hindiWord = 'बुलिश';
       color = '#4dff4d';
-      bg = 'linear-gradient(180deg, rgba(15, 65, 25, 0.85), rgba(5, 25, 10, 0.95))';
+      bg = 'linear-gradient(180deg, rgba(15, 65, 25, 0.88), rgba(5, 25, 10, 0.96))';
     } else if (score <= 40) {
       label = 'BEARISH';
       hindiWord = 'बेयरिश';
       color = '#ff3b3b';
-      bg = 'linear-gradient(180deg, rgba(80, 15, 15, 0.85), rgba(35, 5, 5, 0.95))';
+      bg = 'linear-gradient(180deg, rgba(80, 15, 15, 0.88), rgba(35, 5, 5, 0.96))';
     }
 
     scoreEl.style.color = color;
@@ -833,18 +932,18 @@
   }
 
   /**
-   * Loads a user-selected Mahadev image into the center of the gauge with seamless radial fade blending
+   * Loads a user-selected Mahadev image directly into the clipped SVG <image> inside the gauge.
    */
   function loadShivaImage(event) {
     const file = event.target.files && event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function (e) {
-      const imgEl = document.getElementById('shiva-img');
-      const svgEl = document.getElementById('shiva-svg');
-      imgEl.src = e.target.result;
-      imgEl.style.display = 'block';
-      svgEl.style.display = 'none';
+      const customImg = document.getElementById('customShivaImg');
+      const svgGroup = document.getElementById('mahadev-svg-group');
+      customImg.setAttribute('href', e.target.result);
+      customImg.style.display = 'block';
+      svgGroup.style.display = 'none';
     };
     reader.readAsDataURL(file);
   }
