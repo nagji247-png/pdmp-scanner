@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Mood Index - Trinetra</title>
+<!-- Google Fonts: Cinzel, Rajdhani, Noto Sans Devanagari -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans+Devanagari:wght@500;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #030a18;
+    --neon-blue: #00a8ff;
+    --neon-cyan: #00e5ff;
+    --gold: #f5c542;
+    --gold-dark: #b8860b;
+    --bull-green: #4dff4d;
+    --bear-red: #ff3b3b;
+    --neutral-yellow: #ffd000;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: radial-gradient(circle at top, #041126 0%, #01040a 70%);
+    color: #fff;
+    font-family: 'Rajdhani', 'Noto Sans Devanagari', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px 12px;
+    gap: 16px;
+    overflow-x: hidden;
+  }
+
+  /* Main Outer Frame */
+  .mmi-card {
+    width: 100%;
+    max-width: 760px;
+    background: radial-gradient(circle at 35% 45%, #071e3d 0%, #020814 70%);
+    border: 2px solid var(--neon-blue);
+    border-radius: 22px;
+    box-shadow: 0 0 28px rgba(0, 168, 255, 0.38), inset 0 0 25px rgba(0, 168, 255, 0.16);
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Header Bar */
+  .mmi-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(10, 35, 70, 0.85), rgba(4, 15, 35, 0.92));
+    border: 1.5px solid rgba(0, 168, 255, 0.65);
+    border-radius: 14px;
+    padding: 10px 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 14px rgba(0, 168, 255, 0.25);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .trishul-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 6px rgba(245, 197, 66, 0.85));
+  }
+
+  .mmi-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 3.6vw, 27px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #eef6ff;
+    text-shadow: 0 0 12px rgba(0, 195, 255, 0.55);
+    white-space: nowrap;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .header-divider {
+    width: 2px;
+    height: 26px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  }
+
+  .nse-tag {
+    font-size: clamp(11px, 2.4vw, 17px);
+    font-weight: 700;
+    color: #7cc6ff;
+    letter-spacing: 1.2px;
+    white-space: nowrap;
+  }
+
+  /* Two-Column Side-by-Side Body (Always 2 Columns on Mobile & Desktop) */
+  .mmi-body {
+    display: grid;
+    grid-template-columns: 1.32fr 0.98fr;
+    gap: clamp(8px, 2.4vw, 18px);
+    align-items: center;
+  }
+
+  .mmi-body > * {
+    min-width: 0;
+  }
+
+  /* Left Gauge Section */
+  .gauge-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: 100%;
+  }
+
+  .gauge-ring {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    clip-path: circle(50% at 50% 50%);
+    overflow: hidden;
+    background: radial-gradient(circle at center, #082347 0%, #030a17 65%, #01040a 100%);
+    border: 4px solid #d4af37;
+    box-shadow: 0 0 22px rgba(212, 175, 55, 0.4), inset 0 0 30px rgba(0, 168, 255, 0.32);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    container-type: inline-size;
+  }
+
+  .gauge-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Score & Badge Overlay - Strictly Scaled to Gauge Width */
+  .score-overlay {
+    position: absolute;
+    bottom: 8.5%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .score-box {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    line-height: 1;
+  }
+
+  .score-num {
+    font-size: clamp(24px, 18.5cqi, 68px);
+    font-weight: 800;
+    color: var(--bull-green);
+    text-shadow: 0 0 18px rgba(77, 255, 77, 0.85);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+  }
+
+  .score-max {
+    font-size: clamp(10px, 6.8cqi, 24px);
+    font-weight: 600;
+    color: #d6e4f0;
+  }
+
+  .mood-badge {
+    margin-top: 2.5%;
+    padding: 1.5% 9%;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(10px, 6.8cqi, 25px);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: var(--bull-green);
+    background: linear-gradient(180deg, rgba(15, 65, 25, 0.88), rgba(5, 25, 10, 0.96));
+    border: 2px solid var(--bull-green);
+    clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+    box-shadow: 0 0 16px rgba(77, 255, 77, 0.5);
+    text-shadow: 0 0 10px rgba(77, 255, 77, 0.8);
+    transition: all 0.3s ease;
+  }
+
+  /* Om Divider */
+  .om-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 85%;
+    margin-top: 10px;
+  }
+
+  .gold-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .om-symbol {
+    font-size: 28px;
+    color: var(--gold);
+    text-shadow: 0 0 12px rgba(245, 197, 66, 0.85);
+    line-height: 1;
+  }
+
+  /* Right Side Panel */
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .info-box {
+    background: linear-gradient(180deg, rgba(7, 22, 48, 0.92), rgba(3, 10, 24, 0.96));
+    border: 1.5px solid rgba(0, 168, 255, 0.65);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 0 15px rgba(0, 168, 255, 0.2), inset 0 0 12px rgba(0, 168, 255, 0.08);
+  }
+
+  .box-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(245, 197, 66, 0.45);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .contrib-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .contrib-row:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+
+  .contrib-label {
+    color: #e2eefc;
+    line-height: 1.25;
+  }
+
+  .contrib-val {
+    color: var(--gold);
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .source-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #eef6ff;
+    margin-bottom: 6px;
+  }
+
+  .source-value {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: #cde4ff;
+  }
+
+  /* Footer Bar */
+  .mmi-footer {
+    margin-top: 16px;
+    background: linear-gradient(180deg, rgba(8, 28, 60, 0.88), rgba(3, 12, 28, 0.96));
+    border: 1.5px solid var(--neon-blue);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    box-shadow: 0 0 16px rgba(0, 168, 255, 0.3);
+  }
+
+  .cyan-line {
+    flex: 1;
+    max-width: 75px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+  }
+
+  .footer-text {
+    font-size: clamp(14px, 3.2vw, 22px);
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  /* Interactive Testing Controls */
+  .preview-controls {
+    width: 100%;
+    max-width: 760px;
+    background: rgba(6, 20, 42, 0.9);
+    border: 1px solid rgba(0, 168, 255, 0.45);
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .control-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .control-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #9ed2ff;
+  }
+
+  .preset-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .preset-btn {
+    background: linear-gradient(180deg, #0d2b57, #061733);
+    color: #e6f2ff;
+    border: 1px solid rgba(0, 168, 255, 0.55);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .preset-btn:hover {
+    background: #123e7d;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  #score-slider {
+    flex: 1;
+    accent-color: var(--neon-cyan);
+    cursor: pointer;
+  }
+
+  .slider-val {
+    min-width: 34px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+
+  /* Mobile Responsive: Keep Desktop Side-by-Side Layout Proportionally Scaled */
+  @media (max-width: 600px) {
+    body {
+      padding: 8px 6px;
+      gap: 10px;
+    }
+
+    .mmi-card {
+      padding: 10px 8px;
+      border-radius: 16px;
+    }
+
+    .mmi-header {
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+    }
+
+    .header-left {
+      gap: 6px;
+    }
+
+    .trishul-icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    .mmi-title {
+      font-size: clamp(12px, 3.8vw, 18px);
+      letter-spacing: 0.4px;
+    }
+
+    .header-right {
+      gap: 6px;
+    }
+
+    .header-divider {
+      height: 18px;
+    }
+
+    .nse-tag {
+      font-size: clamp(9.5px, 2.6vw, 13px);
+      letter-spacing: 0.5px;
+    }
+
+    .mmi-body {
+      grid-template-columns: 1.32fr 0.98fr;
+      gap: 7px;
+    }
+
+    .gauge-ring {
+      border-width: 3px;
+    }
+
+    .mood-badge {
+      border-width: 1.5px;
+      letter-spacing: 1px;
+    }
+
+    .om-divider {
+      margin-top: 6px;
+      gap: 6px;
+    }
+
+    .om-symbol {
+      font-size: 18px;
+    }
+
+    .side-panel {
+      gap: 7px;
+    }
+
+    .info-box {
+      padding: 7px 8px;
+      border-radius: 11px;
+    }
+
+    .box-header {
+      font-size: clamp(11px, 3.3vw, 15px);
+      padding-bottom: 5px;
+      margin-bottom: 5px;
+      gap: 4px;
+    }
+
+    .box-header svg,
+    .source-header svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .contrib-row {
+      padding: 4px 0;
+      font-size: clamp(9px, 2.5vw, 12.5px);
+      gap: 4px;
+    }
+
+    .contrib-label {
+      line-height: 1.15;
+    }
+
+    .contrib-val {
+      font-size: clamp(10.5px, 3.1vw, 15px);
+    }
+
+    .source-header {
+      font-size: clamp(10.5px, 3.1vw, 14px);
+      margin-bottom: 2px;
+      gap: 4px;
+    }
+
+    .source-value {
+      font-size: clamp(10.5px, 2.9vw, 14px);
+    }
+
+    .mmi-footer {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      gap: 8px;
+    }
+
+    .cyan-line {
+      max-width: 32px;
+    }
+
+    .footer-text {
+      font-size: clamp(11.5px, 3.4vw, 16px);
+    }
+
+    .preview-controls {
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .preset-btn {
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Main Market Mood Index Card -->
+<div class="mmi-card">
+  <!-- Header -->
+  <div class="mmi-header">
+    <div class="header-left">
+      <!-- Golden Trishul SVG -->
+      <svg class="trishul-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff2a8"/>
+            <stop offset="50%" stop-color="#f5c542"/>
+            <stop offset="100%" stop-color="#a87307"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4 L36 16 L34 42 L38 46 L32 60 L26 46 L30 42 L28 16 Z" fill="url(#goldGrad)"/>
+        <path d="M16 14 C10 26 14 38 30 38 L30 33 C20 33 17 25 20 17 Z" fill="url(#goldGrad)"/>
+        <path d="M48 14 C54 26 50 38 34 38 L34 33 C44 33 47 25 44 17 Z" fill="url(#goldGrad)"/>
+      </svg>
+      <div class="mmi-title">MARKET MOOD INDEX</div>
+    </div>
+    <div class="header-right">
+      <div class="header-divider"></div>
+      <div class="nse-tag">NSE DATA</div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="mmi-body">
+    <!-- Left Column: Gauge -->
+    <div class="gauge-wrapper">
+      <div class="gauge-ring">
+        <!-- Main Gauge SVG (Contains Strictly Clipped Mahadev Portrait + Arcs + Needle) -->
+        <svg class="gauge-svg" viewBox="0 0 360 360">
+          <defs>
+            <!-- Strict Inner Circle Clip Path (Well inside r=122 arcs & gold ring) -->
+            <clipPath id="shivaInnerClip">
+              <circle cx="180" cy="180" r="106"/>
+            </clipPath>
+
+            <!-- Soft Radial Fade Mask so Portrait Blends Seamlessly into Dark Dial -->
+            <radialGradient id="shivaMaskGrad" cx="50%" cy="46%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset="62%" stop-color="#ffffff" stop-opacity="0.92"/>
+              <stop offset="85%" stop-color="#ffffff" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+            <mask id="shivaFadeMask">
+              <rect x="70" y="70" width="220" height="220" fill="url(#shivaMaskGrad)"/>
+            </mask>
+
+            <!-- Deep Atmospheric Cosmic Aura -->
+            <radialGradient id="cosmicAura" cx="50%" cy="45%" r="50%">
+              <stop offset="0%" stop-color="#1ca3ff" stop-opacity="0.72"/>
+              <stop offset="42%" stop-color="#0055cc" stop-opacity="0.42"/>
+              <stop offset="76%" stop-color="#021b4d" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#010714" stop-opacity="0"/>
+            </radialGradient>
+
+            <!-- Realistic Sculpted Blue Skin Shading -->
+            <radialGradient id="faceLight" cx="50%" cy="38%" r="58%">
+              <stop offset="0%" stop-color="#7ce0ff"/>
+              <stop offset="32%" stop-color="#2286e8"/>
+              <stop offset="68%" stop-color="#0c4296"/>
+              <stop offset="100%" stop-color="#041842"/>
+            </radialGradient>
+
+            <!-- Nose Bridge Highlight -->
+            <linearGradient id="noseBridge" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#b5ecff" stop-opacity="0.92"/>
+              <stop offset="60%" stop-color="#38a6ff" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#0c4296" stop-opacity="0.1"/>
+            </linearGradient>
+
+            <!-- Neck & Shoulders Gradient -->
+            <linearGradient id="bodyShade" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1769c7"/>
+              <stop offset="48%" stop-color="#083075"/>
+              <stop offset="100%" stop-color="#020b21"/>
+            </linearGradient>
+
+            <!-- Flowing Jata Hair Gradient -->
+            <linearGradient id="jataDark" x1="20%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stop-color="#124a94"/>
+              <stop offset="50%" stop-color="#051c45"/>
+              <stop offset="100%" stop-color="#010817"/>
+            </linearGradient>
+
+            <!-- Hair Rim Highlight -->
+            <linearGradient id="hairRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7ce0ff" stop-opacity="0.9"/>
+              <stop offset="50%" stop-color="#1e88e5" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#003380" stop-opacity="0"/>
+            </linearGradient>
+
+            <!-- Golden Needle Gradient -->
+            <linearGradient id="needleGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff5b8"/>
+              <stop offset="50%" stop-color="#f5c542"/>
+              <stop offset="100%" stop-color="#9e6b05"/>
+            </linearGradient>
+
+            <!-- Glow Filters -->
+            <filter id="softBlur" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="3.5"/>
+            </filter>
+            <filter id="divineGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- STRICTLY CLIPPED MAHADEV LAYER (Locked inside r=106 inner circle) -->
+          <g clip-path="url(#shivaInnerClip)" mask="url(#shivaFadeMask)">
+            <!-- Optional User-Uploaded Custom Shiva Image -->
+            <image
+              id="customShivaImg"
+              x="74"
+              y="74"
+              width="212"
+              height="212"
+              preserveAspectRatio="xMidYMid slice"
+              style="display:none; opacity:0.88;"
+            />
+
+            <!-- Built-in Rich Neon-Blue Mahadev SVG Portrait (Centered at x=180, y=155) -->
+            <g id="mahadev-svg-group" transform="translate(86, 68) scale(0.7833)">
+              <!-- Cosmic Aura -->
+              <circle cx="120" cy="112" r="112" fill="url(#cosmicAura)"/>
+              <ellipse cx="120" cy="92" rx="58" ry="64" fill="#00a8ff" opacity="0.18" filter="url(#softBlur)"/>
+
+              <!-- Flowing Hair (Jata) -->
+              <path d="M120 34 C90 34, 70 58, 62 94 C48 118, 30 138, 18 168 C38 162, 52 150, 64 134 C54 156, 44 176, 36 198 C60 186, 76 168, 86 148 L154 148 C164 168, 180 186, 204 198 C196 176, 186 156, 176 134 C188 150, 202 162, 222 168 C210 138, 192 118, 178 94 C170 58, 150 34, 120 34 Z" fill="url(#jataDark)"/>
+
+              <!-- Hair Strands with Blue Rim Light -->
+              <g fill="none" stroke="url(#hairRim)" stroke-linecap="round">
+                <path d="M84 62 C64 82, 56 112, 34 148" stroke-width="2.2" opacity="0.72"/>
+                <path d="M80 78 C64 102, 54 132, 42 168" stroke-width="1.6" opacity="0.58"/>
+                <path d="M86 96 C74 122, 66 146, 56 176" stroke-width="1.4" opacity="0.45"/>
+                <path d="M156 62 C176 82, 184 112, 206 148" stroke-width="2.2" opacity="0.72"/>
+                <path d="M160 78 C176 102, 186 132, 198 168" stroke-width="1.6" opacity="0.58"/>
+                <path d="M154 96 C166 122, 174 146, 184 176" stroke-width="1.4" opacity="0.45"/>
+              </g>
+
+              <!-- Top Jata Joot (Hair Bun) -->
+              <path d="M98 48 C94 26, 106 16, 120 16 C134 16, 146 26, 142 48 C136 56, 104 56, 98 48 Z" fill="url(#jataDark)" stroke="#40bfff" stroke-width="1" stroke-opacity="0.55"/>
+              <path d="M104 34 Q120 26 136 34" fill="none" stroke="#7ce0ff" stroke-width="1.2" opacity="0.65"/>
+              <path d="M101 42 Q120 35 139 42" fill="none" stroke="#48b8ff" stroke-width="1.1" opacity="0.5"/>
+
+              <!-- Crescent Moon (Chandra) on Top-Right of Hair Bun -->
+              <path d="M142 22 A14 14 0 1 0 161 38 A10.5 10.5 0 1 1 142 22 Z" fill="#f0fbff" filter="url(#divineGlow)"/>
+
+              <!-- Neck, Collarbone & Shoulders -->
+              <path d="M100 140 L100 164 C78 172, 56 188, 46 218 L194 218 C184 188, 162 172, 140 164 L140 140 Z" fill="url(#bodyShade)"/>
+              <path d="M102 144 Q120 158 138 144 L136 156 Q120 166 104 156 Z" fill="#020c24" opacity="0.75"/>
+              <path d="M94 168 Q120 186 146 168" fill="none" stroke="#5ecaff" stroke-width="2.6" stroke-dasharray="3.2 3.2" opacity="0.75"/>
+
+              <!-- Ears with Kundal -->
+              <path d="M88 94 C81 95, 81 114, 89 118" fill="#0d47a1" stroke="#5ecaff" stroke-width="1" opacity="0.85"/>
+              <path d="M152 94 C159 95, 159 114, 151 118" fill="#0d47a1" stroke="#5ecaff" stroke-width="1" opacity="0.85"/>
+              <circle cx="85" cy="117" r="3.2" fill="none" stroke="#7ce0ff" stroke-width="1.2" opacity="0.7"/>
+              <circle cx="155" cy="117" r="3.2" fill="none" stroke="#7ce0ff" stroke-width="1.2" opacity="0.7"/>
+
+              <!-- Sculpted Face Contour -->
+              <path d="M88 76 C88 52, 152 52, 152 76 C152 104, 147 126, 136 140 C129 149, 111 149, 104 140 C93 126, 88 104, 88 76 Z" fill="url(#faceLight)"/>
+
+              <!-- Cheekbone & Jaw Soft Shading -->
+              <path d="M89 96 C92 118, 98 134, 108 142 C100 132, 95 116, 94 98 Z" fill="#031233" opacity="0.55"/>
+              <path d="M151 96 C148 118, 142 134, 132 142 C140 132, 145 116, 146 98 Z" fill="#031233" opacity="0.55"/>
+              <ellipse cx="104" cy="110" rx="10" ry="6" fill="#6fd2ff" opacity="0.22" filter="url(#softBlur)"/>
+              <ellipse cx="136" cy="110" rx="10" ry="6" fill="#6fd2ff" opacity="0.22" filter="url(#softBlur)"/>
+
+              <!-- Glowing White Tripundra (3 Tilak Lines) -->
+              <path d="M102 72 Q120 68.5 138 72" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" filter="url(#divineGlow)"/>
+              <path d="M99 78 Q120 74.5 141 78" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" filter="url(#divineGlow)"/>
+              <path d="M103 84 Q120 80.5 137 84" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" filter="url(#divineGlow)"/>
+
+              <!-- Vertical Third Eye (Trinetra) -->
+              <ellipse cx="120" cy="78" rx="2.6" ry="6.2" fill="#ff3b3b" stroke="#ffd84d" stroke-width="1" filter="url(#divineGlow)"/>
+              <ellipse cx="120" cy="78" rx="1" ry="3.2" fill="#fff5b8"/>
+
+              <!-- Sculpted Eyebrows -->
+              <path d="M95 95 Q105 90 114 95" fill="none" stroke="#041a47" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M126 95 Q135 90 145 95" fill="none" stroke="#041a47" stroke-width="2.4" stroke-linecap="round"/>
+
+              <!-- Serene Closed Meditating Eyes -->
+              <path d="M96 101 Q105 97 114 101" fill="none" stroke="#0a3a8a" stroke-width="1.5" opacity="0.7"/>
+              <path d="M126 101 Q135 97 144 101" fill="none" stroke="#0a3a8a" stroke-width="1.5" opacity="0.7"/>
+              <path d="M96 103 Q105 109.5 114 103.5" fill="none" stroke="#020f2b" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M126 103.5 Q135 109.5 144 103" fill="none" stroke="#020f2b" stroke-width="2.4" stroke-linecap="round"/>
+
+              <!-- Nose Bridge & Tip -->
+              <path d="M120 96 L118 117 Q120 121 122 117 Z" fill="url(#noseBridge)"/>
+              <path d="M115 118 Q120 122.5 125 118" fill="none" stroke="#052157" stroke-width="1.6" stroke-linecap="round"/>
+
+              <!-- Calm Meditating Lips -->
+              <path d="M110 130 Q115 127.5 120 129.5 Q125 127.5 130 130" fill="none" stroke="#051c47" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M111 130.5 Q120 135 129 130.5" fill="#0d4ca3" stroke="#04173d" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M115 132.2 Q120 133.8 125 132.2" fill="none" stroke="#7ce0ff" stroke-width="0.9" opacity="0.55"/>
+
+              <!-- Soft Chin Highlight -->
+              <ellipse cx="120" cy="141" rx="7" ry="3.5" fill="#7ce0ff" opacity="0.28" filter="url(#softBlur)"/>
+            </g>
+          </g>
+
+          <!-- 4 Colored Gauge Segments (Center: 180, 185 | Radius: 122) -->
+          <!-- 0-25 Red -->
+          <path d="M 65 225 A 122 122 0 0 1 88 106" fill="none" stroke="#ff1e1e" stroke-width="24" />
+          <!-- 25-50 Orange-Yellow -->
+          <path d="M 91 102 A 122 122 0 0 1 178 63" fill="none" stroke="#ff9900" stroke-width="24" />
+          <!-- 50-75 Yellow-Lime -->
+          <path d="M 182 63 A 122 122 0 0 1 269 102" fill="none" stroke="#a6ff00" stroke-width="24" />
+          <!-- 75-100 Bright Green -->
+          <path d="M 272 106 A 122 122 0 0 1 295 225" fill="none" stroke="#00e600" stroke-width="24" />
+
+          <!-- Tick Labels -->
+          <text x="40" y="232" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">0</text>
+          <text x="58" y="102" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">25</text>
+          <text x="180" y="38" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">50</text>
+          <text x="302" y="102" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">75</text>
+          <text x="318" y="232" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">100</text>
+
+          <!-- Center Divider Tick at 50 -->
+          <line x1="180" y1="48" x2="180" y2="76" stroke="#04152e" stroke-width="3" />
+
+          <!-- Golden Metallic Tapered Needle -->
+          <g id="mmi-needle" style="transform-origin: 180px 185px; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
+            <polygon points="180,68 188,185 172,185" fill="url(#needleGrad)" stroke="#5c3b00" stroke-width="1"/>
+            <circle cx="180" cy="185" r="14" fill="url(#needleGrad)" stroke="#5c3b00" stroke-width="2"/>
+            <circle cx="180" cy="185" r="6" fill="#fff2a8"/>
+          </g>
+        </svg>
+
+        <!-- Score & Mood Badge -->
+        <div class="score-overlay">
+          <div class="score-box">
+            <span class="score-num" id="mmi-score">68</span>
+            <span class="score-max">/ 100</span>
+          </div>
+          <div class="mood-badge" id="mmi-badge">BULLISH</div>
+        </div>
+      </div>
+
+      <!-- Om Divider -->
+      <div class="om-divider">
+        <div class="gold-line"></div>
+        <div class="om-symbol">ॐ</div>
+        <div class="gold-line"></div>
+      </div>
+    </div>
+
+    <!-- Right Column: Side Panel -->
+    <div class="side-panel">
+      <!-- Top Box: Data Contribution -->
+      <div class="info-box">
+        <div class="box-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span>डेटा योगदान</span>
+        </div>
+        <div class="contrib-row">
+          <span class="contrib-label">FII + DII + PRO<br>Futures</span>
+          <span class="contrib-val">35%</span>
+        </div>
+        <div class="contrib-row">
+          <span class="contrib-label">NIFTY Price + OI</span>
+          <span class="contrib-val">25%</span>
+        </div>
+        <div class="contrib-row">
+          <span class="contrib-label">BANK NIFTY<br>Price + OI</span>
+          <span class="contrib-val">20%</span>
+        </div>
+        <div class="contrib-row">
+          <span class="contrib-label">SENSEX Price + OI</span>
+          <span class="contrib-val">20%</span>
+        </div>
+      </div>
+
+      <!-- Bottom Box: Data Source -->
+      <div class="info-box">
+        <div class="source-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+          <span>डेटा स्रोत</span>
+        </div>
+        <div class="source-value">NSE प्राथमिक</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bar -->
+  <div class="mmi-footer">
+    <div class="cyan-line"></div>
+    <div class="footer-text" id="mmi-footer-text">
+      बाजार का मूड: <span style="color:#4dff4d; text-shadow:0 0 10px rgba(77,255,77,0.7);">बुलिश</span> झुकाव ज्यादा है
+    </div>
+    <div class="cyan-line"></div>
+  </div>
+</div>
+
+<!-- Interactive Preview Control Bar -->
+<div class="preview-controls">
+  <div class="control-top">
+    <span class="control-label">🎛️ लाइव प्रीव्यू टेस्टर (स्कोर बदलें):</span>
+    <div class="preset-btns">
+      <button class="preset-btn" onclick="setScore(25)">Bearish (25)</button>
+      <button class="preset-btn" onclick="setScore(50)">Neutral (50)</button>
+      <button class="preset-btn" onclick="setScore(68)">Bullish (68)</button>
+      <button class="preset-btn" onclick="setScore(88)">Extreme Bull (88)</button>
+      <button class="preset-btn" onclick="document.getElementById('shiva-file-input').click()">महादेव फोटो चुनें (shiva.png)</button>
+      <input type="file" id="shiva-file-input" accept="image/*" style="display:none;" onchange="loadShivaImage(event)">
+    </div>
+  </div>
+  <div class="slider-row">
+    <input type="range" id="score-slider" min="0" max="100" value="68" oninput="updateMood(Number(this.value))">
+    <span class="slider-val" id="slider-readout">68</span>
+  </div>
+</div>
+
+<script>
+  /**
+   * Updates the Market Mood Index needle, score, badge, colors, and Hindi footer text.
+   * @param {number} score - Value between 0 and 100
+   */
+  function updateMood(score) {
+    score = Math.max(0, Math.min(100, Math.round(score)));
+
+    // Rotate needle (-110 deg at 0, +110 deg at 100)
+    const angle = -110 + (score / 100) * 220;
+    document.getElementById('mmi-needle').style.transform = `rotate(${angle}deg)`;
+
+    const scoreEl = document.getElementById('mmi-score');
+    const badgeEl = document.getElementById('mmi-badge');
+    const footerEl = document.getElementById('mmi-footer-text');
+    const readoutEl = document.getElementById('slider-readout');
+
+    scoreEl.textContent = score;
+    readoutEl.textContent = score;
+
+    let label = 'NEUTRAL';
+    let hindiWord = 'न्यूट्रल';
+    let color = '#ffd000';
+    let bg = 'linear-gradient(180deg, rgba(75, 60, 10, 0.88), rgba(30, 22, 5, 0.96))';
+
+    if (score >= 60) {
+      label = 'BULLISH';
+      hindiWord = 'बुलिश';
+      color = '#4dff4d';
+      bg = 'linear-gradient(180deg, rgba(15, 65, 25, 0.88), rgba(5, 25, 10, 0.96))';
+    } else if (score <= 40) {
+      label = 'BEARISH';
+      hindiWord = 'बेयरिश';
+      color = '#ff3b3b';
+      bg = 'linear-gradient(180deg, rgba(80, 15, 15, 0.88), rgba(35, 5, 5, 0.96))';
+    }
+
+    scoreEl.style.color = color;
+    scoreEl.style.textShadow = `0 0 18px ${color}`;
+
+    badgeEl.textContent = label;
+    badgeEl.style.color = color;
+    badgeEl.style.borderColor = color;
+    badgeEl.style.background = bg;
+    badgeEl.style.boxShadow = `0 0 16px ${color}80`;
+    badgeEl.style.textShadow = `0 0 10px ${color}`;
+
+    footerEl.innerHTML = `बाजार का मूड: <span style="color:${color}; text-shadow:0 0 10px ${color}99;">${hindiWord}</span> झुकाव ज्यादा है`;
+  }
+
+  /**
+   * Helper for preset buttons
+   */
+  function setScore(val) {
+    document.getElementById('score-slider').value = val;
+    updateMood(val);
+  }
+
+  /**
+   * Loads a user-selected Mahadev image directly into the clipped SVG <image> inside the gauge.
+   */
+  function loadShivaImage(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      const customImg = document.getElementById('customShivaImg');
+      const svgGroup = document.getElementById('mahadev-svg-group');
+      customImg.setAttribute('href', e.target.result);
+      customImg.style.display = 'block';
+      svgGroup.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Initialize default view at 68
+  window.onload = function () {
+    updateMood(68);
+  };
+</script>
+
+</body>
+</html>
