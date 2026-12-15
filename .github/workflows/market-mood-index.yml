@@ -12,8 +12,8 @@ on:
       - "nse_index_close_archive.json"
       - "bse_sensex_close_archive.json"
   schedule:
-    # One post-EOD build after NSE/BSE archives and participant OI refresh.
-    - cron: "15 16 * * 1-5"
+    # One post-EOD build after the scheduled NSE archive publication window.
+    - cron: "45 16 * * 1-5"
 
 permissions:
   contents: write
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.ref }}
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
