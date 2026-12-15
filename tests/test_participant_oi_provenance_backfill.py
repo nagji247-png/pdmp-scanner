@@ -79,8 +79,8 @@ class ParticipantOIProvenanceBackfillTests(unittest.TestCase):
         self.assertEqual(len(calls), 3)
         self.assertEqual(result["provenance_backfill"]["checked_this_run"], 3)
         self.assertEqual(result["provenance_backfill"]["remaining_legacy_unverified"], 2)
-        self.assertIn("15012027", calls[0])
-        self.assertIn("13012027", calls[2])
+        self.assertIn("05122026", calls[0])
+        self.assertIn("03122026", calls[2])
 
     def test_source_unavailable_records_are_retried_before_older_legacy(self):
         records = [
