@@ -57,7 +57,8 @@ class BSESensexFuturesArchiveTests(unittest.TestCase):
             archive.append_record(path, "2026-12-11", "https://bse.test/file.csv", payload, rows)
             data = archive.append_record(path, "2026-12-11", "https://bse.test/file.csv", payload, rows)
             self.assertEqual(len(data["records"]), 1)
-            self.assertTrue(data["records"][0]["score_eligible"])
+            self.assertFalse(data["records"][0]["score_eligible"])
+            self.assertTrue(data["records"][0]["research_only"])
 
 
 if __name__ == "__main__":
