@@ -1,4 +1,4 @@
-import json, csv, os, re, time, math, datetime as dt, html, random
+import json, csv, os, re, time, math, datetime as dt, html, random, hashlib
 from email.utils import parsedate_to_datetime
 from functools import wraps
 from tradingview_front_month import fetch_front_month_code, select_front_month_quote
@@ -3327,6 +3327,12 @@ def fetch_participant_oi(base_date=None, lookback_days=7):
             if response.status_code != 200 or not response.text.strip():
                 last_error = f"NSE returned HTTP {response.status_code}"
                 continue
+            response_bytes = getattr(response, "content", None)
+            if not isinstance(response_bytes, (bytes, bytearray)):
+                response_bytes = response.text.encode("utf-8")
+            source_sha256 = hashlib.sha256(response_bytes).hexdigest()
+            source_bytes = len(response_bytes)
+            retrieved_at = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
             # NSE archive files can include a title/preamble before the actual CSV header.
             raw_lines = [line for line in response.text.lstrip("\ufeff").splitlines() if line.strip()]
             header_at = next((i for i, line in enumerate(raw_lines)
@@ -3402,6 +3408,11 @@ def fetch_participant_oi(base_date=None, lookback_days=7):
                 continue
             return {"ok": True, "stale": False, "date": day.isoformat(),
                     "source": "NSE official participant-wise OI",
+                    "source_url": url,
+                    "source_sha256": source_sha256,
+                    "source_bytes": source_bytes,
+                    "retrieved_at": retrieved_at,
+                    "provenance_status": "sha256_verified",
                     "scope": "F&O participant totals; stock F&O is aggregate, not per individual stock",
                     "participants": participants}
         except Exception as exc:
@@ -6501,6 +6512,11 @@ def update_participant_oi_history(*snapshots):
                 "source": record.get("source", "NSE participant-wise OI archive"),
                 "scope": record.get("scope", "Index F&O participant totals"),
                 "participants": participants,
+                "source_url": record.get("source_url"),
+                "source_sha256": record.get("source_sha256"),
+                "source_bytes": record.get("source_bytes"),
+                "retrieved_at": record.get("retrieved_at"),
+                "provenance_status": record.get("provenance_status", "legacy_unverified"),
             }
 
     added = 0
@@ -6520,6 +6536,11 @@ def update_participant_oi_history(*snapshots):
             "source": snapshot.get("source", "NSE participant-wise OI archive"),
             "scope": snapshot.get("scope", "Index F&O participant totals"),
             "participants": participants,
+            "source_url": snapshot.get("source_url"),
+            "source_sha256": snapshot.get("source_sha256"),
+            "source_bytes": snapshot.get("source_bytes"),
+            "retrieved_at": snapshot.get("retrieved_at"),
+            "provenance_status": snapshot.get("provenance_status", "legacy_unverified"),
         }
 
     # One-time, rate-limited backfill toward 500 official NSE trading sessions.
@@ -6585,6 +6606,11 @@ def update_participant_oi_history(*snapshots):
                 "source": historical.get("source", "NSE official participant-wise OI"),
                 "scope": historical.get("scope", "Index F&O participant totals"),
                 "participants": participants,
+                "source_url": historical.get("source_url"),
+                "source_sha256": historical.get("source_sha256"),
+                "source_bytes": historical.get("source_bytes"),
+                "retrieved_at": historical.get("retrieved_at"),
+                "provenance_status": historical.get("provenance_status", "legacy_unverified"),
             }
             backfilled += 1
 
@@ -6612,6 +6638,11 @@ def update_participant_oi_history(*snapshots):
                 "source": historical.get("source", "NSE official participant-wise OI"),
                 "scope": historical.get("scope", "Index F&O participant totals"),
                 "participants": participants,
+                "source_url": historical.get("source_url"),
+                "source_sha256": historical.get("source_sha256"),
+                "source_bytes": historical.get("source_bytes"),
+                "retrieved_at": historical.get("retrieved_at"),
+                "provenance_status": historical.get("provenance_status", "legacy_unverified"),
             }
             backfilled += 1
 
