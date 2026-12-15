@@ -52,8 +52,10 @@ def find_close(record, aliases):
     return None
 
 
-def build_participant_component(data):
-    record = latest_by_date(data.get("records") or [])
+def build_participant_component(data, target_date=None):
+    rows = data.get("records") or []
+    record = next((row for row in rows if target_date and str(row.get("date")) == target_date), None)
+    record = record or latest_by_date(rows)
     if not record:
         return {"status": "missing", "date": None, "source": data.get("source")}
     participants = record.get("participants") or {}
@@ -74,11 +76,18 @@ def build_participant_component(data):
     }
 
 
-def build_index_component(symbol, spot_rows, futures_rows, aliases):
-    spot_record = latest_by_date(spot_rows)
-    future_record = latest_by_date(futures_rows)
+def build_index_component(symbol, spot_rows, futures_rows, aliases, target_date=None):
+    spot_by_date = {str(row.get("date")): row for row in spot_rows if isinstance(row, dict) and row.get("date")}
+    futures_by_date = {str(row.get("date")): row for row in futures_rows if isinstance(row, dict) and row.get("date")}
+    common = sorted(set(spot_by_date) & set(futures_by_date))
+    selected_date = target_date if target_date in common else (common[-1] if common else None)
+    spot_record = spot_by_date.get(selected_date) if selected_date else latest_by_date(spot_rows)
+    future_record = futures_by_date.get(selected_date) if selected_date else latest_by_date(futures_rows)
     if not spot_record or not future_record:
         return {"status": "missing", "date": None}
+    if not selected_date:
+        return {"status": "date_mismatch", "date": None,
+                "spot_date": spot_record.get("date"), "futures_date": future_record.get("date")}
     spot = find_close(spot_record, aliases)
     contracts = [
         row for row in (future_record.get("contracts") or [])
@@ -136,9 +145,15 @@ def build_index_component(symbol, spot_rows, futures_rows, aliases):
     }
 
 
-def build_sensex_component(close_data, futures_data):
-    close_record = latest_by_date(close_data.get("records") or [])
-    futures_record = latest_by_date(futures_data.get("records") or [])
+def build_sensex_component(close_data, futures_data, target_date=None):
+    close_rows = close_data.get("records") or []
+    futures_rows = futures_data.get("records") or []
+    close_by_date = {str(row.get("date")): row for row in close_rows if isinstance(row, dict) and row.get("date")}
+    futures_by_date = {str(row.get("date")): row for row in futures_rows if isinstance(row, dict) and row.get("date")}
+    common = sorted(set(close_by_date) & set(futures_by_date))
+    selected_date = target_date if target_date in common else (common[-1] if common else None)
+    close_record = close_by_date.get(selected_date) if selected_date else latest_by_date(close_rows)
+    futures_record = futures_by_date.get(selected_date) if selected_date else latest_by_date(futures_rows)
     if not close_record or not futures_record:
         return {
             "status": "missing_futures_oi" if close_record else "missing",
@@ -153,7 +168,7 @@ def build_sensex_component(close_data, futures_data):
         and finite(row.get("open_interest")) is not None
         and finite(row.get("change_in_oi")) is not None
     ]
-    if str(close_record.get("date")) != str(futures_record.get("date")):
+    if not selected_date or str(close_record.get("date")) != str(futures_record.get("date")):
         return {"status": "date_mismatch", "date": futures_record.get("date"),
                 "spot_date": close_record.get("date"), "futures_date": futures_record.get("date")}
     if not contracts:
@@ -202,20 +217,33 @@ def build_sensex_component(close_data, futures_data):
 
 def build_snapshot(base_dir="."):
     root = Path(base_dir)
-    participant = build_participant_component(load_json(root / PARTICIPANT_PATH))
+    participant_data = load_json(root / PARTICIPANT_PATH)
     nse_futures = load_json(root / NSE_FUTURES_PATH)
     nse_close = load_json(root / NSE_CLOSE_PATH)
     bse_close = load_json(root / BSE_CLOSE_PATH)
     bse_futures = load_json(root / BSE_FUTURES_PATH)
+    participant_rows = participant_data.get("records") or []
     nse_future_rows = nse_futures.get("records") or []
     nse_close_rows = nse_close.get("records") or []
+    bse_close_rows = bse_close.get("records") or []
+    participant_dates = {str(row.get("date")) for row in participant_rows if row.get("date")}
+    nse_future_dates = {str(row.get("date")) for row in nse_future_rows if row.get("date")}
+    nse_close_dates = {str(row.get("date")) for row in nse_close_rows if row.get("date")}
+    bse_close_dates = {str(row.get("date")) for row in bse_close_rows if row.get("date")}
+    common_dates = participant_dates & nse_future_dates & nse_close_dates & bse_close_dates
+    bse_future_rows = bse_futures.get("records") or []
+    if bse_future_rows:
+        bse_future_dates = {str(row.get("date")) for row in bse_future_rows if row.get("date")}
+        common_dates &= bse_future_dates
+    selected_date = max(common_dates) if common_dates else None
+    participant = build_participant_component(participant_data, selected_date)
     components = {
         "participant_futures": participant,
         "nifty_price_oi": build_index_component(
-            "NIFTY", nse_close_rows, nse_future_rows, ("Nifty 50",)),
+            "NIFTY", nse_close_rows, nse_future_rows, ("Nifty 50",), selected_date),
         "banknifty_price_oi": build_index_component(
-            "BANKNIFTY", nse_close_rows, nse_future_rows, ("Nifty Bank", "Nifty Bank Index")),
-        "sensex_price_oi": build_sensex_component(bse_close, bse_futures),
+            "BANKNIFTY", nse_close_rows, nse_future_rows, ("Nifty Bank", "Nifty Bank Index"), selected_date),
+        "sensex_price_oi": build_sensex_component(bse_close, bse_futures, selected_date),
     }
     dates = [item.get("date") for item in components.values()
              if item.get("status") == "raw_ready" and item.get("date")]
