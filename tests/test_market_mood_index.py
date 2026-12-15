@@ -50,6 +50,21 @@ class MarketMoodIndexInputTests(unittest.TestCase):
         self.assertEqual(result["change_in_oi_pct"], 5.0)
         self.assertAlmostEqual(result["spot_change_pct"], 0.7868, places=4)
 
+
+    def test_research_only_futures_archive_is_not_score_ready(self):
+        spot = [
+            {"date": "2026-12-10", "source": "NSE official", "indices": {"Nifty 50": 25719.45}},
+            {"date": "2026-12-11", "source": "NSE official", "indices": {"Nifty 50": 25921.8}},
+        ]
+        futures = [{"date": "2026-12-11", "source": "NSE official", "research_only": True,
+                    "score_eligible": False, "contracts": [{
+                        "symbol": "NIFTY", "expiry": "2026-12-29", "open_interest": 105000,
+                        "change_in_oi": 5000, "close": 26016.7,
+                    }]}]
+        result = build_index_component("NIFTY", spot, futures, ("Nifty 50",))
+        self.assertEqual(result["status"], "research_only_futures")
+        self.assertTrue(result["futures_research_only"])
+
     def test_snapshot_never_publishes_score_when_weights_are_unapproved(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
