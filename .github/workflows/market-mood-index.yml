@@ -7,6 +7,8 @@ on:
     paths:
       - "market_mood_index.py"
       - "bse_sensex_futures_archive.py"
+      - "bse_sensex_futures_backfill.py"
+      - "tests/test_bse_sensex_futures_backfill.py"
       - "nse_index_futures_archive.py"
       - "nse_index_futures_backfill.py"
       - "tests/test_nse_index_futures_backfill.py"
@@ -57,9 +59,10 @@ jobs:
       - name: Validate MMI data builder
         run: |
           python -m pip install requests
-          python -m py_compile market_mood_index.py nse_index_futures_archive.py nse_index_futures_backfill.py bse_sensex_futures_archive.py
+          python -m py_compile market_mood_index.py nse_index_futures_archive.py nse_index_futures_backfill.py bse_sensex_futures_archive.py bse_sensex_futures_backfill.py
           python -m unittest discover -s tests -p 'test_market_mood_index.py' -v
           python -m unittest discover -s tests -p 'test_bse_sensex_futures_archive.py' -v
+          python -m unittest discover -s tests -p 'test_bse_sensex_futures_backfill.py' -v
           python -m unittest discover -s tests -p 'test_nse_index_futures_backfill.py' -v
       - name: Select latest exchange spot session
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -84,10 +87,10 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         # NIFTY and BANK NIFTY futures are mandatory MMI inputs; expose fetch/backfill failures.
         run: python nse_index_futures_backfill.py --sessions 60 --end-date "${{ steps.session.outputs.date }}"
-      - name: Capture BSE SENSEX front-month futures OI (required)
+      - name: Backfill BSE SENSEX futures OI for archived spot sessions (required)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        # SENSEX is a mandatory MMI component. Fail the run visibly if BSE data is unavailable or invalid.
-        run: python bse_sensex_futures_archive.py --date "${{ steps.session.outputs.date }}"
+        # Existing dates are cached; historical unavailable dates are reported, latest session is mandatory.
+        run: python bse_sensex_futures_backfill.py --sessions 60
       - name: Build date-audited MMI raw inputs
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python market_mood_index.py
