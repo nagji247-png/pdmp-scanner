@@ -183,8 +183,11 @@ def build_sensex_component(close_data, futures_data):
     oi, change = int(front["open_interest"]), int(front["change_in_oi"])
     previous_oi = oi - change
     pct = change / previous_oi * 100.0 if previous_oi > 0 else None
+    spot_is_research_only = bool(close_record.get("research_only")) or close_record.get("score_eligible") is False
     return {
-        "status": "raw_ready", "date": str(futures_record["date"]),
+        "status": "research_only_spot_close" if spot_is_research_only else "raw_ready",
+        "date": str(futures_record["date"]),
+        "spot_research_only": spot_is_research_only,
         "spot_close": current_close,
         "previous_spot_close": previous_close,
         "spot_change_pct": round(spot_change_pct, 4),
