@@ -8,6 +8,7 @@ on:
       - "market_mood_index.py"
       - "bse_sensex_futures_archive.py"
       - "nse_index_futures_archive.py"
+      - "nse_index_futures_backfill.py"
       - "tests/test_bse_sensex_futures_archive.py"
       - "market-mood-index.js"
       - "tests/test_market_mood_index.py"
@@ -17,6 +18,7 @@ on:
       - "market_mood_index.py"
       - "bse_sensex_futures_archive.py"
       - "nse_index_futures_archive.py"
+      - "nse_index_futures_backfill.py"
       - "tests/test_bse_sensex_futures_archive.py"
       - "market-mood-index.js"
       - "tests/test_market_mood_index.py"
@@ -73,10 +75,10 @@ jobs:
           PY
           )
           echo "date=$SESSION_DATE" >> "$GITHUB_OUTPUT"
-      - name: Capture NSE index front-month futures OI
+      - name: Backfill latest 60 NSE index-futures sessions
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
-        run: python nse_index_futures_archive.py --date "${{ steps.session.outputs.date }}"
+        run: python nse_index_futures_backfill.py --sessions 60 --end-date "${{ steps.session.outputs.date }}"
       - name: Capture BSE SENSEX front-month futures OI
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
