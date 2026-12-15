@@ -84,9 +84,9 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
         run: python nse_index_futures_backfill.py --sessions 60 --end-date "${{ steps.session.outputs.date }}"
-      - name: Capture BSE SENSEX front-month futures OI
+      - name: Capture BSE SENSEX front-month futures OI (required)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        continue-on-error: true
+        # SENSEX is a mandatory MMI component. Fail the run visibly if BSE data is unavailable or invalid.
         run: python bse_sensex_futures_archive.py --date "${{ steps.session.outputs.date }}"
       - name: Build date-audited MMI raw inputs
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
