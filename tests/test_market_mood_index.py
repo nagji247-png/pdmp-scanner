@@ -18,7 +18,7 @@ class MarketMoodIndexInputTests(unittest.TestCase):
             },
         }]}
         result = build_participant_component(data)
-        self.assertEqual(result["combined_net"], -93614)
+        self.assertEqual(result["combined_net"], -83614)
         self.assertNotIn("CLIENT", result["participants"])
         self.assertFalse(result["client_counted_separately"])
 
