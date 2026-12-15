@@ -290839,10 +290839,10 @@
     },
     {
       "date": "2026-12-15",
-      "captured_at_utc": "2026-12-15T15:04Z",
-      "captured_at_ist": "2026-12-15T20:35+05:30",
+      "captured_at_utc": "2026-12-15T15:06Z",
+      "captured_at_ist": "2026-12-15T20:37+05:30",
       "price_source_note": "Index close must be dated to this trading session",
-      "news_capture_time_utc": "2026-12-15T15:04Z",
+      "news_capture_time_utc": "2026-12-15T15:06Z",
       "trends": {
         "valid": false,
         "reason": "नई Google Trends reading उपलब्ध नहीं; अगला तय स्कैन आने पर जाँच होगी",
@@ -290854,28 +290854,28 @@
               "id": "0730",
               "time": "07:30",
               "status": "missed",
-              "checked_at": "2026-12-15T15:04:40.088275+00:00",
+              "checked_at": "2026-12-15T15:06:39.020936+00:00",
               "error": "अगला निर्धारित Trends स्लॉट शुरू हो गया; पिछली सफल Reading अगले सफल स्कैन तक बनी रहेगी"
             },
             {
               "id": "0930",
               "time": "09:30",
               "status": "missed",
-              "checked_at": "2026-12-15T15:04:40.088275+00:00",
+              "checked_at": "2026-12-15T15:06:39.020936+00:00",
               "error": "अगला निर्धारित Trends स्लॉट शुरू हो गया; पिछली सफल Reading अगले सफल स्कैन तक बनी रहेगी"
             },
             {
               "id": "1130",
               "time": "11:30",
               "status": "missed",
-              "checked_at": "2026-12-15T15:04:40.088275+00:00",
+              "checked_at": "2026-12-15T15:06:39.020936+00:00",
               "error": "अगला निर्धारित Trends स्लॉट शुरू हो गया; पिछली सफल Reading अगले सफल स्कैन तक बनी रहेगी"
             },
             {
               "id": "1330",
               "time": "13:30",
               "status": "missed",
-              "checked_at": "2026-12-15T15:04:40.088275+00:00",
+              "checked_at": "2026-12-15T15:06:39.020936+00:00",
               "error": "अगला निर्धारित Trends स्लॉट शुरू हो गया; पिछली सफल Reading अगले सफल स्कैन तक बनी रहेगी"
             },
             {
@@ -290888,35 +290888,49 @@
       },
       "market_news_context": {
         "ok": true,
-        "as_of": "2026-12-15T15:04Z",
+        "as_of": "2026-12-15T15:06Z",
         "items": [
-          {
-            "topic": "कच्चा तेल",
-            "title": "US-Iran War Live Updates: Iran defies US naval blockade, says it continues to sell crude oil",
-            "source": "The Indian Express",
-            "score": 0,
-            "age_hours": 0.4
-          },
           {
             "topic": "कच्चा तेल",
             "title": "November Sees Biggest Ever Monthly Oil Price Drop",
             "source": "Rigzone",
             "score": -1,
-            "age_hours": 1.9
+            "age_hours": 2.0
           },
           {
             "topic": "कच्चा तेल",
-            "title": "Crude oil outlook: Geopolitical risks, supply disruptions to limit price decline despite surplus",
-            "source": "The Financial Express",
-            "score": -1,
-            "age_hours": 3.8
+            "title": "Current price of oil as of December 15, 2026",
+            "source": "Fortune",
+            "score": 0,
+            "age_hours": 3.1
           },
           {
-            "topic": "कच्चा तेल",
-            "title": "Oil Prices Slide as Traders Bet on a Supply Glut Despite Middle East Attacks",
-            "source": "Crude Oil Prices Today | OilPrice.com",
+            "topic": "भारतीय बाज़ार",
+            "title": "US-India interim trade deal fails to enthuse stock market, Sensex, Nifty both decline",
+            "source": "Telegraph India",
             "score": -1,
-            "age_hours": 9.3
+            "age_hours": 4.0
+          },
+          {
+            "topic": "भारतीय बाज़ार",
+            "title": "Stock Market Today Highlights December 15: Sensex closes 140 pts down, Nifty at 25,900 as FMCG, IT, Banks drag; Sun Pharma, SBI Life top gainers",
+            "source": "BusinessLine",
+            "score": 0,
+            "age_hours": 4.2
+          },
+          {
+            "topic": "भारतीय बाज़ार",
+            "title": "Stock Market Highlights, Sensex Today: Sensex, Nifty Close Flat As India, US Ink Interim Trade Deal",
+            "source": "NDTV",
+            "score": 0,
+            "age_hours": 4.2
+          },
+          {
+            "topic": "भारतीय बाज़ार",
+            "title": "Sensex Today Ends 143 Points Lower | Nifty Below 25,900 | Sterlite Technologies Down 5%",
+            "source": "Equitymaster",
+            "score": -1,
+            "age_hours": 4.5
           },
           {
             "topic": "RBI नीति",
@@ -290926,53 +290940,39 @@
             "age_hours": 9.9
           },
           {
-            "topic": "कच्चा तेल",
-            "title": "Oil Price Today (December 15): Brent crude rises above $85 as fresh strikes, production cuts fuel gains. W",
-            "source": "The Economic Times",
-            "score": 2,
-            "age_hours": 12.8
+            "topic": "भारतीय बाज़ार",
+            "title": "Sensex, Nifty Fall Despite India-US Trade Deal",
+            "source": "HDFC Sky",
+            "score": -1,
+            "age_hours": 10.3
           },
           {
-            "topic": "कच्चा तेल",
-            "title": "Oil Prices Today: Brent Crude Near $84 As Supply Surplus Outlook Offsets Middle East Risks",
-            "source": "NDTV Profit",
-            "score": 0,
-            "age_hours": 14.3
-          },
-          {
-            "topic": "कच्चा तेल",
-            "title": "Current price of oil as of December 14, 2026",
-            "source": "Fortune",
-            "score": 0,
-            "age_hours": 18.6
-          },
-          {
-            "topic": "RBI नीति",
-            "title": "Retail inflation breaches RBI's upper limit for second month, rate hike bets rise",
-            "source": "The Economic Times",
+            "topic": "भारतीय बाज़ार",
+            "title": "Stock Market Update 15 December 2026: Sensex Gains Over 200 Pts; Nifty 50 Above 26,000 in Early Trading",
+            "source": "Kotak Neo",
             "score": 1,
-            "age_hours": 20.5
+            "age_hours": 10.6
+          },
+          {
+            "topic": "भारतीय बाज़ार",
+            "title": "Indian markets open higher as Nifty crosses 26,000 on India-US trade deal optimism",
+            "source": "ChiniMandi",
+            "score": 1,
+            "age_hours": 10.6
           },
           {
             "topic": "कच्चा तेल",
-            "title": "Has the U.S. Really Stopped Iranian Oil, Or Is It Just Repeating 2018",
-            "source": "Crude Oil Prices Today | OilPrice.com",
-            "score": 0,
-            "age_hours": 21.1
+            "title": "Crude oil price today: Brent edges up as OPEC projects higher demand outlook",
+            "source": "BusinessLine",
+            "score": 1,
+            "age_hours": 10.6
           },
           {
-            "topic": "RBI नीति",
-            "title": "RBI vs US Fed: How independent is India's interest rate policy?",
-            "source": "Moneycontrol.com",
+            "topic": "भारतीय बाज़ार",
+            "title": "Sensex, Nifty in red even as India-US sign historic trade deal. Why market bulls are not celebrating?",
+            "source": "The Economic Times",
             "score": 0,
-            "age_hours": 33.9
-          },
-          {
-            "topic": "RBI नीति",
-            "title": "Why the RBI may raise rates further",
-            "source": "The Hindu",
-            "score": 0,
-            "age_hours": 36.1
+            "age_hours": 10.7
           }
         ]
       },
@@ -291008,7 +291008,7 @@
                 "source_date": "2026-12-15",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-15T15:04Z",
+                "observed_at": "2026-12-15T15:06Z",
                 "newest_headline_published_at": "2026-12-15T14:17:50Z",
                 "oldest_headline_published_at": "2026-12-15T01:20:00Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -291022,7 +291022,7 @@
                   "bfsi.economictimes.indiatimes.com"
                 ],
                 "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-                "newest_headline_age_h": 0.78,
+                "newest_headline_age_h": 0.81,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -296862,7 +296862,7 @@
               "title": "Nifty 50 stocks: Tech Mahindra, Eicher, Apollo Hospitals hit record highs",
               "source": "Business Standard",
               "score": 2,
-              "age_hours": 7.0
+              "age_hours": 7.1
             },
             {
               "title": "137% up in 3 years! Multibagger jewellery stock jumps 8% despite Sensex, Nifty 50 fall | Here's why, target, stop-loss",
@@ -296874,7 +296874,7 @@
               "title": "Indian markets open higher as Nifty crosses 26,000 on India-US trade deal optimism",
               "source": "bfsi.economictimes.indiatimes.com",
               "score": 1,
-              "age_hours": 9.9
+              "age_hours": 10.0
             }
           ],
           "client_retail_adjustment": 0.47,
@@ -296882,11 +296882,11 @@
           "published_score_mode": "news_only"
         },
         "SENSEX": {
-          "close": 84459.91,
+          "close": null,
           "close_as_of": "2026-12-15",
-          "close_valid": true,
-          "day_change_pct": -0.17,
-          "price_source": "Google Finance direct SENSEX quote · पिछला बंद भाव",
+          "close_valid": false,
+          "day_change_pct": null,
+          "price_source": null,
           "score_mode": "news_only",
           "component_breakdown": {
             "version": 1,
@@ -296912,7 +296912,7 @@
                 "source_date": "2026-12-15",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-15T15:04Z",
+                "observed_at": "2026-12-15T15:06Z",
                 "newest_headline_published_at": "2026-12-15T10:51:45Z",
                 "oldest_headline_published_at": "2026-12-15T02:35:12Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -296930,7 +296930,7 @@
                   "The Hindu"
                 ],
                 "query": "\"BSE Sensex\" OR Sensex index India",
-                "newest_headline_age_h": 4.22,
+                "newest_headline_age_h": 4.25,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -297974,19 +297974,19 @@
               "title": "Stock markets pare early gains on elevated domestic inflation reading, weak global trends",
               "source": "The Hindu",
               "score": 1,
-              "age_hours": 10.1
+              "age_hours": 10.2
             },
             {
               "title": "Sensex, Nifty in red even as India-US sign historic trade deal. Why market bulls are not celebrating?",
               "source": "The Economic Times",
               "score": 0,
-              "age_hours": 10.6
+              "age_hours": 10.7
             },
             {
               "title": "BT Opening Bell: Sensex rises 200 pts, Nifty crosses 26,000 mark post India-US trade deal",
               "source": "Business Today",
               "score": 1,
-              "age_hours": 11.0
+              "age_hours": 11.1
             }
           ],
           "client_retail_adjustment": 0.47,
@@ -298024,7 +298024,7 @@
                 "source_date": "2026-12-15",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-15T15:04Z",
+                "observed_at": "2026-12-15T15:06Z",
                 "newest_headline_published_at": "2026-12-15T11:29:35Z",
                 "oldest_headline_published_at": "2026-12-14T20:41:08Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -298038,7 +298038,7 @@
                   "TradingView"
                 ],
                 "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-                "newest_headline_age_h": 3.58,
+                "newest_headline_age_h": 3.62,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -303643,7 +303643,7 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -1.3,
+          "headline_score": -1.4,
           "experimental_news_score": -0.5,
           "experimental_score": -0.5,
           "experimental_score_mode": "shadow_news24h_dedup_only",
@@ -303680,13 +303680,13 @@
               "title": "Indian markets open higher as Nifty crosses 26,000 on India-US trade deal optimism",
               "source": "bfsi.economictimes.indiatimes.com",
               "score": 1,
-              "age_hours": 9.9
+              "age_hours": 10.0
             },
             {
               "title": "SC order puts Rs 3,524 cr burden on banks",
               "source": "The New Indian Express",
               "score": 0,
-              "age_hours": 12.0
+              "age_hours": 12.1
             },
             {
               "title": "Trading Plan: Can Nifty 50 reclaim November swing high, Bank Nifty surpass 65,000 post US-India interim...",
@@ -303702,17 +303702,17 @@
             }
           ],
           "client_retail_adjustment": 0.47,
-          "published_score": -1.3,
+          "published_score": -1.4,
           "published_score_mode": "news_only"
         }
       },
       "other_assets": {
         "GOLD": {
-          "close": 130087.97,
+          "close": 130103.42,
           "close_as_of": "2026-12-15",
           "close_valid": true,
           "price_source": "MCX live quote × 3% GST",
-          "day_change_pct": 0.52,
+          "day_change_pct": 0.53,
           "headline_score": 0.5,
           "published_score": 0.5,
           "component_breakdown": {
@@ -303739,7 +303739,7 @@
                 "source_date": "2026-12-15",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-15T15:04Z",
+                "observed_at": "2026-12-15T15:06Z",
                 "newest_headline_published_at": "2026-12-15T09:58:08Z",
                 "oldest_headline_published_at": "2026-12-14T15:12:45Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -303757,7 +303757,7 @@
                   "The Hans India"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 5.11,
+                "newest_headline_age_h": 5.14,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -304003,7 +304003,7 @@
               "title": "Gold Rate Today in Hyderabad (15 Dec 2026)",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 6.7
+              "age_hours": 6.8
             },
             {
               "title": "Gold Rate Today December 15: Check latest Gold prices in Coimbatore, Nagpur, Visakhapatnam, Surat, Jaipur, Lucknow, Chandigarh & Other Cities",
@@ -304021,7 +304021,7 @@
               "title": "Gold, silver prices stage early recovery, but selling pressure persists; Anuj Gupta flags key levels",
               "source": "Business Today",
               "score": 0,
-              "age_hours": 9.0
+              "age_hours": 9.1
             },
             {
               "title": "Gold price prediction today: Where is gold headed? Check December 15, 2026 outlook",
@@ -304044,11 +304044,11 @@
           ]
         },
         "SILVER": {
-          "close": 155643.3,
+          "close": 155795.74,
           "close_as_of": "2026-12-15",
           "close_valid": true,
           "price_source": "MCX live quote + 3% GST Estimate",
-          "day_change_pct": 1.82,
+          "day_change_pct": 1.92,
           "headline_score": 0.6,
           "published_score": 0.6,
           "component_breakdown": {
@@ -304075,7 +304075,7 @@
                 "source_date": "2026-12-15",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-15T15:04Z",
+                "observed_at": "2026-12-15T15:06Z",
                 "newest_headline_published_at": "2026-12-15T13:41:12Z",
                 "oldest_headline_published_at": "2026-12-14T15:54:46Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -304091,7 +304091,7 @@
                   "NDTV Profit"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 1.39,
+                "newest_headline_age_h": 1.42,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -304337,7 +304337,7 @@
               "title": "Silver Rate Today in Bidar (15 Dec 2026)",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 2.5
+              "age_hours": 2.6
             },
             {
               "title": "Silver Rate Today 15 Dec 2026 - Live Silver Prices Per 10gm & kg",
@@ -304355,7 +304355,7 @@
               "title": "Silver Price Today: Silver Trades Below Rs 1.5 Lakh Per Kg",
               "source": "Dalal Street Investment Journal",
               "score": 0,
-              "age_hours": 10.6
+              "age_hours": 10.7
             },
             {
               "title": "Gold, silver rates today, 15 Dec: MCX gold near ₹1.26 lakh, silver below ₹1.50 lakh; will prices in India rebound?",
@@ -304367,7 +304367,7 @@
               "title": "Silver Price Today, December 15, 2026: Check Latest Rates in Delhi, Mumbai, Chennai and Other Cities",
               "source": "Jagran Josh",
               "score": 0,
-              "age_hours": 11.4
+              "age_hours": 11.5
             },
             {
               "title": "Gold, Silver Rate Today, December 15: Check 24K, 18K, 22K Gold Prices In Mumbai, Hyderabad, Chennai, Bengaluru, Kolkata And Other Cities",
@@ -304518,5 +304518,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-15T15:04Z"
+  "updated_at": "2026-12-15T15:06Z"
 }
