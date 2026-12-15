@@ -33,7 +33,10 @@ class MarketMoodIndexInputTests(unittest.TestCase):
         self.assertEqual(result["spot_date"], "2026-12-14")
 
     def test_index_component_uses_front_month_only_and_computes_oi_change_pct(self):
-        spot = [{"date": "2026-12-11", "source": "NSE official", "indices": {"Nifty 50": 25921.8}}]
+        spot = [
+            {"date": "2026-12-10", "source": "NSE official", "indices": {"Nifty 50": 25719.45}},
+            {"date": "2026-12-11", "source": "NSE official", "indices": {"Nifty 50": 25921.8}},
+        ]
         futures = [{"date": "2026-12-11", "source": "NSE official", "contracts": [
             {"symbol": "NIFTY", "expiry": "2026-12-29", "open_interest": 105000,
              "change_in_oi": 5000, "close": 26016.7},
@@ -45,6 +48,7 @@ class MarketMoodIndexInputTests(unittest.TestCase):
         self.assertEqual(result["front_expiry"], "2026-12-29")
         self.assertEqual(result["open_interest"], 105000)
         self.assertEqual(result["change_in_oi_pct"], 5.0)
+        self.assertAlmostEqual(result["spot_change_pct"], 0.7868, places=4)
 
     def test_snapshot_never_publishes_score_when_weights_are_unapproved(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -63,12 +67,18 @@ class MarketMoodIndexInputTests(unittest.TestCase):
                 ]}]
             }), encoding="utf-8")
             (root / "nse_index_close_archive.json").write_text(json.dumps({
-                "records": [{"date": "2026-12-11", "source": "NSE official",
-                             "indices": {"Nifty 50": 25921.8, "Nifty Bank": 64552.9}}]
+                "records": [
+                    {"date": "2026-12-10", "source": "NSE official",
+                     "indices": {"Nifty 50": 25719.45, "Nifty Bank": 63869.55}},
+                    {"date": "2026-12-11", "source": "NSE official",
+                     "indices": {"Nifty 50": 25921.8, "Nifty Bank": 64552.9}}
+                ]
             }), encoding="utf-8")
             (root / "bse_sensex_close_archive.json").write_text(json.dumps({
-                "records": [{"date": "2026-12-11", "close": 84605.19,
-                             "source": "BSE official", "research_only": True}]
+                "records": [
+                    {"date": "2026-12-10", "close": 83839.77, "source": "BSE official", "research_only": True},
+                    {"date": "2026-12-11", "close": 84605.19, "source": "BSE official", "research_only": True}
+                ]
             }), encoding="utf-8")
             (root / "bse_sensex_futures_archive.json").write_text(json.dumps({
                 "records": [{"date": "2026-12-11", "source": "BSE official",
@@ -85,7 +95,10 @@ class MarketMoodIndexInputTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "bse_sensex_close_archive.json").write_text(json.dumps({
-                "records": [{"date": "2026-12-11", "close": 84605.19, "source": "BSE"}]
+                "records": [
+                    {"date": "2026-12-10", "close": 83839.77, "source": "BSE"},
+                    {"date": "2026-12-11", "close": 84605.19, "source": "BSE"}
+                ]
             }), encoding="utf-8")
             result = build_snapshot(tmp)
             self.assertEqual(result["components"]["sensex_price_oi"]["status"], "missing_futures_oi")
