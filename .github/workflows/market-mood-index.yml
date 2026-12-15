@@ -16,6 +16,8 @@ on:
       - "market-mood-index.js"
       - "dashboard.html"
       - "tests/test_market_mood_index.py"
+      - "participant_oi_provenance_backfill.py"
+      - "tests/test_participant_oi_provenance_backfill.py"
       - ".github/workflows/market-mood-index.yml"
   pull_request:
     paths:
@@ -28,6 +30,8 @@ on:
       - "market-mood-index.js"
       - "dashboard.html"
       - "tests/test_market_mood_index.py"
+      - "participant_oi_provenance_backfill.py"
+      - "tests/test_participant_oi_provenance_backfill.py"
       - ".github/workflows/market-mood-index.yml"
       - "bse_sensex_futures_archive.json"
       - "participant_oi_history.json"
@@ -59,11 +63,12 @@ jobs:
       - name: Validate MMI data builder
         run: |
           python -m pip install requests
-          python -m py_compile market_mood_index.py nse_index_futures_archive.py nse_index_futures_backfill.py bse_sensex_futures_archive.py bse_sensex_futures_backfill.py
+          python -m py_compile market_mood_index.py nse_index_futures_archive.py nse_index_futures_backfill.py bse_sensex_futures_archive.py bse_sensex_futures_backfill.py participant_oi_provenance_backfill.py
           python -m unittest discover -s tests -p 'test_market_mood_index.py' -v
           python -m unittest discover -s tests -p 'test_bse_sensex_futures_archive.py' -v
           python -m unittest discover -s tests -p 'test_bse_sensex_futures_backfill.py' -v
           python -m unittest discover -s tests -p 'test_nse_index_futures_backfill.py' -v
+          python -m unittest discover -s tests -p 'test_participant_oi_provenance_backfill.py' -v
       - name: Select latest exchange spot session
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         id: session
@@ -91,13 +96,16 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         # Existing dates are cached; historical unavailable dates are reported, latest session is mandatory.
         run: python bse_sensex_futures_backfill.py --sessions 60
+      - name: Verify up to three legacy participant OI records against exact-date NSE CSVs
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python participant_oi_provenance_backfill.py --max-requests 3 --pause-seconds 1
       - name: Build date-audited MMI raw inputs
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python market_mood_index.py
       - name: Commit MMI raw data snapshot
         if: github.event_name != 'pull_request'
         run: |
-          if [ -z "$(git status --porcelain -- market_mood_index.json nse_index_futures_archive.json bse_sensex_futures_archive.json)" ]; then
+          if [ -z "$(git status --porcelain -- market_mood_index.json nse_index_futures_archive.json bse_sensex_futures_archive.json participant_oi_history.json)" ]; then
             echo "MMI raw input snapshot unchanged"
             exit 0
           fi
@@ -109,6 +117,9 @@ jobs:
           fi
           if [ -f bse_sensex_futures_archive.json ]; then
             git add bse_sensex_futures_archive.json
+          fi
+          if [ -f participant_oi_history.json ]; then
+            git add participant_oi_history.json
           fi
           git commit -m "Refresh date-audited Market Mood Index inputs"
           git pull --rebase origin "$GITHUB_REF_NAME"
