@@ -27,9 +27,9 @@
         " · FII " + signed(p.FII) + " · DII " + signed(p.DII) +
         " · PRO " + signed(p.PRO) + " (" + (item.date || "--") + ")";
     }
-    return "Spot " + fmt(item.spot_close) +
-      " · Front OI " + fmt(item.open_interest) +
-      " · ΔOI " + signed(item.change_in_oi) +
+    return "Price " + (Number.isFinite(Number(item.spot_change_pct)) ? (Number(item.spot_change_pct) > 0 ? "+" : "") + Number(item.spot_change_pct).toFixed(2) + "%" : "--") +
+      " · OI Δ " + (Number.isFinite(Number(item.change_in_oi_pct)) ? (Number(item.change_in_oi_pct) > 0 ? "+" : "") + Number(item.change_in_oi_pct).toFixed(2) + "%" : "--") +
+      " · Spot " + fmt(item.spot_close) + " · Front OI " + fmt(item.open_interest) +
       " (" + (item.date || "--") + ")";
   }
   function render(snapshot) {
