@@ -1,0 +1,109 @@
+name: TRINETRA Market Mood Index Data
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/market-mood-index-gauge-design
+    paths:
+      - "market_mood_index.py"
+      - "bse_sensex_futures_archive.py"
+      - "nse_index_futures_archive.py"
+      - "nse_index_futures_backfill.py"
+      - "tests/test_nse_index_futures_backfill.py"
+      - "tests/test_bse_sensex_futures_archive.py"
+      - "market-mood-index.js"
+      - "tests/test_market_mood_index.py"
+      - ".github/workflows/market-mood-index.yml"
+  pull_request:
+    paths:
+      - "market_mood_index.py"
+      - "bse_sensex_futures_archive.py"
+      - "nse_index_futures_archive.py"
+      - "nse_index_futures_backfill.py"
+      - "tests/test_bse_sensex_futures_archive.py"
+      - "market-mood-index.js"
+      - "tests/test_market_mood_index.py"
+      - ".github/workflows/market-mood-index.yml"
+      - "bse_sensex_futures_archive.json"
+      - "participant_oi_history.json"
+      - "nse_index_futures_archive.json"
+      - "nse_index_close_archive.json"
+      - "bse_sensex_close_archive.json"
+  schedule:
+    # One post-EOD build after the scheduled NSE archive publication window.
+    - cron: "45 16 * * 1-5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trinetra-market-mood-index-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.ref }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Validate MMI data builder
+        run: |
+          python -m pip install requests
+          python -m py_compile market_mood_index.py nse_index_futures_archive.py nse_index_futures_backfill.py bse_sensex_futures_archive.py
+          python -m unittest discover -s tests -p 'test_market_mood_index.py' -v
+          python -m unittest discover -s tests -p 'test_bse_sensex_futures_archive.py' -v
+          python -m unittest discover -s tests -p 'test_nse_index_futures_backfill.py' -v
+      - name: Select latest exchange spot session
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        id: session
+        shell: bash
+        run: |
+          SESSION_DATE=$(python - <<'PY'
+          import json
+          from pathlib import Path
+          nse = json.loads(Path("nse_index_close_archive.json").read_text(encoding="utf-8"))
+          bse = json.loads(Path("bse_sensex_close_archive.json").read_text(encoding="utf-8"))
+          nse_dates = {str(row.get("date")) for row in nse.get("records", []) if row.get("date")}
+          bse_dates = {str(row.get("date")) for row in bse.get("records", []) if row.get("date")}
+          common = sorted(nse_dates & bse_dates)
+          if not common:
+              raise SystemExit("NO_COMMON_NSE_BSE_SPOT_SESSION")
+          print(common[-1])
+          PY
+          )
+          echo "date=$SESSION_DATE" >> "$GITHUB_OUTPUT"
+      - name: Backfill latest 60 NSE index-futures sessions
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: python nse_index_futures_backfill.py --sessions 60 --end-date "${{ steps.session.outputs.date }}"
+      - name: Capture BSE SENSEX front-month futures OI
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: python bse_sensex_futures_archive.py --date "${{ steps.session.outputs.date }}"
+      - name: Build date-audited MMI raw inputs
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python market_mood_index.py
+      - name: Commit MMI raw data snapshot
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$(git status --porcelain -- market_mood_index.json nse_index_futures_archive.json bse_sensex_futures_archive.json)" ]; then
+            echo "MMI raw input snapshot unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market_mood_index.json
+          if [ -f nse_index_futures_archive.json ]; then
+            git add nse_index_futures_archive.json
+          fi
+          if [ -f bse_sensex_futures_archive.json ]; then
+            git add bse_sensex_futures_archive.json
+          fi
+          git commit -m "Refresh date-audited Market Mood Index inputs"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
