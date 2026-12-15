@@ -44,6 +44,10 @@ class ParticipantOIBackfillPolicyTests(unittest.TestCase):
 
         self.assertTrue(result["ok"], result)
         self.assertEqual(result["date"], "2025-10-30")
+        self.assertEqual(result["source_url"], "https://archives.nseindia.com/content/nsccl/fao_participant_oi_30102025.csv")
+        self.assertEqual(len(result["source_sha256"]), 64)
+        self.assertEqual(result["source_bytes"], len(response.text.encode("utf-8")))
+        self.assertEqual(result["provenance_status"], "sha256_verified")
         self.assertEqual(set(result["participants"]), {"FII", "DII", "PRO", "CLIENT"})
         self.assertEqual(result["participants"]["FII"]["future_index_net"], 20)
         self.assertEqual(
