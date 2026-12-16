@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Verify legacy participant index-futures OI against exact-date NSE CSV archives.
+"""Verify only the latest participant OI session against its exact-date NSE CSV.
 
-At most three historical NSE requests are made per invocation. Existing archived
-participant values are never overwritten: provenance is promoted only on an exact
-FII/DII/PRO/CLIENT index-futures Long/Short match.
+Older legacy records are deliberately left unverified; they are not a prerequisite
+for current MMI inputs. Existing archived participant values are never overwritten.
 """
 import argparse
 import csv
@@ -17,7 +16,7 @@ from pathlib import Path
 import requests
 
 ARCHIVE_PATH = Path("participant_oi_history.json")
-MAX_REQUESTS_PER_RUN = 3
+MAX_REQUESTS_PER_RUN = 1
 NSE_URL = "https://archives.nseindia.com/content/nsccl/fao_participant_oi_{date}.csv"
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
@@ -118,18 +117,20 @@ def audit_archive(archive, max_requests=MAX_REQUESTS_PER_RUN, getter=None, now=N
     limit = max(0, min(int(max_requests), MAX_REQUESTS_PER_RUN))
     now = now or dt.datetime.now(dt.timezone.utc)
     records = archive["records"]
-    # Verify the most recent sessions first so MMI can become score-eligible
-    # without waiting for a full historical archive sweep. Retry prior source
-    # outages on a later scheduled run; mismatches remain quarantined.
-    pending = sorted(
-        (row for row in records
-         if isinstance(row, dict)
-         and row.get("date")
-         and row.get("provenance_status", "legacy_unverified")
-             in ("legacy_unverified", None, "", "source_unavailable")),
-        key=lambda row: row["date"],
-        reverse=True,
-    )
+    # Only the newest available participant session is in scope. If that
+    # session is already verified (or mismatched), do not fall back to older
+    # records: historical cleanup must never delay current MMI work.
+    dated_records = [
+        row for row in records
+        if isinstance(row, dict) and row.get("date")
+    ]
+    latest_date = max((str(row["date"]) for row in dated_records), default=None)
+    pending = [
+        row for row in dated_records
+        if str(row["date"]) == latest_date
+        and row.get("provenance_status", "legacy_unverified")
+            in ("legacy_unverified", None, "", "source_unavailable")
+    ] if latest_date else []
     checked = verified = mismatched = unavailable = 0
 
     for index, record in enumerate(pending[:limit]):
@@ -184,6 +185,8 @@ def audit_archive(archive, max_requests=MAX_REQUESTS_PER_RUN, getter=None, now=N
     archive["provenance_backfill"] = {
         "last_run_at": now.isoformat(),
         "max_requests_per_run": MAX_REQUESTS_PER_RUN,
+        "verification_scope": "latest_available_session_only",
+        "latest_session_date": latest_date,
         "checked_this_run": checked,
         "verified_this_run": verified,
         "mismatched_this_run": mismatched,

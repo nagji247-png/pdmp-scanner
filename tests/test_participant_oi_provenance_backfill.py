@@ -63,7 +63,7 @@ class ParticipantOIProvenanceBackfillTests(unittest.TestCase):
         self.assertEqual(record["participants"]["FII"]["future_index_long"], 100)
         self.assertIn("FII.future_index_long", record["verification_mismatch_fields"])
 
-    def test_request_cap_is_three_and_only_legacy_records_are_selected(self):
+    def test_only_latest_session_is_checked_once_per_run(self):
         records = [
             {"date": f"2026-12-{day:02d}", "provenance_status": "legacy_unverified",
              "participants": self.records[0]["participants"]}
@@ -76,11 +76,24 @@ class ParticipantOIProvenanceBackfillTests(unittest.TestCase):
         result = audit_archive(
             {"records": records}, max_requests=99, getter=getter, pause_seconds=0,
         )
-        self.assertEqual(len(calls), 3)
-        self.assertEqual(result["provenance_backfill"]["checked_this_run"], 3)
-        self.assertEqual(result["provenance_backfill"]["remaining_legacy_unverified"], 2)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(result["provenance_backfill"]["checked_this_run"], 1)
+        self.assertEqual(result["provenance_backfill"]["remaining_legacy_unverified"], 4)
         self.assertIn("05122026", calls[0])
-        self.assertIn("03122026", calls[2])
+
+    def test_latest_verified_session_does_not_fall_back_to_older_records(self):
+        records = [
+            {"date": "2026-12-14", "provenance_status": "legacy_unverified",
+             "participants": self.records[0]["participants"]},
+            {"date": "2026-12-15", "provenance_status": "sha256_verified",
+             "participants": self.records[0]["participants"]},
+        ]
+        getter = Mock()
+        result = audit_archive({"records": records}, getter=getter, pause_seconds=0)
+        getter.assert_not_called()
+        self.assertEqual(result["provenance_backfill"]["checked_this_run"], 0)
+        self.assertEqual(result["provenance_backfill"]["latest_session_date"], "2026-12-15")
+        self.assertEqual(result["records"][0]["provenance_status"], "legacy_unverified")
 
     def test_source_unavailable_records_are_retried_before_older_legacy(self):
         records = [
