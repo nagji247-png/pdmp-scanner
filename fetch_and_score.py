@@ -6119,15 +6119,21 @@ def _termux_24h_google_trends():
         if not b1 and not r1 and t & nw: return "neutral"
         if not b1 and not r1 and t & iw: return "informational"
         return None
-    groups=[("base",base)] + [(f"bull_{i//4+1}",bull[i:i+4]) for i in range(0,len(bull),4)] + [(f"bear_{i//4+1}",bear[i:i+4]) for i in range(0,len(bear),4)] + [(f"neutral_{i//4+1}",neutral[i:i+4]) for i in range(0,len(neutral),4)]
-    if len(bull)!=16 or len(bear)!=16 or len(neutral)!=3 or len(groups)!=10:
-        raise ValueError("35-keyword formula count mismatch")
+    phrase_records=([(term,"bull") for term in bull]
+                    + [(term,"bear") for term in bear]
+                    + [(term,"neutral") for term in neutral])
+    groups=[("base",base)] + [
+        (f"phrase_{i//4+1}",phrase_records[i:i+4])
+        for i in range(0,len(phrase_records),4)
+    ]
+    if len(bull)!=17 or len(bear)!=17 or len(neutral)!=1 or len(phrase_records)!=35 or len(groups)!=10:
+        raise ValueError("35-keyword 17/17/1 formula count mismatch")
     py=_trinetra_trendreq(hl="en-IN",tz=-330,timeout=(10,25),retries=0,backoff_factor=0)
     probe=py._trinetra_response_probe
     sums={"bull":0.0,"bear":0.0,"neutral":0.0,"informational":0.0}
     items=[]; times=[]
     for n,(name,terms) in enumerate(groups):
-        payload=terms if name=="base" else [anchor]+terms
+        payload=terms if name=="base" else [anchor]+[term for term,_direction in terms]
         try:
             py.build_payload(payload,timeframe="now 1-d",geo="IN")
             df=py.interest_over_time()
@@ -6142,18 +6148,9 @@ def _termux_24h_google_trends():
         av=float(df[anchor].iloc[:-1].mean())
         if not math.isfinite(av) or av<=0: raise ValueError(f"{name}: NIFTY anchor average is zero/invalid")
         if name!="base":
-            for term in terms:
+            for term,direction in terms:
                 if term not in df.columns: raise ValueError(f"{name}: keyword missing: {term}")
                 weight=max(0.0,float(df[term].iloc[:-1].mean())/av*100.0)
-                # Direction is defined by the approved 16/16/3 phrase list.
-                # Do not reclassify mixed-language phrases by token heuristics:
-                # phrases such as "तेजी पर बिकवाली" belong to their approved
-                # bearish batch even though both directional words are present.
-                direction = (
-                    "bull" if name.startswith("bull_")
-                    else "bear" if name.startswith("bear_")
-                    else "neutral"
-                )
                 sums[direction] += weight
                 items.append({"term":term,"dir":direction,"now":round(weight,2),"avg":round(weight,2),"today_pct":None,"yesterday_pct":None})
     drift=(max(times)-min(times)).total_seconds()/60
