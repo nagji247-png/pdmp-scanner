@@ -214,8 +214,10 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
+            + [{"term": "kya share market upar jayega", "dir": "bull", "now": 10.0}]
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
-            + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
+            + [{"term": "kya share market girega", "dir": "bear", "now": 8.0}]
+            + [{"term": "nifty today", "dir": "neutral", "now": 2.0}]
         )
         previous_trends = {"ok": True, "stale": False, "old_snapshot": "same-slot"}
         previous_mood = {"ok": True, "stale": False, "old_snapshot": "same-slot"}
@@ -236,16 +238,18 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertTrue(updated["crowd_mood"]["ok"])
         self.assertEqual(updated["trends"]["scan_status"], "success")
         self.assertEqual(updated["crowd_mood"]["scan_status"], "success")
-        self.assertFalse(updated["crowd_mood"]["combined_ok"])
-        self.assertFalse(updated["crowd_mood"]["question_highlights"]["ok"])
+        self.assertTrue(updated["crowd_mood"]["combined_ok"])
+        self.assertTrue(updated["crowd_mood"]["question_highlights"]["ok"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
 
     def test_zero_interest_in_both_questions_hides_all_three_panels(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
+            + [{"term": "kya share market upar jayega", "dir": "bull", "now": 10.0}]
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
-            + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
+            + [{"term": "kya share market girega", "dir": "bear", "now": 8.0}]
+            + [{"term": "nifty today", "dir": "neutral", "now": 2.0}]
         )
         highlights = {"ok": True, "source_timeframe": "now 1-d", "anchor": "nifty",
                       "source_data_time": stamp, "items": [
@@ -280,8 +284,10 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
                            "source_data_time": stamp, "as_of": stamp}
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
+            + [{"term": "kya share market upar jayega", "dir": "bull", "now": 10.0}]
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
-            + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
+            + [{"term": "kya share market girega", "dir": "bear", "now": 8.0}]
+            + [{"term": "nifty today", "dir": "neutral", "now": 2.0}]
         )
         seed = {"requested": True, "ok": True, "source_data_time": stamp, "terms": terms}
         highlights = {"ok": True, "source_timeframe": "now 1-d", "anchor": "nifty",
@@ -312,7 +318,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             dt.datetime.fromisoformat(mood["valid_until_utc"]),
             crowd.next_crowd_mood_slot_utc(dt.datetime.now(dt.timezone.utc)),
         )
-        self.assertEqual(mood["question_highlights"]["items"], highlights["items"])
+        self.assertEqual({item["term"] for item in mood["question_highlights"]["items"]}, {"kya share market girega", "kya share market upar jayega"})
         self.assertEqual(
             mood["question_highlights"]["valid_until_utc"],
             mood["valid_until_utc"],
@@ -335,8 +341,10 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         two_hours_old = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2)
         good_terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
+            + [{"term": "kya share market upar jayega", "dir": "bull", "now": 10.0}]
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
-            + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
+            + [{"term": "kya share market girega", "dir": "bear", "now": 8.0}]
+            + [{"term": "nifty today", "dir": "neutral", "now": 2.0}]
         )
         accepted = crowd._validated_35_phrase_seed({
             "requested": True, "ok": True,
