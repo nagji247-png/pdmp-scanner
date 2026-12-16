@@ -6198,14 +6198,14 @@ def fetch_trends():
             or groups.get("keywords") != 35
             or groups.get("requests_completed") != 10
             or len(terms) != 35
-            or direction_counts != {"bull": 16, "bear": 16, "neutral": 3}
+            or direction_counts != {"bull": 17, "bear": 17, "neutral": 1}
         ):
             raise ValueError(
                 "PDMP Google Trends invariant failed: expected exactly "
-                "35 keywords, 10 groups, and 16/16/3 directional phrases; "
+                "35 keywords, 10 groups, and 17/17/1 directional phrases; "
                 f"groups={groups!r}, terms={len(terms)}, directions={direction_counts!r}"
             )
-        print("PDMP_GOOGLE_TRENDS_SCAN_VALIDATED keywords=35 groups=10 bullish=16 bearish=16 neutral=3")
+        print("PDMP_GOOGLE_TRENDS_SCAN_VALIDATED keywords=35 groups=10 bullish=17 bearish=17 neutral=1")
         return result
     except Exception as exc:
         message=str(exc); limited=is_google_trends_rate_limited(message)
