@@ -118,12 +118,17 @@ def audit_archive(archive, max_requests=MAX_REQUESTS_PER_RUN, getter=None, now=N
     limit = max(0, min(int(max_requests), MAX_REQUESTS_PER_RUN))
     now = now or dt.datetime.now(dt.timezone.utc)
     records = archive["records"]
+    # Verify the most recent sessions first so MMI can become score-eligible
+    # without waiting for a full historical archive sweep. Retry prior source
+    # outages on a later scheduled run; mismatches remain quarantined.
     pending = sorted(
         (row for row in records
          if isinstance(row, dict)
          and row.get("date")
-         and row.get("provenance_status", "legacy_unverified") in ("legacy_unverified", None, "")),
+         and row.get("provenance_status", "legacy_unverified")
+             in ("legacy_unverified", None, "", "source_unavailable")),
         key=lambda row: row["date"],
+        reverse=True,
     )
     checked = verified = mismatched = unavailable = 0
 
