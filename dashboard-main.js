@@ -1554,20 +1554,10 @@ function isRecoveredManualReadingVisible(reading, now = new Date()) {
   if (!reading || reading.available !== true || reading.scan_status !== "success") return false;
   const stamp = Date.parse(reading.source_data_time || "");
   if (!Number.isFinite(stamp) || stamp > now.getTime() + 5 * 60 * 1000) return false;
-  const slots = [450, 570, 690, 810, 1230];
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
-  }).formatToParts(new Date(stamp));
-  const get = type => Number(parts.find(item => item.type === type).value);
-  const readingMinute = get("hour") * 60 + get("minute");
-  const nextMinute = slots.find(minute => minute > readingMinute);
-  const day = new Date(Date.UTC(get("year"), get("month") - 1, get("day") + (nextMinute == null ? 1 : 0)));
-  const boundaryMinute = nextMinute == null ? slots[0] : nextMinute;
-  const boundary = Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(),
-    Math.floor(boundaryMinute / 60), boundaryMinute % 60) - 330 * 60 * 1000;
-  // Historical recovery is a manual reading: retain it only until the next scheduled slot.
-  return now.getTime() < boundary;
+  // Keep the recovered successful reading visible until a later scheduled/manual
+  // scan publishes a replacement. A failed scan replaces crowd_mood and removes
+  // this recovery payload, so clock boundaries alone must not hide it.
+  return true;
 }
 
 function renderCrowd(data) {
@@ -1577,7 +1567,7 @@ function renderCrowd(data) {
   const cs = data.crowd_stats || { tracked: 0, trap: 0, followed: 0 };
   const sharedTrendsVisible = isSharedTrendsReadingVisible(data.trends, t);
   const recovered = !sharedTrendsVisible && t.recovered_reading
-    && t.recovered_reading.run_id === 49084366150
+    && t.recovered_reading.run_id === 49687666425
     && isRecoveredManualReadingVisible(t.recovered_reading) ? t.recovered_reading : null;
 
   let moodHtml;
@@ -2062,7 +2052,7 @@ function renderTrends(t, combinedMood) {
   if (!t) t = { ok: false, error: "अभी कोई Trends डेटा नहीं" };
   const sharedTrendsVisible = isSharedTrendsReadingVisible(t, combinedMood);
   const recovered = !sharedTrendsVisible && t.recovered_reading
-    && t.recovered_reading.run_id === 49084366150
+    && t.recovered_reading.run_id === 49687666425
     && isRecoveredManualReadingVisible(t.recovered_reading) ? t.recovered_reading : null;
   const trendSourceTime = t.source_data_time || t.as_of;
   const displayTrendSourceTime = recovered ? recovered.source_data_time : trendSourceTime;
@@ -2154,7 +2144,7 @@ function renderTrends(t, combinedMood) {
   const scoreDetails = `
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
-      <div class="sub" style="margin-top:8px">${recovered ? "यह 13 दिसंबर के सफल Manual scan से सुरक्षित किया गया 35-keyword aggregate है: 16 bullish, 16 bearish और 3 neutral शब्दों के कुल प्रतिशत।" : "यहाँ दिखे तीन-भाग प्रतिशत: पुराना तीन-भाग Trends mix 50% + दोनों सवालों की रुचि 50%। CROWD TRAP DETECTOR में अलग दिशात्मक 50/50 गणना है।"}</div>
+      <div class="sub" style="margin-top:8px">${recovered ? "यह मूल 16 दिसंबर Manual scan से पुनर्प्राप्त 35-keyword aggregate है: 16 bullish, 16 bearish और 3 neutral शब्दों के कुल प्रतिशत।" : "यहाँ दिखे तीन-भाग प्रतिशत: पुराना तीन-भाग Trends mix 50% + दोनों सवालों की रुचि 50%। CROWD TRAP DETECTOR में अलग दिशात्मक 50/50 गणना है।"}</div>
       ${recovered ? '<div class="sub" style="margin-top:5px">Individual keyword values और दोनों सवालों के indices उस run के रिकॉर्ड में सुरक्षित नहीं मिले; इसलिए उन्हें नहीं दिखाया जा रहा।</div>' : '<div class="sub" style="margin-top:5px">Crowd Bull % का आधार अलग है: केवल BULLISH + BEARISH। इसलिए Crowd Bull % और इस तीन-भाग विभाजन की सीधे तुलना न करें।</div>'}
       <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${trendSourceTime ? "स्रोत समय: "+esc(istTime(displayTrendSourceTime))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
     </details>`;
