@@ -20,7 +20,7 @@
         " / Futures " + (item.futures_date || "--");
     }
     if (item.status === "missing_futures_oi") return "Futures OI उपलब्ध नहीं";
-    if (item.status === "research_only_spot_close" || item.status === "research_only_futures" || item.status === "research_only") {
+    if (item.status === "research_only_spot_close" || item.status === "research_only_spot" || item.status === "research_only_spot_and_futures" || item.status === "research_only_futures" || item.status === "research_only") {
       return "RESEARCH ONLY · Price " +
         (Number.isFinite(Number(item.spot_change_pct)) ? (Number(item.spot_change_pct) > 0 ? "+" : "") + Number(item.spot_change_pct).toFixed(2) + "%" : "--") +
         " · OI Δ " + (Number.isFinite(Number(item.change_in_oi_pct)) ? (Number(item.change_in_oi_pct) > 0 ? "+" : "") + Number(item.change_in_oi_pct).toFixed(2) + "%" : "--") +
@@ -46,18 +46,20 @@
     });
     var score = panel.querySelector("#mmi-score");
     var badge = panel.querySelector("#mmi-badge");
-    if (score) score.textContent = "--";
-    if (badge) badge.textContent = "PENDING";
+    if (score) score.textContent = (snapshot.score !== null && snapshot.score !== undefined && Number.isFinite(Number(snapshot.score))) ? String(Math.round(Number(snapshot.score))) : "--";
+    if (badge) badge.textContent = snapshot.score_status === "research_calculated" ? "ACTIVE" : "PENDING";
     var footer = panel.querySelector("#mmi-footer-text");
     if (footer) {
-      footer.textContent = snapshot.status === "raw_inputs_ready"
-        ? "कच्चा डेटा उपलब्ध · स्कोर वेटेज और सामान्यीकरण की स्वीकृति लंबित"
-        : "बाज़ार का मूड: सभी स्रोतों का एक तारीख पर डेटा लंबित";
+      footer.textContent = snapshot.score_status === "research_calculated"
+        ? "23 साझा ट्रेडिंग सत्रों के ऐतिहासिक डेटा पर आधारित"
+        : "बाज़ार का मूड: 23 साझा सत्रों का पूरा डेटा लंबित";
     }
     var source = panel.querySelector(".source-value");
     if (source) source.textContent = "NSE / BSE आधिकारिक EOD · " + (snapshot.aligned_session || "तारीख मिलान लंबित");
     var notes = panel.querySelectorAll(".mmi-pending-note");
-    if (notes[0]) notes[0].textContent = "● DATA VALIDATION PENDING — समान कारोबारी तारीख के सभी स्रोत मिलने तक स्कोर प्रकाशित नहीं होगा।";
+    if (notes[0]) notes[0].textContent = snapshot.score_status === "research_calculated"
+      ? "● 23 साझा सत्रों के ऐतिहासिक NSE / BSE डेटा से गणना"
+      : "● 23 साझा सत्रों का डेटा उपलब्ध होने पर स्कोर दिखेगा।";
   }
 
   fetch("market_mood_index.json?v=" + Date.now(), { cache: "no-store" })
