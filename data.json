@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-16T07:26Z",
+  "updated": "2026-12-16T07:27Z",
   "instruments": {
     "NIFTY": {
       "type": "index",
       "change_pct": -0.79,
-      "price": 25694.75,
-      "price_time": "12:55 PM IST",
+      "price": 25697.25,
+      "price_time": "12:57 PM IST",
       "price_as_of": "16/12/2026",
       "price_unit": "",
       "price_source": "NSE India allIndices API",
@@ -45,7 +45,7 @@
           "source": "Goa Chronicle",
           "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUVA1VEtSeFlIWXBqWGVELUhfbWhNNnNPSGFESVZNdDVqaUpmYzJNSC13YlJtdmhkd0NHa2VSSTVsS2tuWkE5ek5lV0ZPMWxHREpqQXRWR2VmdEU4akVIeTJrbHJmeGtuMExHZnE1SktRZlNiczdseDJ2Q29oSFphbUZKaU9aa2o3?oc=5",
           "score": -2,
-          "age_h": 2.9,
+          "age_h": 3.0,
           "published_at": "2026-12-16T04:30:15Z"
         },
         {
@@ -69,7 +69,7 @@
           "source": "NDTV Profit",
           "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQRF9CVUtvZ2k5NG9VdXh1ZGYtcVVTMlAyeWtTOHE5OW9MQ3ozS1Z4eE1pTVV0ZFFCNjk1MUhIaEd6NmVGVXI3bG91cWdWQ1VROHdMSFNvWTk5djBNT1p0MHJZcS1Rb3F0MldJV1RjaDk2WVpUSU1yZThMTHM5eWQtcDhMd25FX2NtaEdqUXBwdDJfVENTT3BXbHBFc3RBdkF5TVd1enNlWUlNQW5JT010anhOMWR5bEZSY0lTS3QwVFBTcUxjaHNJYlphOXpFOFY5cHA1b3plWERMZGlBbEdaNlNMd2RTRC1BX0lQU3VsclBzUDl1dF83MHJsa3E5d05wZDdpWVNXR0RBcUtw0gGUAkFVX3lxTE1FLURrOWkwbjZqaXNzbEpWQlViSFhITmVpc2s3VzhES0JFcWxCdVA3VGdIbXVyemZKRjZxMVpKOUd3QmdZQmZ0Q1paSklyZGhOYWIzQ1ZjTldpaTgxeV8wWmZGSWduQS1LVVhRNTNxT2JGWmJrWlVLTUxha01kdTJveE9ZQnc2WFhtTE9CYXZpLXVaMmc5cE91WldJOWpQSVZsaWRqdGdpTkhQd1AzRWtOMEdlQ2dsMEI5eU9VMXJMcjJ0ZVhkYUx5WjlLZ2VqcGVwZDJsVm1GTmo3TER6d081aXNCb21iT0luN3ZuQlNBUkFhaFY0SU1Bc0FUN2gxYW51VWk0cnN4SG5HNTdPdi1JT3FENQ?oc=5",
           "score": 0,
-          "age_h": 3.6,
+          "age_h": 3.7,
           "published_at": "2026-12-16T03:47:22Z"
         },
         {
@@ -154,7 +154,7 @@
             "source_date": "2026-12-16",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-16T06:45:27Z",
             "oldest_headline_published_at": "2026-12-15T11:31:17Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -170,7 +170,7 @@
               "Reuters"
             ],
             "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-            "newest_headline_age_h": 0.68,
+            "newest_headline_age_h": 0.7,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -6051,12 +6051,12 @@
     },
     "SENSEX": {
       "type": "index",
-      "change_pct": null,
-      "price": null,
-      "price_time": null,
-      "price_as_of": "2026-12-14",
+      "change_pct": -0.94,
+      "price": 83663.1,
+      "price_time": "12:56 PM IST",
+      "price_as_of": "16/12/2026",
       "price_unit": "",
-      "price_source": null,
+      "price_source": "Google Finance direct SENSEX quote",
       "news_query": "\"BSE Sensex\" OR Sensex index India",
       "news_fetch_attempted_at": "2026-12-16T07:15:24.506281Z",
       "news_fetch_status": "cached",
@@ -6117,7 +6117,7 @@
           "source": "Upstox",
           "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOdVYzRXRvRUdxX2pra0pOSkViYVZoa1hFLVFTN2NVQVJyMC03djgtWjlQNE5PTVphX0k1RnZqZTlLakdWSE5Jcm55bXBJaGxSZGZ2ZERkbmZXWUJVVEMzYnpvR1lzTjhFZlRtWUtEcmpGSGt3OUhrVlBOWDlXQUJCYXl4OHlVOUwyUXA3YmtEMEVpTUxXV08xdDhjaEhTbmFIRVFFVTZCVDBDbExIbm9yUlpLalJ0TGg5aURHbHM4M3hhV2RiZXRfdktUSzVuTzNweW5IZXVJSFNXcjBDUlV6VWJUTDFFcHA3WlYtbDQ0aW1JWnc?oc=5",
           "score": -1,
-          "age_h": 143.5,
+          "age_h": 143.6,
           "published_at": "2026-12-10T07:54:21Z"
         },
         {
@@ -6133,7 +6133,7 @@
           "source": "The Times of India",
           "link": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQcnJ5RlRJUWFZQWhZOVV6NEVEdmxZSmU5UDczNk9YZ25xVkNZYlgtS1RYUkVaMjZUb3R5NVFvX01VU0JjVUtma2NXMGp5ellXOTNUcVh4ZnpVQndicm5mMXhHYjhLNUFCUkdVUjlGVGN2ZWhPQVZ6RTE0MFBodG9wb1ZGQWhKMm50b0o4b0JjclJGdzRQRVdvVWV6TkJadWxjTlNhTmFYcUFmMnpkUk03QnBsZUV2YXpZeGFvc0hUejV4VXRqVXhVbTJ4cko0VnZLNjBUbHlUanIxaF9pTDY2X1FvWi03S3VGYzZlVWJMb243WkRyb1ZBMUs0am1jbW52YVBPMHNLNU9jUktUNEtVcnRHWWNjcUVxeWJtbk1QdVFSam42QlVTQdIBrgJBVV95cUxNQ1ZHYW1OeFhJV2pvTVNiYS1vU0hKSHcxd2ZzUlVOLWRvdEh0clFsdzduQ25MTEt1aVNoSWczTG5TcW5mcVRiRU1lUUVnc0hxSDVWbTBtVG91anMyVlozRXJUVy1RUDU3SThvOEZqemF1WlBUM2lvZk9KTVNnUlI0R2ZuR1gtNlZqcnVraXdHOUJZRUVqTkdmUjc1MTU1aDUwaTNlbDVRVGlycXVyZk5NTFkzVElYOUUxdERwTVRIWGhSMFV1bTBIdkMxYWgwVmtOeFBZVkZtdzFXUGNvbW4za29xRWg0Q1NfdVhLWWNEdVJxbWE4STNfOTU2cFp4LW9CNElCdnBmQ25IbXVFV0s0ejB1cUplY0l2WjZsczZCQi1FQVl5NThhdGgycmx2UQ?oc=5",
           "score": -2,
-          "age_h": 335.4,
+          "age_h": 335.5,
           "published_at": "2026-12-02T08:00:00Z"
         },
         {
@@ -6141,7 +6141,7 @@
           "source": "The Times of India",
           "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNQS1lcHd2cTdTb2JMbzQ4ajVqVGJTMmFUU19pczNEcUs3TmxXOF8tOTBscE81X1M5dDJYbHpJbmVGRXlkY2IwRW5SZ1hDVkdCbG5mcnl4N0tSMnpNckdqaHFpTzM1eFBzNXVsdUFQOTlpU041NUpBMG02WTcyVGk3OFdFZlZGM002c1Q2TDEySXBlTS1xYlB0ZDFURlh6NTREWFJFa0J6ZVFXcmNIU1F1bEZSZTdmWFZrMUphVTg1MkRPQlZ6MER3T21zc2pqWXREcEVVMDdnem12WG5vMTQyMDk2NEtFem5Zc0JuZHB4MEZVWlBUTzNVRjJ0OGtad3pveEpIbWpyWEVtRy1mUllB0gGUAkFVX3lxTE10TEkwRUdLcXZaRmVIMjNBWmJvMk5XM0o1UHYzeXBXV0xaV3lvT1lDVFBpd3NmYmQ0Z1E3Z3pvVDNENTRFT0t3d21yYXhmdVUzMjVkWERqODZPekNaME82Zl9mN3lKcmNSQVEtdGY4aTZIWU82UmUzTU5wbGdTT1gxVWZUMEtRUVRSUi15QkMyWG1SVks4Qy1XMzc0SDBmM0djQ1FTZmFKNC11TEdhWURqTVJfSy16a2Q1N2gzT0tVdmo2MUJPRVp5U0pGN1ZSeTFKdV9jSEdqeWZsNWF0aGZhY29Kamo2LXJ0QUNPNWdtUWQtVUdrejF5SkY1N0JtclU1Uk9oMDk2ZV9saklUZXA5ZjhSag?oc=5",
           "score": 0,
-          "age_h": 383.4,
+          "age_h": 383.5,
           "published_at": "2026-11-30T08:00:00Z"
         },
         {
@@ -6149,7 +6149,7 @@
           "source": "India Today",
           "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQYTd3U0t4cWdmeFN4b2FWVGROMWU1aldBd0cxN3BORWQ2RzBFcDcta2taR01RcGF6Rkg5aEZMNm1QQl9jZzV6dm05WHpVb2FKQ2VIV2tjamtNdENtanExSS1JYWdqd1FPdmNSajBVY3lBZk5pNzhFYy1BSGU3c3pLeVA5OGtLUmtFY2xPb2pJZnlRaDlZcmN3ZE83dTRFbHY1ZHl6djdLbUhIbHVpSG56bWtnVWpveGfSAbwBQVVfeXFMT1VINFB6QU5SaVJrQi14MU1NamlHREJGbTIxWEd2Z3ZZMTJSSDZ4d0pGT1ZWMXNuWXlXeldaNW00cGlvZjZFY3VLTHNBaHAzVlpNZ0Fab0RyX2xQTDFEdlU0d0pPdE8yN2UyZEJMOUlYS0xFOFE4Umt0OGYwRWkyVDdVLTVtOWt0WHNkdWY5bGI3WUdJMWt1QjlVdkl2dGVrbnQwSk9zdlpXdGM4a0JYWGZVWF95M1hqLWg4bmw?oc=5",
           "score": -2,
-          "age_h": 455.4,
+          "age_h": 455.5,
           "published_at": "2026-11-27T08:00:00Z"
         },
         {
@@ -6157,7 +6157,7 @@
           "source": "India Infoline",
           "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObFQtQklzeXRMaFZLQzJuQTd4OS16TUoyRGkwUURWWjZsalJTTlNRbWFqSkFqbkpmcE9MM1ZhalRrZDRETlQxdFE0S2t3cnJJUGNlcmE1aVpiQlVxcFdlZ0Q0QXY0WFUtUzdxYjlteUc0R2xGcTBQYzZtT19uTDhMdUE0U0RiMWJESm9QTzVtbjRQVzhBRVR5b2JrMzBfTjJIOXRuYWJuTk1DajZN?oc=5",
           "score": 3,
-          "age_h": 503.4,
+          "age_h": 503.5,
           "published_at": "2026-11-25T08:00:00Z"
         }
       ],
@@ -6202,7 +6202,7 @@
             "source_date": "2026-12-16",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-16T04:51:38Z",
             "oldest_headline_published_at": "2026-12-15T10:21:44Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -6214,7 +6214,7 @@
               "Upstox"
             ],
             "query": "\"BSE Sensex\" OR Sensex index India",
-            "newest_headline_age_h": 2.57,
+            "newest_headline_age_h": 2.6,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -7226,8 +7226,8 @@
     "BANKNIFTY": {
       "type": "index",
       "change_pct": -1.41,
-      "price": 63177.4,
-      "price_time": "12:55 PM IST",
+      "price": 63178.65,
+      "price_time": "12:57 PM IST",
       "price_as_of": "16/12/2026",
       "price_unit": "",
       "price_source": "NSE India allIndices API",
@@ -7243,7 +7243,7 @@
           "source": "Moneycontrol.com",
           "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOOE40QmZlVEJ0czRPVGpHRUVxdHYyd2ZrMnJtTUg2dk05cDFwRW1MOTRiZ3dRdUJXQUZydTAzTmxveG1PVFA5YnZIX3pHZWFodUtBTUplaDVtUkNscVNiSTA0TTJlRUstR2tPaUYweGZNdE43TGVwRTRuWnk2MXdoYjBfbGZUeXhLU1F3YTVRM1AzbzJNVHN1Q042TWkyajFWbHRYQUVaaTNueVZfX1JweWwwZTZrYk90c3phQjZSLUV5MnM0czhrZDVXZl9aTjRVVXRjSURaVUgzaWNSVjAwVDhWYktTMmsyRURPcmwxNkFkZHlPRTB5Vzc1NmRDemJlSWNn0gGIAkFVX3lxTE93UWtjY2phUDYzRmpNVjBRbjM0NnpmblVtdzk4Ym1mSVVLMWRpRHNsMFlGSjEyWFJCRzU0eDF0bVBvb1pTRTZKbXNXYXF1dmdqdTJiWEljaHpIX2Z4eE0xdTJnWHRjT1dWeTJXT3hpQWdGY2ktS2JwRldXSUlDN2dxa1JsTHZ4YVVpbHgwWmFWY2lQb3U0YmV2bkdPbm1qRENTU2Q5ZUhLbmU4eDlmTHNPYTZROXVadldIS2RNd0d3UzBnbWplTnNtX2xFX3NDQkUxa0p2YmgwVTYwc0Z2MEJaaFFXa2ZESUZNRFpYWVlDcktnWlUyVWhEQjBQMFZKb3Bzb3MyV2tKag?oc=5",
           "score": -3,
-          "age_h": 0.6,
+          "age_h": 0.7,
           "published_at": "2026-12-16T06:47:32Z"
         },
         {
@@ -7291,7 +7291,7 @@
           "source": "NDTV Profit",
           "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPbGNYNW41QmVnZHFibnNJZUhYdGNzdWtBTm1LZ0dRd3o0MjM4YUpGR2dDcnV5cHRxZVdTZVQ2Zjhkb1B0LU85Y2E3dDJPclhwYmVEU1c4RExOVmRPMGFOYjE2aWpvNXdlbDRYUmphTGw2bk4xT0FFcERtSzVUWDg1Ync1R2xHeVN5UGZKNkl5TWtPZ05mR3RyZGNrdnFXSDJFblJ6VUNLY0dwSUR2YWhwX281NjhLaHZ5bEd2V2ZGVTIwdzZGZ2k4U3g2S3M4YmZJenhhemEteUhmenJadzhjMXlFNnFoRHViUHlhZGxqam9LdXRPS2NWQjRDNTA1RHNKZXF0YVBmZ1A3RkJZeGlqYk5XMkRMbXdKZjF1Z2pHNNIBpwJBVV95cUxObE9tV2VoUWt2a1RNVVVjY1JaVzdpUmpmY043VlZDcGdJZDVGMEMwM0I1OEtGWGEtMEdkQko1ZXAtbkFkNUl0S3ZmeDQtb2hVZEszR3RvamRQMXZ0U1BnQm95Mkxib2plUFNiamFUT19tYTAzMlRFY0FieWVYWmlxdWVRX0hubWRITm1fWWNURWc4M2UzQ2MzZGZLVzNFWDhaMTM1dGQzTVBGMGFHSVBoVmd1RGt1eVBhMjlZWlJfREZVUjNRMURDYkVfa1N4ZVdPLXdrMTMteWg3ZUZZeDlVNWs0cnRHT0lJZnBFUkhnejkxYkd2RGhvRWNDczZURFVlSXZBeV9SYkZDMEdhUk1oYlMzYmpWSGNJemtKNDU4dFZQaG0ydlFn?oc=5",
           "score": -2,
-          "age_h": 2.7,
+          "age_h": 2.8,
           "published_at": "2026-12-16T04:41:52Z"
         },
         {
@@ -7307,7 +7307,7 @@
           "source": "The Economic Times",
           "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOU1J5VWd4dm5GRG5fa3YtVnMtR1puV0QtZE5ERzE1a0EwVW1kWWhjdld4NDBtdUdmaXM1VndsekpNTWp1WEFjZEFjOVM1aTloVU9rOXZoRm0yWVA5dEpRYmNPR0tmRlZsRmFSU01GbklIb2ZEUTZGbzJFS0psSUdPTFNWczdpLXd0VXZLX2RvMkxZTXJFaUVGQ0F6NHJXVG41OUE2MWhCTFNtbVdpN1gtYXZvQ280OVFJVmlwcldodUlmaDd5R2t0aGZJcllDT1p3YU5BMjR0czAyLVdGYWRYcXNTR3RMSXdUazJ2bUpzSThIeVo1VnotbXFOal9adW9sXzV6YXNFd2ljNF9iR09PNzRB0gGXAkFVX3lxTE1sTXpWYjJaOVhLRE5KeHd5VXlZZTctU1pvOG9xTEt3YjJSZGsycENfaDZTQ1lQR085UEFyMXlHcmFaVjdiaEZEX1hzSk93SmphTHc1Q00tamh2blN2eEZrTG1oTThLWUtwUVNMekxNdTRHbGl1THJlQ2pPX0JzV2Y4T2Vtd1dVS0VZRV9WOURqWnNSZ204TkJrMkQyTWlrVmdNWnRjQ1BFTVVNTF9PM3dzeGRnZjZCWkJ0Z1BkNVp5aFlueUVBRkpXU0FocXU5N1BjcWpmaUs0WGViMDFhTGROMXJoeUtiT3c0djhqUmJUQi1VTzVvMC1acmx4VkFZanpGN2FDOTNRTTV5el9XMWU1RFhpSEdqSQ?oc=5",
           "score": -3,
-          "age_h": 2.9,
+          "age_h": 3.0,
           "published_at": "2026-12-16T04:29:49Z"
         },
         {
@@ -7315,7 +7315,7 @@
           "source": "Moneycontrol.com",
           "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNT0VwM3BpNUpVZG92M2VkbWNEbFVkaEN4dGpGTF92ME9VZVZfSWJfRmN5V2lfVTVqYUVPbzJhcTBKU2ItcnhVUnJoanZqdF9rbWVmbnlMZ2pxcmpxbXc3ZGZVNDdQS3dFWUd0OVI2YnZfVllfd01EMk42VVJiMTV4VG5SNTgxYmliYWo2ajIyUWVQZEJnTHlkUmw1OFpIejhpRTg4a085elFPOTZSWlRmbk1yYV9sYVE3VXdLaFh4d0ZGZlU1ZjZUUjc5bmFsLTNuTEpEQ1c4OHJUMU54dWhMLTN5M2lYZ9IB6wFBVV95cUxPdThSeG1HMHJ0QmhnRHBybmt4ZXNOQnNmTDlaZ1VqNDZXU2toNkxvajE4enRQOUttemRkLUdUT1dSUEVKNmw1YlZzcGt2YzdsampxVUg5MFdwUnJZTlp4RklLTjNUS3Vydk5CT3pfaEhQenBIWGE3MlRFeV9NREpDYlA1aDlWczBBdjlJcTZOV1NYbGFKbEwxTm9tQXZDV2dQUkc5aUpYNWU2UGhJWnJSUHdMQk44a3pSUnZkSlJDQUJLZGxjcy0tYUFFcG5HU24tT1JxbkttWGo0YmwwZjRXX1RwSUJGRUtsYlZr?oc=5",
           "score": 0,
-          "age_h": 5.2,
+          "age_h": 5.3,
           "published_at": "2026-12-16T02:12:31Z"
         },
         {
@@ -7331,7 +7331,7 @@
           "source": "NiftyTrader",
           "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUk9CWGRNcmNXR0NGVjJzN2ZGTUwtZF9oRHFsRWp1R3h3OUNDbEdZUTEyYU1uSGpZdk1fNDhpeHpvQ3pBLU5RWERHMXhXMXRGQVdwUWNUVHhWSklEWlVsTlJLUTlDakNhMGxyR0E0aWVVd0d2YmJXTGc4QVdndkNrOA?oc=5",
           "score": 0,
-          "age_h": 45.2,
+          "age_h": 45.3,
           "published_at": "2026-12-14T10:12:18Z"
         }
       ],
@@ -7386,7 +7386,7 @@
             "source_date": "2026-12-16",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-16T06:47:32Z",
             "oldest_headline_published_at": "2026-12-16T02:12:31Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -7402,7 +7402,7 @@
               "Upstox"
             ],
             "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-            "newest_headline_age_h": 0.64,
+            "newest_headline_age_h": 0.67,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -13223,8 +13223,8 @@
     },
     "USDINR": {
       "type": "index",
-      "change_pct": -0.23,
-      "price": 91.9725,
+      "change_pct": -0.22,
+      "price": 91.98,
       "price_time": "12.55 PM IST",
       "price_as_of": "2026-12-16",
       "price_unit": "",
@@ -13241,7 +13241,7 @@
           "source": "ETCFO.com",
           "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNMGxQVnBmYmNYbEsxcjdQbkFXQ1FmOHFSTlZidThKMHlURGlvRFZibmQ5bzlpNEltMDlYRmJOdkdLYWJ4Tm1sM1JEUVZEX1ZKSUdCUzlScEJINUJkLXFnUC1xOG8zd2tPdlZOUjRrZUZBSTc2bG8tVDc2bTV0Nk9nb3VscnU1MWFSVUVubTZ2R2pKZXNQTDVCejNpdnViV1dsSHQtaDFSdkVlZnY2c0ItVW9OeVdrQktTeHfSAboBQVVfeXFMTTBsUFZwZmJjWGxLMXI3UG5BV0NRZjhxUk5WYnU4SjB5VERpb0RWYm5kOW85aTRJbTA5WEZiTnZHS2FieE5tbDNSRFFWRF9WSklHQlM5UnBCSDVCZC1xZ1AtcThvM3drT3ZWTlI0a2VGQUk3NmxvLVQ3Nm01dDZPZ291bHJ1NTFhUlVFbm02dkdqSmVzUEw1QnozaXZ1YldXbEh0LWgxUnZFZWZ2NnNCLVVvTnlXa0JLU3h3?oc=5",
           "score": 1,
-          "age_h": 25.7,
+          "age_h": 25.8,
           "published_at": "2026-12-15T05:42:11Z"
         },
         {
@@ -13257,7 +13257,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOS3NEMldYYlBjNjZkOWttaEw0aU0zNEhkODdrRGlPZHFmZmI5OUVhclRweUotbG96d1Z3dkhXU1pDLW5CNjFoOHhEQTd0cG9EM1U2NjhlWFlWZkVwLU5SUjdVN0I1VURLYlM4Wk5UN29yQzNUM0F5RkhTLV9DcUFtU0ItdWU2d3lsTnlqc0Z0YTVYRTJLdkdOQkd3dmlQRF83bmVNbkMta2JCay10cHpBQks0ZVJWekhsaDR2bHBmakV1WkNCbXM1a0lVY2VzQ2tnVzZ4Q2RjV2lNSFcwSFE?oc=5",
           "score": 1,
-          "age_h": 211.6,
+          "age_h": 211.7,
           "published_at": "2026-12-07T11:47:53Z"
         },
         {
@@ -13265,7 +13265,7 @@
           "source": "Reuters",
           "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPeThOb3Zsdm5OWXVsdVhNVXBnUVlFSGQ5MHVOdzN5ck0tY3NtSG9rQTNQTlVsN1pLSWJaUEpWTXR4Z0d0NVJRSWxreE5qRVJPRGlwTU0tUW9renZrNVB1THA3akx4OFdJVWdJVUZfczBlUWZBb3B6a3NQTzFkS3gxdzJtRnEtQ3hzb0RHcWtrUlVRaFVZLW1PVElzRnc2WDRZSmRpY1VQSDdsdkxNa3VyOXRXWE14Q0k?oc=5",
           "score": -1,
-          "age_h": 359.4,
+          "age_h": 359.5,
           "published_at": "2026-12-01T08:00:00Z"
         },
         {
@@ -13273,7 +13273,7 @@
           "source": "Jagran Josh",
           "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZElWM0VWYmFoRTBaOXl0eW9QV3hlajZPN2k2TmkwT3FreEFQUGNaR2xjSkZwbER1dmNYa2FpbzFXcVB1SUU1MVdZSFQ3TFIzNl9lOWpyRmg0ekt4NlFFS0VScWN4M1QyX1o0VHlWcnFHTlo0WVFYcUxPTm54bzRvLS1JekdkLUJNWGltaWlRcUdXZFE2RlBfankxZEtaMWlzWGRVckdHdmVPQkFjMXRRNnRWNEFaMWRkaEhfbjJ0SdIBxgFBVV95cUxNQzRFYjk3M29Fd3cyemNoa29WdWIzZjFQT3J1eTJiSEszcEFzRXh2NVV0NmVKamRmQ3ZUTVJtSWZlXzBxeWVZS3ZMTjFZMm9Kdm9sOXJrLWk0Z29PMlI1QnpDUUhBcGxSR3pvVHR2VmxYbXFMdng0ZjRZd19oX3UxbkE3WExsRlRXUDBXSVhsNlRId1dHUXhPcmZueHdtSVBXNUhSZ3VrWkU5MXBOYkFtOFpKU1F0YTViTTBrUnZyZFY0MHlPSnc?oc=5",
           "score": 0,
-          "age_h": 359.4,
+          "age_h": 359.5,
           "published_at": "2026-12-01T08:00:00Z"
         },
         {
@@ -13289,7 +13289,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNYXlFVFMzUXI0Zi1EQy1pcWhSTUxfaVFNVWpPcEtEaVJSYkdJSlZBczU5OTF5SklUVkFfbzJjRFZ3c1FKeWo3OXRyMnNMOGstNVcxcGVZbl9sMl9ZSlhWQU1sN3AyeUdFdFlxMFJpSDBiZTBqMTRxc1lNRjBqZnhEdkp6bF9XV2RnWFgzbXZDUVNRalZ6ZUNUaW11N0hKRmdFSS1MbmdyWVJjSkY4MkRybWRiaExhbE5ydFBwWWtfb181d1JicEpRaEh3?oc=5",
           "score": 0,
-          "age_h": 479.4,
+          "age_h": 479.5,
           "published_at": "2026-11-26T08:00:00Z"
         },
         {
@@ -13297,7 +13297,7 @@
           "source": "Reserve Bank of India",
           "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5PNWNVSURjMG1ZaXYxUU1NQkdsOWNNczgzdGw3Rkl3S2FEN2NEcnlqVGlNZFZGVnR4ZlZIQWJzUXd6eWkxeHd6NnExeTZoWFMtaTdJR2gzb2VHUFFpMWZFSHFlVnd2Zm5Sd3c?oc=5",
           "score": 0,
-          "age_h": 503.4,
+          "age_h": 503.5,
           "published_at": "2026-11-25T08:00:00Z"
         },
         {
@@ -13305,7 +13305,7 @@
           "source": "LiteFinance",
           "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPQWJqTjMyMS03eXplQnZsQ09vYUhfdkxRS0lnSkF1RHJKRnNWaWdfT29XZ0ZxU3I0SHZfdHMtZzRRakt6T2hPa00zZDJ3YzZOQVRhaXhKMnU0RnhydG5haUc4b29vV0ZlMlczRkhKTkVjSFlOM252MWFxc0tYbVNxVEpMUFFmOUl3VUFxNk1fcTRCNTA?oc=5",
           "score": 0,
-          "age_h": 619.6,
+          "age_h": 619.7,
           "published_at": "2026-11-20T11:47:48Z"
         },
         {
@@ -13313,7 +13313,7 @@
           "source": "Reuters",
           "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNOW1NYXJSeFRfZzFGeGlGZHh3Y3AzeWpITGNfWEdRdUYycXpreU00WlJmalVPamFKWk1EV3B2RnhhVV9yQUZCV3hNSTBMYzFyWkpmVThmZzhLS0FiblNNWjU0clNBU2Q5SU1zVTA4bE8zZl83emw0U0o1Z3MzZzlacWVjbUVUS3pKUVNRS05PZWRBdDF1NkZUTDJBeC1NMnhRMEtoWDdTZ3FNdGdybTAwbWp4RzFrRVQ3bDJV?oc=5",
           "score": 1,
-          "age_h": 647.4,
+          "age_h": 647.5,
           "published_at": "2026-11-19T08:00:00Z"
         },
         {
@@ -13321,7 +13321,7 @@
           "source": "Finshots",
           "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9hRjBIZnNwZExMbTR0ZWJORUVrUXZhaEpObjBtQnJlZXZUN3JDUWxuZ3VjNGRQQmdHdUJ5X040R0ZqVEJPeHJESGJTXy1hZkV1ODZhZE83d2JSZk1pMWt6NFVUNA?oc=5",
           "score": 0,
-          "age_h": 719.4,
+          "age_h": 719.5,
           "published_at": "2026-11-16T08:00:00Z"
         },
         {
@@ -13329,7 +13329,7 @@
           "source": "Telegraph India",
           "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQbWRma2FiSzYtY2FQdjlpSWZuODI0anBBQ1NCZW9pVnc3UmlnZzN1ZjhZanBkc3lzRUpNMUVGS2dBaHhqSFVBSDBrek5pa2ttejFLckJCUVJwZy12bWhhMnpEWV9MMzAteWI2OGdvRE5HeWhwMXhhdTBmbnJFNE5mSmN6RHlBbE1IYVhfc2hhVW9pcV9FVVFmZUtqQmRXaGpWVkoxOGVmalR1Z0JqTFZvcDR4NWNyS3hDWjZtU0NGcE9kRmg3eC1zWFV6T2tLN1Nl0gHWAUFVX3lxTE84aGQ2N1BnSnYyaFl3SkRPYjA0OExCaWJNR3YzeFBQM1RTZ2FQZFJHMDdpX25NZV82V0x4RzVJeDZiVTV1a2kzRUpmR1oxTk1mNktHNlgxMFhCdVV2QUV2OGZzckNGQXlwbmJZdnhPdjVRYnIzUnZJaFQyaXdNc0dVcDdmT0o1LUF4bElTdFROMDhSWllvREM4UU1scFhEd3RaMnFGXzJnMEJLSmRnVThWMENnNFJfbVptQnBRX0psNFc1emYxeXJ2WVQxYnc5SEdKVEpBZ1E?oc=5",
           "score": -1,
-          "age_h": 3888.4,
+          "age_h": 3888.5,
           "published_at": "2026-07-07T07:00:00Z"
         }
       ],
@@ -13550,9 +13550,9 @@
     },
     "GOLD": {
       "type": "index",
-      "change_pct": -0.96,
-      "price": 129714.08,
-      "price_time": "12.52 PM IST",
+      "change_pct": -0.91,
+      "price": 129780.0,
+      "price_time": "12.53 PM IST",
       "price_as_of": "2026-12-16",
       "price_unit": "₹/10g",
       "price_source": "MCX live quote × 3% GST",
@@ -13608,7 +13608,7 @@
           "source": "CNBC TV18",
           "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOM3BEdG5HT2dIQ2Q5c3p2dnBmdnctLWtXY1VRMHdrOXNUcFEtTHlHRkZ6NnBkLXJEZ1NyUS1TR01BWDBqam51cU9xTTM3dlRiRTRSV1JBRDZUYzBjWUdPUG5TeXRaZXdFLWd6aGY5R0tIcG1ydXNSbWttMmsxOE9JS2pYTC1YNkQ0eEJySmVfUFd2cmlnODc4b29aUGFDa21LUWJoZGpEcHhkNjZybk8tQkhDaVdzMGxNT1VybnJkRXFjcG5maWtQX2JhM2ZXLTZPajhRa05iaHVsMDhkZTJIQ2g2TVYxZnfSAewBQVVfeXFMTUlvMzVTc1VoWXI4TXRLN2lkaXl2c2pmbzJra2owdjVMX2ZCZ1FfdXRnejlzYVp3WEVWMmN5N1ZJcXItM0RpSllBLVUzT2cxclY3QWdNN2FmNlFuckQxOGlvXzRja004VWMyWHFCNEFLdkRfT21ZWjQ0ZFhxZDlEc3FsM1haZzl3S0ZYdksxdUZfVVNYdlRSV2poRURtSmdJS3dlV19DUlF6WnRfN3NHd1BrWkFVcHRBVmU2RmYzMWlzMTNDTE1YUzFSTmpCZDY1T2tCSXdUaTAtSGdkX2hnOTZ2TEhvdDRYMEJIY0Q?oc=5",
           "score": -4,
-          "age_h": 5.1,
+          "age_h": 5.2,
           "published_at": "2026-12-16T02:18:10Z"
         },
         {
@@ -13700,7 +13700,7 @@
             "source_date": "2026-12-16",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-16T06:02:44Z",
             "oldest_headline_published_at": "2026-12-15T08:01:14Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -13717,7 +13717,7 @@
               "The Times of India"
             ],
             "query": "gold price",
-            "newest_headline_age_h": 1.39,
+            "newest_headline_age_h": 1.42,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -13940,9 +13940,9 @@
     },
     "SILVER": {
       "type": "index",
-      "change_pct": -1.79,
-      "price": 153948.95,
-      "price_time": "12.52 PM IST",
+      "change_pct": -1.71,
+      "price": 154067.4,
+      "price_time": "12.53 PM IST",
       "price_as_of": "2026-12-16",
       "price_unit": "₹/kg (Estimate)",
       "price_source": "MCX live quote + 3% GST Estimate",
@@ -13982,7 +13982,7 @@
           "source": "FXEmpire",
           "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMDQwU0luR2ZsMFRMVWozeWNNWmEzY1VNOTdleUhrT0ZsbEl2VU1hU2FiU2NYT3NDWXI3d3l0S2lqalpRN1hUekwwN0oyOGh1VmJRVS1HdVNpMXJ0Q0FFNzRiSjl3YjNURGJrZlZnRzJkSVdFd19fRkJNWi0xbGZpQ3JmaDY1Tk5vV01QclBCSlhwcEVSN3l1bGV6MGE0SEczOGZXdm1GdlV4VUxfa0xhYzdELS1GZnB2Y01HQg?oc=5",
           "score": 0,
-          "age_h": 2.6,
+          "age_h": 2.7,
           "published_at": "2026-12-16T04:48:04Z"
         },
         {
@@ -14014,7 +14014,7 @@
           "source": "The Times of India",
           "link": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxNVHRMbkVqSy1QTWoxeTdLanBuTkg0S2tBQ2ZuY1dUQ3kzaV9pRFBmQkp3blVadmlrRmZnVFhZYXFCSnhZUk5GZVRmc01vMUxNT3JsR1lTdTMzc2V0YlBRc1Jib1dSU3lJSXlEZkluRlhDVFBfSFlZMUZuTVJQRmFnWjlUdWxyYm1uQ2JBUV9jMWl4VWI3WkEtdDFSTmhaV2czN0V5MkFEX2xKSmZoUi1TMEdqcTRIS2NwdnVXLURPdzRUVVdfQXR2WlBpQ2hKYWtrQ0tnYkFfUjQ5MkdrMzYxRkVRZl93SDRYMVZpZXo5b0xwRXQwNnVfQ01KM2FQOXFHbFhKSWd2SXNUZDFvVkI5VldaNXFtUlg2dFZnY2ZRSFRQd0cwTXpJNmZlOVd1Umk1eG8yaGdkWlZMSkJYeEM4cndtbjE0YURuRGNBM3A3SG9jcWloNnpyZEJ3c3l6MnV4LVhhaTAwdFhUM2RI0gHyAkFVX3lxTE85U2lFMWtvWUIwOVF6NUZuTzRyTnlNdzA2UkxUMnZINlFiOGdyVE1UdjV6ZklFVWxLMXJZZ1U0YU9IdkRueXktZDVFRzd6SG0wNG5LN1dMa1BfVzBFcW5iazF6U3BaVV9lUW1wNko1T21EQ0RGSE93MXB5dGVpUl92Vk1PZW5ReVpVMHhEQndzQnZfejEtdERNcmpoQUJscHhTVG9Jam91Wll1c0lZLWJiRjI3dVVyeF95UzZBbnRjRG03a1hVeFZzNVBlZXF3ZHBDM3F0UXVtMnlwaC1CdjhnR3Q1ME4zanRQVm5SYnh6SlM0NE9ncDR2MzhoWHZnWWsyZXAtZWZBVHU5akRJS25qTHl1cGZNZnBuanNjc0I1R2Q2S0FZSkFMVGhxb0hLaERGY2pVRmdESXdEaldRNnlNNkJUN0YtVktuVS1TNHFsWEdkT0lSeG5zOHFYRUFEVnBzV2JIOUFHcWpKeHMtRDFFVmc?oc=5",
           "score": 0,
-          "age_h": 15.9,
+          "age_h": 16.0,
           "published_at": "2026-12-15T15:30:00Z"
         },
         {
@@ -14092,7 +14092,7 @@
             "source_date": "2026-12-16",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-16T05:55:00Z",
             "oldest_headline_published_at": "2026-12-15T12:14:04Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14109,7 +14109,7 @@
               "The Times of India"
             ],
             "query": "silver price",
-            "newest_headline_age_h": 1.52,
+            "newest_headline_age_h": 1.54,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -14334,7 +14334,7 @@
       "type": "index",
       "change_pct": 0.49,
       "price": 7035.0,
-      "price_time": "12:52 PM IST",
+      "price_time": "12:53 PM IST",
       "price_as_of": "2026-12-16",
       "price_unit": "₹/BBL",
       "price_source": "MCX India official Market Watch · FUTCOM",
@@ -14366,7 +14366,7 @@
           "source": "Hindusthan Samachar English",
           "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQNk92ZFFUNkREbmhwVHZvMmo1WHBEdmRoODg2WDJxeFFvQm1LY0g5TnFSVnBhbUNsVUJSX1IybkU4eXVUZ1Zva1hZZ1ZnRmt1WFQxSlEyWEt4elAtdHI1UWZlRVB5bUlMVElJcG1TSGxwNDkzV1ZISkJ3QUtNdEhSa3NWVDZwMElDWUg4Tg?oc=5",
           "score": 0,
-          "age_h": 23.4,
+          "age_h": 23.5,
           "published_at": "2026-12-15T08:00:01Z"
         },
         {
@@ -14406,7 +14406,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPejY1M0FXTE80T1hwVkpHVDRWRm55WTgzUlJnZWxTZUx1UkJOQXMtd1FrODFrVlpEbFRxVG51TVhOUkpMeUE2UkxHX0g3MW11UVFZN2pOM1ZHY3JVRjIxZTB1Z2kwS3ZSNGhQMzZ0YW9QRzYzOGJZMnA3bkQ3S1ptTmNnQWtOVms4a21xM0RRZVh5R3FmWTlBVVBUSERKYjdUTGxUc3BFY0NZQlM5djJNNTdscm1VVVI2SUVEX1VDUlVOYmdQZUpqbHlXZ3E?oc=5",
           "score": 2,
-          "age_h": 335.4,
+          "age_h": 335.5,
           "published_at": "2026-12-02T08:00:00Z"
         },
         {
@@ -14414,7 +14414,7 @@
           "source": "ET Auto",
           "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOUS1HS3FTU2lFTmFuUlg0S0VVc0ppMVFabDR2eTlqLVFiaFdNcWh3YmF1ajFDRDQtYWk4V3VrRmNBZ0Etb0cyb2tJQUcwUHlTRG1sRGdneGw3cm9uOHhTN0NxLTBiTVRESnJ0U0N1ODRlTEl6aTJBNWItNmZsVXd2ejEtVEJDQTdBOElGRHdYWm9JMWNJa0s0QmVsU0ZXWjhjNkZuWW4wZGJjUXJJWG9IM2xnT1c1WDBZcno4MFFDWUVxV0pXcGkzZ1lncHNOVG9WQ0pwY1RBMHR1SDjSAeABQVVfeXFMUHFNS24ySURpNTZwS2J3Q05MeDRSQTRlUlR6QzcxZzZPMjZvMUttcTRYcUhsUk9pSmFYS1VjeHZZU1hNSzNDbVBnRWJNXzF4V2d1di02MFB0LUlSUnRRS3MyakpfWFhJSENNdmMxS2RhYW1kZUxhUHcyQTJ5UzJQU1hDUWU4Zy0xUkVyTWgzOXJrUDVCZmQ0clhyTHNLRThmTXBFTFRpLTJjYUY4b01YV253QXF0V3V6bTQwZnJrRjRVR2xzaC16Nms4bkp3WTY2aVY0SDFTX3FZY2V1YWlRZ0g?oc=5",
           "score": 1,
-          "age_h": 431.4,
+          "age_h": 431.5,
           "published_at": "2026-11-28T08:00:00Z"
         },
         {
@@ -14422,7 +14422,7 @@
           "source": "DD India",
           "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTDBwYmlNVEtqN3kzMERzYmFWVS01cHV5RWpnYS04dmJTUENpTkRBbWVBNGdKYjdma2tfeF8wSnM1aDNJbVdLelFaOFJTclV0RTFyWlIwRmFVam84UjlyR3hYa1ZyNGQ1Y2ZfVFExSV9CeDZCd2JpUjFyYTZXckpKa2psUVE?oc=5",
           "score": 1,
-          "age_h": 455.4,
+          "age_h": 455.5,
           "published_at": "2026-11-27T08:00:00Z"
         },
         {
@@ -14430,7 +14430,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQOFpseGk3SEppd19FQVVOUHBhWFFuOUlfczdWc1czYXJ5R3ZvdGtiVnhoTG9lcVkwcXlScXlybXEtanIyZGxIenZZZk94eUQ0ZVM0bUJMbU1VcDNUSWxFcU9EeTVwZnhfNDlWSXRoUk8tSm9uek13RUNlRVJPYWVWUFJidlhiM2hrRlJHbll2Um94dzg0WmlybmFQclhMY3otdHZDR1VVOA?oc=5",
           "score": 0,
-          "age_h": 479.4,
+          "age_h": 479.5,
           "published_at": "2026-11-26T08:00:00Z"
         },
         {
@@ -14438,7 +14438,7 @@
           "source": "NiftyTrader",
           "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE16YVpOd2IxX3VJUWNtb1o5elpwRjM1cjkzb2tYOVNxeEJpbnhLVTE5Q05jNS1EQmVfd09nS0prSGl0Nk9tcmtGdjhJbWE5ekMwaHBOeEFQRF9zd2JCN2dKX1U5dHh6M1h4aFdkeDFhcFQ?oc=5",
           "score": 1,
-          "age_h": 3360.4,
+          "age_h": 3360.5,
           "published_at": "2026-07-29T07:00:00Z"
         }
       ],
@@ -14482,7 +14482,7 @@
             "source_date": "2026-12-15",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-15T11:07:00Z",
             "oldest_headline_published_at": "2026-12-15T08:00:01Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14492,7 +14492,7 @@
               "Univest"
             ],
             "query": "MCX crude oil futures India",
-            "newest_headline_age_h": 20.32,
+            "newest_headline_age_h": 20.34,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -14703,9 +14703,9 @@
     },
     "BITCOIN": {
       "type": "index",
-      "change_pct": -0.17,
-      "price": 44163.11,
-      "price_time": "12.56 PM IST",
+      "change_pct": -0.1,
+      "price": 44195.22,
+      "price_time": "12.57 PM IST",
       "price_as_of": "2026-12-16",
       "price_unit": "",
       "price_source": "Coinbase BTC-USD latest executed trade",
@@ -14737,7 +14737,7 @@
           "source": "Investing.com",
           "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNnJ5NnZLR3c4ajVHNThlYzJsOTFIdnFEeDl2NFN0cVNSZWhSVElNbEhQaEhGU0Rkb1p2WjhpYU4zcDhLZm9XUGFjT1V1a3Z2azZCellIaVhMelp5cDhFRE43aGtCNzVtb3hWZ0hRVXhCbDhHaVUzaEZOVnlKMTE1N0RhcXYtb2FXa3JYdDNNbUQyZjJ2bGhIdkxMNHpVUVlaekJyNjZVY1k3ZmJkTHdiZzlTM041RXBCdkJsR3d1YzBpUjhzb01LYVhsR1lMZ0dX?oc=5",
           "score": 0,
-          "age_h": 1.2,
+          "age_h": 1.3,
           "published_at": "2026-12-16T06:11:15Z"
         },
         {
@@ -14745,7 +14745,7 @@
           "source": "The Washington Post",
           "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRlB6Vy02VzFrcmUzcHpTcFhaU2l3MVFCSENCUkVRblZCX0RGeURMOFZZcDFBeHh1T042bEluYXFhV0VDSlQxdjV3TjR5S25XVjFPU3lKMG9nXzdDWGVWYXZzVTktQkJ1al9Xb1hERGJJSTVSX0lDMUY2Wkk2cGlHbzZPQ1hyX1NPcHFMQlNkTTJhZGVXZUN5ZFNTZjFCMG1qdUlhcU9QWU56Z25CRmFOQ0RESlR2TmM5V2c?oc=5",
           "score": -2,
-          "age_h": 3.7,
+          "age_h": 3.8,
           "published_at": "2026-12-16T03:42:29Z"
         },
         {
@@ -14769,7 +14769,7 @@
           "source": "CoinDesk",
           "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPTXNjbDNRNTBJdEFRMXE2YVNxRV9EZU9YV2NHbWpaZmlVU1ZIamx3NG5Ma3pyT3pOdjM1VWtxR1ZDMG1XV2Z0MzU1b1l2a0EwMlRnREpoNHFWc0F6cDNjWXEtNDVoemhQLXFJWlIzWEQ2dEdDVXQwYmprVHprNlZ6ejZnREVoWWs3M2tBdk9RVXU3S0l5emFJY0hIdWZUWThwMVVYc1BSMHJENjZEQUxqYnV6Q3pLWFlhZnc?oc=5",
           "score": 0,
-          "age_h": 9.6,
+          "age_h": 9.7,
           "published_at": "2026-12-15T21:48:16Z"
         },
         {
@@ -14793,7 +14793,7 @@
           "source": "The Economic Times",
           "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNNDNzbFlKWUVQX1ZXVDZrU3dfTkd4MzhSd2EtV1ZqS2lYcktzM3hhNk5mM3owcjNWNDFkVHVTaFBZUm16U01oQUtycnVCYXc1NUF3V0VYN3o5dU9nNmNaOEgzNXFNQTc1V2RhZEFoUl9STVFjY1M1SHZPU1NBRnVaM2l2RXhjaWhhZTVIcXRnOVphLWNILVJ5WUdsUWFwSXVRYjBQeUlkczZRVERjZ2ZQRXpuNGNBT20wd0N4bGpHaVZDZHNvTTMyTXY0VHJxU1JNNXhpV1pYZ0RCQzNrZWdJd0ExSmRRd202dFRIclhfVUVaNy04dlhOZ1ctWjJ5eWtHQ1NLNjNxS0NoNFg1UWI0elllR05yYXV6Z0FhVTIxN1R6d3FQ0gGqAkFVX3lxTE5ZZS1ra1c3R2tvd1oyMnc3V2hGeldGTFZPYlZOalZWUlRBS2ZUOTBrQ2pXREkxd3lGWE1JZUtDWExyOERwOXlySUVCUkUya0VhVERaTVNWMUJYX1hLZGZSajFhZXlkNlNhMk50OE5ja1BKR2I4ZFBxcEJfc0pSTi1hWFBhdVpHblZZTld3amRhekxjODIyRlhEbnV3cmIta2F2Ym5RbmlKbmVPT19TcGZxdTZwM3VVOVFQaWdZeFdKQ1FtczlwMWRqaXZLamd4OVJNSDh0X2tlSnlwR2pfZmVvTjNyUmwzX2JlMFl4UW1KcTFfN3BoRGdObkNFcGx6SDJPSENXbGVwaU5Wc0MtbEl5LVhkTmFyckRyWlhLRGQwOUdVb0dYa1owYmc?oc=5",
           "score": -3,
-          "age_h": 16.9,
+          "age_h": 17.0,
           "published_at": "2026-12-15T14:30:25Z"
         },
         {
@@ -14801,7 +14801,7 @@
           "source": "CNN",
           "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1qRktZYWdTOUl2eUtSOTFhTGVJOGJqazVnMTNXUkgzZjZ6ZzVuQm9jNjRKcUJfdlhZajVGSm1Na2FoTFd3X05YOE1wQ0pkSGxPNDVZVDlYalV6Tl9UMDZEUnpocm9OalE4SGRmRUFzQkJtQVltMmtGRFlKODA?oc=5",
           "score": 0,
-          "age_h": 20.4,
+          "age_h": 20.5,
           "published_at": "2026-12-15T11:00:21Z"
         },
         {
@@ -14839,7 +14839,7 @@
             "source_date": "2026-12-16",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-16T07:04:30Z",
             "oldest_headline_published_at": "2026-12-15T11:00:21Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -14855,7 +14855,7 @@
               "Yahoo Finance"
             ],
             "query": "bitcoin price",
-            "newest_headline_age_h": 0.36,
+            "newest_headline_age_h": 0.39,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -15075,7 +15075,7 @@
           "source": "Nasdaq",
           "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdGZPYzhiUVpJVDRKYnZVQmxZZXo4YWszVzJkdFpYV2RPWVg2R19ON2hLcnE1b254MFRCa0cwcnEySUI2N05qd29MeV9zOS1fYklvRFZVWVVlZndZay13eW8wZks5VXVtb2JtTEoxM09GRHkwUFRNWFhoVm4zNUJLeml2c2g?oc=5",
           "score": -1,
-          "age_h": 2.8,
+          "age_h": 2.9,
           "published_at": "2026-12-16T04:36:00Z"
         },
         {
@@ -15083,7 +15083,7 @@
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOUWR0S1RQeWRMRGxmX3FQZ3JIRnVONnVkcG1SSFp3Y2E4M0tzOWl3Rkw4SmpTNlRPTFNwRUc2YkpURld4bVVNZ01YOXR5UDVTdm5WYVpBRlc5alVjUmtta3FkamdtZEUzVkdYS1Y4STF3WGFUQ1pWNWdfRy1SU3FwSlBtMDQ4R2FtU1NCaEJnUnQtejEtSWlPY1Z3cm0xeWF3WDVoZllNUmg0TVlsX05aelNVa2NDc3hSZkRYblB2MXd1bG1vZEwzYVQ4NURsYjUxdjJhc3diZTJyMVp3SUJjUDhBdE5JMU1Qbi0xN21iaUdwalNiUk1IQjZ4X3pTRHlkWWhVS2RnZ2zSAY4CQVVfeXFMTTY2d0QyY3oyUTdidVV1eE5TSl91ekFjNnAydHg1Z0piSThjTGhDQlVib2k4Z0dzeUE1Sko5R2ZDSlhIYjg4T1VBd1M5NFl5T29vOVdDbFdiNGNydVNka19Lc3dzM190Ym1lUjY1T3Q2eVhqeGZ4eTdWeHRueGV1VTVodGhzVUJBN09IU0REbG5KV3BfV3VtRVJPNFk5Nm94X1RRcFk3SC1MV1NQankwQjdMS2VxZ1pNajR1V1ZxV0xvcWFPYlA2OS1CUTAyN0hkbkJpeEg5NXRhQy1Scm9IMWFTUjhhSUVHSFVrYkVOQ3FYNzI4aXFzbWRrcTNtTkZXSUp2YjhVWFJWaHRvaGZn?oc=5",
           "score": 0,
-          "age_h": 6.0,
+          "age_h": 6.1,
           "published_at": "2026-12-16T01:23:07Z"
         },
         {
@@ -15139,7 +15139,7 @@
           "source": "Nasdaq",
           "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxObXJkNkc5T3FyTWlaTG9ab3VqTVE1TS1oaXk3QUNTZzFkVi1UMmxGODExWGlGWGVJbTZ2eVZkNUJwWDZjb1lkVEtVQnBWY0JOOGhIdTZ1R2x6cmdpajkyM2VPcWlheDRsemZTTHVodkhRZk41Ry1Tam45bjUwQzFkNHVSc0ZVVmNOa2pmQWVkalNFQ25rYUdpcnotQVFvaTk3ckE?oc=5",
           "score": 0,
-          "age_h": 10.8,
+          "age_h": 10.9,
           "published_at": "2026-12-15T20:36:00Z"
         },
         {
@@ -15155,7 +15155,7 @@
           "source": "Nasdaq",
           "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVWxybDg3dEtMT0MySHVfWURYNUt2T1NaSGtLM1VuWFNnaHEwbG9kTGh0bmFTajdGc2dtWmU2R3pscUxyM2lkdmtaWkt3QkdmVllkblB6NkczWmlCLUl6ellrMTNkRjJ3WktCVUVwMFo2YkxnRVJydXAzMEJVTlhUaVhab1pDeEdGTGZlbmpObm9MTVpkdGJtT3FJMGI4Wl9tVXJQLU50cHpOYVdCdUdlT3A3eHBUaEF2UlNlYlF3?oc=5",
           "score": 1,
-          "age_h": 14.1,
+          "age_h": 14.2,
           "published_at": "2026-12-15T17:18:00Z"
         }
       ],
@@ -15185,7 +15185,7 @@
             "source_date": "2026-12-16",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-16T04:51:00Z",
             "oldest_headline_published_at": "2026-12-15T17:18:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -15195,7 +15195,7 @@
               "Nasdaq"
             ],
             "query": "Nasdaq stock market",
-            "newest_headline_age_h": 2.58,
+            "newest_headline_age_h": 2.61,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -15439,7 +15439,7 @@
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOaXV4UEZsa21hVnUzd0tacXZuS1dCajVzNHlWNl85enlIbDhqZWlWYUhnMGNwN0Y0dklEUVBPN3ljQWlEcDB0U0pWMlQ2b3A1bGpvRzZsRlc5R1J1NEVRTXFUTjl1a2RzX2gzVUNVNFhtRTFLdEJrSGl6U2NyM3BlZnJvN2lMY2kwekpQT1NxYllfMnQwRm12YTdmRWlBSi02RmxkWG9HZU0wUjN1cGZGUEZIaVRqaGNkSTdSYXBuTHJYbjNKR0pjbHprbUM5bmNzdWtLMW5OR1hJVlV3TEFac0ZiWmVqaTl1Vi1lcDJlYXFEcm9XSGdoSXFsVDBqdlnSAYQCQVVfeXFMTkZKWG5MMjRfOVQ2ZU1MZ1I1bzF4SV9PSkpsVEpXcF92YXlDRHNLamNYZFA1UWZtUGg4c3VKaDdJdG9IMlVZSlBDalZiNnNlRDVCWnRpSE9HelVGdWlxb2JuaDdWLWpJTFFsNnV6V2hDRlo0VGFtSGZJZGZMRVFuTUVoY3d3QnlKYUpSNk9NWk1CQVo2SmlNNFRDOHJDUUNHZGo5ZGc0Q3RlVU85djdzYU9tckV5a3JjbzlmZlpFazF2WU83c0lJcXFrOEJUQ3d4U2trUUhIUEdIZHdfRWd6WTVjbU5hMWplb1BmVl9UejRGcWlxbE5zdG9HeWhSMy1zVl9DRlY?oc=5",
           "score": -1,
-          "age_h": 4.7,
+          "age_h": 4.8,
           "published_at": "2026-12-16T02:41:46Z"
         },
         {
@@ -15487,7 +15487,7 @@
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQd3h5R2pIM1JiYl9CVG9LbkhDdlYyTWZoZGNTenU5dUxTSGxGRlVvc3E2OTVqdUswMVZaUnhaTTk4MExIX1VOMDFURElBR2gydUNNa1pJeHF5OXpCbzRJNVlRYzlta0w0VE9ERVNYODJnNm1EVlo4S2tHeDJEaGhWV0Y5QjYxZFZ4Z2p5VTg4NDhINHFYSldQZmtMYVRXX1ZnV0d0aGJWMzRReWNwSkt3eWI0cGw1ZTVrVnZ5MXlXZzk0VnR3T01DOFlOQXA4QnlqQW91N0VwODJvSzJDS1NMVVFKa0U3V2lmZEVfa2lXMUpwVlFLalg4cmlveUlLNkI0RlJDbi1CU0lIU1hHMmfSAZMCQVVfeXFMT0wxT1JOcFdoOWhESndMekFKZFJGWlk3U2t1Ny1qRzhZVjkyX0xMUzBDNjV2TjBhbjM5SzNOMi1FaThmTUVmMDZqRFF0WkRiaVJ3NVFZOXE2YURMTG9NdFJ2UmtYTGItYmEwRHBvamluSXEtbG1RVU1EOWZzZTFUa3lGeFlYbjladnJuNTJnSEkza1k0ZWxjakxleHZEWTdUanh2ZVNJRjFTZm85N2k2Q3poLTJFZEZzazJiaGVIWllhQ3BrUDlqRmxuNlFtQ0ZxRFVNQzRpS0ljVzllcWUxd2k1ODhjQjNZeW1jTEN2T2lFTndWSHhpWTJuQ1RZanRyWnhOTDlaVVN2WDBOSXlWU05QbmM?oc=5",
           "score": 1,
-          "age_h": 20.2,
+          "age_h": 20.3,
           "published_at": "2026-12-15T11:12:32Z"
         },
         {
@@ -15525,7 +15525,7 @@
             "source_date": "2026-12-16",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-16T05:36:53Z",
             "oldest_headline_published_at": "2026-12-15T11:12:32Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -15542,7 +15542,7 @@
               "Upstox"
             ],
             "query": "Dow Jones stock market",
-            "newest_headline_age_h": 1.82,
+            "newest_headline_age_h": 1.85,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -15736,9 +15736,9 @@
     },
     "RELIANCE": {
       "type": "stock",
-      "change_pct": -1.75,
-      "price": 1248.8,
-      "price_time": "12:55 PM IST",
+      "change_pct": -1.86,
+      "price": 1247.4,
+      "price_time": "12:57 PM IST",
       "price_as_of": "16/12/2026",
       "price_unit": "",
       "price_source": "NSE India direct quote API",
@@ -15778,7 +15778,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNaGlKV05EQWc1NFlsay1KNzhhc3htOEgtMnFSQXJPYjRyNjh1ZWRLcFREaEMxMHE4dWxvLVg1andsV0lERXI2ZnN2Qy14WkFOVDBVNHl3N2JGNGZadFZjMFd3NXRFam5iUE1DT2hBZndhV3Y5bmZ6cjBhWFhiN3FoUEJWU1ZJN2FvQVpZX3JsNmtGU0pkUkQ0WUh1b1JpRm83UTBCNjBDRVFnM202emwtckJwYmZseEstZlBpd3liMVREcXB1TzkxMXpvSHNlU2JneUJNTnRn?oc=5",
           "score": 1,
-          "age_h": 119.8,
+          "age_h": 119.9,
           "published_at": "2026-12-11T07:35:12Z"
         },
         {
@@ -15802,7 +15802,7 @@
           "source": "Moneycontrol.com",
           "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQLW93NmR3ODNnSUthVnA0Zm1jMm5qMWdqa2RnbFJTT3diYmUwejZIT3NkT1FWWXhSX2dnYktmR09MV19Lc09hMW5weTJXeDZyZmRubllTWGIzYi1WVnJIQ0JVSDNIanVJVTF6SDBMS0lZcFRSQV9HdThTZ2tjR0FlN1d5ZGwzQmFod0xHa0s1Z0RtM1loMVpzUEVCa0hjamY2bERGbXhFc0UySGMteFBVZXAxWHQycy1nakdlODg1b3IzallQVThVZlpLNzc2a2ZHQ0VXQWdQVEhFMnY3ZlluQU55cGJTOHNBVVVWYTIySDgtRGZZUVl0SGRITGgzZ9IBgwJBVV95cUxOTG11MWxGUUJwLWxIMG5DekFYaVpaakViamRwZG53MS1OTEQ2cTZ2Q2VwM1hoc20zWXNtT3l6dk1LWjQyRlFpcmJzVXdWY2RRblFDXy1NZlBxb3lJd2hEWEhObG1EbUl3eVRhQjRSN0QxM0NtbVNBQVlYOG1lLUx6Tlp6aWY5SEpsbU1BWkxtRE1PTEtqb0MtREc5bjcwR1JTOFdEdEVMLXdkNy1xUnpQeVpxcGkyRzBUaHhzSExvcUxZYVpDc0ptd3c1d3ZDR2ZhQkc5c1R3bXNXRXZTZ0J1LThaOHhjeXF4VnYyS3FzRzJsbm5VSHlQa1MtTUhSc3pWZ3NV?oc=5",
           "score": 2,
-          "age_h": 215.4,
+          "age_h": 215.5,
           "published_at": "2026-12-07T08:00:00Z"
         },
         {
@@ -15810,7 +15810,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcjVMVWpfek0ybzJzeXpqSF9aNU1YZkdFSFNaRHFnNnlTM19GRHNxQzhxdDJVcU0wc0xVTVd0eTFjQVVGd3hrMzlhWWoyU0ZlNGItM1FUZzExcWtrQTBfS3Jma3pJZUtReEEtQ1RHVWZCRVlYMDhWVGxacE10dHZoNEZ4R0dOcjI0ZFhGWDdUSTM0WEVrQ3cxUU1Va2Y2cl9lOXhMakxGQTROSnRsY0NzNXVybnQ1V3Nob3gzbk9YQzZwTHpEcEVxZnRyMWRUUnVuUkHSAdcBQVVfeXFMTTEwLUpYdlFUdDl4eENmSVlGZUdpWkJudlVGM1BhRnJqTkpyQzNuenp5S3FfdHdoajJrMXpNWFpQXy10UFA5dDctZ3NHOHBNX19BZExiQjVHa0hydU5rVzBLRTZCQUIzcUxTdFVZS0JPb0pjTk0yX2JzMjFJTzZjZmdQZmp0SmlwQm43RmVuMVgtRmI5UXdhX3VJdkY1YVJPQ2dOSmxuYm1ZQ0l6RXdiX1lOaW9pMkFtWHNBQ2NhT2FPTkFIQTc3dWFPdVF3YXhrZ01iLUxVejQ?oc=5",
           "score": -2,
-          "age_h": 215.4,
+          "age_h": 215.5,
           "published_at": "2026-12-07T08:00:00Z"
         },
         {
@@ -15818,7 +15818,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNWFE2YTNKbFBHdDJEV2lWV1kyc1BxVGNPTFJvT2hEZmlLUzNhR1F6Q3FudmJrT0pCRXp1clpQQVVibDVCQVJKeDBjUWktRjdESWJxTnF1MHEzUnl6alZBX25EeTJ4UzhEYmt1Y2VUTlRxeUozd2RvT0lmQjduT1haSGZqRmdKWmdIV0hYSVFxemhHT3JyZ0xSU2JFMVNwWW9UQjg0TGpZUVN6bTgtd2w3SDRUZWpFa1FYVjRHZ3FqTU53c3cwWnVMblJYejd4SFBJVzNfQjlOQQ?oc=5",
           "score": 1,
-          "age_h": 335.4,
+          "age_h": 335.5,
           "published_at": "2026-12-02T08:00:00Z"
         },
         {
@@ -15826,7 +15826,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQnhERFRHTmt4bVAwRDlDUTYtMWVIeFRkekNMWmpGbjRWWWE1Nng1RVhPM1p2czRoam04WnZNenJqc1F0UFJSdU9NdXFVdXV3Mk1JNG05aDFVbGNkR215OEZ1czlGV09xVmpZTkg1eUM4WmE0SWtfSEdqbDVyczRUYXl5WE9ydU04Wk9pOFpR?oc=5",
           "score": 2,
-          "age_h": 623.4,
+          "age_h": 623.5,
           "published_at": "2026-11-20T08:00:00Z"
         },
         {
@@ -15834,7 +15834,7 @@
           "source": "India Infoline",
           "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQSFBJWU9YRVpvZlNJdU1Vc3ZVREFKM3ZpdHFTS0hUZktmeDdjY0tjeklFcExJLXl5RlVjTWRWSjV6M3d6Z2I3Qkw5Q3lMZ0RFcms4VDhwZnhTMGZuM1NVRjNRc0QtRGZ2a1U4Ung4QXdrRkUzZU9OSE04Z1JJOUtaVWlwTlQ1dm9jR1YxUnhvR0hPWGFMU1p2M1pVRENLVVE3NDd5bVN1dkR2YXhUemNSWFR1UDMyRUgwbk9KVFpONVlJVXc0ZGZmUHUxQmRfeTcySlJoUmh4LWhuV29tajdib3E0cjJWTk9F?oc=5",
           "score": 1,
-          "age_h": 1055.4,
+          "age_h": 1055.5,
           "published_at": "2026-11-02T08:00:00Z"
         },
         {
@@ -15842,7 +15842,7 @@
           "source": "Moneycontrol.com",
           "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQU2IxZFp2SXB5LVpkOElMdjZtckM1VmFaZTlpckNMNlhDd29SVHNUU0V4OFU0RTZHWXVzalJaYXREeVE1V05yOGpETFk1aGhqOE91bWc5SkdUYlJ6NG1HYVdFektOZzdZVjVLSUpGaC1zSjc0X3g3T3JBYVVaYWNJUzk1Wi1HNGRFRTdlaWh3NjdwTThBSHRZV0NkSlBXX3FFS09WTHRkMDZTY1U1VTloTzVGRFRmRHp3LVlINlUzV2RpN0VpLUM2Ung4TlZCVXRhWDY4Q3FYTWV4dWdJU1lLbi1HVVJSbjFiMU8tZ1F1S2NjVWp5THV1NUF1Y3NuNEHSAYQCQVVfeXFMUGVrRU5iX3dDUG5lNWo0MDZNS19XVjRVZzF3U0tybTFrY2NHXzRGMTRGQTlVWWU3ZElsVTRTa3FyLVFfR2xZXzlBOHdFeS1LakcyWHM3cnQ1Q3NtZGYtX2Njd0lPNnpRdzN3M3ZsSUdiTUdWX21WTndXRUJXLTd5UHVHNEh2Vnk1M1JicE16c1RtNXRyYVFMdms1cWlLZlZUdURhLTJvcmtzUm9iTmxLTXY5Sk5oX2dkME5aNEVnczRIXzhtZmpOWFNCTXloMzRjSmZNeVotdTBKRF9WQWdHaWh5R3lsV0ZncHFVWms2OVQtOGJMdDUxaXRvOTRjOWxBZl9XVUM?oc=5",
           "score": 2,
-          "age_h": 1055.4,
+          "age_h": 1055.5,
           "published_at": "2026-11-02T08:00:00Z"
         }
       ],
@@ -16058,7 +16058,7 @@
     "HDFCBANK": {
       "type": "stock",
       "change_pct": -0.22,
-      "price": 872.3,
+      "price": 872.25,
       "price_time": "12:56 PM IST",
       "price_as_of": "16/12/2026",
       "price_unit": "",
@@ -16075,7 +16075,7 @@
           "source": "Moneycontrol.com",
           "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPTlVZUDZSY3VnTDBPVHpCRE1aSHRtOTBTdjY0eTBaZDNhTEJ0NkJSWG5DUHJTMjhESGFfaUF2N2lnYkE4TmF1d2VNRldHOEhFSUdWRVZqTWR3OWt4bGY3YjVIUXNvSW1tVjlNRnJPblM0NllsbjJWcWszeGNHcVVka1E0X1dibDdsMWQ2SVNqM1d2OUlzSG9OXzFqOFV1WXo0eFNfMVB1NUt2SHpVUGtoV3g0OURQQXJwRWFUTG1lYnZQUjhpLVVuRjhRT0I0SjA4SFkzTWNtODJQQdIB3wFBVV95cUxPSmxjbTREZG9sZ1FSYU15TUxLaVNMUUljOVZoRExKT0FqSUIycFJLa2VfUWZjZWJvcDZ3SVdmeVBMcDE2c2V2TjAwSkFPMW1uUncxSTlxMjdQOVNYTzdLd29EVUtxdTFjNnBMajd6cFM4SGY4Q3pkVy1jUFNoa3h6N2VTS1loclhUVXJDUlVsYWRsTWxZOHpoRVBqMWg5UkRBMm1RWHloNDBnZ2YyVnlMelpTZ3NpcmNLc3QzWlhLY1c3TFJmZ25NRjhMVTN6cnIxTXJVeE9iUndXR0FoNlJz?oc=5",
           "score": 0,
-          "age_h": 1.7,
+          "age_h": 1.8,
           "published_at": "2026-12-16T05:41:40Z"
         },
         {
@@ -16083,7 +16083,7 @@
           "source": "Rediff.com",
           "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNNHowNnNKQnJwb1pRU1dxY3pkT0kwX25Ucmk5aXNaUklwaHFrVUpITXpxaldzTlJ1ODB4Q3c3X0FMRjhwVXJpb0NrYnJ4eDdFSDNyNG9zVW5PNk9Cckx0d2ZYYTA0VXBRcjAzQ192NWdjWTZGVVRlN1RFZWZ5NHFIbkxXSEF0a0c3VTA4MHdFM25vcFByaHFDOFBpWmktZU5oNWtCNVotTE5NM0ZoeTBpV3dMVVczOWJqelFGbkJYVWhCTWtHUXBDYWRtYXNGODVBa0E?oc=5",
           "score": 0,
-          "age_h": 2.8,
+          "age_h": 2.9,
           "published_at": "2026-12-16T04:35:48Z"
         },
         {
@@ -16091,7 +16091,7 @@
           "source": "The Economic Times",
           "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPNmszYThvNWR1akhJSS1qb2VLN2NfNk5oT3ZWMUhZMm01ZFN5QTdLZlhHZVhjX0EwRk1YdV9NS1JSZlBzMWp4MTZ1VE9PUG1zMUxCX2pQMnhBWDg2OFoxMV9BeDJVcS1KY0E3NE45emJxUzdYTGtKNXFkcWVkOUJ0TE1ITEhHNjlCR3lYdUdnUnpxT0RGUmEtZ2ZfUjF1ekVjWm1ITzF4a1JGUkxFM0NCRkkzMlFVS25kV3VfYUNsT21Pcm1MUEEzYVdnLUpRVzBtc1M3aURVM3VTZG9pSTJpaURmWU53dlAyS3FrdGJsSFl0Q2xxcnByOTR1Z9IBgAJBVV95cUxOazdkY3JtdzJBRE9MUjRZa25FbERoakFpZWQwUTlzajNmb3BOTDlQT25WX0Q5VUhPang2Sk10R2F6NEc2MXM0ekV4c1Q0aV9ZMWxyaHV0ZVhOS0FsYk8tSlo5Q1FuUTNVcXczSVhOUW9FYkhiTDN2dEZmaVVfU3p2R0VFcVhiLTV5UXpYeEZhOWpnYkRTcmpVd0lXZ0steXV0LXlBV0FTTEJyM3Z1M0tkUmtodWtjb3FBVEhoZUxGaUpRMU9rZUhhcDZ4Und1MFRyaG1tTEtTaXlHSGJYYTROT2c3Zk1MV1ZnaklOLUVST0pLRDJ5elV6R2ItajlHTzBK?oc=5",
           "score": 0,
-          "age_h": 3.1,
+          "age_h": 3.2,
           "published_at": "2026-12-16T04:18:13Z"
         },
         {
@@ -16107,7 +16107,7 @@
           "source": "Upstox",
           "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQazhWNUdvQkpkUHEzaGQwT0ZBSUN3bU1ieXdOOU1Jajk4cFZPZGV5RlR2aS1PcHdEMzZyTHlrLU0tUVRiUHFSdmhWU1hYSHpKVHRBdHZXVU1lZE80bzZxaTRaV0lCTzZ1VEk4VzFzeEpoQVZKcVJ4NWJsWV9jU3dfakFMUUJRdEw3Yy1uWXUzMUxTSWcySFBPM05hdXp3QlVQaVhVdDU0ZExERC12c0Z6RWUtdTNmU2VNRndtMEFZVURXM2MyOWNEeGU5UVc3b0lZNkhkdDdjbWlDa2g0aUVrRUVtTUNfTURUam12aldMMFJLZ3dDLVZ0eTZR?oc=5",
           "score": 0,
-          "age_h": 4.7,
+          "age_h": 4.8,
           "published_at": "2026-12-16T02:42:20Z"
         },
         {
@@ -16115,7 +16115,7 @@
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNVXlCdDBqU3BHdy1aS0ZUNkR0bFJSb05EYmhiN1lQRnZsZzFVbmMtdlVoUmtaZm5fd0NuWFlQRGR3WDR6c0ZwWTdkUEN3RUhDYzJtX3d3bVVEcDV6RzU0WkhIclh5SnRJdy1ySGVXWjVNY0hiczFKMHZ2R29tUWRYUHA1YkxPOV9Ydk4wZ2FfSUhzWUJsRHE0akE3SnI0cThCd0gyMURrR0JLRjBJc1JFTHlSOE1uS3ZPeGtQbFhUTEJWTzc2bFAyZVJrUnJtOGZ3ejNOa0owaUtSWXF0QTF1dldoY3NtcWxfSU5MeS1VSjhTY3RXMTZMSmVFOWZzUE5FQ0w4S1VxOE5rcVF6OGfSAZMCQVVfeXFMUFZtbEhkRUdveVZOeF9KMlJDbVlybkh5c29WcUNYWTF6Q29pUm9CSGt2NVlBemFfTEtlS21qaHhpOUQ4aERsZWhJZG1yRjNqYTRoS21wVlRWdC10SGNQanpmRFNLSHpSa1dkcVh2eC13LWNUNUM2YU9MTzJ0MGpkUk9lb3dlQUwwUzVJdGFWZDRBbEhjUEkxX1VrcFAwVmxiNDlnaGl1eWQ0czFibkdOa2JQSThLYkZrME53UXBkdG1GbFZhQjUzWTE1cU42WDVIYVFmLWFOSENBU1llTVhZY1M0Q0hxN0dYay1SUW9tSlkyTHRmN1hEcG16TFBwcDlLU2VYeGh6Q3Aza0d3Qk5iUnZEbTQ?oc=5",
           "score": 0,
-          "age_h": 5.4,
+          "age_h": 5.5,
           "published_at": "2026-12-16T01:59:55Z"
         },
         {
@@ -16139,7 +16139,7 @@
           "source": "Facebook",
           "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQNmh6YVNmblNtMnJGNE1laThMUHhkYnVYbVB1d2pidHZuZzNKeUpMYUotVnNHMXMwZXFhZVF4aGpsMGJoOHRrbEJRbHBfRkl1M1ZJWWF1aWhTTVd5bTkyTG5fMVg5aDZOaGFoY1V3VjZGRVY4Q3RkXzVDb3k4VTg0Z2swM0F4QWZPRE1maDJneU45N0ZYM1R1TEJWOWppS2xrTGxpci1Kc3ZaWHBKSWxpVGltejkwNW5Sb2pKTm9Nak0wOWZKcndsc1R3ZUsyUXJ2QU85ZmlabmwwS1EyLVZoNEl3?oc=5",
           "score": 1,
-          "age_h": 26.9,
+          "age_h": 27.0,
           "published_at": "2026-12-15T04:30:12Z"
         },
         {
@@ -16155,7 +16155,7 @@
           "source": "NDTV Profit",
           "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOMDVrNmJVOXNJVGJQUW9QUEN3cmVXNW9tOEdxSVc3NFF1dnRneE5jcmZ5ZEN0SDN0LThmOHZqam4yMkJKNEdhRDRTMUJleWZ5MmFnVDZweVVWcnBlZENqSnFJT2dJd0czUXZOcHpnTlN4bGV0MVlFUFhoeUU0UlV6NmxKQ29KQ3V2YXg1aVdXTnFqXzhHakJ1YTBkQmg3T05ybzVkbkYwSUNuT2pCUFN3cW40ZmxYQzhtMkN2TUpR0gHGAUFVX3lxTFA2R09MMUFiYkhTUWkxYUNHdVd1bDBuMUdwaWhCQlRMSDF5UEZ4RzhKenNrZFZIWmpYS0pSMEpDdnR1VWdFWU9fQWZSYmtnODhGZ1lPS1U5M0pnUVhManUzMDVpZ0lDS3FNY1BuNVpnQTZPemVzRGlFSEZETGo0VmRzaVBNa3RnZXpmdVRkZWN0ZUdvdS1JN21YcjJvRGtwb3hSRlJPUmNIT0JXNlVfMmVVZlFhNEY0UzMxMm9QVklVUHhEU3ZvQQ?oc=5",
           "score": 0,
-          "age_h": 36.1,
+          "age_h": 36.2,
           "published_at": "2026-12-14T19:18:00Z"
         },
         {
@@ -16193,7 +16193,7 @@
             "source_date": "2026-12-16",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-16T05:41:40Z",
             "oldest_headline_published_at": "2026-12-15T11:49:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -16208,7 +16208,7 @@
               "Upstox"
             ],
             "query": "HDFC Bank share",
-            "newest_headline_age_h": 1.74,
+            "newest_headline_age_h": 1.77,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -16402,9 +16402,9 @@
     },
     "TATAMOTORS": {
       "type": "stock",
-      "change_pct": -1.57,
-      "price": 257.5,
-      "price_time": "12:56 PM IST",
+      "change_pct": -1.61,
+      "price": 257.4,
+      "price_time": "12:57 PM IST",
       "price_as_of": "16/12/2026",
       "price_unit": "",
       "price_source": "NSE India direct quote API",
@@ -16420,7 +16420,7 @@
           "source": "Yahoo Finance UK",
           "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBieXUwTnVWUzByQ1VCa3VkMXJoV2xoZkI1R1QtSkJxVWQ4LVRoeXNEdnlvM211cF9KR1d3T0hDT1VLQ015ZjRiRE9tbU8tbjJPUzNDcDdn?oc=5",
           "score": 0,
-          "age_h": 17.4,
+          "age_h": 17.5,
           "published_at": "2026-12-15T13:59:26Z"
         },
         {
@@ -16444,7 +16444,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNcTJKaTM4eVA3X1AyTVg1eXhNWHJsVVdSUm54VFZBX3huX3lWMWw3MzV6NjFseW9UZlM3ZlpSZlRydk0ySkoyenVuLUlFUzhjYWhEN0tSMzE2MmxWWWtRa3ItN2VZZWdsU3pMenVmYm1JWTY0VmUwb2pGS0dlaVVoOG56VXBoOE9ETUZwVHg0aWVTQXhTVVZJbWlkWU9GWGFFbHR2QkZ5ZzNfVm9CWlVpdWp4N1d4YmZTT0VSbHZFdUFqcnJPcjl0eS1sY01Pb053RWxlaWplbTjSAd4BQVVfeXFMT1lnVmljOGYxX0l0RkZXVVlORnA2Q1ZqUDhCMF9kQjVTakdielByUGRvTng0cXBYcjZER1A3WnB0RDV6Y0ZBOWpnd2NBS3FOenNIeVEzQ2tmNl9DVnlZT0dWMjlDblpEczVEZWFtckhQdkhnLThNRjRiMnZkVzJIRm03TVZmQTdSR0tRYk9QYUpNOENXMG4wZVZ6c2Y5RjVhV1FINzhqRjVsY2dNQ3VhY2pYaXZUOERDeVUtTm9pOWFEdGE5SElzYnNkZXc4a2d1TVNvVUdSb2VObWY0UGl3?oc=5",
           "score": 2,
-          "age_h": 359.4,
+          "age_h": 359.5,
           "published_at": "2026-12-01T08:00:00Z"
         },
         {
@@ -16452,7 +16452,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQdFVwY3JHcDFpMDJIQU1rY0p3bWM5NXUtVGRPUnZQQ1pVbFBCcFJSMG1FeW1GSk5JYjUtYzhPRDRDWDExZFRpOVQ5MFE3MzVrQm52OXl2b0V5ZV9Cd0ZMT1pISjBMR0JDM2QyckJpeFhFQXB4dC05VXZNNW05NHFET2hxX3VER3l2NmtjZ1Bwbi1XanYyY1h2djdLYW9UeVZ0ekdYVllrVjFBM2pweFl3RU1HblBaWVJoRFN1amxicGJRQkxsMlFlXy0tTVIzb3pjTld1TEdsZkZrdDFQbEE?oc=5",
           "score": 2,
-          "age_h": 359.4,
+          "age_h": 359.5,
           "published_at": "2026-12-01T08:00:00Z"
         },
         {
@@ -16460,7 +16460,7 @@
           "source": "scanx.trade",
           "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbUJja2RRNmgzU2E3ZVlUbkZvM2V3Y29ILTI2MFF5b2VDUHdwMzJEUUZwc3hscFd0clR2ZjQ0T2N0eWZNZFlOMzNROUk5RVNZTkpmejhHYjFjZ0F0M0pvdkJ6b0FkWllCWkdOS2dZSldiZHdlLUxpaEh1a1czRUoxT1pITlJRekVSc0JsT3JUVUtDTUlTZWdRcTBOSTRLUnp4bTFNOVlFeWNzeVFJRGdZeHZjVXUxMFZUX0E?oc=5",
           "score": 0,
-          "age_h": 431.4,
+          "age_h": 431.5,
           "published_at": "2026-11-28T08:00:00Z"
         },
         {
@@ -16468,7 +16468,7 @@
           "source": "BusinessLine",
           "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQLXI5b010b2xzLWVYdEEzZzVqWnJ1OVRnWlV2QldiZWw1czgydFhGUnBnUW5veHY5ZEMwRWozNGlkYkNOVGszNkk0UGpnUEFWcTJwVEJvcmdkT1NEbmlOSndYMzI5OGx3QU9pNDFHQWF1SkhDc1V0d0hVZVNUT1RWdkhBbXhjNTFHV3JjLXZtc0NQclM5dkEtZk03Zjdjb3k3OU5OeFBmeUpuYkpTRzV3aTlGZ09jbzZxQnBQSUFrd0VueFF5YlJsckdXamxSRTlvZHFCN3BVdU10QWZOWGJzOFU0WmJsekFoYThTVEFMWmpJeS1ZNlJHb2Fnek10ZlRMYk5TVtIBiwJBVV95cUxNS2tuRGUxTDdFTF83aGlxTXgxdWxpSkxFWjBSWVdsT1ZvMEIxazFodnFuaUpqcUd3WVBQWnFDeHBuRUNnaW1IRzl0bW1YTWJESjlNSkNEZUFoVUoxb1hkR3BSZERtSFFwczdXdTA0WXlLRUh0SDRmU3dxaFR1YXhLakRiMG1BbGtyNHFkaTgxRHJqd1ptVjl1MnVrSkI5cktTVDVtbHZCRTd2a09QTXctb3l0b3RCTm9QeGpzTmJtN0JQaHIwRG1ueXVpSWI0V3RMWFU3MkpFWjUydWxmSlVEejFSaDdldjZqWEN3aXdtbXZfV1VVYUJDdjgyb3h4WEdsU2s3Rl9XN2NDUkE?oc=5",
           "score": 0,
-          "age_h": 599.4,
+          "age_h": 599.5,
           "published_at": "2026-11-21T08:00:00Z"
         },
         {
@@ -16476,7 +16476,7 @@
           "source": "Equitymaster",
           "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSFd5LWtGTWtyTUw5T3lXb2ZrX1FraUpHbjltTjZtalNTU0pBc3FUSUNFa3VjbmhNb3Y1amNDN251aTFRNmtBYUtld1UwZmdPRVhfOFl1Ul8zQVZmbW52SzdjUEUyaGpmczdJTVFjVjRqdGhMZmZrQ0xFX1FiQWRJMlh1TTdvVjNOaWRPdkpYcHdBbGZxYmhRRGtiRUhPS3hEMmRzeXV1UUNBY0lrTGh2ZVc0X3B6OEdVRXVtbkM5eS1CZHo2Q1E?oc=5",
           "score": -1,
-          "age_h": 719.4,
+          "age_h": 719.5,
           "published_at": "2026-11-16T08:00:00Z"
         },
         {
@@ -16484,7 +16484,7 @@
           "source": "Telegraph India",
           "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQcS1vY0lvNElDbGFHNFNyb01Mei1KUHl6bWNsdDFoalY3eG1aX2hWUlowNWpaM3czQkpmTllZZk0wQTlMOUxWYkp2c1kxbDR1Wk5DN2JNUmtIbG1ScF9PNFF0cE5sZURUVTdTVGdnSlpKTjdQRDZDUDJ3T1lLVEo1aWctTU5BOEdVaWpIYnVxUU1IOUVvdTVhcE95SDVsMUZMcFNCZElETG1PSHdLaDdWNmw5WVc3RW9MY3pMSjdoMVFTSDR0dUdXcFhRSnN6X29oTVgwY242RXNqNzBMeV91VEI2NFRyUFNtVldSQ01sdllyVkxKd05qY2h0WllaRm1aY1FUYnVR0gGLAkFVX3lxTE51QzVlYXJhV2ZsWGdFNDRKdW1IeGhGQWV5Z0VZWEtoMVR5M2xxc3A0TzVORkdrUmYxd19Xdm1sb0lUNnU0dzN2Um1MQWZhVkoxUExHYnViUEptQXdHUlE4U1QxejY5UUZfdEk0Tm5PTTBIWnpkYmwyWFhxNXhfZEFSRVd6cGs0REJpNWhFQ0dZWV9wTUtPa1VMdUxFMF93ZVBiMkRoNWZJc2tMWWpJc2tRQ2NDekFKTGhXNjA3aHlmb2xEZlhUWGZuVjRzMk02N3J0TmtUZ1dva2FZT1UtYTJjdEF1OG15clpWbFp3bW14QllCVWZoaWhHbHY3Q0l5ejhzamswMHg2bkRNUQ?oc=5",
           "score": -3,
-          "age_h": 719.4,
+          "age_h": 719.5,
           "published_at": "2026-11-16T08:00:00Z"
         },
         {
@@ -16492,7 +16492,7 @@
           "source": "Manufacturing Today India",
           "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5xTjhUWkZDTF8yLXNPN2NWbnVwSTJUMGgzb0NMdTZxNzZHaVBtS3BXU2lGMzIyVTRSWU9VUEV5WXNQME9rU0FVbmtVbDNrUHpBV2NkOC0zQjZMbFdyWWRLcFVHN0J3QkUxcEEzZEU2b0RRTmtIUldqMnJ3?oc=5",
           "score": 0,
-          "age_h": 1055.4,
+          "age_h": 1055.5,
           "published_at": "2026-11-02T08:00:00Z"
         },
         {
@@ -16500,7 +16500,7 @@
           "source": "HDFC Sky",
           "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRHV2S0w5Nl9jaHh6czRUS2pyNEMzNUNzNllpOGM4SkxKbmljVWdTdmtmX2NZd3JjV2RPNzlfQXdENk5LcVh4bDVzYzdfWWM4WlI3eFJGMmM3VmZyQVNubWM1VWEtQUxGMmZJUTNrb1FCVE1OajU5Vld5RTVjUGU2M3lONm5TOFFfbW80TElibXBqWkJTSEJ5QVhTT3Y1WmtwcUJmcGJUa3JWR1dmSVhxLTNKZw?oc=5",
           "score": 0,
-          "age_h": 1704.4,
+          "age_h": 1704.5,
           "published_at": "2026-10-06T07:00:00Z"
         },
         {
@@ -16508,7 +16508,7 @@
           "source": "Team-BHP",
           "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQajBKR2d4OER4UzhGcFZVZjVpSzlZNHo3bkRvWU1NcTkwWHh3YkhNLU9OYnFnX0c2MkJyVTBvM2NOZk1FWUszUkktN3NpcW1lOWpXYUhaNnliTS1EVTkzbEdoZjJoYWVXRmRxYjl0Z2pXdUJlc21UMm5LUEY5RGJRSkdMel9oVUtJUlZOQlFBNjhPc3pKeW1B0gGcAUFVX3lxTE9Ld3V4Y01sdFJOZjkxXzU5TktVMGdQVUtja241VG5HemNNS1RHNDA1TTdWOFNTSkwwS3Nwc1pMQ0luTERpVlZTVm5MNnFTbEFTQmdfNDk5SFlMV1E4cEVyeHR0QmNHSWFfU0hoNkk3d05yMDZFQ0Q4SHd2TjBpaTJzNkJyWjV5cjhnODIyX0xMdjJhUndxRGV5QzFNdw?oc=5",
           "score": 0,
-          "age_h": 1872.4,
+          "age_h": 1872.5,
           "published_at": "2026-09-29T07:00:00Z"
         }
       ],
@@ -16538,7 +16538,7 @@
             "source_date": "2026-12-15",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-15T13:59:26Z",
             "oldest_headline_published_at": "2026-12-15T13:59:26Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -16547,7 +16547,7 @@
               "Yahoo Finance UK"
             ],
             "query": "Tata Motors Passenger Vehicles share",
-            "newest_headline_age_h": 17.44,
+            "newest_headline_age_h": 17.47,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -16741,9 +16741,9 @@
     },
     "HINDALCO": {
       "type": "stock",
-      "change_pct": 0.19,
-      "price": 925.75,
-      "price_time": "12:56 PM IST",
+      "change_pct": 0.18,
+      "price": 925.6,
+      "price_time": "12:57 PM IST",
       "price_as_of": "16/12/2026",
       "price_unit": "",
       "price_source": "NSE India direct quote API",
@@ -16791,7 +16791,7 @@
           "source": "Life Beyond Numbers",
           "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOR1FoRExYMXZ3MHNid1JyQmR0TkZycVBRNFBJZlU5NmFIa2Ntc2hoTktTMlBmU0xqY1VzRXBLczEwRlY1N2VYc1VDYzMwdG55NG1qXzJLcElFeHQ0RzYtYXc4YWNqZTZmY1JlUGtUX2NTWV9KVHZuM09mSjV3UGVHTXFQWmVHdWNhaXJldjkzMkxlR09MZjA2UFlYQQ?oc=5",
           "score": 0,
-          "age_h": 258.3,
+          "age_h": 258.4,
           "published_at": "2026-12-05T13:06:13Z"
         },
         {
@@ -16799,7 +16799,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQU2tnN1FHdHlQeVBwdm1ZTkdULWF2b1RRbVU5dUpEbG5XNmhIT21JcDBTUjFmR0h6VlJYVmlzRUxLSXVqdVBRRnFqdm96Sko4dl9obldLbUxjdjU1bUM3T0VCa1pMSmZla3pBUE13MUdGOHRJaW9CSGJKazVST2xMSkNkaGZhMGlTNDA3TlJKTlBPSkQ0UmJqUUt3S1VVS3VadUk2VmxiaW9OcUtaSjR6X2U4VWJVTHZ6UjNIRkI3X2tSQko2V0dzSmVjZE1KZUxqS0pr?oc=5",
           "score": 0,
-          "age_h": 263.4,
+          "age_h": 263.5,
           "published_at": "2026-12-05T08:00:00Z"
         },
         {
@@ -16807,7 +16807,7 @@
           "source": "TradingView",
           "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxON3VOZmYtOHFsUnFVRThvWmJFSWt0VjdMdVd3ZjlRV0hfNlU0NDBYM3ZIN1ZmMEtkSGRwb2xzNkllMVZxM1hyTktkOFU4eHdVbDloMWNtUG91cFVGQktjV1c4NFJ1OEgtLWlvUGgxaFhjenFuWUhzQ0Qzd0VIWXRJTUVjcmhubzV0cGtqOGR3UW1XY3M4eUoyOFlIaU00WWc1NkJjY0FKbmZuenVnSWtIWnliVVVkRmJVOXBQYkdPeWZfbkp5NXprdQ?oc=5",
           "score": -1,
-          "age_h": 407.4,
+          "age_h": 407.5,
           "published_at": "2026-11-29T08:00:00Z"
         },
         {
@@ -16815,7 +16815,7 @@
           "source": "AL Circle",
           "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxORzZHTUJMbmotZE9ZLWYzM09OOXVpOV84OHJiT0NNZHluWjNWRXRnRVhxU0RUWU52MGF1RHJCMk85WXFkS3BuQkNhZnZFT29tblkydV9rMmNRZDdjTmQtQmY2TTFNWDdmUEF1TUZrYTVGcVVRWjJYbWFuV1RZSklrd1pSNVczUkJDOWdLcEdGbXFhb2xvZHR6amNEUjM4YmdNVFgwaU4zblRMeGFWQjBFVVJlU2l2UGdBUU5DZG01bThTaHgxVjdWRGdnUGl1WWppc3Z3NmhYRQ?oc=5",
           "score": 0,
-          "age_h": 551.4,
+          "age_h": 551.5,
           "published_at": "2026-11-23T08:00:00Z"
         },
         {
@@ -16823,7 +16823,7 @@
           "source": "NDTV Profit",
           "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNZW1oNHprdXZ2ZWVIQ0VhWmdRVnZzSldqX3kwWnFVQ2dhQ3lyOV9YYWc0S0tnWGdOcC10eFhCRnJiclNIekFqaE5YUEY2QTRLcHFRLVRBekpJYnlpSURDR0h0VTZycUZYaE9wMWx2bHJ6OFVIS0FlT3VzT2o5OUJVSDdJR1pPRGdsSUJCNjdyVHNDS0lpWEtsb3REb29SVXJxM2s1UFJ1aWwzRXFEcXZtQmlrcXJRZVU3dkFVcTQ4cm1kY0I2b1VYNHcySDdvaEFJZURuU1YwNmpsY3Y2Q1dCLXVXNFh6SU5sb3JkVXFhZXoyUEtNblR5VDQ5eV9LaFVHZE5sT2ZkdWhrTDhYR2ptWdIBmAJBVV95cUxNZlU3bDN0X2JJaVdEenMzRTYxZFBQZzM1a1NsNGNTTHRfc2pzUWV1UGFybElsWE1VWGducE1vaFppVnlCY0tBTlplSkxvX1ZkaTZSemhOVnRhbjhfemYyQWFYYkNsRm5vT2FEUDJWYW02bll3dC1DRFlIb3h6Z09Jb3RZRjVtNUNyZ2Fybzl4MXJjNnZ4V01yZDVkUnBKNUJwX29jRng0VG5rcXhxZmtza0ZmRWRmWHZjd21mam1odWZELXZrcTNHRjlZamUwV3lmUjdVYkQyeHphYmZuV25BWEVMQjVyQXVzZVdMNnBaOVZwYnBNQ1pLT05Wc05IVUFSV2FjdmdsenZWZ2dQM3oxYTl5ZjdPYk1D?oc=5",
           "score": 0,
-          "age_h": 551.4,
+          "age_h": 551.5,
           "published_at": "2026-11-23T08:00:00Z"
         },
         {
@@ -16831,7 +16831,7 @@
           "source": "Upstox",
           "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPUHJZV2I4Nmh0OHFHS3Q5dUlXdFdaWkZYVWhnZEdLVURPdnhMaE81S01nVUpvWndndHNZWHpLLW1jVTlSUUYyQk91VHJVcmVMeS1BVFk5MkpPYjJOTlJ3aTdhX044OERIX0RwM21Id2Exb0I3alR1OUtiVGU4aWxXNnExSS1RMmt2RzZVYTRLaXNrdUxPYURWUHNuT0RIUUE3dVUtS1dsYlNPdnN2SEMta09JRE9PVVcySzU4TnV5SWJNMDlVdWpMVTlZVld0N05LXzFOd085WlRINkUwQjN1SmRWT3FUb2c?oc=5",
           "score": -2,
-          "age_h": 695.4,
+          "age_h": 695.5,
           "published_at": "2026-11-17T08:00:00Z"
         },
         {
@@ -16839,7 +16839,7 @@
           "source": "Moneycontrol.com",
           "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNMDdfUEt4MjNnOFVnOFRrLV8xNmdDRkY5LVl4X1YtbUdnYW9EN3o2c05GWVdva2dqaGNQVmVUOW5RSzRkU1FLekMyaU9aNTA1VVJOWWpaQkVKZzVNeXF2Vm94ZU1RQjlUUkJjUy1kVVQ4N09ibkNhaHFrbjc0aVZKQXhnYm1BSWNIWnh6Tk93bGpUZ3NkMGNqa24tc0dXUFZUTW9xSVRxcjdPQU9GTE1nRFhEQnlKVk5jNWVDMlJkd0JITFVuNUthSk0xMGJTUUk0NkhpT1JmRldxNUHSAeABQVVfeXFMUFEwbV9GWlRNRXdrcVBtZHVvcTZUS1FqMk53aHF4TF9yMlRpU1VpWHptSWRteUpNNkowZF9PbXZnUmFsTWJKeEZXVHZ5RlM3c1J4a1Aya0JONnB3R0RWaU1vbVpIbkNiVnVZRzVfbTNxeG9TekhEazRfc1lpRTdDUWdzZndNZWpxTk9pMktLZjFnVXE0WFZGcHVhRmxTV2Q1V205VDNFVWVSNGM5UWM4QmJ1dWdBTGVDYlVCRDhqcmpZUURPUnVsZVhTR3ZnNzBMVVZuWHJQbjN2bVBxVE1tUGo?oc=5",
           "score": -1,
-          "age_h": 719.4,
+          "age_h": 719.5,
           "published_at": "2026-11-16T08:00:00Z"
         },
         {
@@ -16847,7 +16847,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOTHNYM0NqVERIRVRLQkJsVUp5bFFMV2t2bG9ZSUxQLVFIQVo1RUdKREZkTER3U0psQ0M1bldUelFMU2p0dHlhajA5OTdWNmVPdU1VRGRvNEpkS2dkZUduQW5JSFprbW1UVXpSdUVaY281VXFKZVRqZGNXdlhneW9OR3htV09nWXBPNTRJeGFmY3IwUktqRWwxYk81SjVvNVo0bzFRUEFVekFGR3dSeGd5ZlNnR2l6bmRWcUMyRU5hTG5oOTNoSE5wRk0zYW1jRF9HWkUxQml5Skx5R3R1U3hZeFc3bHM4VGdqNTlhWVlEVmlXd9IB9wFBVV95cUxQVG9TQVR2MDJDVTJRbmg4VHNZX1VLdV80Uk9NaXFEUElVeFZIMlg5d29DTGYtMFpsTUtvaHVZQXFweHhURGFKMzNGdjFpT2RSX2VuWk9FVktVSi0zU2xwVWtHemZpUkZjNVZPRG85N1VTRm1MSGhIdWdkbFJKNnJzSTV1Z3RvWVd1WE9uZ2hVUXdQVEtwTFNvZHFfaS0tWWx6V01sZk81bk5vOUh3SzBCM0haYlhoVEUzOE10cm83S3dJZDlHRGZqS3M5dG8ycEhSWGkwWS0yRHJpcS0xaXVuVUk1dG9xakNlZzRoblNZMGxmT01kdURR?oc=5",
           "score": 0,
-          "age_h": 839.4,
+          "age_h": 839.5,
           "published_at": "2026-11-11T08:00:00Z"
         }
       ],
@@ -16883,7 +16883,7 @@
             "source_date": "2026-12-15",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-15T07:34:55Z",
             "oldest_headline_published_at": "2026-12-15T07:34:55Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -16892,7 +16892,7 @@
               "scanx.trade"
             ],
             "query": "Hindalco share",
-            "newest_headline_age_h": 23.85,
+            "newest_headline_age_h": 23.88,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -17086,8 +17086,8 @@
     },
     "ADANIPORTS": {
       "type": "stock",
-      "change_pct": -0.24,
-      "price": 1833.5,
+      "change_pct": -0.29,
+      "price": 1832.6,
       "price_time": "12:56 PM IST",
       "price_as_of": "16/12/2026",
       "price_unit": "",
@@ -17120,7 +17120,7 @@
           "source": "BusinessLine",
           "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPRHRmZDByQmFxUEM3dnF2bUdOX3ZrMHk1WHNxNEtxRmNjUkpuYUNoZFI1MzFNazVTN094dkFXV0JEYVh1RW81QUtFX2dYRlhuRkdENTZka0pNZXlLMnFjYUFtbVNYbDUxYVJVYjhlNDQyWWhHcWVpX1BGSGR3WDhHN0txaWZNY2t1aEVpbG1kRUZ5aDhUZzJORFBxWExlbW5YakwyRF9icU9fdzlSMVRJQXR3U290SGhNckNkay1YZTJVNjFJXzlPS09R0gHQAUFVX3lxTE9yc1JrdWJEWjBSTlpXcVBZamZFdklPNGFzVF90LVdNSnFmRy1iS2VwNmMtYnJaZFp6MGNwWG5BN0g5cU9wQk5mSXVyNUc5YVJVMXN3WW40UW9BV3dsbjZKTUdwM0FyRDZZMWh5MDdwbFoyb3ZvNHRUeExSVUxoUXVQd1A5V2hPT2J4TU9xR253TW5BeUEzSEFqZ19nRE5HVkl4S1hVSFBKa2stY1REUDhwRl9sZUh1cEc4UGhBODFFVjV2MDNjTXFVUWR4VThKNkE?oc=5",
           "score": 1,
-          "age_h": 294.4,
+          "age_h": 294.5,
           "published_at": "2026-12-04T01:00:00Z"
         },
         {
@@ -17128,7 +17128,7 @@
           "source": "NDTV Profit",
           "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPUG05SnlxcE5UdXNDMUNmMmw0TDRRZUV6NjBlWHhGZnFiSVI4NVd1bnJ5M2NDRENyenlDdkhiQndtUFVVaTc4NWo2YmFiWmxZRGpqN1laMi13VjlybmlqTklzMmZpQ1lJcDA4LUlCRE5nT0w3Z3FDeGdVOTMtOHpCS0FMMFBkQ2pYaWxNakJVS1drYWd6YlI0Q1FBX3pmckVDZWE1ZnJaU0MxN0RwTTVNVjN6MkQyaFlyN2ZVNVhoWThvbzJYai1NdktCQmxQNFQwWnRmVjlGR3ROMUMxWjQ4X0l4Q01iYlFSbXhoa2RzQzAwcEN4cEh1Mm9UcGtnbWswSlU40gGLAkFVX3lxTE90c3o3R2IzbnF3RkF6N0NlYV8yeUhaXzJPcGprdG1IdEFXckxZYVR2ZW5XUUUzMlBfOG5iMHhfQWlFQ2pQTEhmcTY4RXRUUXg2R193V3JvVC0xU1JNRFFUMlNkLXRGNkpRbFlQZEVndndOZC1mUlo4Sm1xMWdDd21GNUtEREVURjZKU0RJWnQxb0Jud3Y3Q2JzaFlyVThKMEpTTTdVYi1uZ2pNRmx0WmJ5YkE5dE4zWDNiTW5oYzdOc1h1dXlPS3VqWTAtaTBNTTFyUVpRYThYVnA2aUcwSzBWLU9LcnFCR1dtQnNtTk5KRmpDaFA1c1VkSUdqalJJODdzemtVMklDLU9qaw?oc=5",
           "score": 0,
-          "age_h": 311.4,
+          "age_h": 311.5,
           "published_at": "2026-12-03T08:00:00Z"
         },
         {
@@ -17136,7 +17136,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQMmNTOUtRaXI0Q3NLVEJWaFd3WkViSVZXMFJReEhiZm90YWdTeEwwWE9ZLU9ZVHJUYVhVVEswZEhydFlrUHdIbnRRQlRxRElsRzRqX1JEdVdsU1FzV3JfSC1iSEwzeUhMQm9JMDNNMVJRc0NpWXZqZDU2NU5wdl9vampVc3owdnBIWGpOSzV6NHpvUGJJMTNsWHo1Y0dSREt2a2d3c2F4QXRQblJWLXF2dGNzc282ampFWnkxZllsUElFcHJHZEJGZE5SNXlVczJYNEtNNUlB0gHbAUFVX3lxTE9ZSmVXVXNVbU43a1cydUhKVWhTMG9ISzB3MFRwcTZIenN0MXNnRjlLa1NTY0cxMWZVc2ZQeXZxOVpNX0hqc2FLQ3dMTXZiZWotdTJsNVczWldHdHN2M05LTVkxYkFmVG9wU2FLTFIzRnFBcUlobnpOLXQydzl1ZFVtOGNtNkpuY016RTRmaVh4NXB2UGJreTk3Z0xDbzl0LVlrSlFVaS03blhfOXptZmk4YjVmenVDZTFrbjRWb0FOVzlud2hKOFRBQWM5aGJNOWUtNnJvbmlvTUZ6WQ?oc=5",
           "score": 0,
-          "age_h": 311.4,
+          "age_h": 311.5,
           "published_at": "2026-12-03T08:00:00Z"
         },
         {
@@ -17168,7 +17168,7 @@
           "source": "Moneycontrol.com",
           "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPU0JCRTlDWndVQWN1cU9uQ05YejhMZ0NRc0dwbmNDeVJFckxZempnanBkRDNQVWRmOWxSQUxIbmEtSWJTWEFMUHV1dktNbzJ0VEtyZHNuLUZJMEh1QkRNc2RKUjUtQVB6V0xqYXpxSGd6TmpDbC0taFpBTDdHRDJUaDdNTmNjYnRyYksyZWVmWTJoNEtGakphRl8wc1lNbjd1dTIzU1RLTFdlRjVZa3pSUHF0V2hROFRwTTcxMkFVSWJoZ0tKcnQ2dzdtS20yeHI0eENGVjIwdFRaYlV0c0lDYURicGFOZmFSNlpxRTloM3Z0RzdFN3VrekRUSkbSAYICQVVfeXFMUEJ1bllDbTQ0S3k2VnA4aExYTVNuZmNTWjlaUFM5ZjZQNTNTWmdSRFR5Uk1HdDExSnQyX3B1UGsyZWtrWjNyTTRnR0VtcXdQbEVzRDE0T21WRXAxZDIyRjFJOEh1WV93TUs4SE9lbUM4VDA3a0hpaDNCY2syN0VrMXdjSlI5ZDBFNEJNcTFvaGNaUlpzc01LNmNDNFlOR3dZVzR2OXhlRTRyNmREVEFETWhkNE5qYzh3cFB2cXlfcFZ3UEtiYW5GbkhCVzNNVHF5ekNmWWExVUxONjFYUGpQYVdYbThncVpNNWUzOE5JQ2Rrd3Q3akkwZ2RWZUV5dmowMmJn?oc=5",
           "score": 3,
-          "age_h": 1176.4,
+          "age_h": 1176.5,
           "published_at": "2026-10-28T07:00:00Z"
         },
         {
@@ -17176,7 +17176,7 @@
           "source": "CNBC TV18",
           "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTnFzakJWQWE1d3BKZkptRExSX1E5dnktTnUxTnBKaW1SOEVfY2c0Qm1GVTJscEpQVGdpWVNzMXhKZW5OaGVGdE5zdE00RFhhZmFpUF91d1B4elZYSHdrcDhIMkJiVm5USnBNNE1nWksxOEJVYlJUQmlVNjZWTjZTZEhzNDNTTkQ3MWJwdFYwMnRocDhXTnpFMEhPUUNESGZ6RHVNVGphQ0Y3ZWvSAbABQVVfeXFMUHVNdDlQLUVxT2FLaVluUGFLR1VRaU9FN1J6clQtZWdEVXg4ZGtnLWROeVhwcTZRLWZ1TEprQWpOeERON1gxQVU5c1kxMGpJRy1EdEh1ZDRnTkNBX0hmNEE4OGNhU21Penc1YnlpSm9ZdHZNOS1oVjVJY0I5Y3V3aWE0VWg5NGZLcGVhcHVQQ1R4dzkxb0VjeG1CdU5UTzJJekVSOHZRSHU4Wmo5Yzl1SUQ?oc=5",
           "score": 0,
-          "age_h": 1632.4,
+          "age_h": 1632.5,
           "published_at": "2026-10-09T07:00:00Z"
         },
         {
@@ -17184,7 +17184,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNW1fM3Jyc1dSNXl3bktobU5YbTQ2ZlFOMnBCSUJjc2didzd5Ymp3X2hrQlJ1RHJ5dk9kZ3U0Y0owOGhsV2c5azVmdHJ4YmE5SWhTZkhOSUpzbXZWRkJWbkZXNEVVeUtFYUsxaEppb0c3WUx4UjNicWN5OWF6enNQU3M3ZjZXLVFPTEZ6ckt3UjFOdnBYclhN?oc=5",
           "score": 1,
-          "age_h": 1776.4,
+          "age_h": 1776.5,
           "published_at": "2026-10-03T07:00:00Z"
         },
         {
@@ -17192,7 +17192,7 @@
           "source": "NiftyTrader",
           "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1fTGxHdmZaVFBIS21qekZNQ3pHZ09XQzJ0TnFGQ29XLXYzaHZpWkJ5QjhkOWtsbHhPT0gwTGNzelc0YWNmT3VFajRib3JIVlh4UFd6ZU5neHJXbVJuR2FsbmRnWlN2LTlwdVJ4bUNMbFpDazhld0RWR3NueWd5QQ?oc=5",
           "score": 0,
-          "age_h": 3360.4,
+          "age_h": 3360.5,
           "published_at": "2026-07-29T07:00:00Z"
         }
       ],
@@ -17407,9 +17407,9 @@
     },
     "COALINDIA": {
       "type": "stock",
-      "change_pct": 0.34,
-      "price": 386.25,
-      "price_time": "12:56 PM IST",
+      "change_pct": 0.29,
+      "price": 386.05,
+      "price_time": "12:57 PM IST",
       "price_as_of": "16/12/2026",
       "price_unit": "",
       "price_source": "NSE India direct quote API",
@@ -17425,7 +17425,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9kZV82YVhLTklPVVl0djRELWF4Nk1Hc3hVNjVMejlRSm1sYWVRRk15c2NUNlhWeUs3Wm5BTUE3cEZrdVJ6NUdtQjlCaVhka3JBVzc4UUUwSGtXQ1NEMDdQWmxUcVkyYmgzMUVfVVdTQll6d29RbmlRZ0JBZXBCUQ?oc=5",
           "score": 0,
-          "age_h": 13.0,
+          "age_h": 13.1,
           "published_at": "2026-12-15T18:24:37Z"
         },
         {
@@ -17433,7 +17433,7 @@
           "source": "Facebook",
           "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQNmh6YVNmblNtMnJGNE1laThMUHhkYnVYbVB1d2pidHZuZzNKeUpMYUotVnNHMXMwZXFhZVF4aGpsMGJoOHRrbEJRbHBfRkl1M1ZJWWF1aWhTTVd5bTkyTG5fMVg5aDZOaGFoY1V3VjZGRVY4Q3RkXzVDb3k4VTg0Z2swM0F4QWZPRE1maDJneU45N0ZYM1R1TEJWOWppS2xrTGxpci1Kc3ZaWHBKSWxpVGltejkwNW5Sb2pKTm9Nak0wOWZKcndsc1R3ZUsyUXJ2QU85ZmlabmwwS1EyLVZoNEl3?oc=5",
           "score": 1,
-          "age_h": 26.9,
+          "age_h": 27.0,
           "published_at": "2026-12-15T04:30:12Z"
         },
         {
@@ -17473,7 +17473,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNc0RYVE1VaDR5eGxPd2hCaWstYUFaaEE2emlNWUV6RVZyVV96Mm8ybEFWdnZqVm9nTGhNQnBiOUpiemFtX21QdUd4c3ZvdUUtN1N3YWhYRUt4VGs0U2s0OUM3RFYtMTBxZUVIc0NVbzdhMnl3c2E5RDMySEFYYm82X0EtaDd1cWxlaFZHbWJLVW5mUWRPVEU3RnRaaGpRSF9TVDdYeGVkb0tFWTBQTVBtMzQ5RGhhTEpUQ0NwQVZpWFdKWjQyeDVXUGJLMNIB0AFBVV95cUxQVUl0djUyRkZIcTBnZUtHNGJqVVdPR0hkaHMzMEdoQm10RHdmNkhKR0R2S0plYUtWQzBJRFN3UUR0YzdwR0hrczNaQk5GcFdzcjZMWmlmZUZROXBiWjhIcVRRWlk3RFFPQXdldTUwUkdGaWtaYlY3aVVMeHR6YUYyX004SWxWSXlZY2hXQVk5VUs3M2pkQzFWSVp6N3ZnLWIwb0lPRU1zMUNCLU9BT2FyMVZvbUxIaDBFM0dLcWJ5by1ULVdTOUJoc0ZNS09mMkFV?oc=5",
           "score": 0,
-          "age_h": 215.4,
+          "age_h": 215.5,
           "published_at": "2026-12-07T08:00:00Z"
         },
         {
@@ -17489,7 +17489,7 @@
           "source": "HDFC Sky",
           "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9iWEpfcE1URmNJeDJqVzVOU1NseUxnTUFsbGNGLXZxRlF5d09vbHczTWRoTXlTNC1wWndwQTE4SHR2SW1zblFfYWcxMllDajdkUk5Kei1hS3IxaUcwdGw1VWJUanZGU0M2WVE4Mm9WcU1nVHM?oc=5",
           "score": 1,
-          "age_h": 359.4,
+          "age_h": 359.5,
           "published_at": "2026-12-01T08:00:00Z"
         },
         {
@@ -17497,7 +17497,7 @@
           "source": "Reuters",
           "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZlFJY2VTQW9YYWN4TW9mS2VPOVNPeDN0UmdBYU1mWjFoZXJOMkxXQV9nWmFLNW5IVllOMHp3aVpycVpLTnV4MGg3VzlrX3hBcGtsRjJUNDFaa081S1NkNHdpMjFtS0JUVnhoYWtia3hVTGhmaEtxbWdBbE9GdWd0cnZlNVpPOVZ1blQydHpNNmk2MHZtUEFxYmxGQTc4a1RqRTdVVmJIeHBGZw?oc=5",
           "score": 0,
-          "age_h": 455.4,
+          "age_h": 455.5,
           "published_at": "2026-11-27T08:00:00Z"
         },
         {
@@ -17505,7 +17505,7 @@
           "source": "BusinessLine",
           "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOSTFseTJPdkFaVDdUY1JCaGtreDRqR3ZpNFlNeU93LXR3a1dtbjFBTVdBMWFBNXpqMzhsRDB6VXFqRGtCY05XeWtRSHhEOVlxVzdSc2NLTHB0NDRYRXUwb3pPa1ZLbUQ5bW1tSEdvX0MzOWVDT0t0YjlpUGptQUhaVmdOalQxRkJ3ZUR3SkZFN3JPdlFEN0o1ZWhjcWVEWVc1SE9ibVNwcnVmR1JMNGtBajRERk9SdnYyWVVCLUlTVW9uLWptV3doYzFYbTFJS2NNX2d4StIB2wFBVV95cUxNNFk0b1V2TEpITjdwSlhKT3NlZmJZMkkwWXZzZzZNd3h3Y09TUnJXcVBtSHpiWTU2SzNCNTlYbWZpOXRNYWNTeHhCcDBJRkUwTzBhNHZJUnl6aHBpNHZ2b1Z4TUZtMW1mWGF0VkR3dGRZWDlYUXROaW5sUG1EYm9jWHJtZjlBWjdnRFJDZVdoTjRwd1NsbF92WV8tX2xEVUFVSV9xVGNrRDZ3S1djZXMza2VBSlExTjNYY2NibG1NcDhGQ0RVZEQxZGlTMHVQcjlfdERleHF4MjVsMVE?oc=5",
           "score": -1,
-          "age_h": 455.4,
+          "age_h": 455.5,
           "published_at": "2026-11-27T08:00:00Z"
         },
         {
@@ -17543,7 +17543,7 @@
             "source_date": "2026-12-15",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-15T18:24:37Z",
             "oldest_headline_published_at": "2026-12-15T18:24:37Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -17552,7 +17552,7 @@
               "Kotak Neo"
             ],
             "query": "Coal India share",
-            "newest_headline_age_h": 13.02,
+            "newest_headline_age_h": 13.05,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -17746,9 +17746,9 @@
     },
     "EICHERMOT": {
       "type": "stock",
-      "change_pct": -0.67,
-      "price": 8403.5,
-      "price_time": "12:56 PM IST",
+      "change_pct": -0.66,
+      "price": 8404.5,
+      "price_time": "12:57 PM IST",
       "price_as_of": "16/12/2026",
       "price_unit": "",
       "price_source": "NSE India direct quote API",
@@ -17788,7 +17788,7 @@
           "source": "NDTV Profit",
           "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPd1pvV2I5bEYwaFI0T1JpUEQ5clp3cHhEUHFuZXd6WGlXS3pmREF1SUJsWTRvOVk2UHRVbUIwZmFrVGNrWS1tN0NwSlJmZGZ0LVpQbkk4bDZVd3o1YnZnZG1OeXRMVzZDQlhvY0NVTUFEdTNHNEo0akpsT29VQkctTk5rbVhQcS1lT2lGRUlRVVNGUkpUcEhIYTJvdDVYR0owd1VUUVhsVG02ZkJLTlBVS3ZLNEIxOEhaNlY4MFR2djNXMEVhSlZtWkpaSHFMY3VIZUJuMUJ2Tldicm96aVpvOE9hZGo3V3BDSnhZYUZGcVRURWYyMXRmbmozeDBEcEtVWXp6c2Qyc3d6bERyMjh5cV9OVmJvdTVOazNYM2xjSdIBpwJBVV95cUxPUi1fTWRLVjB1TTFHeXlpQ24wN3Q3eEFKNEdaajFqZ1dPVnJMUmxRb0F2Rm4xcVNrQjA4bi0tdmNVU2RON2RvTEhVOEw4ODFsM1lGTlliSDdKWjVPM0lMUElzV1JaYlNtZ3J2S0VKcy1LWWV0WnpDTFA1eVFFLXZpZUxNZG9DSGJqcVlHVTdXd2p2cDJWYmlLMnE1R0pXa0Q1NEVIZmpBeDR1MThEdG5mVjF4Y2JGd1QxYUVrcTd3TG1IdVdUNHYtYm5IaVZDOTRUblVadzlVOVZPVUNrczlXVzhBcUhySE9FWktGTG05UDVFMVlBRFpxUHkwam5tNm1YVFhTUTI0aFluaDVHTmxpbXg0N2dHWmxtYUgtQ1QwMXd0cEFlRkJJ?oc=5",
           "score": 1,
-          "age_h": 53.9,
+          "age_h": 54.0,
           "published_at": "2026-12-14T01:30:16Z"
         },
         {
@@ -17796,7 +17796,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOalZaV0U5Wm5FYXBPdUl0YUZmTGlPb2RhMUt0SklfRnVWQnA3SW1lSC1rVVU0SWdXUjZTbk5BcVBDS2hGc0ppYk93TF9TRlhlQU1sYkx5VXFSdlhDZ2UyVXBWZ0hMd0o1QkhqaDlkVXJLNHhtdmhIUEJ3aU1jcXhlVDMxMjYtX3V2RVoydEFRVjRaaDBvMF9SUWJQLXY3LUpfSUVjVmtZemc0UUszTGNsdTR6LUpxOGo0T3pKeU9jTzZDTjFYUmMxMjVQMm9XQVVVc3RkN9IB2gFBVV95cUxOUE0zN1RDSzRjaXQ3REhMZ2dnc29NYnh5Q015S01uZkJGcnpHeDRuWjlaNXZjQnNCVFY1Sk5aY2xmb1hfMnNmcXYxWG9MYkRVbmU3UDU4ZnJiSmpPU0dsWTh3TWlpMHhFOUZ3RDZRdkplaUtFdWJCUHpwTjFOR0Q5SE5peW52U0s4OHlYR04tQkZMNWItcGkzeGFlSlJITVM1a09qdnpMekxFWGRUN2RGWjRzMWdOdDhHWVUxMWJoNnV6OHp4ZndDM0F6T29yZ0Iwcnc3Mng3dzY0Zw?oc=5",
           "score": 0,
-          "age_h": 74.0,
+          "age_h": 74.1,
           "published_at": "2026-12-13T05:23:55Z"
         },
         {
@@ -17836,7 +17836,7 @@
           "source": "TradingView",
           "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOVEtZM0E2SVBPSjBha0JHaXR4MlJpQUdPT2pYX1AzOVZvc0xnVWo1TW5nSlFnN0lvYV9NR2xoRC10QXZmcXM5TEk5TFpNXzh2WGNIT3k0cEJkc01uQndqdGhDWGZEbHc3eFcta012aDZQY08wQVJhYk5jMHBHRGpKWnE5N2ljbkltdnhjRjkxSXUwSnNjZHpONVl5UmxyT2FCLXFaRWd4d1M1cVVIMjlEd2FwOWZLdUg5cGMyb0gyeV82WlU4TllOWnZOMXR3Zw?oc=5",
           "score": 0,
-          "age_h": 407.4,
+          "age_h": 407.5,
           "published_at": "2026-11-29T08:00:00Z"
         },
         {
@@ -17844,7 +17844,7 @@
           "source": "Moneycontrol.com",
           "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPNHF1UTY4MXFTX2dLM2JiQ1BtZ3ZmamdieHE4Vk9tUV9wWGhJeXVwa3EtY2xIb0UxejRGaHdkQ3dabEVxVXNUSDdETzg5bk9rdlpuakhCT252TDBQQ205OUUxS2d1eVpVZURRT3NXcXlJX1R2Sk12eG85RnBTU0pOVmJqaXJURlJ5VV9mSU95UDRPc2x5cmk1aDJoaXp1MjFyUVBhNHVHU29yWk9YMVVObjhJaXJ5VDdBT29lLUZJdVdHY2JmcXNEaDktdU1uT2VjRWJtVjBZQ0l1MW8waUcxN1p5TkVHQUFlTU9kOUFHWWsyNUhHMUdGZHV1NU1IMFFOWVBuQkE4WEVKdmNaUHpkSE130gGXAkFVX3lxTE1CbjI4MVgwV2FFNkVLQTIwM3VWcXBXUjNKM1UwbUlEUGU3bTlWRWZISU4zRUJDSWszaUhCWTl3SlF6bjduMG5sX3FVVHM0QU1Xc2JzWk1GOVJnbWdaS21qMWt6Vnl3cTVBcDNrSFlxWE9KRWhhWVhjTzZGNjAyOV85YUItNHRBQVJtRlF1Q2w5aHBjSC1kaHEzcFlobXRVVndwekpMcm5ZSTRlb0diLXU0eXR5YW94U0V2OWMwLTd1d1Q2T3VOLS1UQndWaEZfYjNwbEMxb3hkb0ZabWhWSm0xTTlXekE4V2F3Um42RVZPNE1fRGVYc2JvcGdwUkxWOUpxY1dIZ1FMM0JvOVI3ejhQQVFIX29taw?oc=5",
           "score": 0,
-          "age_h": 503.4,
+          "age_h": 503.5,
           "published_at": "2026-11-25T08:00:00Z"
         },
         {
@@ -17852,7 +17852,7 @@
           "source": "Upstox",
           "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQVllWeWpvRWVtUWlucWd4VzBXYktLYUJxdkpJN1pwX3B2WkZzMDR4bE1Gdk1scElqdWF3Zm53cXlpSVU1MGxySkNsWW9lYzhmTXNRSW1LRHVPdUZCYWh2b2JWS2hBTlRFV05yMV9ibzlNbkw3MDVsbFlOZ0VOZmxuQmd6RHdNeW44QWhVaWJQTDQxSGhVX1NpSXdUcnBHNHJ6YlJhUW9qdGdIMzd1bGU3RVRYU1FkU1Z5ZlFQMmRpVUJULXhXM1BoZ2FKWGZnNUQ0cFREU0dheDU1cGhsWlZ4N2pNdXN5YTZ2?oc=5",
           "score": 0,
-          "age_h": 503.4,
+          "age_h": 503.5,
           "published_at": "2026-11-25T08:00:00Z"
         }
       ],
@@ -17888,7 +17888,7 @@
             "source_date": "2026-12-15",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-15T12:02:12Z",
             "oldest_headline_published_at": "2026-12-15T12:02:12Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -17897,7 +17897,7 @@
               "Livemint"
             ],
             "query": "Eicher Motors share",
-            "newest_headline_age_h": 19.4,
+            "newest_headline_age_h": 19.42,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -18091,8 +18091,8 @@
     },
     "APOLLOHOSP": {
       "type": "stock",
-      "change_pct": -0.37,
-      "price": 9541.0,
+      "change_pct": -0.39,
+      "price": 9539.0,
       "price_time": "12:56 PM IST",
       "price_as_of": "16/12/2026",
       "price_unit": "",
@@ -18109,7 +18109,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQNFc1YzN2V1U3dVZBN1QzTXdHZkFMTjAtWk9NNkdmQ29lX0w3UlpqSmN1M0gxMDlyWTEtRnZCcWlsZVEyU01yQ05uUk1lZnFpd2F2MjFrZDRmZzg5azkxbjhGYTNjQ0ZHVjVTd0I2ZU54RzBpWl9peTJXUEZXaVB3cDJYUVFjS3RIYzl5b1QwemMxQzZQRThOcHhLUDZVeUhBeFBDSnFraUxCdy0ySDhldmJiWVBWbkhDMV9faTJONzhCTTdfelRDOVVPSHE4RnMwWjdwRFVsMNIB3AFBVV95cUxQRnhGTW45YkFhVFJpZVlUR2Q0dGptZXFyRm05RzZIQzBYeTRYdDVaWmIyQmZaeFlHRlU0bzVaNXlvR3VoRVdxNVFKem52eXlzUXFZYmdCVXBHWE92LURHQ3NyNk5uM21KcTY1YlFlS3FYWkFmRkRHUGZmaHVxaFJvejVKTUhaMmg3Rl9HYWtodktUdWZNcFEyNHZ5anBicWZickhVZkJiYXpLcXB4SC1GTGNQcFE2Qnc3QUljdG45N0NnLW9BaExQNmh5M0NpeWpwaTFLcjhvcHFGZXFp?oc=5",
           "score": 1,
-          "age_h": 22.9,
+          "age_h": 23.0,
           "published_at": "2026-12-15T08:29:14Z"
         },
         {
@@ -18133,7 +18133,7 @@
           "source": "The Economic Times",
           "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxORWhFSGMzZzIzcVhLdG9IVE1EOGQwWEhoS3lVdnhiZ2IxRDluSEQ2d2pIOUdubjBJRGR2TjFmOER4Sk1KU2pxOFA5ZWprSzUtbGF2eUl1TVpiTmhFR2pwamZFdS12UjM4Q0R2OUhna2syV20wSkY4c0l3YTR0amg0NWxaSTEzWGdpRGg0YmJHd1pGRVdLNVNvY2ttV1h3THNncEZ0Z1lVRGk2Y2R6NVNRMFN6Y2d2eFMzajI1TVhPQVNZQjJxVzdPR3ZUeGZ4QU1aQ2hka1lKb2JfQWvSAeABQVVfeXFMTUFTNnlmYW4yNG4xVEZwbnhMY3ZtbDNFamtpWG8tdFZENkJxTVp5R3dqMUE4bXBtYUV3Z0lUc1k2azFuRGh1M3pTZENhWUJjUnBUZDZEWWhobGRpNjQ0am1nQy1laWdSYXRPVzIyemg5b0FJQndpQ0IxWVI3XzJpeUFaa2Utcko1TUF1NzB6ZGI3d2xSU0QtSzg3YXZLQkFGTmVscWRISkZDbWxTb1VNMlhsZFRibTQxM1Q5UVFRd0dXczVqTjg3c2cxaEhtdmFpeVgwYWFIRW04dGlHQ0ZSSlc?oc=5",
           "score": 0,
-          "age_h": 30.9,
+          "age_h": 31.0,
           "published_at": "2026-12-15T00:30:00Z"
         },
         {
@@ -18141,7 +18141,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPdk9HZ3JCUlExcjA0LTJjWEFVU0tlYkNCRGJ0RDNhUFgxUVNUVS1vYUd6Nl9ZSWROVzUzNjZBTXhJVkNRTHoza0NrOVBaUHdKcGJzNWt0X1lUYUh5UXQwTTZBMU10ZnhpLUZRNVhwd1RKYVhQc0taRW5nWVdZVm5MbkxhdW83SkFFc2EwQkFDY0k0b3loOUVDUU1XLVZsRGNzVUJpZlRycF9TUDNJTExBaUttUEd2MjF6aE93b3A2V21ONy1Hemk4Vm8ycDE0OWhuRFpzYzRuQkdPYWZUc0E?oc=5",
           "score": 0,
-          "age_h": 41.1,
+          "age_h": 41.2,
           "published_at": "2026-12-14T14:17:35Z"
         },
         {
@@ -18149,7 +18149,7 @@
           "source": "CNBC TV18",
           "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNTU5KVy1hakV1M1ViSEUxNmRjMFlUSWx6amZhUHR1aG94WjZuT1N0S05PZXlNeXdwNkZlaVFFOG9leDFiUnBUY3BCWGVHTlVoVWVUX2ppS21mLWZ0WF8wTHBScTVqa1RLZVlPS3dLQnJKeGxDZ0NxODZGbGVsTnRXNnpSQmFZc3B0dklRNF9fWmlrZ3NHZVF0SGNRVnNzbmYzZDJNTVcyRUtjWTNKZWp1UUFoc0xhcTdReHZNcVRKckxwYS1UYVVDWEdaNnhxZmlYZDQwSnMtRVp1aXNPVHR3d3o1ZFdwRmJ2S1lRQXYtQ0Ezd9IB9wFBVV95cUxOb1ozM09qNk5YZllEVzIxTUdpV3c0SjdoSFdpX2JJYXVKcVZvcjhud3doOTQ4bUtRNEpyQi00cHdOZWhGTk5za21jb041a0lndXpHdFdiOHhXa2pLYVlRdjVZMzFYNHBJdEs3UVowT2xxUWpIVXpVT0lnVmt1cER1OS1OUzJSZFVzak5KaWxxZDFoX25DaW9OX0t1RUNJOG11d3l3bnJ5NG5kb2l5UmRrTVk2N2tHaFFldUtBcExOLTlxTUhlREdOZEJJUkRJR1dmY29DQThyLWVhT3ZIVU1BMlJPS0NIMk5NVHROdWxGUHFJMXJkSUw0?oc=5",
           "score": 0,
-          "age_h": 41.3,
+          "age_h": 41.4,
           "published_at": "2026-12-14T14:06:30Z"
         },
         {
@@ -18173,7 +18173,7 @@
           "source": "India Infoline",
           "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNM1REUC03SEh2UzIwLU9yNmp5VUJVTmlzMGtNZGphczZxUVZvTTlOcjdPajZuMTZqX05sa016aUVqb1JjaXpKdURfeWFSc2lhdk5RcjVDN1dpWnRCZGFweXQxalhJd2dfSGNzZ2MtMDljTWlxUlVveFJQOEhDcjBzanNRVFpuYU1uNnZSaTJUaEJNU21GSjRTM0VSLXc5ZVlOVkZNV04ydw?oc=5",
           "score": 0,
-          "age_h": 623.4,
+          "age_h": 623.5,
           "published_at": "2026-11-20T08:00:00Z"
         },
         {
@@ -18181,7 +18181,7 @@
           "source": "LinkedIn",
           "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOQ1Q3V2FWUGwtNEstWDJfc0dQR0plQUQydm9lY0FRWW4yWjVzUnRmU01sWmNYaEZOTFFwZWVtVlh0RjljU2JnQWk0TkNaN3NycnBTcWNUSWl4Vkhva2FLSGY4WmJaZGw0QnNsVEtITDlaeVhmcjVlM0ZVWTZreEFrOTRvLXhZSThhLXFTVHFZNUNRak15X2dtU1p0Ymt1OWdCU0hyNWJsZFlnTzZqdDRvYmY5T3J1MlpRcUh0Xw?oc=5",
           "score": 4,
-          "age_h": 623.4,
+          "age_h": 623.5,
           "published_at": "2026-11-20T08:00:00Z"
         },
         {
@@ -18189,7 +18189,7 @@
           "source": "Reuters",
           "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUEZSdFREMVBlVVAtTEFCRGlSUGRESTFyTDNLLXlzTHRlYVhLWWVldDFtbkNra19BWHBYcjhVVEFmV0Y1RFNqbnBlUm1oeGJHZlU2T09hNWp5X09FZUQ0RUN1WVdTSXBoQ2QtbHZieVN2WFRyNkEtOXhsV25KVng1RGpCV2ZubWh4cm8wbGpob1VPV0twc1FuelZQVDZ0LVduNHFzMHgwVXJHM0VPbVd2T3VFaUw?oc=5",
           "score": -1,
-          "age_h": 1007.4,
+          "age_h": 1007.5,
           "published_at": "2026-11-04T08:00:00Z"
         },
         {
@@ -18197,7 +18197,7 @@
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNNy1WaEc1OUt4OWlnbG9nMmVTaHhkbWpZaFRlV0tJeGpYd2FoSXQwNHJ4UkowOVZyOTBrRDFKblI5R3FiY2x1ZjhrbVA4NVJxYXRDTm5GY0Q2RUNodlNTTnk3cXRrZWJNVm9jcHhJdmdycE1nNUhaMXpaVmhwd2JjMTRPaHFNMnpwUjVEQjNkbWc4eG16SGx1dDZoNmRVLUV0VEgxeGlSUXNvQllMRXpPV01LclhyZUR5emlNd0daMV9JR2tqUXJ2Z3BhaDVSX2FLZm5rNFJ5N2Y3TmVVZHRYNjJ3M3lScU1OOFpiTWFGMlBkaUVfdTVfbElfODJfRzBSQVJWQkFscTdBT29i0gGSAkFVX3lxTE83Z1ozQ1N0NWRodlQ4cF8yYlF4aUI1OTVVUlVQUExMZXctRWcxZWhRcS1CTmlhUlpWR05rTHF0YkowRW5ZWGk5NU9OZ2hQeUZvanBsTkxnUWs5elhUN3VsSVFQX3UyMU1MWVhpb0dDZW9JOUFTSW85VnFBTlFaRFRFeUFXRlJTbTFRTWVnOTBhWS14UWtiT1ZSalN5TUdwdzg2bUl1WUlaWUR3TkFNVy1rQ3Q5alE4R3M3emFUdElFRnMxelRBc3Q1UFBSdkdudk9vREZXTzd6WWRsTkVDOXJ6eURLVDNFVDZaZnFOMXQwa1l3RWczOUNzU3dvbEZEVmlWRmlDeVF1MXF5a1EzSTZ3cUE?oc=5",
           "score": 2,
-          "age_h": 1632.4,
+          "age_h": 1632.5,
           "published_at": "2026-10-09T07:00:00Z"
         }
       ],
@@ -18233,7 +18233,7 @@
             "source_date": "2026-12-15",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-15T08:29:14Z",
             "oldest_headline_published_at": "2026-12-15T08:02:51Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -18242,7 +18242,7 @@
               "Business Standard"
             ],
             "query": "Apollo Hospitals share",
-            "newest_headline_age_h": 22.95,
+            "newest_headline_age_h": 22.97,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -18436,9 +18436,9 @@
     },
     "SBIN": {
       "type": "stock",
-      "change_pct": -3.78,
-      "price": 1077.1,
-      "price_time": "12:55 PM IST",
+      "change_pct": -3.83,
+      "price": 1076.5,
+      "price_time": "12:57 PM IST",
       "price_as_of": "16/12/2026",
       "price_unit": "",
       "price_source": "NSE India direct quote API",
@@ -18470,7 +18470,7 @@
           "source": "The Economic Times",
           "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPSllvYTYyQzBtOWdJUGFVODNidUY4dWdteFdITl9FbTNnVU9DRTBPcFU2NHdXNnlkU3U3TGlVNEdXSWhrYWE3Njhyb3VES1lxMFNNbjZsdFRoSUZJLWwzZ1ZWbjViSktGWVlvTnVVWUtSd3pIb3hjX0lrYXhYcnpfeVBaZWhxZ2VRaFBhQmJORGZTT1IwVUszU2lSaW85NjZ0ZzhVNDVPaTlXSy15bzBJaThvQWJRSjR6NFRmNkVCX0hyb0xKZEphSnF2RmE1bWoyclJKb3JZRFRCdjhkOVJ4eXUyalJMeHEyUzhfcNIB8gFBVV95cUxNWmVodzVkb18wZGFXSDNHU084SnVyZzFMWjBoblhGNnNuYmFPVXFiVkgtOG96T0FINmtnZnM2Y1ZQaVVCLUV2bk5sTE4zZ29Kb3gxMkhRa2d2LXNKcDZqdXNLTS02RlZHMjdrdnN1QmVQQS1RRnhfOWh6OUlFa0RSUkpwRFIyc2xNY3k0djJGTi1pNVhhdXZBZzhDSkk0YnIxRzBkX2JIN2dicG5ocTRQUkZBRExWeENsRVRVT0N2SWhmenNyUEVtQlBUSHBGQUl5SW9BSkRZcGV4WkswOWJkYUhEdzJmOHJZc3UwRkRFRmpVUQ?oc=5",
           "score": 1,
-          "age_h": 13.4,
+          "age_h": 13.5,
           "published_at": "2026-12-15T17:59:13Z"
         },
         {
@@ -18534,7 +18534,7 @@
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOQzFGNFRCYlY3SU5HNWpVZktMMFZMM2pPdW1tWUwxSWFvdnZQa2puNzZUaWZYOTNIc3Z6SDE4TVFzVC15T18zV0NvT1pfeFI4ZGZ5ekJweEEtMzNyZ3MzYWx2STJ5RFFHZC1YWkJEMFhENmxRZ2ZISWJub3NTNzM3T0IwZ3JrVndvbExZSE9XSXA1blNfLUpoS1dFeXNTdG9nOGZVT3hiLUtFV2RteUtpM2I3ZnlTanlKUDVvTjlsUEJCVFVEeDdhVXdqa0d6a1FUMk42VUh30gHbAUFVX3lxTE1nR3VNS1NKS0lSbUNpYzdDY1lrei10WlRleC1QbXVSNlZuSnF2RUdFellTaFhuUmNYU3loSVRJSFRwNnFwaGtJOGF5dzVpLW9hTVlOTmYwVU5nVUNMdlNNbXFTNmQzTjQ3bHpmS0VEbl9MeXBLRTJnWGs3Q3RQdkZiZmZmV2stZmFuVGlKYlZQZjJoUkdiSno4THJvZWZ3aVJSaDJDUlFTMFNSVkhOX2pIbGEtR19RamMycTRnSEhNLTBETTd4SElna3RNZ0VGeGdKamU2ak1tTFVQSQ?oc=5",
           "score": 0,
-          "age_h": 671.4,
+          "age_h": 671.5,
           "published_at": "2026-11-18T08:00:00Z"
         },
         {
@@ -18542,7 +18542,7 @@
           "source": "India Infoline",
           "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQjN4aHVBS3FQVFUyOW9nWDV3djVpZVpYSzVlbWhfRk1BOHZUOUtMRmtoZ3pydFA1N0tRSzBTdTRwZHA2OTlCa0RNY1BWS1IwWkR6dUVwX2syR1pTT0xjVjZyMUNqdE9DcnJzeVVKNm00akxJdVh3QURRWGp4WTZSM2I5dXVxR1pWYWZWR0J4RVhWWllUelFlbDdENVhfZzVIY0lycmxMbXVuRnBOdGdLU0xrSEJ1SldfR00zb2gtVzY?oc=5",
           "score": 1,
-          "age_h": 815.4,
+          "age_h": 815.5,
           "published_at": "2026-11-12T08:00:00Z"
         }
       ],
@@ -18572,7 +18572,7 @@
             "source_date": "2026-12-16",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2026-12-16T07:26Z",
+            "observed_at": "2026-12-16T07:27Z",
             "newest_headline_published_at": "2026-12-16T02:51:00Z",
             "oldest_headline_published_at": "2026-12-15T17:59:13Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -18583,7 +18583,7 @@
               "Upstox"
             ],
             "query": "SBI share",
-            "newest_headline_age_h": 4.58,
+            "newest_headline_age_h": 4.61,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -65806,7 +65806,7 @@
     "fii": 1068.2,
     "dii": -2475.95,
     "stale": false,
-    "as_of_run": "2026-12-16T07:26Z"
+    "as_of_run": "2026-12-16T07:27Z"
   },
   "participant_oi": {
     "ok": true,
@@ -65816,7 +65816,7 @@
     "source_url": "https://archives.nseindia.com/content/nsccl/fao_participant_oi_15122026.csv",
     "source_sha256": "9d407f17b6cde780451ce4f7c7a1fd7bf7b58c16ce94eb191db18ebfae3cf87a",
     "source_bytes": 978,
-    "retrieved_at": "2026-12-16T07:26:21Z",
+    "retrieved_at": "2026-12-16T07:27:52Z",
     "provenance_status": "sha256_verified",
     "scope": "F&O participant totals; stock F&O is aggregate, not per individual stock",
     "participants": {
@@ -65941,7 +65941,7 @@
     "source_url": "https://archives.nseindia.com/content/nsccl/fao_participant_oi_14122026.csv",
     "source_sha256": "e9c7d5a2c5d3304f40f22e5ce752851af16e23edf6def0b5bb79d74ef0c26010",
     "source_bytes": 982,
-    "retrieved_at": "2026-12-16T07:26:21Z",
+    "retrieved_at": "2026-12-16T07:27:52Z",
     "provenance_status": "sha256_verified",
     "scope": "F&O participant totals; stock F&O is aggregate, not per individual stock",
     "participants": {
@@ -66027,7 +66027,7 @@
     "source_url": "https://archives.nseindia.com/content/nsccl/fao_participant_oi_11122026.csv",
     "source_sha256": "211fc38a1455a859abf3528d67b10dd711072a36302fb51cd76ae98fc63a3518",
     "source_bytes": 981,
-    "retrieved_at": "2026-12-16T07:26:21Z",
+    "retrieved_at": "2026-12-16T07:27:52Z",
     "provenance_status": "sha256_verified",
     "scope": "F&O participant totals; stock F&O is aggregate, not per individual stock",
     "participants": {
@@ -66116,6 +66116,24 @@
     "ok": true,
     "items": [
       {
+        "topic": "अमेरिकी Fed और ब्याज दर",
+        "title": "US Fed raises benchmark interest rate by 25 bps to 4%-4.25% amid elevated inflation",
+        "source": "SCC Online",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQ2xwWnlGMmlqM2ppY3JJUDJob0M4bWFDOC1YMWRPVHBZVmw3eVFaSTkxeWljTERONzNkMmFXeTc4aGMwMDJZbU1ZVS1sWWR2T00xV1pYbzZkYzBBNk1vZjlTRTQ4UFE5MjRvTVI5bUFNb2dWV1liUVA4bkhCSHNfVFdlN2JvSlpTWnlybkcxYUlHQ05taVE5SzFMQWk?oc=5",
+        "score": 0,
+        "impact": "तटस्थ",
+        "age_h": 1.0
+      },
+      {
+        "topic": "भारतीय बाज़ार",
+        "title": "Big trade breakthrough, no stock market rally: 10 reasons why Sensex, Nifty bulls aren't jumping with joy?",
+        "source": "The Economic Times",
+        "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOWUpYRUxnWmtEVG1lSzgtRHllS2RDajRteUFsTlA3cFpwb0RRZ3VCVUZHLW1YVU1SNHZmeTZoNUNfLWVSZ2x6dkNKWG5IQzNRVnpnMHo2WDdOc29XRnRaOUFGV3g3TVJkNGw5UDZxNnlfb3ZvX2FFRmFXUEdhWWktbUJsQ29XOGZacFZVOTNwbXpKUXJkNmw2N0pxYlpkVW9ZM3dPOXpQN0Y1WGJQT1hpckQ4b3Z3empXcVJJUy1qQy16SUNIcnBFTFFTYmxpMTNYZ3c5UURnSWtYMzJYdEpha2JvckMyb2JGWXE5a3RmZTFTOUVfQ3d0R1RQUFNQUzBsa3V3TWVR0gGLAkFVX3lxTE0tYlp1dkFXaHdxZGtwZ01UZWZkUnFpNlN1azE0VlQ0ZTctRzB6UmJRR21POHlpdU41TUt6c0xvRkwyOThaTXUyYVZxSkhZSFFWbVVTNkpaem9qN1gyTmltR3FVVGg4SVVRTjhSSnFoelpyZmJLcUxtUU1rajZRVkM4bkM3ZmpqdHlmWVMyRjBvdm91S0xka0FiSEJNRkhBd1VuenBlMDVNV3ZpbER4TjVSZ1hoZHJHWjdaT011MzJZcWRoZDV2QWwxQWRoeHg3a2g2V09pRzlNaDNnWjhHVkY2M1hoWVRlMkgyaXVFMXZST204WEZNdnNUX3gtcElhMHIxZTZyM2ZuQWQxVQ?oc=5",
+        "score": 3,
+        "impact": "सकारात्मक असर",
+        "age_h": 1.6
+      },
+      {
         "topic": "कच्चा तेल",
         "title": "Oil Prices Recover After Surprise U.S. Crude Inventory Draw",
         "source": "Crude Oil Prices Today | OilPrice.com",
@@ -66126,30 +66144,21 @@
       },
       {
         "topic": "भारतीय बाज़ार",
-        "title": "Stock Markets Today: Sensex, Nifty tumbled in early trade",
-        "source": "Rediff.com",
-        "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSjZHMExmY2JNdndFYTVTdWZ0TGl0ckRkbkF4cW5KMXV6UDFLZkltak9PazRZZzFKUFQ2RldYcmx0NzJTVlZmSUtJVWdfZVZETDNnM28wR2RWWmM5aXJfcXprdG0wQVNZdExOcVdIZmtucFplY0FiQzFBUWtuZHFON2tvdXp5eFZxeXN3VnN1WXYyNlgwVWhRS04yRkR0blJoWElyN2d0VlN2RExZbk9oSWVNSGMwQlJ6SHNMYmdIdWwtb3h3Q1JaQTkyV0pWbVBXMWlQSWN5LXdKQdIB3AFBVV95cUxQa1REVUNWeno1cjNKbzRmYURjMFNnN3J4WWVXZVFxOWNValMxMWROSkY2LWVlVTFfR0ZBVjRiWFRvTV9mUmxhNGVCTWlwVXMwelN6UHNoaHZLTnZVQnloNnFLSV83eGNBY0s2djRrOUFFbzZyQ29TWHdCLThaaXpuUmVEcGNhcDM5NF9SS1JMa09iY0l0S0dEYzJzOUhHMXN5RkdjYXZVS1lEZHdtVDc0WG81T3phX1BPY2JzajdCbDdYeG9HdzlMcW9Ja1J6WG9WVGdHRzJPVnAxcTRt?oc=5",
-        "score": -2,
+        "title": "Stock market crash: Nifty 50 dips 125 points, Sensex below 84,000; RIL, HCL Tech, Infosys, Canara Bank among major drags",
+        "source": "Livemint",
+        "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNbXRlUkVKcW10akxfdmpjbTl0NjhDRWY0TUlHTVBEQUdRZjlvaUx2WlB3RXFjWEJZX2Y1endLT21TT2l0THc4dE5IaEYzUFNhYkQ3SGIyN3l2ekxGdndZNXdBb1dQR2tLVFN5SDRNbS1fLXk3T0szelhydDdnU3ZtSXFabjlwTVBmVzhjMER1a3ppVVJGVnFMVTRxZkdDbDdXSHhsSXBOd1cyY1V6T29aY3VJdGFNWWg1RW43a3RSYXVoVEVycTZQbzFpaXFCelZSU0tZT0owak9Xa0RBWW9LUmpGWURZRndoZWlNVkpXNlh3SlAzR1pmS21FanZGVkt4aThJLWY2Zk10OUdPNjdEdlNR0gGXAkFVX3lxTE8zYXJ6NnFzcGNVOXJfalRsbmpRTVJMSTkwVmRra2g2N3hLQjJUQzFKZnBXek9Pc3J0MDQzV1V4TlpDakpCakJ0QmFzeU5rbU5PYmVYd2UxdFZ2U29ZU0dDRXpEaDk5X2F6Rl9xaTdPVUJOaGltZmlVNnJVWExBS3QxZ2R5aHVlX1RDUUpWR1duU0hBVHhtenR1M0ZUTk9vRmpzRG1iSGk5Y01pT1NmNHNVS0d3VzBCYk1lM0dnRnNXb3dVX3Y2LU8zQmh6bC1lMURYRHRvQ2RsTGRnMHJsdHdteXNxaEQ5TTB6SF9IdzdVM2lrMGFISXhuWTRuSTBsT3hQeERSOURJMW1zbThqZ0ljaHY3bDhmUQ?oc=5",
+        "score": -4,
         "impact": "नकारात्मक असर",
-        "age_h": 1.9
+        "age_h": 2.1
       },
       {
         "topic": "भारतीय बाज़ार",
-        "title": "Why Is Share Market Falling Today? Know Key Reasons Behind Sensex, Nifty Decline On December 16",
-        "source": "News18",
-        "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPcVp1c2N5ZmVMcUhBX2FhUFp6WlBRSnh2aktuSVk5Q0R3WDgxc0dYMlJlcS1na1k1ZnJWRWQtUkNaTV9rdTBpb2JRSERqekRMSzNyeGNEWnM5VXZiUFFzVGh3UFdBWDVqeDc3VW5vcG1jMEdDX1NSUWk2OFZzNlpoRk1NV1ZmU1E0YTd6QW8zRllDMWR4UGZrX1N3SlR5d2RDWGxoVHJvQWk1RmUyY1lNRm5yemM1TzZwT0hEQnEyVms4WWhvRExZemExOXJKVUVnTUFwMUdyc2pGUFRLMWx2V9IB5gFBVV95cUxNY0FkM1lqUWZucnV2Uy11V3dEQlRzWHV3b3RzMnVoTkozMF93YWVuZWRaWm9aTFd4am95TkZVNEpPZ1FfM1ZvSGVoQ3lQcHl2aTJXV25CZ3R0ejN1TzlRT0JIVlJEX1UwdFlfeDhUTXBHLTlfdE9EUDBHdzZqanpHbUc5cldxQzNoLXhjLVRlWHo3SXdUR3NUSTJZdGM3REhBMUlrNGdRWHd4dXFzU0Q3NUJib0ZibkNwMzBlQ3dCanU3TW9zU0FOY0ppX2ZFREZna1dMbENaQ1JWWlFkNUd2dmcyX0NOUQ?oc=5",
-        "score": -2,
-        "impact": "नकारात्मक असर",
-        "age_h": 2.0
-      },
-      {
-        "topic": "कच्चा तेल",
-        "title": "Rupee Strengthens to 91.93 Against US Dollar as Falling Oil Prices and Foreign Inflows Support Gains",
-        "source": "Kotak Neo",
-        "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPYm1IYmRieVJaaDNPbGtpY3FDZFB6WXFJWUprOUFQcjJMNEpLM05TSEFHcnhadm9obC1qdGwtal9oZEZBVjJleGF5Zm1lS0FibzhWSDctV3ppcTZwU19oYmJQbjRLc3haTjMwYlV1SHdlWVV4LUFydnZKWmotRWpZcDV6dXBGQnFtMEd3OXZxTG5RWGRaeUxrS3p4M0RfeG9xblY1ZHUybW1KeFhQdnlTRHA1VTFRd2UzUUJ3MFlPZjhLZlUwWFppR2F6TWRGNFFvMlYxUWF2NzNHa2hQQXg4?oc=5",
-        "score": 0,
-        "impact": "तटस्थ",
-        "age_h": 2.2
+        "title": "Data Patterns surges 7% in weak market; what's driving defence stock?",
+        "source": "Business Standard",
+        "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPMmg1UlAzWGFUek96b25SYl82cW9ucXBxUXRzWVRZZEUzcl9SMURvdzJfN3lMWjM4WHlsejdESEF4NXVhb2E1bVJ0OS1nSnl0MzVtSGJybXRvbnRJUmNsV0RVV1cybE5jN214MVhhVmVPM0MtQzRWSndESVMtbk5fbk9WMllFcDdKUndYLVc2TlN0OENJeDJpTkRCcVNPbUtMYVRSVmlCb1otMTZkbk92Ym5ySDVacXVOakt5M2ctRnlsNDZGVWNLTTNqcDBHX05IMG9B?oc=5",
+        "score": 2,
+        "impact": "सकारात्मक असर",
+        "age_h": 2.1
       },
       {
         "topic": "कच्चा तेल",
@@ -66162,11 +66171,11 @@
       },
       {
         "topic": "भारतीय बाज़ार",
-        "title": "Why Markets Are Falling Today? Sensex Slides 800 Points, Nifty Below 25,700; Three Reasons",
-        "source": "NDTV Profit",
-        "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPbGNYNW41QmVnZHFibnNJZUhYdGNzdWtBTm1LZ0dRd3o0MjM4YUpGR2dDcnV5cHRxZVdTZVQ2Zjhkb1B0LU85Y2E3dDJPclhwYmVEU1c4RExOVmRPMGFOYjE2aWpvNXdlbDRYUmphTGw2bk4xT0FFcERtSzVUWDg1Ync1R2xHeVN5UGZKNkl5TWtPZ05mR3RyZGNrdnFXSDJFblJ6VUNLY0dwSUR2YWhwX281NjhLaHZ5bEd2V2ZGVTIwdzZGZ2k4U3g2S3M4YmZJenhhemEteUhmenJadzhjMXlFNnFoRHViUHlhZGxqam9LdXRPS2NWQjRDNTA1RHNKZXF0YVBmZ1A3RkJZeGlqYk5XMkRMbXdKZjF1Z2pHNNIBpwJBVV95cUxObE9tV2VoUWt2a1RNVVVjY1JaVzdpUmpmY043VlZDcGdJZDVGMEMwM0I1OEtGWGEtMEdkQko1ZXAtbkFkNUl0S3ZmeDQtb2hVZEszR3RvamRQMXZ0U1BnQm95Mkxib2plUFNiamFUT19tYTAzMlRFY0FieWVYWmlxdWVRX0hubWRITm1fWWNURWc4M2UzQ2MzZGZLVzNFWDhaMTM1dGQzTVBGMGFHSVBoVmd1RGt1eVBhMjlZWlJfREZVUjNRMURDYkVfa1N4ZVdPLXdrMTMteWg3ZUZZeDlVNWs0cnRHT0lJZnBFUkhnejkxYkd2RGhvRWNDczZURFVlSXZBeV9SYkZDMEdhUk1oYlMzYmpWSGNJemtKNDU4dFZQaG0ydlFn?oc=5",
-        "score": -2,
-        "impact": "नकारात्मक असर",
+        "title": "Sensex Today Tanks 736 points | Nifty Below 25,750 | HCL Tech & Infosys Top Losers",
+        "source": "Equitymaster",
+        "link": "https://news.google.com/rss/articles/CBMiugJBVV95cUxQZkRyMi1YZXN6YXpQd3ZhbnB6Y0RYQzBzd3ZhanJjTjdzc1BKQWwyN1RUUDVlLTY4ejBycV9VLTJmQVQzeWpFamFaek4xZURXUE9OX0puRjdiQnZpLUVWVjBqN2pzMVkwVE9FZldZRXB6emNnc1NSdUJnUDdCRWVnaGt5NnlGZWdXa25PU0pDN3g0UW5Uc1Q5LWZGOHg4M0pMTjdyM0t0ZVNIRWZsalljVGlWYTNJeHFhQkRuRnBic3lmbnh3cmJVMkVGYVZpY0FyUWlmUEVxUVp6bzlvUFEyU1BHWW5BT3RvdlBJYVdtY0lFai1CVi10MFJWWm5YYlRWVFdxTHczS0g0WXZRRnRBTEpEZHNlczQzU001NFhXMldRWVYzYWJ5ZURoSTl2QlpBQTFLcHpSVm0tdw?oc=5",
+        "score": 0,
+        "impact": "तटस्थ",
         "age_h": 2.7
       },
       {
@@ -66180,12 +66189,12 @@
       },
       {
         "topic": "भारतीय बाज़ार",
-        "title": "Why is market falling today? Sensex tumbles over 700 points, Nifty below 25,750. 4 key factors driving D-S",
-        "source": "The Economic Times",
-        "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOU1J5VWd4dm5GRG5fa3YtVnMtR1puV0QtZE5ERzE1a0EwVW1kWWhjdld4NDBtdUdmaXM1VndsekpNTWp1WEFjZEFjOVM1aTloVU9rOXZoRm0yWVA5dEpRYmNPR0tmRlZsRmFSU01GbklIb2ZEUTZGbzJFS0psSUdPTFNWczdpLXd0VXZLX2RvMkxZTXJFaUVGQ0F6NHJXVG41OUE2MWhCTFNtbVdpN1gtYXZvQ280OVFJVmlwcldodUlmaDd5R2t0aGZJcllDT1p3YU5BMjR0czAyLVdGYWRYcXNTR3RMSXdUazJ2bUpzSThIeVo1VnotbXFOal9adW9sXzV6YXNFd2ljNF9iR09PNzRB0gGXAkFVX3lxTE1sTXpWYjJaOVhLRE5KeHd5VXlZZTctU1pvOG9xTEt3YjJSZGsycENfaDZTQ1lQR085UEFyMXlHcmFaVjdiaEZEX1hzSk93SmphTHc1Q00tamh2blN2eEZrTG1oTThLWUtwUVNMekxNdTRHbGl1THJlQ2pPX0JzV2Y4T2Vtd1dVS0VZRV9WOURqWnNSZ204TkJrMkQyTWlrVmdNWnRjQ1BFTVVNTF9PM3dzeGRnZjZCWkJ0Z1BkNVp5aFlueUVBRkpXU0FocXU5N1BjcWpmaUs0WGViMDFhTGROMXJoeUtiT3c0djhqUmJUQi1VTzVvMC1acmx4VkFZanpGN2FDOTNRTTV5el9XMWU1RFhpSEdqSQ?oc=5",
-        "score": -3,
+        "title": "Why Markets Are Falling Today? Sensex Slides 800 Points, Nifty Below 25,700; Three Reasons",
+        "source": "NDTV Profit",
+        "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPbGNYNW41QmVnZHFibnNJZUhYdGNzdWtBTm1LZ0dRd3o0MjM4YUpGR2dDcnV5cHRxZVdTZVQ2Zjhkb1B0LU85Y2E3dDJPclhwYmVEU1c4RExOVmRPMGFOYjE2aWpvNXdlbDRYUmphTGw2bk4xT0FFcERtSzVUWDg1Ync1R2xHeVN5UGZKNkl5TWtPZ05mR3RyZGNrdnFXSDJFblJ6VUNLY0dwSUR2YWhwX281NjhLaHZ5bEd2V2ZGVTIwdzZGZ2k4U3g2S3M4YmZJenhhemEteUhmenJadzhjMXlFNnFoRHViUHlhZGxqam9LdXRPS2NWQjRDNTA1RHNKZXF0YVBmZ1A3RkJZeGlqYk5XMkRMbXdKZjF1Z2pHNNIBpwJBVV95cUxObE9tV2VoUWt2a1RNVVVjY1JaVzdpUmpmY043VlZDcGdJZDVGMEMwM0I1OEtGWGEtMEdkQko1ZXAtbkFkNUl0S3ZmeDQtb2hVZEszR3RvamRQMXZ0U1BnQm95Mkxib2plUFNiamFUT19tYTAzMlRFY0FieWVYWmlxdWVRX0hubWRITm1fWWNURWc4M2UzQ2MzZGZLVzNFWDhaMTM1dGQzTVBGMGFHSVBoVmd1RGt1eVBhMjlZWlJfREZVUjNRMURDYkVfa1N4ZVdPLXdrMTMteWg3ZUZZeDlVNWs0cnRHT0lJZnBFUkhnejkxYkd2RGhvRWNDczZURFVlSXZBeV9SYkZDMEdhUk1oYlMzYmpWSGNJemtKNDU4dFZQaG0ydlFn?oc=5",
+        "score": -2,
         "impact": "नकारात्मक असर",
-        "age_h": 2.9
+        "age_h": 2.8
       },
       {
         "topic": "भारतीय बाज़ार",
@@ -66206,26 +66215,17 @@
         "age_h": 3.1
       },
       {
-        "topic": "भारतीय बाज़ार",
-        "title": "Sensex opens nearly 300 points lower, Nifty below 25,900; IT stocks slide",
-        "source": "India Today",
-        "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOX3JiR1ZCblA4QkpMOVJvSW5rVzItUGx6Z0t5QUc3V2d3ekdRNkNKZG1ZQU1lNkZOaUF5XzBUYkJTa2V6VmdrdjJNUXRaZ0dPdldHX0t6UFVUVU1mYUFOaDZIVVpiaU04bDVCbnB4aXJCNmxmaHNiX3Y4Uk9vTGMwWVdVQWxRUnREUmMyTU5NeXdqdHpTcGZ5MGxuYUZlN0dvNWEycXdNczZ0a2w3b2ZBenZzN0JHeTIwSDdtOUVSejg3ZGJzMFVIUXRQWTlNUzNESDhpR3l5VFJmZndZdkNhek1GMVcyWGNlM1Rack9NM3hHZWdxRkFaZFJsN2g4aGpjLWfSAYcCQVVfeXFMUE1UbG1ISTU1WWNoalRrWllITlBoSWNpSWNRTF9sLUh5anctV1d3QzRmeE1EcDhSV0V6S3AzVFdrLU1QN0xRU09FR3pYWGhKYWJoUmJsU29YQzFTZ2ZCOFlRY25vVHUyU0ptaXh3NWs2WlIxaVBfbFNKTEoyZmxTUG5zcV9lZGZkQktaNTJoWTd4QmNzUXA1SzhMT3J1QUh6V0tGVmNIM0pKUWdmWXR1SmRmQVp4OHpFLURNUDhiRjVITjRFVXkxNmc4VzEwemNfSk1RZHljYzAwenRfdWJZbHI4dVdFS0J4MkVqR09CdTlmMXhONVg5bHpXQXgwU05abjVqR2UtWG8?oc=5",
-        "score": -2,
-        "impact": "नकारात्मक असर",
-        "age_h": 3.6
-      },
-      {
-        "topic": "भारतीय बाज़ार",
-        "title": "Stock Market Today: Sensex Down 650 Points, Nifty 50 Near 25,750; Bank of Maharashtra Cracks 10%, Syngene 5%",
-        "source": "NDTV Profit",
-        "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQRF9CVUtvZ2k5NG9VdXh1ZGYtcVVTMlAyeWtTOHE5OW9MQ3ozS1Z4eE1pTVV0ZFFCNjk1MUhIaEd6NmVGVXI3bG91cWdWQ1VROHdMSFNvWTk5djBNT1p0MHJZcS1Rb3F0MldJV1RjaDk2WVpUSU1yZThMTHM5eWQtcDhMd25FX2NtaEdqUXBwdDJfVENTT3BXbHBFc3RBdkF5TVd1enNlWUlNQW5JT010anhOMWR5bEZSY0lTS3QwVFBTcUxjaHNJYlphOXpFOFY5cHA1b3plWERMZGlBbEdaNlNMd2RTRC1BX0lQU3VsclBzUDl1dF83MHJsa3E5d05wZDdpWVNXR0RBcUtw0gGUAkFVX3lxTE1FLURrOWkwbjZqaXNzbEpWQlViSFhITmVpc2s3VzhES0JFcWxCdVA3VGdIbXVyemZKRjZxMVpKOUd3QmdZQmZ0Q1paSklyZGhOYWIzQ1ZjTldpaTgxeV8wWmZGSWduQS1LVVhRNTNxT2JGWmJrWlVLTUxha01kdTJveE9ZQnc2WFhtTE9CYXZpLXVaMmc5cE91WldJOWpQSVZsaWRqdGdpTkhQd1AzRWtOMEdlQ2dsMEI5eU9VMXJMcjJ0ZVhkYUx5WjlLZ2VqcGVwZDJsVm1GTmo3TER6d081aXNCb21iT0luN3ZuQlNBUkFhaFY0SU1Bc0FUN2gxYW51VWk0cnN4SG5HNTdPdi1JT3FENQ?oc=5",
+        "topic": "अमेरिकी Fed और ब्याज दर",
+        "title": "Indonesian Rupiah moves little ahead of BI interest rate decision",
+        "source": "FXStreet",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQV9SNFlmb3NyNFM1MW1YbTVlOVh3TlpvSTB1QklPQ01YYTVJOFVyNl9KN24ta3laV2ZYejdacnlUaFc2bTlMVl83ajVWaUFycWFLVUVvbktQWE9CS1BwM1pfejRCajgyWmk4SzAxOWxIVUoweU9tNjFlR09jS095V1FvU3dkTnZRN1VIdEVXQ0dmQlB4V1dsVVcxVGQ1Qm0zNEZDS2VNZlJ1bDBH?oc=5",
         "score": 0,
         "impact": "तटस्थ",
-        "age_h": 3.7
+        "age_h": 3.6
       }
     ],
     "stale": false,
-    "as_of": "2026-12-16T07:26Z"
+    "as_of": "2026-12-16T07:27Z"
   },
   "trends": {
     "ok": false,
@@ -66673,12 +66673,12 @@
           {
             "start": "2026-12-10T03:30:00Z",
             "end": "2026-12-10T04:00:00Z",
-            "open": 25899.8008,
+            "open": 25891.3008,
             "high": 25997.3008,
             "low": 25832.6504,
-            "close": 25988.9492,
+            "close": 25989.25,
             "volume": 0.0,
-            "change_pct": 0.3442,
+            "change_pct": 0.3783,
             "direction": 1
           },
           {
@@ -66698,20 +66698,20 @@
             "open": 25884.1504,
             "high": 25939.0,
             "low": 25864.75,
-            "close": 25866.3496,
+            "close": 25866.0996,
             "volume": 0.0,
-            "change_pct": -0.0688,
+            "change_pct": -0.0697,
             "direction": -1
           },
           {
             "start": "2026-12-10T05:00:00Z",
             "end": "2026-12-10T05:30:00Z",
-            "open": 25877.5508,
+            "open": 25868.1992,
             "high": 25895.3008,
             "low": 25854.1504,
             "close": 25881.0508,
             "volume": 0.0,
-            "change_pct": 0.0135,
+            "change_pct": 0.0497,
             "direction": 1
           },
           {
@@ -66720,9 +66720,9 @@
             "open": 25882.0,
             "high": 25887.5996,
             "low": 25848.0996,
-            "close": 25854.8008,
+            "close": 25855.3008,
             "volume": 0.0,
-            "change_pct": -0.1051,
+            "change_pct": -0.1032,
             "direction": -1
           },
           {
@@ -66739,12 +66739,12 @@
           {
             "start": "2026-12-10T06:30:00Z",
             "end": "2026-12-10T07:00:00Z",
-            "open": 25860.25,
+            "open": 25868.5996,
             "high": 25895.4004,
             "low": 25850.8496,
             "close": 25854.1992,
             "volume": 0.0,
-            "change_pct": -0.0234,
+            "change_pct": -0.0557,
             "direction": -1
           },
           {
@@ -66753,9 +66753,9 @@
             "open": 25856.5996,
             "high": 25867.5508,
             "low": 25827.1992,
-            "close": 25842.75,
+            "close": 25842.4492,
             "volume": 0.0,
-            "change_pct": -0.0536,
+            "change_pct": -0.0547,
             "direction": -1
           },
           {
@@ -66940,20 +66940,20 @@
             "open": 25911.5996,
             "high": 25941.1504,
             "low": 25885.1504,
-            "close": 25918.8496,
+            "close": 25919.0508,
             "volume": 0.0,
-            "change_pct": 0.028,
+            "change_pct": 0.0288,
             "direction": 1
           },
           {
             "start": "2026-12-11T09:30:00Z",
             "end": "2026-12-11T10:00:00Z",
-            "open": 25920.0508,
+            "open": 25918.6504,
             "high": 25953.9004,
             "low": 25901.1992,
             "close": 25942.5508,
             "volume": 0.0,
-            "change_pct": 0.0868,
+            "change_pct": 0.0922,
             "direction": 1
           },
           {
@@ -66984,9 +66984,9 @@
             "open": 25911.25,
             "high": 25947.4004,
             "low": 25878.5,
-            "close": 25935.0996,
+            "close": 25934.8496,
             "volume": 0.0,
-            "change_pct": 0.092,
+            "change_pct": 0.0911,
             "direction": 1
           },
           {
@@ -67014,12 +67014,12 @@
           {
             "start": "2026-12-14T06:00:00Z",
             "end": "2026-12-14T06:30:00Z",
-            "open": 25893.0,
+            "open": 25893.0996,
             "high": 25907.8496,
             "low": 25856.0508,
             "close": 25856.5508,
             "volume": 0.0,
-            "change_pct": -0.1408,
+            "change_pct": -0.1412,
             "direction": -1
           },
           {
@@ -67058,23 +67058,23 @@
           {
             "start": "2026-12-14T08:00:00Z",
             "end": "2026-12-14T08:30:00Z",
-            "open": 25846.6992,
+            "open": 25847.0,
             "high": 25888.75,
             "low": 25846.4492,
             "close": 25866.4004,
             "volume": 0.0,
-            "change_pct": 0.0762,
+            "change_pct": 0.0751,
             "direction": 1
           },
           {
             "start": "2026-12-14T08:30:00Z",
             "end": "2026-12-14T09:00:00Z",
-            "open": 25867.25,
+            "open": 25867.8496,
             "high": 25873.0508,
             "low": 25818.4004,
             "close": 25836.25,
             "volume": 0.0,
-            "change_pct": -0.1198,
+            "change_pct": -0.1222,
             "direction": -1
           },
           {
@@ -67190,12 +67190,12 @@
           {
             "start": "2026-12-15T07:30:00Z",
             "end": "2026-12-15T08:00:00Z",
-            "open": 25936.8008,
+            "open": 25937.6992,
             "high": 26001.0,
             "low": 25929.1504,
             "close": 25972.8496,
             "volume": 0.0,
-            "change_pct": 0.139,
+            "change_pct": 0.1355,
             "direction": 1
           },
           {
@@ -67212,12 +67212,12 @@
           {
             "start": "2026-12-15T08:30:00Z",
             "end": "2026-12-15T09:00:00Z",
-            "open": 25970.5996,
+            "open": 25962.9492,
             "high": 25973.3008,
             "low": 25921.6992,
             "close": 25944.1504,
             "volume": 0.0,
-            "change_pct": -0.1018,
+            "change_pct": -0.0724,
             "direction": -1
           },
           {
@@ -67237,9 +67237,9 @@
             "open": 25921.4004,
             "high": 25945.3496,
             "low": 25891.4004,
-            "close": 25939.5508,
+            "close": 25939.25,
             "volume": 0.0,
-            "change_pct": 0.07,
+            "change_pct": 0.0689,
             "direction": 1
           },
           {
@@ -67256,23 +67256,23 @@
           {
             "start": "2026-12-16T04:00:00Z",
             "end": "2026-12-16T04:30:00Z",
-            "open": 25812.1992,
+            "open": 25813.5508,
             "high": 25826.9004,
             "low": 25695.75,
             "close": 25752.3008,
             "volume": 0.0,
-            "change_pct": -0.2321,
+            "change_pct": -0.2373,
             "direction": -1
           },
           {
             "start": "2026-12-16T04:30:00Z",
             "end": "2026-12-16T05:00:00Z",
-            "open": 25752.8496,
+            "open": 25752.4004,
             "high": 25812.1992,
             "low": 25745.25,
             "close": 25791.1992,
             "volume": 0.0,
-            "change_pct": 0.1489,
+            "change_pct": 0.1507,
             "direction": 1
           },
           {
@@ -67335,16 +67335,16 @@
           "open": 63456.3516,
           "high": 63481.3984,
           "low": 63143.6016,
-          "close": 63162.8008,
+          "close": 63161.25,
           "volume": 0.0,
-          "change_pct": -0.4626,
+          "change_pct": -0.465,
           "direction": -1
         },
         "session_open_close": {
           "market_date": "2026-12-16",
           "open": 63828.5,
-          "latest_close": 63162.8008,
-          "change_pct": -1.0429,
+          "latest_close": 63161.25,
+          "change_pct": -1.0454,
           "direction": -1,
           "status": "in_progress",
           "last_bar_end": "2026-12-16T07:00:00Z",
@@ -67497,12 +67497,12 @@
           {
             "start": "2026-12-11T03:30:00Z",
             "end": "2026-12-11T04:00:00Z",
-            "open": 63531.5508,
+            "open": 63522.8984,
             "high": 63938.3984,
             "low": 63456.4492,
             "close": 63653.3008,
             "volume": 0.0,
-            "change_pct": 0.1916,
+            "change_pct": 0.2053,
             "direction": 1
           },
           {
@@ -67533,9 +67533,9 @@
             "open": 63576.1016,
             "high": 63649.0,
             "low": 63510.1484,
-            "close": 63598.5508,
+            "close": 63598.6992,
             "volume": 0.0,
-            "change_pct": 0.0353,
+            "change_pct": 0.0355,
             "direction": 1
           },
           {
@@ -67552,12 +67552,12 @@
           {
             "start": "2026-12-11T06:00:00Z",
             "end": "2026-12-11T06:30:00Z",
-            "open": 63554.0,
+            "open": 63552.3008,
             "high": 63713.1992,
             "low": 63537.1484,
             "close": 63598.3516,
             "volume": 0.0,
-            "change_pct": 0.0698,
+            "change_pct": 0.0725,
             "direction": 1
           },
           {
@@ -67599,9 +67599,9 @@
             "open": 64292.25,
             "high": 64393.6016,
             "low": 64244.9492,
-            "close": 64319.0,
+            "close": 64321.4492,
             "volume": 0.0,
-            "change_pct": 0.0416,
+            "change_pct": 0.0454,
             "direction": 1
           },
           {
@@ -67618,12 +67618,12 @@
           {
             "start": "2026-12-11T09:00:00Z",
             "end": "2026-12-11T09:30:00Z",
-            "open": 64454.1484,
+            "open": 64452.3516,
             "high": 64521.25,
             "low": 64362.1484,
             "close": 64457.25,
             "volume": 0.0,
-            "change_pct": 0.0048,
+            "change_pct": 0.0076,
             "direction": 1
           },
           {
@@ -67654,21 +67654,21 @@
             "open": 64429.0,
             "high": 64461.1992,
             "low": 64288.8008,
-            "close": 64320.6016,
+            "close": 64322.5508,
             "volume": 0.0,
-            "change_pct": -0.1682,
+            "change_pct": -0.1652,
             "direction": -1
           },
           {
             "start": "2026-12-14T04:30:00Z",
             "end": "2026-12-14T05:00:00Z",
-            "open": 64324.6016,
+            "open": 64275.3516,
             "high": 64390.6992,
             "low": 64223.8516,
             "close": 64283.6016,
             "volume": 0.0,
-            "change_pct": -0.0637,
-            "direction": -1
+            "change_pct": 0.0128,
+            "direction": 1
           },
           {
             "start": "2026-12-14T05:00:00Z",
@@ -67695,12 +67695,12 @@
           {
             "start": "2026-12-14T06:00:00Z",
             "end": "2026-12-14T06:30:00Z",
-            "open": 64164.1016,
+            "open": 64167.8984,
             "high": 64213.75,
             "low": 64052.1992,
             "close": 64069.1484,
             "volume": 0.0,
-            "change_pct": -0.148,
+            "change_pct": -0.1539,
             "direction": -1
           },
           {
@@ -67709,9 +67709,9 @@
             "open": 64067.3008,
             "high": 64070.0,
             "low": 63900.0508,
-            "close": 64029.3008,
+            "close": 64031.1992,
             "volume": 0.0,
-            "change_pct": -0.0593,
+            "change_pct": -0.0563,
             "direction": -1
           },
           {
@@ -67731,9 +67731,9 @@
             "open": 64096.25,
             "high": 64151.8516,
             "low": 64063.6992,
-            "close": 64080.6016,
+            "close": 64079.6484,
             "volume": 0.0,
-            "change_pct": -0.0244,
+            "change_pct": -0.0259,
             "direction": -1
           },
           {
@@ -67772,12 +67772,12 @@
           {
             "start": "2026-12-14T09:30:00Z",
             "end": "2026-12-14T10:00:00Z",
-            "open": 64179.6016,
+            "open": 64184.8516,
             "high": 64245.3984,
             "low": 64116.8516,
             "close": 64241.6016,
             "volume": 0.0,
-            "change_pct": 0.0966,
+            "change_pct": 0.0884,
             "direction": 1
           },
           {
@@ -67995,9 +67995,9 @@
             "open": 63456.3516,
             "high": 63481.3984,
             "low": 63143.6016,
-            "close": 63162.8008,
+            "close": 63161.25,
             "volume": 0.0,
-            "change_pct": -0.4626,
+            "change_pct": -0.465,
             "direction": -1
           }
         ]
