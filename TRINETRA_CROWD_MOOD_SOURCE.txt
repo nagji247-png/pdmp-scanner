@@ -1,0 +1,54 @@
+TRINETRA CROWD MOOD — APPROVED GOOGLE TRENDS SOURCE
+Scope: NIFTY / Sensex Indian share-market crowd sentiment only.
+Timeframe: now 1-d (last 24 hours).
+Total: 35 phrases in 10 Google Trends groups (one NIFTY/Sensex anchor group + nine mixed-direction phrase groups).
+Google Trends payload limit: 5 terms; each phrase group contains at most four phrases plus the NIFTY anchor.
+
+BULLISH (17)
+market rally
+market recovery
+nifty breakout
+stock market gains
+निफ्टी में तेजी
+nifty rally
+sensex rally
+stocks to buy
+सेंसेक्स में तेजी
+निफ्टी ऊपर जाएगा
+शेयर खरीदने चाहिए
+stock market rally
+nifty record high
+share market tezi
+market upar jayega
+Nifty buy on dip
+kya share market upar jayega
+
+BEARISH (17)
+market fall
+market crash
+market correction
+बाजार में गिरावट
+शेयर बाजार में गिरावट
+बाजार में बिकवाली
+nifty correction
+sensex correction
+nifty sell on rise
+sensex crash
+तेजी पर बिकवाली
+सेंसेक्स में भारी गिरावट
+stock market crash
+nifty fall
+market girawat
+शेयर बाज़ार गिरावट
+kya share market girega
+
+NEUTRAL (1)
+nifty today
+
+SCORING RULES
+- Each phrase contributes its observed NIFTY-anchor-relative search weight to its approved direction.
+- Neutral contributes only to the Neutral percentage.
+- Directional Bullish/Bearish mood is normalized using Bullish + Bearish weights only; Neutral is excluded.
+- The two market questions are part of the main 35-phrase scan and must not trigger a separate Google Trends request or a second score.
+- Do not add Gold, Silver, Crude Oil, Bitcoin, 7-day queries, or extra polling.
+- Keep the existing IST schedule: 07:30, 09:30, 11:30, 13:30, 20:30.
