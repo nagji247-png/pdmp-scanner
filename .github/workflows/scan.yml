@@ -1,5 +1,5 @@
 name: PDMP Scan
-run-name: PDMP Scan - ${{ github.event.schedule == '0 2 * * *' && 'Google Trends 07:30 IST' || github.event.schedule == '0 4 * * *' && 'Google Trends 09:30 IST' || github.event.schedule == '0 6 * * *' && 'Google Trends 11:30 IST' || github.event.schedule == '0 8 * * *' && 'Google Trends 13:30 IST' || github.event.schedule == '0 15 * * *' && 'Google Trends 20:30 IST' || github.event_name == 'workflow_dispatch' && 'Manual PDMP + Google Trends' || github.event_name == 'repository_dispatch' && 'Watchdog data refresh' || github.event_name == 'workflow_run' && 'EOD archive refresh' || github.event_name == 'schedule' && 'Scheduled PDMP data refresh' || github.event_name }}
+run-name: ${{ github.event_name == 'workflow_dispatch' && 'Manual PDMP + Google Trends' || github.event_name == 'repository_dispatch' && 'Watchdog data refresh' || github.event_name == 'workflow_run' && 'EOD archive refresh' || github.event_name == 'schedule' && 'Scheduled PDMP scan (slot verified from actual start time)' || github.event_name }}
 
 on:
   # कोड/स्कैन वर्कफ़्लो बदलने पर तुरंत एक सत्यापन स्कैन चलाएँ।
@@ -255,6 +255,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
+          WORKFLOW_STARTED_AT: ${{ steps.workflow_start.outputs.started_at }}
         shell: bash
         run: |
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
@@ -263,22 +264,37 @@ jobs:
             echo "PDMP manual run: Google Trends scan enabled; Google Trends scan will run immediately without assigning a scheduled slot."
             exit 0
           fi
+
+          # Only a Google Trends cron event may claim a Trends slot. GitHub's
+          # event.schedule label can disagree with run_started_at; resolve the
+          # intended slot from the actual workflow start in Asia/Kolkata.
           case "$EVENT_SCHEDULE" in
-            "0 2 * * *") slot="0730" ;;
-            "0 4 * * *") slot="0930" ;;
-            "0 6 * * *") slot="1130" ;;
-            "0 8 * * *") slot="1330" ;;
-            "0 15 * * *") slot="2030" ;;
+            "0 2 * * *"|"0 4 * * *"|"0 6 * * *"|"0 8 * * *"|"0 15 * * *")
+              actual_ist="$(TZ=Asia/Kolkata date -d "$WORKFLOW_STARTED_AT" +%H%M)"
+              slot=""
+              for candidate in 0730 0930 1130 1330 2030; do
+                slot_hour=$((10#${candidate:0:2}))
+                slot_minute=$((10#${candidate:2:2}))
+                actual_hour=$((10#${actual_ist:0:2}))
+                actual_minute=$((10#${actual_ist:2:2}))
+                delta=$(( (actual_hour * 60 + actual_minute) - (slot_hour * 60 + slot_minute) ))
+                if (( delta >= 0 && delta <= 25 )); then
+                  slot="$candidate"
+                  break
+                fi
+              done
+              ;;
             *) slot="" ;;
           esac
+
           if [[ -n "$slot" ]]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
             echo "slot=$slot" >> "$GITHUB_OUTPUT"
-            echo "PDMP scheduled Google Trends scan enabled for IST slot $slot."
+            echo "PDMP scheduled Google Trends scan enabled for actual IST slot $slot (workflow start $WORKFLOW_STARTED_AT; event cron $EVENT_SCHEDULE)."
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
             echo "slot=" >> "$GITHUB_OUTPUT"
-            echo "Regular PDMP refresh: Google Trends scan not requested."
+            echo "Regular PDMP refresh: Google Trends scan not requested; event cron=$EVENT_SCHEDULE actual_start=$WORKFLOW_STARTED_AT."
           fi
       - name: Run PDMP scan
         env:
