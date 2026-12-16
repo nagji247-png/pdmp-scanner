@@ -1554,20 +1554,10 @@ function isRecoveredManualReadingVisible(reading, now = new Date()) {
   if (!reading || reading.available !== true || reading.scan_status !== "success") return false;
   const stamp = Date.parse(reading.source_data_time || "");
   if (!Number.isFinite(stamp) || stamp > now.getTime() + 5 * 60 * 1000) return false;
-  const slots = [450, 570, 690, 810, 1230];
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
-  }).formatToParts(new Date(stamp));
-  const get = type => Number(parts.find(item => item.type === type).value);
-  const readingMinute = get("hour") * 60 + get("minute");
-  const nextMinute = slots.find(minute => minute > readingMinute);
-  const day = new Date(Date.UTC(get("year"), get("month") - 1, get("day") + (nextMinute == null ? 1 : 0)));
-  const boundaryMinute = nextMinute == null ? slots[0] : nextMinute;
-  const boundary = Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(),
-    Math.floor(boundaryMinute / 60), boundaryMinute % 60) - 330 * 60 * 1000;
-  // Historical recovery is a manual reading: retain it only until the next scheduled slot.
-  return now.getTime() < boundary;
+  // Keep the recovered successful reading visible until a later scheduled/manual
+  // scan publishes a replacement. A failed scan replaces crowd_mood and removes
+  // this recovery payload, so clock boundaries alone must not hide it.
+  return true;
 }
 
 function renderCrowd(data) {
