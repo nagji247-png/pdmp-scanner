@@ -1670,11 +1670,11 @@ function renderTrapDetector(data) {
   const bear = Number(t.trap_combined_bearish_pct);
   const valid = t.ok === true && !t.stale && qFresh && mainFresh
     && t.combined_ok === true
-    && t.trap_basis === "equal_weight_main_directional_split_and_question_pair_directional_split"
+    && t.trap_basis === "single_35_phrase_directional_scan"
     && [bull, bear].every(value => Number.isFinite(value) && value >= 0 && value <= 100)
     && Math.abs(bull + bear - 100) <= 0.2;
   if (!valid) {
-    box.innerHTML = '<div class="warn">तीनों खोज-हिस्सों और दोनों सवालों का ताज़ा डेटा उपलब्ध नहीं है।</div>';
+    box.innerHTML = '<div class="warn">एक ही 35-keyword स्कैन का सत्यापित डेटा उपलब्ध नहीं है।</div>';
     return;
   }
   const direction = bull > bear ? "BULLISH" : bear > bull ? "BEARISH" : "NEUTRAL";
