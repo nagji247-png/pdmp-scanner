@@ -51,15 +51,15 @@
     var footer = panel.querySelector("#mmi-footer-text");
     if (footer) {
       footer.textContent = snapshot.score_status === "research_calculated"
-        ? "23 साझा ट्रेडिंग सत्रों के ऐतिहासिक डेटा पर आधारित"
-        : "बाज़ार का मूड: 23 साझा सत्रों का पूरा डेटा लंबित";
+        ? "22 साझा ट्रेडिंग सत्रों के ऐतिहासिक डेटा पर आधारित"
+        : "बाज़ार का मूड: 22 साझा सत्रों का पूरा डेटा लंबित";
     }
     var source = panel.querySelector(".source-value");
     if (source) source.textContent = "NSE / BSE आधिकारिक EOD · " + (snapshot.aligned_session || "तारीख मिलान लंबित");
     var notes = panel.querySelectorAll(".mmi-pending-note");
     if (notes[0]) notes[0].textContent = snapshot.score_status === "research_calculated"
-      ? "● 23 साझा सत्रों के ऐतिहासिक NSE / BSE डेटा से गणना"
-      : "● 23 साझा सत्रों का डेटा उपलब्ध होने पर स्कोर दिखेगा।";
+      ? "● 22 साझा सत्रों के ऐतिहासिक NSE / BSE डेटा से गणना"
+      : "● 22 साझा सत्रों का डेटा उपलब्ध होने पर स्कोर दिखेगा।";
   }
 
   fetch("market_mood_index.json?v=" + Date.now(), { cache: "no-store" })
