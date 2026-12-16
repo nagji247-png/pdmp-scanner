@@ -1698,10 +1698,10 @@ function renderTrapDetector(data) {
     (direction === "BULLISH" ? "#00C78A" : direction === "BEARISH" ? "#FF525F" : "#FFB000") +
     '">' + title + '</div>' +
     '<div class="mood-split" style="flex-wrap:wrap;gap:6px;margin-top:7px">' +
-    '<span class="pos">संयुक्त BULLISH ' + bull.toFixed(1) + '%</span>' +
-    '<span class="neg">संयुक्त BEARISH ' + bear.toFixed(1) + '%</span>' +
+    '<span class="pos">दिशात्मक BULLISH ' + bull.toFixed(1) + '%</span>' +
+    '<span class="neg">दिशात्मक BEARISH ' + bear.toFixed(1) + '%</span>' +
     '</div><div class="sub">स्रोत समय: ' + esc(istTime(t.source_data_time)) + ' IST · वही सफल Google Trends स्कैन जो बाकी दोनों सेक्शन में है।</div>' +
-    '<div class="sub">गणना: मुख्य Crowd Mood का दिशात्मक अनुपात 50% + दोनों सवालों का अनुपात 50%। 70% सीमा इसी संयुक्त दिशात्मक अनुपात पर लागू है।</div>';
+    '<div class="sub">गणना: सभी 35 phrases एक ही स्कैन में गिने जाते हैं। Neutral केवल Neutral प्रतिशत में; दिशात्मक अनुपात में Neutral शामिल नहीं। सवाल अलग से दोबारा नहीं जोड़े जाते। 70% सीमा दिशात्मक अनुपात पर लागू है।</div>';
 }
 
 function renderFlow(f) {
