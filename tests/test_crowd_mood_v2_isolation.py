@@ -126,8 +126,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             "bull_score_pct": 0.5, "bear_score_pct": 0.6, "neutral_score_pct": 98.9,
         }
         highlights = {"ok": True, "items": [
-            {"term": "kya share market girega", "direction": "bearish", "interest": 8.0},
-            {"term": "kya share market upar jayega", "direction": "bullish", "interest": 10.0},
+            {"term": "kya share market girega", "direction": "bearish", "interest": 72},
+            {"term": "kya share market upar jayega", "direction": "bullish", "interest": 38},
         ]}
         result = crowd._combined_question_score({}, highlights, legacy)
         self.assertTrue(result["combined_ok"])
@@ -416,7 +416,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("t.trap_combined_bullish_pct", trap_render)
         self.assertIn("single_35_phrase_directional_scan", trap_render)
         self.assertIn("hasCombinedThreeWay", trends_render)
-        self.assertIn("equal_weight_three_way_search_mix_and_question_interest", trends_render)
+        self.assertIn("single_35_phrase_scan_including_market_questions", trends_render)
         self.assertNotIn("equal_weight_main_crowd_and_question_relative_interest", trap_render)
         self.assertNotIn("NEUTRAL खोज हिस्सा", crowd_render)
 
