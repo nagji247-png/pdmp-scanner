@@ -1584,6 +1584,8 @@ function renderCrowd(data) {
     const qh = t.question_highlights || {};
     const qStamp = Date.parse(qh.source_data_time || "");
     const qFresh = qh.ok === true && qh.source_timeframe === "now 1-d"
+      && qh.basis === "same_35_phrase_scan_no_additional_google_trends_request"
+      && qh.source_data_time === t.source_data_time
       && qh.anchor === "nifty" && Number.isFinite(qStamp)
       && qStamp <= Date.now() + 5 * 60 * 1000
       && Array.isArray(qh.items) && qh.items.length === 2;
@@ -1597,6 +1599,7 @@ function renderCrowd(data) {
     const qBullWidth = qMax > 0 ? qBullValue / qMax * 100 : 0;
     const questionHtml = qBear && qBull && [qBearValue, qBullValue].every(value => Number.isFinite(value) && value >= 0)
       ? `<div style="margin-top:12px" class="sub">🔎 भीड़ के सवाल · Google Trends रुचि सूचकांक</div>
+        <div class="sub" style="margin-top:3px">दोनों सवाल इसी 35-keyword स्कैन से · अलग API Request नहीं</div>
         <div style="margin-top:9px">
           <div style="margin-bottom:3px;font-weight:800" class="neg">🔴 बाजार गिरने का डर</div>
           <div class="mood-split" style="justify-content:space-between;gap:6px;align-items:center">
@@ -1657,7 +1660,9 @@ function renderTrapDetector(data) {
   const qFresh = sharedTrendsVisible && t.ok === true && !t.stale
     && Number.isFinite(Date.parse(t.source_data_time || ""))
     && qh.ok === true && qh.source_timeframe === "now 1-d"
-    && qh.anchor === "nifty" && Number.isFinite(qStamp)
+    && qh.basis === "same_35_phrase_scan_no_additional_google_trends_request"
+      && qh.source_data_time === t.source_data_time
+      && qh.anchor === "nifty" && Number.isFinite(qStamp)
     && qStamp <= Date.now() + 5 * 60 * 1000
     && Array.isArray(qh.items) && qh.items.length === 2;
   const mainValues = [legacy.bull_score_pct, legacy.bear_score_pct, legacy.neutral_score_pct].map(Number);
@@ -2079,6 +2084,8 @@ function renderTrends(t, combinedMood) {
   const questionFresh = !!combinedMood && combinedMood.ok === true && !combinedMood.stale
     && Number.isFinite(Date.parse(combinedMood.source_data_time || ""))
     && questionData.ok === true && questionData.source_timeframe === "now 1-d"
+    && questionData.basis === "same_35_phrase_scan_no_additional_google_trends_request"
+    && questionData.source_data_time === combinedMood.source_data_time
     && questionData.anchor === "nifty" && Number.isFinite(questionStamp)
     && questionStamp <= Date.now() + 5 * 60 * 1000
     && Array.isArray(questionData.items) && questionData.items.length === 2;
