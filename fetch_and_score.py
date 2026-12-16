@@ -5038,6 +5038,7 @@ def _trends_once(timeframe="now 1-d", recent_points=24):
         + [(term, "bear") for term in BEAR_TERMS]
         + [(term, "neutral") for term in NEUTRAL_TERMS]
     )
+    approved_directions = {term.casefold(): direction for term, direction in phrase_terms}
     for group_number, records in enumerate(_chunks(phrase_terms, TERM_CHUNK), start=1):
         chunk = [term for term, _direction in records]
         df = _trends_request(py, chunk, timeframe=timeframe)
@@ -5051,12 +5052,11 @@ def _trends_once(timeframe="now 1-d", recent_points=24):
                 "avg_weight": round(max(0.0, average_ratio) * 100, 2),
                 "today_pct": _period_ratio(df, term, today_date_ist.isoformat()),
                 "yesterday_pct": _period_ratio(df, term, yesterday_date_ist.isoformat()),
-                "rising": False, "direction": tq_dir(term)
+                "rising": False, "direction": approved_directions[term.casefold()]
             }
 
-    # Classify each phrase by its actual intent, not merely by the request batch.
-    for item in queries.values():
-        item["direction"] = tq_dir(item["term"])
+    # Keep the approved direction labels. Mixed phrases such as "तेजी पर बिकवाली"
+    # must not be reclassified by token heuristics.
     bull_total = sum(x["weight"] for x in queries.values() if x["direction"] == "bull")
     bear_total = sum(x["weight"] for x in queries.values() if x["direction"] == "bear")
     neutral_total = sum(x["weight"] for x in queries.values() if x["direction"] == "neutral")
