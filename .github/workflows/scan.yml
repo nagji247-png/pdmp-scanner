@@ -1,5 +1,5 @@
 name: PDMP Scan
-run-name: ${{ github.event_name == 'workflow_dispatch' && 'Manual PDMP + Google Trends' || github.event_name == 'repository_dispatch' && 'Watchdog data refresh' || github.event_name == 'workflow_run' && 'EOD archive refresh' || github.event_name == 'schedule' && 'Scheduled PDMP scan (slot verified from actual start time)' || github.event_name }}
+run-name: ${{ github.event_name == 'workflow_dispatch' && 'Manual PDMP + Google Trends' || github.event_name == 'repository_dispatch' && 'Watchdog data refresh' || github.event_name == 'schedule' && 'Scheduled PDMP scan (slot verified from actual start time)' || github.event_name }}
 
 on:
   # कोड/स्कैन वर्कफ़्लो बदलने पर तुरंत एक सत्यापन स्कैन चलाएँ।
@@ -102,14 +102,6 @@ on:
   # Watchdog dispatches remain normal PDMP scans; Trends has its own workflow.
   repository_dispatch:
     types: [scan-watchdog]
-  # GITHUB_TOKEN archive commits do not trigger other workflows. Run a normal
-  # no-Trends PDMP refresh after official cash-basket or index-option EOD archives complete.
-  workflow_run:
-    workflows:
-      - "NSE CM Cash Bhavcopy EOD Archive"
-      - "NSE Index Option OI EOD Archive"
-    types: [completed]
-    branches: [main]
 
 permissions:
   actions: read
@@ -122,14 +114,12 @@ concurrency:
 
 jobs:
   scan:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
-          # workflow_run events carry the archive run SHA, which may predate the latest scan data commit.
           # Use latest main for production scans; PR checks must use the PR head under test.
-          ref: ${{ github.event_name == 'workflow_run' && 'main' || (github.event_name == 'pull_request' && github.event.pull_request.head.sha) || github.ref }}
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.ref }}
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
@@ -312,7 +302,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: python signal_performance.py
       - name: Run participant OI backtest diagnostics
-        if: github.event_name != 'pull_request' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'schedule' && github.event.schedule == '15 15 * * *'))
+        if: github.event_name != 'pull_request' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event_name == 'schedule' && github.event.schedule == '15 15 * * *'))
         run: |
           python backtest_participant_oi.py
           python summarize_participant_oi_backtest.py

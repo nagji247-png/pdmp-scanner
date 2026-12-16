@@ -19,11 +19,16 @@ class WatchdogWorkflowConfigTests(unittest.TestCase):
         self.assertNotIn("trends-slot-recovery", scan)
         # Watchdog remains enabled, but it must never dispatch a Trends scan.
 
-    def test_workflow_run_scan_checks_out_latest_main_not_archive_run_sha(self):
+    def test_production_scans_use_current_branch_without_archive_completion_trigger(self):
         scan = Path(".github/workflows/scan.yml").read_text(encoding="utf-8")
-        self.assertIn("github.event_name == 'workflow_run' && 'main'", scan)
+        # Scheduled and watchdog scans run from the workflow's current branch;
+        # PR validation checks out the PR head. Archive completion no longer
+        # dispatches a second full PDMP scan.
         self.assertIn("github.event_name == 'pull_request' && github.event.pull_request.head.sha", scan)
         self.assertIn("|| github.ref", scan)
+        self.assertNotIn("workflow_run:", scan)
+        self.assertNotIn("NSE Index Option OI EOD Archive", scan)
+        self.assertNotIn("NSE CM Cash Bhavcopy EOD Archive", scan)
 
     def test_watchdog_keeps_ten_minute_stale_data_check(self):
         watchdog = Path(".github/workflows/scan-watchdog.yml").read_text(encoding="utf-8")

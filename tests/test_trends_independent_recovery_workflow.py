@@ -51,6 +51,16 @@ class GoogleTrendsRunsInsidePDMPWorkflowTests(unittest.TestCase):
         self.assertNotIn("scheduled-recovery", text.lower())
         self.assertNotIn("trends-independent-recovery.yml", text)
 
+    def test_pdmp_is_hourly_without_archive_completion_duplicates(self):
+        text = SCAN.read_text(encoding="utf-8")
+        # The UTC :37 cron is the hourly IST :07 scan. Archive workflows have
+        # their own frequent schedules; their completion must not launch
+        # additional PDMP scans outside this cadence.
+        self.assertIn('cron: "37 * * * *"', text)
+        self.assertNotIn("workflow_run:", text)
+        self.assertNotIn("NSE Index Option OI EOD Archive", text)
+        self.assertNotIn("NSE CM Cash Bhavcopy EOD Archive", text)
+
     def test_regular_pdmp_refresh_does_not_run_trends(self):
         text = SCAN.read_text(encoding="utf-8")
         self.assertIn('echo "enabled=false" >> "$GITHUB_OUTPUT"', text)
