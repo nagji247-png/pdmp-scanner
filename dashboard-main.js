@@ -2089,7 +2089,7 @@ function renderTrends(t, combinedMood) {
   ] : [];
   const hasCombinedThreeWay = !failed && hasCurrentMood && questionFresh
     && combinedMood.ok === true && combinedMood.combined_ok === true
-    && combinedMood.combined_basis === "equal_weight_three_way_search_mix_and_question_interest"
+    && combinedMood.combined_basis === "single_35_phrase_scan_including_market_questions"
     && combinedValues.every(value => Number.isFinite(value) && value >= 0 && value <= 100)
     && Math.abs(combinedValues.reduce((sum, value) => sum + value, 0) - 100) <= 0.2;
   const displayBullScore = hasCombinedThreeWay ? combinedValues[0] : bullScore;
