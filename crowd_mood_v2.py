@@ -539,17 +539,21 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             "neutral_score_pct": mood["neutral_score_pct"],
         }
         combined = _combined_question_score(mood, highlights, seed_mix)
-        if combined.get("combined_ok") is not True:
-            raise ValueError("तीनों Trends पैनलों के लिए Question Highlights सहित एक पूर्ण स्कैन उपलब्ध नहीं")
+        # Question Highlights are supplemental. A missing/zero-interest question
+        # pair disables only the combined Trap Detector; it must not invalidate
+        # the independently validated 35-keyword Crowd Mood / Trends reading.
         mood.update(combined)
-        # One shared publication identity makes all three Dashboard panels
-        # accept only the exact same successful PDMP Trends scan.
+        # One shared publication identity makes the primary Crowd Mood and
+        # What People Are Searching panels accept the exact same successful scan.
         completed_at = dt.datetime.now(dt.timezone.utc).isoformat()
         mood["scan_completed_at"] = completed_at
         mood["scan_status"] = "success"
         trend_publication = data.get("trends")
         if not isinstance(trend_publication, dict):
             raise ValueError("PDMP का matching Trends publication object उपलब्ध नहीं")
+        trend_publication["ok"] = True
+        trend_publication["stale"] = False
+        trend_publication["cached"] = False
         for key in ("scan_id", "scan_started_at", "scan_trigger", "scheduled_slot_id"):
             trend_publication[key] = mood.get(key)
         trend_publication["scan_completed_at"] = completed_at
@@ -564,8 +568,9 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             f"combined={mood.get('combined_ok') is True}"
         )
     except Exception as exc:
-        # Never restore an older snapshot after this requested scan failed.
-        # All three dashboard panels must become unavailable together.
+        # Never restore an older snapshot after the primary 35-phrase scan failed.
+        # A supplemental Question Highlights failure is handled above and does
+        # not enter this failure path.
         error = f"{type(exc).__name__}: {str(exc)[:220]}"
         failed_completed_at = dt.datetime.now(dt.timezone.utc).isoformat()
         failed_identity = {

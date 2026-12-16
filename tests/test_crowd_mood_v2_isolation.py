@@ -232,13 +232,15 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             with patch.object(crowd, "fetch_question_highlights", side_effect=RuntimeError("429")):
                 self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
-        self.assertFalse(updated["trends"]["ok"])
-        self.assertFalse(updated["crowd_mood"]["ok"])
-        self.assertEqual(updated["trends"]["scan_status"], "failed")
-        self.assertEqual(updated["crowd_mood"]["scan_status"], "failed")
-        self.assertEqual(updated["crowd_mood_seed"]["status"], "failed_35_phrase_validation")
+        self.assertTrue(updated["trends"]["ok"])
+        self.assertTrue(updated["crowd_mood"]["ok"])
+        self.assertEqual(updated["trends"]["scan_status"], "success")
+        self.assertEqual(updated["crowd_mood"]["scan_status"], "success")
+        self.assertFalse(updated["crowd_mood"]["question_highlights"]["ok"])
+        self.assertFalse(updated["crowd_mood"]["combined_ok"])
+        self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
 
-    def test_zero_interest_in_both_questions_hides_all_three_panels(self):
+    def test_zero_interest_in_both_questions_hides_only_trap_detector(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
@@ -264,10 +266,13 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             with patch.object(crowd, "fetch_question_highlights", return_value=highlights):
                 self.assertTrue(crowd.refresh_data_file(path))
             updated = json.loads(path.read_text(encoding="utf-8"))
-        self.assertFalse(updated["trends"]["ok"])
-        self.assertFalse(updated["crowd_mood"]["ok"])
-        self.assertEqual(updated["trends"]["scan_status"], "failed")
-        self.assertEqual(updated["crowd_mood"]["scan_status"], "failed")
+        self.assertTrue(updated["trends"]["ok"])
+        self.assertTrue(updated["crowd_mood"]["ok"])
+        self.assertEqual(updated["trends"]["scan_status"], "success")
+        self.assertEqual(updated["crowd_mood"]["scan_status"], "success")
+        self.assertTrue(updated["crowd_mood"]["question_highlights"]["ok"])
+        self.assertFalse(updated["crowd_mood"]["combined_ok"])
+        self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
 
     def test_successful_scan_uses_one_timestamp_for_all_three_panels(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
