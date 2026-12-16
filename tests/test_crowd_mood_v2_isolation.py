@@ -338,7 +338,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("trendSourceTime = t.source_data_time || t.as_of", trends_render)
         self.assertIn("const failed = !recovered && (!t.ok || !!t.stale || !sharedTrendsVisible);", trends_render)
         self.assertIn("function isRecoveredManualReadingVisible(reading, now = new Date())", source)
-        self.assertIn("return now.getTime() < boundary;", source)
+        self.assertIn("return true;", source[source.index("function isRecoveredManualReadingVisible"):source.index("function renderCrowd", source.index("function isRecoveredManualReadingVisible"))])
         self.assertIn("isRecoveredManualReadingVisible(t.recovered_reading)", crowd_render)
         self.assertIn("isRecoveredManualReadingVisible(t.recovered_reading)", trends_render)
         self.assertIn("सफल Manual scan की सुरक्षित ऐतिहासिक Reading", trends_render)
