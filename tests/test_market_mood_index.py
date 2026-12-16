@@ -3,7 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from market_mood_index import build_snapshot, build_index_component, build_participant_component, calculate_historical_score
+from market_mood_index import (build_snapshot, build_index_component, build_participant_component,
+                                calculate_historical_score, classify_price_oi_quadrant)
 
 
 class MarketMoodIndexInputTests(unittest.TestCase):
@@ -164,6 +165,24 @@ class MarketMoodIndexInputTests(unittest.TestCase):
         self.assertIsNone(score)
         self.assertEqual(details["status"], "incomplete_index_history")
         self.assertEqual(details["available"], 21)
+
+
+    def test_all_four_price_oi_quadrants_are_classified_correctly(self):
+        cases = [
+            ({"spot_change_pct": 1.2, "change_in_oi_pct": 3.4}, "long_build_up", 1.0),
+            ({"spot_change_pct": -1.2, "change_in_oi_pct": 3.4}, "short_build_up", -1.0),
+            ({"spot_change_pct": 1.2, "change_in_oi_pct": -3.4}, "short_covering", 1.0),
+            ({"spot_change_pct": -1.2, "change_in_oi_pct": -3.4}, "long_unwinding", -1.0),
+        ]
+        for item, expected_quadrant, expected_direction in cases:
+            result = classify_price_oi_quadrant(item)
+            self.assertEqual(result["quadrant"], expected_quadrant)
+            self.assertEqual(result["direction"], expected_direction)
+
+    def test_zero_or_missing_price_oi_does_not_get_a_quadrant(self):
+        self.assertIsNone(classify_price_oi_quadrant({"spot_change_pct": 0, "change_in_oi_pct": 2}))
+        self.assertIsNone(classify_price_oi_quadrant({"spot_change_pct": 2, "change_in_oi_pct": 0}))
+        self.assertIsNone(classify_price_oi_quadrant({"spot_change_pct": None, "change_in_oi_pct": 2}))
 
     def test_historical_score_requires_22_sessions(self):
         score, details = calculate_historical_score([])
