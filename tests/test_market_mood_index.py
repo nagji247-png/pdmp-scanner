@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from market_mood_index import build_snapshot, build_index_component, build_participant_component
+from market_mood_index import build_snapshot, build_index_component, build_participant_component, calculate_historical_score
 
 
 class MarketMoodIndexInputTests(unittest.TestCase):
@@ -119,7 +119,7 @@ class MarketMoodIndexInputTests(unittest.TestCase):
             self.assertEqual(result["status"], "raw_inputs_ready")
             self.assertEqual(result["aligned_session"], "2026-12-11")
             self.assertIsNone(result["score"])
-            self.assertIn("not_approved", result["score_status"])
+            self.assertEqual(result["score_status"], "insufficient_common_sessions")
 
     def test_missing_sensex_futures_keeps_snapshot_incomplete(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -135,6 +135,41 @@ class MarketMoodIndexInputTests(unittest.TestCase):
             self.assertEqual(result["status"], "incomplete")
             self.assertIsNone(result["score"])
 
+
+
+    def test_weighted_historical_score_uses_approved_weights_and_is_bounded(self):
+        sessions = []
+        for day in range(22):
+            sessions.append({"date": f"2026-11-{12 + day:02d}",
+                "participant_futures": {"combined_net": day - 11},
+                "nifty_price_oi": {"spot_change_pct": .5, "change_in_oi_pct": 1},
+                "banknifty_price_oi": {"spot_change_pct": -.5, "change_in_oi_pct": 1},
+                "sensex_price_oi": {"spot_change_pct": .5, "change_in_oi_pct": -1}})
+        score, details = calculate_historical_score(sessions)
+        self.assertGreaterEqual(score, 0)
+        self.assertLessEqual(score, 100)
+        self.assertEqual(details["weights"], {"participant_futures": 30, "nifty_price_oi": 30, "banknifty_price_oi": 25, "sensex_price_oi": 15})
+        self.assertFalse(details["score_eligible"])
+
+    def test_zero_index_change_is_missing_not_imputed_as_neutral(self):
+        sessions = []
+        for day in range(22):
+            sessions.append({"date": f"2026-11-{day + 1:02d}",
+                "participant_futures": {"combined_net": day - 10},
+                "nifty_price_oi": {"spot_change_pct": .5, "change_in_oi_pct": 1},
+                "banknifty_price_oi": {"spot_change_pct": -.5, "change_in_oi_pct": 1},
+                "sensex_price_oi": {"spot_change_pct": .5, "change_in_oi_pct": 1}})
+        sessions[0]["sensex_price_oi"]["spot_change_pct"] = 0
+        score, details = calculate_historical_score(sessions)
+        self.assertIsNone(score)
+        self.assertEqual(details["status"], "incomplete_index_history")
+        self.assertEqual(details["available"], 21)
+
+    def test_historical_score_requires_22_sessions(self):
+        score, details = calculate_historical_score([])
+        self.assertIsNone(score)
+        self.assertEqual(details["status"], "insufficient_common_sessions")
+        self.assertEqual(details["required"], 22)
 
 if __name__ == "__main__":
     unittest.main()
