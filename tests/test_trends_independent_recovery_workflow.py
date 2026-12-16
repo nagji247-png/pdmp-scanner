@@ -1,5 +1,4 @@
 import pathlib
-import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -12,16 +11,25 @@ HEARTBEAT = ROOT / ".github" / "workflows" / "external-watchdog-heartbeat.yml"
 class GoogleTrendsRunsInsidePDMPWorkflowTests(unittest.TestCase):
     def test_manual_pdmp_and_five_scheduled_slots_run_trends(self):
         text = SCAN.read_text(encoding="utf-8")
-        expected = {
-            "0 2 * * *": "0730",
-            "0 4 * * *": "0930",
-            "0 6 * * *": "1130",
-            "0 8 * * *": "1330",
-            "0 15 * * *": "2030",
-        }
-        for cron, slot in expected.items():
+        expected_crons = (
+            "0 2 * * *",
+            "0 4 * * *",
+            "0 6 * * *",
+            "0 8 * * *",
+            "0 15 * * *",
+        )
+        for cron in expected_crons:
             self.assertEqual(text.count(f'cron: "{cron}"'), 1)
-            self.assertIn(f'"{cron}") slot="{slot}"', text)
+            self.assertIn(f'"{cron}"', text)
+
+        # Slot identity is based on the actual workflow start in IST, not the
+        # potentially misleading github.event.schedule label.
+        self.assertIn("WORKFLOW_STARTED_AT: ${{ steps.workflow_start.outputs.started_at }}", text)
+        self.assertIn('actual_ist="$(TZ=Asia/Kolkata date -d "$WORKFLOW_STARTED_AT" +%H%M)"', text)
+        self.assertIn("for candidate in 0730 0930 1130 1330 2030", text)
+        self.assertIn("delta >= 0 && delta <= 25", text)
+        self.assertIn('"0 2 * * *"|"0 4 * * *"|"0 6 * * *"|"0 8 * * *"|"0 15 * * *")', text)
+
         self.assertIn('if [[ "$EVENT_NAME" == "workflow_dispatch" ]]', text)
         self.assertIn('echo "enabled=true" >> "$GITHUB_OUTPUT"', text)
         self.assertIn('echo "slot=manual" >> "$GITHUB_OUTPUT"', text)
@@ -30,7 +38,7 @@ class GoogleTrendsRunsInsidePDMPWorkflowTests(unittest.TestCase):
         self.assertIn("Report Google Trends slot selection", text)
         self.assertIn("Manual PDMP + Google Trends", text)
         self.assertIn("Watchdog data refresh", text)
-        self.assertIn("Google Trends 13:30 IST", text)
+        self.assertIn("Scheduled PDMP scan (slot verified from actual start time)", text)
 
     def test_no_extra_recovery_triggers_or_separate_trends_workflow(self):
         text = SCAN.read_text(encoding="utf-8")
@@ -46,7 +54,7 @@ class GoogleTrendsRunsInsidePDMPWorkflowTests(unittest.TestCase):
     def test_regular_pdmp_refresh_does_not_run_trends(self):
         text = SCAN.read_text(encoding="utf-8")
         self.assertIn('echo "enabled=false" >> "$GITHUB_OUTPUT"', text)
-        self.assertIn("Regular PDMP refresh: Google Trends scan not requested.", text)
+        self.assertIn("Regular PDMP refresh: Google Trends scan not requested;", text)
         self.assertIn('types: [scan-watchdog]', text)
 
     def test_existing_watchdog_and_external_heartbeat_are_preserved(self):
