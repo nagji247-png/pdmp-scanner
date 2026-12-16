@@ -2,16 +2,16 @@
   "schema_version": 1,
   "indices": {
     "NIFTY": {
-      "sample_count": 24,
+      "sample_count": 25,
       "missing_next_session_close_count": 2,
       "minimum_samples_required": 60,
       "status": "insufficient_sample",
-      "pearson_correlation": -0.3149,
-      "continuation_directional_hits": 13,
+      "pearson_correlation": -0.3021,
+      "continuation_directional_hits": 14,
       "contrarian_directional_hits": 11,
-      "directional_sample_count": 24,
-      "continuation_hit_rate_pct": 54.17,
-      "contrarian_hit_rate_pct": 45.83,
+      "directional_sample_count": 25,
+      "continuation_hit_rate_pct": 56.0,
+      "contrarian_hit_rate_pct": 44.0,
       "samples": [
         {
           "signal_date": "2026-11-09",
@@ -180,22 +180,29 @@
           "next_session_close_date": "2026-12-15",
           "breadth_score": -0.4,
           "next_session_return_pct": -0.1192
+        },
+        {
+          "signal_date": "2026-12-15",
+          "next_session_date": "2026-12-16",
+          "next_session_close_date": "2026-12-16",
+          "breadth_score": -0.6,
+          "next_session_return_pct": -0.9031
         }
       ],
       "research_only": true,
       "score_eligible": false
     },
     "BANKNIFTY": {
-      "sample_count": 24,
+      "sample_count": 25,
       "missing_next_session_close_count": 2,
       "minimum_samples_required": 60,
       "status": "insufficient_sample",
-      "pearson_correlation": -0.2481,
-      "continuation_directional_hits": 10,
+      "pearson_correlation": -0.2001,
+      "continuation_directional_hits": 11,
       "contrarian_directional_hits": 14,
-      "directional_sample_count": 24,
-      "continuation_hit_rate_pct": 41.67,
-      "contrarian_hit_rate_pct": 58.33,
+      "directional_sample_count": 25,
+      "continuation_hit_rate_pct": 44.0,
+      "contrarian_hit_rate_pct": 56.0,
       "samples": [
         {
           "signal_date": "2026-11-09",
@@ -364,6 +371,13 @@
           "next_session_close_date": "2026-12-15",
           "breadth_score": -1.43,
           "next_session_return_pct": -0.4813
+        },
+        {
+          "signal_date": "2026-12-15",
+          "next_session_date": "2026-12-16",
+          "next_session_close_date": "2026-12-16",
+          "breadth_score": -4.29,
+          "next_session_return_pct": -1.2965
         }
       ],
       "research_only": true,
@@ -371,7 +385,7 @@
     },
     "SENSEX": {
       "sample_count": 23,
-      "missing_next_session_close_count": 2,
+      "missing_next_session_close_count": 3,
       "minimum_samples_required": 60,
       "status": "insufficient_sample",
       "pearson_correlation": -0.2722,
