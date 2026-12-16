@@ -304794,10 +304794,10 @@
     },
     {
       "date": "2026-12-16",
-      "captured_at_utc": "2026-12-16T16:52Z",
-      "captured_at_ist": "2026-12-16T22:22+05:30",
+      "captured_at_utc": "2026-12-16T16:54Z",
+      "captured_at_ist": "2026-12-16T22:25+05:30",
       "price_source_note": "Index close must be dated to this trading session",
-      "news_capture_time_utc": "2026-12-16T16:52Z",
+      "news_capture_time_utc": "2026-12-16T16:54Z",
       "trends": {
         "valid": true,
         "as_of": "2026-12-16T15:04:00+00:00",
@@ -304856,7 +304856,7 @@
       },
       "market_news_context": {
         "ok": true,
-        "as_of": "2026-12-16T16:52Z",
+        "as_of": "2026-12-16T16:54Z",
         "items": [
           {
             "topic": "भारतीय बाज़ार",
@@ -304870,63 +304870,49 @@
             "title": "Crude oil price might go up to $123-125/bbl in immediate term: Peter McGuire of XM Australia",
             "source": "The Economic Times",
             "score": 0,
-            "age_hours": 1.7
+            "age_hours": 1.8
           },
           {
             "topic": "कच्चा तेल",
             "title": "Current price of oil as of December 16, 2026",
             "source": "Fortune",
             "score": 0,
-            "age_hours": 2.3
+            "age_hours": 2.4
           },
           {
             "topic": "कच्चा तेल",
             "title": "Crude Oil Prices Today: What’s Driving WTI and What Investors Should Watch Next",
             "source": "Yahoo Finance",
             "score": 0,
-            "age_hours": 2.5
+            "age_hours": 2.6
           },
           {
             "topic": "भारतीय बाज़ार",
-            "title": "Stock Market LIVE Today: Nifty, Sensex Updates & Business News",
-            "source": "NDTV Profit",
-            "score": 0,
-            "age_hours": 2.8
+            "title": "Inflation concerns continue to drag Indian markets; Sensex plunges, Nifty loses 234 points",
+            "source": "The New Indian Express",
+            "score": -3,
+            "age_hours": 3.4
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Why Stock Market is Down Today? Key Reasons Behind the Fall of Benchmarks in Today’s Trade",
             "source": "Kotak Neo",
             "score": -1,
-            "age_hours": 3.8
-          },
-          {
-            "topic": "भारतीय बाज़ार",
-            "title": "Sun Pharma, Nestle India, HCL Tech, SBI top gainers and losers on Nifty and Sensex on Wednesday",
-            "source": "The Economic Times",
-            "score": 1,
-            "age_hours": 4.1
+            "age_hours": 3.9
           },
           {
             "topic": "कच्चा तेल",
             "title": "Oil Prices Rebound From Four-Month Lows as Unexpected U.S. Crude Inventory Draw Offsets Oversupply Concerns",
             "source": "EnergyNow.com",
             "score": 1,
-            "age_hours": 5.3
+            "age_hours": 5.4
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Sensex Today Tanks 923 Points | Nifty Below 25,700 | 4 Reasons Why Indian Share Markets Are Falling",
             "source": "Equitymaster",
             "score": -1,
-            "age_hours": 6.0
-          },
-          {
-            "topic": "सोना, डॉलर और रुपया",
-            "title": "Gold, silver prices today: MCX gold rate in India at ₹1.26 lakh, silver near ₹1.49 lakh | Is it a right time to buy?",
-            "source": "Livemint",
-            "score": 1,
-            "age_hours": 6.3
+            "age_hours": 6.1
           },
           {
             "topic": "भारतीय बाज़ार",
@@ -304934,6 +304920,20 @@
             "source": "NDTV Profit",
             "score": -1,
             "age_hours": 6.4
+          },
+          {
+            "topic": "सोना, डॉलर और रुपया",
+            "title": "Gold, silver prices today: MCX gold rate in India at ₹1.26 lakh, silver near ₹1.49 lakh | Is it a right time to buy?",
+            "source": "Livemint",
+            "score": 1,
+            "age_hours": 6.4
+          },
+          {
+            "topic": "RBI नीति",
+            "title": "FD rates rise after RBI repo rate hike: SBI, HDFC Bank, AU SFB, BoB revise rates; should you lock in?",
+            "source": "Business Today",
+            "score": 1,
+            "age_hours": 7.4
           },
           {
             "topic": "भारतीय बाज़ार",
@@ -304976,7 +304976,7 @@
                 "source_date": "2026-12-16",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-16T16:52Z",
+                "observed_at": "2026-12-16T16:54Z",
                 "newest_headline_published_at": "2026-12-16T13:02:30Z",
                 "oldest_headline_published_at": "2026-12-16T02:45:42Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -304989,7 +304989,7 @@
                   "The Economic Times"
                 ],
                 "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-                "newest_headline_age_h": 3.83,
+                "newest_headline_age_h": 3.87,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -310907,7 +310907,7 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -3.9,
+          "headline_score": -4.3,
           "experimental_news_score": -0.6,
           "experimental_score": -1.3,
           "experimental_score_mode": "shadow_news24h_dedup_crowd",
@@ -310920,7 +310920,7 @@
               "title": "Why Stock Market is Down Today? Key Reasons Behind the Fall of Benchmarks in Today’s Trade",
               "source": "Kotak Neo",
               "score": -1,
-              "age_hours": 3.8
+              "age_hours": 3.9
             },
             {
               "title": "Sun Pharma, Nestle India, HCL Tech, SBI top gainers and losers on Nifty and Sensex on Wednesday",
@@ -310950,7 +310950,7 @@
               "title": "Jefferies sees Indian equities outperforming EM peers in 2027, sets Nifty target at 29,500",
               "source": "Reuters",
               "score": 0,
-              "age_hours": 9.9
+              "age_hours": 10.0
             },
             {
               "title": "Stock market crash: Nifty 50 dips 200 points, Sensex below 84,000; RIL, HCL Tech, Infosys, Canara Bank among major drags",
@@ -310966,7 +310966,7 @@
             }
           ],
           "client_retail_adjustment": 0.69,
-          "published_score": -3.9,
+          "published_score": -4.3,
           "published_score_mode": "news_only"
         },
         "SENSEX": {
@@ -311000,7 +311000,7 @@
                 "source_date": "2026-12-16",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-16T16:52Z",
+                "observed_at": "2026-12-16T16:54Z",
                 "newest_headline_published_at": "2026-12-16T13:33:09Z",
                 "oldest_headline_published_at": "2026-12-16T02:14:22Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -311015,7 +311015,7 @@
                   "The Times of India"
                 ],
                 "query": "\"BSE Sensex\" OR Sensex index India",
-                "newest_headline_age_h": 3.32,
+                "newest_headline_age_h": 3.36,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -312016,7 +312016,7 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -8.2,
+          "headline_score": -7.9,
           "experimental_news_score": -1.8,
           "experimental_score": -1.9,
           "experimental_score_mode": "shadow_news24h_dedup_crowd",
@@ -312029,7 +312029,7 @@
               "title": "Inflation concerns continue to drag Indian markets; Sensex plunges, Nifty loses 234 points",
               "source": "The New Indian Express",
               "score": -3,
-              "age_hours": 3.3
+              "age_hours": 3.4
             },
             {
               "title": "Stock Market LIVE Today: Nifty, Sensex Updates & Business News",
@@ -312041,7 +312041,7 @@
               "title": "Sensex Today Tanks 923 Points | Nifty Below 25,700 | 4 Reasons Why Indian Share Markets Are Falling",
               "source": "Equitymaster",
               "score": -1,
-              "age_hours": 6.0
+              "age_hours": 6.1
             },
             {
               "title": "Sensex ends 930 points lower, Nifty below 25,700; SBI down 4%",
@@ -312059,7 +312059,7 @@
               "title": "Sensex plunges 900 points: Why is stock market falling today?",
               "source": "India Today",
               "score": -3,
-              "age_hours": 12.0
+              "age_hours": 12.1
             },
             {
               "title": "Indian indices open lower amid weak global cues, Nifty slips 0.42%, Sensex down 335 points",
@@ -312071,11 +312071,11 @@
               "title": "Sensex opens nearly 300 points lower, Nifty below 25,900; IT stocks slide",
               "source": "India Today",
               "score": -2,
-              "age_hours": 13.0
+              "age_hours": 13.1
             }
           ],
           "client_retail_adjustment": 0.69,
-          "published_score": -8.2,
+          "published_score": -7.9,
           "published_score_mode": "news_only"
         },
         "BANKNIFTY": {
@@ -312109,7 +312109,7 @@
                 "source_date": "2026-12-16",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-16T16:52Z",
+                "observed_at": "2026-12-16T16:54Z",
                 "newest_headline_published_at": "2026-12-16T13:40:09Z",
                 "oldest_headline_published_at": "2026-12-16T05:46:08Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -312126,7 +312126,7 @@
                   "The Hindu"
                 ],
                 "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-                "newest_headline_age_h": 3.2,
+                "newest_headline_age_h": 3.25,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -317984,7 +317984,7 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -11.3,
+          "headline_score": -11.8,
           "experimental_news_score": -2.2,
           "experimental_score": -2.1,
           "experimental_score_mode": "shadow_news24h_dedup_crowd",
@@ -318021,7 +318021,7 @@
               "title": "Bank Nifty Index Falls 1% Below 63,500 Mark: PSU Bank Stocks Slide Up To 10% Amid Maharashtra Drought Concerns",
               "source": "Outlook Money",
               "score": -2,
-              "age_hours": 6.1
+              "age_hours": 6.2
             },
             {
               "title": "Taking Stock: Nifty ends below 25,700, Sensex sheds 923 pts; IT, PSU Bank stocks lead losses",
@@ -318049,13 +318049,13 @@
       },
       "other_assets": {
         "GOLD": {
-          "close": 128281.35,
+          "close": 128245.3,
           "close_as_of": "2026-12-16",
           "close_valid": true,
           "price_source": "MCX live quote × 3% GST",
-          "day_change_pct": -2.05,
-          "headline_score": -1.9,
-          "published_score": -1.9,
+          "day_change_pct": -2.08,
+          "headline_score": -1.8,
+          "published_score": -1.8,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -318080,7 +318080,7 @@
                 "source_date": "2026-12-16",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-16T16:52Z",
+                "observed_at": "2026-12-16T16:54Z",
                 "newest_headline_published_at": "2026-12-16T16:30:00Z",
                 "oldest_headline_published_at": "2026-12-16T04:55:34Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -318097,7 +318097,7 @@
                   "The Times of India"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 0.37,
+                "newest_headline_age_h": 0.42,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -318361,7 +318361,7 @@
               "title": "Gold price sees solid selling pressure follow flat retail sales numbers",
               "source": "Kitco",
               "score": 0,
-              "age_hours": 3.3
+              "age_hours": 3.4
             },
             {
               "title": "Gold Price Outlook: Rallies Not Trusted as Real Yields Stay High",
@@ -318373,24 +318373,24 @@
               "title": "Gold price today drops: Check what to expect ahead of Christmas-New Year holiday",
               "source": "The Economic Times",
               "score": -1,
-              "age_hours": 3.8
+              "age_hours": 3.9
             },
             {
               "title": "TSX futures inch lower amid gold price drop By Investing.com",
               "source": "Investing.com India",
               "score": -2,
-              "age_hours": 4.4
+              "age_hours": 4.5
             }
           ]
         },
         "SILVER": {
-          "close": 152164.99,
+          "close": 152048.6,
           "close_as_of": "2026-12-16",
           "close_valid": true,
           "price_source": "MCX live quote + 3% GST Estimate",
-          "day_change_pct": -2.92,
-          "headline_score": -1.0,
-          "published_score": -1.0,
+          "day_change_pct": -3.0,
+          "headline_score": -1.1,
+          "published_score": -1.1,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -318415,7 +318415,7 @@
                 "source_date": "2026-12-16",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-16T16:52Z",
+                "observed_at": "2026-12-16T16:54Z",
                 "newest_headline_published_at": "2026-12-16T16:30:00Z",
                 "oldest_headline_published_at": "2026-12-15T18:31:06Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -318431,7 +318431,7 @@
                   "nationaljeweler.com"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 0.37,
+                "newest_headline_age_h": 0.42,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -318677,7 +318677,7 @@
               "title": "Gold and silver prices slide as as markets digest mixed U.S. retail sales – Kitco AM Report",
               "source": "Kitco",
               "score": -1,
-              "age_hours": 2.6
+              "age_hours": 2.7
             },
             {
               "title": "Silver Rate Today in Raigarh (16 Dec 2026)",
@@ -318695,7 +318695,7 @@
               "title": "Gold, silver prices today: MCX gold rate in India at ₹1.26 lakh, silver near ₹1.49 lakh | Is it a right time to buy?",
               "source": "Livemint",
               "score": 1,
-              "age_hours": 6.3
+              "age_hours": 6.4
             },
             {
               "title": "Gold (XAUUSD) & Silver Price Forecast: Gold Holds $3,658.48 Pivot as Williams Backs Hikes",
@@ -318707,7 +318707,7 @@
               "title": "Silver Price Today, December 16, 2026: Check 1kg, 100g and 10g Rates in India",
               "source": "Jagran Josh",
               "score": 0,
-              "age_hours": 13.0
+              "age_hours": 13.1
             },
             {
               "title": "Gold, silver prices today, 16 December: Check retail rates of 24K, 22K gold, 999 silver in Delhi, Mumbai and Kolkata",
@@ -318858,5 +318858,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-16T16:52Z"
+  "updated_at": "2026-12-16T16:54Z"
 }
