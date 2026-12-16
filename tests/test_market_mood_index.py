@@ -139,7 +139,7 @@ class MarketMoodIndexInputTests(unittest.TestCase):
 
     def test_weighted_historical_score_uses_approved_weights_and_is_bounded(self):
         sessions = []
-        for day in range(23):
+        for day in range(22):
             sessions.append({"date": f"2026-11-{12 + day:02d}",
                 "participant_futures": {"combined_net": day - 11},
                 "nifty_price_oi": {"spot_change_pct": .5, "change_in_oi_pct": 1},
@@ -151,10 +151,11 @@ class MarketMoodIndexInputTests(unittest.TestCase):
         self.assertEqual(details["weights"], {"participant_futures": 30, "nifty_price_oi": 30, "banknifty_price_oi": 25, "sensex_price_oi": 15})
         self.assertFalse(details["score_eligible"])
 
-    def test_historical_score_requires_23_sessions(self):
+    def test_historical_score_requires_22_sessions(self):
         score, details = calculate_historical_score([])
         self.assertIsNone(score)
         self.assertEqual(details["status"], "insufficient_common_sessions")
+        self.assertEqual(details["required"], 22)
 
 if __name__ == "__main__":
     unittest.main()
