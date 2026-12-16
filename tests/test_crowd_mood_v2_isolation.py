@@ -253,6 +253,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertEqual(mood["source_scan"]["bullish_phrase_count"], 17)
         self.assertEqual(mood["source_scan"]["bearish_phrase_count"], 17)
         self.assertEqual(mood["source_scan"]["neutral_phrase_count"], 1)
+        self.assertAlmostEqual(mood["bullish_pct"] + mood["bearish_pct"], 100.0, places=1)
+        self.assertEqual(mood["question_highlights"]["basis"], "same_35_phrase_scan_no_additional_google_trends_request")
         self.assertEqual(
             dt.datetime.fromisoformat(mood["valid_until_utc"]),
             crowd.next_crowd_mood_slot_utc(dt.datetime.now(dt.timezone.utc)),
@@ -338,7 +340,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("trendSourceTime = t.source_data_time || t.as_of", trends_render)
         self.assertIn("const failed = !recovered && (!t.ok || !!t.stale || !sharedTrendsVisible);", trends_render)
         self.assertIn("function isRecoveredManualReadingVisible(reading, now = new Date())", source)
-        self.assertIn("return now.getTime() < boundary;", source)
+        self.assertIn("return true;", source[source.index("function isRecoveredManualReadingVisible"):source.index("function renderCrowd", source.index("function isRecoveredManualReadingVisible"))])
         self.assertIn("isRecoveredManualReadingVisible(t.recovered_reading)", crowd_render)
         self.assertIn("isRecoveredManualReadingVisible(t.recovered_reading)", trends_render)
         self.assertIn("सफल Manual scan की सुरक्षित ऐतिहासिक Reading", trends_render)
