@@ -1670,11 +1670,11 @@ function renderTrapDetector(data) {
   const bear = Number(t.trap_combined_bearish_pct);
   const valid = t.ok === true && !t.stale && qFresh && mainFresh
     && t.combined_ok === true
-    && t.trap_basis === "equal_weight_main_directional_split_and_question_pair_directional_split"
+    && t.trap_basis === "single_35_phrase_directional_scan"
     && [bull, bear].every(value => Number.isFinite(value) && value >= 0 && value <= 100)
     && Math.abs(bull + bear - 100) <= 0.2;
   if (!valid) {
-    box.innerHTML = '<div class="warn">तीनों खोज-हिस्सों और दोनों सवालों का ताज़ा डेटा उपलब्ध नहीं है।</div>';
+    box.innerHTML = '<div class="warn">एक ही 35-keyword स्कैन का सत्यापित डेटा उपलब्ध नहीं है।</div>';
     return;
   }
   const direction = bull > bear ? "BULLISH" : bear > bull ? "BEARISH" : "NEUTRAL";
@@ -1698,10 +1698,10 @@ function renderTrapDetector(data) {
     (direction === "BULLISH" ? "#00C78A" : direction === "BEARISH" ? "#FF525F" : "#FFB000") +
     '">' + title + '</div>' +
     '<div class="mood-split" style="flex-wrap:wrap;gap:6px;margin-top:7px">' +
-    '<span class="pos">संयुक्त BULLISH ' + bull.toFixed(1) + '%</span>' +
-    '<span class="neg">संयुक्त BEARISH ' + bear.toFixed(1) + '%</span>' +
+    '<span class="pos">दिशात्मक BULLISH ' + bull.toFixed(1) + '%</span>' +
+    '<span class="neg">दिशात्मक BEARISH ' + bear.toFixed(1) + '%</span>' +
     '</div><div class="sub">स्रोत समय: ' + esc(istTime(t.source_data_time)) + ' IST · वही सफल Google Trends स्कैन जो बाकी दोनों सेक्शन में है।</div>' +
-    '<div class="sub">गणना: मुख्य Crowd Mood का दिशात्मक अनुपात 50% + दोनों सवालों का अनुपात 50%। 70% सीमा इसी संयुक्त दिशात्मक अनुपात पर लागू है।</div>';
+    '<div class="sub">गणना: सभी 35 phrases एक ही स्कैन में गिने जाते हैं। Neutral केवल Neutral प्रतिशत में; दिशात्मक अनुपात में Neutral शामिल नहीं। सवाल अलग से दोबारा नहीं जोड़े जाते। 70% सीमा दिशात्मक अनुपात पर लागू है।</div>';
 }
 
 function renderFlow(f) {
@@ -2089,7 +2089,7 @@ function renderTrends(t, combinedMood) {
   ] : [];
   const hasCombinedThreeWay = !failed && hasCurrentMood && questionFresh
     && combinedMood.ok === true && combinedMood.combined_ok === true
-    && combinedMood.combined_basis === "equal_weight_three_way_search_mix_and_question_interest"
+    && combinedMood.combined_basis === "single_35_phrase_scan_including_market_questions"
     && combinedValues.every(value => Number.isFinite(value) && value >= 0 && value <= 100)
     && Math.abs(combinedValues.reduce((sum, value) => sum + value, 0) - 100) <= 0.2;
   const displayBullScore = hasCombinedThreeWay ? combinedValues[0] : bullScore;

@@ -120,73 +120,6 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             dt.datetime(2026, 12, 9, 2, 0, tzinfo=dt.timezone.utc),
         )
 
-    def test_combined_score_preserves_neutral_and_blends_three_way_mix_50_50(self):
-        legacy = {
-            "ok": True, "today_bull_pct": 42.0, "today_basis": "now_1d_anchor_relative",
-            "bull_score_pct": 0.5, "bear_score_pct": 0.6, "neutral_score_pct": 98.9,
-        }
-        highlights = {"ok": True, "items": [
-            {"term": "kya share market girega", "direction": "bearish", "interest": 72},
-            {"term": "kya share market upar jayega", "direction": "bullish", "interest": 38},
-        ]}
-        result = crowd._combined_question_score({}, highlights, legacy)
-        self.assertTrue(result["combined_ok"])
-        self.assertEqual(result["combined_neutral_pct"], 49.5)
-        self.assertEqual(result["combined_bullish_pct"], 17.5)
-        self.assertEqual(result["combined_bearish_pct"], 33.0)
-        self.assertEqual(round(result["combined_bullish_pct"] + result["combined_bearish_pct"] + result["combined_neutral_pct"], 1), 100.0)
-        self.assertEqual(result["combined_state"], "BEARISH")
-        self.assertGreater(result["combined_directional_bearish_pct"], 50)
-        self.assertLess(result["combined_directional_bearish_pct"], 70)
-
-    def test_trap_detector_uses_direct_50_50_directional_average(self):
-        legacy = {
-            "ok": True, "today_bull_pct": 42.0, "today_basis": "now_1d_anchor_relative",
-            "bull_score_pct": 42.2, "bear_score_pct": 57.8, "neutral_score_pct": 0.0,
-        }
-        highlights = {"ok": True, "items": [
-            {"term": "kya share market girega", "direction": "bearish", "interest": 72},
-            {"term": "kya share market upar jayega", "direction": "bullish", "interest": 38},
-        ]}
-        result = crowd._combined_question_score({}, highlights, legacy)
-        self.assertTrue(result["combined_ok"])
-        self.assertEqual(result["trap_main_directional_bearish_pct"], 57.8)
-        self.assertEqual(result["trap_question_directional_bearish_pct"], 65.5)
-        self.assertEqual(result["trap_combined_bearish_pct"], 61.6)
-        self.assertEqual(result["trap_combined_bullish_pct"], 38.4)
-        self.assertEqual(result["trap_state"], "BEARISH")
-        self.assertEqual(result["combined_neutral_pct"], 0.0)
-        self.assertEqual(result["combined_basis"], "equal_weight_three_way_search_mix_and_question_interest")
-        self.assertEqual(result["trap_basis"], "equal_weight_main_directional_split_and_question_pair_directional_split")
-
-    def test_combined_score_uses_seventy_percent_directional_extreme_boundary(self):
-        legacy = {
-            "ok": True, "today_bull_pct": 42.0, "today_basis": "now_1d_anchor_relative",
-            "bull_score_pct": 20.0, "bear_score_pct": 80.0, "neutral_score_pct": 0.0,
-        }
-        highlights = {"ok": True, "items": [
-            {"term": "kya share market girega", "direction": "bearish", "interest": 90},
-            {"term": "kya share market upar jayega", "direction": "bullish", "interest": 10},
-        ]}
-        result = crowd._combined_question_score({}, highlights, legacy)
-        self.assertEqual(result["combined_state"], "EXTREMELY BEARISH")
-        self.assertGreaterEqual(result["combined_directional_bearish_pct"], 70)
-
-    def test_combined_score_is_not_created_when_three_way_data_or_questions_missing(self):
-        result = crowd._combined_question_score({}, {"ok": False, "items": []}, {})
-        self.assertFalse(result["combined_ok"])
-        self.assertNotIn("combined_neutral_pct", result)
-
-    def test_question_highlights_are_separate_from_related_query_formula(self):
-        self.assertEqual(
-            crowd.QUESTION_HIGHLIGHTS,
-            [
-                {"term": "kya share market girega", "direction": "bearish"},
-                {"term": "kya share market upar jayega", "direction": "bullish"},
-            ],
-        )
-        self.assertEqual(crowd.TREND_BASE_TERMS, ["nifty", "sensex"])
-
     def test_invalid_requested_seed_hides_previous_crowd_mood_and_legacy_trends(self):
         original_trends = {"ok": True, "stale": False, "bull_score_pct": 41.2, "bear_score_pct": 38.8}
         data = {
@@ -210,12 +143,14 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertFalse(updated["crowd_mood_seed"]["requested"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "failed_35_phrase_validation")
 
-    def test_question_highlight_failure_hides_all_three_panels(self):
+    def test_question_highlights_are_derived_without_a_second_request(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
+            + [{"term": "kya share market upar jayega", "dir": "bull", "now": 10.0}]
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
-            + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
+            + [{"term": "kya share market girega", "dir": "bear", "now": 8.0}]
+            + [{"term": "nifty today", "dir": "neutral", "now": 2.0}]
         )
         previous_trends = {"ok": True, "stale": False, "old_snapshot": "same-slot"}
         previous_mood = {"ok": True, "stale": False, "old_snapshot": "same-slot"}
@@ -229,23 +164,26 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with patch.object(crowd, "fetch_question_highlights", side_effect=RuntimeError("429")):
+            with patch.object(crowd.fas, "_trinetra_trendreq", side_effect=AssertionError("second Trends request must not run")) as extra_scan:
                 self.assertTrue(crowd.refresh_data_file(path))
+                extra_scan.assert_not_called()
             updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertTrue(updated["trends"]["ok"])
         self.assertTrue(updated["crowd_mood"]["ok"])
         self.assertEqual(updated["trends"]["scan_status"], "success")
         self.assertEqual(updated["crowd_mood"]["scan_status"], "success")
-        self.assertFalse(updated["crowd_mood"]["combined_ok"])
-        self.assertFalse(updated["crowd_mood"]["question_highlights"]["ok"])
+        self.assertTrue(updated["crowd_mood"]["combined_ok"])
+        self.assertTrue(updated["crowd_mood"]["question_highlights"]["ok"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
 
-    def test_zero_interest_in_both_questions_hides_all_three_panels(self):
+    def test_zero_question_weights_do_not_trigger_a_second_request_or_invalidate_main_mood(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
+            + [{"term": "kya share market upar jayega", "dir": "bull", "now": 0.0}]
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
-            + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
+            + [{"term": "kya share market girega", "dir": "bear", "now": 0.0}]
+            + [{"term": "nifty today", "dir": "neutral", "now": 2.0}]
         )
         highlights = {"ok": True, "source_timeframe": "now 1-d", "anchor": "nifty",
                       "source_data_time": stamp, "items": [
@@ -263,14 +201,15 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with patch.object(crowd, "fetch_question_highlights", return_value=highlights):
+            with patch.object(crowd.fas, "_trinetra_trendreq", side_effect=AssertionError("second Trends request must not run")) as extra_scan:
                 self.assertTrue(crowd.refresh_data_file(path))
+                extra_scan.assert_not_called()
             updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertTrue(updated["trends"]["ok"])
         self.assertTrue(updated["crowd_mood"]["ok"])
         self.assertEqual(updated["trends"]["scan_status"], "success")
         self.assertEqual(updated["crowd_mood"]["scan_status"], "success")
-        self.assertFalse(updated["crowd_mood"]["combined_ok"])
+        self.assertTrue(updated["crowd_mood"]["combined_ok"])
         self.assertTrue(updated["crowd_mood"]["question_highlights"]["ok"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
 
@@ -280,8 +219,10 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
                            "source_data_time": stamp, "as_of": stamp}
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
+            + [{"term": "kya share market upar jayega", "dir": "bull", "now": 10.0}]
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
-            + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
+            + [{"term": "kya share market girega", "dir": "bear", "now": 8.0}]
+            + [{"term": "nifty today", "dir": "neutral", "now": 2.0}]
         )
         seed = {"requested": True, "ok": True, "source_data_time": stamp, "terms": terms}
         highlights = {"ok": True, "source_timeframe": "now 1-d", "anchor": "nifty",
@@ -293,8 +234,9 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with patch.object(crowd, "fetch_question_highlights", return_value=highlights):
+            with patch.object(crowd.fas, "_trinetra_trendreq", side_effect=AssertionError("second Trends request must not run")) as extra_scan:
                 self.assertTrue(crowd.refresh_data_file(path))
+                extra_scan.assert_not_called()
             updated = json.loads(path.read_text(encoding="utf-8"))
         mood = updated["crowd_mood"]
         for key in ("scan_id", "scan_started_at", "scan_completed_at", "scan_trigger", "scheduled_slot_id"):
@@ -308,11 +250,14 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertEqual(mood["today_basis"], "now_1d_35_phrase_scan")
         self.assertEqual(mood["source_scan"]["phrase_count"], 35)
         self.assertEqual(mood["source_scan"]["request_groups_total"], 10)
+        self.assertEqual(mood["source_scan"]["bullish_phrase_count"], 17)
+        self.assertEqual(mood["source_scan"]["bearish_phrase_count"], 17)
+        self.assertEqual(mood["source_scan"]["neutral_phrase_count"], 1)
         self.assertEqual(
             dt.datetime.fromisoformat(mood["valid_until_utc"]),
             crowd.next_crowd_mood_slot_utc(dt.datetime.now(dt.timezone.utc)),
         )
-        self.assertEqual(mood["question_highlights"]["items"], highlights["items"])
+        self.assertEqual({item["term"] for item in mood["question_highlights"]["items"]}, {"kya share market girega", "kya share market upar jayega"})
         self.assertEqual(
             mood["question_highlights"]["valid_until_utc"],
             mood["valid_until_utc"],
@@ -335,8 +280,10 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         two_hours_old = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2)
         good_terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
+            + [{"term": "kya share market upar jayega", "dir": "bull", "now": 10.0}]
             + [{"term": f"bear {i}", "dir": "bear", "now": 8.0} for i in range(16)]
-            + [{"term": f"neutral {i}", "dir": "neutral", "now": 2.0} for i in range(3)]
+            + [{"term": "kya share market girega", "dir": "bear", "now": 8.0}]
+            + [{"term": "nifty today", "dir": "neutral", "now": 2.0}]
         )
         accepted = crowd._validated_35_phrase_seed({
             "requested": True, "ok": True,
@@ -402,9 +349,9 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("renderTrends(crowdRenderData.trends, crowdRenderData.crowd_mood)", source)
         self.assertIn("data.trends || {}", trap_render)
         self.assertIn("t.trap_combined_bullish_pct", trap_render)
-        self.assertIn("equal_weight_main_directional_split_and_question_pair_directional_split", trap_render)
+        self.assertIn("single_35_phrase_directional_scan", trap_render)
         self.assertIn("hasCombinedThreeWay", trends_render)
-        self.assertIn("equal_weight_three_way_search_mix_and_question_interest", trends_render)
+        self.assertIn("single_35_phrase_scan_including_market_questions", trends_render)
         self.assertNotIn("equal_weight_main_crowd_and_question_relative_interest", trap_render)
         self.assertNotIn("NEUTRAL खोज हिस्सा", crowd_render)
 

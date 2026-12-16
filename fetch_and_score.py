@@ -102,22 +102,25 @@ FEAR_TERMS = ["nifty crash", "stock market crash", "sensex fall"]
 # Google Trends हर अनुरोध में अधिकतम 5 शब्द लेता है, इसलिए शब्द 4-4 के समूहों में जाते हैं,
 # और हर समूह के साथ ANCHOR शब्द जोड़ा जाता है, ताकि अलग अनुरोधों के नंबर तुलनीय बनें।
 ANCHOR = "nifty"
-# ऐतिहासिक सफल Crowd Mood सेटिंग: 8 English + 8 हिंदी bullish और bearish phrases.
-# Google Trends की 5-term सीमा के कारण 4 phrases + nifty anchor प्रति payload.
+# स्वीकृत Crowd Mood सेटिंग: 17 bullish + 17 bearish + 1 neutral phrase.
+# दोनों market questions मुख्य सूची में हैं; अलग payload नहीं। हर payload में
+# अधिकतम 4 phrases + NIFTY anchor, कुल 9 phrase groups + 1 base group.
 BULL_TERMS = [
     "market rally", "market recovery", "nifty breakout", "stock market gains",
     "निफ्टी में तेजी", "nifty rally", "sensex rally", "stocks to buy",
     "सेंसेक्स में तेजी", "निफ्टी ऊपर जाएगा", "शेयर खरीदने चाहिए", "stock market rally",
     "nifty record high", "share market tezi", "market upar jayega", "Nifty buy on dip",
+    "kya share market upar jayega",
 ]
 BEAR_TERMS = [
     "market fall", "market crash", "market correction", "बाजार में गिरावट",
     "शेयर बाजार में गिरावट", "बाजार में बिकवाली", "nifty correction", "sensex correction",
     "nifty sell on rise", "sensex crash", "तेजी पर बिकवाली", "सेंसेक्स में भारी गिरावट",
     "stock market crash", "nifty fall", "market girawat", "शेयर बाज़ार गिरावट",
+    "kya share market girega",
 ]
 NEUTRAL_TERMS = [
-    "nifty today", "sensex live", "stock market today",
+    "nifty today",
 ]
 TERM_CHUNK = 4
 
@@ -5028,25 +5031,33 @@ def _trends_once(timeframe="now 1-d", recent_points=24):
     today_date_ist = dt.datetime.now(ist_tz).date()
     yesterday_date_ist = today_date_ist - dt.timedelta(days=1)
     queries = {}
-    for direction, terms in (("bull", BULL_TERMS), ("bear", BEAR_TERMS), ("neutral", NEUTRAL_TERMS)):
-        for chunk in _chunks(terms, TERM_CHUNK):
-            df = _trends_request(py, chunk, timeframe=timeframe)
-            chunk_time = _trends_observation_time(df, f"Google Trends {direction} keywords", False)
-            if chunk_time > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
-                raise ValueError(f"Google Trends {direction} keywords observation भविष्य में है")
-            for term in chunk:
-                recent_ratio, average_ratio = _ratio(df, term, recent_points=recent_points)
-                queries[term.lower()] = {
-                    "term": term, "weight": round(max(0.0, recent_ratio) * 100, 2),
-                    "avg_weight": round(max(0.0, average_ratio) * 100, 2),
-                    "today_pct": _period_ratio(df, term, today_date_ist.isoformat()),
-                    "yesterday_pct": _period_ratio(df, term, yesterday_date_ist.isoformat()),
-                    "rising": False, "direction": direction
-                }
+    # Keep the 35 phrases in nine mixed-direction groups of four (last group
+    # has three). Together with the existing NIFTY/Sensex anchor request this
+    # remains exactly 10 Google Trends groups, regardless of 17/17/1 split.
+    phrase_terms = (
+        [(term, "bull") for term in BULL_TERMS]
+        + [(term, "bear") for term in BEAR_TERMS]
+        + [(term, "neutral") for term in NEUTRAL_TERMS]
+    )
+    approved_directions = {term.casefold(): direction for term, direction in phrase_terms}
+    for group_number, records in enumerate(_chunks(phrase_terms, TERM_CHUNK), start=1):
+        chunk = [term for term, _direction in records]
+        df = _trends_request(py, chunk, timeframe=timeframe)
+        chunk_time = _trends_observation_time(df, f"Google Trends phrase group {group_number}", False)
+        if chunk_time > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
+            raise ValueError(f"Google Trends phrase group {group_number} observation भविष्य में है")
+        for term in chunk:
+            recent_ratio, average_ratio = _ratio(df, term, recent_points=recent_points)
+            queries[term.lower()] = {
+                "term": term, "weight": round(max(0.0, recent_ratio) * 100, 2),
+                "avg_weight": round(max(0.0, average_ratio) * 100, 2),
+                "today_pct": _period_ratio(df, term, today_date_ist.isoformat()),
+                "yesterday_pct": _period_ratio(df, term, yesterday_date_ist.isoformat()),
+                "rising": False, "direction": approved_directions[term.casefold()]
+            }
 
-    # Classify each phrase by its actual intent, not merely by the request batch.
-    for item in queries.values():
-        item["direction"] = tq_dir(item["term"])
+    # Keep the approved direction labels. Mixed phrases such as "तेजी पर बिकवाली"
+    # must not be reclassified by token heuristics.
     bull_total = sum(x["weight"] for x in queries.values() if x["direction"] == "bull")
     bear_total = sum(x["weight"] for x in queries.values() if x["direction"] == "bear")
     neutral_total = sum(x["weight"] for x in queries.values() if x["direction"] == "neutral")
@@ -6109,15 +6120,21 @@ def _termux_24h_google_trends():
         if not b1 and not r1 and t & nw: return "neutral"
         if not b1 and not r1 and t & iw: return "informational"
         return None
-    groups=[("base",base)] + [(f"bull_{i//4+1}",bull[i:i+4]) for i in range(0,len(bull),4)] + [(f"bear_{i//4+1}",bear[i:i+4]) for i in range(0,len(bear),4)] + [(f"neutral_{i//4+1}",neutral[i:i+4]) for i in range(0,len(neutral),4)]
-    if len(bull)!=16 or len(bear)!=16 or len(neutral)!=3 or len(groups)!=10:
-        raise ValueError("35-keyword formula count mismatch")
+    phrase_records=([(term,"bull") for term in bull]
+                    + [(term,"bear") for term in bear]
+                    + [(term,"neutral") for term in neutral])
+    groups=[("base",base)] + [
+        (f"phrase_{i//4+1}",phrase_records[i:i+4])
+        for i in range(0,len(phrase_records),4)
+    ]
+    if len(bull)!=17 or len(bear)!=17 or len(neutral)!=1 or len(phrase_records)!=35 or len(groups)!=10:
+        raise ValueError("35-keyword 17/17/1 formula count mismatch")
     py=_trinetra_trendreq(hl="en-IN",tz=-330,timeout=(10,25),retries=0,backoff_factor=0)
     probe=py._trinetra_response_probe
     sums={"bull":0.0,"bear":0.0,"neutral":0.0,"informational":0.0}
     items=[]; times=[]
     for n,(name,terms) in enumerate(groups):
-        payload=terms if name=="base" else [anchor]+terms
+        payload=terms if name=="base" else [anchor]+[term for term,_direction in terms]
         try:
             py.build_payload(payload,timeframe="now 1-d",geo="IN")
             df=py.interest_over_time()
@@ -6132,18 +6149,9 @@ def _termux_24h_google_trends():
         av=float(df[anchor].iloc[:-1].mean())
         if not math.isfinite(av) or av<=0: raise ValueError(f"{name}: NIFTY anchor average is zero/invalid")
         if name!="base":
-            for term in terms:
+            for term,direction in terms:
                 if term not in df.columns: raise ValueError(f"{name}: keyword missing: {term}")
                 weight=max(0.0,float(df[term].iloc[:-1].mean())/av*100.0)
-                # Direction is defined by the approved 16/16/3 phrase list.
-                # Do not reclassify mixed-language phrases by token heuristics:
-                # phrases such as "तेजी पर बिकवाली" belong to their approved
-                # bearish batch even though both directional words are present.
-                direction = (
-                    "bull" if name.startswith("bull_")
-                    else "bear" if name.startswith("bear_")
-                    else "neutral"
-                )
                 sums[direction] += weight
                 items.append({"term":term,"dir":direction,"now":round(weight,2),"avg":round(weight,2),"today_pct":None,"yesterday_pct":None})
     drift=(max(times)-min(times)).total_seconds()/60
