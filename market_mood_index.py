@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a date-audited, raw-input snapshot for TRINETRA Market Mood Index.
 
-This module calculates a 23-session historical research score using approved weights.
+This module calculates a 22-session historical research score using approved weights.
 Research-only source flags are retained and never promoted to score-eligible.
 """
 from __future__ import annotations
@@ -243,11 +243,11 @@ def _participant_signals(values):
     return [math.tanh(value / scale) for value in values]
 
 def calculate_historical_score(sessions):
-    if len(sessions) != 23:
-        return None, {"status": "insufficient_common_sessions", "required": 23, "available": len(sessions)}
+    if len(sessions) != 22:
+        return None, {"status": "insufficient_common_sessions", "required": 22, "available": len(sessions)}
     nets = [finite(x["participant_futures"].get("combined_net")) for x in sessions]
     if any(x is None for x in nets): return None, {"status": "incomplete_participant_history"}
-    signals = {"participant_futures": sum(_participant_signals(nets)) / 23}
+    signals = {"participant_futures": sum(_participant_signals(nets)) / 22}
     observation_counts = {}
     for key in ("nifty_price_oi", "banknifty_price_oi", "sensex_price_oi"):
         vals = [_index_direction(x[key]) for x in sessions]
@@ -259,7 +259,7 @@ def calculate_historical_score(sessions):
         signals[key] = sum(valid) / len(valid)
     weights = {"participant_futures": .30, "nifty_price_oi": .30, "banknifty_price_oi": .25, "sensex_price_oi": .15}
     score = round(max(0, min(100, 50 + 50 * sum(signals[k] * weights[k] for k in weights))), 1)
-    return score, {"status": "research_calculated", "baseline_sessions": 23,
+    return score, {"status": "research_calculated", "baseline_sessions": 22,
         "start_date": sessions[0]["date"], "end_date": sessions[-1]["date"],
         "weights": {"participant_futures": 30, "nifty_price_oi": 30, "banknifty_price_oi": 25, "sensex_price_oi": 15},
         "component_directional_means": {k: round(v, 6) for k, v in signals.items()},
@@ -289,7 +289,7 @@ def build_snapshot(base_dir="."):
     if bse_future_rows:
         bse_future_dates = {str(row.get("date")) for row in bse_future_rows if row.get("date")}
         common_dates &= bse_future_dates
-    selected_dates = sorted(common_dates)[-23:]
+    selected_dates = sorted(common_dates)[-22:]
     selected_date = selected_dates[-1] if selected_dates else None
     sessions = []
     for session_date in selected_dates:
@@ -333,7 +333,7 @@ def build_snapshot(base_dir="."):
             "client_counted_separately": False,
             "index_futures_oi": "front month only; expiry must not be before trade date",
             "same_session_required": True,
-            "historical_baseline_sessions": 23,
+            "historical_baseline_sessions": 22,
             "weights_percent": {"participant_futures": 30, "nifty_price_oi": 30, "banknifty_price_oi": 25, "sensex_price_oi": 15},
             "research_only_inputs_remain_score_ineligible": True,
             "news_sentiment_included": False,
