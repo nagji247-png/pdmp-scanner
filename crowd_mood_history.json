@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Daily extreme crowd events and scan-time index quote evidence; research only",
-  "updated_at": "2026-12-16T07:53:00+00:00",
+  "updated_at": "2026-12-16T08:26:00+00:00",
   "events": [
     {
       "event_key": "2026-10-20|legacy|EXTREME_BEARISH",
@@ -62039,6 +62039,48 @@
       "price_source": "NSE India allIndices API",
       "quote_timestamp_utc": null,
       "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-16T08:26:00+00:00",
+      "scan_market_date": "2026-12-16",
+      "market_date": "2026-12-16",
+      "index": "NIFTY",
+      "price": 25701.8,
+      "price_as_of": "16/12/2026",
+      "price_time": "01:55 PM IST",
+      "quote_market_date": "2026-12-16",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-16T08:26:00+00:00",
+      "scan_market_date": "2026-12-16",
+      "market_date": "2026-12-14",
+      "index": "SENSEX",
+      "price": null,
+      "price_as_of": "2026-12-14",
+      "price_time": null,
+      "quote_market_date": "2026-12-14",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": null,
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-16T08:26:00+00:00",
+      "scan_market_date": "2026-12-16",
+      "market_date": "2026-12-16",
+      "index": "BANKNIFTY",
+      "price": 63345.55,
+      "price_as_of": "16/12/2026",
+      "price_time": "01:55 PM IST",
+      "quote_market_date": "2026-12-16",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
     }
   ],
   "intraday_30m_bars": [
@@ -66349,6 +66391,30 @@
       "volume": 0.0,
       "change_pct": 0.0117,
       "direction": 1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-12-16T07:30:00Z",
+      "end": "2026-12-16T08:00:00Z",
+      "open": 25694.1992,
+      "high": 25738.1504,
+      "low": 25687.5508,
+      "close": 25725.3008,
+      "volume": 0.0,
+      "change_pct": 0.121,
+      "direction": 1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-12-16T08:00:00Z",
+      "end": "2026-12-16T08:30:00Z",
+      "open": 25725.6504,
+      "high": 25726.5996,
+      "low": 25690.6992,
+      "close": 25691.1992,
+      "volume": 0.0,
+      "change_pct": -0.1339,
+      "direction": -1
     }
   ]
 }
