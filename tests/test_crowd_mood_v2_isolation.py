@@ -120,73 +120,6 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             dt.datetime(2026, 12, 9, 2, 0, tzinfo=dt.timezone.utc),
         )
 
-    def test_combined_score_preserves_neutral_and_blends_three_way_mix_50_50(self):
-        legacy = {
-            "ok": True, "today_bull_pct": 42.0, "today_basis": "now_1d_anchor_relative",
-            "bull_score_pct": 0.5, "bear_score_pct": 0.6, "neutral_score_pct": 98.9,
-        }
-        highlights = {"ok": True, "items": [
-            {"term": "kya share market girega", "direction": "bearish", "interest": 72},
-            {"term": "kya share market upar jayega", "direction": "bullish", "interest": 38},
-        ]}
-        result = crowd._combined_question_score({}, highlights, legacy)
-        self.assertTrue(result["combined_ok"])
-        self.assertEqual(result["combined_neutral_pct"], 49.5)
-        self.assertEqual(result["combined_bullish_pct"], 17.5)
-        self.assertEqual(result["combined_bearish_pct"], 33.0)
-        self.assertEqual(round(result["combined_bullish_pct"] + result["combined_bearish_pct"] + result["combined_neutral_pct"], 1), 100.0)
-        self.assertEqual(result["combined_state"], "BEARISH")
-        self.assertGreater(result["combined_directional_bearish_pct"], 50)
-        self.assertLess(result["combined_directional_bearish_pct"], 70)
-
-    def test_trap_detector_uses_direct_50_50_directional_average(self):
-        legacy = {
-            "ok": True, "today_bull_pct": 42.0, "today_basis": "now_1d_anchor_relative",
-            "bull_score_pct": 42.2, "bear_score_pct": 57.8, "neutral_score_pct": 0.0,
-        }
-        highlights = {"ok": True, "items": [
-            {"term": "kya share market girega", "direction": "bearish", "interest": 72},
-            {"term": "kya share market upar jayega", "direction": "bullish", "interest": 38},
-        ]}
-        result = crowd._combined_question_score({}, highlights, legacy)
-        self.assertTrue(result["combined_ok"])
-        self.assertEqual(result["trap_main_directional_bearish_pct"], 57.8)
-        self.assertEqual(result["trap_question_directional_bearish_pct"], 65.5)
-        self.assertEqual(result["trap_combined_bearish_pct"], 61.6)
-        self.assertEqual(result["trap_combined_bullish_pct"], 38.4)
-        self.assertEqual(result["trap_state"], "BEARISH")
-        self.assertEqual(result["combined_neutral_pct"], 0.0)
-        self.assertEqual(result["combined_basis"], "equal_weight_three_way_search_mix_and_question_interest")
-        self.assertEqual(result["trap_basis"], "equal_weight_main_directional_split_and_question_pair_directional_split")
-
-    def test_combined_score_uses_seventy_percent_directional_extreme_boundary(self):
-        legacy = {
-            "ok": True, "today_bull_pct": 42.0, "today_basis": "now_1d_anchor_relative",
-            "bull_score_pct": 20.0, "bear_score_pct": 80.0, "neutral_score_pct": 0.0,
-        }
-        highlights = {"ok": True, "items": [
-            {"term": "kya share market girega", "direction": "bearish", "interest": 90},
-            {"term": "kya share market upar jayega", "direction": "bullish", "interest": 10},
-        ]}
-        result = crowd._combined_question_score({}, highlights, legacy)
-        self.assertEqual(result["combined_state"], "EXTREMELY BEARISH")
-        self.assertGreaterEqual(result["combined_directional_bearish_pct"], 70)
-
-    def test_combined_score_is_not_created_when_three_way_data_or_questions_missing(self):
-        result = crowd._combined_question_score({}, {"ok": False, "items": []}, {})
-        self.assertFalse(result["combined_ok"])
-        self.assertNotIn("combined_neutral_pct", result)
-
-    def test_question_highlights_are_separate_from_related_query_formula(self):
-        self.assertEqual(
-            crowd.QUESTION_HIGHLIGHTS,
-            [
-                {"term": "kya share market girega", "direction": "bearish"},
-                {"term": "kya share market upar jayega", "direction": "bullish"},
-            ],
-        )
-        self.assertEqual(crowd.TREND_BASE_TERMS, ["nifty", "sensex"])
-
     def test_invalid_requested_seed_hides_previous_crowd_mood_and_legacy_trends(self):
         original_trends = {"ok": True, "stale": False, "bull_score_pct": 41.2, "bear_score_pct": 38.8}
         data = {
@@ -231,7 +164,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with patch.object(crowd, "fetch_question_highlights", side_effect=AssertionError("second Trends request must not run")) as extra_scan:
+            with patch.object(crowd.fas, "_trinetra_trendreq", side_effect=AssertionError("second Trends request must not run")) as extra_scan:
                 self.assertTrue(crowd.refresh_data_file(path))
                 extra_scan.assert_not_called()
             updated = json.loads(path.read_text(encoding="utf-8"))
@@ -268,8 +201,9 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with patch.object(crowd, "fetch_question_highlights", return_value=highlights):
+            with patch.object(crowd.fas, "_trinetra_trendreq", side_effect=AssertionError("second Trends request must not run")) as extra_scan:
                 self.assertTrue(crowd.refresh_data_file(path))
+                extra_scan.assert_not_called()
             updated = json.loads(path.read_text(encoding="utf-8"))
         self.assertTrue(updated["trends"]["ok"])
         self.assertTrue(updated["crowd_mood"]["ok"])
@@ -300,8 +234,9 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with patch.object(crowd, "fetch_question_highlights", return_value=highlights):
+            with patch.object(crowd.fas, "_trinetra_trendreq", side_effect=AssertionError("second Trends request must not run")) as extra_scan:
                 self.assertTrue(crowd.refresh_data_file(path))
+                extra_scan.assert_not_called()
             updated = json.loads(path.read_text(encoding="utf-8"))
         mood = updated["crowd_mood"]
         for key in ("scan_id", "scan_started_at", "scan_completed_at", "scan_trigger", "scheduled_slot_id"):
