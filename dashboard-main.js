@@ -1554,20 +1554,10 @@ function isRecoveredManualReadingVisible(reading, now = new Date()) {
   if (!reading || reading.available !== true || reading.scan_status !== "success") return false;
   const stamp = Date.parse(reading.source_data_time || "");
   if (!Number.isFinite(stamp) || stamp > now.getTime() + 5 * 60 * 1000) return false;
-  const slots = [450, 570, 690, 810, 1230];
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
-  }).formatToParts(new Date(stamp));
-  const get = type => Number(parts.find(item => item.type === type).value);
-  const readingMinute = get("hour") * 60 + get("minute");
-  const nextMinute = slots.find(minute => minute > readingMinute);
-  const day = new Date(Date.UTC(get("year"), get("month") - 1, get("day") + (nextMinute == null ? 1 : 0)));
-  const boundaryMinute = nextMinute == null ? slots[0] : nextMinute;
-  const boundary = Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(),
-    Math.floor(boundaryMinute / 60), boundaryMinute % 60) - 330 * 60 * 1000;
-  // Historical recovery is a manual reading: retain it only until the next scheduled slot.
-  return now.getTime() < boundary;
+  // Keep the recovered successful reading visible until a later scheduled/manual
+  // scan publishes a replacement. A failed scan replaces crowd_mood and removes
+  // this recovery payload, so clock boundaries alone must not hide it.
+  return true;
 }
 
 function renderCrowd(data) {
@@ -1577,7 +1567,7 @@ function renderCrowd(data) {
   const cs = data.crowd_stats || { tracked: 0, trap: 0, followed: 0 };
   const sharedTrendsVisible = isSharedTrendsReadingVisible(data.trends, t);
   const recovered = !sharedTrendsVisible && t.recovered_reading
-    && t.recovered_reading.run_id === 49084366150
+    && t.recovered_reading.run_id === 49687666425
     && isRecoveredManualReadingVisible(t.recovered_reading) ? t.recovered_reading : null;
 
   let moodHtml;
@@ -1594,6 +1584,8 @@ function renderCrowd(data) {
     const qh = t.question_highlights || {};
     const qStamp = Date.parse(qh.source_data_time || "");
     const qFresh = qh.ok === true && qh.source_timeframe === "now 1-d"
+      && qh.basis === "same_35_phrase_scan_no_additional_google_trends_request"
+      && qh.source_data_time === t.source_data_time
       && qh.anchor === "nifty" && Number.isFinite(qStamp)
       && qStamp <= Date.now() + 5 * 60 * 1000
       && Array.isArray(qh.items) && qh.items.length === 2;
@@ -1607,6 +1599,7 @@ function renderCrowd(data) {
     const qBullWidth = qMax > 0 ? qBullValue / qMax * 100 : 0;
     const questionHtml = qBear && qBull && [qBearValue, qBullValue].every(value => Number.isFinite(value) && value >= 0)
       ? `<div style="margin-top:12px" class="sub">🔎 भीड़ के सवाल · Google Trends रुचि सूचकांक</div>
+        <div class="sub" style="margin-top:3px">दोनों सवाल इसी 35-keyword स्कैन से · अलग API Request नहीं</div>
         <div style="margin-top:9px">
           <div style="margin-bottom:3px;font-weight:800" class="neg">🔴 बाजार गिरने का डर</div>
           <div class="mood-split" style="justify-content:space-between;gap:6px;align-items:center">
@@ -1667,7 +1660,9 @@ function renderTrapDetector(data) {
   const qFresh = sharedTrendsVisible && t.ok === true && !t.stale
     && Number.isFinite(Date.parse(t.source_data_time || ""))
     && qh.ok === true && qh.source_timeframe === "now 1-d"
-    && qh.anchor === "nifty" && Number.isFinite(qStamp)
+    && qh.basis === "same_35_phrase_scan_no_additional_google_trends_request"
+      && qh.source_data_time === t.source_data_time
+      && qh.anchor === "nifty" && Number.isFinite(qStamp)
     && qStamp <= Date.now() + 5 * 60 * 1000
     && Array.isArray(qh.items) && qh.items.length === 2;
   const mainValues = [legacy.bull_score_pct, legacy.bear_score_pct, legacy.neutral_score_pct].map(Number);
@@ -1680,11 +1675,11 @@ function renderTrapDetector(data) {
   const bear = Number(t.trap_combined_bearish_pct);
   const valid = t.ok === true && !t.stale && qFresh && mainFresh
     && t.combined_ok === true
-    && t.trap_basis === "equal_weight_main_directional_split_and_question_pair_directional_split"
+    && t.trap_basis === "single_35_phrase_directional_scan"
     && [bull, bear].every(value => Number.isFinite(value) && value >= 0 && value <= 100)
     && Math.abs(bull + bear - 100) <= 0.2;
   if (!valid) {
-    box.innerHTML = '<div class="warn">तीनों खोज-हिस्सों और दोनों सवालों का ताज़ा डेटा उपलब्ध नहीं है।</div>';
+    box.innerHTML = '<div class="warn">एक ही 35-keyword स्कैन का सत्यापित डेटा उपलब्ध नहीं है।</div>';
     return;
   }
   const direction = bull > bear ? "BULLISH" : bear > bull ? "BEARISH" : "NEUTRAL";
@@ -1708,10 +1703,10 @@ function renderTrapDetector(data) {
     (direction === "BULLISH" ? "#00C78A" : direction === "BEARISH" ? "#FF525F" : "#FFB000") +
     '">' + title + '</div>' +
     '<div class="mood-split" style="flex-wrap:wrap;gap:6px;margin-top:7px">' +
-    '<span class="pos">संयुक्त BULLISH ' + bull.toFixed(1) + '%</span>' +
-    '<span class="neg">संयुक्त BEARISH ' + bear.toFixed(1) + '%</span>' +
+    '<span class="pos">दिशात्मक BULLISH ' + bull.toFixed(1) + '%</span>' +
+    '<span class="neg">दिशात्मक BEARISH ' + bear.toFixed(1) + '%</span>' +
     '</div><div class="sub">स्रोत समय: ' + esc(istTime(t.source_data_time)) + ' IST · वही सफल Google Trends स्कैन जो बाकी दोनों सेक्शन में है।</div>' +
-    '<div class="sub">गणना: मुख्य Crowd Mood का दिशात्मक अनुपात 50% + दोनों सवालों का अनुपात 50%। 70% सीमा इसी संयुक्त दिशात्मक अनुपात पर लागू है।</div>';
+    '<div class="sub">गणना: सभी 35 phrases एक ही स्कैन में गिने जाते हैं। Neutral केवल Neutral प्रतिशत में; दिशात्मक अनुपात में Neutral शामिल नहीं। सवाल अलग से दोबारा नहीं जोड़े जाते। 70% सीमा दिशात्मक अनुपात पर लागू है।</div>';
 }
 
 function renderFlow(f) {
@@ -2062,7 +2057,7 @@ function renderTrends(t, combinedMood) {
   if (!t) t = { ok: false, error: "अभी कोई Trends डेटा नहीं" };
   const sharedTrendsVisible = isSharedTrendsReadingVisible(t, combinedMood);
   const recovered = !sharedTrendsVisible && t.recovered_reading
-    && t.recovered_reading.run_id === 49084366150
+    && t.recovered_reading.run_id === 49687666425
     && isRecoveredManualReadingVisible(t.recovered_reading) ? t.recovered_reading : null;
   const trendSourceTime = t.source_data_time || t.as_of;
   const displayTrendSourceTime = recovered ? recovered.source_data_time : trendSourceTime;
@@ -2089,6 +2084,8 @@ function renderTrends(t, combinedMood) {
   const questionFresh = !!combinedMood && combinedMood.ok === true && !combinedMood.stale
     && Number.isFinite(Date.parse(combinedMood.source_data_time || ""))
     && questionData.ok === true && questionData.source_timeframe === "now 1-d"
+    && questionData.basis === "same_35_phrase_scan_no_additional_google_trends_request"
+    && questionData.source_data_time === combinedMood.source_data_time
     && questionData.anchor === "nifty" && Number.isFinite(questionStamp)
     && questionStamp <= Date.now() + 5 * 60 * 1000
     && Array.isArray(questionData.items) && questionData.items.length === 2;
@@ -2099,7 +2096,7 @@ function renderTrends(t, combinedMood) {
   ] : [];
   const hasCombinedThreeWay = !failed && hasCurrentMood && questionFresh
     && combinedMood.ok === true && combinedMood.combined_ok === true
-    && combinedMood.combined_basis === "equal_weight_three_way_search_mix_and_question_interest"
+    && combinedMood.combined_basis === "single_35_phrase_scan_including_market_questions"
     && combinedValues.every(value => Number.isFinite(value) && value >= 0 && value <= 100)
     && Math.abs(combinedValues.reduce((sum, value) => sum + value, 0) - 100) <= 0.2;
   const displayBullScore = hasCombinedThreeWay ? combinedValues[0] : bullScore;
@@ -2154,7 +2151,7 @@ function renderTrends(t, combinedMood) {
   const scoreDetails = `
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
-      <div class="sub" style="margin-top:8px">${recovered ? "यह 13 दिसंबर के सफल Manual scan से सुरक्षित किया गया 35-keyword aggregate है: 16 bullish, 16 bearish और 3 neutral शब्दों के कुल प्रतिशत।" : "यहाँ दिखे तीन-भाग प्रतिशत: पुराना तीन-भाग Trends mix 50% + दोनों सवालों की रुचि 50%। CROWD TRAP DETECTOR में अलग दिशात्मक 50/50 गणना है।"}</div>
+      <div class="sub" style="margin-top:8px">${recovered ? "यह मूल 16 दिसंबर Manual scan से पुनर्प्राप्त 35-keyword aggregate है: 16 bullish, 16 bearish और 3 neutral शब्दों के कुल प्रतिशत।" : "यहाँ दिखे तीन-भाग प्रतिशत: पुराना तीन-भाग Trends mix 50% + दोनों सवालों की रुचि 50%। CROWD TRAP DETECTOR में अलग दिशात्मक 50/50 गणना है।"}</div>
       ${recovered ? '<div class="sub" style="margin-top:5px">Individual keyword values और दोनों सवालों के indices उस run के रिकॉर्ड में सुरक्षित नहीं मिले; इसलिए उन्हें नहीं दिखाया जा रहा।</div>' : '<div class="sub" style="margin-top:5px">Crowd Bull % का आधार अलग है: केवल BULLISH + BEARISH। इसलिए Crowd Bull % और इस तीन-भाग विभाजन की सीधे तुलना न करें।</div>'}
       <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${trendSourceTime ? "स्रोत समय: "+esc(istTime(displayTrendSourceTime))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
     </details>`;

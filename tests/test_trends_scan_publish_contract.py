@@ -40,27 +40,21 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
             "today_basis": "now_1d_35_phrase_scan",
             "bullish_pct": 50.0, "bearish_pct": 50.0,
             "bull_score_pct": 45.0, "bear_score_pct": 45.0,
-            "neutral_score_pct": 10.0,
-        }
-        highlights = {
-            "ok": True, "source_timeframe": "now 1-d",
-            "anchor": crowd_mood_v2.ANCHOR,
-            "source_data_time": started,
-            "items": [
-                {**item, "interest": 25.0}
-                for item in crowd_mood_v2.QUESTION_HIGHLIGHTS
+            "neutral_score_pct": 10.0, "state": "BULLISH",
+            "crowd_terms": [
+                {"term": "kya share market girega", "dir": "bear", "now": 25.0},
+                {"term": "kya share market upar jayega", "dir": "bull", "now": 25.0},
             ],
         }
-
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(data), encoding="utf-8")
             with patch.object(crowd_mood_v2, "_validated_35_phrase_seed", return_value=mood), patch.object(
-                crowd_mood_v2, "fetch_question_highlights", return_value=highlights
-            ), patch.object(
-                crowd_mood_v2, "_combined_question_score", return_value={"combined_ok": True}
-            ):
+                crowd_mood_v2.fas, "_trinetra_trendreq",
+                side_effect=AssertionError("question highlights must not issue a second Trends request"),
+            ) as extra_scan:
                 self.assertTrue(crowd_mood_v2.refresh_data_file(path))
+                extra_scan.assert_not_called()
             saved = json.loads(path.read_text(encoding="utf-8"))
 
         trends = saved["trends"]
@@ -74,7 +68,7 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
         self.assertEqual(trends["scan_completed_at"], published_mood["scan_completed_at"])
         self.assertTrue(trends["scan_completed_at"])
 
-    def test_question_highlight_failure_hides_all_three_panels(self):
+    def test_questions_are_published_from_the_same_scan_without_extra_request(self):
         started = "2026-12-13T08:00:00+00:00"
         seed = {
             "requested": True, "ok": True, "scan_id": "scan-question-fail",
@@ -94,25 +88,29 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
             "source_timeframe": "now 1-d", "today_basis": "now_1d_35_phrase_scan",
             "bullish_pct": 50.0, "bearish_pct": 50.0,
             "bull_score_pct": 45.0, "bear_score_pct": 45.0, "neutral_score_pct": 10.0,
+            "state": "BULLISH",
+            "crowd_terms": [
+                {"term": "kya share market girega", "dir": "bear", "now": 25.0},
+                {"term": "kya share market upar jayega", "dir": "bull", "now": 25.0},
+            ],
         }
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
             path.write_text(json.dumps(data), encoding="utf-8")
             with patch.object(crowd_mood_v2, "_validated_35_phrase_seed", return_value=mood), patch.object(
-                crowd_mood_v2, "fetch_question_highlights", side_effect=RuntimeError("simulated question 429")
-            ), patch.object(
-                crowd_mood_v2, "_combined_question_score",
-                return_value={"combined_ok": False, "combined_basis": "equal_weight_three_way_search_mix_and_question_interest"}
-            ):
+                crowd_mood_v2.fas, "_trinetra_trendreq",
+                side_effect=AssertionError("question highlights must not issue a second Trends request"),
+            ) as extra_scan:
                 self.assertTrue(crowd_mood_v2.refresh_data_file(path))
+                extra_scan.assert_not_called()
             saved = json.loads(path.read_text(encoding="utf-8"))
 
         self.assertTrue(saved["trends"]["ok"])
         self.assertTrue(saved["crowd_mood"]["ok"])
         self.assertEqual(saved["trends"]["scan_status"], "success")
         self.assertEqual(saved["crowd_mood"]["scan_status"], "success")
-        self.assertFalse(saved["crowd_mood"]["combined_ok"])
-        self.assertFalse(saved["crowd_mood"]["question_highlights"]["ok"])
+        self.assertTrue(saved["crowd_mood"]["combined_ok"])
+        self.assertTrue(saved["crowd_mood"]["question_highlights"]["ok"])
 
     def test_pdmp_workflow_runs_publisher_and_preserves_local_trends_for_scan_runs(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/scan.yml").read_text(encoding="utf-8")
