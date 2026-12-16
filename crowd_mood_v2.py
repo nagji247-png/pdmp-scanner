@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the three-panel Crowd Mood snapshot from one independent Trends scan.
 
-The 35 approved NIFTY/Sensex phrases and two question highlights are validated
-as one scan. This module never starts the PDMP market-data pipeline.
+The 35 approved NIFTY/Sensex phrases, including the two market questions, are
+validated as one scan. This module never starts the PDMP market-data pipeline.
 """
 from __future__ import annotations
 
@@ -388,7 +388,7 @@ def _validated_35_phrase_seed(seed: dict) -> dict:
     terms = seed.get("terms")
     if not isinstance(terms, list) or len(terms) != 35:
         raise ValueError(f"35-phrase seed count mismatch: {len(terms) if isinstance(terms, list) else 'not-list'}")
-    expected = {"bull": 16, "bear": 16, "neutral": 3}
+    expected = {"bull": 17, "bear": 17, "neutral": 1}
     counts = {direction: 0 for direction in expected}
     seen = set()
     sums = {direction: 0.0 for direction in expected}
@@ -464,8 +464,8 @@ def _validated_35_phrase_seed(seed: dict) -> dict:
         "crowd_terms": sorted(clean_terms, key=lambda row: row["now"], reverse=True),
         "queries_total": 35,
         "source_scan": {
-            "phrase_count": 35, "bullish_phrase_count": 16,
-            "bearish_phrase_count": 16, "neutral_phrase_count": 3,
+            "phrase_count": 35, "bullish_phrase_count": 17,
+            "bearish_phrase_count": 17, "neutral_phrase_count": 1,
             "request_groups_total": 10, "requests_completed": 10,
             "route": "pdmp_validated_10_group_35_keyword_scan",
         },
@@ -487,63 +487,60 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
         mood["scan_started_at"] = seed.get("scan_started_at") or seed.get("request_token") or seed.get("source_data_time")
         mood["scan_trigger"] = str(seed.get("scan_trigger") or "scheduled")
         mood["scheduled_slot_id"] = seed.get("scheduled_slot_id")
-        # The validated 35-phrase scan is the primary Crowd Mood source.
-        # Question Highlights are supplemental: their failure must hide the
-        # Trap Detector inputs, not discard a valid 35-phrase Mood reading.
-        try:
-            highlights = fetch_question_highlights()
-            if (highlights.get("ok") is not True
-                    or highlights.get("source_timeframe") != "now 1-d"
-                    or highlights.get("anchor") != ANCHOR
-                    or len(highlights.get("items") or []) != 2):
-                raise ValueError("दोनों अलग Question Highlights का ताज़ा डेटा सत्यापित नहीं हुआ")
-            expected_questions = {
-                (QUESTION_HIGHLIGHTS[0]["term"], QUESTION_HIGHLIGHTS[0]["direction"]),
-                (QUESTION_HIGHLIGHTS[1]["term"], QUESTION_HIGHLIGHTS[1]["direction"]),
-            }
-            actual_questions = {
-                (item.get("term"), item.get("direction"))
-                for item in highlights.get("items") or []
-                if isinstance(item, dict)
-            }
-            if actual_questions != expected_questions:
-                raise ValueError("Question Highlights में दोनों निर्धारित सवाल नहीं मिले")
-            q_stamp = dt.datetime.fromisoformat(
-                str(highlights.get("source_data_time") or "").replace("Z", "+00:00")
-            )
-            if q_stamp.tzinfo is None:
-                q_stamp = q_stamp.replace(tzinfo=dt.timezone.utc)
-            if q_stamp.astimezone(dt.timezone.utc) > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
-                raise ValueError("Question Highlights timestamp भविष्य में है")
-            for item in highlights["items"]:
-                interest = float(item.get("interest"))
-                if not math.isfinite(interest) or interest < 0:
-                    raise ValueError("Question Highlights रुचि मान अमान्य है")
-            highlights = dict(highlights)
-            highlights["valid_until_utc"] = mood["valid_until_utc"]
-        except Exception as exc:
-            highlights = {
-                "ok": False, "stale": False, "source_timeframe": "now 1-d",
-                "anchor": ANCHOR, "items": [],
-                "error": f"{type(exc).__name__}: {str(exc)[:180]}",
-            }
-            print(f"CROWD_MOOD_QUESTION_HIGHLIGHTS_FAILED reason={highlights['error']}")
-
-        mood["question_highlights"] = highlights
-        seed_mix = {
-            "ok": True, "stale": False,
-            "today_bull_pct": mood["bullish_pct"],
-            "today_basis": "now_1d_anchor_relative",
-            "bull_score_pct": mood["bull_score_pct"],
-            "bear_score_pct": mood["bear_score_pct"],
-            "neutral_score_pct": mood["neutral_score_pct"],
+        # Both market questions are members of the same validated 35-phrase
+        # scan. Their values are read from that scan; no second Trends request.
+        question_terms = {
+            (item["term"], item["direction"])
+            for item in QUESTION_HIGHLIGHTS
         }
-        # The 35-phrase scan is the primary reading. A missing/invalid
-        # question pair disables only the combined Trap Detector calculation.
-        # Keep combined_ok=False in the same successful scan snapshot so the
-        # dashboard can show the primary mood while hiding Trap Detector.
-        combined = _combined_question_score(mood, highlights, seed_mix)
-        mood.update(combined)
+        question_items = [
+            {
+                "term": row["term"],
+                "direction": "bearish" if row["dir"] == "bear" else "bullish",
+                "interest": round(float(row["now"]), 2),
+            }
+            for row in mood.get("crowd_terms", [])
+            if (row.get("term"), "bearish" if row.get("dir") == "bear" else "bullish") in question_terms
+        ]
+        if len(question_items) != 2:
+            raise ValueError("दोनों निर्धारित market questions मुख्य 35-keyword scan में नहीं मिले")
+        highlights = {
+            "ok": True, "source_timeframe": "now 1-d", "anchor": ANCHOR,
+            "source_data_time": mood["source_data_time"],
+            "items": question_items,
+            "basis": "same_35_phrase_scan_no_additional_google_trends_request",
+            "valid_until_utc": mood["valid_until_utc"],
+        }
+        mood["question_highlights"] = highlights
+
+        # Trap Detector reuses the same one-scan directional result. Questions
+        # are not scored again or blended a second time.
+        bull = float(mood["bull_score_pct"])
+        bear = float(mood["bear_score_pct"])
+        neutral = float(mood["neutral_score_pct"])
+        directional_bull = float(mood["bullish_pct"])
+        directional_bear = float(mood["bearish_pct"])
+        state = str(mood["state"])
+        mood.update({
+            "combined_ok": True,
+            "main_bullish_pct": bull,
+            "main_bearish_pct": bear,
+            "main_neutral_pct": neutral,
+            "combined_bullish_pct": bull,
+            "combined_bearish_pct": bear,
+            "combined_neutral_pct": neutral,
+            "combined_directional_bullish_pct": directional_bull,
+            "combined_directional_bearish_pct": directional_bear,
+            "combined_state": state,
+            "combined_basis": "single_35_phrase_scan_including_market_questions",
+            "trap_main_directional_bullish_pct": directional_bull,
+            "trap_main_directional_bearish_pct": directional_bear,
+            "trap_combined_bullish_pct": directional_bull,
+            "trap_combined_bearish_pct": directional_bear,
+            "trap_state": state,
+            "trap_basis": "single_35_phrase_directional_scan",
+            "trap_formula": "bullish=17 bullish phrase weights; bearish=17 bearish phrase weights; neutral=1 neutral phrase weight; directional mood excludes neutral",
+        })
         # One shared publication identity makes all three Dashboard panels
         # accept only the exact same successful PDMP Trends scan.
         completed_at = dt.datetime.now(dt.timezone.utc).isoformat()
@@ -561,7 +558,7 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
         seed["requested"] = False
         seed["status"] = "complete"
         print(
-            "CROWD_MOOD_35_PHRASE_COMPLETE phrases=35 bull=16 bear=16 neutral=3 "
+            "CROWD_MOOD_35_PHRASE_COMPLETE phrases=35 bull=17 bear=17 neutral=1 "
             f"groups=10 questions_valid={highlights.get('ok') is True} "
             f"combined={mood.get('combined_ok') is True}"
         )
