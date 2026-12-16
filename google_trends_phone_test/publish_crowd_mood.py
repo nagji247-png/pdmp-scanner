@@ -23,13 +23,18 @@ PRODUCTION = ROOT / "fetch_and_score.py"
 OUTPUT = ROOT / "crowd_mood_phone.json"
 
 ANCHOR = "nifty"
-BULL_TERMS = ["market rally","market recovery","nifty breakout","stock market gains","निफ्टी में तेजी","nifty rally","sensex rally","stocks to buy","सेंसेक्स में तेजी","निफ्टी ऊपर जाएगा","शेयर खरीदने चाहिए","stock market rally","nifty record high","share market tezi","market upar jayega","Nifty buy on dip"]
-BEAR_TERMS = ["market fall","market crash","market correction","बाजार में गिरावट","शेयर बाजार में गिरावट","बाजार में बिकवाली","nifty correction","sensex correction","nifty sell on rise","sensex crash","तेजी पर बिकवाली","सेंसेक्स में भारी गिरावट","stock market crash","nifty fall","market girawat","शेयर बाज़ार गिरावट"]
-NEUTRAL_TERMS = ["nifty today","sensex live","stock market today"]
+BULL_TERMS = ["market rally","market recovery","nifty breakout","stock market gains","निफ्टी में तेजी","nifty rally","sensex rally","stocks to buy","सेंसेक्स में तेजी","निफ्टी ऊपर जाएगा","शेयर खरीदने चाहिए","stock market rally","nifty record high","share market tezi","market upar jayega","Nifty buy on dip","kya share market upar jayega"]
+BEAR_TERMS = ["market fall","market crash","market correction","बाजार में गिरावट","शेयर बाजार में गिरावट","बाजार में बिकवाली","nifty correction","sensex correction","nifty sell on rise","sensex crash","तेजी पर बिकवाली","सेंसेक्स में भारी गिरावट","stock market crash","nifty fall","market girawat","शेयर बाज़ार गिरावट","kya share market girega"]
+NEUTRAL_TERMS = ["nifty today"]
+PHRASE_RECORDS = (
+    [(term, "bull") for term in BULL_TERMS]
+    + [(term, "bear") for term in BEAR_TERMS]
+    + [(term, "neutral") for term in NEUTRAL_TERMS]
+)
+APPROVED_DIRECTIONS = {term.casefold(): direction for term, direction in PHRASE_RECORDS}
 GROUPS = {
-    "bull": ["bull_1", "bull_2", "bull_3", "bull_4"],
-    "bear": ["bear_1", "bear_2", "bear_3", "bear_4"],
-    "neutral": ["neutral_1"],
+    f"phrase_{i // 4 + 1}": [term for term, _direction in PHRASE_RECORDS[i:i + 4]]
+    for i in range(0, len(PHRASE_RECORDS), 4)
 }
 EXPECTED_GROUP_COUNT = 10
 CROWD_EXTREME, CROWD_LOW = 70, 30
@@ -45,8 +50,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 def next_valid_until(captured_dt):
     local = captured_dt.astimezone(IST)
-    slots = [(7, 30), (9, 30), (11, 30), (13, 30),
-             (15, 30), (17, 30), (19, 30), (21, 30)]
+    slots = [(7, 30), (9, 30), (11, 30), (13, 30), (20, 30)]
     candidates = []
     for day_offset in (0, 1):
         day = local.date() + timedelta(days=day_offset)
@@ -102,23 +106,18 @@ def main():
     if not isinstance(source_groups, dict):
         raise ValueError("groups object missing from phone scan")
 
-    expected_terms = {
-        "bull": BULL_TERMS,
-        "bear": BEAR_TERMS,
-        "neutral": NEUTRAL_TERMS,
-    }
+    expected_names = ["base"] + list(GROUPS)
     term_lists_match = True
-    for direction, names in GROUPS.items():
-        actual = [term for name in names for term in source_groups.get(name, {}).get("terms", [])]
-        expected = expected_terms[direction]
-        if len(actual) != len(expected) or len(set(map(str.lower, actual))) != len(actual):
+    all_actual_terms = []
+    for name, expected in GROUPS.items():
+        actual = source_groups.get(name, {}).get("terms", [])
+        all_actual_terms.extend(actual)
+        if (len(actual) != len(expected)
+                or set(map(str.lower, actual)) != set(map(str.lower, expected))):
             term_lists_match = False
-        if set(map(str.lower, actual)) != set(map(str.lower, expected)):
-            term_lists_match = False
-    if not term_lists_match:
-        raise ValueError("Phone keyword lists do not exactly match Production keyword lists")
-
-    expected_names = ["base"] + [name for names in GROUPS.values() for name in names]
+    if (not term_lists_match or len(all_actual_terms) != 35
+            or len(set(map(str.lower, all_actual_terms))) != 35):
+        raise ValueError("Phone keyword groups do not exactly match Production 17/17/1 lists")
     if any(name not in source_groups for name in expected_names):
         missing = [name for name in expected_names if name not in source_groups]
         raise ValueError("Required scan groups missing: " + ", ".join(missing))
@@ -151,22 +150,21 @@ def main():
             raise ValueError(f"{name}: timestamp drift {drift:.2f}h exceeds production limit")
 
     queries = {}
-    for direction, names in GROUPS.items():
-        for name in names:
-            frame = frames[name]
-            anchor_recent = float(frame[ANCHOR].iloc[:-1].mean())
-            if not math.isfinite(anchor_recent) or anchor_recent <= 0:
-                raise ValueError(f"{name}: anchor recent average is zero/invalid")
-            for term in source_groups[name].get("terms", []):
-                if term not in frame.columns:
-                    raise ValueError(f"{name}: keyword column missing: {term}")
-                recent = float(frame[term].iloc[:-1].mean())
-                weight = max(0.0, recent / anchor_recent * 100.0)
-                queries[str(term).lower()] = {
-                    "term": str(term),
-                    "weight": weight,
-                    "direction": termux_direction(term),
-                }
+    for name, expected_terms in GROUPS.items():
+        frame = frames[name]
+        anchor_recent = float(frame[ANCHOR].iloc[:-1].mean())
+        if not math.isfinite(anchor_recent) or anchor_recent <= 0:
+            raise ValueError(f"{name}: anchor recent average is zero/invalid")
+        for term in source_groups[name].get("terms", []):
+            if term not in frame.columns:
+                raise ValueError(f"{name}: keyword column missing: {term}")
+            recent = float(frame[term].iloc[:-1].mean())
+            weight = max(0.0, recent / anchor_recent * 100.0)
+            queries[str(term).lower()] = {
+                "term": str(term),
+                "weight": weight,
+                "direction": APPROVED_DIRECTIONS[str(term).casefold()],
+            }
 
     if len(queries) != EXPECTED_KEYWORD_COUNT:
         raise ValueError(f"Expected {EXPECTED_KEYWORD_COUNT} unique keywords; found {len(queries)}")
