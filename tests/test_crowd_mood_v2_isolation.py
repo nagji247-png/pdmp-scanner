@@ -253,6 +253,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertEqual(mood["source_scan"]["bullish_phrase_count"], 17)
         self.assertEqual(mood["source_scan"]["bearish_phrase_count"], 17)
         self.assertEqual(mood["source_scan"]["neutral_phrase_count"], 1)
+        self.assertAlmostEqual(mood["bullish_pct"] + mood["bearish_pct"], 100.0, places=1)
+        self.assertEqual(mood["question_highlights"]["basis"], "same_35_phrase_scan_no_additional_google_trends_request")
         self.assertEqual(
             dt.datetime.fromisoformat(mood["valid_until_utc"]),
             crowd.next_crowd_mood_slot_utc(dt.datetime.now(dt.timezone.utc)),
