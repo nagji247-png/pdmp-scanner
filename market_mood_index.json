@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T17:02:49+00:00",
+  "generated_at": "2026-12-16T02:51:56+00:00",
   "source_policy": "official exchange sources only; no News Sentiment or Google Trends",
   "status": "incomplete",
   "aligned_session": null,
@@ -21,8 +21,9 @@
       "client_counted_separately": false
     },
     "nifty_price_oi": {
-      "status": "research_only_futures",
+      "status": "research_only_spot_and_futures",
       "date": "2026-12-15",
+      "spot_research_only": true,
       "futures_research_only": true,
       "spot_close": 25900.6,
       "previous_spot_close": 25931.5,
@@ -37,8 +38,9 @@
       "oi_scope": "front_month_only"
     },
     "banknifty_price_oi": {
-      "status": "research_only_futures",
+      "status": "research_only_spot_and_futures",
       "date": "2026-12-15",
+      "spot_research_only": true,
       "futures_research_only": true,
       "spot_close": 64081.75,
       "previous_spot_close": 64391.65,
