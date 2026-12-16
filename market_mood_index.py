@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build a date-audited, raw-input snapshot for TRINETRA Market Mood Index.
 
-This module deliberately does not calculate a 0-100 score. MMI component
-weights and normalization must be approved and validated before publishing one.
+This module calculates a 23-session historical research score using approved weights.
+Research-only source flags are retained and never promoted to score-eligible.
 """
 from __future__ import annotations
 
@@ -231,6 +231,38 @@ def build_sensex_component(close_data, futures_data, target_date=None):
     }
 
 
+
+def _index_direction(item):
+    price, oi = finite(item.get("spot_change_pct")), finite(item.get("change_in_oi_pct"))
+    if price is None or oi is None or price == 0 or oi == 0: return None
+    return 1.0 if price > 0 else -1.0
+
+def _participant_signals(values):
+    scale = sorted(abs(value) for value in values)[len(values) // 2]
+    if scale == 0: scale = max((abs(value) for value in values), default=0) or 1
+    return [math.tanh(value / scale) for value in values]
+
+def calculate_historical_score(sessions):
+    if len(sessions) != 23:
+        return None, {"status": "insufficient_common_sessions", "required": 23, "available": len(sessions)}
+    nets = [finite(x["participant_futures"].get("combined_net")) for x in sessions]
+    if any(x is None for x in nets): return None, {"status": "incomplete_participant_history"}
+    signals = {"participant_futures": sum(_participant_signals(nets)) / 23}
+    for key in ("nifty_price_oi", "banknifty_price_oi", "sensex_price_oi"):
+        vals = [_index_direction(x[key]) for x in sessions]
+        if any(x is None for x in vals): return None, {"status": "incomplete_index_history", "component": key}
+        signals[key] = sum(vals) / 23
+    weights = {"participant_futures": .30, "nifty_price_oi": .30, "banknifty_price_oi": .25, "sensex_price_oi": .15}
+    score = round(max(0, min(100, 50 + 50 * sum(signals[k] * weights[k] for k in weights))), 1)
+    return score, {"status": "research_calculated", "baseline_sessions": 23,
+        "start_date": sessions[0]["date"], "end_date": sessions[-1]["date"],
+        "weights": {"participant_futures": 30, "nifty_price_oi": 30, "banknifty_price_oi": 25, "sensex_price_oi": 15},
+        "component_directional_means": {k: round(v, 6) for k, v in signals.items()},
+        "research_only_inputs": True, "score_eligible": False,
+        "participant_sha256_verified": sum(1 for x in sessions if x["participant_futures"].get("provenance_status") == "sha256_verified"),
+        "participant_legacy_unverified": sum(1 for x in sessions if x["participant_futures"].get("provenance_status") != "sha256_verified"),
+        "index_archives_research_only": True}
+
 def build_snapshot(base_dir="."):
     root = Path(base_dir)
     participant_data = load_json(root / PARTICIPANT_PATH)
@@ -251,7 +283,19 @@ def build_snapshot(base_dir="."):
     if bse_future_rows:
         bse_future_dates = {str(row.get("date")) for row in bse_future_rows if row.get("date")}
         common_dates &= bse_future_dates
-    selected_date = max(common_dates) if common_dates else None
+    selected_dates = sorted(common_dates)[-23:]
+    selected_date = selected_dates[-1] if selected_dates else None
+    sessions = []
+    for session_date in selected_dates:
+        p = build_participant_component(participant_data, session_date)
+        source_row = next((r for r in participant_rows if str(r.get("date")) == session_date), {})
+        p["provenance_status"] = source_row.get("provenance_status", "legacy_unverified")
+        p["source_sha256"] = source_row.get("source_sha256")
+        sessions.append({"date": session_date, "participant_futures": p,
+            "nifty_price_oi": build_index_component("NIFTY", nse_close_rows, nse_future_rows, ("Nifty 50",), session_date),
+            "banknifty_price_oi": build_index_component("BANKNIFTY", nse_close_rows, nse_future_rows, ("Nifty Bank", "Nifty Bank Index"), session_date),
+            "sensex_price_oi": build_sensex_component(bse_close, bse_futures, session_date)})
+    score, calculation = calculate_historical_score(sessions)
     participant = build_participant_component(participant_data, selected_date)
     components = {
         "participant_futures": participant,
@@ -261,24 +305,31 @@ def build_snapshot(base_dir="."):
             "BANKNIFTY", nse_close_rows, nse_future_rows, ("Nifty Bank", "Nifty Bank Index"), selected_date),
         "sensex_price_oi": build_sensex_component(bse_close, bse_futures, selected_date),
     }
+    accepted_statuses = {"raw_ready", "research_only", "research_only_spot",
+                         "research_only_futures", "research_only_spot_and_futures"}
     dates = [item.get("date") for item in components.values()
-             if item.get("status") == "raw_ready" and item.get("date")]
-    all_ready = all(item.get("status") == "raw_ready" for item in components.values())
-    aligned = all_ready and len(set(dates)) == 1
+             if item.get("status") in accepted_statuses and item.get("date")]
+    aligned = (len(dates) == 4 and len(set(dates)) == 1 and
+               all(item.get("status") in accepted_statuses for item in components.values()))
     return {
         "schema_version": 1,
         "generated_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
         "source_policy": "official exchange sources only; no News Sentiment or Google Trends",
-        "status": "raw_inputs_ready" if aligned else "incomplete",
+        "status": "research_score_available" if score is not None else ("raw_inputs_ready" if aligned else "incomplete"),
         "aligned_session": dates[0] if aligned else None,
-        "score": None,
-        "score_status": "not_calculated_weights_and_normalization_not_approved",
+        "score": score,
+        "score_status": calculation.get("status"),
+        "calculation": calculation,
+        "history": sessions,
         "components": components,
         "rules": {
             "participant_inputs": ["FII", "DII", "PRO"],
             "client_counted_separately": False,
             "index_futures_oi": "front month only; expiry must not be before trade date",
             "same_session_required": True,
+            "historical_baseline_sessions": 23,
+            "weights_percent": {"participant_futures": 30, "nifty_price_oi": 30, "banknifty_price_oi": 25, "sensex_price_oi": 15},
+            "research_only_inputs_remain_score_ineligible": True,
             "news_sentiment_included": False,
             "google_trends_included": False,
         },
