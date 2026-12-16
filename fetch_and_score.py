@@ -102,8 +102,9 @@ FEAR_TERMS = ["nifty crash", "stock market crash", "sensex fall"]
 # Google Trends हर अनुरोध में अधिकतम 5 शब्द लेता है, इसलिए शब्द 4-4 के समूहों में जाते हैं,
 # और हर समूह के साथ ANCHOR शब्द जोड़ा जाता है, ताकि अलग अनुरोधों के नंबर तुलनीय बनें।
 ANCHOR = "nifty"
-# ऐतिहासिक सफल Crowd Mood सेटिंग: 8 English + 8 हिंदी bullish और bearish phrases.
-# Google Trends की 5-term सीमा के कारण 4 phrases + nifty anchor प्रति payload.
+# स्वीकृत Crowd Mood सेटिंग: 17 bullish + 17 bearish + 1 neutral phrase.
+# दोनों market questions मुख्य सूची में हैं; अलग payload नहीं। हर payload में
+# अधिकतम 4 phrases + NIFTY anchor, कुल 9 phrase groups + 1 base group.
 BULL_TERMS = [
     "market rally", "market recovery", "nifty breakout", "stock market gains",
     "निफ्टी में तेजी", "nifty rally", "sensex rally", "stocks to buy",
