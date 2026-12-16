@@ -107,10 +107,11 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
                 self.assertTrue(crowd_mood_v2.refresh_data_file(path))
             saved = json.loads(path.read_text(encoding="utf-8"))
 
-        self.assertFalse(saved["trends"]["ok"])
-        self.assertFalse(saved["crowd_mood"]["ok"])
-        self.assertEqual(saved["trends"]["scan_status"], "failed")
-        self.assertEqual(saved["crowd_mood"]["scan_status"], "failed")
+        self.assertTrue(saved["trends"]["ok"])
+        self.assertTrue(saved["crowd_mood"]["ok"])
+        self.assertEqual(saved["trends"]["scan_status"], "success")
+        self.assertEqual(saved["crowd_mood"]["scan_status"], "success")
+        self.assertFalse(saved["crowd_mood"]["combined_ok"])
         self.assertFalse(saved["crowd_mood"]["question_highlights"]["ok"])
 
     def test_pdmp_workflow_runs_publisher_and_preserves_local_trends_for_scan_runs(self):

@@ -538,9 +538,11 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             "bear_score_pct": mood["bear_score_pct"],
             "neutral_score_pct": mood["neutral_score_pct"],
         }
+        # The 35-phrase scan is the primary reading. A missing/invalid
+        # question pair disables only the combined Trap Detector calculation.
+        # Keep combined_ok=False in the same successful scan snapshot so the
+        # dashboard can show the primary mood while hiding Trap Detector.
         combined = _combined_question_score(mood, highlights, seed_mix)
-        if combined.get("combined_ok") is not True:
-            raise ValueError("तीनों Trends पैनलों के लिए Question Highlights सहित एक पूर्ण स्कैन उपलब्ध नहीं")
         mood.update(combined)
         # One shared publication identity makes all three Dashboard panels
         # accept only the exact same successful PDMP Trends scan.
