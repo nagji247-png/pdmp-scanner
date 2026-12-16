@@ -151,6 +151,20 @@ class MarketMoodIndexInputTests(unittest.TestCase):
         self.assertEqual(details["weights"], {"participant_futures": 30, "nifty_price_oi": 30, "banknifty_price_oi": 25, "sensex_price_oi": 15})
         self.assertFalse(details["score_eligible"])
 
+    def test_zero_index_change_is_missing_not_imputed_as_neutral(self):
+        sessions = []
+        for day in range(22):
+            sessions.append({"date": f"2026-11-{day + 1:02d}",
+                "participant_futures": {"combined_net": day - 10},
+                "nifty_price_oi": {"spot_change_pct": .5, "change_in_oi_pct": 1},
+                "banknifty_price_oi": {"spot_change_pct": -.5, "change_in_oi_pct": 1},
+                "sensex_price_oi": {"spot_change_pct": .5, "change_in_oi_pct": 1}})
+        sessions[0]["sensex_price_oi"]["spot_change_pct"] = 0
+        score, details = calculate_historical_score(sessions)
+        self.assertIsNone(score)
+        self.assertEqual(details["status"], "incomplete_index_history")
+        self.assertEqual(details["available"], 21)
+
     def test_historical_score_requires_22_sessions(self):
         score, details = calculate_historical_score([])
         self.assertIsNone(score)
