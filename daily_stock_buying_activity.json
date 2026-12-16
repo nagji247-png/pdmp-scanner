@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T15:28:35+05:30",
+  "generated_at": "2026-12-16T19:01:56+05:30",
   "as_of": "2026-12-15",
   "source": "NSE India official CM-UDiFF Common Bhavcopy Final",
   "universe": {
     "fno_symbols_in_master": 217,
     "nse_eq_symbols_scanned": 3006,
     "eligible_universe_filter_applied": true,
-    "eligible_universe_symbols": 1443,
-    "eligible_universe_generated_at": "2026-12-15T21:45:54+00:00",
-    "eligible_eq_symbols_scanned": 1443,
-    "qualifying_activity_rows": 632,
-    "other_nse_rows": 419
+    "eligible_universe_symbols": 1441,
+    "eligible_universe_generated_at": "2026-12-16T13:31:22+00:00",
+    "eligible_eq_symbols_scanned": 1441,
+    "qualifying_activity_rows": 633,
+    "other_nse_rows": 420
   },
   "rows": [
     {
@@ -13385,6 +13385,36 @@
       ]
     },
     {
+      "symbol": "BOROSCI",
+      "category": "अन्य NSE",
+      "new_discovery": true,
+      "activity_days": 1,
+      "price": 109.99,
+      "change_pct": 5.32,
+      "oi_change_pct": null,
+      "futures_change_pct": null,
+      "futures_expiry": null,
+      "delivery_pct": 33.39,
+      "delivery_qty": 64525,
+      "delivery_avg_pct_20": 64.33,
+      "volume": 193222,
+      "average_volume_20": 35670.35,
+      "average_volume_sessions": 20,
+      "volume_ratio": 5.42,
+      "signal": "EARLY BUYING WATCH",
+      "strength": "EARLY",
+      "evidence": [
+        "भाव सकारात्मक",
+        "20 उपलब्ध पिछले सत्रों के औसत से कम-से-कम 1.5 गुना कैश वॉल्यूम"
+      ],
+      "deal_evidence": [],
+      "source": "NSE CM-UDiFF Common Bhavcopy Final",
+      "as_of": "2026-12-15",
+      "missing_fields": [
+        "Futures OI लागू नहीं"
+      ]
+    },
+    {
       "symbol": "HEROMOTORS",
       "category": "अन्य NSE",
       "new_discovery": true,
@@ -19089,7 +19119,7 @@
   "strength_summary": {
     "STRONG": 1,
     "WATCH": 414,
-    "EARLY": 217
+    "EARLY": 218
   },
   "strong_diagnostics": {
     "rule": "LONG BUILD-UP plus same-session NSE disclosed BUY, or SHORT BUILD-UP plus same-session NSE disclosed SELL",
