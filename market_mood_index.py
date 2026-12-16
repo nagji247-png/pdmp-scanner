@@ -248,16 +248,22 @@ def calculate_historical_score(sessions):
     nets = [finite(x["participant_futures"].get("combined_net")) for x in sessions]
     if any(x is None for x in nets): return None, {"status": "incomplete_participant_history"}
     signals = {"participant_futures": sum(_participant_signals(nets)) / 23}
+    observation_counts = {}
     for key in ("nifty_price_oi", "banknifty_price_oi", "sensex_price_oi"):
         vals = [_index_direction(x[key]) for x in sessions]
-        if any(x is None for x in vals): return None, {"status": "incomplete_index_history", "component": key}
-        signals[key] = sum(vals) / 23
+        valid = [x for x in vals if x is not None]
+        if len(valid) < 22:
+            return None, {"status": "incomplete_index_history", "component": key,
+                          "available": len(valid), "required": 22}
+        observation_counts[key] = len(valid)
+        signals[key] = sum(valid) / len(valid)
     weights = {"participant_futures": .30, "nifty_price_oi": .30, "banknifty_price_oi": .25, "sensex_price_oi": .15}
     score = round(max(0, min(100, 50 + 50 * sum(signals[k] * weights[k] for k in weights))), 1)
     return score, {"status": "research_calculated", "baseline_sessions": 23,
         "start_date": sessions[0]["date"], "end_date": sessions[-1]["date"],
         "weights": {"participant_futures": 30, "nifty_price_oi": 30, "banknifty_price_oi": 25, "sensex_price_oi": 15},
         "component_directional_means": {k: round(v, 6) for k, v in signals.items()},
+        "component_observation_counts": observation_counts,
         "research_only_inputs": True, "score_eligible": False,
         "participant_sha256_verified": sum(1 for x in sessions if x["participant_futures"].get("provenance_status") == "sha256_verified"),
         "participant_legacy_unverified": sum(1 for x in sessions if x["participant_futures"].get("provenance_status") != "sha256_verified"),
