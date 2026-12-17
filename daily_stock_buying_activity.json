@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T14:02:11+05:30",
+  "generated_at": "2026-12-17T22:09:59+05:30",
   "as_of": "2026-12-16",
   "source": "NSE India official CM-UDiFF Common Bhavcopy Final",
   "universe": {
     "fno_symbols_in_master": 217,
     "nse_eq_symbols_scanned": 3010,
     "eligible_universe_filter_applied": true,
-    "eligible_universe_symbols": 1441,
-    "eligible_universe_generated_at": "2026-12-17T08:31:47+00:00",
-    "eligible_eq_symbols_scanned": 1441,
-    "qualifying_activity_rows": 517,
-    "other_nse_rows": 304
+    "eligible_universe_symbols": 1446,
+    "eligible_universe_generated_at": "2026-12-17T16:39:38+00:00",
+    "eligible_eq_symbols_scanned": 1446,
+    "qualifying_activity_rows": 518,
+    "other_nse_rows": 305
   },
   "rows": [
     {
@@ -1328,6 +1328,46 @@
       "source": "NSE CM-UDiFF Common Bhavcopy Final",
       "as_of": "2026-12-16",
       "missing_fields": []
+    },
+    {
+      "symbol": "ARMEE",
+      "category": "अन्य NSE",
+      "new_discovery": true,
+      "activity_days": 1,
+      "price": 313.35,
+      "change_pct": 2.42,
+      "oi_change_pct": null,
+      "futures_change_pct": null,
+      "futures_expiry": null,
+      "delivery_pct": 27.88,
+      "delivery_qty": 286204,
+      "delivery_avg_pct_20": 30.16,
+      "volume": 1026429,
+      "average_volume_20": 416709.0,
+      "average_volume_sessions": 20,
+      "volume_ratio": 2.46,
+      "signal": "EARLY BUYING WATCH",
+      "strength": "WATCH",
+      "evidence": [
+        "भाव सकारात्मक",
+        "20 उपलब्ध पिछले सत्रों के औसत से कम-से-कम 1.5 गुना कैश वॉल्यूम",
+        "NSE disclosed BUY deal भी दर्ज"
+      ],
+      "deal_evidence": [
+        {
+          "date": "2026-12-16",
+          "kind": "Bulk",
+          "side": "BUY",
+          "client": "PAWAN KUMAR MITTAL",
+          "quantity": 169897,
+          "price": 312.58
+        }
+      ],
+      "source": "NSE CM-UDiFF Common Bhavcopy Final",
+      "as_of": "2026-12-16",
+      "missing_fields": [
+        "Futures OI लागू नहीं"
+      ]
     },
     {
       "symbol": "SDBL",
@@ -10058,35 +10098,6 @@
       ]
     },
     {
-      "symbol": "REGAAL",
-      "category": "अन्य NSE",
-      "new_discovery": true,
-      "activity_days": 0,
-      "price": 101.95,
-      "change_pct": -0.88,
-      "oi_change_pct": null,
-      "futures_change_pct": null,
-      "futures_expiry": null,
-      "delivery_pct": 58.58,
-      "delivery_qty": 201902,
-      "delivery_avg_pct_20": 43.37,
-      "volume": 344678,
-      "average_volume_20": 962654.2,
-      "average_volume_sessions": 20,
-      "volume_ratio": 0.36,
-      "signal": "DELIVERY WATCH",
-      "strength": "WATCH",
-      "evidence": [
-        "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 15.2 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
-      ],
-      "deal_evidence": [],
-      "source": "NSE CM-UDiFF Common Bhavcopy Final",
-      "as_of": "2026-12-16",
-      "missing_fields": [
-        "Futures OI लागू नहीं"
-      ]
-    },
-    {
       "symbol": "BAJAJHIND",
       "category": "अन्य NSE",
       "new_discovery": true,
@@ -10566,6 +10577,35 @@
       "strength": "WATCH",
       "evidence": [
         "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 17.9 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
+      ],
+      "deal_evidence": [],
+      "source": "NSE CM-UDiFF Common Bhavcopy Final",
+      "as_of": "2026-12-16",
+      "missing_fields": [
+        "Futures OI लागू नहीं"
+      ]
+    },
+    {
+      "symbol": "JPOLYINVST",
+      "category": "अन्य NSE",
+      "new_discovery": true,
+      "activity_days": 0,
+      "price": 915.65,
+      "change_pct": -0.23,
+      "oi_change_pct": null,
+      "futures_change_pct": null,
+      "futures_expiry": null,
+      "delivery_pct": 84.77,
+      "delivery_qty": 562,
+      "delivery_avg_pct_20": 67.74,
+      "volume": 663,
+      "average_volume_20": 2093.85,
+      "average_volume_sessions": 20,
+      "volume_ratio": 0.32,
+      "signal": "DELIVERY WATCH",
+      "strength": "WATCH",
+      "evidence": [
+        "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 17.0 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
       ],
       "deal_evidence": [],
       "source": "NSE CM-UDiFF Common Bhavcopy Final",
@@ -11373,6 +11413,35 @@
       "strength": "WATCH",
       "evidence": [
         "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 13.8 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
+      ],
+      "deal_evidence": [],
+      "source": "NSE CM-UDiFF Common Bhavcopy Final",
+      "as_of": "2026-12-16",
+      "missing_fields": [
+        "Futures OI लागू नहीं"
+      ]
+    },
+    {
+      "symbol": "NRAIL",
+      "category": "अन्य NSE",
+      "new_discovery": true,
+      "activity_days": 0,
+      "price": 576.3,
+      "change_pct": 0.55,
+      "oi_change_pct": null,
+      "futures_change_pct": null,
+      "futures_expiry": null,
+      "delivery_pct": 69.22,
+      "delivery_qty": 1318,
+      "delivery_avg_pct_20": 57.1,
+      "volume": 1904,
+      "average_volume_20": 12168.9,
+      "average_volume_sessions": 20,
+      "volume_ratio": 0.16,
+      "signal": "DELIVERY WATCH",
+      "strength": "WATCH",
+      "evidence": [
+        "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 12.1 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
       ],
       "deal_evidence": [],
       "source": "NSE CM-UDiFF Common Bhavcopy Final",
@@ -12484,36 +12553,6 @@
       "average_volume_20": 3016065.75,
       "average_volume_sessions": 20,
       "volume_ratio": 6.88,
-      "signal": "EARLY BUYING WATCH",
-      "strength": "EARLY",
-      "evidence": [
-        "भाव सकारात्मक",
-        "20 उपलब्ध पिछले सत्रों के औसत से कम-से-कम 1.5 गुना कैश वॉल्यूम"
-      ],
-      "deal_evidence": [],
-      "source": "NSE CM-UDiFF Common Bhavcopy Final",
-      "as_of": "2026-12-16",
-      "missing_fields": [
-        "Futures OI लागू नहीं"
-      ]
-    },
-    {
-      "symbol": "BOROSCI",
-      "category": "अन्य NSE",
-      "new_discovery": true,
-      "activity_days": 2,
-      "price": 113.85,
-      "change_pct": 3.51,
-      "oi_change_pct": null,
-      "futures_change_pct": null,
-      "futures_expiry": null,
-      "delivery_pct": 52.03,
-      "delivery_qty": 146123,
-      "delivery_avg_pct_20": 62.78,
-      "volume": 280864,
-      "average_volume_20": 43040.7,
-      "average_volume_sessions": 20,
-      "volume_ratio": 6.53,
       "signal": "EARLY BUYING WATCH",
       "strength": "EARLY",
       "evidence": [
@@ -15682,8 +15721,8 @@
   ],
   "strength_summary": {
     "STRONG": 1,
-    "WATCH": 396,
-    "EARLY": 120
+    "WATCH": 398,
+    "EARLY": 119
   },
   "strong_diagnostics": {
     "rule": "LONG BUILD-UP plus same-session NSE disclosed BUY, or SHORT BUILD-UP plus same-session NSE disclosed SELL",
