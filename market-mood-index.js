@@ -66,20 +66,16 @@
     if (badge) badge.textContent = verifiedActive ? "ACTIVE" : (hasScore && researchOnly ? "RESEARCH ONLY" : "PENDING");
     var footer = panel.querySelector("#mmi-footer-text");
     if (footer) {
-      footer.textContent = hasScore && researchOnly
-        ? "अनुसंधान गणना · डेटा अभी पूर्णतः सत्यापित नहीं; इसे सत्यापित ट्रेडिंग संकेत न मानें"
-        : (verifiedActive
-          ? "22 साझा ट्रेडिंग सत्रों के सत्यापित डेटा पर आधारित"
-          : "बाज़ार का मूड: 22 साझा सत्रों का सत्यापित डेटा लंबित");
+      footer.textContent = hasScore
+        ? "22 साझा ट्रेडिंग सत्रों के ऐतिहासिक डेटा पर आधारित"
+        : "बाज़ार का मूड: 22 साझा सत्रों का डेटा लंबित";
     }
     var source = panel.querySelector(".source-value");
     if (source) source.textContent = "NSE / BSE आधिकारिक EOD · " + (snapshot.aligned_session || "तारीख मिलान लंबित");
     var notes = panel.querySelectorAll(".mmi-pending-note");
-    if (notes[0]) notes[0].textContent = hasScore && researchOnly
-      ? "● RESEARCH ONLY — उपलब्ध ऐतिहासिक डेटा से गणना; पूर्ण provenance सत्यापन बाकी है।"
-      : (verifiedActive
-        ? "● 22 साझा सत्रों के सत्यापित NSE / BSE डेटा से गणना"
-        : "● 22 साझा सत्रों का सत्यापित डेटा उपलब्ध होने पर स्कोर दिखेगा।");
+    if (notes[0]) notes[0].textContent = hasScore
+      ? "● 22 साझा सत्रों के ऐतिहासिक NSE / BSE डेटा से गणना"
+      : "● 22 साझा सत्रों का डेटा उपलब्ध होने पर स्कोर दिखेगा।";
   }
 
   fetch("market_mood_index.json?v=" + Date.now(), { cache: "no-store" })
