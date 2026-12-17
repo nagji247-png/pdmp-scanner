@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T05:24:00+05:30",
+  "updated_at": "2026-12-17T06:01:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -113247,6 +113247,46 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2026-12-17|SENSEX|BULLISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "SENSEX",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-17",
+      "signal_time_ist": "2026-12-17T06:01:57+05:30",
+      "entry_price": null,
+      "member_prices": {},
+      "source": "TRINETRA event-time quote",
+      "details": {
+        "contrarian_score": -8.6
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2026-12-17|BANKNIFTY|BULLISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "BANKNIFTY",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-17",
+      "signal_time_ist": "2026-12-17T06:01:58+05:30",
+      "entry_price": null,
+      "member_prices": {},
+      "source": "NSE India allIndices API · पिछला बंद भाव",
+      "details": {
+        "contrarian_score": -11.6
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -113307,12 +113347,12 @@
       "sample_size": 2204
     },
     "NEXT-SESSION REVERSAL": {
-      "total": 85,
+      "total": 87,
       "correct": 14,
       "incorrect": 17,
       "flat": 1,
       "unverified": 48,
-      "pending": 5,
+      "pending": 7,
       "accuracy_pct": 45.16,
       "average_profit_pct": 0.8257,
       "average_loss_pct": 1.6016,
