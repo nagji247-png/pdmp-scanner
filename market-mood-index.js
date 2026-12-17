@@ -48,17 +48,32 @@
     var score = panel.querySelector("#mmi-score");
     var badge = panel.querySelector("#mmi-badge");
     if (score) score.textContent = (snapshot.score !== null && snapshot.score !== undefined && Number.isFinite(Number(snapshot.score))) ? String(Math.round(Number(snapshot.score))) : "--";
-    if (badge) badge.textContent = snapshot.score_status === "research_calculated" ? "ACTIVE" : "PENDING";
+    var components = snapshot.components || {};
+    var allComponentsVerified = keys.every(function (key) {
+      return components[key] && components[key].status === "raw_ready";
+    });
+    var researchOnly = snapshot.research_only_inputs === true ||
+      (snapshot.calculation && snapshot.calculation.research_only_inputs === true) ||
+      snapshot.score_eligible === false ||
+      (snapshot.calculation && snapshot.calculation.score_eligible === false) ||
+      !allComponentsVerified;
+    var hasScore = snapshot.score !== null && snapshot.score !== undefined &&
+      Number.isFinite(Number(snapshot.score));
+    var verifiedActive = hasScore && snapshot.score_status === "verified" &&
+      snapshot.score_eligible === true &&
+      !(snapshot.calculation && snapshot.calculation.research_only_inputs === true) &&
+      allComponentsVerified;
+    if (badge) badge.textContent = verifiedActive ? "ACTIVE" : (hasScore && researchOnly ? "RESEARCH ONLY" : "PENDING");
     var footer = panel.querySelector("#mmi-footer-text");
     if (footer) {
-      footer.textContent = snapshot.score_status === "research_calculated"
+      footer.textContent = hasScore
         ? "22 साझा ट्रेडिंग सत्रों के ऐतिहासिक डेटा पर आधारित"
-        : "बाज़ार का मूड: 22 साझा सत्रों का पूरा डेटा लंबित";
+        : "बाज़ार का मूड: 22 साझा सत्रों का डेटा लंबित";
     }
     var source = panel.querySelector(".source-value");
     if (source) source.textContent = "NSE / BSE आधिकारिक EOD · " + (snapshot.aligned_session || "तारीख मिलान लंबित");
     var notes = panel.querySelectorAll(".mmi-pending-note");
-    if (notes[0]) notes[0].textContent = snapshot.score_status === "research_calculated"
+    if (notes[0]) notes[0].textContent = hasScore
       ? "● 22 साझा सत्रों के ऐतिहासिक NSE / BSE डेटा से गणना"
       : "● 22 साझा सत्रों का डेटा उपलब्ध होने पर स्कोर दिखेगा।";
   }
