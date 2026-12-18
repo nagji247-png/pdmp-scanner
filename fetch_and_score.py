@@ -1771,10 +1771,19 @@ def bse_sensex_quote():
     """Return BSE's own SENSEX quote only when its exchange timestamp is for today."""
     try:
         url = "https://api.bseindia.com/RealTimeBseIndiaAPI/api/GetSensexData/w"
-        headers = {"Accept": "application/json, text/plain, */*",
-                   "Referer": "https://www.bseindia.com/",
-                   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
-                   "Cache-Control": "no-cache"}
+        headers = {
+            # Match BSE's current first-party browser fingerprint. The older
+            # Linux/Chrome 124 request was returning HTTP 403 in production.
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Referer": "https://www.bseindia.com/",
+            "Origin": "https://www.bseindia.com",
+            "Sec-CH-UA": '"Google Chrome";v="155", "Chromium";v="155", "Not?A_Brand";v="99"',
+            "Sec-CH-UA-Mobile": "?0",
+            "Sec-CH-UA-Platform": '"Windows"',
+            "Cache-Control": "no-cache",
+        }
         response = requests.get(url, headers=headers, timeout=12)
         response.raise_for_status()
         payload = response.json()
