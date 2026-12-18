@@ -244,14 +244,23 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTOR: ${{ github.actor }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           WORKFLOW_STARTED_AT: ${{ steps.workflow_start.outputs.started_at }}
         shell: bash
         run: |
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-            echo "slot=manual" >> "$GITHUB_OUTPUT"
-            echo "PDMP manual run: Google Trends scan enabled; Google Trends scan will run immediately without assigning a scheduled slot."
+            # Only a human/manual dispatch by the repository owner may start Trends.
+            # Bot/API dispatches can still run the PDMP refresh, but cannot send Google requests.
+            if [[ "$EVENT_ACTOR" == "nagji247-png" ]]; then
+              echo "enabled=true" >> "$GITHUB_OUTPUT"
+              echo "slot=manual" >> "$GITHUB_OUTPUT"
+              echo "Authorized manual Trends scan: actor=$EVENT_ACTOR."
+            else
+              echo "enabled=false" >> "$GITHUB_OUTPUT"
+              echo "slot=" >> "$GITHUB_OUTPUT"
+              echo "Blocked non-owner workflow_dispatch from Google Trends: actor=$EVENT_ACTOR."
+            fi
             exit 0
           fi
 
@@ -292,8 +301,20 @@ jobs:
           TRENDS_SLOT: ${{ steps.trends_slot_selection.outputs.slot }}
         if: github.event_name != 'pull_request'
         run: python fetch_and_score.py
-      - name: Publish validated Google Trends Crowd Mood
+      - name: Audit Google Trends trigger authorization
         if: github.event_name != 'pull_request'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTOR: ${{ github.actor }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          TRENDS_ENABLED: ${{ steps.trends_slot_selection.outputs.enabled }}
+          TRENDS_SLOT: ${{ steps.trends_slot_selection.outputs.slot }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          echo "TRENDS_TRIGGER_AUDIT event=$EVENT_NAME actor=$EVENT_ACTOR schedule=$EVENT_SCHEDULE enabled=$TRENDS_ENABLED slot=$TRENDS_SLOT run_id=$RUN_ID"
+
+      - name: Publish validated Google Trends Crowd Mood
+        if: github.event_name != 'pull_request' && steps.trends_slot_selection.outputs.enabled == 'true'
         run: python crowd_mood_v2.py
       - name: Refresh NIFTY 5-minute chart archive
         if: github.event_name != 'pull_request'
