@@ -279,7 +279,12 @@ jobs:
                 actual_hour=$((10#${actual_ist:0:2}))
                 actual_minute=$((10#${actual_ist:2:2}))
                 delta=$(( (actual_hour * 60 + actual_minute) - (slot_hour * 60 + slot_minute) ))
-                if (( delta >= 0 && delta <= 25 )); then
+                case "$candidate" in
+                  0730|0930|1130) slot_window=120 ;;
+                  1330) slot_window=420 ;;
+                  2030) slot_window=210 ;;
+                esac
+                if (( delta >= 0 && delta < slot_window )); then
                   slot="$candidate"
                   break
                 fi
