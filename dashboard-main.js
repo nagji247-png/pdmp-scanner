@@ -1690,8 +1690,8 @@ function renderTrapDetector(data) {
   const opposite = has30m && direction !== "NEUTRAL" && (direction === "BULLISH") !== (dir === 1);
   let title;
   if (!extreme) {
-    title = direction === "BEARISH" ? "बियरिश झुकाव है, लेकिन अभी बेहद एकतरफ़ा नहीं" :
-      direction === "BULLISH" ? "बुलिश झुकाव है, लेकिन अभी बेहद एकतरफ़ा नहीं" :
+    title = direction === "BEARISH" ? "भीड़ का झुकाव बेरिश है" :
+      direction === "BULLISH" ? "भीड़ का झुकाव बुलिश है" :
       "बुलिश और बियरिश खोजें बराबर हैं";
   } else {
     title = !has30m ? "30-मिनट OHLC डेटा स्रोत से अभी नहीं आया" :
