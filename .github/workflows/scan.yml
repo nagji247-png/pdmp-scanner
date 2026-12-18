@@ -108,8 +108,10 @@ permissions:
   contents: write
 
 # एक समय में एक ही रन चले, ताकि दो रन एक साथ push न करें
+# Keep each Google Trends slot in its own queue. Ordinary PDMP refreshes
+# use a separate queue, so they cannot replace a pending Trends slot.
 concurrency:
-  group: pdmp-scan
+  group: ${{ github.workflow }}-${{ github.event_name == 'schedule' && github.event.schedule == '0 2 * * *' && 'trends-0730' || github.event_name == 'schedule' && github.event.schedule == '0 4 * * *' && 'trends-0930' || github.event_name == 'schedule' && github.event.schedule == '0 6 * * *' && 'trends-1130' || github.event_name == 'schedule' && github.event.schedule == '0 8 * * *' && 'trends-1330' || github.event_name == 'schedule' && github.event.schedule == '0 15 * * *' && 'trends-2030' || 'pdmp-scan' }}
   cancel-in-progress: false
 
 jobs:
