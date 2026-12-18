@@ -27,7 +27,10 @@ class GoogleTrendsRunsInsidePDMPWorkflowTests(unittest.TestCase):
         self.assertIn("WORKFLOW_STARTED_AT: ${{ steps.workflow_start.outputs.started_at }}", text)
         self.assertIn('actual_ist="$(TZ=Asia/Kolkata date -d "$WORKFLOW_STARTED_AT" +%H%M)"', text)
         self.assertIn("for candidate in 0730 0930 1130 1330 2030", text)
-        self.assertIn("delta >= 0 && delta <= 25", text)
+        self.assertIn("delta >= 0 && delta < slot_window", text)
+        self.assertIn("0730|0930|1130) slot_window=120 ;;", text)
+        self.assertIn("1330) slot_window=420 ;;", text)
+        self.assertIn("2030) slot_window=210 ;;", text)
         self.assertIn('"0 2 * * *"|"0 4 * * *"|"0 6 * * *"|"0 8 * * *"|"0 15 * * *")', text)
 
         self.assertIn('if [[ "$EVENT_NAME" == "workflow_dispatch" ]]', text)
