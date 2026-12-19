@@ -269,38 +269,37 @@ jobs:
           # Only a Google Trends cron event may claim a Trends slot. GitHub's
           # event.schedule label can disagree with run_started_at; resolve the
           # intended slot from the actual workflow start in Asia/Kolkata.
+          # Bind each cron event to its own slot. Never relabel a delayed
+          # earlier cron as a later slot: that caused 07:30/09:30/11:30
+          # events arriving late to publish false 11:30/13:30 readings.
           case "$EVENT_SCHEDULE" in
-            "0 2 * * *"|"0 4 * * *"|"0 6 * * *"|"0 8 * * *"|"0 15 * * *")
-              actual_ist="$(TZ=Asia/Kolkata date -d "$WORKFLOW_STARTED_AT" +%H%M)"
-              slot=""
-              for candidate in 0730 0930 1130 1330 2030; do
-                slot_hour=$((10#${candidate:0:2}))
-                slot_minute=$((10#${candidate:2:2}))
-                actual_hour=$((10#${actual_ist:0:2}))
-                actual_minute=$((10#${actual_ist:2:2}))
-                delta=$(( (actual_hour * 60 + actual_minute) - (slot_hour * 60 + slot_minute) ))
-                case "$candidate" in
-                  0730|0930|1130) slot_window=120 ;;
-                  1330) slot_window=420 ;;
-                  2030) slot_window=210 ;;
-                esac
-                if (( delta >= 0 && delta < slot_window )); then
-                  slot="$candidate"
-                  break
-                fi
-              done
-              ;;
-            *) slot="" ;;
+            "0 2 * * *")  slot="0730"; slot_start=450;  slot_end=570 ;;
+            "0 4 * * *")  slot="0930"; slot_start=570;  slot_end=690 ;;
+            "0 6 * * *")  slot="1130"; slot_start=690;  slot_end=810 ;;
+            "0 8 * * *")  slot="1330"; slot_start=810;  slot_end=1230 ;;
+            "0 15 * * *") slot="2030"; slot_start=1230; slot_end=1440 ;;
+            *) slot=""; slot_start=0; slot_end=0 ;;
           esac
+
+          if [[ -n "$slot" ]]; then
+            actual_ist="$(TZ=Asia/Kolkata date -d "$WORKFLOW_STARTED_AT" +%H%M)"
+            actual_hour=$((10#${actual_ist:0:2}))
+            actual_minute=$((10#${actual_ist:2:2}))
+            actual_minutes=$((actual_hour * 60 + actual_minute))
+            if (( actual_minutes < slot_start || actual_minutes >= slot_end )); then
+              echo "Scheduled cron arrived outside its own IST slot; refusing to relabel it. cron=$EVENT_SCHEDULE expected_slot=$slot actual_ist=$actual_ist."
+              slot=""
+            fi
+          fi
 
           if [[ -n "$slot" ]]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
             echo "slot=$slot" >> "$GITHUB_OUTPUT"
-            echo "PDMP scheduled Google Trends scan enabled for actual IST slot $slot (workflow start $WORKFLOW_STARTED_AT; event cron $EVENT_SCHEDULE)."
+            echo "PDMP scheduled Google Trends scan enabled for its own IST slot $slot (workflow start $WORKFLOW_STARTED_AT; event cron $EVENT_SCHEDULE)."
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
             echo "slot=" >> "$GITHUB_OUTPUT"
-            echo "Regular PDMP refresh: Google Trends scan not requested; event cron=$EVENT_SCHEDULE actual_start=$WORKFLOW_STARTED_AT."
+            echo "Google Trends not requested: unknown cron or delayed event outside its own slot; event cron=$EVENT_SCHEDULE actual_start=$WORKFLOW_STARTED_AT."
           fi
       - name: Run PDMP scan
         env:
