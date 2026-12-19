@@ -102,27 +102,25 @@ FEAR_TERMS = ["nifty crash", "stock market crash", "sensex fall"]
 # Google Trends हर अनुरोध में अधिकतम 5 शब्द लेता है, इसलिए शब्द 4-4 के समूहों में जाते हैं,
 # और हर समूह के साथ ANCHOR शब्द जोड़ा जाता है, ताकि अलग अनुरोधों के नंबर तुलनीय बनें।
 ANCHOR = "nifty"
-# स्वीकृत Crowd Mood सेटिंग: 16 bullish + 16 bearish + 3 neutral phrases.
+# स्वीकृत Crowd Mood सेटिंग: 17 bullish + 17 bearish + 1 neutral phrase.
 # दोनों market questions मुख्य सूची में हैं; अलग payload नहीं। हर payload में
 # अधिकतम 4 phrases + NIFTY anchor, कुल 9 phrase groups + 1 base group.
 BULL_TERMS = [
     "market rally", "market recovery", "nifty breakout", "stock market gains",
     "निफ्टी में तेजी", "nifty rally", "sensex rally", "stocks to buy",
     "सेंसेक्स में तेजी", "निफ्टी ऊपर जाएगा", "शेयर खरीदने चाहिए", "stock market rally",
-    "nifty record high", "share market tezi", "market upar jayega", 
+    "nifty record high", "share market tezi", "market upar jayega", "Nifty buy on dip",
     "kya share market upar jayega",
 ]
 BEAR_TERMS = [
     "market fall", "market crash", "market correction", "बाजार में गिरावट",
     "शेयर बाजार में गिरावट", "बाजार में बिकवाली", "nifty correction", "sensex correction",
-    "nifty sell on rise", "sensex crash",  "सेंसेक्स में भारी गिरावट",
+    "nifty sell on rise", "sensex crash", "तेजी पर बिकवाली", "सेंसेक्स में भारी गिरावट",
     "stock market crash", "nifty fall", "market girawat", "शेयर बाज़ार गिरावट",
     "kya share market girega",
 ]
 NEUTRAL_TERMS = [
     "nifty today",
-    "sensex today",
-    "share market today",
 ]
 TERM_CHUNK = 4
 
@@ -6138,8 +6136,8 @@ def _google_trends_24h_scan():
         (f"phrase_{i//4+1}",phrase_records[i:i+4])
         for i in range(0,len(phrase_records),4)
     ]
-    if len(bull)!=16 or len(bear)!=16 or len(neutral)!=3 or len(phrase_records)!=35 or len(groups)!=10:
-        raise ValueError("35-keyword 16/16/3 formula count mismatch")
+    if len(bull)!=17 or len(bear)!=17 or len(neutral)!=1 or len(phrase_records)!=35 or len(groups)!=10:
+        raise ValueError("35-keyword 17/17/1 formula count mismatch")
     py=_trinetra_trendreq(hl="en-IN",tz=-330,timeout=(10,25),retries=0,backoff_factor=0)
     probe=py._trinetra_response_probe
     sums={"bull":0.0,"bear":0.0,"neutral":0.0,"informational":0.0}
@@ -6210,14 +6208,14 @@ def fetch_trends():
             or groups.get("keywords") != 35
             or groups.get("requests_completed") != 10
             or len(terms) != 35
-            or direction_counts != {"bull": 16, "bear": 16, "neutral": 3}
+            or direction_counts != {"bull": 17, "bear": 17, "neutral": 1}
         ):
             raise ValueError(
                 "PDMP Google Trends invariant failed: expected exactly "
-                "35 keywords, 10 groups, and 16/16/3 directional phrases; "
+                "35 keywords, 10 groups, and 17/17/1 directional phrases; "
                 f"groups={groups!r}, terms={len(terms)}, directions={direction_counts!r}"
             )
-        print("PDMP_GOOGLE_TRENDS_SCAN_VALIDATED keywords=35 groups=10 bullish=16 bearish=16 neutral=3")
+        print("PDMP_GOOGLE_TRENDS_SCAN_VALIDATED keywords=35 groups=10 bullish=17 bearish=17 neutral=1")
         return result
     except Exception as exc:
         message=str(exc); limited=is_google_trends_rate_limited(message)
