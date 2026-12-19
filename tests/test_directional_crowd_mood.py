@@ -217,10 +217,10 @@ class DirectionalCrowdMoodTests(unittest.TestCase):
         self.assertIsNone(fetch_and_score.normalize_external_crowd_mood(bad_percentages, now))
 
 
-    def test_primary_trends_source_has_exact_16_16_3_phrase_split(self):
-        self.assertEqual(len(fetch_and_score.BULL_TERMS), 16)
-        self.assertEqual(len(fetch_and_score.BEAR_TERMS), 16)
-        self.assertEqual(len(fetch_and_score.NEUTRAL_TERMS), 3)
+    def test_primary_trends_source_has_exact_17_17_1_phrase_split(self):
+        self.assertEqual(len(fetch_and_score.BULL_TERMS), 17)
+        self.assertEqual(len(fetch_and_score.BEAR_TERMS), 17)
+        self.assertEqual(len(fetch_and_score.NEUTRAL_TERMS), 1)
         self.assertEqual(
             len(fetch_and_score.BULL_TERMS + fetch_and_score.BEAR_TERMS + fetch_and_score.NEUTRAL_TERMS),
             35,
