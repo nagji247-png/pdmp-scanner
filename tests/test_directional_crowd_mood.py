@@ -217,5 +217,48 @@ class DirectionalCrowdMoodTests(unittest.TestCase):
         self.assertIsNone(fetch_and_score.normalize_external_crowd_mood(bad_percentages, now))
 
 
+    def test_primary_trends_source_has_exact_16_16_3_phrase_split(self):
+        self.assertEqual(len(fetch_and_score.BULL_TERMS), 16)
+        self.assertEqual(len(fetch_and_score.BEAR_TERMS), 16)
+        self.assertEqual(len(fetch_and_score.NEUTRAL_TERMS), 3)
+        self.assertEqual(
+            len(fetch_and_score.BULL_TERMS + fetch_and_score.BEAR_TERMS + fetch_and_score.NEUTRAL_TERMS),
+            35,
+        )
+
+    def test_primary_scan_accepts_zero_interest_on_one_directional_side(self):
+        class FakeTrendReq:
+            _trinetra_response_probe = None
+
+            def build_payload(self, payload, timeframe, geo):
+                self.payload = list(payload)
+                self.asserted_timeframe = timeframe
+                self.asserted_geo = geo
+
+            def interest_over_time(self):
+                now = pd.Timestamp.now(tz="UTC")
+                values = {}
+                for term in self.payload:
+                    if term == "nifty" or term == "sensex":
+                        values[term] = [10, 10]
+                    elif term in fetch_and_score.BULL_TERMS:
+                        values[term] = [5, 5]
+                    elif term in fetch_and_score.BEAR_TERMS:
+                        values[term] = [0, 0]
+                    else:
+                        values[term] = [2, 2]
+                return pd.DataFrame(values, index=pd.DatetimeIndex([now - pd.Timedelta(minutes=1), now]))
+
+        with patch.object(fetch_and_score, "_trinetra_trendreq", return_value=FakeTrendReq()):
+            result = fetch_and_score._google_trends_24h_scan()
+
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["search_groups"]["groups"], 10)
+        self.assertEqual(result["search_groups"]["requests_completed"], 10)
+        self.assertEqual(result["bear_score_pct"], 0.0)
+        self.assertEqual(result["crowd_bull_pct"], 100.0)
+        self.assertEqual(result["source_timeframe"], "now 1-d")
+
+
 if __name__ == "__main__":
     unittest.main()
