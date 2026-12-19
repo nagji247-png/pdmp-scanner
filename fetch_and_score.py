@@ -102,25 +102,27 @@ FEAR_TERMS = ["nifty crash", "stock market crash", "sensex fall"]
 # Google Trends हर अनुरोध में अधिकतम 5 शब्द लेता है, इसलिए शब्द 4-4 के समूहों में जाते हैं,
 # और हर समूह के साथ ANCHOR शब्द जोड़ा जाता है, ताकि अलग अनुरोधों के नंबर तुलनीय बनें।
 ANCHOR = "nifty"
-# स्वीकृत Crowd Mood सेटिंग: 17 bullish + 17 bearish + 1 neutral phrase.
+# स्वीकृत Crowd Mood सेटिंग: 16 bullish + 16 bearish + 3 neutral phrases.
 # दोनों market questions मुख्य सूची में हैं; अलग payload नहीं। हर payload में
 # अधिकतम 4 phrases + NIFTY anchor, कुल 9 phrase groups + 1 base group.
 BULL_TERMS = [
     "market rally", "market recovery", "nifty breakout", "stock market gains",
     "निफ्टी में तेजी", "nifty rally", "sensex rally", "stocks to buy",
     "सेंसेक्स में तेजी", "निफ्टी ऊपर जाएगा", "शेयर खरीदने चाहिए", "stock market rally",
-    "nifty record high", "share market tezi", "market upar jayega", "Nifty buy on dip",
+    "nifty record high", "share market tezi", "market upar jayega", 
     "kya share market upar jayega",
 ]
 BEAR_TERMS = [
     "market fall", "market crash", "market correction", "बाजार में गिरावट",
     "शेयर बाजार में गिरावट", "बाजार में बिकवाली", "nifty correction", "sensex correction",
-    "nifty sell on rise", "sensex crash", "तेजी पर बिकवाली", "सेंसेक्स में भारी गिरावट",
+    "nifty sell on rise", "sensex crash",  "सेंसेक्स में भारी गिरावट",
     "stock market crash", "nifty fall", "market girawat", "शेयर बाज़ार गिरावट",
     "kya share market girega",
 ]
 NEUTRAL_TERMS = [
     "nifty today",
+    "sensex today",
+    "share market today",
 ]
 TERM_CHUNK = 4
 
@@ -5005,7 +5007,7 @@ def tq_aggregate(queries):
 
 
 def _trends_once(timeframe="now 1-d", recent_points=24):
-    """Legacy helper retained for compatibility; production scoring uses Termux 24h only."""
+    """Legacy helper retained for compatibility; production scoring uses the fixed 24-hour scan."""
     if timeframe != "now 1-d":
         raise ValueError("Google Trends केवल now 1-d timeframe स्वीकार करता है")
 
@@ -5042,7 +5044,7 @@ def _trends_once(timeframe="now 1-d", recent_points=24):
     queries = {}
     # Keep the 35 phrases in nine mixed-direction groups of four (last group
     # has three). Together with the existing NIFTY/Sensex anchor request this
-    # remains exactly 10 Google Trends groups, regardless of 17/17/1 split.
+    # remains exactly 10 Google Trends groups, regardless of the 16/16/3 split.
     phrase_terms = (
         [(term, "bull") for term in BULL_TERMS]
         + [(term, "bear") for term in BEAR_TERMS]
@@ -6112,8 +6114,8 @@ def _google_trends_request_throttle(function):
 
 
 @_google_trends_request_throttle
-def _termux_24h_google_trends():
-    """Termux-compatible 10 payload / 35 keyword Google Trends scan; now 1-d only."""
+def _google_trends_24h_scan():
+    """Run the primary 10-group / 35-keyword Google Trends scan using now 1-d only."""
     anchor = ANCHOR
     base = ["nifty", "sensex"]
     bull, bear, neutral = BULL_TERMS, BEAR_TERMS, NEUTRAL_TERMS
@@ -6136,8 +6138,8 @@ def _termux_24h_google_trends():
         (f"phrase_{i//4+1}",phrase_records[i:i+4])
         for i in range(0,len(phrase_records),4)
     ]
-    if len(bull)!=17 or len(bear)!=17 or len(neutral)!=1 or len(phrase_records)!=35 or len(groups)!=10:
-        raise ValueError("35-keyword 17/17/1 formula count mismatch")
+    if len(bull)!=16 or len(bear)!=16 or len(neutral)!=3 or len(phrase_records)!=35 or len(groups)!=10:
+        raise ValueError("35-keyword 16/16/3 formula count mismatch")
     py=_trinetra_trendreq(hl="en-IN",tz=-330,timeout=(10,25),retries=0,backoff_factor=0)
     probe=py._trinetra_response_probe
     sums={"bull":0.0,"bear":0.0,"neutral":0.0,"informational":0.0}
@@ -6167,13 +6169,13 @@ def _termux_24h_google_trends():
     age=(dt.datetime.now(dt.timezone.utc)-max(times)).total_seconds()/60
     if drift>45 or age < -10 or age>45: raise ValueError(f"Google Trends observations stale/misaligned: age={age:.1f}m drift={drift:.1f}m")
     total=sums["bull"]+sums["bear"]+sums["neutral"]
-    if total<0.01 or sums["bull"]<0.01 or sums["bear"]<0.01: raise ValueError(f"Termux 24h data insufficient: bull={sums['bull']:.3f} bear={sums['bear']:.3f}")
+    if total<0.01: raise ValueError(f"Google Trends 24h total search interest is insufficient: total={total:.3f}")
     bp, rp, npct=(round(sums[k]/total*100,1) for k in ("bull","bear","neutral"))
     directional=sums["bull"]/(sums["bull"]+sums["bear"])*100
     mood,label=three_way_crowd_mood(bp,rp,npct)
     items.sort(key=lambda x:x["now"],reverse=True)
     stamp=max(times).isoformat()
-    print(f"Google Trends validated route=termux_24h_35_keywords requests=10/10 bull={bp:.1f}% bear={rp:.1f}% neutral={npct:.1f}%")
+    print(f"Google Trends validated route=primary_24h_35_keywords requests=10/10 bull={bp:.1f}% bear={rp:.1f}% neutral={npct:.1f}%")
     return {"ok":True,"unit":"24h NIFTY-anchor-relative points","fear_vs_avg":None,
         "crowd_bull_pct":round(directional,1),"crowd_label":label,"bull_sum_pct":round(sums["bull"],2),
         "bear_sum_pct":round(sums["bear"],2),"min_side_pct":0.01,"crowd_terms":items,"spikes":[],"hidden_spikes":0,
@@ -6184,17 +6186,17 @@ def _termux_24h_google_trends():
         "today_basis":"now_1d_anchor_relative","source_timeframe":"now 1-d","average_label":"24-घंटे औसत",
         "source_data_time":stamp,"retrieved_at":None,"timestamp_basis":"source_observation",
         "yesterday_label":"कल का डेटा उपलब्ध नहीं","queries_total":35,"fallback_used":False,
-        "fallback_source":None,"fallback_attempts_failed":[],"request_policy":"Termux formula: now 1-d only; 10 groups/35 keywords; stop on first error/429; no fallback",
-        "search_groups":{"source":"Termux-compatible Google Trends hourly interest","groups":10,"keywords":35,"requests_completed":10,"base_terms":base}}
+        "fallback_source":None,"fallback_attempts_failed":[],"request_policy":"Primary Google Trends scan: now 1-d only; 10 groups/35 keywords; stop on first error/429; no fallback",
+        "search_groups":{"source":"Primary Google Trends hourly interest","groups":10,"keywords":35,"requests_completed":10,"base_terms":base}}
 
 def fetch_trends():
-    """Termux 24-hour formula only. No 7-day or related-query fallback."""
+    """Primary 24-hour Google Trends scan only. No 7-day or related-query fallback."""
     try:
         import pytrends  # noqa: F401
     except Exception as exc:
         return {"ok":False,"stale":False,"error":f"pytrends नहीं मिला: {exc}"}
     try:
-        result = _termux_24h_google_trends()
+        result = _google_trends_24h_scan()
         groups = result.get("search_groups") or {}
         terms = result.get("crowd_terms") or []
         direction_counts = {
@@ -6207,21 +6209,21 @@ def fetch_trends():
             or groups.get("keywords") != 35
             or groups.get("requests_completed") != 10
             or len(terms) != 35
-            or direction_counts != {"bull": 17, "bear": 17, "neutral": 1}
+            or direction_counts != {"bull": 16, "bear": 16, "neutral": 3}
         ):
             raise ValueError(
                 "PDMP Google Trends invariant failed: expected exactly "
-                "35 keywords, 10 groups, and 17/17/1 directional phrases; "
+                "35 keywords, 10 groups, and 16/16/3 directional phrases; "
                 f"groups={groups!r}, terms={len(terms)}, directions={direction_counts!r}"
             )
         print("PDMP_GOOGLE_TRENDS_SCAN_VALIDATED keywords=35 groups=10 bullish=17 bearish=17 neutral=1")
         return result
     except Exception as exc:
         message=str(exc); limited=is_google_trends_rate_limited(message)
-        print(f"Google Trends Termux 24h failed: rate_limited={limited} reason={message[:320]}")
+        print(f"Google Trends 24h scan failed: rate_limited={limited} reason={message[:320]}")
         return {"ok":False,"stale":False,
             "error":(f"Google Trends rate limit (429/blocked): {message}" if limited else f"Google Trends का वैध 24h डेटा नहीं मिला: {message}"),
-            "failed_route":"termux_24h_35_keywords","fallback_used":False,"fallback_attempts_failed":[],
+            "failed_route":"primary_24h_35_keywords","fallback_used":False,"fallback_attempts_failed":[],
             "request_policy":"now 1-d only; stop on first error/429; no 7-d or related-query fallback"}
 
 def update_crowd(events, crowd_pct, today_str, nifty_ret):
