@@ -6158,11 +6158,19 @@ def _google_trends_24h_scan():
         av=float(df[anchor].iloc[:-1].mean())
         if not math.isfinite(av) or av<=0: raise ValueError(f"{name}: NIFTY anchor average is zero/invalid")
         if name!="base":
+            group_diagnostics=[]
             for term,direction in terms:
                 if term not in df.columns: raise ValueError(f"{name}: keyword missing: {term}")
-                weight=max(0.0,float(df[term].iloc[:-1].mean())/av*100.0)
+                term_avg=float(df[term].iloc[:-1].mean())
+                weight=max(0.0,term_avg/av*100.0)
+                group_diagnostics.append(f"{term}={term_avg:.4f}/{weight:.4f}")
                 sums[direction] += weight
                 items.append({"term":term,"dir":direction,"now":round(weight,2),"avg":round(weight,2),"today_pct":None,"yesterday_pct":None})
+            print(
+                f"GOOGLE_TRENDS_GROUP_DIAGNOSTIC group={name} "
+                f"anchor={anchor} anchor_avg={av:.4f} "
+                + " | ".join(group_diagnostics)
+            )
     drift=(max(times)-min(times)).total_seconds()/60
     age=(dt.datetime.now(dt.timezone.utc)-max(times)).total_seconds()/60
     if drift>45 or age < -10 or age>45: raise ValueError(f"Google Trends observations stale/misaligned: age={age:.1f}m drift={drift:.1f}m")
