@@ -6171,18 +6171,19 @@ def _google_trends_24h_scan():
     total=sums["bull"]+sums["bear"]+sums["neutral"]
     if total<0.01: raise ValueError(f"Google Trends 24h total search interest is insufficient: total={total:.3f}")
     bp, rp, npct=(round(sums[k]/total*100,1) for k in ("bull","bear","neutral"))
-    directional=sums["bull"]/(sums["bull"]+sums["bear"])*100
+    directional_total=sums["bull"]+sums["bear"]
+    directional=(sums["bull"]/directional_total*100) if directional_total>=0.01 else None
     mood,label=three_way_crowd_mood(bp,rp,npct)
     items.sort(key=lambda x:x["now"],reverse=True)
     stamp=max(times).isoformat()
     print(f"Google Trends validated route=primary_24h_35_keywords requests=10/10 bull={bp:.1f}% bear={rp:.1f}% neutral={npct:.1f}%")
     return {"ok":True,"unit":"24h NIFTY-anchor-relative points","fear_vs_avg":None,
-        "crowd_bull_pct":round(directional,1),"crowd_label":label,"bull_sum_pct":round(sums["bull"],2),
+        "crowd_bull_pct":round(directional,1) if directional is not None else None,"crowd_label":label,"bull_sum_pct":round(sums["bull"],2),
         "bear_sum_pct":round(sums["bear"],2),"min_side_pct":0.01,"crowd_terms":items,"spikes":[],"hidden_spikes":0,
         "bull_score_pct":bp,"bear_score_pct":rp,"neutral_score_pct":npct,"sentiment_label":mood,
         "informational_weight":round(sums["informational"],2),"informational_queries":sum(x["dir"]=="informational" for x in items),
         "informational_terms":[x["term"] for x in items if x["dir"]=="informational"],
-        "today_bull_pct":round(directional,1),"today_label":"पिछले 24 घंटे में तेजी बनाम मंदी खोज-रुचि",
+        "today_bull_pct":round(directional,1) if directional is not None else None,"today_label":"पिछले 24 घंटे में तेजी बनाम मंदी खोज-रुचि",
         "today_basis":"now_1d_anchor_relative","source_timeframe":"now 1-d","average_label":"24-घंटे औसत",
         "source_data_time":stamp,"retrieved_at":None,"timestamp_basis":"source_observation",
         "yesterday_label":"कल का डेटा उपलब्ध नहीं","queries_total":35,"fallback_used":False,
@@ -6216,7 +6217,7 @@ def fetch_trends():
                 "35 keywords, 10 groups, and 16/16/3 directional phrases; "
                 f"groups={groups!r}, terms={len(terms)}, directions={direction_counts!r}"
             )
-        print("PDMP_GOOGLE_TRENDS_SCAN_VALIDATED keywords=35 groups=10 bullish=17 bearish=17 neutral=1")
+        print("PDMP_GOOGLE_TRENDS_SCAN_VALIDATED keywords=35 groups=10 bullish=16 bearish=16 neutral=3")
         return result
     except Exception as exc:
         message=str(exc); limited=is_google_trends_rate_limited(message)
@@ -7306,7 +7307,10 @@ def main():
                     "scan_trigger": "scheduled",
                     "scheduled_slot_id": slot_id or None,
                 }
-                print("GOOGLE_TRENDS_SCHEDULED_FAILED: previous reading deliberately hidden")
+                if manual_attempt:
+                    print("GOOGLE_TRENDS_MANUAL_FAILED: no previous valid reading to preserve")
+                else:
+                    print("GOOGLE_TRENDS_SCHEDULED_FAILED: previous reading deliberately hidden")
     elif previous_trends.get("ok") and previous_trends_has_scores and not previous_trends_all_zero:
         trends = dict(previous_trends)
         trends["cached"] = True
