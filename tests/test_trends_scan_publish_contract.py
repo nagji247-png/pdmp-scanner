@@ -129,7 +129,8 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
             ("0 8 * * *", "1330"),
             ("0 15 * * *", "2030"),
         ):
-            self.assertIn(f'"{cron}")  slot="{slot}"', workflow)
+            expected_case = f'"{cron}")' + (' slot=' if cron == "0 15 * * *" else '  slot=') + f'"{slot}"'
+            self.assertIn(expected_case, workflow)
         self.assertIn("refusing to relabel it", workflow)
         self.assertNotIn("slot_window=420", workflow)
 
