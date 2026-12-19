@@ -120,6 +120,19 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
         self.assertIn("This PDMP run owns Google Trends; keeping its current publication.", workflow)
 
 
+    def test_scheduled_cron_is_bound_to_its_own_ist_slot(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/scan.yml").read_text(encoding="utf-8")
+        for cron, slot in (
+            ("0 2 * * *", "0730"),
+            ("0 4 * * *", "0930"),
+            ("0 6 * * *", "1130"),
+            ("0 8 * * *", "1330"),
+            ("0 15 * * *", "2030"),
+        ):
+            self.assertIn(f'"{cron}")  slot="{slot}"', workflow)
+        self.assertIn("refusing to relabel it", workflow)
+        self.assertNotIn("slot_window=420", workflow)
+
     def test_failed_manual_trends_scan_preserves_previous_publication(self):
         previous_seed = {"requested": False, "ok": False, "terms": []}
         previous_trends = {
