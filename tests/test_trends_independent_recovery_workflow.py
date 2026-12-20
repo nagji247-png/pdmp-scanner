@@ -34,7 +34,7 @@ class GoogleTrendsRunsInsidePDMPWorkflowTests(unittest.TestCase):
         self.assertIn("Manual PDMP + Google Trends", text)
         self.assertIn("Watchdog data refresh", text)
         self.assertIn("Scheduled Google Trends slot (Cloudflare)", text)
-        self.assertIn("trends-${0}", text)
+        self.assertIn("format('trends-{0}'", text)
 
     def test_no_extra_recovery_triggers_or_separate_trends_workflow(self):
         text = SCAN.read_text(encoding="utf-8")
