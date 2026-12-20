@@ -120,19 +120,20 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
         self.assertIn("This PDMP run owns Google Trends; keeping its current publication.", workflow)
 
 
-    def test_scheduled_cron_is_bound_to_its_own_ist_slot(self):
+    def test_cloudflare_dispatch_is_bound_to_the_five_ist_slots(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/scan.yml").read_text(encoding="utf-8")
-        for cron, slot in (
-            ("0 2 * * *", "0730"),
-            ("0 4 * * *", "0930"),
-            ("0 6 * * *", "1130"),
-            ("0 8 * * *", "1330"),
-            ("0 15 * * *", "2030"),
-        ):
-            expected_case = f'"{cron}")' + (' slot=' if cron == "0 15 * * *" else '  slot=') + f'"{slot}"'
-            self.assertIn(expected_case, workflow)
-        self.assertIn("refusing to relabel it", workflow)
-        self.assertNotIn("slot_window=420", workflow)
+        self.assertIn("repository_dispatch:", workflow)
+        self.assertIn("types: [scan-watchdog, google-trends-slot]", workflow)
+        self.assertIn('EVENT_TYPE == "google-trends-slot"', workflow)
+        self.assertIn('EVENT_SOURCE" == "cloudflare-google-trends"', workflow)
+        for slot in ("0730", "0930", "1130", "1330", "2030"):
+            self.assertIn(slot, workflow)
+        self.assertIn("Cloudflare Worker is the sole scheduler", workflow)
+        self.assertNotIn('cron: "0 2 * * *"', workflow)
+        self.assertNotIn('cron: "0 4 * * *"', workflow)
+        self.assertNotIn('cron: "0 6 * * *"', workflow)
+        self.assertNotIn('cron: "0 8 * * *"', workflow)
+        self.assertNotIn('cron: "0 15 * * *"', workflow)
 
     def test_failed_manual_trends_scan_preserves_previous_publication(self):
         previous_seed = {"requested": False, "ok": False, "terms": []}
