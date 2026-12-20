@@ -124,7 +124,7 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/scan.yml").read_text(encoding="utf-8")
         self.assertIn("repository_dispatch:", workflow)
         self.assertIn("types: [scan-watchdog, google-trends-slot]", workflow)
-        self.assertIn('EVENT_TYPE == "google-trends-slot"', workflow)
+        self.assertIn('EVENT_TYPE" == "google-trends-slot"', workflow)
         self.assertIn('EVENT_SOURCE" == "cloudflare-google-trends"', workflow)
         for slot in ("0730", "0930", "1130", "1330", "2030"):
             self.assertIn(slot, workflow)
