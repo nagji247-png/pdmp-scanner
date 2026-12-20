@@ -1,5 +1,5 @@
 name: PDMP Scan
-run-name: ${{ github.event_name == 'workflow_dispatch' && 'Manual PDMP + Google Trends' || github.event_name == 'repository_dispatch' && 'Watchdog data refresh' || github.event_name == 'schedule' && 'Scheduled PDMP scan (slot verified from actual start time)' || github.event_name }}
+run-name: ${{ github.event_name == 'workflow_dispatch' && 'Manual PDMP + Google Trends' || github.event_name == 'repository_dispatch' && github.event.action == 'google-trends-slot' && 'Scheduled Google Trends slot (Cloudflare)' || github.event_name == 'repository_dispatch' && 'Watchdog data refresh' || github.event_name == 'schedule' && 'Scheduled PDMP scan' || github.event_name }}
 
 on:
   # कोड/स्कैन वर्कफ़्लो बदलने पर तुरंत एक सत्यापन स्कैन चलाएँ।
@@ -89,19 +89,15 @@ on:
     - cron: "30 6 * * 1-5"
     - cron: "30 8 * * 1-5"
     - cron: "45 9 * * 1-5"
-    # Google Trends स्लॉट (IST): 07:30, 09:30, 11:30, 13:30, 20:30.
-    # सभी Trends scans इसी PDMP Scan workflow में चलते हैं।
-    - cron: "0 2 * * *"
-    - cron: "0 4 * * *"
-    - cron: "0 6 * * *"
-    - cron: "0 8 * * *"
-    - cron: "0 15 * * *"
+    # Google Trends is triggered by the dedicated Cloudflare Worker via repository_dispatch.
+    # Do not add Google Trends cron entries here; this prevents duplicate slot scans.
     # Daily participant OI research/backtest after EOD archive refresh (20:45 IST).
     - cron: "15 15 * * *"
   workflow_dispatch:
-  # Watchdog dispatches remain normal PDMP scans; Trends has its own workflow.
+  # Watchdog remains a normal PDMP refresh. Cloudflare sends only the five authorized
+  # Google Trends slot events through the second event type.
   repository_dispatch:
-    types: [scan-watchdog]
+    types: [scan-watchdog, google-trends-slot]
 
 permissions:
   actions: read
@@ -111,7 +107,7 @@ permissions:
 # Keep each Google Trends slot in its own queue. Ordinary PDMP refreshes
 # use a separate queue, so they cannot replace a pending Trends slot.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name == 'schedule' && github.event.schedule == '0 2 * * *' && 'trends-0730' || github.event_name == 'schedule' && github.event.schedule == '0 4 * * *' && 'trends-0930' || github.event_name == 'schedule' && github.event.schedule == '0 6 * * *' && 'trends-1130' || github.event_name == 'schedule' && github.event.schedule == '0 8 * * *' && 'trends-1330' || github.event_name == 'schedule' && github.event.schedule == '0 15 * * *' && 'trends-2030' || 'pdmp-scan' }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'repository_dispatch' && github.event.action == 'google-trends-slot' && format('trends-{0}', github.event.client_payload.slot) || 'pdmp-scan' }}
   cancel-in-progress: false
 
 jobs:
@@ -248,6 +244,9 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_ACTOR: ${{ github.actor }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
+          EVENT_TYPE: ${{ github.event.action }}
+          EVENT_SOURCE: ${{ github.event.client_payload.source }}
+          EVENT_SLOT: ${{ github.event.client_payload.slot }}
           WORKFLOW_STARTED_AT: ${{ steps.workflow_start.outputs.started_at }}
         shell: bash
         run: |
@@ -266,41 +265,31 @@ jobs:
             exit 0
           fi
 
-          # Only a Google Trends cron event may claim a Trends slot. GitHub's
-          # event.schedule label can disagree with run_started_at; resolve the
-          # intended slot from the actual workflow start in Asia/Kolkata.
-          # Bind each cron event to its own slot. Never relabel a delayed
-          # earlier cron as a later slot: that caused 07:30/09:30/11:30
-          # events arriving late to publish false 11:30/13:30 readings.
-          case "$EVENT_SCHEDULE" in
-            "0 2 * * *")  slot="0730"; slot_start=450;  slot_end=570 ;;
-            "0 4 * * *")  slot="0930"; slot_start=570;  slot_end=690 ;;
-            "0 6 * * *")  slot="1130"; slot_start=690;  slot_end=810 ;;
-            "0 8 * * *")  slot="1330"; slot_start=810;  slot_end=1230 ;;
-            "0 15 * * *") slot="2030"; slot_start=1230; slot_end=1440 ;;
-            *) slot=""; slot_start=0; slot_end=0 ;;
-          esac
-
-          if [[ -n "$slot" ]]; then
-            actual_ist="$(TZ=Asia/Kolkata date -d "$WORKFLOW_STARTED_AT" +%H%M)"
-            actual_hour=$((10#${actual_ist:0:2}))
-            actual_minute=$((10#${actual_ist:2:2}))
-            actual_minutes=$((actual_hour * 60 + actual_minute))
-            if (( actual_minutes < slot_start || actual_minutes >= slot_end )); then
-              echo "Scheduled cron arrived outside its own IST slot; refusing to relabel it. cron=$EVENT_SCHEDULE expected_slot=$slot actual_ist=$actual_ist."
-              slot=""
+          # Cloudflare Worker is the sole scheduler for the five Trends slots.
+          # Only the authenticated repository owner and exact Worker event shape
+          # may enable a scheduled Trends scan. Watchdog dispatches stay PDMP-only.
+          if [[ "$EVENT_NAME" == "repository_dispatch" && "$EVENT_TYPE" == "google-trends-slot" ]]; then
+            case "$EVENT_SLOT" in
+              0730|0930|1130|1330|2030) slot="$EVENT_SLOT" ;;
+              *) slot="" ;;
+            esac
+            if [[ "$EVENT_ACTOR" == "nagji247-png" && "$EVENT_SOURCE" == "cloudflare-google-trends" && -n "$slot" ]]; then
+              echo "enabled=true" >> "$GITHUB_OUTPUT"
+              echo "slot=$slot" >> "$GITHUB_OUTPUT"
+              echo "Authorized Cloudflare Google Trends slot: $slot."
+            else
+              echo "enabled=false" >> "$GITHUB_OUTPUT"
+              echo "slot=" >> "$GITHUB_OUTPUT"
+              echo "Blocked invalid Cloudflare Trends dispatch: actor=$EVENT_ACTOR source=$EVENT_SOURCE slot=$EVENT_SLOT."
             fi
+            exit 0
           fi
 
-          if [[ -n "$slot" ]]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-            echo "slot=$slot" >> "$GITHUB_OUTPUT"
-            echo "PDMP scheduled Google Trends scan enabled for its own IST slot $slot (workflow start $WORKFLOW_STARTED_AT; event cron $EVENT_SCHEDULE)."
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "slot=" >> "$GITHUB_OUTPUT"
-            echo "Google Trends not requested: unknown cron or delayed event outside its own slot; event cron=$EVENT_SCHEDULE actual_start=$WORKFLOW_STARTED_AT."
-          fi
+          # Ordinary GitHub schedules are PDMP-only. Google Trends is no longer
+          # started by GitHub cron, preventing duplicate scans with Cloudflare.
+          echo "enabled=false" >> "$GITHUB_OUTPUT"
+          echo "slot=" >> "$GITHUB_OUTPUT"
+          echo "Google Trends not requested: event=$EVENT_NAME schedule=$EVENT_SCHEDULE."
       - name: Run PDMP scan
         env:
           TRENDS_SCAN: ${{ steps.trends_slot_selection.outputs.enabled }}
@@ -313,6 +302,9 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_ACTOR: ${{ github.actor }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
+          EVENT_TYPE: ${{ github.event.action }}
+          EVENT_SOURCE: ${{ github.event.client_payload.source }}
+          EVENT_SLOT: ${{ github.event.client_payload.slot }}
           TRENDS_ENABLED: ${{ steps.trends_slot_selection.outputs.enabled }}
           TRENDS_SLOT: ${{ steps.trends_slot_selection.outputs.slot }}
           RUN_ID: ${{ github.run_id }}
