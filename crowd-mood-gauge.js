@@ -82,6 +82,19 @@
     var retailText = retail ? "CE " + retail.cePct.toFixed(1) + "% · PE " + retail.pePct.toFixed(1) + "% · " + retail.date : "रात का सत्यापित Retail डेटा उपलब्ध नहीं";
     var priceText = price ? (price.averagePct > 0 ? "+" : "") + price.averagePct.toFixed(2) + "% औसत · " + price.date : "तीनों इंडेक्स की समान तारीख वाली Price उपलब्ध नहीं";
     var newsText = news ? (news.average > 0 ? "+" : "") + news.average.toFixed(2) + " औसत · " + news.coverage + "/3 इंडेक्स" : "कम-से-कम 2 इंडेक्स का News डेटा चाहिए";
+    var updatedDate = data.updated ? new Date(data.updated) : null;
+    var updatedLabel = "—";
+    if (updatedDate && Number.isFinite(updatedDate.getTime())) {
+      var timestampParts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: true
+      }).formatToParts(updatedDate);
+      var timestampPart = function (type) {
+        return (timestampParts.find(function (part) { return part.type === type; }) || {}).value || "";
+      };
+      updatedLabel = timestampPart("day") + "-" + timestampPart("month") + "-" + timestampPart("year") + "/" +
+        timestampPart("hour") + ":" + timestampPart("minute") + " " + timestampPart("dayPeriod").toUpperCase();
+    }
     var html = '<section class="trinetra-crowd-gauge" aria-label="संयुक्त Crowd Mood">' +
       '<div class="tcg-head"><span>🔱 संयुक्त Crowd Mood</span><span class="tcg-scope">NIFTY · SENSEX · BANKNIFTY</span></div>' +
       '<div class="tcg-meter"><svg viewBox="0 0 240 150" role="img" aria-label="Crowd Mood score ' + scoreText + ' out of 100">' +
@@ -92,7 +105,7 @@
       '<text x="24" y="143" fill="#ff7b83" font-size="10">0</text><text x="120" y="18" fill="#dce8f8" font-size="10" text-anchor="middle">50</text><text x="216" y="143" fill="#55df91" font-size="10" text-anchor="end">100</text></svg>' +
       '<div class="tcg-score" style="color:' + color + '">' + scoreText + '<small>/100</small></div><div class="tcg-label" style="color:' + color + '">' + label + '</div></div>' +
       '<div class="tcg-parts"><div><b>Retail · रात का डेटा</b><span>' + retailText + '</span></div><div><b>Price · तीन इंडेक्स</b><span>' + priceText + '</span></div><div><b>News · तीन इंडेक्स</b><span>' + newsText + '</span></div></div>' +
-      '<div class="tcg-foot">' + (score === null ? "कम-से-कम 2 वैध घटक मिलने पर ही स्कोर बनेगा।" : "अंतिम PDMP डेटा: " + String(data.updated || "—") + " · मौजूदा स्कैन डेटा") + '</div></section>';
+      '<div class="tcg-foot">' + (score === null ? "कम-से-कम 2 वैध घटक मिलने पर ही स्कोर बनेगा।" : "अंतिम PDMP डेटा: " + updatedLabel + " · मौजूदा स्कैन डेटा") + '</div></section>';
 
     var style = '<style id="trinetra-crowd-gauge-style">' +
       '.trinetra-crowd-gauge{margin:0 0 14px;padding:12px;border:1px solid rgba(0,168,255,.5);border-radius:14px;background:linear-gradient(180deg,rgba(5,20,43,.92),rgba(2,9,22,.96));box-shadow:inset 0 0 14px rgba(0,168,255,.08)}' +
