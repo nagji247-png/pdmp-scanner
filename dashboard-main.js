@@ -3622,6 +3622,7 @@ async function load() {
     const dashboardDataForHistory = data;
     renderRange(data.range);
     renderCrowd(crowdRenderData);
+    if (typeof window.renderTrinetraCrowdGauge === "function") window.renderTrinetraCrowdGauge(crowdRenderData);
     renderTrapDetector(crowdRenderData);
     renderFlow(data.fii_dii);
     renderInstruments(data.instruments, data.participant_oi, data.updated);
