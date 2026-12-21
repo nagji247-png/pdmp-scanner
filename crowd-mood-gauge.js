@@ -4,7 +4,7 @@
   // Display-only Crowd Mood gauge. It consumes the data.json object already
   // loaded by dashboard-main.js. This file performs no fetch/API/scan.
   window.renderTrinetraCrowdGauge = function (data) {
-    var box = document.getElementById("crowd");
+    var box = document.getElementById("crowd-gauge");
     if (!box || !data || typeof data !== "object") return;
 
     var indexes = ["NIFTY", "SENSEX", "BANKNIFTY"];
@@ -104,6 +104,6 @@
     if (!document.getElementById("trinetra-crowd-gauge-style")) document.head.insertAdjacentHTML("beforeend", style);
     var old = box.querySelector(".trinetra-crowd-gauge");
     if (old) old.remove();
-    box.insertAdjacentHTML("afterbegin", html);
+    box.innerHTML = html;
   };
 })();
