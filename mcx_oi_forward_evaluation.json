@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
   "source": "MCX India official FUTCOM Bhavcopy archive",
-  "archive_sessions": 30,
+  "archive_sessions": 31,
   "first_archive_date": "2026-11-02",
-  "last_archive_date": "2026-12-18",
+  "last_archive_date": "2026-12-21",
   "minimum_signal_sessions_per_symbol": 60,
   "evaluation": {
     "status": "insufficient_sample",
-    "observations": 174,
+    "observations": 180,
     "signal_sessions_by_symbol": {
-      "GOLD": 28,
-      "SILVER": 28
+      "GOLD": 29,
+      "SILVER": 29
     },
     "minimum_signal_sessions_per_symbol": 60,
     "sample_unit": "contract-expiry observations; GOLD and SILVER are reported separately; multiple expiries on one date are not independent sessions",
     "by_symbol": {
       "GOLD": {
         "status": "insufficient_sample",
-        "observations": 91,
-        "signal_sessions": 28,
+        "observations": 94,
+        "signal_sessions": 29,
         "minimum_signal_sessions": 60,
         "regimes": {
           "price_down_oi_down": {
@@ -33,15 +33,15 @@
             "contrarian_accuracy_pct_excluding_flat": 35.71
           },
           "price_down_oi_up": {
-            "observations": 40,
-            "continuation_hits": 18,
+            "observations": 43,
+            "continuation_hits": 21,
             "contrarian_hits": 20,
             "next_up": 20,
-            "next_down": 18,
+            "next_down": 21,
             "next_flat": 2,
-            "directional_observations": 38,
-            "continuation_accuracy_pct_excluding_flat": 47.37,
-            "contrarian_accuracy_pct_excluding_flat": 52.63
+            "directional_observations": 41,
+            "continuation_accuracy_pct_excluding_flat": 51.22,
+            "contrarian_accuracy_pct_excluding_flat": 48.78
           },
           "price_up_oi_down": {
             "observations": 11,
@@ -66,12 +66,12 @@
             "contrarian_accuracy_pct_excluding_flat": 60.87
           }
         },
-        "reason": "signal sessions 28 below minimum 60"
+        "reason": "signal sessions 29 below minimum 60"
       },
       "SILVER": {
         "status": "insufficient_sample",
-        "observations": 83,
-        "signal_sessions": 28,
+        "observations": 86,
+        "signal_sessions": 29,
         "minimum_signal_sessions": 60,
         "regimes": {
           "price_down_oi_down": {
@@ -86,15 +86,15 @@
             "contrarian_accuracy_pct_excluding_flat": 50.0
           },
           "price_down_oi_up": {
-            "observations": 36,
-            "continuation_hits": 20,
-            "contrarian_hits": 15,
-            "next_up": 15,
-            "next_down": 20,
+            "observations": 39,
+            "continuation_hits": 22,
+            "contrarian_hits": 16,
+            "next_up": 16,
+            "next_down": 22,
             "next_flat": 1,
-            "directional_observations": 35,
-            "continuation_accuracy_pct_excluding_flat": 57.14,
-            "contrarian_accuracy_pct_excluding_flat": 42.86
+            "directional_observations": 38,
+            "continuation_accuracy_pct_excluding_flat": 57.89,
+            "contrarian_accuracy_pct_excluding_flat": 42.11
           },
           "price_up_oi_down": {
             "observations": 9,
@@ -119,11 +119,11 @@
             "contrarian_accuracy_pct_excluding_flat": 80.0
           }
         },
-        "reason": "signal sessions 28 below minimum 60"
+        "reason": "signal sessions 29 below minimum 60"
       }
     },
     "excluded": {
-      "unchanged_signal_input": 116
+      "unchanged_signal_input": 121
     },
     "sample": [
       {
@@ -1516,6 +1516,54 @@
         "signal_date": "2026-12-17",
         "outcome_date": "2026-12-18",
         "price_oi_regime": "price_up_oi_down",
+        "next_session_direction": "down"
+      },
+      {
+        "symbol": "GOLD",
+        "expiry": "04JUN2027",
+        "signal_date": "2026-12-18",
+        "outcome_date": "2026-12-21",
+        "price_oi_regime": "price_down_oi_up",
+        "next_session_direction": "down"
+      },
+      {
+        "symbol": "GOLD",
+        "expiry": "05APR2027",
+        "signal_date": "2026-12-18",
+        "outcome_date": "2026-12-21",
+        "price_oi_regime": "price_down_oi_up",
+        "next_session_direction": "down"
+      },
+      {
+        "symbol": "GOLD",
+        "expiry": "05FEB2027",
+        "signal_date": "2026-12-18",
+        "outcome_date": "2026-12-21",
+        "price_oi_regime": "price_down_oi_up",
+        "next_session_direction": "down"
+      },
+      {
+        "symbol": "SILVER",
+        "expiry": "05JUL2027",
+        "signal_date": "2026-12-18",
+        "outcome_date": "2026-12-21",
+        "price_oi_regime": "price_down_oi_up",
+        "next_session_direction": "up"
+      },
+      {
+        "symbol": "SILVER",
+        "expiry": "05MAR2027",
+        "signal_date": "2026-12-18",
+        "outcome_date": "2026-12-21",
+        "price_oi_regime": "price_down_oi_up",
+        "next_session_direction": "down"
+      },
+      {
+        "symbol": "SILVER",
+        "expiry": "05MAY2027",
+        "signal_date": "2026-12-18",
+        "outcome_date": "2026-12-21",
+        "price_oi_regime": "price_down_oi_up",
         "next_session_direction": "down"
       }
     ],
