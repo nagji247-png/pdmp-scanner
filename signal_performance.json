@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T12:06:00+05:30",
+  "updated_at": "2026-12-21T12:42:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -121811,6 +121811,29 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-21|HDFCBANK|BEARISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "HDFCBANK",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-21",
+      "signal_time_ist": "2026-12-21T12:42:00+05:30",
+      "entry_price": 872.05,
+      "member_prices": {},
+      "source": "NSE India direct quote API",
+      "details": {
+        "kind": "watch",
+        "change_pct": -0.5,
+        "positive_news": 0,
+        "negative_news": 2
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -121829,12 +121852,12 @@
       "sample_size": 204
     },
     "LATEST ACTIVITY ALERTS": {
-      "total": 342,
+      "total": 343,
       "correct": 55,
       "incorrect": 54,
       "flat": 1,
       "unverified": 186,
-      "pending": 46,
+      "pending": 47,
       "accuracy_pct": 50.46,
       "average_profit_pct": 2.9869,
       "average_loss_pct": 2.8259,
