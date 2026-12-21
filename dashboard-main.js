@@ -1561,7 +1561,7 @@ function isRecoveredManualReadingVisible(reading, now = new Date()) {
 }
 
 function renderCrowd(data) {
-  const box = document.getElementById("crowd");
+  const box = document.getElementById("crowd-content");
   const t = data.crowd_mood || {};
   const hs = data.headline_split || { pos: 0, neg: 0 };
   const cs = data.crowd_stats || { tracked: 0, trap: 0, followed: 0 };
