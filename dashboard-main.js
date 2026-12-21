@@ -3614,7 +3614,7 @@ async function load() {
       }).formatToParts(updatedDate);
       const part = type => parts.find(p => p.type === type)?.value || "";
       const time = part("hour") + ":" + part("minute") + " " + part("dayPeriod").toUpperCase();
-      updatedEl.textContent = part("day") + " " + part("month") + " " + part("year") + " · " + time + " IST";
+      updatedEl.textContent = part("day") + "-" + part("month") + "-" + part("year") + "/" + time;
     }
 
     // Render the dashboard as soon as the primary data.json is ready.
