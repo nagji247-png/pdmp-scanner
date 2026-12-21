@@ -1,69 +1,5 @@
 [
   {
-    "time": "2026-12-17T08:15Z",
-    "instrument": "HDFCBANK",
-    "prev_score": 0.3,
-    "new_score": -0.0,
-    "changed": [
-      "कीमत"
-    ],
-    "vol_data": true,
-    "held_minutes": 33,
-    "price_at_change": 874.0,
-    "price_after": 876.2,
-    "move_pct": 0.25,
-    "after_minutes": 506,
-    "direction": "ऊपर"
-  },
-  {
-    "time": "2026-12-17T09:31Z",
-    "instrument": "BANKNIFTY",
-    "prev_score": -6.9,
-    "new_score": -6.1,
-    "changed": [
-      "कीमत"
-    ],
-    "vol_data": false,
-    "held_minutes": 76,
-    "price_at_change": 63487.4492,
-    "price_after": 63610.0,
-    "move_pct": 0.19,
-    "after_minutes": 35,
-    "direction": "ऊपर"
-  },
-  {
-    "time": "2026-12-17T10:06Z",
-    "instrument": "NIFTY",
-    "prev_score": -2.2,
-    "new_score": -2.6,
-    "changed": [
-      "कीमत"
-    ],
-    "vol_data": false,
-    "held_minutes": 111,
-    "price_at_change": 25662.5508,
-    "price_after": 25662.5508,
-    "move_pct": 0.0,
-    "after_minutes": 35,
-    "direction": "लगभग स्थिर"
-  },
-  {
-    "time": "2026-12-17T10:06Z",
-    "instrument": "BANKNIFTY",
-    "prev_score": -6.1,
-    "new_score": -6.6,
-    "changed": [
-      "कीमत"
-    ],
-    "vol_data": false,
-    "held_minutes": 35,
-    "price_at_change": 63610.0,
-    "price_after": 63610.0,
-    "move_pct": 0.0,
-    "after_minutes": 35,
-    "direction": "लगभग स्थिर"
-  },
-  {
     "time": "2026-12-17T11:10Z",
     "instrument": "NIFTY",
     "prev_score": -3.1,
@@ -3181,10 +3117,10 @@
     "vol_data": false,
     "held_minutes": 36,
     "price_at_change": 63131.25,
-    "price_after": null,
-    "move_pct": null,
-    "after_minutes": null,
-    "direction": null
+    "price_after": 63141.8984,
+    "move_pct": 0.02,
+    "after_minutes": 40,
+    "direction": "लगभग स्थिर"
   },
   {
     "time": "2026-12-21T07:12Z",
@@ -3198,10 +3134,10 @@
     "vol_data": true,
     "held_minutes": 36,
     "price_at_change": 1238.7,
-    "price_after": null,
-    "move_pct": null,
-    "after_minutes": null,
-    "direction": null
+    "price_after": 1235.3,
+    "move_pct": -0.27,
+    "after_minutes": 40,
+    "direction": "नीचे"
   },
   {
     "time": "2026-12-21T07:12Z",
@@ -3214,6 +3150,72 @@
     "vol_data": true,
     "held_minutes": 117,
     "price_at_change": 872.3,
+    "price_after": 873.65,
+    "move_pct": 0.15,
+    "after_minutes": 40,
+    "direction": "ऊपर"
+  },
+  {
+    "time": "2026-12-21T07:52Z",
+    "instrument": "NIFTY",
+    "prev_score": -1.9,
+    "new_score": -2.1,
+    "changed": [
+      "कीमत"
+    ],
+    "vol_data": false,
+    "held_minutes": 76,
+    "price_at_change": 25588.8496,
+    "price_after": null,
+    "move_pct": null,
+    "after_minutes": null,
+    "direction": null
+  },
+  {
+    "time": "2026-12-21T07:52Z",
+    "instrument": "BANKNIFTY",
+    "prev_score": -3.1,
+    "new_score": -1.9,
+    "changed": [
+      "भावना",
+      "कीमत"
+    ],
+    "vol_data": false,
+    "held_minutes": 40,
+    "price_at_change": 63141.8984,
+    "price_after": null,
+    "move_pct": null,
+    "after_minutes": null,
+    "direction": null
+  },
+  {
+    "time": "2026-12-21T07:52Z",
+    "instrument": "RELIANCE",
+    "prev_score": -1.7,
+    "new_score": -2.6,
+    "changed": [
+      "कीमत",
+      "VWAP"
+    ],
+    "vol_data": true,
+    "held_minutes": 40,
+    "price_at_change": 1235.3,
+    "price_after": null,
+    "move_pct": null,
+    "after_minutes": null,
+    "direction": null
+  },
+  {
+    "time": "2026-12-21T07:52Z",
+    "instrument": "HDFCBANK",
+    "prev_score": -1.7,
+    "new_score": -2.2,
+    "changed": [
+      "VWAP"
+    ],
+    "vol_data": true,
+    "held_minutes": 40,
+    "price_at_change": 873.65,
     "price_after": null,
     "move_pct": null,
     "after_minutes": null,
