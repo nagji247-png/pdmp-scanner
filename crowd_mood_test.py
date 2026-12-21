@@ -107,7 +107,44 @@ def crowd_three_parts(retail=None, news=None, price=None, now=None):
     }
 
 
-def build_report(data):
+
+
+def latest_valid_retail(history, as_of_date):
+    """Select newest complete SHA-256-verified NSE CLIENT CE/PE row."""
+    records = history.get("records") if isinstance(history, dict) else None
+    if not isinstance(records, list):
+        return None, "participant history missing or malformed"
+    candidates = []
+    for row in records:
+        if not isinstance(row, dict):
+            continue
+        observed = _date(row.get("date"))
+        if observed is None or observed > as_of_date or row.get("provenance_status") != "sha256_verified":
+            continue
+        client = ((row.get("participants") or {}).get("CLIENT") or {})
+        ce_long = _number(client.get("index_call_long"))
+        ce_short = _number(client.get("index_call_short"))
+        pe_long = _number(client.get("index_put_long"))
+        pe_short = _number(client.get("index_put_short"))
+        values = (ce_long, ce_short, pe_long, pe_short)
+        if any(v is None or v < 0 for v in values) or ce_long + ce_short <= 0 or pe_long + pe_short <= 0:
+            continue
+        candidates.append((observed, row, ce_long / (ce_long + ce_short) * 100.0, pe_long / (pe_long + pe_short) * 100.0))
+    if not candidates:
+        return None, "no complete SHA-256-verified NSE CLIENT CE/PE record"
+    observed, row, ce_pct, pe_pct = max(candidates, key=lambda x: x[0])
+    age_days = (as_of_date - observed).days
+    if age_days > RETAIL_MAX_AGE_SESSIONS + 2:
+        return None, f"latest verified record too old: {age_days} calendar days"
+    return {
+        "ce_pct": round(ce_pct, 1), "pe_pct": round(pe_pct, 1),
+        "date": observed.isoformat(), "age_days": age_days,
+        "source": row.get("source"), "provenance_status": row.get("provenance_status"),
+        "scope": "NSE CLIENT participant-wide CE/PE; not index-specific",
+    }, None
+
+
+def build_report(data, retail_history):
     updated_raw = data.get("updated")
     updated_dt = None
     if isinstance(updated_raw, str):
@@ -118,7 +155,8 @@ def build_report(data):
     today = updated_dt.date() if updated_dt else datetime.now(IST).date()
     now = updated_dt.astimezone(IST) if updated_dt and updated_dt.tzinfo else datetime.now(IST)
 
-    retail = data.get("retail_mood") or {}
+    retail, retail_error = latest_valid_retail(retail_history, today)
+    retail = retail or {}
     retail_value = retail_part(
         retail.get("ce_pct"), retail.get("pe_pct"), retail.get("date"), today
     )
@@ -138,6 +176,10 @@ def build_report(data):
                     "age_limit_days": RETAIL_MAX_AGE_SESSIONS + 2,
                     "rule": "as supplied: reject only when age_days > 4",
                     "scope": "NSE CLIENT participant-wide CE/PE; not index-specific",
+                    "provenance_status": retail.get("provenance_status"),
+                    "selection_error": retail_error,
+                    "selection_source": "participant_oi_history.json; newest complete SHA-256-verified record",
+                    "age_days": retail.get("age_days"),
                 },
                 "news": {"value": news_value, "source_score": item.get("experimental_news_score")},
                 "price": {"value": price_value, "change_pct": item.get("change_pct")},
@@ -153,6 +195,9 @@ def build_report(data):
         "formula": "user-supplied crowd_three_parts; average available components; score=round(avg*50+50); minimum 2",
         "retail_max_age_sessions": RETAIL_MAX_AGE_SESSIONS,
         "retail_calendar_grace_days": RETAIL_MAX_AGE_SESSIONS + 2,
+        "retail_history_file": "participant_oi_history.json",
+        "retail_record_selected": retail or None,
+        "retail_selection_error": retail_error,
         "api_requests_made": 0,
         "google_trends_used": False,
         "production_data_modified": False,
@@ -164,9 +209,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", default="data.json")
     parser.add_argument("--output", default="crowd_mood_test.json")
+    parser.add_argument("--retail-history", default="participant_oi_history.json")
     args = parser.parse_args()
     data = json.loads(Path(args.input).read_text(encoding="utf-8"))
-    report = build_report(data)
+    retail_history = json.loads(Path(args.retail_history).read_text(encoding="utf-8"))
+    report = build_report(data, retail_history)
     Path(args.output).write_text(
         json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
         encoding="utf-8",
@@ -174,6 +221,9 @@ def main():
     print("CROWD_MOOD_TEST_ONLY complete")
     print(f"Input: {args.input}")
     print(f"Output: {args.output}")
+    print(f"Retail history: {args.retail_history}")
+    print("Retail selected:", report.get("retail_record_selected"))
+    print("Retail selection error:", report.get("retail_selection_error"))
     print("API requests: 0 | Google Trends: not used | data.json: unchanged")
     for name, result in report["results"].items():
         print(f'{name}: {result["score"] if result["score"] is not None else "NO DATA"} · {result["label"]}')
