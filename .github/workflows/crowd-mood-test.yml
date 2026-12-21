@@ -25,7 +25,7 @@ jobs:
           python-version: "3.12"
 
       - name: Run isolated Crowd Mood calculation
-        run: python crowd_mood_test.py --input data.json --output crowd_mood_test.json
+        run: python crowd_mood_test.py --input data.json --retail-history participant_oi_history.json --output crowd_mood_test.json
 
       - name: Upload test result
         uses: actions/upload-artifact@v4
