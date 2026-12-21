@@ -1,0 +1,36 @@
+name: Crowd Mood Isolated Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crowd-mood-isolated-test
+  cancel-in-progress: false
+
+jobs:
+  crowd-mood-test:
+    name: Calculate Crowd Mood (test only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run isolated Crowd Mood calculation
+        run: python crowd_mood_test.py --input data.json --output crowd_mood_test.json
+
+      - name: Upload test result
+        uses: actions/upload-artifact@v4
+        with:
+          name: crowd-mood-test-result
+          path: crowd_mood_test.json
+          if-no-files-found: error
+          retention-days: 7
