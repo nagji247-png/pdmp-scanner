@@ -95,6 +95,38 @@
       updatedLabel = timestampPart("day") + "-" + timestampPart("month") + "-" + timestampPart("year") + "/" +
         timestampPart("hour") + ":" + timestampPart("minute") + " " + timestampPart("dayPeriod").toUpperCase();
     }
+    // Index-wise mini dials use only each instrument's published per-index Final.
+    // A missing or ineligible Final stays blank; shared CLIENT OI is never split by index.
+    function miniIndexGauge(name) {
+      var instrument = instruments[name] || {};
+      var finalScore = instrument.final || {};
+      var raw = finalScore.status === "available" ? num(finalScore.score) : null;
+      var change = num(instrument.change_pct);
+      var mapped = raw === null ? 50 : Math.max(0, Math.min(100, (raw + 10) * 5));
+      var radians = Math.PI * (1 - mapped / 100);
+      var needleX = 50 + 35 * Math.cos(radians);
+      var needleY = 44 - 35 * Math.sin(radians);
+      var state = raw === null ? "डेटा नहीं" : raw >= 2 ? "BULLISH" : raw <= -2 ? "BEARISH" : "NEUTRAL";
+      var tone = raw === null ? "#8fa8c4" : raw >= 2 ? "#35d07f" : raw <= -2 ? "#ff5d68" : "#ffbf47";
+      var components = Array.isArray(finalScore.included_components) ? finalScore.included_components : [];
+      var basis = raw === null ? "Final उपलब्ध नहीं" :
+        (components.length === 1 && components[0] === "news" ? "NEWS ONLY" : "Final score");
+      var scoreLabel = raw === null ? "--" : (raw > 0 ? "+" : "") + raw.toFixed(2);
+      var priceLabel = change === null ? "Price —" : "Price " + (change > 0 ? "+" : "") + change.toFixed(2) + "%";
+      return '<div class="tcg-mini" aria-label="' + name + ' ' + scoreLabel + ' ' + state + '">' +
+        '<b>' + name + '</b>' +
+        '<svg viewBox="0 0 100 54" role="img" aria-label="' + name + ' signal dial">' +
+        '<path d="M15 44 A35 35 0 0 1 85 44" fill="none" stroke="rgba(160,180,210,.22)" stroke-width="7" stroke-linecap="round"/>' +
+        (raw === null ? '' : '<path d="M15 44 A35 35 0 0 1 85 44" pathLength="100" fill="none" stroke="' + tone + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + mapped + ' 100"/>') +
+        (raw === null ? '' : '<path d="M50 44 L' + needleX.toFixed(1) + ' ' + needleY.toFixed(1) + '" stroke="' + tone + '" stroke-width="2.5" stroke-linecap="round"/>') +
+        '<circle cx="50" cy="44" r="3" fill="#f5c542"/></svg>' +
+        '<strong style="color:' + tone + '">' + scoreLabel + '</strong>' +
+        '<span class="tcg-mini-state" style="color:' + tone + '">' + state + '</span>' +
+        '<small>' + basis + '</small><small>' + priceLabel + '</small></div>';
+    }
+    var miniGaugesHtml = '<div class="tcg-mini-row" aria-label="तीनों इंडेक्स के अलग-अलग स्कोर">' +
+      indexes.map(miniIndexGauge).join("") + '</div>';
+
     var html = '<section class="trinetra-crowd-gauge" aria-label="संयुक्त Crowd Mood">' +
       '<div class="tcg-head"><span>🔱 संयुक्त Crowd Mood</span><span class="tcg-scope">NIFTY · SENSEX · BANKNIFTY</span></div>' +
       '<div class="tcg-meter"><svg viewBox="0 0 240 150" role="img" aria-label="Crowd Mood score ' + scoreText + ' out of 100">' +
@@ -105,14 +137,15 @@
       '<text x="24" y="143" fill="#ff7b83" font-size="10">0</text><text x="120" y="18" fill="#dce8f8" font-size="10" text-anchor="middle">50</text><text x="216" y="143" fill="#55df91" font-size="10" text-anchor="end">100</text></svg>' +
       '<div class="tcg-score" style="color:' + color + '">' + scoreText + '<small>/100</small></div><div class="tcg-label" style="color:' + color + '">' + label + '</div></div>' +
       '<div class="tcg-parts"><div><b>Retail · रात का डेटा</b><span>' + retailText + '</span></div><div><b>Price · तीन इंडेक्स</b><span>' + priceText + '</span></div><div><b>News · तीन इंडेक्स</b><span>' + newsText + '</span></div></div>' +
-      '<div class="tcg-foot">' + (score === null ? "कम-से-कम 2 वैध घटक मिलने पर ही स्कोर बनेगा।" : "अंतिम PDMP डेटा: " + updatedLabel + " · मौजूदा स्कैन डेटा") + '</div></section>';
+      '<div class="tcg-foot">' + (score === null ? "कम-से-कम 2 वैध घटक मिलने पर ही स्कोर बनेगा।" : "अंतिम PDMP डेटा: " + updatedLabel + " · मौजूदा स्कैन डेटा") + '</div>' + miniGaugesHtml + '</section>';
 
     var style = '<style id="trinetra-crowd-gauge-style">' +
       '.trinetra-crowd-gauge{margin:0 0 14px;padding:12px;border:1px solid rgba(0,168,255,.5);border-radius:14px;background:linear-gradient(180deg,rgba(5,20,43,.92),rgba(2,9,22,.96));box-shadow:inset 0 0 14px rgba(0,168,255,.08)}' +
       '.tcg-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#f5c542;font-weight:900;font-size:15px;flex-wrap:wrap}.tcg-scope{font-size:10px;color:#8fcfff;letter-spacing:.4px}' +
       '.tcg-meter{width:100%;max-width:270px;margin:0 auto;position:relative;text-align:center}.tcg-meter svg{display:block;width:100%;height:auto}.tcg-score{margin-top:-34px;font-size:32px;font-weight:900;line-height:1}.tcg-score small{font-size:12px;color:#d6e4f0;margin-left:3px}.tcg-label{font-size:14px;font-weight:900;margin-top:4px}' +
       '.tcg-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}.tcg-parts>div{min-width:0;padding:7px;border-radius:9px;background:rgba(10,35,65,.72);border:1px solid rgba(100,160,220,.18)}.tcg-parts b{display:block;color:#e7f2ff;font-size:11px;margin-bottom:4px}.tcg-parts span{display:block;color:#a9c5df;font-size:10px;line-height:1.35;overflow-wrap:anywhere}.tcg-foot{text-align:center;color:#8fa8c4;font-size:10px;margin-top:9px}' +
-      '@media(max-width:420px){.tcg-parts{gap:4px}.tcg-parts>div{padding:6px 4px}.tcg-parts b{font-size:10px}.tcg-parts span{font-size:9px}.tcg-head{font-size:13px}}' +
+      '.tcg-mini-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}.tcg-mini{min-width:0;text-align:center;padding:7px 4px 6px;border-radius:10px;background:rgba(10,35,65,.72);border:1px solid rgba(100,160,220,.2)}.tcg-mini>b{display:block;color:#e7f2ff;font-size:11px;letter-spacing:.3px}.tcg-mini svg{display:block;width:100%;max-width:105px;height:auto;margin:1px auto -2px}.tcg-mini>strong{display:block;font-size:15px;line-height:1.1;font-variant-numeric:tabular-nums}.tcg-mini-state{display:block;font-size:9px;font-weight:900;margin-top:2px}.tcg-mini small{display:block;color:#9fb8d2;font-size:8px;line-height:1.25;margin-top:3px;overflow-wrap:anywhere}' +
+      '@media(max-width:420px){.tcg-parts{gap:4px}.tcg-parts>div{padding:6px 4px}.tcg-parts b{font-size:10px}.tcg-parts span{font-size:9px}.tcg-head{font-size:13px}.tcg-mini-row{gap:4px}.tcg-mini{padding:6px 2px}.tcg-mini>b{font-size:10px}.tcg-mini>strong{font-size:13px}.tcg-mini small{font-size:7px}}' +
       '</style>';
     if (!document.getElementById("trinetra-crowd-gauge-style")) document.head.insertAdjacentHTML("beforeend", style);
     var old = box.querySelector(".trinetra-crowd-gauge");
