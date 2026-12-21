@@ -99,8 +99,11 @@
     // A missing or ineligible Final stays blank; shared CLIENT OI is never split by index.
     function miniIndexGauge(name) {
       var instrument = instruments[name] || {};
-      var finalScore = instrument.final || {};
+      var breakdown = instrument.component_breakdown || {};
+      var finalScore = breakdown.final || {};
+      var eodFinal = breakdown.provisional_final || {};
       var raw = finalScore.status === "available" ? num(finalScore.score) : null;
+      var eodRaw = eodFinal.status === "available" ? num(eodFinal.score) : null;
       var change = num(instrument.change_pct);
       var mapped = raw === null ? 50 : Math.max(0, Math.min(100, (raw + 10) * 5));
       var radians = Math.PI * (1 - mapped / 100);
@@ -113,6 +116,7 @@
         (components.length === 1 && components[0] === "news" ? "NEWS ONLY" : "Final score");
       var scoreLabel = raw === null ? "--" : (raw > 0 ? "+" : "") + raw.toFixed(2);
       var priceLabel = change === null ? "Price —" : "Price " + (change > 0 ? "+" : "") + change.toFixed(2) + "%";
+      var eodLabel = eodRaw === null ? "EOD OI —" : "EOD OI " + (eodRaw > 0 ? "+" : "") + eodRaw.toFixed(2) + " · provisional";
       return '<div class="tcg-mini" aria-label="' + name + ' ' + scoreLabel + ' ' + state + '">' +
         '<b>' + name + '</b>' +
         '<svg viewBox="0 0 100 54" role="img" aria-label="' + name + ' signal dial">' +
@@ -122,7 +126,7 @@
         '<circle cx="50" cy="44" r="3" fill="#f5c542"/></svg>' +
         '<strong style="color:' + tone + '">' + scoreLabel + '</strong>' +
         '<span class="tcg-mini-state" style="color:' + tone + '">' + state + '</span>' +
-        '<small>' + basis + '</small><small>' + priceLabel + '</small></div>';
+        '<small>' + basis + '</small><small>' + eodLabel + '</small><small>' + priceLabel + '</small></div>';
     }
     var miniGaugesHtml = '<div class="tcg-mini-row" aria-label="तीनों इंडेक्स के अलग-अलग स्कोर">' +
       indexes.map(miniIndexGauge).join("") + '</div>';
