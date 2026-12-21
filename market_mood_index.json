@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T20:50:52+00:00",
+  "generated_at": "2026-12-21T23:16:39+00:00",
   "source_policy": "official exchange sources only; no News Sentiment or Google Trends",
   "status": "research_score_available",
-  "aligned_session": "2026-12-18",
-  "score": 38.8,
+  "aligned_session": "2026-12-21",
+  "score": 39.0,
   "score_status": "research_calculated",
   "calculation": {
     "status": "research_calculated",
     "baseline_sessions": 22,
-    "start_date": "2026-11-18",
-    "end_date": "2026-12-18",
+    "start_date": "2026-11-19",
+    "end_date": "2026-12-21",
     "weights": {
       "participant_futures": 30,
       "nifty_price_oi": 30,
@@ -18,7 +18,7 @@
       "sensex_price_oi": 15
     },
     "component_directional_means": {
-      "participant_futures": -0.762869,
+      "participant_futures": -0.749686,
       "nifty_price_oi": 0.090909,
       "banknifty_price_oi": -0.090909,
       "sensex_price_oi": 0.0
@@ -30,106 +30,31 @@
     },
     "price_oi_quadrant_counts": {
       "nifty_price_oi": {
-        "long_unwinding": 8,
         "short_covering": 6,
+        "long_unwinding": 7,
         "long_build_up": 6,
-        "short_build_up": 2
+        "short_build_up": 3
       },
       "banknifty_price_oi": {
-        "long_unwinding": 8,
         "short_covering": 6,
+        "long_unwinding": 8,
         "long_build_up": 4,
         "short_build_up": 4
       },
       "sensex_price_oi": {
-        "long_unwinding": 4,
         "short_covering": 10,
-        "short_build_up": 7,
+        "long_unwinding": 3,
+        "short_build_up": 8,
         "long_build_up": 1
       }
     },
     "research_only_inputs": true,
     "score_eligible": false,
-    "participant_sha256_verified": 6,
-    "participant_legacy_unverified": 16,
+    "participant_sha256_verified": 7,
+    "participant_legacy_unverified": 15,
     "index_archives_research_only": true
   },
   "history": [
-    {
-      "date": "2026-11-18",
-      "participant_futures": {
-        "status": "raw_ready",
-        "date": "2026-11-18",
-        "source": "NSE official participant-wise OI",
-        "unit": "contracts",
-        "participants": {
-          "FII": -70670,
-          "DII": 22914,
-          "PRO": -11915
-        },
-        "combined_net": -59671,
-        "client_counted_separately": false,
-        "provenance_status": "legacy_unverified",
-        "source_sha256": null
-      },
-      "nifty_price_oi": {
-        "status": "research_only_spot_and_futures",
-        "date": "2026-11-18",
-        "spot_research_only": true,
-        "futures_research_only": true,
-        "spot_close": 25227.95,
-        "previous_spot_close": 25387.4,
-        "spot_change_pct": -0.6281,
-        "spot_source": "NSE official Daily Snapshot (ind_close_all)",
-        "futures_source": "NSE official F&O UDiFF Common Bhavcopy Final · IDF",
-        "front_expiry": "2026-11-23",
-        "futures_close": 25239.3,
-        "open_interest": 10643360,
-        "change_in_oi": -749905,
-        "change_in_oi_pct": -6.582,
-        "oi_scope": "front_month_only",
-        "oi_quadrant": "long_unwinding",
-        "oi_quadrant_label": "Long Unwinding"
-      },
-      "banknifty_price_oi": {
-        "status": "research_only_spot_and_futures",
-        "date": "2026-11-18",
-        "spot_research_only": true,
-        "futures_research_only": true,
-        "spot_close": 62038.65,
-        "previous_spot_close": 62273.25,
-        "spot_change_pct": -0.3767,
-        "spot_source": "NSE official Daily Snapshot (ind_close_all)",
-        "futures_source": "NSE official F&O UDiFF Common Bhavcopy Final · IDF",
-        "front_expiry": "2026-11-23",
-        "futures_close": 61946.8,
-        "open_interest": 1742850,
-        "change_in_oi": -149610,
-        "change_in_oi_pct": -7.9056,
-        "oi_scope": "front_month_only",
-        "oi_quadrant": "long_unwinding",
-        "oi_quadrant_label": "Long Unwinding"
-      },
-      "sensex_price_oi": {
-        "status": "research_only",
-        "date": "2026-11-18",
-        "spot_research_only": true,
-        "futures_research_only": true,
-        "spot_close": 82031.81,
-        "previous_spot_close": 82532.19,
-        "spot_change_pct": -0.6063,
-        "spot_source": "BSE official SENSEX historical index archive",
-        "futures_source": "BSE official F&O UDiFF Common Bhavcopy · SENSEX IDF",
-        "front_expiry": "2026-11-26",
-        "futures_close": 82176.65,
-        "open_interest": 41080,
-        "change_in_oi": -2680,
-        "change_in_oi_pct": -6.1243,
-        "oi_scope": "front_month_only",
-        "oi_quadrant": "long_unwinding",
-        "oi_quadrant_label": "Long Unwinding"
-      }
-    },
     {
       "date": "2026-11-19",
       "participant_futures": {
@@ -1704,78 +1629,153 @@
         "oi_quadrant": "short_covering",
         "oi_quadrant_label": "Short Covering"
       }
+    },
+    {
+      "date": "2026-12-21",
+      "participant_futures": {
+        "status": "raw_ready",
+        "date": "2026-12-21",
+        "source": "NSE official participant-wise OI",
+        "unit": "contracts",
+        "participants": {
+          "FII": -100089,
+          "DII": 13169,
+          "PRO": -25158
+        },
+        "combined_net": -112078,
+        "client_counted_separately": false,
+        "provenance_status": "sha256_verified",
+        "source_sha256": "5f446939598117ad37113c4a00a1f10b9963c710be88d14c7cbad22feec29ff9"
+      },
+      "nifty_price_oi": {
+        "status": "research_only_spot_and_futures",
+        "date": "2026-12-21",
+        "spot_research_only": true,
+        "futures_research_only": true,
+        "spot_close": 25562.55,
+        "previous_spot_close": 25728.55,
+        "spot_change_pct": -0.6452,
+        "spot_source": "NSE official Daily Snapshot (ind_close_all)",
+        "futures_source": "NSE official F&O UDiFF Common Bhavcopy Final · IDF",
+        "front_expiry": "2026-12-29",
+        "futures_close": 25597.4,
+        "open_interest": 12009010,
+        "change_in_oi": 115570,
+        "change_in_oi_pct": 0.9717,
+        "oi_scope": "front_month_only",
+        "oi_quadrant": "short_build_up",
+        "oi_quadrant_label": "Short Build-up"
+      },
+      "banknifty_price_oi": {
+        "status": "research_only_spot_and_futures",
+        "date": "2026-12-21",
+        "spot_research_only": true,
+        "futures_research_only": true,
+        "spot_close": 62906.95,
+        "previous_spot_close": 63909.6,
+        "spot_change_pct": -1.5689,
+        "spot_source": "NSE official Daily Snapshot (ind_close_all)",
+        "futures_source": "NSE official F&O UDiFF Common Bhavcopy Final · IDF",
+        "front_expiry": "2026-12-29",
+        "futures_close": 63050.4,
+        "open_interest": 1524090,
+        "change_in_oi": -14970,
+        "change_in_oi_pct": -0.9727,
+        "oi_scope": "front_month_only",
+        "oi_quadrant": "long_unwinding",
+        "oi_quadrant_label": "Long Unwinding"
+      },
+      "sensex_price_oi": {
+        "status": "research_only",
+        "date": "2026-12-21",
+        "spot_research_only": true,
+        "futures_research_only": true,
+        "spot_close": 83277.82,
+        "previous_spot_close": 83654.4,
+        "spot_change_pct": -0.4502,
+        "spot_source": "BSE official SENSEX historical index archive",
+        "futures_source": "BSE official F&O UDiFF Common Bhavcopy · SENSEX IDF",
+        "front_expiry": "2026-12-31",
+        "futures_close": 83417.7,
+        "open_interest": 38120,
+        "change_in_oi": 1660,
+        "change_in_oi_pct": 4.5529,
+        "oi_scope": "front_month_only",
+        "oi_quadrant": "short_build_up",
+        "oi_quadrant_label": "Short Build-up"
+      }
     }
   ],
   "components": {
     "participant_futures": {
       "status": "raw_ready",
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "source": "NSE official participant-wise OI",
       "unit": "contracts",
       "participants": {
-        "FII": -94945,
-        "DII": 16998,
-        "PRO": -20691
+        "FII": -100089,
+        "DII": 13169,
+        "PRO": -25158
       },
-      "combined_net": -98638,
+      "combined_net": -112078,
       "client_counted_separately": false
     },
     "nifty_price_oi": {
       "status": "research_only_spot_and_futures",
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "spot_research_only": true,
       "futures_research_only": true,
-      "spot_close": 25728.55,
-      "previous_spot_close": 25660.25,
-      "spot_change_pct": 0.2662,
+      "spot_close": 25562.55,
+      "previous_spot_close": 25728.55,
+      "spot_change_pct": -0.6452,
       "spot_source": "NSE official Daily Snapshot (ind_close_all)",
       "futures_source": "NSE official F&O UDiFF Common Bhavcopy Final · IDF",
       "front_expiry": "2026-12-29",
-      "futures_close": 25821.1,
-      "open_interest": 11893440,
-      "change_in_oi": -147290,
-      "change_in_oi_pct": -1.2233,
+      "futures_close": 25597.4,
+      "open_interest": 12009010,
+      "change_in_oi": 115570,
+      "change_in_oi_pct": 0.9717,
       "oi_scope": "front_month_only",
-      "oi_quadrant": "short_covering",
-      "oi_quadrant_label": "Short Covering"
+      "oi_quadrant": "short_build_up",
+      "oi_quadrant_label": "Short Build-up"
     },
     "banknifty_price_oi": {
       "status": "research_only_spot_and_futures",
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "spot_research_only": true,
       "futures_research_only": true,
-      "spot_close": 63909.6,
-      "previous_spot_close": 63579.75,
-      "spot_change_pct": 0.5188,
+      "spot_close": 62906.95,
+      "previous_spot_close": 63909.6,
+      "spot_change_pct": -1.5689,
       "spot_source": "NSE official Daily Snapshot (ind_close_all)",
       "futures_source": "NSE official F&O UDiFF Common Bhavcopy Final · IDF",
       "front_expiry": "2026-12-29",
-      "futures_close": 64111.6,
-      "open_interest": 1539060,
-      "change_in_oi": -83730,
-      "change_in_oi_pct": -5.1596,
+      "futures_close": 63050.4,
+      "open_interest": 1524090,
+      "change_in_oi": -14970,
+      "change_in_oi_pct": -0.9727,
       "oi_scope": "front_month_only",
-      "oi_quadrant": "short_covering",
-      "oi_quadrant_label": "Short Covering"
+      "oi_quadrant": "long_unwinding",
+      "oi_quadrant_label": "Long Unwinding"
     },
     "sensex_price_oi": {
       "status": "research_only",
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "spot_research_only": true,
       "futures_research_only": true,
-      "spot_close": 83654.4,
-      "previous_spot_close": 83586.55,
-      "spot_change_pct": 0.0812,
+      "spot_close": 83277.82,
+      "previous_spot_close": 83654.4,
+      "spot_change_pct": -0.4502,
       "spot_source": "BSE official SENSEX historical index archive",
       "futures_source": "BSE official F&O UDiFF Common Bhavcopy · SENSEX IDF",
       "front_expiry": "2026-12-31",
-      "futures_close": 84097.5,
-      "open_interest": 36460,
-      "change_in_oi": -1240,
-      "change_in_oi_pct": -3.2891,
+      "futures_close": 83417.7,
+      "open_interest": 38120,
+      "change_in_oi": 1660,
+      "change_in_oi_pct": 4.5529,
       "oi_scope": "front_month_only",
-      "oi_quadrant": "short_covering",
-      "oi_quadrant_label": "Short Covering"
+      "oi_quadrant": "short_build_up",
+      "oi_quadrant_label": "Short Build-up"
     }
   },
   "rules": {
