@@ -25,7 +25,7 @@ class MarketActivityDashboardTests(unittest.TestCase):
 
     def test_market_activity_uses_single_dashboard_snapshot_and_pre_fpi_drilldown(self):
         self.assertIn('id="market-activity"', self.dashboard)
-        self.assertIn('src="dashboard-main.js?v=2" defer></script>', self.dashboard)
+        self.assertIn('src="dashboard-main.js?v=3" defer></script>', self.dashboard)
         self.assertIn('src="market-activity.js?v=24"', self.dashboard)
         self.assertIn('id="fpi-sector-tilt"', self.dashboard)
         self.assertLess(self.dashboard.index('id="fpi-sector-tilt"'),
