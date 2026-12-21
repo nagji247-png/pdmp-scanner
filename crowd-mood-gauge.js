@@ -99,7 +99,7 @@
     // A missing or ineligible Final stays blank; shared CLIENT OI is never split by index.
     function miniIndexGauge(name) {
       var instrument = instruments[name] || {};
-      var finalScore = instrument.final || {};
+      var finalScore = (instrument.component_breakdown && instrument.component_breakdown.final) || {};
       var raw = finalScore.status === "available" ? num(finalScore.score) : null;
       var change = num(instrument.change_pct);
       var mapped = raw === null ? 50 : Math.max(0, Math.min(100, (raw + 10) * 5));
