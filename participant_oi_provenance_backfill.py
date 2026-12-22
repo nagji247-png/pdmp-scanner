@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Verify only the latest participant OI session against its exact-date NSE CSV.
+"""Verify the participant OI records used by the current MMI window.
 
-Older legacy records are deliberately left unverified; they are not a prerequisite
-for current MMI inputs. Existing archived participant values are never overwritten.
+Only legacy records inside the current 22-session MMI window are eligible.
+Existing archived participant values are never overwritten.
 """
 import argparse
 import csv
@@ -16,7 +16,8 @@ from pathlib import Path
 import requests
 
 ARCHIVE_PATH = Path("participant_oi_history.json")
-MAX_REQUESTS_PER_RUN = 1
+MMI_PATH = Path("market_mood_index.json")
+MAX_REQUESTS_PER_RUN = 15
 NSE_URL = "https://archives.nseindia.com/content/nsccl/fao_participant_oi_{date}.csv"
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
@@ -111,26 +112,31 @@ def _fetch_exact_date(date, getter=None):
     }
 
 
-def audit_archive(archive, max_requests=MAX_REQUESTS_PER_RUN, getter=None, now=None, pause_seconds=1.0):
+def audit_archive(archive, max_requests=MAX_REQUESTS_PER_RUN, getter=None, now=None,
+                  pause_seconds=2.0, start_date=None, end_date=None):
     if not isinstance(archive, dict) or not isinstance(archive.get("records"), list):
         raise ValueError("participant_oi_history.json has an invalid structure")
     limit = max(0, min(int(max_requests), MAX_REQUESTS_PER_RUN))
     now = now or dt.datetime.now(dt.timezone.utc)
     records = archive["records"]
-    # Only the newest available participant session is in scope. If that
-    # session is already verified (or mismatched), do not fall back to older
-    # records: historical cleanup must never delay current MMI work.
-    dated_records = [
+    # Fail closed: never audit the full archive. Only dates explicitly supplied
+    # from the current MMI calculation window are eligible.
+    if not start_date or not end_date:
+        raise ValueError("current MMI window start_date/end_date are required")
+    dt.date.fromisoformat(start_date)
+    dt.date.fromisoformat(end_date)
+    if start_date > end_date:
+        raise ValueError("invalid MMI verification window")
+    in_window = [
         row for row in records
         if isinstance(row, dict) and row.get("date")
+        and start_date <= str(row["date"]) <= end_date
     ]
-    latest_date = max((str(row["date"]) for row in dated_records), default=None)
     pending = [
-        row for row in dated_records
-        if str(row["date"]) == latest_date
-        and row.get("provenance_status", "legacy_unverified")
+        row for row in in_window
+        if row.get("provenance_status", "legacy_unverified")
             in ("legacy_unverified", None, "", "source_unavailable")
-    ] if latest_date else []
+    ]
     checked = verified = mismatched = unavailable = 0
 
     for index, record in enumerate(pending[:limit]):
@@ -185,8 +191,10 @@ def audit_archive(archive, max_requests=MAX_REQUESTS_PER_RUN, getter=None, now=N
     archive["provenance_backfill"] = {
         "last_run_at": now.isoformat(),
         "max_requests_per_run": MAX_REQUESTS_PER_RUN,
-        "verification_scope": "latest_available_session_only",
-        "latest_session_date": latest_date,
+        "verification_scope": "current_mmi_window_only",
+        "window_start_date": start_date,
+        "window_end_date": end_date,
+        "window_record_count": len(in_window),
         "checked_this_run": checked,
         "verified_this_run": verified,
         "mismatched_this_run": mismatched,
@@ -204,10 +212,17 @@ def audit_archive(archive, max_requests=MAX_REQUESTS_PER_RUN, getter=None, now=N
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-requests", type=int, default=MAX_REQUESTS_PER_RUN)
-    parser.add_argument("--pause-seconds", type=float, default=1.0)
+    parser.add_argument("--pause-seconds", type=float, default=2.0)
     args = parser.parse_args()
     archive = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))
-    updated = audit_archive(archive, max_requests=args.max_requests, pause_seconds=args.pause_seconds)
+    mmi = json.loads(MMI_PATH.read_text(encoding="utf-8"))
+    calculation = mmi.get("calculation", {})
+    start_date = calculation.get("start_date")
+    end_date = calculation.get("end_date")
+    updated = audit_archive(
+        archive, max_requests=args.max_requests, pause_seconds=args.pause_seconds,
+        start_date=start_date, end_date=end_date,
+    )
     ARCHIVE_PATH.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(updated["provenance_backfill"], ensure_ascii=False, sort_keys=True))
 
