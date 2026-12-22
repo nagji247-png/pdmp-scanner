@@ -1,6 +1,15 @@
 name: TRINETRA Joint Market Archive Validation
 
 on:
+  pull_request:
+    paths:
+      - "joint_market_archive_validator.py"
+      - "tests/test_joint_market_archive_validator.py"
+      - ".github/workflows/joint-market-archive-validation.yml"
+      - "nse_index_close_archive.py"
+      - "nse_index_futures_archive.py"
+      - "bse_sensex_close_archive.py"
+      - "bse_sensex_futures_archive.py"
   workflow_dispatch:
     inputs:
       sessions:
@@ -36,13 +45,14 @@ jobs:
       - name: Run validator unit tests
         run: python -m unittest discover -s tests -p 'test_joint_market_archive_validator.py' -v
       - name: Reconcile four archives against official exchange files
+        if: github.event_name == 'workflow_dispatch'
         run: >-
           python joint_market_archive_validator.py
           --sessions "${{ inputs.sessions }}"
           --pause-seconds 1
           --report joint_market_archive_validation_report.json
       - name: Upload read-only validation report
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: joint-market-archive-validation-report
