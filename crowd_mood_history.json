@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Daily extreme crowd events and scan-time index quote evidence; research only",
-  "updated_at": "2026-12-22T04:01:00+00:00",
+  "updated_at": "2026-12-22T04:36:00+00:00",
   "events": [
     {
       "event_key": "2026-10-20|legacy|EXTREME_BEARISH",
@@ -74150,6 +74150,48 @@
       "price_source": "NSE India allIndices API",
       "quote_timestamp_utc": null,
       "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-22T04:36:00+00:00",
+      "scan_market_date": "2026-12-22",
+      "market_date": "2026-12-22",
+      "index": "NIFTY",
+      "price": 25423.25,
+      "price_as_of": "22/12/2026",
+      "price_time": "10:06 AM IST",
+      "quote_market_date": "2026-12-22",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-22T04:36:00+00:00",
+      "scan_market_date": "2026-12-22",
+      "market_date": "2026-12-22",
+      "index": "SENSEX",
+      "price": 82783.29,
+      "price_as_of": "22/12/2026",
+      "price_time": "10:06 AM IST",
+      "quote_market_date": "2026-12-22",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "BSE",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-22T04:36:00+00:00",
+      "scan_market_date": "2026-12-22",
+      "market_date": "2026-12-22",
+      "index": "BANKNIFTY",
+      "price": 62471.95,
+      "price_as_of": "22/12/2026",
+      "price_time": "10:06 AM IST",
+      "quote_market_date": "2026-12-22",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
     }
   ],
   "intraday_30m_bars": [
@@ -79768,6 +79810,18 @@
       "volume": 0.0,
       "change_pct": 0.0671,
       "direction": 1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2026-12-22T03:45:00Z",
+      "end": "2026-12-22T04:15:00Z",
+      "open": 25570.9004,
+      "high": 25609.0508,
+      "low": 25419.4492,
+      "close": 25429.4492,
+      "volume": 0.0,
+      "change_pct": -0.5532,
+      "direction": -1
     }
   ]
 }
