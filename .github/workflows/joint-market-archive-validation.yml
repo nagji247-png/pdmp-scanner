@@ -38,7 +38,7 @@ jobs:
       - name: Reconcile four archives against official exchange files
         run: >-
           python joint_market_archive_validator.py
-          --sessions "\${{ inputs.sessions }}"
+          --sessions "${{ inputs.sessions }}"
           --pause-seconds 1
           --report joint_market_archive_validation_report.json
       - name: Upload read-only validation report
