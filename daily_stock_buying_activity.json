@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T14:31:31+05:30",
+  "generated_at": "2026-12-22T23:05:51+05:30",
   "as_of": "2026-12-21",
   "source": "NSE India official CM-UDiFF Common Bhavcopy Final",
   "universe": {
     "fno_symbols_in_master": 217,
     "nse_eq_symbols_scanned": 3025,
     "eligible_universe_filter_applied": true,
-    "eligible_universe_symbols": 1435,
-    "eligible_universe_generated_at": "2026-12-22T09:00:42+00:00",
-    "eligible_eq_symbols_scanned": 1435,
-    "qualifying_activity_rows": 572,
-    "other_nse_rows": 358
+    "eligible_universe_symbols": 1433,
+    "eligible_universe_generated_at": "2026-12-22T17:35:24+00:00",
+    "eligible_eq_symbols_scanned": 1433,
+    "qualifying_activity_rows": 570,
+    "other_nse_rows": 356
   },
   "rows": [
     {
@@ -11067,35 +11067,6 @@
       ]
     },
     {
-      "symbol": "TEMBO",
-      "category": "अन्य NSE",
-      "new_discovery": true,
-      "activity_days": 0,
-      "price": 52.9,
-      "change_pct": -1.16,
-      "oi_change_pct": null,
-      "futures_change_pct": null,
-      "futures_expiry": null,
-      "delivery_pct": 64.16,
-      "delivery_qty": 430368,
-      "delivery_avg_pct_20": 44.89,
-      "volume": 670815,
-      "average_volume_20": 2834591.6,
-      "average_volume_sessions": 20,
-      "volume_ratio": 0.24,
-      "signal": "DELIVERY WATCH",
-      "strength": "WATCH",
-      "evidence": [
-        "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 19.3 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
-      ],
-      "deal_evidence": [],
-      "source": "NSE CM-UDiFF Common Bhavcopy Final",
-      "as_of": "2026-12-21",
-      "missing_fields": [
-        "Futures OI लागू नहीं"
-      ]
-    },
-    {
       "symbol": "RGL",
       "category": "अन्य NSE",
       "new_discovery": true,
@@ -11461,35 +11432,6 @@
       "strength": "WATCH",
       "evidence": [
         "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 10.2 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
-      ],
-      "deal_evidence": [],
-      "source": "NSE CM-UDiFF Common Bhavcopy Final",
-      "as_of": "2026-12-21",
-      "missing_fields": [
-        "Futures OI लागू नहीं"
-      ]
-    },
-    {
-      "symbol": "REGAAL",
-      "category": "अन्य NSE",
-      "new_discovery": true,
-      "activity_days": 0,
-      "price": 97.13,
-      "change_pct": -2.07,
-      "oi_change_pct": null,
-      "futures_change_pct": null,
-      "futures_expiry": null,
-      "delivery_pct": 56.18,
-      "delivery_qty": 106055,
-      "delivery_avg_pct_20": 43.18,
-      "volume": 188761,
-      "average_volume_20": 964159.0,
-      "average_volume_sessions": 20,
-      "volume_ratio": 0.2,
-      "signal": "DELIVERY WATCH",
-      "strength": "WATCH",
-      "evidence": [
-        "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 13.0 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
       ],
       "deal_evidence": [],
       "source": "NSE CM-UDiFF Common Bhavcopy Final",
@@ -16916,7 +16858,7 @@
   ],
   "strength_summary": {
     "STRONG": 2,
-    "WATCH": 416,
+    "WATCH": 414,
     "EARLY": 154
   },
   "strong_diagnostics": {
