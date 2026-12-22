@@ -96,9 +96,11 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         # Existing dates are cached; historical unavailable dates are reported, latest session is mandatory.
         run: python bse_sensex_futures_backfill.py --sessions 60
-      - name: Verify only the latest participant OI session against exact-date NSE CSV
+      - name: Verify participant OI records used by the current 22-session MMI window
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: python participant_oi_provenance_backfill.py --max-requests 1 --pause-seconds 1
+        # Audit only pending dates inside market_mood_index.json's current calculation window.
+        # Hard cap is 15 NSE CSV requests, spaced 2 seconds apart; never scan the full archive.
+        run: python participant_oi_provenance_backfill.py --max-requests 15 --pause-seconds 2
       - name: Build date-audited MMI raw inputs
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python market_mood_index.py
