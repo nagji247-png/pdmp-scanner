@@ -33280,6 +33280,24 @@
       "provenance_status": "sha256_verified"
     }
   ],
-  "updated_at": "2026-12-22T21:08Z",
-  "added_this_run": 0
+  "updated_at": "2026-12-22T21:42:37.955118+00:00",
+  "added_this_run": 0,
+  "provenance_backfill": {
+    "last_run_at": "2026-12-22T21:42:37.955118+00:00",
+    "max_requests_per_run": 15,
+    "verification_scope": "current_mmi_window_only",
+    "window_start_date": "2026-11-19",
+    "window_end_date": "2026-12-21",
+    "window_record_count": 22,
+    "checked_this_run": 0,
+    "verified_this_run": 0,
+    "mismatched_this_run": 0,
+    "unavailable_this_run": 0,
+    "verified_total": 44,
+    "mismatched_total": 0,
+    "source_unavailable_total": 0,
+    "remaining_legacy_unverified": 352,
+    "remaining_unverified_total": 352,
+    "policy": "exact-date NSE official CSV; compare FII/DII/PRO/CLIENT index-futures long and short; never overwrite archived values"
+  }
 }
