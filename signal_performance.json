@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T15:37:00+05:30",
+  "updated_at": "2026-12-22T16:16:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -125516,16 +125516,86 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-22|Services|BULLISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Services",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-22",
+      "signal_time_ist": "2026-12-22T16:16:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "ADANIPORTS": 1817.9
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-22|Services|BULLISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Services",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-22",
+      "signal_time_ist": "2026-12-22T16:16:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "ADANIPORTS": 1817.9
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2026-12-22|APOLLOHOSP|BEARISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "APOLLOHOSP",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-22",
+      "signal_time_ist": "2026-12-22T16:17:02+05:30",
+      "entry_price": 9611.5,
+      "member_prices": {},
+      "source": "NSE India direct quote API · पिछला बंद भाव",
+      "details": {
+        "contrarian_score": 6.0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
     "MARKET ACTIVITY RADAR": {
-      "total": 417,
+      "total": 418,
       "correct": 97,
       "incorrect": 107,
       "flat": 12,
       "unverified": 170,
-      "pending": 31,
+      "pending": 32,
       "accuracy_pct": 47.55,
       "average_profit_pct": 0.812,
       "average_loss_pct": 0.8547,
@@ -125548,12 +125618,12 @@
       "sample_size": 119
     },
     "SECTOR ACTIVITY": {
-      "total": 417,
+      "total": 418,
       "correct": 97,
       "incorrect": 107,
       "flat": 12,
       "unverified": 170,
-      "pending": 31,
+      "pending": 32,
       "accuracy_pct": 47.55,
       "average_profit_pct": 0.812,
       "average_loss_pct": 0.8547,
@@ -125576,12 +125646,12 @@
       "sample_size": 2188
     },
     "NEXT-SESSION REVERSAL": {
-      "total": 93,
+      "total": 94,
       "correct": 16,
       "incorrect": 17,
       "flat": 2,
       "unverified": 53,
-      "pending": 5,
+      "pending": 6,
       "accuracy_pct": 48.48,
       "average_profit_pct": 0.8298,
       "average_loss_pct": 1.5187,

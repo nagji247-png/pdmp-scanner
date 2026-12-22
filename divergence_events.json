@@ -25770,8 +25770,8 @@
         "score": 0
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "sentiment",
+    "next_change": 0.16
   },
   {
     "key": "2026-12-22|ADANIPORTS|div",
@@ -25812,8 +25812,8 @@
         "score": 0
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "sentiment",
+    "next_change": 0.09
   },
   {
     "key": "2026-12-22|EICHERMOT|div",
@@ -25854,8 +25854,8 @@
         "score": 0
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "price",
+    "next_change": -0.01
   },
   {
     "key": "2026-12-22|APOLLOHOSP|div",
@@ -25896,8 +25896,8 @@
         "score": 0
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "sentiment",
+    "next_change": 0.16
   },
   {
     "key": "2026-12-22|HDFCBANK|div",
@@ -25938,8 +25938,8 @@
         "score": 3
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "price",
+    "next_change": -0.43
   },
   {
     "key": "2026-12-22|SILVER|div",
@@ -26064,7 +26064,49 @@
         "score": 0
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "sentiment",
+    "next_change": 0.37
+  },
+  {
+    "key": "2026-12-22|SBIN|div",
+    "date": "2026-12-22",
+    "instrument": "SBIN",
+    "score": -2.5,
+    "price_change": 0.3,
+    "sentiment_up": false,
+    "headlines": [
+      {
+        "title": "SBI FUNDS MANAGEMENT LTD Share Price - Live NSE: SBIFUNDS Stock Price & Chart",
+        "source": "Upstox",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1iR3N0X3ZRWmNrR0l0TFpyRkl1R1JfamY0Y1VkdnBsQmxIRWtjNWxPWlhhVElkY01BdlhmNnZNcktvRWdZMmtReWNVTTFmOVotUXp0QkxyTTBjN2gyWTdTVWh1bmtyMU9oMF9OYlpIZUg?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Stock markets decline amid elevated crude oil prices; SBI among top losers",
+        "source": "Rediff.com",
+        "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNeTRZVklMRXF1dlVIRWsyS2dzYWNVenNFSmtjWFBHWjRMTTR6VVQ2MU1veFg4YjFRdmRlRFduMTk5dUhPQmFjenBJcmZhVTd5eDNwM1EtSEhkcHZYSVJzZTJKbTJjZENZamhFVGl5WGh1YnIwa1Rxak0zNDNUaTNyMllZSjNnUWhyWlpwZ3p4NWpiMkk1S1FXeGVaN3RPSS1HcGtFcFVTd3hCNXZGTmhCbHdLSzJvRUF5U20xX2pDblB4OG9odDNZSHU0M3pCc0RrUmhGOHZBOHdVdlBFR3Nqdms2ZTMxY043czJpcmVn?oc=5",
+        "score": -1
+      },
+      {
+        "title": "SBI Share Price Analysis 2027: Q2 Results, Levels and Risks",
+        "source": "Univest",
+        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5fSW4tbzhwVUlVNWJ4bjVMSmt1UzA5bDBVOF8tTVZEN3RnamFHYmVNczZBZXZGWk5ncERYMmhpOFpmSFBRd0stUkJ2bEpEOGRoUlp4X3ZvSmFsX1pSYXc?oc=5",
+        "score": 0
+      },
+      {
+        "title": "SBI, Bank of Maharashtra, PNB, other PSU bank stocks tumble up to 7% amid multiple headwinds. Should you b",
+        "source": "The Economic Times",
+        "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNZEV0UHBpOVRFQUoxSjRHTGt4eWVfR0tjcnpKbFNPUW9tVDNyTFN3NGZTU2lEUnpCZlZOVjZJemZISXY0WWcyUWU4dUpiWGRWSWd0aDlzRWk4a3VERmgwemlyb0dkalFjdFVzLS1KN1hQdHUxNUxwSE9rVGQ3aVlwWlgtN19LSmVPSWgxQThOdzJBRGZDcC0xcUFKOFd3UjJxVjhUNERhOS1fLXhyMEFPNVJFMDhrNUllOFVsNHJDOTJIeE03WGdHUjBpb1RManZOWTNPaGE3UktQbldfNjBSMU0xa3c2QU5Ucm5KY3BCZ1ZDZkN1cnFlcTBXRmh5RE9Nc0xPeXIyenBzTEZSU3FmakFxSdIBmAJBVV95cUxPNWg4aml2YkxmT2tXOGFwdmtaT2NnSzVtaUxMRFFHUzIwMjZnbjQ1MHBGMGhjZ09EVURRdG1FQkxUZ1A5cWlkUkVfNm8tLTVEdXVZQlpoYktld19Od25VOXpLVFB5ejNtOU90ak9tOWszTmN1a1pCZWhOYTQyWGVEemV1anVPWWVzT2lRRnJvOGd6a0NrUHpXbEtZTGNtd2xwSDZDQ1dOaVNxVFlpeGR5bVVjZUJCMnh1RndIODJmcmZfZTN2djdlOVAxTXVqZ0lsd0xuY1RETlFpYWFqOGdPS0lHV0hpVkw1U2dJRDl6ZndjWjQyRGhWVWVBelF5ZlpSLWdjS3VNNDkzZHl5UDd1bEFZYjFpM0hm?oc=5",
+        "score": -2
+      },
+      {
+        "title": "Nifty PSU Bank Falls Over 3% as Bank of Maharashtra, SBI, PNB and Other State-Owned Lenders Decline",
+        "source": "Kotak Neo",
+        "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNOGEzdkdEOGFIOXEwWFBkLWVWQ2poZkk1dTZnbFBWSEhveENNQ0dqTHA2S0hGYjQ1QUNKWk9DNXVQMmZzb0NsSll2T0pGUHRPdS1LLTFXdUtwME5POXJ6Vm1ZanNsN2VTcnBwQXdCWmVjUWxHTU9SNE1LMm8yaVlYaUhOdUxJdUR6VVExVjZqM0RuVnRMa0pXTVJBY0dQS1lZZEEyM3B5Zkh5cS1IcGFhUDI1S0FISE9rWTNiT0U5N0ktSHptLWZ2Y3RQb0ZKbEpPTXJ4MlFQZmxaZ3M?oc=5",
+        "score": -2
+      }
+    ],
+    "outcome": "price",
+    "next_change": 0.3
   }
 ]
