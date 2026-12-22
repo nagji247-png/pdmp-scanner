@@ -129,7 +129,7 @@ def run_audit(sessions=22, pause_seconds=1.0):
         ]
     }
     for name, data in archives.items():
-        source_ok = data.get("source") == EXPECTED_SOURCES[name] if name in ("nse_spot", "bse_spot") else True
+        source_ok = (data.get("source") == EXPECTED_SOURCES[name] if name in ("nse_spot", "bse_spot") else\n                      all(r.get("source") == EXPECTED_SOURCES[name] for r in rows[name].values()))
         top_research, top_ineligible = data.get("research_only") is True, data.get("score_eligible") is False
         record_flags = all(x.get("research_only") is True and x.get("score_eligible") is False for x in rows[name].values())
         report["metadata_checks"].append({
