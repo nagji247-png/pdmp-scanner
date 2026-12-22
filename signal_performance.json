@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T13:31:00+05:30",
+  "updated_at": "2026-12-22T13:42:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -125403,16 +125403,106 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-22|Automobile and Auto Components|BULLISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Automobile and Auto Components",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-22",
+      "signal_time_ist": "2026-12-22T13:42:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "EICHERMOT": 8370.0
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-22|Automobile and Auto Components|BULLISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Automobile and Auto Components",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-22",
+      "signal_time_ist": "2026-12-22T13:42:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "EICHERMOT": 8370.0
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2026-12-22|NIFTY|BULLISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "NIFTY",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-22",
+      "signal_time_ist": "2026-12-22T13:42:14+05:30",
+      "entry_price": 25331.65,
+      "member_prices": {},
+      "source": "NSE India allIndices API",
+      "details": {
+        "contrarian_score": -6.1
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2026-12-22|SENSEX|BULLISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "SENSEX",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-22",
+      "signal_time_ist": "2026-12-22T13:42:15+05:30",
+      "entry_price": 82404.5,
+      "member_prices": {},
+      "source": "BSE",
+      "details": {
+        "contrarian_score": -6.1
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
     "MARKET ACTIVITY RADAR": {
-      "total": 416,
+      "total": 417,
       "correct": 97,
       "incorrect": 107,
       "flat": 12,
       "unverified": 170,
-      "pending": 30,
+      "pending": 31,
       "accuracy_pct": 47.55,
       "average_profit_pct": 0.812,
       "average_loss_pct": 0.8547,
@@ -125435,12 +125525,12 @@
       "sample_size": 119
     },
     "SECTOR ACTIVITY": {
-      "total": 416,
+      "total": 417,
       "correct": 97,
       "incorrect": 107,
       "flat": 12,
       "unverified": 170,
-      "pending": 30,
+      "pending": 31,
       "accuracy_pct": 47.55,
       "average_profit_pct": 0.812,
       "average_loss_pct": 0.8547,
@@ -125463,12 +125553,12 @@
       "sample_size": 2188
     },
     "NEXT-SESSION REVERSAL": {
-      "total": 91,
+      "total": 93,
       "correct": 16,
       "incorrect": 17,
       "flat": 2,
       "unverified": 53,
-      "pending": 3,
+      "pending": 5,
       "accuracy_pct": 48.48,
       "average_profit_pct": 0.8298,
       "average_loss_pct": 1.5187,

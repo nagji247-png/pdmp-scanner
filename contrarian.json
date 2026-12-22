@@ -4832,5 +4832,45 @@
       "status": "unavailable",
       "reason": "सिग्नल समय के आसपास की पूरी 5-मिनट candle 30 मिनट में नहीं मिली"
     }
+  },
+  {
+    "key": "2026-12-22|NIFTY",
+    "date": "2026-12-22",
+    "instrument": "NIFTY",
+    "score": -6.1,
+    "event_time_utc": "2026-12-22T08:12:14Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": 25314.4004,
+    "baseline_time": "2026-12-22T08:10:00Z",
+    "baseline_attempted": true,
+    "intraday_source": "Yahoo Finance",
+    "after_30m": {
+      "status": "pending"
+    },
+    "after_60m": {
+      "status": "pending"
+    },
+    "baseline_source": "Yahoo Finance"
+  },
+  {
+    "key": "2026-12-22|SENSEX",
+    "date": "2026-12-22",
+    "instrument": "SENSEX",
+    "score": -6.1,
+    "event_time_utc": "2026-12-22T08:12:15Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": 82363.8203,
+    "baseline_time": "2026-12-22T08:00:00Z",
+    "baseline_attempted": true,
+    "intraday_source": "Yahoo Finance",
+    "after_30m": {
+      "status": "pending"
+    },
+    "after_60m": {
+      "status": "pending"
+    },
+    "baseline_source": "Yahoo Finance"
   }
 ]
