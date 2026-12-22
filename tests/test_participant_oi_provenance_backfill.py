@@ -84,19 +84,22 @@ class ParticipantOIProvenanceBackfillTests(unittest.TestCase):
         self.assertIn("01122026", calls[0])
         self.assertIn("05122026", calls[-1])
 
-    def test_latest_verified_session_does_not_fall_back_to_older_records(self):
+    def test_pending_older_record_is_checked_even_when_latest_is_verified(self):
         records = [
             {"date": "2026-12-14", "provenance_status": "legacy_unverified",
              "participants": self.records[0]["participants"]},
             {"date": "2026-12-15", "provenance_status": "sha256_verified",
              "participants": self.records[0]["participants"]},
         ]
-        getter = Mock()
-        result = audit_archive({"records": records}, getter=getter, pause_seconds=0)
-        getter.assert_not_called()
-        self.assertEqual(result["provenance_backfill"]["checked_this_run"], 0)
-        self.assertEqual(result["provenance_backfill"]["latest_session_date"], "2026-12-15")
-        self.assertEqual(result["records"][0]["provenance_status"], "legacy_unverified")
+        getter = Mock(return_value=Mock(status_code=200, content=CSV.encode()))
+        result = audit_archive(
+            {"records": records}, getter=getter, pause_seconds=0,
+            start_date="2026-12-14", end_date="2026-12-15",
+        )
+        self.assertEqual(result["provenance_backfill"]["checked_this_run"], 1)
+        self.assertIn("14122026", getter.call_args.args[0])
+        self.assertEqual(result["records"][0]["provenance_status"], "sha256_verified")
+        self.assertEqual(result["records"][1]["provenance_status"], "sha256_verified")
 
     def test_source_unavailable_records_are_retried_before_older_legacy(self):
         records = [
@@ -113,7 +116,9 @@ class ParticipantOIProvenanceBackfillTests(unittest.TestCase):
             {"records": records}, getter=getter, pause_seconds=0,
             start_date="2026-12-10", end_date="2026-12-15",
         )
-        self.assertIn("15122026", calls[0])
+        self.assertEqual(len(calls), 2)
+        self.assertIn("10122026", calls[0])
+        self.assertIn("15122026", calls[1])
         self.assertEqual(result["records"][1]["provenance_status"], "sha256_verified")
 
     def test_unavailable_source_is_not_marked_verified(self):
