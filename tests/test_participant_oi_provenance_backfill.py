@@ -43,6 +43,7 @@ class ParticipantOIProvenanceBackfillTests(unittest.TestCase):
         result = audit_archive(
             archive, getter=getter, pause_seconds=0,
             now=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc),
+            start_date="2026-12-15", end_date="2026-12-15",
         )
         record = result["records"][0]
         self.assertEqual(record["provenance_status"], "sha256_verified")
@@ -56,7 +57,7 @@ class ParticipantOIProvenanceBackfillTests(unittest.TestCase):
         response = Mock(status_code=200, content=changed.encode())
         result = audit_archive(
             {"records": self.records}, getter=Mock(return_value=response),
-            pause_seconds=0,
+            pause_seconds=0, start_date="2026-12-15", end_date="2026-12-15",
         )
         record = result["records"][0]
         self.assertEqual(record["provenance_status"], "mismatch")
@@ -75,11 +76,13 @@ class ParticipantOIProvenanceBackfillTests(unittest.TestCase):
             return Mock(status_code=200, content=CSV.encode())
         result = audit_archive(
             {"records": records}, max_requests=99, getter=getter, pause_seconds=0,
+            start_date="2026-12-01", end_date="2026-12-05",
         )
-        self.assertEqual(len(calls), 1)
-        self.assertEqual(result["provenance_backfill"]["checked_this_run"], 1)
-        self.assertEqual(result["provenance_backfill"]["remaining_legacy_unverified"], 4)
-        self.assertIn("05122026", calls[0])
+        self.assertEqual(len(calls), 5)
+        self.assertEqual(result["provenance_backfill"]["checked_this_run"], 5)
+        self.assertEqual(result["provenance_backfill"]["remaining_legacy_unverified"], 0)
+        self.assertIn("01122026", calls[0])
+        self.assertIn("05122026", calls[-1])
 
     def test_latest_verified_session_does_not_fall_back_to_older_records(self):
         records = [
@@ -106,7 +109,10 @@ class ParticipantOIProvenanceBackfillTests(unittest.TestCase):
         def getter(url, **kwargs):
             calls.append(url)
             return Mock(status_code=200, content=CSV.encode())
-        result = audit_archive({"records": records}, getter=getter, pause_seconds=0)
+        result = audit_archive(
+            {"records": records}, getter=getter, pause_seconds=0,
+            start_date="2026-12-10", end_date="2026-12-15",
+        )
         self.assertIn("15122026", calls[0])
         self.assertEqual(result["records"][1]["provenance_status"], "sha256_verified")
 
@@ -114,11 +120,38 @@ class ParticipantOIProvenanceBackfillTests(unittest.TestCase):
         response = Mock(status_code=404, content=b"")
         result = audit_archive(
             {"records": self.records}, getter=Mock(return_value=response),
-            pause_seconds=0,
+            pause_seconds=0, start_date="2026-12-15", end_date="2026-12-15",
         )
         self.assertEqual(result["records"][0]["provenance_status"], "source_unavailable")
         self.assertEqual(result["records"][0]["verification_status"], "not_verified")
 
+
+    def test_only_records_inside_explicit_mmi_window_are_checked(self):
+        records = [
+            {"date": "2026-12-09", "provenance_status": "legacy_unverified",
+             "participants": self.records[0]["participants"]},
+            {"date": "2026-12-10", "provenance_status": "legacy_unverified",
+             "participants": self.records[0]["participants"]},
+            {"date": "2026-12-11", "provenance_status": "legacy_unverified",
+             "participants": self.records[0]["participants"]},
+        ]
+        calls = []
+        def getter(url, **kwargs):
+            calls.append(url)
+            return Mock(status_code=200, content=CSV.encode())
+        result = audit_archive(
+            {"records": records}, max_requests=15, getter=getter, pause_seconds=0,
+            start_date="2026-12-10", end_date="2026-12-10",
+        )
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(result["records"][0]["provenance_status"], "legacy_unverified")
+        self.assertEqual(result["records"][1]["provenance_status"], "sha256_verified")
+        self.assertEqual(result["records"][2]["provenance_status"], "legacy_unverified")
+        self.assertEqual(result["provenance_backfill"]["verification_scope"], "current_mmi_window_only")
+
+    def test_missing_mmi_window_fails_closed(self):
+        with self.assertRaises(ValueError):
+            audit_archive({"records": self.records}, getter=Mock(), pause_seconds=0)
 
 if __name__ == "__main__":
     unittest.main()
