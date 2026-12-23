@@ -374544,20 +374544,20 @@
     },
     {
       "date": "2026-12-23",
-      "captured_at_utc": "2026-12-23T14:47Z",
-      "captured_at_ist": "2026-12-23T20:17+05:30",
+      "captured_at_utc": "2026-12-23T15:01Z",
+      "captured_at_ist": "2026-12-23T20:36+05:30",
       "price_source_note": "Index close must be dated to this trading session",
-      "news_capture_time_utc": "2026-12-23T14:47Z",
+      "news_capture_time_utc": "2026-12-23T15:01Z",
       "trends": {
         "valid": true,
-        "as_of": "2026-12-23T08:00:00+00:00",
-        "source_data_time": "2026-12-23T08:00:00+00:00",
+        "as_of": "2026-12-23T14:56:00+00:00",
+        "source_data_time": "2026-12-23T14:56:00+00:00",
         "daily_label": "नवीनतम सफल निर्धारित रीडिंग",
-        "crowd_bull_pct": 38.5,
+        "crowd_bull_pct": 100.0,
         "bull_score_pct": 0.5,
-        "bear_score_pct": 0.8,
-        "neutral_score_pct": 98.8,
-        "daily_complete": false,
+        "bear_score_pct": 0.0,
+        "neutral_score_pct": 99.5,
+        "daily_complete": true,
         "daily_slot_evidence": {
           "date": "2026-12-23",
           "slots": [
@@ -374612,98 +374612,105 @@
             {
               "id": "2030",
               "time": "20:30",
-              "status": "pending"
+              "status": "success",
+              "source_data_time": "2026-12-23T14:56:00+00:00",
+              "basis": "now_1d_anchor_relative",
+              "timeframe": "now 1-d",
+              "bull_pct": 0.5,
+              "bear_pct": 0.0,
+              "neutral_pct": 99.5,
+              "crowd_pct": 100.0
             }
           ]
         }
       },
       "market_news_context": {
         "ok": true,
-        "as_of": "2026-12-23T14:47Z",
+        "as_of": "2026-12-23T15:01Z",
         "items": [
-          {
-            "topic": "कच्चा तेल",
-            "title": "Oil prices fall after Trump rules out immediate military action against Iran",
-            "source": "Reuters",
-            "score": -1,
-            "age_hours": 0.2
-          },
           {
             "topic": "अमेरिकी Fed और ब्याज दर",
             "title": "The 'Santa Claus Rally' starts Thursday, but it has a weak record when the Fed is raising rates. What inve",
             "source": "The Economic Times",
             "score": 2,
-            "age_hours": 1.2
-          },
-          {
-            "topic": "कच्चा तेल",
-            "title": "Current price of oil as of Dec. 23, 2026",
-            "source": "Fortune",
-            "score": 0,
-            "age_hours": 2.5
+            "age_hours": 1.5
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Share Market Live, Share Market Today: Latest Share Market News, Share Market Live Updates on The Economic Times",
             "source": "The Economic Times",
             "score": 0,
-            "age_hours": 2.9
-          },
-          {
-            "topic": "भारतीय बाज़ार",
-            "title": "Closing Bell: Markets rebound; Nifty reclaims 25,500, Sensex up 134 pts; IT stocks underperform",
-            "source": "Moneycontrol.com",
-            "score": 1,
-            "age_hours": 3.9
+            "age_hours": 3.1
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Stock Market Today Highlights, Dec 23: Benchmarks close marginally higher as Sensex rises 0.16% and Nifty 50 gains 0.24%",
             "source": "BusinessLine",
             "score": 3,
-            "age_hours": 4.0
+            "age_hours": 4.2
+          },
+          {
+            "topic": "भारतीय बाज़ार",
+            "title": "Closing Bell: Markets rebound; Nifty reclaims 25,500, Sensex up 134 pts; IT stocks underperform",
+            "source": "Moneycontrol.com",
+            "score": 1,
+            "age_hours": 4.2
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Stock Market Highlights: Sensex settles 134 pts higher post CAS; Nifty above 25,500; Eternal, HUL rise up to 3%",
             "source": "The Economic Times",
             "score": 2,
-            "age_hours": 4.5
+            "age_hours": 4.7
           },
           {
             "topic": "RBI नीति",
             "title": "The RBI has raised rates. Will it cost India formal jobs?",
             "source": "Livemint",
             "score": 0,
-            "age_hours": 4.5
-          },
-          {
-            "topic": "कच्चा तेल",
-            "title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asia Tensions",
-            "source": "Kotak Neo",
-            "score": 1,
-            "age_hours": 5.2
+            "age_hours": 4.8
           },
           {
             "topic": "अमेरिकी Fed और ब्याज दर",
             "title": "Gold, silver prices today: Bullion cautious ahead of US PCE data, Fed rate hike fears",
             "source": "The Financial Express",
             "score": 0,
-            "age_hours": 6.2
+            "age_hours": 6.4
           },
           {
             "topic": "सोना, डॉलर और रुपया",
             "title": "India gold price December 23: MCX gold rate in ₹1.23 lakh to ₹1.27 lakh range; should you buy as rupee tumbles?",
             "source": "Livemint",
             "score": -1,
-            "age_hours": 6.9
+            "age_hours": 7.2
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Why Stock Market is Down Today? Factors Behind the Fall of Equity Benchmarks in Today’s Trade",
             "source": "Kotak Neo",
             "score": -1,
-            "age_hours": 8.2
+            "age_hours": 8.4
+          },
+          {
+            "topic": "RBI नीति",
+            "title": "RBI's 9 major rule changes in 2026: From FD interest rates to ATM withdrawals and digital payments",
+            "source": "Upstox",
+            "score": 0,
+            "age_hours": 9.3
+          },
+          {
+            "topic": "भारतीय बाज़ार",
+            "title": "Indian Stock Market Today: Sensex Drops 308 Points",
+            "source": "Equitypandit",
+            "score": -1,
+            "age_hours": 10.1
+          },
+          {
+            "topic": "भारतीय बाज़ार",
+            "title": "Stock market outlook today, Dec 23: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
+            "source": "Livemint",
+            "score": 0,
+            "age_hours": 13.7
           }
         ]
       },
@@ -374734,18 +374741,18 @@
             },
             "components": {
               "news": {
-                "score": -0.24,
+                "score": -0.17,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-12-23",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-23T14:47Z",
+                "observed_at": "2026-12-23T15:01Z",
                 "newest_headline_published_at": "2026-12-23T12:39:48Z",
-                "oldest_headline_published_at": "2026-12-23T01:48:04Z",
+                "oldest_headline_published_at": "2026-12-23T03:50:14Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-                "evidence_count": 11,
+                "evidence_count": 10,
                 "publishers": [
-                  "Business Standard",
+                  "ANI News",
                   "Equitypandit",
                   "Investing.com India",
                   "Kotak Neo",
@@ -374755,7 +374762,7 @@
                   "TradingView"
                 ],
                 "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-                "newest_headline_age_h": 2.12,
+                "newest_headline_age_h": 2.36,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -374956,7 +374963,7 @@
               },
               "exploratory_score": {
                 "status": "exploratory",
-                "score": -1.94,
+                "score": -1.93,
                 "research_only": true,
                 "validation_status": "NOT_VALIDATED",
                 "label": "EXPLORATORY · UNVALIDATED · EDUCATIONAL ONLY",
@@ -374966,9 +374973,9 @@
                   "stock_basket"
                 ],
                 "normalized_weights_pct": {
-                  "eod_option_oi": 34.68,
-                  "client_ce_pe": 34.68,
-                  "stock_basket": 30.64
+                  "eod_option_oi": 34.88,
+                  "client_ce_pe": 34.88,
+                  "stock_basket": 30.23
                 },
                 "component_evidence": {
                   "eod_option_oi": {
@@ -374989,7 +374996,7 @@
                   },
                   "stock_basket": {
                     "score": -3.8,
-                    "weight": 0.8833,
+                    "weight": 0.8667,
                     "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
                     "source_date": "2026-12-22",
                     "observations": 1,
@@ -375013,7 +375020,7 @@
                   "client_ce_pe": 1.0,
                   "client_futures": 1.0,
                   "index_futures": 1.0,
-                  "stock_basket": 0.8833
+                  "stock_basket": 0.8667
                 },
                 "research_weight_multipliers": {
                   "eod_option_oi": 1.0,
@@ -375021,7 +375028,7 @@
                   "client_ce_pe": 1.0,
                   "client_futures": 1.0,
                   "index_futures": 1.0,
-                  "stock_basket": 0.8833
+                  "stock_basket": 0.8667
                 },
                 "progressive_minimum_sessions": 10,
                 "progressive_minimum_per_direction": 3,
@@ -375030,7 +375037,7 @@
                   1.2
                 ],
                 "as_of_date": "2026-12-23",
-                "window_sessions": 32,
+                "window_sessions": 33,
                 "minimum_sessions": 60,
                 "minimum_per_direction": 15,
                 "minimum_hit_rate_pct": 55.0,
@@ -375047,14 +375054,14 @@
                 "components": {
                   "eod_option_oi": {
                     "status": "VALIDATION_PENDING",
-                    "sample_sessions": 1,
+                    "sample_sessions": 2,
                     "bullish_sessions": 0,
-                    "bearish_sessions": 1,
+                    "bearish_sessions": 2,
                     "hits": 1,
-                    "hit_rate_pct": 100.0,
-                    "wilson_95_lower_pct": 20.65,
+                    "hit_rate_pct": 50.0,
+                    "wilson_95_lower_pct": 9.45,
                     "weight_multiplier": 1.0,
-                    "latest_sample_date": "2026-12-21",
+                    "latest_sample_date": "2026-12-22",
                     "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                     "research_weight_multiplier": 1.0,
                     "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -375117,16 +375124,16 @@
                   },
                   "stock_basket": {
                     "status": "VALIDATION_PENDING",
-                    "sample_sessions": 17,
+                    "sample_sessions": 18,
                     "bullish_sessions": 8,
-                    "bearish_sessions": 9,
+                    "bearish_sessions": 10,
                     "hits": 5,
-                    "hit_rate_pct": 29.41,
-                    "wilson_95_lower_pct": 13.28,
+                    "hit_rate_pct": 27.78,
+                    "wilson_95_lower_pct": 12.5,
                     "weight_multiplier": 1.0,
-                    "latest_sample_date": "2026-12-21",
+                    "latest_sample_date": "2026-12-22",
                     "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
-                    "research_weight_multiplier": 0.8833,
+                    "research_weight_multiplier": 0.8667,
                     "research_weight_status": "PROGRESSIVE_RESEARCH_ONLY"
                   }
                 },
@@ -375143,7 +375150,7 @@
               "client_ce_pe": 1.0,
               "client_futures": 1.0,
               "index_futures": 1.0,
-              "stock_basket": 0.8833
+              "stock_basket": 0.8667
             },
             "data_only_weight_validation": {
               "status": "progressive_research_weights",
@@ -375154,7 +375161,7 @@
                 "client_ce_pe": 1.0,
                 "client_futures": 1.0,
                 "index_futures": 1.0,
-                "stock_basket": 0.8833
+                "stock_basket": 0.8667
               },
               "research_weight_multipliers": {
                 "eod_option_oi": 1.0,
@@ -375162,7 +375169,7 @@
                 "client_ce_pe": 1.0,
                 "client_futures": 1.0,
                 "index_futures": 1.0,
-                "stock_basket": 0.8833
+                "stock_basket": 0.8667
               },
               "progressive_minimum_sessions": 10,
               "progressive_minimum_per_direction": 3,
@@ -375171,7 +375178,7 @@
                 1.2
               ],
               "as_of_date": "2026-12-23",
-              "window_sessions": 32,
+              "window_sessions": 33,
               "minimum_sessions": 60,
               "minimum_per_direction": 15,
               "minimum_hit_rate_pct": 55.0,
@@ -375188,14 +375195,14 @@
               "components": {
                 "eod_option_oi": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 1,
+                  "sample_sessions": 2,
                   "bullish_sessions": 0,
-                  "bearish_sessions": 1,
+                  "bearish_sessions": 2,
                   "hits": 1,
-                  "hit_rate_pct": 100.0,
-                  "wilson_95_lower_pct": 20.65,
+                  "hit_rate_pct": 50.0,
+                  "wilson_95_lower_pct": 9.45,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-21",
+                  "latest_sample_date": "2026-12-22",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                   "research_weight_multiplier": 1.0,
                   "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -375258,16 +375265,16 @@
                 },
                 "stock_basket": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 17,
+                  "sample_sessions": 18,
                   "bullish_sessions": 8,
-                  "bearish_sessions": 9,
+                  "bearish_sessions": 10,
                   "hits": 5,
-                  "hit_rate_pct": 29.41,
-                  "wilson_95_lower_pct": 13.28,
+                  "hit_rate_pct": 27.78,
+                  "wilson_95_lower_pct": 12.5,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-21",
+                  "latest_sample_date": "2026-12-22",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
-                  "research_weight_multiplier": 0.8833,
+                  "research_weight_multiplier": 0.8667,
                   "research_weight_status": "PROGRESSIVE_RESEARCH_ONLY"
                 }
               },
@@ -381135,7 +381142,7 @@
             },
             "final": {
               "status": "available",
-              "score": -0.24,
+              "score": -0.17,
               "included_components": [
                 "news"
               ],
@@ -381146,12 +381153,12 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -1.4,
+          "headline_score": -1.0,
           "experimental_news_score": -0.2,
-          "experimental_score": -1.3,
-          "experimental_score_mode": "shadow_news24h_dedup_crowd",
-          "experimental_headline_count": 11,
-          "experimental_excluded_old_or_unknown": 1,
+          "experimental_score": -0.2,
+          "experimental_score_mode": "shadow_news24h_dedup_only",
+          "experimental_headline_count": 10,
+          "experimental_excluded_old_or_unknown": 2,
           "experimental_excluded_cross_index_duplicates": 0,
           "headline_count": 12,
           "headlines": [
@@ -381159,53 +381166,53 @@
               "title": "Cipla, Eternal, Tech Mahindra, Max Healthcare top gainers and losers on Nifty and Sensex on Wednesday",
               "source": "The Economic Times",
               "score": 1,
-              "age_hours": 2.1
+              "age_hours": 2.4
             },
             {
               "title": "Sensex Gains 134 Points, Nifty Reclaims 25,500 As Markets Rebound; IT Stocks Drag",
               "source": "TradingView",
               "score": 1,
-              "age_hours": 2.2
+              "age_hours": 2.5
             },
             {
               "title": "How Nifty, Sensex made a late-session comeback on Wednesday",
               "source": "The Week",
               "score": 0,
-              "age_hours": 3.4
+              "age_hours": 3.6
             },
             {
               "title": "India shares mixed at close of trade; Nifty 50 down 0.02%",
               "source": "Investing.com India",
               "score": 0,
-              "age_hours": 4.2
+              "age_hours": 4.4
             },
             {
-              "title": "Emkay sees 15% upside in Nifty by December 2027, sets target at 29,500",
-              "source": "Business Standard",
-              "score": 0,
-              "age_hours": 7.4
+              "title": "Indian markets erase opening losses; Sensex gains 134 points, Nifty rises 61 points by closing",
+              "source": "ANI News",
+              "score": 1,
+              "age_hours": 4.6
             },
             {
               "title": "Market Midday, 23 December 2026: Sensex and Nifty Fall; High Oil Price and FII Selling Hurt Sentiment",
               "source": "Kotak Neo",
               "score": -1,
-              "age_hours": 7.9
+              "age_hours": 8.2
             },
             {
               "title": "Why Stock Market is Down Today? Factors Behind the Fall of Equity Benchmarks in Today’s Trade",
               "source": "Kotak Neo",
               "score": -1,
-              "age_hours": 8.2
+              "age_hours": 8.4
             },
             {
               "title": "Stock Market Update 23 December 2026: Sensex Fell Over 150 Points; Nifty 50 Drops Close to 25,400 in Early Trading",
               "source": "Kotak Neo",
               "score": -2,
-              "age_hours": 9.2
+              "age_hours": 9.4
             }
           ],
           "client_retail_adjustment": 0.51,
-          "published_score": -1.4,
+          "published_score": -1.0,
           "published_score_mode": "news_only"
         },
         "SENSEX": {
@@ -381239,17 +381246,18 @@
                 "source_date": "2026-12-23",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-23T14:47Z",
-                "newest_headline_published_at": "2026-12-23T01:22:03Z",
+                "observed_at": "2026-12-23T15:01Z",
+                "newest_headline_published_at": "2026-12-23T13:36:42Z",
                 "oldest_headline_published_at": "2026-12-22T23:48:59Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-                "evidence_count": 2,
+                "evidence_count": 3,
                 "publishers": [
                   "IndiaIPO",
-                  "Livemint"
+                  "Livemint",
+                  "Univest"
                 ],
                 "query": "\"BSE Sensex\" OR Sensex index India",
-                "newest_headline_age_h": 13.42,
+                "newest_headline_age_h": 1.41,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -381420,7 +381428,7 @@
               },
               "exploratory_score": {
                 "status": "exploratory",
-                "score": -3.01,
+                "score": -2.98,
                 "research_only": true,
                 "validation_status": "NOT_VALIDATED",
                 "label": "EXPLORATORY · UNVALIDATED · EDUCATIONAL ONLY",
@@ -381429,8 +381437,8 @@
                   "stock_basket"
                 ],
                 "normalized_weights_pct": {
-                  "client_ce_pe": 53.1,
-                  "stock_basket": 46.9
+                  "client_ce_pe": 53.57,
+                  "stock_basket": 46.43
                 },
                 "component_evidence": {
                   "client_ce_pe": {
@@ -381443,7 +381451,7 @@
                   },
                   "stock_basket": {
                     "score": -6.0,
-                    "weight": 0.8833,
+                    "weight": 0.8667,
                     "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
                     "source_date": "2026-12-22",
                     "observations": 1,
@@ -381468,7 +381476,7 @@
                   "client_ce_pe": 1.0,
                   "client_futures": 1.0,
                   "index_futures": 1.0,
-                  "stock_basket": 0.8833
+                  "stock_basket": 0.8667
                 },
                 "research_weight_multipliers": {
                   "eod_option_oi": 1.0,
@@ -381476,7 +381484,7 @@
                   "client_ce_pe": 1.0,
                   "client_futures": 1.0,
                   "index_futures": 1.0,
-                  "stock_basket": 0.8833
+                  "stock_basket": 0.8667
                 },
                 "progressive_minimum_sessions": 10,
                 "progressive_minimum_per_direction": 3,
@@ -381485,7 +381493,7 @@
                   1.2
                 ],
                 "as_of_date": "2026-12-23",
-                "window_sessions": 32,
+                "window_sessions": 33,
                 "minimum_sessions": 60,
                 "minimum_per_direction": 15,
                 "minimum_hit_rate_pct": 55.0,
@@ -381502,14 +381510,14 @@
                 "components": {
                   "eod_option_oi": {
                     "status": "VALIDATION_PENDING",
-                    "sample_sessions": 1,
+                    "sample_sessions": 2,
                     "bullish_sessions": 0,
-                    "bearish_sessions": 1,
+                    "bearish_sessions": 2,
                     "hits": 1,
-                    "hit_rate_pct": 100.0,
-                    "wilson_95_lower_pct": 20.65,
+                    "hit_rate_pct": 50.0,
+                    "wilson_95_lower_pct": 9.45,
                     "weight_multiplier": 1.0,
-                    "latest_sample_date": "2026-12-21",
+                    "latest_sample_date": "2026-12-22",
                     "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                     "research_weight_multiplier": 1.0,
                     "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -381572,16 +381580,16 @@
                   },
                   "stock_basket": {
                     "status": "VALIDATION_PENDING",
-                    "sample_sessions": 17,
+                    "sample_sessions": 18,
                     "bullish_sessions": 8,
-                    "bearish_sessions": 9,
+                    "bearish_sessions": 10,
                     "hits": 5,
-                    "hit_rate_pct": 29.41,
-                    "wilson_95_lower_pct": 13.28,
+                    "hit_rate_pct": 27.78,
+                    "wilson_95_lower_pct": 12.5,
                     "weight_multiplier": 1.0,
-                    "latest_sample_date": "2026-12-21",
+                    "latest_sample_date": "2026-12-22",
                     "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
-                    "research_weight_multiplier": 0.8833,
+                    "research_weight_multiplier": 0.8667,
                     "research_weight_status": "PROGRESSIVE_RESEARCH_ONLY"
                   }
                 },
@@ -381598,7 +381606,7 @@
               "client_ce_pe": 1.0,
               "client_futures": 1.0,
               "index_futures": 1.0,
-              "stock_basket": 0.8833
+              "stock_basket": 0.8667
             },
             "data_only_weight_validation": {
               "status": "progressive_research_weights",
@@ -381609,7 +381617,7 @@
                 "client_ce_pe": 1.0,
                 "client_futures": 1.0,
                 "index_futures": 1.0,
-                "stock_basket": 0.8833
+                "stock_basket": 0.8667
               },
               "research_weight_multipliers": {
                 "eod_option_oi": 1.0,
@@ -381617,7 +381625,7 @@
                 "client_ce_pe": 1.0,
                 "client_futures": 1.0,
                 "index_futures": 1.0,
-                "stock_basket": 0.8833
+                "stock_basket": 0.8667
               },
               "progressive_minimum_sessions": 10,
               "progressive_minimum_per_direction": 3,
@@ -381626,7 +381634,7 @@
                 1.2
               ],
               "as_of_date": "2026-12-23",
-              "window_sessions": 32,
+              "window_sessions": 33,
               "minimum_sessions": 60,
               "minimum_per_direction": 15,
               "minimum_hit_rate_pct": 55.0,
@@ -381643,14 +381651,14 @@
               "components": {
                 "eod_option_oi": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 1,
+                  "sample_sessions": 2,
                   "bullish_sessions": 0,
-                  "bearish_sessions": 1,
+                  "bearish_sessions": 2,
                   "hits": 1,
-                  "hit_rate_pct": 100.0,
-                  "wilson_95_lower_pct": 20.65,
+                  "hit_rate_pct": 50.0,
+                  "wilson_95_lower_pct": 9.45,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-21",
+                  "latest_sample_date": "2026-12-22",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                   "research_weight_multiplier": 1.0,
                   "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -381713,16 +381721,16 @@
                 },
                 "stock_basket": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 17,
+                  "sample_sessions": 18,
                   "bullish_sessions": 8,
-                  "bearish_sessions": 9,
+                  "bearish_sessions": 10,
                   "hits": 5,
-                  "hit_rate_pct": 29.41,
-                  "wilson_95_lower_pct": 13.28,
+                  "hit_rate_pct": 27.78,
+                  "wilson_95_lower_pct": 12.5,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-21",
+                  "latest_sample_date": "2026-12-22",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
-                  "research_weight_multiplier": 0.8833,
+                  "research_weight_multiplier": 0.8667,
                   "research_weight_status": "PROGRESSIVE_RESEARCH_ONLY"
                 }
               },
@@ -382250,66 +382258,66 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -1.0,
+          "headline_score": -1.1,
           "experimental_news_score": 0.0,
-          "experimental_score": -1.1,
-          "experimental_score_mode": "shadow_news24h_dedup_crowd",
-          "experimental_headline_count": 2,
-          "experimental_excluded_old_or_unknown": 10,
+          "experimental_score": 0.0,
+          "experimental_score_mode": "shadow_news24h_dedup_only",
+          "experimental_headline_count": 3,
+          "experimental_excluded_old_or_unknown": 9,
           "experimental_excluded_cross_index_duplicates": 0,
           "headline_count": 12,
           "headlines": [
             {
+              "title": "Stock Market Prediction for Tomorrow: Key Levels, 24 Dec 2026",
+              "source": "Univest",
+              "score": 0,
+              "age_hours": 1.4
+            },
+            {
               "title": "Stock market outlook today, Dec 23: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
               "source": "Livemint",
               "score": 0,
-              "age_hours": 13.4
+              "age_hours": 13.7
             },
             {
               "title": "Sensex Today | Stock Market Live: Sensex tanks 660 pts, Nifty below 25,400; all sectors in the red",
               "source": "IndiaIPO",
               "score": 0,
-              "age_hours": 15.0
+              "age_hours": 15.2
             },
             {
               "title": "NSE - National Stock Exchange of India Ltd: Live Share/Stock Market News & Updates, Quotes- Nseindia.com",
               "source": "NSE India",
               "score": 0,
-              "age_hours": 54.8
+              "age_hours": 55.0
             },
             {
               "title": "Sensex Today Tanks 923 Points | Nifty Below 25,700 | 4 Reasons Why Indian Share Markets Are Falling",
               "source": "Equitymaster",
               "score": -1,
-              "age_hours": 171.9
+              "age_hours": 172.2
             },
             {
               "title": "Sensex, Nifty fall for second straight session as banking, realty stocks weigh; India-US trade deal in focus",
               "source": "DD News",
               "score": -2,
-              "age_hours": 196.1
-            },
-            {
-              "title": "Markets wrap, Dec 15: NIFTY50, SENSEX end flat despite buying cues in Pharma, Auto stocks after US-India interim trade deal",
-              "source": "Upstox",
-              "score": 1,
-              "age_hours": 196.4
+              "age_hours": 196.3
             },
             {
               "title": "NIFTY50 near 26,000, SENSEX up 50 points after India-US interim trade pact; TechM, SBI Life lead gainers",
               "source": "Upstox",
               "score": 1,
-              "age_hours": 222.8
+              "age_hours": 223.0
             },
             {
               "title": "Markets rally for 2nd day on buying in IT stocks; Sensex jumps 681 points",
               "source": "DD India",
               "score": 4,
-              "age_hours": 293.0
+              "age_hours": 293.2
             }
           ],
           "client_retail_adjustment": 0.51,
-          "published_score": -1.0,
+          "published_score": -1.1,
           "published_score_mode": "news_only"
         },
         "BANKNIFTY": {
@@ -382343,7 +382351,7 @@
                 "source_date": "2026-12-23",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-23T14:47Z",
+                "observed_at": "2026-12-23T15:01Z",
                 "newest_headline_published_at": "2026-12-23T07:52:45Z",
                 "oldest_headline_published_at": "2026-12-23T04:12:19Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -382354,7 +382362,7 @@
                   "Upstox"
                 ],
                 "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-                "newest_headline_age_h": 6.91,
+                "newest_headline_age_h": 7.15,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -382565,9 +382573,9 @@
                   "stock_basket"
                 ],
                 "normalized_weights_pct": {
-                  "eod_option_oi": 34.68,
-                  "client_ce_pe": 34.68,
-                  "stock_basket": 30.64
+                  "eod_option_oi": 34.88,
+                  "client_ce_pe": 34.88,
+                  "stock_basket": 30.23
                 },
                 "component_evidence": {
                   "eod_option_oi": {
@@ -382588,7 +382596,7 @@
                   },
                   "stock_basket": {
                     "score": -1.43,
-                    "weight": 0.8833,
+                    "weight": 0.8667,
                     "source": "Official NSE/BSE CM UDiFF · equal-weight breadth",
                     "source_date": "2026-12-22",
                     "observations": 1,
@@ -382612,7 +382620,7 @@
                   "client_ce_pe": 1.0,
                   "client_futures": 1.0,
                   "index_futures": 1.0,
-                  "stock_basket": 0.8833
+                  "stock_basket": 0.8667
                 },
                 "research_weight_multipliers": {
                   "eod_option_oi": 1.0,
@@ -382620,7 +382628,7 @@
                   "client_ce_pe": 1.0,
                   "client_futures": 1.0,
                   "index_futures": 1.0,
-                  "stock_basket": 0.8833
+                  "stock_basket": 0.8667
                 },
                 "progressive_minimum_sessions": 10,
                 "progressive_minimum_per_direction": 3,
@@ -382629,7 +382637,7 @@
                   1.2
                 ],
                 "as_of_date": "2026-12-23",
-                "window_sessions": 32,
+                "window_sessions": 33,
                 "minimum_sessions": 60,
                 "minimum_per_direction": 15,
                 "minimum_hit_rate_pct": 55.0,
@@ -382646,14 +382654,14 @@
                 "components": {
                   "eod_option_oi": {
                     "status": "VALIDATION_PENDING",
-                    "sample_sessions": 1,
+                    "sample_sessions": 2,
                     "bullish_sessions": 0,
-                    "bearish_sessions": 1,
+                    "bearish_sessions": 2,
                     "hits": 1,
-                    "hit_rate_pct": 100.0,
-                    "wilson_95_lower_pct": 20.65,
+                    "hit_rate_pct": 50.0,
+                    "wilson_95_lower_pct": 9.45,
                     "weight_multiplier": 1.0,
-                    "latest_sample_date": "2026-12-21",
+                    "latest_sample_date": "2026-12-22",
                     "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                     "research_weight_multiplier": 1.0,
                     "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -382716,16 +382724,16 @@
                   },
                   "stock_basket": {
                     "status": "VALIDATION_PENDING",
-                    "sample_sessions": 17,
+                    "sample_sessions": 18,
                     "bullish_sessions": 8,
-                    "bearish_sessions": 9,
+                    "bearish_sessions": 10,
                     "hits": 5,
-                    "hit_rate_pct": 29.41,
-                    "wilson_95_lower_pct": 13.28,
+                    "hit_rate_pct": 27.78,
+                    "wilson_95_lower_pct": 12.5,
                     "weight_multiplier": 1.0,
-                    "latest_sample_date": "2026-12-21",
+                    "latest_sample_date": "2026-12-22",
                     "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
-                    "research_weight_multiplier": 0.8833,
+                    "research_weight_multiplier": 0.8667,
                     "research_weight_status": "PROGRESSIVE_RESEARCH_ONLY"
                   }
                 },
@@ -382742,7 +382750,7 @@
               "client_ce_pe": 1.0,
               "client_futures": 1.0,
               "index_futures": 1.0,
-              "stock_basket": 0.8833
+              "stock_basket": 0.8667
             },
             "data_only_weight_validation": {
               "status": "progressive_research_weights",
@@ -382753,7 +382761,7 @@
                 "client_ce_pe": 1.0,
                 "client_futures": 1.0,
                 "index_futures": 1.0,
-                "stock_basket": 0.8833
+                "stock_basket": 0.8667
               },
               "research_weight_multipliers": {
                 "eod_option_oi": 1.0,
@@ -382761,7 +382769,7 @@
                 "client_ce_pe": 1.0,
                 "client_futures": 1.0,
                 "index_futures": 1.0,
-                "stock_basket": 0.8833
+                "stock_basket": 0.8667
               },
               "progressive_minimum_sessions": 10,
               "progressive_minimum_per_direction": 3,
@@ -382770,7 +382778,7 @@
                 1.2
               ],
               "as_of_date": "2026-12-23",
-              "window_sessions": 32,
+              "window_sessions": 33,
               "minimum_sessions": 60,
               "minimum_per_direction": 15,
               "minimum_hit_rate_pct": 55.0,
@@ -382787,14 +382795,14 @@
               "components": {
                 "eod_option_oi": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 1,
+                  "sample_sessions": 2,
                   "bullish_sessions": 0,
-                  "bearish_sessions": 1,
+                  "bearish_sessions": 2,
                   "hits": 1,
-                  "hit_rate_pct": 100.0,
-                  "wilson_95_lower_pct": 20.65,
+                  "hit_rate_pct": 50.0,
+                  "wilson_95_lower_pct": 9.45,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-21",
+                  "latest_sample_date": "2026-12-22",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                   "research_weight_multiplier": 1.0,
                   "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -382857,16 +382865,16 @@
                 },
                 "stock_basket": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 17,
+                  "sample_sessions": 18,
                   "bullish_sessions": 8,
-                  "bearish_sessions": 9,
+                  "bearish_sessions": 10,
                   "hits": 5,
-                  "hit_rate_pct": 29.41,
-                  "wilson_95_lower_pct": 13.28,
+                  "hit_rate_pct": 27.78,
+                  "wilson_95_lower_pct": 12.5,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-21",
+                  "latest_sample_date": "2026-12-22",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
-                  "research_weight_multiplier": 0.8833,
+                  "research_weight_multiplier": 0.8667,
                   "research_weight_status": "PROGRESSIVE_RESEARCH_ONLY"
                 }
               },
@@ -388927,10 +388935,10 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -6.8,
+          "headline_score": -6.6,
           "experimental_news_score": -0.9,
-          "experimental_score": -1.6,
-          "experimental_score_mode": "shadow_news24h_dedup_crowd",
+          "experimental_score": -0.9,
+          "experimental_score_mode": "shadow_news24h_dedup_only",
           "experimental_headline_count": 4,
           "experimental_excluded_old_or_unknown": 8,
           "experimental_excluded_cross_index_duplicates": 0,
@@ -388940,65 +388948,65 @@
               "title": "NIFTY Bank, Realty gain around 5%, Auto slips; here’s how rate-sensitive stocks fared in 2026",
               "source": "Upstox",
               "score": 0,
-              "age_hours": 6.9
+              "age_hours": 7.1
             },
             {
               "title": "Banking Stocks on December 23; Punjab & Sind Bank Reports Attempted Cybersecurity Incident, Fourth Such Case Among Indian Banks This Month",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 9.1
+              "age_hours": 9.4
             },
             {
               "title": "Nifty Bank Falls Nearly 200 Points on Wednesday; SBI Stock Price Edges Lower While Axis Bank Gains",
               "source": "Kotak Neo",
               "score": -1,
-              "age_hours": 9.5
+              "age_hours": 9.8
             },
             {
               "title": "Sensex and Nifty decline for 3rd straight session as banks and IT stocks drag",
               "source": "The Economic Times",
               "score": -2,
-              "age_hours": 10.6
+              "age_hours": 10.8
             },
             {
               "title": "Canara Bank, Union Bank, Axis Bank among top losers as NIFTY Bank loses 3% in 5 days – What’s hurting banking stocks?",
               "source": "Upstox",
               "score": 0,
-              "age_hours": 29.6
+              "age_hours": 29.9
             },
             {
               "title": "Why Bank Stocks Are Falling Today: Nifty Bank Slips as PSU Reforms and Cybersecurity Concerns Weigh on Sentiment",
               "source": "Kotak Neo",
               "score": -3,
-              "age_hours": 32.7
+              "age_hours": 32.9
             },
             {
               "title": "Nifty PSU Bank index tumbles 4.3% as cyberattack fears add to sector woes",
               "source": "Business Standard",
               "score": -2,
-              "age_hours": 48.1
+              "age_hours": 48.3
             },
             {
               "title": "Nifty Bank plunges 1,000 points in its biggest 1-day fall in a month; PSU banks lead losses. What triggered the crash?",
               "source": "Livemint",
               "score": -6,
-              "age_hours": 49.7
+              "age_hours": 49.9
             }
           ],
           "client_retail_adjustment": 0.51,
-          "published_score": -6.8,
+          "published_score": -6.6,
           "published_score_mode": "news_only"
         }
       },
       "other_assets": {
         "GOLD": {
-          "close": 127492.37,
+          "close": 127338.9,
           "close_as_of": "2026-12-23",
           "close_valid": true,
           "price_source": "MCX live quote × 3% GST",
-          "day_change_pct": -0.13,
-          "headline_score": -0.3,
-          "published_score": -0.3,
+          "day_change_pct": -0.25,
+          "headline_score": -0.8,
+          "published_score": -0.8,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -389018,14 +389026,14 @@
             },
             "components": {
               "news": {
-                "score": -0.06,
+                "score": -0.09,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-12-23",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-23T14:47Z",
-                "newest_headline_published_at": "2026-12-23T12:16:15Z",
-                "oldest_headline_published_at": "2026-12-22T15:00:35Z",
+                "observed_at": "2026-12-23T15:01Z",
+                "newest_headline_published_at": "2026-12-23T14:17:16Z",
+                "oldest_headline_published_at": "2026-12-22T16:39:00Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 12,
                 "publishers": [
@@ -389037,11 +389045,11 @@
                   "Kitco",
                   "Kotak Neo",
                   "Livemint",
-                  "Rediff Money",
-                  "The Economic Times"
+                  "The Economic Times",
+                  "The Indian Express"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 2.52,
+                "newest_headline_age_h": 0.74,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -389073,7 +389081,7 @@
               "client_ce_pe": 1.0,
               "client_futures": 1.0,
               "index_futures": 1.0,
-              "stock_basket": 0.8833
+              "stock_basket": 0.8667
             },
             "data_only_weight_validation": {
               "status": "progressive_research_weights",
@@ -389084,7 +389092,7 @@
                 "client_ce_pe": 1.0,
                 "client_futures": 1.0,
                 "index_futures": 1.0,
-                "stock_basket": 0.8833
+                "stock_basket": 0.8667
               },
               "research_weight_multipliers": {
                 "eod_option_oi": 1.0,
@@ -389092,7 +389100,7 @@
                 "client_ce_pe": 1.0,
                 "client_futures": 1.0,
                 "index_futures": 1.0,
-                "stock_basket": 0.8833
+                "stock_basket": 0.8667
               },
               "progressive_minimum_sessions": 10,
               "progressive_minimum_per_direction": 3,
@@ -389101,7 +389109,7 @@
                 1.2
               ],
               "as_of_date": "2026-12-23",
-              "window_sessions": 32,
+              "window_sessions": 33,
               "minimum_sessions": 60,
               "minimum_per_direction": 15,
               "minimum_hit_rate_pct": 55.0,
@@ -389118,14 +389126,14 @@
               "components": {
                 "eod_option_oi": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 1,
+                  "sample_sessions": 2,
                   "bullish_sessions": 0,
-                  "bearish_sessions": 1,
+                  "bearish_sessions": 2,
                   "hits": 1,
-                  "hit_rate_pct": 100.0,
-                  "wilson_95_lower_pct": 20.65,
+                  "hit_rate_pct": 50.0,
+                  "wilson_95_lower_pct": 9.45,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-21",
+                  "latest_sample_date": "2026-12-22",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                   "research_weight_multiplier": 1.0,
                   "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -389188,16 +389196,16 @@
                 },
                 "stock_basket": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 17,
+                  "sample_sessions": 18,
                   "bullish_sessions": 8,
-                  "bearish_sessions": 9,
+                  "bearish_sessions": 10,
                   "hits": 5,
-                  "hit_rate_pct": 29.41,
-                  "wilson_95_lower_pct": 13.28,
+                  "hit_rate_pct": 27.78,
+                  "wilson_95_lower_pct": 12.5,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-21",
+                  "latest_sample_date": "2026-12-22",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
-                  "research_weight_multiplier": 0.8833,
+                  "research_weight_multiplier": 0.8667,
                   "research_weight_status": "PROGRESSIVE_RESEARCH_ONLY"
                 }
               },
@@ -389250,7 +389258,7 @@
             "client_market_context": null,
             "final": {
               "status": "available",
-              "score": -0.06,
+              "score": -0.09,
               "included_components": [
                 "news"
               ],
@@ -389278,63 +389286,63 @@
           "headline_count": 12,
           "headlines": [
             {
-              "title": "Gold Price Rises in Delhi; Silver Holds 14-Month Low",
-              "source": "Rediff Money",
-              "score": 1,
-              "age_hours": 2.5
+              "title": "Gold price prediction: Can bullion hit USD 5,000-mark? Read experts projections here",
+              "source": "The Economic Times",
+              "score": 0,
+              "age_hours": 0.7
             },
             {
-              "title": "Gold Rate Today December 23: Check latest Gold prices in Coimbatore, Nagpur, Visakhapatnam, Surat, Jaipur, Lucknow, Chandigarh & Other Cities",
-              "source": "BusinessLine",
+              "title": "Gold Price Forecast: Gold Struggles as Dow Jones Nears 50,000",
+              "source": "FXEmpire",
               "score": 0,
-              "age_hours": 6.8
-            },
-            {
-              "title": "Gold price may hit $5,000, copper $15,000: What brokerages expect from commodities in 2027",
-              "source": "CNBC TV18",
-              "score": 0,
-              "age_hours": 7.5
+              "age_hours": 2.9
             },
             {
               "title": "Gold Rate Today in India, 23 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 7.5
+              "age_hours": 5.2
+            },
+            {
+              "title": "Gold Rate Today December 23: Check latest Gold prices in Coimbatore, Nagpur, Visakhapatnam, Surat, Jaipur, Lucknow, Chandigarh & Other Cities",
+              "source": "BusinessLine",
+              "score": 0,
+              "age_hours": 7.0
+            },
+            {
+              "title": "Gold price may hit $5,000, copper $15,000: What brokerages expect from commodities in 2027",
+              "source": "CNBC TV18",
+              "score": 0,
+              "age_hours": 7.7
             },
             {
               "title": "Gold price forecast 2027: Can bullion rebound to $5,000? What UBS, Morgan Stanley, Goldman, World Bank and others expect",
               "source": "Livemint",
               "score": 1,
-              "age_hours": 8.1
-            },
-            {
-              "title": "Gold (XAU/USD) Price Forecast: Deeper Correction Puts Major Support in Focus",
-              "source": "FXEmpire",
-              "score": 0,
-              "age_hours": 8.6
+              "age_hours": 8.4
             },
             {
               "title": "Gold Rate Today, December 23: Check 18, 22 and 24 carat gold prices in Chennai, Mumbai, Delhi, Kolkata and other cities",
               "source": "The Indian Express",
               "score": 0,
-              "age_hours": 9.7
+              "age_hours": 10.0
             },
             {
               "title": "Gold rate today (December 23, 2026): Check 24k, 22k, 20k and 18k gold jewellery prices from IBJA, Malabar",
               "source": "The Economic Times",
               "score": 0,
-              "age_hours": 9.9
+              "age_hours": 10.1
             }
           ]
         },
         "SILVER": {
-          "close": 150343.95,
+          "close": 150071.0,
           "close_as_of": "2026-12-23",
           "close_valid": true,
           "price_source": "MCX live quote + 3% GST Estimate",
-          "day_change_pct": -0.2,
-          "headline_score": -0.5,
-          "published_score": -0.5,
+          "day_change_pct": -0.38,
+          "headline_score": -0.2,
+          "published_score": -0.2,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -389354,29 +389362,29 @@
             },
             "components": {
               "news": {
-                "score": -0.06,
+                "score": 0.07,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2026-12-23",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-23T14:47Z",
+                "observed_at": "2026-12-23T15:01Z",
                 "newest_headline_published_at": "2026-12-23T12:16:15Z",
-                "oldest_headline_published_at": "2026-12-22T21:49:29Z",
+                "oldest_headline_published_at": "2026-12-22T15:34:02Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 10,
                 "publishers": [
                   "CNBC TV18",
                   "Dynamite News",
-                  "ETV Bharat",
                   "FXEmpire",
                   "Kitco",
                   "Kotak Neo",
                   "Livemint",
                   "Rediff Money",
-                  "The Financial Express"
+                  "The Financial Express",
+                  "The Times of India"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 2.52,
+                "newest_headline_age_h": 2.75,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -389408,7 +389416,7 @@
               "client_ce_pe": 1.0,
               "client_futures": 1.0,
               "index_futures": 1.0,
-              "stock_basket": 0.8833
+              "stock_basket": 0.8667
             },
             "data_only_weight_validation": {
               "status": "progressive_research_weights",
@@ -389419,7 +389427,7 @@
                 "client_ce_pe": 1.0,
                 "client_futures": 1.0,
                 "index_futures": 1.0,
-                "stock_basket": 0.8833
+                "stock_basket": 0.8667
               },
               "research_weight_multipliers": {
                 "eod_option_oi": 1.0,
@@ -389427,7 +389435,7 @@
                 "client_ce_pe": 1.0,
                 "client_futures": 1.0,
                 "index_futures": 1.0,
-                "stock_basket": 0.8833
+                "stock_basket": 0.8667
               },
               "progressive_minimum_sessions": 10,
               "progressive_minimum_per_direction": 3,
@@ -389436,7 +389444,7 @@
                 1.2
               ],
               "as_of_date": "2026-12-23",
-              "window_sessions": 32,
+              "window_sessions": 33,
               "minimum_sessions": 60,
               "minimum_per_direction": 15,
               "minimum_hit_rate_pct": 55.0,
@@ -389453,14 +389461,14 @@
               "components": {
                 "eod_option_oi": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 1,
+                  "sample_sessions": 2,
                   "bullish_sessions": 0,
-                  "bearish_sessions": 1,
+                  "bearish_sessions": 2,
                   "hits": 1,
-                  "hit_rate_pct": 100.0,
-                  "wilson_95_lower_pct": 20.65,
+                  "hit_rate_pct": 50.0,
+                  "wilson_95_lower_pct": 9.45,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-21",
+                  "latest_sample_date": "2026-12-22",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
                   "research_weight_multiplier": 1.0,
                   "research_weight_status": "BASE_WEIGHT_INSUFFICIENT_SAMPLES"
@@ -389523,16 +389531,16 @@
                 },
                 "stock_basket": {
                   "status": "VALIDATION_PENDING",
-                  "sample_sessions": 17,
+                  "sample_sessions": 18,
                   "bullish_sessions": 8,
-                  "bearish_sessions": 9,
+                  "bearish_sessions": 10,
                   "hits": 5,
-                  "hit_rate_pct": 29.41,
-                  "wilson_95_lower_pct": 13.28,
+                  "hit_rate_pct": 27.78,
+                  "wilson_95_lower_pct": 12.5,
                   "weight_multiplier": 1.0,
-                  "latest_sample_date": "2026-12-21",
+                  "latest_sample_date": "2026-12-22",
                   "reason": "60 prospective samples, 15 signals per direction, >=55% accuracy and Wilson lower bound >50% are all required",
-                  "research_weight_multiplier": 0.8833,
+                  "research_weight_multiplier": 0.8667,
                   "research_weight_status": "PROGRESSIVE_RESEARCH_ONLY"
                 }
               },
@@ -389585,7 +389593,7 @@
             "client_market_context": null,
             "final": {
               "status": "available",
-              "score": -0.06,
+              "score": 0.07,
               "included_components": [
                 "news"
               ],
@@ -389616,49 +389624,49 @@
               "title": "Gold Price Rises in Delhi; Silver Holds 14-Month Low",
               "source": "Rediff Money",
               "score": 1,
-              "age_hours": 2.5
+              "age_hours": 2.8
             },
             {
               "title": "Silver price outlook 2027: ETO Markets sees the metal rising more than gold, hitting $80",
               "source": "CNBC TV18",
               "score": 0,
-              "age_hours": 5.1
+              "age_hours": 5.3
             },
             {
               "title": "Silver Rate Today in Angul (23 Dec 2026)",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 5.4
-            },
-            {
-              "title": "Gold Futures Fall To Rs 1.23 Lakh/10 Grams; Silver Prices Decline",
-              "source": "ETV Bharat",
-              "score": -2,
-              "age_hours": 6.1
+              "age_hours": 5.7
             },
             {
               "title": "Gold, silver prices today: Bullion cautious ahead of US PCE data, Fed rate hike fears",
               "source": "The Financial Express",
               "score": 0,
-              "age_hours": 6.2
+              "age_hours": 6.4
             },
             {
               "title": "Gold and Silver Price Forecast: Sellers Target Key Support Zones",
               "source": "FXEmpire",
               "score": 0,
-              "age_hours": 7.1
+              "age_hours": 7.3
             },
             {
               "title": "Gold (XAUUSD) & Silver Price Forecast: 83% Hike Odds Loom, Can Gold Hold $3,568.22?",
               "source": "FXEmpire",
               "score": 0,
-              "age_hours": 7.7
+              "age_hours": 7.9
             },
             {
               "title": "Gold Silver Price Today: Double Blow for Investors, Big Relief for Jewellery Buyers?",
               "source": "Dynamite News",
               "score": 1,
-              "age_hours": 9.7
+              "age_hours": 9.9
+            },
+            {
+              "title": "Gold, silver prices today, 23 December: Check retail rates of 24K, 22K gold, 999 silver in Delhi, Mumbai and Kolkata",
+              "source": "Livemint",
+              "score": 0,
+              "age_hours": 11.1
             }
           ]
         }
@@ -389793,8 +389801,8 @@
         "crowd_included": false,
         "crowd_source_valid": true,
         "crowd_basis": "directional_bull_bear_ratio; (BULLISH%-BEARISH%)/(BULLISH%+BEARISH%) maps to -10..+10; NEUTRAL information interest is displayed separately",
-        "crowd_bull_pct": 38.5,
-        "crowd_net_score": -2.3,
+        "crowd_bull_pct": 100.0,
+        "crowd_net_score": null,
         "client_included": false,
         "client_diagnostic_only": true,
         "client_diagnostic_available": true,
@@ -389803,5 +389811,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-23T14:47Z"
+  "updated_at": "2026-12-23T15:01Z"
 }
