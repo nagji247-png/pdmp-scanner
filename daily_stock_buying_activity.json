@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T14:22:12+05:30",
+  "generated_at": "2026-12-23T22:55:10+05:30",
   "as_of": "2026-12-22",
   "source": "NSE India official CM-UDiFF Common Bhavcopy Final",
   "universe": {
     "fno_symbols_in_master": 217,
     "nse_eq_symbols_scanned": 3015,
     "eligible_universe_filter_applied": true,
-    "eligible_universe_symbols": 1433,
-    "eligible_universe_generated_at": "2026-12-23T08:51:40+00:00",
-    "eligible_eq_symbols_scanned": 1433,
+    "eligible_universe_symbols": 1434,
+    "eligible_universe_generated_at": "2026-12-23T17:24:37+00:00",
+    "eligible_eq_symbols_scanned": 1434,
     "qualifying_activity_rows": 522,
     "other_nse_rows": 308
   },
@@ -1349,37 +1349,6 @@
       "source": "NSE CM-UDiFF Common Bhavcopy Final",
       "as_of": "2026-12-22",
       "missing_fields": []
-    },
-    {
-      "symbol": "DVL",
-      "category": "अन्य NSE",
-      "new_discovery": true,
-      "activity_days": 1,
-      "price": 286.95,
-      "change_pct": 0.61,
-      "oi_change_pct": null,
-      "futures_change_pct": null,
-      "futures_expiry": null,
-      "delivery_pct": 91.16,
-      "delivery_qty": 11812,
-      "delivery_avg_pct_20": 71.45,
-      "volume": 12957,
-      "average_volume_20": 6882.15,
-      "average_volume_sessions": 20,
-      "volume_ratio": 1.88,
-      "signal": "DELIVERY WATCH",
-      "strength": "WATCH",
-      "evidence": [
-        "भाव सकारात्मक",
-        "20 उपलब्ध पिछले सत्रों के औसत से कम-से-कम 1.5 गुना कैश वॉल्यूम",
-        "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 19.7 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
-      ],
-      "deal_evidence": [],
-      "source": "NSE CM-UDiFF Common Bhavcopy Final",
-      "as_of": "2026-12-22",
-      "missing_fields": [
-        "Futures OI लागू नहीं"
-      ]
     },
     {
       "symbol": "VMM",
@@ -5592,6 +5561,35 @@
       "missing_fields": []
     },
     {
+      "symbol": "TCC",
+      "category": "अन्य NSE",
+      "new_discovery": true,
+      "activity_days": 0,
+      "price": 40.53,
+      "change_pct": -1.79,
+      "oi_change_pct": null,
+      "futures_change_pct": null,
+      "futures_expiry": null,
+      "delivery_pct": 81.62,
+      "delivery_qty": 295509,
+      "delivery_avg_pct_20": 53.81,
+      "volume": 362050,
+      "average_volume_20": 539885.6,
+      "average_volume_sessions": 20,
+      "volume_ratio": 0.67,
+      "signal": "DELIVERY WATCH",
+      "strength": "WATCH",
+      "evidence": [
+        "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 27.8 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
+      ],
+      "deal_evidence": [],
+      "source": "NSE CM-UDiFF Common Bhavcopy Final",
+      "as_of": "2026-12-22",
+      "missing_fields": [
+        "Futures OI लागू नहीं"
+      ]
+    },
+    {
       "symbol": "LTM",
       "category": "F&O",
       "new_discovery": false,
@@ -9378,35 +9376,6 @@
       "missing_fields": []
     },
     {
-      "symbol": "UNITECH",
-      "category": "अन्य NSE",
-      "new_discovery": true,
-      "activity_days": 0,
-      "price": 3.86,
-      "change_pct": -1.53,
-      "oi_change_pct": null,
-      "futures_change_pct": null,
-      "futures_expiry": null,
-      "delivery_pct": 68.16,
-      "delivery_qty": 2511738,
-      "delivery_avg_pct_20": 52.72,
-      "volume": 3685174,
-      "average_volume_20": 11679532.45,
-      "average_volume_sessions": 20,
-      "volume_ratio": 0.32,
-      "signal": "DELIVERY WATCH",
-      "strength": "WATCH",
-      "evidence": [
-        "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 15.4 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
-      ],
-      "deal_evidence": [],
-      "source": "NSE CM-UDiFF Common Bhavcopy Final",
-      "as_of": "2026-12-22",
-      "missing_fields": [
-        "Futures OI लागू नहीं"
-      ]
-    },
-    {
       "symbol": "EICHERMOT",
       "category": "F&O",
       "new_discovery": false,
@@ -10685,36 +10654,6 @@
       "strength": "EARLY",
       "evidence": [
         "भाव सकारात्मक",
-        "20 उपलब्ध पिछले सत्रों के औसत से कम-से-कम 1.5 गुना कैश वॉल्यूम"
-      ],
-      "deal_evidence": [],
-      "source": "NSE CM-UDiFF Common Bhavcopy Final",
-      "as_of": "2026-12-22",
-      "missing_fields": [
-        "Futures OI लागू नहीं"
-      ]
-    },
-    {
-      "symbol": "MOTISONS",
-      "category": "अन्य NSE",
-      "new_discovery": true,
-      "activity_days": 1,
-      "price": 9.81,
-      "change_pct": -19.98,
-      "oi_change_pct": null,
-      "futures_change_pct": null,
-      "futures_expiry": null,
-      "delivery_pct": 39.1,
-      "delivery_qty": 22770316,
-      "delivery_avg_pct_20": 34.61,
-      "volume": 58236604,
-      "average_volume_20": 6873197.35,
-      "average_volume_sessions": 20,
-      "volume_ratio": 8.47,
-      "signal": "SELLING WATCH",
-      "strength": "EARLY",
-      "evidence": [
-        "भाव नकारात्मक",
         "20 उपलब्ध पिछले सत्रों के औसत से कम-से-कम 1.5 गुना कैश वॉल्यूम"
       ],
       "deal_evidence": [],
@@ -13998,6 +13937,36 @@
       ]
     },
     {
+      "symbol": "PVP",
+      "category": "अन्य NSE",
+      "new_discovery": true,
+      "activity_days": 3,
+      "price": 36.78,
+      "change_pct": 1.6,
+      "oi_change_pct": null,
+      "futures_change_pct": null,
+      "futures_expiry": null,
+      "delivery_pct": 49.8,
+      "delivery_qty": 244537,
+      "delivery_avg_pct_20": 61.75,
+      "volume": 490990,
+      "average_volume_20": 265059.65,
+      "average_volume_sessions": 20,
+      "volume_ratio": 1.85,
+      "signal": "EARLY BUYING WATCH",
+      "strength": "EARLY",
+      "evidence": [
+        "भाव सकारात्मक",
+        "20 उपलब्ध पिछले सत्रों के औसत से कम-से-कम 1.5 गुना कैश वॉल्यूम"
+      ],
+      "deal_evidence": [],
+      "source": "NSE CM-UDiFF Common Bhavcopy Final",
+      "as_of": "2026-12-22",
+      "missing_fields": [
+        "Futures OI लागू नहीं"
+      ]
+    },
+    {
       "symbol": "BLISSGVS",
       "category": "अन्य NSE",
       "new_discovery": true,
@@ -15321,6 +15290,36 @@
       ]
     },
     {
+      "symbol": "RIR",
+      "category": "अन्य NSE",
+      "new_discovery": true,
+      "activity_days": 1,
+      "price": 114.94,
+      "change_pct": -3.41,
+      "oi_change_pct": null,
+      "futures_change_pct": null,
+      "futures_expiry": null,
+      "delivery_pct": 51.92,
+      "delivery_qty": 167498,
+      "delivery_avg_pct_20": 46.43,
+      "volume": 322581,
+      "average_volume_20": 205477.75,
+      "average_volume_sessions": 20,
+      "volume_ratio": 1.57,
+      "signal": "SELLING WATCH",
+      "strength": "EARLY",
+      "evidence": [
+        "भाव नकारात्मक",
+        "20 उपलब्ध पिछले सत्रों के औसत से कम-से-कम 1.5 गुना कैश वॉल्यूम"
+      ],
+      "deal_evidence": [],
+      "source": "NSE CM-UDiFF Common Bhavcopy Final",
+      "as_of": "2026-12-22",
+      "missing_fields": [
+        "Futures OI लागू नहीं"
+      ]
+    },
+    {
       "symbol": "PRIVISCL",
       "category": "अन्य NSE",
       "new_discovery": true,
@@ -15623,8 +15622,8 @@
   ],
   "strength_summary": {
     "STRONG": 0,
-    "WATCH": 351,
-    "EARLY": 171
+    "WATCH": 350,
+    "EARLY": 172
   },
   "strong_diagnostics": {
     "rule": "LONG BUILD-UP plus same-session NSE disclosed BUY, or SHORT BUILD-UP plus same-session NSE disclosed SELL",
