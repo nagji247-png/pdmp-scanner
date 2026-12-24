@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T10:06:00+05:30",
+  "updated_at": "2026-12-24T10:41:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -133277,6 +133277,29 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-24|ADANIPORTS|BEARISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "ADANIPORTS",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-24",
+      "signal_time_ist": "2026-12-24T10:41:00+05:30",
+      "entry_price": 1794.7,
+      "member_prices": {},
+      "source": "NSE India direct quote API",
+      "details": {
+        "kind": "watch",
+        "change_pct": -1.6,
+        "positive_news": 0,
+        "negative_news": 0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -133295,12 +133318,12 @@
       "sample_size": 241
     },
     "LATEST ACTIVITY ALERTS": {
-      "total": 386,
+      "total": 387,
       "correct": 66,
       "incorrect": 65,
       "flat": 1,
       "unverified": 230,
-      "pending": 24,
+      "pending": 25,
       "accuracy_pct": 50.38,
       "average_profit_pct": 4.3903,
       "average_loss_pct": 2.6945,
