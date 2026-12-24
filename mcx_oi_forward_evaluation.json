@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
   "source": "MCX India official FUTCOM Bhavcopy archive",
-  "archive_sessions": 33,
+  "archive_sessions": 34,
   "first_archive_date": "2026-11-02",
-  "last_archive_date": "2026-12-23",
+  "last_archive_date": "2026-12-24",
   "minimum_signal_sessions_per_symbol": 60,
   "evaluation": {
     "status": "insufficient_sample",
-    "observations": 193,
+    "observations": 198,
     "signal_sessions_by_symbol": {
-      "GOLD": 31,
-      "SILVER": 31
+      "GOLD": 32,
+      "SILVER": 32
     },
     "minimum_signal_sessions_per_symbol": 60,
     "sample_unit": "contract-expiry observations; GOLD and SILVER are reported separately; multiple expiries on one date are not independent sessions",
     "by_symbol": {
       "GOLD": {
         "status": "insufficient_sample",
-        "observations": 101,
-        "signal_sessions": 31,
+        "observations": 104,
+        "signal_sessions": 32,
         "minimum_signal_sessions": 60,
         "regimes": {
           "price_down_oi_down": {
@@ -33,15 +33,15 @@
             "contrarian_accuracy_pct_excluding_flat": 35.29
           },
           "price_down_oi_up": {
-            "observations": 47,
+            "observations": 48,
             "continuation_hits": 24,
-            "contrarian_hits": 21,
-            "next_up": 21,
+            "contrarian_hits": 22,
+            "next_up": 22,
             "next_down": 24,
             "next_flat": 2,
-            "directional_observations": 45,
-            "continuation_accuracy_pct_excluding_flat": 53.33,
-            "contrarian_accuracy_pct_excluding_flat": 46.67
+            "directional_observations": 46,
+            "continuation_accuracy_pct_excluding_flat": 52.17,
+            "contrarian_accuracy_pct_excluding_flat": 47.83
           },
           "price_up_oi_down": {
             "observations": 11,
@@ -55,23 +55,23 @@
             "contrarian_accuracy_pct_excluding_flat": 70.0
           },
           "price_up_oi_up": {
-            "observations": 24,
-            "continuation_hits": 9,
+            "observations": 26,
+            "continuation_hits": 11,
             "contrarian_hits": 14,
-            "next_up": 9,
+            "next_up": 11,
             "next_down": 14,
             "next_flat": 1,
-            "directional_observations": 23,
-            "continuation_accuracy_pct_excluding_flat": 39.13,
-            "contrarian_accuracy_pct_excluding_flat": 60.87
+            "directional_observations": 25,
+            "continuation_accuracy_pct_excluding_flat": 44.0,
+            "contrarian_accuracy_pct_excluding_flat": 56.0
           }
         },
-        "reason": "signal sessions 31 below minimum 60"
+        "reason": "signal sessions 32 below minimum 60"
       },
       "SILVER": {
         "status": "insufficient_sample",
-        "observations": 92,
-        "signal_sessions": 31,
+        "observations": 94,
+        "signal_sessions": 32,
         "minimum_signal_sessions": 60,
         "regimes": {
           "price_down_oi_down": {
@@ -97,33 +97,33 @@
             "contrarian_accuracy_pct_excluding_flat": 44.19
           },
           "price_up_oi_down": {
-            "observations": 9,
-            "continuation_hits": 2,
+            "observations": 10,
+            "continuation_hits": 3,
             "contrarian_hits": 7,
-            "next_up": 2,
+            "next_up": 3,
             "next_down": 7,
             "next_flat": 0,
-            "directional_observations": 9,
-            "continuation_accuracy_pct_excluding_flat": 22.22,
-            "contrarian_accuracy_pct_excluding_flat": 77.78
+            "directional_observations": 10,
+            "continuation_accuracy_pct_excluding_flat": 30.0,
+            "contrarian_accuracy_pct_excluding_flat": 70.0
           },
           "price_up_oi_up": {
-            "observations": 22,
-            "continuation_hits": 4,
+            "observations": 23,
+            "continuation_hits": 5,
             "contrarian_hits": 17,
-            "next_up": 4,
+            "next_up": 5,
             "next_down": 17,
             "next_flat": 1,
-            "directional_observations": 21,
-            "continuation_accuracy_pct_excluding_flat": 19.05,
-            "contrarian_accuracy_pct_excluding_flat": 80.95
+            "directional_observations": 22,
+            "continuation_accuracy_pct_excluding_flat": 22.73,
+            "contrarian_accuracy_pct_excluding_flat": 77.27
           }
         },
-        "reason": "signal sessions 31 below minimum 60"
+        "reason": "signal sessions 32 below minimum 60"
       }
     },
     "excluded": {
-      "unchanged_signal_input": 130
+      "unchanged_signal_input": 136
     },
     "sample": [
       {
@@ -1668,6 +1668,46 @@
         "signal_date": "2026-12-22",
         "outcome_date": "2026-12-23",
         "price_oi_regime": "price_down_oi_up",
+        "next_session_direction": "up"
+      },
+      {
+        "symbol": "GOLD",
+        "expiry": "04JUN2027",
+        "signal_date": "2026-12-23",
+        "outcome_date": "2026-12-24",
+        "price_oi_regime": "price_down_oi_up",
+        "next_session_direction": "up"
+      },
+      {
+        "symbol": "GOLD",
+        "expiry": "05APR2027",
+        "signal_date": "2026-12-23",
+        "outcome_date": "2026-12-24",
+        "price_oi_regime": "price_up_oi_up",
+        "next_session_direction": "up"
+      },
+      {
+        "symbol": "GOLD",
+        "expiry": "05FEB2027",
+        "signal_date": "2026-12-23",
+        "outcome_date": "2026-12-24",
+        "price_oi_regime": "price_up_oi_up",
+        "next_session_direction": "up"
+      },
+      {
+        "symbol": "SILVER",
+        "expiry": "05MAR2027",
+        "signal_date": "2026-12-23",
+        "outcome_date": "2026-12-24",
+        "price_oi_regime": "price_up_oi_down",
+        "next_session_direction": "up"
+      },
+      {
+        "symbol": "SILVER",
+        "expiry": "05MAY2027",
+        "signal_date": "2026-12-23",
+        "outcome_date": "2026-12-24",
+        "price_oi_regime": "price_up_oi_up",
         "next_session_direction": "up"
       }
     ],
