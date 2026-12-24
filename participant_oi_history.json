@@ -33780,7 +33780,7 @@
       "source_url": "https://archives.nseindia.com/content/nsccl/fao_participant_oi_22122026.csv",
       "source_sha256": "0030a35204fccf10af7df4fe40c7615b41ab1ebeb131acf99f13dfe84eaa6e92",
       "source_bytes": 971,
-      "retrieved_at": "2026-12-24T14:10:52Z",
+      "retrieved_at": "2026-12-24T14:47:14Z",
       "provenance_status": "sha256_verified"
     },
     {
@@ -33864,10 +33864,94 @@
       "source_url": "https://archives.nseindia.com/content/nsccl/fao_participant_oi_23122026.csv",
       "source_sha256": "1d9b125d99ef8df049778f4fc4ff2b88743b1076a71a7fd8dd585ac185f22188",
       "source_bytes": 978,
-      "retrieved_at": "2026-12-24T14:10:52Z",
+      "retrieved_at": "2026-12-24T14:47:14Z",
+      "provenance_status": "sha256_verified"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "NSE official participant-wise OI",
+      "scope": "F&O participant totals; stock F&O is aggregate, not per individual stock",
+      "participants": {
+        "CLIENT": {
+          "future_index_long": 189079,
+          "future_index_short": 67198,
+          "index_call_long": 4196964,
+          "index_call_short": 3986836,
+          "index_put_long": 2613512,
+          "index_put_short": 3260115,
+          "future_stock_long": 3405545,
+          "future_stock_short": 263908,
+          "stock_call_long": 2605393,
+          "stock_call_short": 1315263,
+          "stock_put_long": 808858,
+          "stock_put_short": 1019931,
+          "future_index_net": 121881,
+          "index_call_net": 210128,
+          "index_put_net": -646603,
+          "future_stock_net": 3141637
+        },
+        "DII": {
+          "future_index_long": 41099,
+          "future_index_short": 27557,
+          "index_call_long": 8699,
+          "index_call_short": 2202,
+          "index_put_long": 48075,
+          "index_put_short": 1779,
+          "future_stock_long": 383510,
+          "future_stock_short": 4585658,
+          "stock_call_long": 34617,
+          "stock_call_short": 557660,
+          "stock_put_long": 45758,
+          "stock_put_short": 34198,
+          "future_index_net": 13542,
+          "index_call_net": 6497,
+          "index_put_net": 46296,
+          "future_stock_net": -4202148
+        },
+        "FII": {
+          "future_index_long": 49073,
+          "future_index_short": 160330,
+          "index_call_long": 657258,
+          "index_call_short": 870802,
+          "index_put_long": 890439,
+          "index_put_short": 509030,
+          "future_stock_long": 3547480,
+          "future_stock_short": 2827113,
+          "stock_call_long": 285404,
+          "stock_call_short": 517080,
+          "stock_put_long": 418697,
+          "stock_put_short": 297268,
+          "future_index_net": -111257,
+          "index_call_net": -213544,
+          "index_put_net": 381409,
+          "future_stock_net": 720367
+        },
+        "PRO": {
+          "future_index_long": 34061,
+          "future_index_short": 58227,
+          "index_call_long": 1165220,
+          "index_call_short": 1168301,
+          "index_put_long": 996427,
+          "index_put_short": 777529,
+          "future_stock_long": 864915,
+          "future_stock_short": 524771,
+          "stock_call_long": 1198374,
+          "stock_call_short": 1733785,
+          "stock_put_long": 1170251,
+          "stock_put_short": 1092167,
+          "future_index_net": -24166,
+          "index_call_net": -3081,
+          "index_put_net": 218898,
+          "future_stock_net": 340144
+        }
+      },
+      "source_url": "https://archives.nseindia.com/content/nsccl/fao_participant_oi_24122026.csv",
+      "source_sha256": "42ab6d749ab89d6bd85e522ea63018d7c593b1a86b1ee8feb3e8b0dd9b8cb052",
+      "source_bytes": 980,
+      "retrieved_at": "2026-12-24T14:47:14Z",
       "provenance_status": "sha256_verified"
     }
   ],
-  "updated_at": "2026-12-24T14:10Z",
-  "added_this_run": 0
+  "updated_at": "2026-12-24T14:47Z",
+  "added_this_run": 1
 }
