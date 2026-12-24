@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T09:09:00+05:30",
+  "updated_at": "2026-12-24T09:31:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -133177,16 +133177,116 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-24|Services|BULLISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Services",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-24",
+      "signal_time_ist": "2026-12-24T09:31:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "ADANIPORTS": 1828.6
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-24|Services|BULLISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Services",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-24",
+      "signal_time_ist": "2026-12-24T09:31:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "ADANIPORTS": 1828.6
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-24|Metals & Mining|BULLISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Metals & Mining",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-24",
+      "signal_time_ist": "2026-12-24T09:31:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "HINDALCO": 920.4
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-24|Metals & Mining|BULLISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Metals & Mining",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-24",
+      "signal_time_ist": "2026-12-24T09:31:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "HINDALCO": 920.4
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
     "MARKET ACTIVITY RADAR": {
-      "total": 459,
+      "total": 461,
       "correct": 110,
       "incorrect": 118,
       "flat": 13,
       "unverified": 191,
-      "pending": 27,
+      "pending": 29,
       "accuracy_pct": 48.25,
       "average_profit_pct": 0.8068,
       "average_loss_pct": 0.8445,
@@ -133209,12 +133309,12 @@
       "sample_size": 132
     },
     "SECTOR ACTIVITY": {
-      "total": 459,
+      "total": 461,
       "correct": 110,
       "incorrect": 118,
       "flat": 13,
       "unverified": 191,
-      "pending": 27,
+      "pending": 29,
       "accuracy_pct": 48.25,
       "average_profit_pct": 0.8068,
       "average_loss_pct": 0.8445,
