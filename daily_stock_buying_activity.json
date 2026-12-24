@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T14:27:46+05:30",
+  "generated_at": "2026-12-24T22:49:28+05:30",
   "as_of": "2026-12-23",
   "source": "NSE India official CM-UDiFF Common Bhavcopy Final",
   "universe": {
     "fno_symbols_in_master": 217,
     "nse_eq_symbols_scanned": 3013,
     "eligible_universe_filter_applied": true,
-    "eligible_universe_symbols": 1435,
-    "eligible_universe_generated_at": "2026-12-24T08:56:46+00:00",
-    "eligible_eq_symbols_scanned": 1435,
-    "qualifying_activity_rows": 493,
-    "other_nse_rows": 278
+    "eligible_universe_symbols": 1437,
+    "eligible_universe_generated_at": "2026-12-24T17:18:52+00:00",
+    "eligible_eq_symbols_scanned": 1437,
+    "qualifying_activity_rows": 494,
+    "other_nse_rows": 279
   },
   "rows": [
     {
@@ -209,62 +209,6 @@
       "source": "NSE CM-UDiFF Common Bhavcopy Final",
       "as_of": "2026-12-23",
       "missing_fields": []
-    },
-    {
-      "symbol": "RIR",
-      "category": "अन्य NSE",
-      "new_discovery": true,
-      "activity_days": 2,
-      "price": 131.66,
-      "change_pct": 14.55,
-      "oi_change_pct": null,
-      "futures_change_pct": null,
-      "futures_expiry": null,
-      "delivery_pct": 2.53,
-      "delivery_qty": 318325,
-      "delivery_avg_pct_20": 47.29,
-      "volume": 12570581,
-      "average_volume_20": 190610.9,
-      "average_volume_sessions": 20,
-      "volume_ratio": 65.95,
-      "signal": "EARLY BUYING WATCH",
-      "strength": "WATCH",
-      "evidence": [
-        "भाव सकारात्मक",
-        "20 उपलब्ध पिछले सत्रों के औसत से कम-से-कम 1.5 गुना कैश वॉल्यूम",
-        "NSE disclosed BUY deal भी दर्ज"
-      ],
-      "deal_evidence": [
-        {
-          "date": "2026-12-23",
-          "kind": "Bulk",
-          "side": "BUY",
-          "client": "ALGOCORE TRADING LLP",
-          "quantity": 502630,
-          "price": 131.49
-        },
-        {
-          "date": "2026-12-23",
-          "kind": "Bulk",
-          "side": "BUY",
-          "client": "J4S FINANCIAL SOLUTIONS LLP",
-          "quantity": 497982,
-          "price": 131.17
-        },
-        {
-          "date": "2026-12-23",
-          "kind": "Bulk",
-          "side": "BUY",
-          "client": "MICROCURVES TRADING PRIVATE LIMITED",
-          "quantity": 694519,
-          "price": 131.66
-        }
-      ],
-      "source": "NSE CM-UDiFF Common Bhavcopy Final",
-      "as_of": "2026-12-23",
-      "missing_fields": [
-        "Futures OI लागू नहीं"
-      ]
     },
     {
       "symbol": "OLECTRA",
@@ -2166,84 +2110,6 @@
       "source": "NSE CM-UDiFF Common Bhavcopy Final",
       "as_of": "2026-12-23",
       "missing_fields": []
-    },
-    {
-      "symbol": "SHALPAINTS",
-      "category": "अन्य NSE",
-      "new_discovery": true,
-      "activity_days": 0,
-      "price": 129.61,
-      "change_pct": 3.68,
-      "oi_change_pct": null,
-      "futures_change_pct": null,
-      "futures_expiry": null,
-      "delivery_pct": 15.16,
-      "delivery_qty": 3036147,
-      "delivery_avg_pct_20": 19.21,
-      "volume": 20024487,
-      "average_volume_20": 14808221.7,
-      "average_volume_sessions": 20,
-      "volume_ratio": 1.35,
-      "signal": "DISCLOSED DEAL ACTIVITY WATCH",
-      "strength": "WATCH",
-      "evidence": [
-        "NSE की उसी तारीख की disclosed deal report में सौदा दर्ज"
-      ],
-      "deal_evidence": [
-        {
-          "date": "2026-12-23",
-          "kind": "Bulk",
-          "side": "BUY",
-          "client": "FIELDKRAFT TRADING PRIVATE LIMITED",
-          "quantity": 622500,
-          "price": 127.3
-        },
-        {
-          "date": "2026-12-23",
-          "kind": "Bulk",
-          "side": "SELL",
-          "client": "FIELDKRAFT TRADING PRIVATE LIMITED",
-          "quantity": 746491,
-          "price": 128.1
-        },
-        {
-          "date": "2026-12-23",
-          "kind": "Bulk",
-          "side": "BUY",
-          "client": "HRTI PRIVATE LIMITED",
-          "quantity": 1682680,
-          "price": 126.82
-        },
-        {
-          "date": "2026-12-23",
-          "kind": "Bulk",
-          "side": "SELL",
-          "client": "HRTI PRIVATE LIMITED",
-          "quantity": 2426166,
-          "price": 127.06
-        },
-        {
-          "date": "2026-12-23",
-          "kind": "Bulk",
-          "side": "SELL",
-          "client": "QE SECURITIES LLP",
-          "quantity": 1302691,
-          "price": 128.25
-        },
-        {
-          "date": "2026-12-23",
-          "kind": "Bulk",
-          "side": "BUY",
-          "client": "QE SECURITIES LLP",
-          "quantity": 1333036,
-          "price": 127.97
-        }
-      ],
-      "source": "NSE CM-UDiFF Common Bhavcopy Final",
-      "as_of": "2026-12-23",
-      "missing_fields": [
-        "Futures OI लागू नहीं"
-      ]
     },
     {
       "symbol": "COLPAL",
@@ -9550,6 +9416,35 @@
       "missing_fields": []
     },
     {
+      "symbol": "REGAAL",
+      "category": "अन्य NSE",
+      "new_discovery": true,
+      "activity_days": 0,
+      "price": 94.72,
+      "change_pct": -2.42,
+      "oi_change_pct": null,
+      "futures_change_pct": null,
+      "futures_expiry": null,
+      "delivery_pct": 60.09,
+      "delivery_qty": 176892,
+      "delivery_avg_pct_20": 44.54,
+      "volume": 294386,
+      "average_volume_20": 913496.75,
+      "average_volume_sessions": 20,
+      "volume_ratio": 0.32,
+      "signal": "DELIVERY WATCH",
+      "strength": "WATCH",
+      "evidence": [
+        "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 15.5 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
+      ],
+      "deal_evidence": [],
+      "source": "NSE CM-UDiFF Common Bhavcopy Final",
+      "as_of": "2026-12-23",
+      "missing_fields": [
+        "Futures OI लागू नहीं"
+      ]
+    },
+    {
       "symbol": "CORONA",
       "category": "अन्य NSE",
       "new_discovery": true,
@@ -12270,6 +12165,36 @@
       ]
     },
     {
+      "symbol": "CONTROLPR",
+      "category": "अन्य NSE",
+      "new_discovery": true,
+      "activity_days": 1,
+      "price": 611.8,
+      "change_pct": 2.05,
+      "oi_change_pct": null,
+      "futures_change_pct": null,
+      "futures_expiry": null,
+      "delivery_pct": 26.86,
+      "delivery_qty": 14977,
+      "delivery_avg_pct_20": 66.76,
+      "volume": 55756,
+      "average_volume_20": 19934.4,
+      "average_volume_sessions": 20,
+      "volume_ratio": 2.8,
+      "signal": "EARLY BUYING WATCH",
+      "strength": "EARLY",
+      "evidence": [
+        "भाव सकारात्मक",
+        "20 उपलब्ध पिछले सत्रों के औसत से कम-से-कम 1.5 गुना कैश वॉल्यूम"
+      ],
+      "deal_evidence": [],
+      "source": "NSE CM-UDiFF Common Bhavcopy Final",
+      "as_of": "2026-12-23",
+      "missing_fields": [
+        "Futures OI लागू नहीं"
+      ]
+    },
+    {
       "symbol": "AEGISLOG",
       "category": "अन्य NSE",
       "new_discovery": true,
@@ -14671,6 +14596,36 @@
       ]
     },
     {
+      "symbol": "DVL",
+      "category": "अन्य NSE",
+      "new_discovery": true,
+      "activity_days": 2,
+      "price": 285.35,
+      "change_pct": -0.56,
+      "oi_change_pct": null,
+      "futures_change_pct": null,
+      "futures_expiry": null,
+      "delivery_pct": 76.94,
+      "delivery_qty": 7943,
+      "delivery_avg_pct_20": 72.75,
+      "volume": 10323,
+      "average_volume_20": 6730.45,
+      "average_volume_sessions": 20,
+      "volume_ratio": 1.53,
+      "signal": "SELLING WATCH",
+      "strength": "EARLY",
+      "evidence": [
+        "भाव नकारात्मक",
+        "20 उपलब्ध पिछले सत्रों के औसत से कम-से-कम 1.5 गुना कैश वॉल्यूम"
+      ],
+      "deal_evidence": [],
+      "source": "NSE CM-UDiFF Common Bhavcopy Final",
+      "as_of": "2026-12-23",
+      "missing_fields": [
+        "Futures OI लागू नहीं"
+      ]
+    },
+    {
       "symbol": "STYLEBAAZA",
       "category": "अन्य NSE",
       "new_discovery": true,
@@ -14823,8 +14778,8 @@
   ],
   "strength_summary": {
     "STRONG": 0,
-    "WATCH": 373,
-    "EARLY": 120
+    "WATCH": 372,
+    "EARLY": 122
   },
   "strong_diagnostics": {
     "rule": "LONG BUILD-UP plus same-session NSE disclosed BUY, or SHORT BUILD-UP plus same-session NSE disclosed SELL",
