@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Daily extreme crowd events and scan-time index quote evidence; research only",
-  "updated_at": "2026-12-24T18:07:00+00:00",
+  "updated_at": "2026-12-24T18:47:00+00:00",
   "events": [
     {
       "event_key": "2026-10-20|legacy|EXTREME_BEARISH",
@@ -1531,6 +1531,25 @@
         "NIFTY"
       ],
       "legacy_outcome_not_imported": true,
+      "outcomes": {},
+      "research_only": true
+    },
+    {
+      "event_key": "2026-12-25|EXTREME_BULLISH",
+      "market_date": "2026-12-25",
+      "captured_at_utc": "2026-12-24T18:47:00+00:00",
+      "trends_source_timestamp_utc": "2026-12-24T14:56:00+00:00",
+      "basis": "now_1d_anchor_relative",
+      "bull_pct": 1.0,
+      "bear_pct": 0.0,
+      "neutral_pct": 99.0,
+      "directional_bull_share_pct": 100.0,
+      "mood": "EXTREME_BULLISH",
+      "index_scope": [
+        "NIFTY",
+        "SENSEX",
+        "BANKNIFTY"
+      ],
       "outcomes": {},
       "research_only": true
     }
@@ -79432,6 +79451,48 @@
       "price_as_of": "2026-12-24",
       "price_time": null,
       "quote_market_date": "2026-12-24",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": null,
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-24T18:47:00+00:00",
+      "scan_market_date": "2026-12-25",
+      "market_date": "2026-12-23",
+      "index": "NIFTY",
+      "price": null,
+      "price_as_of": "2026-12-23",
+      "price_time": null,
+      "quote_market_date": "2026-12-23",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": null,
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-24T18:47:00+00:00",
+      "scan_market_date": "2026-12-25",
+      "market_date": "2026-12-24",
+      "index": "SENSEX",
+      "price": 82179.2,
+      "price_as_of": "24/12/2026",
+      "price_time": "04:00 PM IST",
+      "quote_market_date": "2026-12-24",
+      "quote_kind": "closing",
+      "price_source": "BSE · पिछला बंद भाव",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-24T18:47:00+00:00",
+      "scan_market_date": "2026-12-25",
+      "market_date": "2026-12-23",
+      "index": "BANKNIFTY",
+      "price": null,
+      "price_as_of": "2026-12-23",
+      "price_time": null,
+      "quote_market_date": "2026-12-23",
       "quote_kind": "intraday_or_unknown",
       "price_source": null,
       "quote_timestamp_utc": null,
