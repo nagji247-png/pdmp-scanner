@@ -2,16 +2,16 @@
   "schema_version": 1,
   "indices": {
     "NIFTY": {
-      "sample_count": 30,
+      "sample_count": 31,
       "missing_next_session_close_count": 2,
       "minimum_samples_required": 60,
       "status": "insufficient_sample",
-      "pearson_correlation": -0.2795,
+      "pearson_correlation": -0.2888,
       "continuation_directional_hits": 16,
-      "contrarian_directional_hits": 14,
-      "directional_sample_count": 30,
-      "continuation_hit_rate_pct": 53.33,
-      "contrarian_hit_rate_pct": 46.67,
+      "contrarian_directional_hits": 15,
+      "directional_sample_count": 31,
+      "continuation_hit_rate_pct": 51.61,
+      "contrarian_hit_rate_pct": 48.39,
       "samples": [
         {
           "signal_date": "2026-11-09",
@@ -222,22 +222,29 @@
           "next_session_close_date": "2026-12-23",
           "breadth_score": -3.8,
           "next_session_return_pct": 0.2388
+        },
+        {
+          "signal_date": "2026-12-23",
+          "next_session_date": "2026-12-24",
+          "next_session_close_date": "2026-12-24",
+          "breadth_score": 1.2,
+          "next_session_return_pct": -0.9622
         }
       ],
       "research_only": true,
       "score_eligible": false
     },
     "BANKNIFTY": {
-      "sample_count": 30,
+      "sample_count": 31,
       "missing_next_session_close_count": 2,
       "minimum_samples_required": 60,
       "status": "insufficient_sample",
-      "pearson_correlation": -0.1819,
+      "pearson_correlation": -0.184,
       "continuation_directional_hits": 13,
-      "contrarian_directional_hits": 17,
-      "directional_sample_count": 30,
-      "continuation_hit_rate_pct": 43.33,
-      "contrarian_hit_rate_pct": 56.67,
+      "contrarian_directional_hits": 18,
+      "directional_sample_count": 31,
+      "continuation_hit_rate_pct": 41.94,
+      "contrarian_hit_rate_pct": 58.06,
       "samples": [
         {
           "signal_date": "2026-11-09",
@@ -448,22 +455,29 @@
           "next_session_close_date": "2026-12-23",
           "breadth_score": -1.43,
           "next_session_return_pct": 0.4009
+        },
+        {
+          "signal_date": "2026-12-23",
+          "next_session_date": "2026-12-24",
+          "next_session_close_date": "2026-12-24",
+          "breadth_score": 7.86,
+          "next_session_return_pct": -0.0213
         }
       ],
       "research_only": true,
       "score_eligible": false
     },
     "SENSEX": {
-      "sample_count": 26,
+      "sample_count": 27,
       "missing_next_session_close_count": 4,
       "minimum_samples_required": 60,
       "status": "insufficient_sample",
-      "pearson_correlation": -0.2549,
+      "pearson_correlation": -0.2566,
       "continuation_directional_hits": 10,
-      "contrarian_directional_hits": 14,
-      "directional_sample_count": 24,
-      "continuation_hit_rate_pct": 41.67,
-      "contrarian_hit_rate_pct": 58.33,
+      "contrarian_directional_hits": 15,
+      "directional_sample_count": 25,
+      "continuation_hit_rate_pct": 40.0,
+      "contrarian_hit_rate_pct": 60.0,
       "samples": [
         {
           "signal_date": "2026-11-09",
@@ -646,6 +660,13 @@
           "next_session_close_date": "2026-12-23",
           "breadth_score": -6.0,
           "next_session_return_pct": 0.1615
+        },
+        {
+          "signal_date": "2026-12-23",
+          "next_session_date": "2026-12-24",
+          "next_session_close_date": "2026-12-24",
+          "breadth_score": 0.67,
+          "next_session_return_pct": -0.9475
         }
       ],
       "research_only": true,
