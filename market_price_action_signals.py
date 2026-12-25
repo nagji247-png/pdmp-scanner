@@ -172,14 +172,14 @@ def build_price_action_signals(archive, references=None, aligned_indices=None,
     for side, key in (("HIGH", "high"), ("LOW", "low")):
         value = _number(pd.get(key))
         if value:
-            level_specs.append(("PREVIOUS_DAY_REJECTION", side, value, pd.get("session_date")))
+            level_specs.append(("PREVIOUS_DAY_REJECTION", side, value, pd.get("for_session_date")))
     for pivot in refs.get("pivots", []) if isinstance(refs.get("pivots"), list) else []:
         if isinstance(pivot, dict) and _number(pivot.get("level")):
             level_specs.append(("PIVOT_REVERSAL", str(pivot.get("label", "PIVOT")),
-                                _number(pivot.get("level")), pivot.get("session_date")))
+                                _number(pivot.get("level")), pivot.get("for_session_date")))
     for c in candles[-12:]:
-        for kind, label, level, session_date in level_specs:
-            if session_date and session_date != _session_key(c):
+        for kind, label, level, for_session_date in level_specs:
+            if for_session_date and for_session_date != _session_key(c):
                 continue
             touched = c["low"] <= level <= c["high"]
             if not touched:
