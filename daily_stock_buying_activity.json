@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T08:36:21+05:30",
+  "generated_at": "2026-12-25T14:36:35+05:30",
   "as_of": "2026-12-24",
   "source": "NSE India official CM-UDiFF Common Bhavcopy Final",
   "universe": {
     "fno_symbols_in_master": 217,
     "nse_eq_symbols_scanned": 3013,
     "eligible_universe_filter_applied": true,
-    "eligible_universe_symbols": 1437,
-    "eligible_universe_generated_at": "2026-12-24T17:18:52+00:00",
-    "eligible_eq_symbols_scanned": 1437,
-    "qualifying_activity_rows": 517,
-    "other_nse_rows": 304
+    "eligible_universe_symbols": 1439,
+    "eligible_universe_generated_at": "2026-12-25T09:06:11+00:00",
+    "eligible_eq_symbols_scanned": 1439,
+    "qualifying_activity_rows": 518,
+    "other_nse_rows": 305
   },
   "rows": [
     {
@@ -9732,6 +9732,35 @@
       ]
     },
     {
+      "symbol": "HEGRAPHITE",
+      "category": "अन्य NSE",
+      "new_discovery": true,
+      "activity_days": 0,
+      "price": 573.65,
+      "change_pct": 0.7,
+      "oi_change_pct": null,
+      "futures_change_pct": null,
+      "futures_expiry": null,
+      "delivery_pct": 70.99,
+      "delivery_qty": 170537,
+      "delivery_avg_pct_20": 59.33,
+      "volume": 240221,
+      "average_volume_20": 918194.68,
+      "average_volume_sessions": 19,
+      "volume_ratio": 0.26,
+      "signal": "DELIVERY WATCH",
+      "strength": "WATCH",
+      "evidence": [
+        "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 11.7 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
+      ],
+      "deal_evidence": [],
+      "source": "NSE CM-UDiFF Common Bhavcopy Final",
+      "as_of": "2026-12-24",
+      "missing_fields": [
+        "Futures OI लागू नहीं"
+      ]
+    },
+    {
       "symbol": "CONCOR",
       "category": "F&O",
       "new_discovery": false,
@@ -15234,7 +15263,7 @@
   ],
   "strength_summary": {
     "STRONG": 3,
-    "WATCH": 402,
+    "WATCH": 403,
     "EARLY": 112
   },
   "strong_diagnostics": {
