@@ -163,6 +163,24 @@ def parse_bse_sensex_constituents(payload, bse_archive, as_of, source_url):
     }
 
 
+def resolve_roster_as_of(requested_date, bse_archive):
+    """Use an explicit session date, or the latest date actually present in BSE cash archive."""
+    if requested_date:
+        return dt.date.fromisoformat(requested_date).isoformat()
+    records = bse_archive.get("records", []) if isinstance(bse_archive, dict) else []
+    dates = []
+    for record in records:
+        if not isinstance(record, dict) or not record.get("date"):
+            continue
+        try:
+            dates.append(dt.date.fromisoformat(str(record["date"])).isoformat())
+        except ValueError as exc:
+            raise ValueError(f"invalid date in BSE cash archive: {record.get('date')!r}") from exc
+    if not dates:
+        raise ValueError("BSE cash archive has no dated sessions; cannot select an official roster date")
+    return max(dates)
+
+
 def fetch_once(session, url):
     response = session.get(url, headers=HEADERS, timeout=(10, 45))
     if response.status_code != 200 or not response.content:
@@ -202,12 +220,13 @@ def build_roster_bundle(session, as_of, bse_archive):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--date", help="Roster as-of date YYYY-MM-DD; defaults to current IST date")
+    parser.add_argument("--date", help="Roster as-of date YYYY-MM-DD; defaults to latest dated BSE cash archive session")
     parser.add_argument("--bse-archive", default=str(BSE_ARCHIVE_PATH))
     parser.add_argument("--output", default=str(ROSTER_PATH))
     args = parser.parse_args()
-    as_of = dt.date.fromisoformat(args.date).isoformat() if args.date else dt.datetime.now(IST).date().isoformat()
     bse_archive = json.loads(Path(args.bse_archive).read_text(encoding="utf-8"))
+    as_of = resolve_roster_as_of(args.date, bse_archive)
+    print(json.dumps({"roster_as_of_selected": as_of, "date_source": "explicit" if args.date else "latest_bse_archive_session"}, sort_keys=True))
     with requests.Session() as session:
         bundle = build_roster_bundle(session, as_of, bse_archive)
     output = Path(args.output)
