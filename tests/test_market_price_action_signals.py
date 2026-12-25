@@ -27,6 +27,23 @@ class PriceActionSignalTests(unittest.TestCase):
         self.assertIn("FALSE_BREAKOUT", [x["name"] for x in result["signals"]])
         self.assertEqual(result["status"], "OK")
 
+    def test_rolling_lookback_does_not_cross_trading_sessions(self):
+        rows = []
+        start = datetime(2026, 12, 24, 8, 0, tzinfo=timezone.utc)
+        for i in range(12):
+            stamp = start + timedelta(minutes=5 * i)
+            rows.append({"time": stamp.isoformat().replace("+00:00", "Z"),
+                         "open": 100, "high": 101, "low": 99, "close": 100})
+        # New IST session: only two bars exist. Prior-day range must not qualify.
+        for i, values in enumerate(((100, 103, 99.5, 100.5), (100.5, 103, 99, 100))):
+            stamp = datetime(2026, 12, 25, 3, 45 + 5 * i, tzinfo=timezone.utc)
+            o, h, low, close = values
+            rows.append({"time": stamp.isoformat().replace("+00:00", "Z"),
+                         "open": o, "high": h, "low": low, "close": close})
+        result = build_price_action_signals(archive(rows), now=NOW)
+        self.assertEqual(result["status"], "OK")
+        self.assertNotIn("FALSE_BREAKOUT", [x["name"] for x in result["signals"]])
+
     def test_breakout_retest_requires_close_back_outward(self):
         rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
         rows[-1] = candle(13, 101, 103, 100.5, 102.5)
