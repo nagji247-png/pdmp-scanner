@@ -29,8 +29,8 @@ class PriceActionSignalTests(unittest.TestCase):
 
     def test_breakout_retest_requires_close_back_outward(self):
         rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
-        rows[-1] = candle(12, 101, 103, 100.5, 102.5)
-        rows.append(candle(13, 102.5, 103, 101, 102))
+        rows[-1] = candle(13, 101, 103, 100.5, 102.5)
+        rows.append(candle(14, 102.5, 103, 101, 102))
         # retest sequence within tolerance and closing above the breakout level
         result = build_price_action_signals(archive(rows), now=NOW)
         self.assertIn("BREAKOUT_RETEST", [x["name"] for x in result["signals"]])
