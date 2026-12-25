@@ -100,6 +100,17 @@ class PriceActionSignalTests(unittest.TestCase):
         self.assertNotIn("PREVIOUS_DAY_REJECTION", [x["name"] for x in result["signals"]])
         self.assertNotIn("PIVOT_REVERSAL", [x["name"] for x in result["signals"]])
 
+    def test_reference_without_target_session_date_is_ignored(self):
+        rows = [candle(i, 101, 102.5, 100.5, 102.2) for i in range(14)]
+        refs = {
+            "previous_day": {"high": 102},
+            "pivots": [{"label": "R1", "level": 102}],
+        }
+        result = build_price_action_signals(archive(rows), references=refs, now=NOW)
+        names = [x["name"] for x in result["signals"]]
+        self.assertNotIn("PREVIOUS_DAY_REJECTION", names)
+        self.assertNotIn("PIVOT_REVERSAL", names)
+
 
 if __name__ == "__main__":
     unittest.main()
