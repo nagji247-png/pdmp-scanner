@@ -28,7 +28,7 @@ class PriceActionSignalTests(unittest.TestCase):
         self.assertEqual(result["status"], "OK")
 
     def test_breakout_retest_requires_close_back_outward(self):
-        rows = [candle(i, 100, 101, 99, 100) for i in range(13)]
+        rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
         rows[-1] = candle(12, 101, 103, 100.5, 102.5)
         rows.append(candle(13, 102.5, 103, 101, 102))
         # retest sequence within tolerance and closing above the breakout level
@@ -36,14 +36,14 @@ class PriceActionSignalTests(unittest.TestCase):
         self.assertIn("BREAKOUT_RETEST", [x["name"] for x in result["signals"]])
 
     def test_touch_without_rejection_is_not_previous_day_signal(self):
-        rows = [candle(i, 100, 101, 99, 100) for i in range(13)]
+        rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
         rows[-1] = candle(13, 100, 102, 99.5, 100)
         refs = {"previous_day": {"high": 102, "session_date": "2026-12-25"}}
         result = build_price_action_signals(archive(rows), references=refs, now=NOW)
         self.assertNotIn("PREVIOUS_DAY_REJECTION", [x["name"] for x in result["signals"]])
 
     def test_verified_previous_day_rejection(self):
-        rows = [candle(i, 100, 101, 99, 100) for i in range(13)]
+        rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
         rows[-1] = candle(13, 101, 102.5, 100.5, 102.2)
         session = rows[-1]["time"][:10]
         refs = {"previous_day": {"high": 102, "session_date": session}}
@@ -51,34 +51,34 @@ class PriceActionSignalTests(unittest.TestCase):
         self.assertIn("PREVIOUS_DAY_REJECTION", [x["name"] for x in result["signals"]])
 
     def test_stale_archive_rejected(self):
-        rows = [candle(i, 100, 101, 99, 100) for i in range(13)]
+        rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
         old = dict(archive(rows), fetched_at=(NOW - timedelta(hours=3)).isoformat())
         checked, errors = validate_archive(old, now=NOW)
         self.assertEqual(checked, [])
         self.assertIn("archive_stale_or_future", errors)
 
     def test_duplicate_timestamp_rejected(self):
-        rows = [candle(i, 100, 101, 99, 100) for i in range(13)]
+        rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
         rows[-1] = dict(rows[-2])
         checked, errors = validate_archive(archive(rows), now=NOW)
         self.assertEqual(checked, [])
         self.assertIn("timestamps_not_strictly_increasing", errors)
 
     def test_malformed_ohlc_rejected(self):
-        rows = [candle(i, 100, 101, 99, 100) for i in range(13)]
+        rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
         rows[-1]["high"] = 98
         checked, errors = validate_archive(archive(rows), now=NOW)
         self.assertEqual(checked, [])
         self.assertIn("ohlc_relationship_invalid", errors)
 
     def test_wrong_symbol_rejected(self):
-        rows = [candle(i, 100, 101, 99, 100) for i in range(13)]
+        rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
         bad = archive(rows)
         bad["symbol"] = "^BSESN"
         self.assertEqual(build_price_action_signals(bad, now=NOW)["status"], "INSUFFICIENT_DATA")
 
     def test_missing_reference_does_not_infer_previous_day_levels(self):
-        rows = [candle(i, 100, 101, 99, 100) for i in range(13)]
+        rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
         result = build_price_action_signals(archive(rows), now=NOW)
         self.assertNotIn("PREVIOUS_DAY_REJECTION", [x["name"] for x in result["signals"]])
         self.assertNotIn("PIVOT_REVERSAL", [x["name"] for x in result["signals"]])
