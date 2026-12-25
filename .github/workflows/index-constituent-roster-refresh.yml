@@ -53,7 +53,9 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           python bse_cm_bhavcopy_archive.py
-          python index_constituent_rosters.py
+          CASH_DATE="$(python -c 'import json; from index_constituent_rosters import resolve_roster_as_of; print(resolve_roster_as_of(None, json.load(open("bse_cm_bhavcopy_archive.json", encoding="utf-8"))))')"
+          echo "Roster session selected from validated BSE archive: $CASH_DATE"
+          python index_constituent_rosters.py --date "$CASH_DATE"
       - name: Upload live exchange validation evidence
         if: always() && github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4

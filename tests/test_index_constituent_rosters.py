@@ -3,6 +3,7 @@ import unittest
 from index_constituent_rosters import (
     parse_nse_constituent_csv,
     parse_bse_sensex_constituents,
+    resolve_roster_as_of,
 )
 
 
@@ -22,6 +23,18 @@ def bse_html(codes):
 
 
 class OfficialRosterCaptureTests(unittest.TestCase):
+    def test_default_roster_date_uses_latest_archived_bse_session(self):
+        archive = {"records": [{"date": "2026-12-22"}, {"date": "2026-12-24"}]}
+        self.assertEqual(resolve_roster_as_of(None, archive), "2026-12-24")
+
+    def test_explicit_roster_date_is_preserved(self):
+        archive = {"records": [{"date": "2026-12-24"}]}
+        self.assertEqual(resolve_roster_as_of("2026-12-23", archive), "2026-12-23")
+
+    def test_empty_bse_archive_cannot_choose_default_roster_date(self):
+        with self.assertRaisesRegex(ValueError, "no dated sessions"):
+            resolve_roster_as_of(None, {"records": []})
+
     def test_nifty_requires_exactly_50_unique_symbol_isin_pairs(self):
         result = parse_nse_constituent_csv(
             nse_csv(50), "NIFTY", "2026-11-09",
