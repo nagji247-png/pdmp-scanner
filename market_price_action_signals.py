@@ -179,7 +179,9 @@ def build_price_action_signals(archive, references=None, aligned_indices=None,
                                 _number(pivot.get("level")), pivot.get("for_session_date")))
     for c in candles[-12:]:
         for kind, label, level, for_session_date in level_specs:
-            if for_session_date and for_session_date != _session_key(c):
+            # A verified reference is usable only when its target IST session
+            # is explicitly supplied and matches this candle's session.
+            if for_session_date != _session_key(c):
                 continue
             touched = c["low"] <= level <= c["high"]
             if not touched:
