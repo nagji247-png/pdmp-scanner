@@ -225,7 +225,7 @@ def build_price_action_signals(archive, references=None, aligned_indices=None,
                         valid = False; break
                     changes.append((b / a - 1) * 100)
                 if valid and max(changes) > 0.15 and min(changes) < -0.15:
-                    direction = "BEARISH" if changes.count(max(changes)) >= 1 and changes.count(min(changes)) >= 1 else "NEUTRAL"
+                    direction = "NEUTRAL"
                     c = candles[-1]
                     signals.append(_emit("INTER_INDEX_DIVERGENCE", direction, c, c["close"],
                                           c["close"], c["close"],
