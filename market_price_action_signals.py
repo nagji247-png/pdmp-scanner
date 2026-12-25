@@ -218,17 +218,27 @@ def build_price_action_signals(archive, references=None, aligned_indices=None,
     prev_close, session_open = _number(gap.get("previous_close")), _number(gap.get("session_open"))
     gap_date = gap.get("session_date")
     if prev_close and session_open and gap_date:
-        opening = [c for c in candles if _session_key(c) == gap_date][:3]
-        if len(opening) == 3:
+        # Do not mistake the first three candles present in a partial archive
+        # for the actual opening 15 minutes. Require exact NSE opening bars.
+        try:
+            expected_opening = [
+                datetime.fromisoformat(f"{gap_date}T{clock}:00+05:30").astimezone(timezone.utc)
+                for clock in ("09:15", "09:20", "09:25")
+            ]
+        except (TypeError, ValueError):
+            expected_opening = []
+        by_time = {c["_dt"]: c for c in candles if _session_key(c) == gap_date}
+        opening = [by_time.get(stamp) for stamp in expected_opening]
+        if len(opening) == 3 and all(opening):
             last = opening[-1]
             if session_open > prev_close and last["close"] < prev_close:
                 signals.append(_emit("GAP_TRAP", "BEARISH", last, prev_close, last["close"],
                                      max(c["high"] for c in opening),
-                                     "Gap-up opening reversed through previous close after first 15 minutes."))
+                                     "Gap-up opening reversed through previous close after the verified first 15 minutes."))
             elif session_open < prev_close and last["close"] > prev_close:
                 signals.append(_emit("GAP_TRAP", "BULLISH", last, prev_close, last["close"],
                                      min(c["low"] for c in opening),
-                                     "Gap-down opening reversed through previous close after first 15 minutes."))
+                                     "Gap-down opening reversed through previous close after the verified first 15 minutes."))
 
     # Inter-index divergence is emitted only when all three supplied series
     # have matching completed timestamps and comparable two-point returns.
