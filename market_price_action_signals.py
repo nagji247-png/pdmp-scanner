@@ -190,7 +190,19 @@ def build_price_action_signals(archive, references=None, aligned_indices=None,
             body = abs(c["close"] - c["open"])
             if body / span < 0.25:
                 continue
-            if c["close"] > c["open"] and c["close"] > level:
+            if kind == "PREVIOUS_DAY_REJECTION":
+                # A previous-day HIGH rejects only when price trades at/above it
+                # and a bearish candle closes back below. A LOW rejects only
+                # when price trades at/below it and a bullish candle closes back above.
+                if label == "HIGH" and c["close"] < level and c["close"] < c["open"]:
+                    s = _emit(kind, "BEARISH", c, level, c["close"], c["high"],
+                              "Previous-day high was tested and rejected; bearish candle closed back below.")
+                elif label == "LOW" and c["close"] > level and c["close"] > c["open"]:
+                    s = _emit(kind, "BULLISH", c, level, c["close"], c["low"],
+                              "Previous-day low was tested and rejected; bullish candle closed back above.")
+                else:
+                    continue
+            elif c["close"] > c["open"] and c["close"] > level:
                 s = _emit(kind, "BULLISH", c, level, c["close"], c["low"],
                           f"Rejection candle closed above verified {label} level.")
             elif c["close"] < c["open"] and c["close"] < level:
