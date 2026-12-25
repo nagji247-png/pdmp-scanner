@@ -8,7 +8,7 @@ NOW = datetime(2026, 12, 25, 12, 0, tzinfo=timezone.utc)
 
 
 def candle(minute, o, h, low, close):
-    stamp = NOW - timedelta(minutes=5 * (14 - minute))
+    stamp = NOW - timedelta(minutes=5 * (15 - minute))
     return {"time": stamp.isoformat().replace("+00:00", "Z"),
             "open": o, "high": h, "low": low, "close": close}
 
