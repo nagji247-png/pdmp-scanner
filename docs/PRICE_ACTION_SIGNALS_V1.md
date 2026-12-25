@@ -13,15 +13,19 @@ Crowd Mood score, or change dashboard presentation.
   the related signal is not emitted.
 
 ## Signal families
-1. False breakout: prior rolling range is swept and the completed candle closes
-   back inside.
-2. Breakout retest: a completed close beyond the prior range is followed within
-   four completed candles by a level retest and a close in breakout direction.
-3. Previous-day high/low rejection: requires a date-stamped previous-session
-   high/low supplied in `references.previous_day`.
-4. Pivot reversal: requires date-stamped levels in `references.pivots`.
+1. False breakout: the same-IST-session prior rolling range is swept and the
+   completed candle closes back inside. Prior-session candles are never borrowed.
+2. Breakout retest: a completed close beyond the same-session prior range is
+   followed within four completed candles of that same session by a retest and
+   close in breakout direction.
+3. Previous-day high/low rejection: requires verified previous-session high/low
+   in `references.previous_day` plus `for_session_date` identifying the IST
+   trading session on which that level is valid.
+4. Pivot reversal: requires verified levels in `references.pivots`, each with
+   `for_session_date` identifying its target IST trading session.
 5. Gap trap: requires `references.gap.previous_close`, `session_open`, and
-   `session_date`; evaluates only after three completed opening candles.
+   `session_date` identifying the target IST trading session; evaluates only
+   after three completed opening candles.
 6. Inter-index divergence: requires NIFTY, BANKNIFTY, and SENSEX closes at the
    same two timestamps. It is confirmation context, not an entry by itself.
 
