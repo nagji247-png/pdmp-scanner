@@ -59,13 +59,33 @@ class PriceActionSignalTests(unittest.TestCase):
         result = build_price_action_signals(archive(rows), references=refs, now=NOW)
         self.assertNotIn("PREVIOUS_DAY_REJECTION", [x["name"] for x in result["signals"]])
 
-    def test_verified_previous_day_rejection(self):
+    def test_verified_previous_day_high_rejection_is_bearish(self):
+        rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
+        rows[-1] = candle(13, 102.3, 102.5, 100.5, 101.5)
+        session = rows[-1]["time"][:10]
+        refs = {"previous_day": {"high": 102, "for_session_date": session}}
+        result = build_price_action_signals(archive(rows), references=refs, now=NOW)
+        signals = [x for x in result["signals"] if x["name"] == "PREVIOUS_DAY_REJECTION"]
+        self.assertTrue(signals)
+        self.assertEqual(signals[0]["direction"], "BEARISH")
+
+    def test_previous_day_high_breakout_is_not_rejection(self):
         rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
         rows[-1] = candle(13, 101, 102.5, 100.5, 102.2)
         session = rows[-1]["time"][:10]
         refs = {"previous_day": {"high": 102, "for_session_date": session}}
         result = build_price_action_signals(archive(rows), references=refs, now=NOW)
-        self.assertIn("PREVIOUS_DAY_REJECTION", [x["name"] for x in result["signals"]])
+        self.assertNotIn("PREVIOUS_DAY_REJECTION", [x["name"] for x in result["signals"]])
+
+    def test_verified_previous_day_low_rejection_is_bullish(self):
+        rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
+        rows[-1] = candle(13, 99.5, 100.5, 98.5, 100.2)
+        session = rows[-1]["time"][:10]
+        refs = {"previous_day": {"low": 99, "for_session_date": session}}
+        result = build_price_action_signals(archive(rows), references=refs, now=NOW)
+        signals = [x for x in result["signals"] if x["name"] == "PREVIOUS_DAY_REJECTION"]
+        self.assertTrue(signals)
+        self.assertEqual(signals[0]["direction"], "BULLISH")
 
     def test_stale_archive_rejected(self):
         rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
