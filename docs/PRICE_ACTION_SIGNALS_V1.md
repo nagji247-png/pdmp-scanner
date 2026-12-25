@@ -24,8 +24,9 @@ Crowd Mood score, or change dashboard presentation.
 4. Pivot reversal: requires verified levels in `references.pivots`, each with
    `for_session_date` identifying its target IST trading session.
 5. Gap trap: requires `references.gap.previous_close`, `session_open`, and
-   `session_date` identifying the target IST trading session; evaluates only
-   after three completed opening candles.
+   `session_date` identifying the target IST trading session; requires the
+   exact 09:15, 09:20, and 09:25 IST candles, so a partial archive cannot
+   misidentify later candles as the opening 15 minutes.
 6. Inter-index divergence: requires NIFTY, BANKNIFTY, and SENSEX closes at the
    same two timestamps. It is confirmation context, not an entry by itself.
 
