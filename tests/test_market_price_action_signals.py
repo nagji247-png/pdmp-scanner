@@ -131,6 +131,31 @@ class PriceActionSignalTests(unittest.TestCase):
         self.assertNotIn("PREVIOUS_DAY_REJECTION", names)
         self.assertNotIn("PIVOT_REVERSAL", names)
 
+    def test_gap_trap_requires_actual_first_three_opening_candles(self):
+        rows = []
+        start = datetime(2026, 12, 25, 9, 30, tzinfo=timezone(timedelta(hours=5, minutes=30)))
+        for i in range(14):
+            stamp = start + timedelta(minutes=5 * i)
+            rows.append({"time": stamp.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+                         "open": 100.5, "high": 102, "low": 99, "close": 99.5})
+        refs = {"gap": {"previous_close": 100, "session_open": 101,
+                        "session_date": "2026-12-25"}}
+        result = build_price_action_signals(archive(rows), references=refs, now=NOW)
+        self.assertNotIn("GAP_TRAP", [x["name"] for x in result["signals"]])
+
+    def test_gap_trap_uses_verified_first_three_opening_candles(self):
+        rows = []
+        start = datetime(2026, 12, 25, 9, 15, tzinfo=timezone(timedelta(hours=5, minutes=30)))
+        for i in range(14):
+            stamp = start + timedelta(minutes=5 * i)
+            close = 99.5 if i == 2 else 100.5
+            rows.append({"time": stamp.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+                         "open": 100.5, "high": 102, "low": 99, "close": close})
+        refs = {"gap": {"previous_close": 100, "session_open": 101,
+                        "session_date": "2026-12-25"}}
+        result = build_price_action_signals(archive(rows), references=refs, now=NOW)
+        self.assertIn("GAP_TRAP", [x["name"] for x in result["signals"]])
+
 
 if __name__ == "__main__":
     unittest.main()
