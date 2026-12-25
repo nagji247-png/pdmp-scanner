@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "captured_at": "2026-12-15T16:12:55Z",
+  "captured_at": "2026-12-25T03:06:16Z",
   "rosters": {
     "NIFTY": {
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-24",
       "source_url": "https://nsearchives.nseindia.com/content/indices/ind_nifty50list.csv",
       "expected_count": 50,
       "members": [
@@ -211,7 +211,7 @@
       "source": "NSE Indices official index constituent CSV"
     },
     "BANKNIFTY": {
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-24",
       "source_url": "https://nsearchives.nseindia.com/content/indices/ind_niftybanklist.csv",
       "expected_count": 14,
       "members": [
@@ -275,7 +275,7 @@
       "source": "NSE Indices official index constituent CSV"
     },
     "SENSEX": {
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-24",
       "source_url": "https://www.bseindices.com/AsiaIndexAPI/api/Codewise_Indices/w?code=16",
       "expected_count": 30,
       "members": [
@@ -368,6 +368,10 @@
           "isin": "INE002A01018"
         },
         {
+          "instrument_id": "511218",
+          "isin": "INE721A01047"
+        },
+        {
           "instrument_id": "500112",
           "isin": "INE062A01020"
         },
@@ -390,10 +394,6 @@
         {
           "instrument_id": "500114",
           "isin": "INE280A01028"
-        },
-        {
-          "instrument_id": "500251",
-          "isin": "INE849A01020"
         },
         {
           "instrument_id": "532538",
