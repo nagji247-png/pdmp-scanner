@@ -134,8 +134,8 @@ jobs:
                   yaml.load(handle, Loader=yaml.BaseLoader)
               print("WORKFLOW_YAML_OK=" + path)
           PY
-          python -m py_compile trends_independent_scan.py crowd_mood_v2.py nifty_chart_data.py google_trends_request_audit.py fetch_and_score.py tools/google_trends_browser_probe.py signal_performance.py provisional_component_scoring.py client_futures_promotion.py crowd_mood_intraday.py crowd_trap_detector.py backtest_participant_oi.py summarize_participant_oi_backtest.py stock_basket_freshness.py
-          python -m unittest discover -s tests -p 'test_fii_dii_fetch.py' -v
+          python -m py_compile market_price_action_signals.py python -m py_compile trends_independent_scan.py crowd_mood_v2.py nifty_chart_data.py google_trends_request_audit.py fetch_and_score.py tools/google_trends_browser_probe.py signal_performance.py provisional_component_scoring.py client_futures_promotion.py crowd_mood_intraday.py crowd_trap_detector.py backtest_participant_oi.py summarize_participant_oi_backtest.py stock_basket_freshness.py
+          python -m unittest discover -s tests -p 'test_market_price_action_signals.py' -v\n          python -m unittest discover -s tests -p 'test_fii_dii_fetch.py' -v
           python -m unittest discover -s tests -p 'test_auto_validation_controller.py' -v
           python -m unittest discover -s tests -p 'test_watchdog_schedule.py' -v
           python -m unittest discover -s tests -p 'test_stock_basket_loader_freshness.py' -v
