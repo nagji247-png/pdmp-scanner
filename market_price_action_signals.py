@@ -119,24 +119,29 @@ def build_price_action_signals(archive, references=None, aligned_indices=None,
 
     # False-breakout rejection and breakout/retest. The reference range is
     # calculated only from earlier completed candles (never the trigger bar).
-    for i in range(lookback, len(candles)):
+    for i in range(len(candles)):
         c = candles[i]
-        prior = candles[i-lookback:i]
+        session = _session_key(c)
+        # A rolling range must never borrow candles from the prior trading day.
+        same_session_prior = [x for x in candles[:i] if _session_key(x) == session]
+        if len(same_session_prior) < lookback:
+            continue
+        prior = same_session_prior[-lookback:]
         resistance = max(x["high"] for x in prior)
         support = min(x["low"] for x in prior)
         if c["high"] > resistance * (1 + breakout_buffer) and c["close"] <= resistance:
             s = _emit("FALSE_BREAKOUT", "BEARISH", c, resistance, c["close"],
-                      c["high"], "High swept above prior range; completed candle closed back below.")
+                      c["high"], "High swept above same-session prior range; completed candle closed back below.")
             if s["signal_id"] not in seen:
                 signals.append(s); seen.add(s["signal_id"])
         if c["low"] < support * (1 - breakout_buffer) and c["close"] >= support:
             s = _emit("FALSE_BREAKOUT", "BULLISH", c, support, c["close"],
-                      c["low"], "Low swept below prior range; completed candle closed back above.")
+                      c["low"], "Low swept below same-session prior range; completed candle closed back above.")
             if s["signal_id"] not in seen:
                 signals.append(s); seen.add(s["signal_id"])
 
-        # Breakout is confirmed only after a close beyond the old range; retest
-        # must occur within the next four completed bars and close back outward.
+        # Breakout is confirmed only after a close beyond the same-session range;
+        # retest must occur within four completed bars of that same session.
         for direction, level in (("BULLISH", resistance), ("BEARISH", support)):
             if direction == "BULLISH":
                 broke = c["close"] > level * (1 + breakout_buffer)
@@ -145,13 +150,15 @@ def build_price_action_signals(archive, references=None, aligned_indices=None,
             if not broke:
                 continue
             for retest in candles[i+1:min(i+5, len(candles))]:
+                if _session_key(retest) != session:
+                    break
                 touched = (retest["low"] <= level * (1 + retest_tolerance)
                            and retest["high"] >= level * (1 - retest_tolerance))
                 confirmed = (retest["close"] > level if direction == "BULLISH"
                              else retest["close"] < level)
                 if touched and confirmed:
                     s = _emit("BREAKOUT_RETEST", direction, retest, level,
-                              retest["close"], level, "Breakout close followed by a level retest and close in breakout direction.",
+                              retest["close"], level, "Same-session breakout close followed by a level retest and close in breakout direction.",
                               {"breakout_time": c["time"]})
                     if s["signal_id"] not in seen:
                         signals.append(s); seen.add(s["signal_id"])
