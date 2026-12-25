@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Daily extreme crowd events and scan-time index quote evidence; research only",
-  "updated_at": "2026-12-25T02:01:00+00:00",
+  "updated_at": "2026-12-25T02:39:00+00:00",
   "events": [
     {
       "event_key": "2026-10-20|legacy|EXTREME_BEARISH",
@@ -80116,6 +80116,48 @@
     },
     {
       "captured_at_utc": "2026-12-25T02:01:00+00:00",
+      "scan_market_date": "2026-12-25",
+      "market_date": "2026-12-24",
+      "index": "BANKNIFTY",
+      "price": 62977.1,
+      "price_as_of": "24/12/2026",
+      "price_time": "03:40 PM IST",
+      "quote_market_date": "2026-12-24",
+      "quote_kind": "closing",
+      "price_source": "NSE India allIndices API · पिछला बंद भाव",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-25T02:39:00+00:00",
+      "scan_market_date": "2026-12-25",
+      "market_date": "2026-12-24",
+      "index": "NIFTY",
+      "price": 25280.4,
+      "price_as_of": "24/12/2026",
+      "price_time": "03:40 PM IST",
+      "quote_market_date": "2026-12-24",
+      "quote_kind": "closing",
+      "price_source": "NSE India allIndices API · पिछला बंद भाव",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-25T02:39:00+00:00",
+      "scan_market_date": "2026-12-25",
+      "market_date": "2026-12-24",
+      "index": "SENSEX",
+      "price": 82179.2,
+      "price_as_of": "24/12/2026",
+      "price_time": "04:00 PM IST",
+      "quote_market_date": "2026-12-24",
+      "quote_kind": "closing",
+      "price_source": "BSE · पिछला बंद भाव",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2026-12-25T02:39:00+00:00",
       "scan_market_date": "2026-12-25",
       "market_date": "2026-12-24",
       "index": "BANKNIFTY",
