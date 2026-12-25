@@ -21,8 +21,8 @@ def archive(rows):
 
 class PriceActionSignalTests(unittest.TestCase):
     def test_false_breakout_rejection(self):
-        rows = [candle(i, 100, 101, 99, 100) for i in range(13)]
-        rows[-1] = candle(12, 100, 103, 99.5, 100.5)
+        rows = [candle(i, 100, 101, 99, 100) for i in range(14)]
+        rows[-1] = candle(13, 100, 103, 99.5, 100.5)
         result = build_price_action_signals(archive(rows), now=NOW)
         self.assertIn("FALSE_BREAKOUT", [x["name"] for x in result["signals"]])
         self.assertEqual(result["status"], "OK")
@@ -37,14 +37,14 @@ class PriceActionSignalTests(unittest.TestCase):
 
     def test_touch_without_rejection_is_not_previous_day_signal(self):
         rows = [candle(i, 100, 101, 99, 100) for i in range(13)]
-        rows[-1] = candle(12, 100, 102, 99.5, 100)
+        rows[-1] = candle(13, 100, 102, 99.5, 100)
         refs = {"previous_day": {"high": 102, "session_date": "2026-12-25"}}
         result = build_price_action_signals(archive(rows), references=refs, now=NOW)
         self.assertNotIn("PREVIOUS_DAY_REJECTION", [x["name"] for x in result["signals"]])
 
     def test_verified_previous_day_rejection(self):
         rows = [candle(i, 100, 101, 99, 100) for i in range(13)]
-        rows[-1] = candle(12, 101, 102.5, 100.5, 102)
+        rows[-1] = candle(13, 101, 102.5, 100.5, 102.2)
         session = rows[-1]["time"][:10]
         refs = {"previous_day": {"high": 102, "session_date": session}}
         result = build_price_action_signals(archive(rows), references=refs, now=NOW)
