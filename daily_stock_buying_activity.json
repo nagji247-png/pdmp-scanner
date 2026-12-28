@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T15:24:07+05:30",
+  "generated_at": "2026-12-29T02:22:17+05:30",
   "as_of": "2026-12-24",
   "source": "NSE India official CM-UDiFF Common Bhavcopy Final",
   "universe": {
     "fno_symbols_in_master": 217,
     "nse_eq_symbols_scanned": 3013,
     "eligible_universe_filter_applied": true,
-    "eligible_universe_symbols": 1441,
-    "eligible_universe_generated_at": "2026-12-28T09:53:28+00:00",
-    "eligible_eq_symbols_scanned": 1439,
-    "qualifying_activity_rows": 518,
-    "other_nse_rows": 305
+    "eligible_universe_symbols": 1435,
+    "eligible_universe_generated_at": "2026-12-28T20:51:32+00:00",
+    "eligible_eq_symbols_scanned": 1435,
+    "qualifying_activity_rows": 515,
+    "other_nse_rows": 302
   },
   "rows": [
     {
@@ -2459,35 +2459,6 @@
       "source": "NSE CM-UDiFF Common Bhavcopy Final",
       "as_of": "2026-12-24",
       "missing_fields": []
-    },
-    {
-      "symbol": "BUTTERFLY",
-      "category": "अन्य NSE",
-      "new_discovery": true,
-      "activity_days": 0,
-      "price": 562.15,
-      "change_pct": -0.75,
-      "oi_change_pct": null,
-      "futures_change_pct": null,
-      "futures_expiry": null,
-      "delivery_pct": 88.77,
-      "delivery_qty": 4745,
-      "delivery_avg_pct_20": 64.12,
-      "volume": 5345,
-      "average_volume_20": 5416.2,
-      "average_volume_sessions": 20,
-      "volume_ratio": 0.99,
-      "signal": "DELIVERY WATCH",
-      "strength": "WATCH",
-      "evidence": [
-        "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 24.6 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
-      ],
-      "deal_evidence": [],
-      "source": "NSE CM-UDiFF Common Bhavcopy Final",
-      "as_of": "2026-12-24",
-      "missing_fields": [
-        "Futures OI लागू नहीं"
-      ]
     },
     {
       "symbol": "JYOTISTRUC",
@@ -11607,35 +11578,6 @@
       ]
     },
     {
-      "symbol": "SUNSHINE",
-      "category": "अन्य NSE",
-      "new_discovery": true,
-      "activity_days": 0,
-      "price": 333.8,
-      "change_pct": -9.99,
-      "oi_change_pct": null,
-      "futures_change_pct": null,
-      "futures_expiry": null,
-      "delivery_pct": 100.0,
-      "delivery_qty": 16547,
-      "delivery_avg_pct_20": 43.63,
-      "volume": 16547,
-      "average_volume_20": 412036.55,
-      "average_volume_sessions": 20,
-      "volume_ratio": 0.04,
-      "signal": "DELIVERY WATCH",
-      "strength": "WATCH",
-      "evidence": [
-        "Delivery % अपने उपलब्ध पिछले सत्रों के औसत से 56.4 प्रतिशत-अंक अधिक; यह खरीददार की पहचान नहीं बताता"
-      ],
-      "deal_evidence": [],
-      "source": "NSE CM-UDiFF Common Bhavcopy Final",
-      "as_of": "2026-12-24",
-      "missing_fields": [
-        "Futures OI लागू नहीं"
-      ]
-    },
-    {
       "symbol": "APCOTEXIND",
       "category": "अन्य NSE",
       "new_discovery": true,
@@ -15140,36 +15082,6 @@
       ]
     },
     {
-      "symbol": "CONTROLPR",
-      "category": "अन्य NSE",
-      "new_discovery": true,
-      "activity_days": 2,
-      "price": 626.9,
-      "change_pct": 2.47,
-      "oi_change_pct": null,
-      "futures_change_pct": null,
-      "futures_expiry": null,
-      "delivery_pct": 55.8,
-      "delivery_qty": 18841,
-      "delivery_avg_pct_20": 64.79,
-      "volume": 33764,
-      "average_volume_20": 22249.3,
-      "average_volume_sessions": 20,
-      "volume_ratio": 1.52,
-      "signal": "EARLY BUYING WATCH",
-      "strength": "EARLY",
-      "evidence": [
-        "भाव सकारात्मक",
-        "20 उपलब्ध पिछले सत्रों के औसत से कम-से-कम 1.5 गुना कैश वॉल्यूम"
-      ],
-      "deal_evidence": [],
-      "source": "NSE CM-UDiFF Common Bhavcopy Final",
-      "as_of": "2026-12-24",
-      "missing_fields": [
-        "Futures OI लागू नहीं"
-      ]
-    },
-    {
       "symbol": "IMAGICAA",
       "category": "अन्य NSE",
       "new_discovery": true,
@@ -15263,8 +15175,8 @@
   ],
   "strength_summary": {
     "STRONG": 3,
-    "WATCH": 403,
-    "EARLY": 112
+    "WATCH": 401,
+    "EARLY": 111
   },
   "strong_diagnostics": {
     "rule": "LONG BUILD-UP plus same-session NSE disclosed BUY, or SHORT BUILD-UP plus same-session NSE disclosed SELL",
