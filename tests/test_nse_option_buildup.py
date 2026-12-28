@@ -115,6 +115,33 @@ class NSEOptionBuildupTests(unittest.TestCase):
         self.assertIn("आधिकारिक NSE ट्रेडिंग कैलेंडर", result["reason"])
         self.assertNotIn("display_snapshot", result)
 
+    def test_exchange_holiday_gap_does_not_stale_expected_latest_session(self):
+        old = [
+            self._contract("2026-12-29", "CE", 26000, 100, 1000),
+            self._contract("2026-12-29", "PE", 26000, 100, 1000),
+        ]
+        new = [
+            self._contract("2026-12-29", "CE", 26000, 110, 1200),
+            self._contract("2026-12-29", "PE", 26000, 90, 1300),
+        ]
+        archive = {"records": [
+            {"date": "2026-12-23", "option_contracts": {"NIFTY": {"contracts": old}}},
+            {"date": "2026-12-24", "option_contracts": {"NIFTY": {"contracts": new}}},
+        ]}
+        # 25 Dec is an exchange holiday; 26-27 Dec are the weekend.
+        # On 28 Dec before the new EOD file is published, 24 Dec is still
+        # the expected latest completed NSE session and must remain usable.
+        result = build_option_buildup_diagnostic(
+            archive, "NIFTY", as_of_date="2026-12-28",
+            expected_source_date="2026-12-24", max_age_days=3,
+            min_matched_contracts=1
+        )
+        self.assertTrue(result["available"])
+        self.assertEqual(result["source_date"], "2026-12-24")
+        self.assertEqual(result["matched_contracts"], 2)
+        self.assertEqual(result["classified_contracts"], 2)
+        self.assertIsNone(result["reason"])
+
     def test_unavailable_when_archive_stale_or_insufficient(self):
         archive = {"records": [
             {"date": "2026-11-06", "option_contracts": {"BANKNIFTY": {"contracts": [
