@@ -228,7 +228,11 @@ def build_option_buildup_diagnostic(archive, symbol, as_of_date=None,
             unavailable["display_status"] = "STALE"
         return unavailable
     as_of = _date(as_of_date) if as_of_date else dt.date.today()
-    if as_of and (as_of - current_date).days > max_age_days:
+    # When the caller supplies the exchange-calendar-derived expected session,
+    # equality above is the authoritative freshness check. Calendar-day age
+    # would incorrectly stale a valid Thursday close after a Friday holiday
+    # and weekend (or any longer exchange closure).
+    if expected is None and as_of and (as_of - current_date).days > max_age_days:
         unavailable["source_date"] = current_date.isoformat()
         unavailable["reason"] = "सबसे नया NSE EOD डेटा पुराना है"
         return unavailable
