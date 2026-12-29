@@ -27366,8 +27366,8 @@
         "score": -2
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "sentiment",
+    "next_change": -0.38
   },
   {
     "key": "2026-12-27|ADANIPORTS|div",
@@ -27618,8 +27618,8 @@
         "score": 2
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "price",
+    "next_change": -3.01
   },
   {
     "key": "2026-12-28|BITCOIN|div",
@@ -27702,8 +27702,8 @@
         "score": 0
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "sentiment",
+    "next_change": -0.38
   },
   {
     "key": "2026-12-28|ADANIPORTS|div",
@@ -27870,8 +27870,8 @@
         "score": 0
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "sentiment",
+    "next_change": -0.23
   },
   {
     "key": "2026-12-28|DJI|div",
@@ -27912,8 +27912,8 @@
         "score": -1
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "sentiment",
+    "next_change": -0.11
   },
   {
     "key": "2026-12-28|GOLD|div",
@@ -27954,8 +27954,8 @@
         "score": 2
       }
     ],
-    "outcome": null,
-    "next_change": null
+    "outcome": "price",
+    "next_change": -0.77
   },
   {
     "key": "2026-12-28|NIFTY|div",
@@ -28208,5 +28208,89 @@
     ],
     "outcome": "price",
     "next_change": 0.66
+  },
+  {
+    "key": "2026-12-29|SENSEX|div",
+    "date": "2026-12-29",
+    "instrument": "SENSEX",
+    "score": -1.1,
+    "price_change": 0.41,
+    "sentiment_up": false,
+    "headlines": [
+      {
+        "title": "BT Closing Bell: Sensex, Nifty end higher; key triggers to watch in final week of 2026",
+        "source": "Business Today",
+        "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOUzZrN0lfeEtrS19GWEdvRG5tbm1oZ0lJR2lMc3g0V21nem14OTJ0WkE4dWMtZ3RUN3JoZFdWOUpCaXd4MkZ3NkdaSnJYM3dLaFhQWGgzS0RmaUh3QnZwSGNSRzQ2V0o1bTVUTDBxWUl5bU0wSUgyWDRLY2g2SF90T19zLUNwU0ZpQlhLQmFCeGlOaWJEMFJHQW5rYUtQWjFiY2FPZUYxU3JUbGkyYTN5aEg5bERwcWY0NlNrTWN6ckFRNE5LcU9nN29EWnN3MGJadDVEOVRwRFFjU21tRU9ic2xVZkoyUdIB6wFBVV95cUxNV2RGaW9JblZuYnhhQmRkTEhJRWhORjNEM3RmWWVObjBmLUdQei1XUjIxSkZydk1WS1BscWc0bUdyVkE4UllaMzFmV1BHbS1BYmMzWWZqbmhPVC0zLVd1NVVRb3loRlNFVHVPZWdvdmtsRTdocFFOb1FHVjhlNGlKTUZRSlpDd2VlYzQxeDZlT2ozUVRKRzVpSXk2LUdCUTE4U3RMRWRlSHZZTXpsSl8teUEzS2l0amdDSzNNc3BXZlZZbzNkN0JEYW1rejZFTnI0enRTRW1FRDlIamNOenhjVUFLVG5ublltNjZJ?oc=5",
+        "score": 1
+      },
+      {
+        "title": "Nifty and Sensex in 2026: Major Market Events That Shaped D-Street",
+        "source": "Outlook Money",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOaGp5N2UzNUJFMHJ4QUhNMEN5QXpTR2NwS0xVaFVkWE4zWGRfZVVmYTZIUXRSN19TRlV4YVd0VkVMUTJZOGYtd1laWXN2RklIU0ZjQWdocVFhRU8xUS01eldMck9lakZDd0hvREtYZ2gwRHEwdkI0ZExnYVRDNHFvLWF5QUNNQ3U4UWgtYUFlN0NzOG9UcjJqMU9XZGlkb3JucTFV0gGwAUFVX3lxTFByWXNLR1puMURkV1pIYVZSSk9IcW1mRTZsNExvdDlfeDU3Z0hOZ2lDYl81R1A5dlBHdEhvcDlSS1owQlMzQ3ZyX2xBSUZleGZtWXh5Nm9OTEprcTU2MHVOUGctZkFjLWFzWHdWM1BjRG9vT3pvX3RXd2FWeTlqVi1iUHE5S3REM2hLdzRrMEtuaGlWRUZPejRxOG91QWZsTnJQTEtqVExGRU9MYmZveXc0?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Sensex Today Tanks 786 Points | Nifty Below 25,300 | 2 Reasons Why Indian Share Markets Are Falling",
+        "source": "Equitymaster",
+        "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNaVpqR1c1LVZZUFV1WE9RS1k4ZUh5cmZHdmxld2Q3SGdNbDRoaUZXeVZzckVUSDR6MFhWcmtTUW12bDBJVUpWUElQTWpPcHFNU09FTHVnTnFESkdZLUxpdkJLRGg3MEUtc1hGbHBNamN0REJPekgzRmxDbFFKc0l2Y2Z2Z1BGYTVtZ2pReVRpblBwY0FlZ0pma1VnYTBCX1FNcmg2b3ZUckM1RTB3QVBEcDdYWGlBajl6MjBBLVljbGNHVUE0cldiVzFlZ0NCT3ZRNkdYX2RYTHltRk1CNHZWREJrQzFVeHRLekMtbWhn?oc=5",
+        "score": -1
+      },
+      {
+        "title": "24 December, 2026 Stock Market Updates: Sensex in green, Nifty near 25,500 amid positive global cues",
+        "source": "India TV News",
+        "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPanNyWEVRcExCY3NLTXNIVW9abkxzQWxfV0dnMFBUZ25odTBJa1VXWjUxTVk0MDgtNENkWmExdlIzckJOS0F6bzNPcnQ4MnlvT2lrQ21VOE1nMERhWVpiVXdzbm4tVVp5TURfXzJna2ZQVW4wbTR2QnBoWVlUeEhPLXFYRGZFRlBtQ1h5cGZRYWhJMVgyNjdlVUpEYll6c2hubVNrNG52N3lDam82TDlLVnMwcFN4NGVicC1rREFscWlUeDNrbjE1VDZmZDhrWmd6b2VWVThMd0NSXzNOQjMzRUNEQXVjbC1LNDBNcGQ2RldxMmPSAfgBQVVfeXFMUHNqTW11d2t0a0JzOG1oSGVSY0djLW9iU1ZKcGxJNDF2Z2w1SW9XRGpPb0JBNVMzR0lCa0RlWFFEUXUwQk9qQ1hKbHhUaTZpQmJOUWVPSjdMY0ItbzNwZFdjR3dQRHNFdGpQSFZoaGp3MlhpRlk2WEppM3l5eVlOMU1RdEE3ZV9JREpxeWV6VU92R1hxb2g1QVJkTnFIbjdSV18xVjFUN3daNi0yV2VyQUl4Qjhra01tcmhOOGRuSmlOVFNtZHBTdkR3SnRTdVp2RjIxQTBnMlhxdENrR3M0WkJHOUwwOUlpMTl2Nm1WaEdkbnZFSXphZDY?oc=5",
+        "score": 0
+      },
+      {
+        "title": "India-US Trade Deal Fails to Lift Sensex and Nifty Despite Tariff Relief and $500 Billion Trade Target",
+        "source": "Kotak Neo",
+        "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNOWlheWJiODUwQXE4a0hoUV94aGZRRGJ5SkduN2I2OU1FbmtwUUZhZVUwYzNtenhfUGlCemZlWEJMWVNvT2RGWlJ3NmlqRE15NExUQXBCNE9fLWc2bUZVdE5qWVJIb1VhVXBXeG9JMGZ4NDdocmFVY3B5aXZfbVpzMUE1Y1ZFTl9fblVWcXUwTTVmYWZFR1JlZFFMS0QxNG9tTmZNVFhrZkNBSTA1ZGw2b2hwS0xkYk1McTZOZTJUTHlfTGx0QjMyd1BtenBadW1pY1JfVkV1MWRpdUNI?oc=5",
+        "score": 0
+      }
+    ],
+    "outcome": null,
+    "next_change": null
+  },
+  {
+    "key": "2026-12-29|CRUDEOIL|div",
+    "date": "2026-12-29",
+    "instrument": "CRUDEOIL",
+    "score": 1.9,
+    "price_change": -3.01,
+    "sentiment_up": true,
+    "headlines": [
+      {
+        "title": "MCX Gold and Silver Fall, Crude Oil Gains in Evening Trade",
+        "source": "alivenews.co.in",
+        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZVg1Z1RVU3E2aW00WEc4MTNpWk5TOUc3OFlYdUZ0SUJxZkpqTF9BMDNFcXVtanB1dHdGaF9Ua0pONU5HMzNDdzJHODg4eEQ2Sk9TR1ZUbVBOOHg3MTVVN0ZLRG1JaTg1MThfcEI3Qml5V0h0b1lzbmFOS0VBeTk3SA?oc=5",
+        "score": 0
+      },
+      {
+        "title": "Crude oil futures rise tracking global trends",
+        "source": "DD India",
+        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOaG1QQ2RMdTBEdmxDTUJNNmJMbHFqdFBGUXVycXl1U0tyaDBLNnJpeW1NTmRqTFpzOU5lQ3ZrcER2M1c5YWNlZUhoN0ltUVp3LVJiYnpqV0RCYXg4cW1pYURjbEh5ckdZV1ZINW1KaDlHaU9MdWxjLVI3bUhLUkNGVWpTeTQ?oc=5",
+        "score": 1
+      },
+      {
+        "title": "Gold and Silver Futures Retreat on MCX Amid Profit-Booking; Crude Oil Advances, Natural Gas Plunges Over 4%",
+        "source": "Hindusthan Samachar English",
+        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTmlOUC1pbkVOdWwwLTk3R1NXa3RNSGltZ0RqTVBUNnZmRG5ab25oeE41VUNmeExTdXBZMHdpazlCY2kwZGJnNVZvcThWTzg2NnFiR1JvZ2dPYUs5WGEzSlVWaWF1cDdMVmJOanUzNk9qMFk4TmpaZ2hUQUM2anlRdmpzRmc3VURhWk5jWkdR?oc=5",
+        "score": -1
+      },
+      {
+        "title": "Crude Oil Futures Fall Amid Muted Demand",
+        "source": "Rediff MoneyWiz",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQcDhwNU00c3hyYV9EUEtFUFlBcG5NdElleXNiZzFqb1lvZWdGMWkzTUhWbi14clJoX1BGLWJOcUJUVElyb0R5UklISVFiUi1DemFXNkhSNWRQNjAxSEJKTmMxbkpJNU9XVy1uZ1lrcnV1OWpvdHJjalhmSW9UUUtKNTdRWnltRzBPOTh4cHVnak5XMVFQY29z0gGcAUFVX3lxTE5PYkJ5UFIxTVV0M2ttZTNjOXRDZER2b01icTFBS28xY0tPNVRic3Vmak1zTzBxc3BNN0x0UzVaaUxoTThid0VYczhxLUw0X0hIYXVHczF5dVliQ0FUcERZdEVnMzZVN2dKTHJrY3VzalczSTdSUkpldk5ZbnFBbnJtWmxEX3llZTloelR2RUw0QXVvS2wxcWdwNDNsMg?oc=5",
+        "score": -1
+      },
+      {
+        "title": "Crude oil futures rise on fresh buying, supply concerns",
+        "source": "ET EnergyWorld",
+        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNUxabnZFMWdHVHZRR3VBemdZZnREc1JMWjJpQXpHbWFBbGZ0OG9uWkhkT0ItVGtRRU9lRUp4N1lHY1I3eks1Zi1IUmNFOGpYTlFwVDY2emJVUV9lVWtyVDJyOVNCa0JoaVZRa0xEaG16dmVpWGhYQzltZGo4ZXBwUzRhejBoSFhSXzJTX2llbUVfemd5YWI0X1E0cXItMGNpLVlXY0lSOFdKVTdjQzQyVmJySTVwZjRKUjRpcms4b09qVmPSAcgBQVVfeXFMUFVvOE82c1cyS0N3SUlDZ3FkNU5sNGJ0SEVibXk4cWxqMkhQOG9qUkJhaGdFS2lTcWNKQXFfNnhmQlV0UDRnSFBuaFg3b2x2dGVOLXBNemdycXpkTE16YmozWWVMQmduWTA3cl9jd1VVckR1OEJxaDFrRnBWUVMwQk90NVN0TEFudTJaVU84aFJLMlhmbVM4Q0Nhd0RMNEhxc2pKUlpxNjRrbUNtTktMOGo0NTBYX3JKcDhVaUhUdzZlM2t1Rk8xQlg?oc=5",
+        "score": 2
+      }
+    ],
+    "outcome": null,
+    "next_change": null
   }
 ]
