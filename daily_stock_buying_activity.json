@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T15:12:21+05:30",
+  "generated_at": "2026-12-29T23:36:55+05:30",
   "as_of": "2026-12-28",
   "source": "NSE India official CM-UDiFF Common Bhavcopy Final",
   "universe": {
     "fno_symbols_in_master": 217,
     "nse_eq_symbols_scanned": 3036,
     "eligible_universe_filter_applied": true,
-    "eligible_universe_symbols": 1435,
-    "eligible_universe_generated_at": "2026-12-29T09:41:53+00:00",
-    "eligible_eq_symbols_scanned": 1435,
-    "qualifying_activity_rows": 499,
-    "other_nse_rows": 285
+    "eligible_universe_symbols": 1436,
+    "eligible_universe_generated_at": "2026-12-29T18:06:24+00:00",
+    "eligible_eq_symbols_scanned": 1436,
+    "qualifying_activity_rows": 500,
+    "other_nse_rows": 286
   },
   "rows": [
     {
@@ -3709,6 +3709,100 @@
       "source": "NSE CM-UDiFF Common Bhavcopy Final",
       "as_of": "2026-12-28",
       "missing_fields": []
+    },
+    {
+      "symbol": "SHALPAINTS",
+      "category": "अन्य NSE",
+      "new_discovery": true,
+      "activity_days": 0,
+      "price": 115.52,
+      "change_pct": 9.99,
+      "oi_change_pct": null,
+      "futures_change_pct": null,
+      "futures_expiry": null,
+      "delivery_pct": 37.41,
+      "delivery_qty": 5179569,
+      "delivery_avg_pct_20": 18.41,
+      "volume": 13846342,
+      "average_volume_20": 17205175.4,
+      "average_volume_sessions": 20,
+      "volume_ratio": 0.8,
+      "signal": "DISCLOSED DEAL ACTIVITY WATCH",
+      "strength": "WATCH",
+      "evidence": [
+        "NSE की उसी तारीख की disclosed deal report में सौदा दर्ज"
+      ],
+      "deal_evidence": [
+        {
+          "date": "2026-12-28",
+          "kind": "Bulk",
+          "side": "BUY",
+          "client": "FIELDKRAFT TRADING PRIVATE LIMITED",
+          "quantity": 75000,
+          "price": 115.53
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "Bulk",
+          "side": "SELL",
+          "client": "FIELDKRAFT TRADING PRIVATE LIMITED",
+          "quantity": 733969,
+          "price": 113.83
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "Bulk",
+          "side": "SELL",
+          "client": "HRTI PRIVATE LIMITED",
+          "quantity": 383176,
+          "price": 113.73
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "Bulk",
+          "side": "BUY",
+          "client": "HRTI PRIVATE LIMITED",
+          "quantity": 1751446,
+          "price": 114.67
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "Bulk",
+          "side": "BUY",
+          "client": "INVENTURE GROWTH & SECURITIES LTD",
+          "quantity": 2545421,
+          "price": 114.41
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "Bulk",
+          "side": "SELL",
+          "client": "INVENTURE GROWTH & SECURITIES LTD",
+          "quantity": 2640313,
+          "price": 114.84
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "Bulk",
+          "side": "SELL",
+          "client": "SEJALBEN RAKESHKUMAR RATHOD",
+          "quantity": 880000,
+          "price": 115.53
+        },
+        {
+          "date": "2026-12-28",
+          "kind": "Bulk",
+          "side": "SELL",
+          "client": "VENUS INVESTMENTS VCC - VENUS STELLAR FUND",
+          "quantity": 900000,
+          "price": 115.53
+        }
+      ],
+      "source": "NSE CM-UDiFF Common Bhavcopy Final",
+      "as_of": "2026-12-28",
+      "missing_fields": [
+        "Futures OI लागू नहीं"
+      ]
     },
     {
       "symbol": "PRIMESECU",
@@ -14895,7 +14989,7 @@
   ],
   "strength_summary": {
     "STRONG": 0,
-    "WATCH": 411,
+    "WATCH": 412,
     "EARLY": 88
   },
   "strong_diagnostics": {
