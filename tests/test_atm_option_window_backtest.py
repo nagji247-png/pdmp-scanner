@@ -74,7 +74,9 @@ class ATMOptionWindowBacktestTests(unittest.TestCase):
             ]
         result = score_window(previous, current, "NIFTY", 24500, 5)
         self.assertFalse(result["available"])
-        self.assertEqual(result["reason"], "non_contiguous_strike_ladder")
+        self.assertEqual(result["reason"], "incomplete_contract_pair")
+        self.assertTrue(any(row["strike"] == 24500 and row["availability"] == "MISSING_BOTH"
+                            for row in result["missing_contracts"]))
 
     def test_incomplete_strike_coverage_fails_closed(self):
         previous = make_record("2026-11-16", "2026-11-24")
@@ -86,6 +88,9 @@ class ATMOptionWindowBacktestTests(unittest.TestCase):
         result = score_window(previous, current, "NIFTY", 24500, 10)
         self.assertFalse(result["available"])
         self.assertEqual(result["reason"], "incomplete_contract_pair")
+        self.assertTrue(any(row["strike"] == 24500 and row["side"] == "PE"
+                            and row["availability"] == "MISSING_CURRENT"
+                            for row in result["missing_contracts"]))
 
     def test_missing_leg_does_not_shift_or_expand_the_listed_strike_window(self):
         previous = make_record("2026-11-16", "2026-11-24")
@@ -109,6 +114,23 @@ class ATMOptionWindowBacktestTests(unittest.TestCase):
 
         self.assertFalse(result["available"])
         self.assertEqual(result["reason"], "incomplete_contract_pair")
+
+
+    def test_expected_grid_is_preserved_when_both_sides_of_a_strike_are_absent(self):
+        previous = make_record("2026-11-16", "2026-11-24")
+        current = make_record("2026-11-17", "2026-11-24", 1, 10)
+        for record in (previous, current):
+            record["option_contracts"]["NIFTY"]["contracts"] = [
+                row for row in record["option_contracts"]["NIFTY"]["contracts"]
+                if row["strike"] != 24500
+            ]
+        result = score_window(previous, current, "NIFTY", 24500, 5)
+        self.assertFalse(result["available"])
+        self.assertEqual(result["expected_contract_count"], 22)
+        self.assertEqual(result["missing_contract_count"], 2)
+        self.assertEqual({row["availability"] for row in result["missing_contracts"]}, {"MISSING_BOTH"})
+        self.assertEqual(result["selected_strikes"], [24200, 24250, 24300, 24350, 24400, 24450,
+                                                       24500, 24550, 24600, 24650, 24700])
 
     def test_unclassified_contracts_report_zero_premium_and_zero_oi_reasons(self):
         previous = make_record("2026-11-16", "2026-11-24")
