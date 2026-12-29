@@ -1,0 +1,37 @@
+name: EOD OI ATM Incremental Holdout
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "eod_oi_atm_incremental_value.py"
+      - "tests/test_eod_oi_atm_incremental_value.py"
+      - "atm_option_window_backtest.py"
+      - "provisional_component_scoring.py"
+      - "nse_index_option_oi.json"
+      - "nse_index_close_archive.json"
+      - ".github/workflows/eod-oi-atm-incremental-holdout.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_eod_oi_atm_incremental_value.py' -v
+      - name: Run chronological incremental-value evaluation
+        run: python eod_oi_atm_incremental_value.py --out eod_oi_atm_incremental_value_report.json
+      - name: Upload research report
+        uses: actions/upload-artifact@v4
+        with:
+          name: eod-oi-atm-incremental-value
+          path: eod_oi_atm_incremental_value_report.json
+          if-no-files-found: error
+          retention-days: 30
