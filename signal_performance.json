@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:47:00+05:30",
+  "updated_at": "2026-12-29T09:23:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -141367,16 +141367,291 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-29|Services|BEARISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Services",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-29",
+      "signal_time_ist": "2026-12-29T09:23:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "ADANIPORTS": 1828.0
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 0,
+        "decliners": 1,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-29|Services|BEARISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Services",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-29",
+      "signal_time_ist": "2026-12-29T09:23:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "ADANIPORTS": 1828.0
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 0,
+        "decliners": 1,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-29|Healthcare|BULLISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Healthcare",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-29",
+      "signal_time_ist": "2026-12-29T09:23:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "APOLLOHOSP": 9496.5
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-29|Healthcare|BULLISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Healthcare",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-29",
+      "signal_time_ist": "2026-12-29T09:23:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "APOLLOHOSP": 9496.5
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-29|Oil, Gas & Consumable Fuels|BEARISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Oil, Gas & Consumable Fuels",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-29",
+      "signal_time_ist": "2026-12-29T09:23:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "COALINDIA": 381.95,
+        "RELIANCE": 1222.7
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 0,
+        "decliners": 2,
+        "coverage": 2,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-29|Oil, Gas & Consumable Fuels|BEARISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Oil, Gas & Consumable Fuels",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-29",
+      "signal_time_ist": "2026-12-29T09:23:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "COALINDIA": 381.95,
+        "RELIANCE": 1222.7
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 0,
+        "decliners": 2,
+        "coverage": 2,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-29|Automobile and Auto Components|BULLISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Automobile and Auto Components",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-29",
+      "signal_time_ist": "2026-12-29T09:23:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "EICHERMOT": 8459.0
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-29|Automobile and Auto Components|BULLISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Automobile and Auto Components",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-29",
+      "signal_time_ist": "2026-12-29T09:23:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "EICHERMOT": 8459.0
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-29|Metals & Mining|BEARISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Metals & Mining",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-29",
+      "signal_time_ist": "2026-12-29T09:23:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "HINDALCO": 913.95
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 0,
+        "decliners": 1,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-29|Metals & Mining|BEARISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Metals & Mining",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-29",
+      "signal_time_ist": "2026-12-29T09:23:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "HINDALCO": 913.95
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 0,
+        "decliners": 1,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-29|HDFCBANK|BULLISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "HDFCBANK",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-29",
+      "signal_time_ist": "2026-12-29T09:23:00+05:30",
+      "entry_price": 858.45,
+      "member_prices": {},
+      "source": "NSE India direct quote API",
+      "details": {
+        "kind": "watch",
+        "change_pct": 0.1,
+        "positive_news": 2,
+        "negative_news": 0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
     "MARKET ACTIVITY RADAR": {
-      "total": 500,
+      "total": 505,
       "correct": 115,
       "incorrect": 135,
       "flat": 14,
       "unverified": 211,
-      "pending": 25,
+      "pending": 30,
       "accuracy_pct": 46.0,
       "average_profit_pct": 0.8118,
       "average_loss_pct": 0.8246,
@@ -141385,12 +141660,12 @@
       "sample_size": 264
     },
     "LATEST ACTIVITY ALERTS": {
-      "total": 437,
+      "total": 438,
       "correct": 70,
       "incorrect": 73,
       "flat": 2,
       "unverified": 270,
-      "pending": 22,
+      "pending": 23,
       "accuracy_pct": 48.95,
       "average_profit_pct": 4.6592,
       "average_loss_pct": 2.6831,
@@ -141399,12 +141674,12 @@
       "sample_size": 145
     },
     "SECTOR ACTIVITY": {
-      "total": 500,
+      "total": 505,
       "correct": 115,
       "incorrect": 135,
       "flat": 14,
       "unverified": 211,
-      "pending": 25,
+      "pending": 30,
       "accuracy_pct": 46.0,
       "average_profit_pct": 0.8118,
       "average_loss_pct": 0.8246,
