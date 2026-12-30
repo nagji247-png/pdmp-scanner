@@ -2142,7 +2142,7 @@ function renderTrends(t, combinedMood) {
   const scoreDetails = `
     <details class="trends-details">
       <summary><span class="details-toggle-label"> विवरण खोलें</span></summary>
-      <div class="sub" style="margin-top:8px">${recovered ? "यह मूल 16 दिसंबर Manual scan से पुनर्प्राप्त 35-keyword aggregate है: 16 bullish, 16 bearish और 3 neutral शब्दों के कुल प्रतिशत।" : "यहाँ दिखे तीन-भाग प्रतिशत: पुराना तीन-भाग Trends mix 50% + दोनों सवालों की रुचि 50%। CROWD TRAP DETECTOR में अलग दिशात्मक 50/50 गणना है।"}</div>
+      <div class="sub" style="margin-top:8px">${recovered ? "यह मूल 16 दिसंबर Manual scan से पुनर्प्राप्त 35-keyword aggregate है: 16 bullish, 16 bearish और 3 neutral शब्दों के कुल प्रतिशत।" : "यहाँ दिखे तीन-भाग प्रतिशत: 35-keyword स्कैन में दो शून्य-भार वाले सवालों को हटाकर शेष 16 bullish, 16 bearish और 1 neutral शब्दों का योग। CROWD TRAP DETECTOR में अलग दिशात्मक गणना है।"}</div>
       ${recovered ? '<div class="sub" style="margin-top:5px">Individual keyword values और दोनों सवालों के indices उस run के रिकॉर्ड में सुरक्षित नहीं मिले; इसलिए उन्हें नहीं दिखाया जा रहा।</div>' : '<div class="sub" style="margin-top:5px">Crowd Bull % का आधार अलग है: केवल BULLISH + BEARISH। इसलिए Crowd Bull % और इस तीन-भाग विभाजन की सीधे तुलना न करें।</div>'}
       <div class="sub" style="margin-top:5px">स्रोत: Google Trends · सापेक्ष खोज-रुचि; वास्तविक लोगों की गिनती नहीं। ${trendSourceTime ? "स्रोत समय: "+esc(istTime(displayTrendSourceTime))+" IST" : "स्रोत समय उपलब्ध नहीं"}</div>
     </details>`;
