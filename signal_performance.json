@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T12:07:00+05:30",
+  "updated_at": "2026-12-30T12:46:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -145894,16 +145894,91 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-30|Oil, Gas & Consumable Fuels|BEARISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Oil, Gas & Consumable Fuels",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-30",
+      "signal_time_ist": "2026-12-30T12:46:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "COALINDIA": 382.0,
+        "RELIANCE": 1221.0
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 0,
+        "decliners": 1,
+        "coverage": 2,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-30|Oil, Gas & Consumable Fuels|BEARISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Oil, Gas & Consumable Fuels",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-30",
+      "signal_time_ist": "2026-12-30T12:46:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "COALINDIA": 382.0,
+        "RELIANCE": 1221.0
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 0,
+        "decliners": 1,
+        "coverage": 2,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2026-12-30|HINDALCO|BEARISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "HINDALCO",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-30",
+      "signal_time_ist": "2026-12-30T12:46:00+05:30",
+      "entry_price": 885.0,
+      "member_prices": {},
+      "source": "NSE India direct quote API",
+      "details": {
+        "kind": "watch",
+        "change_pct": -1.85,
+        "positive_news": 0,
+        "negative_news": 0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
     "MARKET ACTIVITY RADAR": {
-      "total": 529,
+      "total": 530,
       "correct": 120,
       "incorrect": 145,
       "flat": 14,
       "unverified": 221,
-      "pending": 29,
+      "pending": 30,
       "accuracy_pct": 45.28,
       "average_profit_pct": 0.8034,
       "average_loss_pct": 0.8094,
@@ -145912,12 +145987,12 @@
       "sample_size": 279
     },
     "LATEST ACTIVITY ALERTS": {
-      "total": 458,
+      "total": 459,
       "correct": 73,
       "incorrect": 76,
       "flat": 2,
       "unverified": 278,
-      "pending": 29,
+      "pending": 30,
       "accuracy_pct": 48.99,
       "average_profit_pct": 5.2154,
       "average_loss_pct": 2.6735,
@@ -145926,12 +146001,12 @@
       "sample_size": 151
     },
     "SECTOR ACTIVITY": {
-      "total": 529,
+      "total": 530,
       "correct": 120,
       "incorrect": 145,
       "flat": 14,
       "unverified": 221,
-      "pending": 29,
+      "pending": 30,
       "accuracy_pct": 45.28,
       "average_profit_pct": 0.8034,
       "average_loss_pct": 0.8094,
