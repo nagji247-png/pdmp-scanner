@@ -912,6 +912,7 @@ function card(name, d, participantOI, observedAt, indexScoreMethod = null) {
   let displayScore15 = mainIndexScore && Number.isFinite(shownScore) ? shownScore * 1.5 : null;
   if (mainIndexScore && indexScoreMethod && indexScoreMethod.mode === "news_trends_70_30"
     && indexScoreMethod.crowd_source_valid === true && indexScoreMethod.crowd_included === true
+    && d.headline_score != null && indexScoreMethod.crowd_net_score != null
     && Number.isFinite(Number(d.headline_score)) && Number.isFinite(Number(indexScoreMethod.crowd_net_score))) {
     const weights = indexScoreMethod.normalized_weights_pct || indexScoreMethod.weights || {};
     const newsWeight = Number(weights.news);
@@ -3657,7 +3658,7 @@ async function load() {
     loadHistory().then(history => {
       scoreHistory = history;
       if (lastRenderedDashboardData === dashboardDataForHistory) {
-        renderInstruments(data.instruments, data.participant_oi, data.updated);
+        renderInstruments(data.instruments, data.participant_oi, data.updated, data.index_score_method);
       }
     });
     lastRenderedDashboardData = dashboardDataForHistory;
