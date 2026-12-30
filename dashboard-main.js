@@ -67,6 +67,13 @@ function scoreClass(s) {
   return s > 0 ? "pos" : s < 0 ? "neg" : "zero";
 }
 
+function indicatorSignalStyle(label) {
+  const value = String(label || "");
+  if (/bullish divergence/i.test(value)) return "color:#2ecc71;font-weight:800";
+  if (/bearish divergence/i.test(value)) return "color:#e74c3c;font-weight:800";
+  return "";
+}
+
 function ageText(h) {
   if (h == null) return "";
   if (h < 1) return "अभी";
@@ -926,6 +933,13 @@ function card(name, d, participantOI, observedAt, indexScoreMethod = null) {
   const divergenceScore = crudeFinalScore != null
     ? crudeFinalScore : (d.headline_score != null ? d.headline_score : d.score);
   let [cls, label] = classify(shownScore);
+  if (mainIndexScore && displayScore15 != null && displayScore15 >= 7) {
+    cls = "bull";
+    label = "EXTREMELY BULLISH";
+  } else if (mainIndexScore && displayScore15 != null && displayScore15 <= -7) {
+    cls = "bear";
+    label = "EXTREMELY BEARISH";
+  }
   const color = cls === "bull" ? "#2ecc71" : cls === "bear" ? "#e74c3c" : "#f1c40f";
   const hasChange = d.change_pct != null && Number.isFinite(Number(d.change_pct));
   // When USDINR falls back to a dated Frankfurter reference, show its own
@@ -1039,7 +1053,7 @@ function card(name, d, participantOI, observedAt, indexScoreMethod = null) {
       : "";
   const indicatorSignals = Array.isArray(d.indicator_signals) ? d.indicator_signals : [];
   const detailSignals = indicatorSignals.map(signal =>
-    '<div class="div">' + esc(signal.label) + '</div>' +
+    '<div class="div" style="' + indicatorSignalStyle(signal.label) + '">' + esc(signal.label) + '</div>' +
     (signal.reason ? '<div class="more">' + esc(signal.reason) + '</div>' : '')
   ).join("");
   const technicalDivergenceSignals = indicatorSignals.filter(signal =>
@@ -1047,7 +1061,7 @@ function card(name, d, participantOI, observedAt, indexScoreMethod = null) {
   );
   const compactTechnicalDivergence = technicalDivergenceSignals.map(signal =>
     '<details class="divergence-compact"><summary>' +
-    esc(signal.label || "⚡ Divergence") + ' <span>👁️ विवरण</span></summary>' +
+    '<span style="' + indicatorSignalStyle(signal.label) + '">' + esc(signal.label || "⚡ Divergence") + '</span> <span>👁️ विवरण</span></summary>' +
     '<div class="divergence-full">' + esc(signal.reason || "विस्तृत RSI / candle विवरण उपलब्ध नहीं") + '</div></details>'
   ).join("");
   const detailIndicator = d.indicator_label
