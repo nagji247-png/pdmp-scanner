@@ -937,7 +937,7 @@ function card(name, d, participantOI, observedAt, indexScoreMethod = null) {
   const hasCompactChange = hasChange || hasReferenceChange;
   const sign = hasChange && Number(d.change_pct) > 0 ? "+" : "";
   const sScore = mainIndexScore && displayScore15 != null
-    ? (displayScore15 > 0 ? "+" : "") + displayScore15.toFixed(2) + "/15"
+    ? (displayScore15 > 0 ? "+" : "") + displayScore15.toFixed(2)
     : (shownScore > 0 ? "+" : "") + shownScore;
 
   const allHeads = (d.headlines || []).slice().sort((a, b) => {
