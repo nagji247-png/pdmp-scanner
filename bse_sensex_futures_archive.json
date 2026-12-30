@@ -1152,6 +1152,42 @@
       ],
       "research_only": true,
       "score_eligible": false
+    },
+    {
+      "date": "2026-12-30",
+      "source": "BSE official F&O UDiFF Common Bhavcopy · SENSEX IDF",
+      "source_url": "https://www.bseindia.com/download/Bhavcopy/Derivative/BhavCopy_BSE_FO_0_0_0_20261230_F_0000.CSV",
+      "sha256": "3c92c6bf3bfa34cc31a1b8cea2099111e87c1c51458fc3c00205c182d1dd095e",
+      "captured_at": "2026-12-30T22:32:18+00:00",
+      "contract_count": 3,
+      "contracts": [
+        {
+          "symbol": "SENSEX",
+          "instrument_type": "IDF",
+          "expiry": "2026-12-31",
+          "open_interest": 25920,
+          "change_in_oi": -4200,
+          "close": 81783.3
+        },
+        {
+          "symbol": "SENSEX",
+          "instrument_type": "IDF",
+          "expiry": "2027-01-28",
+          "open_interest": 24650,
+          "change_in_oi": 4225,
+          "close": 82346.5
+        },
+        {
+          "symbol": "SENSEX",
+          "instrument_type": "IDF",
+          "expiry": "2027-02-25",
+          "open_interest": 1900,
+          "change_in_oi": 500,
+          "close": 82813.85
+        }
+      ],
+      "research_only": true,
+      "score_eligible": false
     }
   ]
 }
