@@ -902,12 +902,27 @@ function renderStandaloneStockBasket(b, assetName) {
     '</div>';
 }
 
-function card(name, d, participantOI, observedAt) {
+function card(name, d, participantOI, observedAt, indexScoreMethod = null) {
   const crudeFinal = name === "CRUDEOIL" && d.component_breakdown
     ? d.component_breakdown.final : null;
   const crudeFinalScore = crudeFinal && crudeFinal.status === "available"
     && Number.isFinite(Number(crudeFinal.score)) ? Number(crudeFinal.score) : null;
   const shownScore = crudeFinalScore != null ? crudeFinalScore : Number(d.score);
+  const mainIndexScore = ["NIFTY", "SENSEX", "BANKNIFTY"].includes(name);
+  let displayScore15 = mainIndexScore && Number.isFinite(shownScore) ? shownScore * 1.5 : null;
+  if (mainIndexScore && indexScoreMethod && indexScoreMethod.mode === "news_trends_70_30"
+    && indexScoreMethod.crowd_source_valid === true && indexScoreMethod.crowd_included === true
+    && d.headline_score != null && indexScoreMethod.crowd_net_score != null
+    && Number.isFinite(Number(d.headline_score)) && Number.isFinite(Number(indexScoreMethod.crowd_net_score))) {
+    const weights = indexScoreMethod.normalized_weights_pct || indexScoreMethod.weights || {};
+    const newsWeight = Number(weights.news);
+    const trendsWeight = Number(weights.crowd);
+    if (Number.isFinite(newsWeight) && Number.isFinite(trendsWeight) && newsWeight + trendsWeight > 0) {
+      const combinedScore = (Number(d.headline_score) * newsWeight
+        + Number(indexScoreMethod.crowd_net_score) * trendsWeight) / (newsWeight + trendsWeight);
+      displayScore15 = combinedScore * 1.5;
+    }
+  }
   const divergenceScore = crudeFinalScore != null
     ? crudeFinalScore : (d.headline_score != null ? d.headline_score : d.score);
   let [cls, label] = classify(shownScore);
@@ -921,7 +936,9 @@ function card(name, d, participantOI, observedAt) {
   const compactChangeValue = hasReferenceChange ? Number(d.reference_change_pct) : Number(d.change_pct);
   const hasCompactChange = hasChange || hasReferenceChange;
   const sign = hasChange && Number(d.change_pct) > 0 ? "+" : "";
-  const sScore = (shownScore > 0 ? "+" : "") + shownScore;
+  const sScore = mainIndexScore && displayScore15 != null
+    ? (displayScore15 > 0 ? "+" : "") + displayScore15.toFixed(2) + "/15"
+    : (shownScore > 0 ? "+" : "") + shownScore;
 
   const allHeads = (d.headlines || []).slice().sort((a, b) => {
     const aTime = Date.parse(a && a.published_at || "");
@@ -1932,7 +1949,7 @@ function createGoldForecastCard() {
   }
   return el;
 }
-function renderInstruments(instruments, participantOI, observedAt) {
+function renderInstruments(instruments, participantOI, observedAt, indexScoreMethod = null) {
   const idx = document.getElementById("indexes");
   const stk = document.getElementById("stocks");
   const stkMore = document.getElementById("stocksMore");
@@ -1980,7 +1997,8 @@ function renderInstruments(instruments, participantOI, observedAt) {
         stk.appendChild(stockCard);
       }
     } else if (INDIAN_INDEXES.includes(name)) {
-      idx.appendChild(card(name, d, participantOI, observedAt));
+      idx.appendChild(card(name, d, participantOI, observedAt,
+        ["NIFTY", "SENSEX", "BANKNIFTY"].includes(name) ? indexScoreMethod : null));
     }
   }
   // Temporary, opt-in mobile diagnostics. Normal dashboard UI is unchanged unless
@@ -3620,7 +3638,7 @@ async function load() {
     if (typeof window.renderTrinetraCrowdGauge === "function") window.renderTrinetraCrowdGauge(crowdRenderData);
     renderTrapDetector(crowdRenderData);
     renderFlow(data.fii_dii);
-    renderInstruments(data.instruments, data.participant_oi, data.updated);
+    renderInstruments(data.instruments, data.participant_oi, data.updated, data.index_score_method);
     renderTrends(crowdRenderData.trends, crowdRenderData.crowd_mood);
     renderContrarian(data.contrarian);
     renderVerifiedAccuracy(data.verified_prediction_accuracy);
@@ -3640,7 +3658,7 @@ async function load() {
     loadHistory().then(history => {
       scoreHistory = history;
       if (lastRenderedDashboardData === dashboardDataForHistory) {
-        renderInstruments(data.instruments, data.participant_oi, data.updated);
+        renderInstruments(data.instruments, data.participant_oi, data.updated, data.index_score_method);
       }
     });
     lastRenderedDashboardData = dashboardDataForHistory;
