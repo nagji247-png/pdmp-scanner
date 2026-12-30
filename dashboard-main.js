@@ -1581,15 +1581,9 @@ function renderCrowd(data) {
       <div class="mood-split" style="flex-wrap:wrap;gap:6px"><span class="pos">बुलिश ${Number(recovered.bullish_pct).toFixed(1)}%</span><span class="neg">बियरिश ${Number(recovered.bearish_pct).toFixed(1)}%</span><span class="sub">न्यूट्रल ${Number(recovered.neutral_pct).toFixed(1)}%</span></div>
       <div class="sub" style="margin-top:6px">35 keywords · 10 groups · ऐतिहासिक रूप से सुरक्षित कुल परिणाम; individual keyword और सवालों के indices उपलब्ध नहीं हैं।</div>`;
   } else if (hasFreshOneDayMood) {
-    const qh = t.question_highlights || {};
-    const qStamp = Date.parse(qh.source_data_time || "");
-    const qFresh = qh.ok === true && qh.source_timeframe === "now 1-d"
-      && qh.basis === "same_35_phrase_scan_no_additional_google_trends_request"
-      && qh.source_data_time === t.source_data_time
-      && qh.anchor === "nifty" && Number.isFinite(qStamp)
-      && qStamp <= Date.now() + 5 * 60 * 1000
-      && Array.isArray(qh.items) && qh.items.length === 2;
-    const qItems = qFresh ? qh.items : [];
+    // These two zero-weight questions are intentionally never displayed,
+    // including in previously published snapshots.
+    const qItems = [];
     const qBear = qItems.find(item => item.term === "kya share market girega" && item.direction === "bearish");
     const qBull = qItems.find(item => item.term === "kya share market upar jayega" && item.direction === "bullish");
     const qBearValue = Number(qBear && qBear.interest);
@@ -1655,12 +1649,16 @@ function renderTrapDetector(data) {
   const t = data.crowd_mood || {};
   const legacy = data.trends || {};
   const qh = t.question_highlights || {};
-  const qStamp = Date.parse(qh.source_data_time || "");
   const sharedTrendsVisible = isSharedTrendsReadingVisible(legacy, t);
+  const legacyZeroQuestions = t.combined_basis === "single_35_phrase_scan_including_market_questions"
+    && qh.ok === true && qh.source_timeframe === "now 1-d"
+    && qh.source_data_time === t.source_data_time && qh.anchor === "nifty"
+    && Array.isArray(qh.items) && qh.items.length === 2
+    && qh.items.every(item => ["kya share market girega", "kya share market upar jayega"].includes(item.term) && Number(item.interest) === 0);
   const questionsExcluded = sharedTrendsVisible && t.ok === true && !t.stale
     && Number.isFinite(Date.parse(t.source_data_time || ""))
-    && t.combined_basis === "single_35_phrase_scan_excluding_two_zero_weight_market_questions"
-    && qh.ok === false && Array.isArray(qh.items) && qh.items.length === 0;
+    && ((t.combined_basis === "single_35_phrase_scan_excluding_two_zero_weight_market_questions"
+      && qh.ok === false && Array.isArray(qh.items) && qh.items.length === 0) || legacyZeroQuestions);
   const mainValues = [legacy.bull_score_pct, legacy.bear_score_pct, legacy.neutral_score_pct].map(Number);
   const mainFresh = legacy.ok === true && !legacy.stale && legacy.today_bull_pct != null
     && legacy.today_basis !== "related_queries_7d"
@@ -2076,10 +2074,17 @@ function renderTrends(t, combinedMood) {
     && t.today_basis !== "related_queries_7d"
     && Number.isFinite(Number(t.today_bull_pct)));
   const questionData = combinedMood && combinedMood.question_highlights || {};
+  const legacyZeroQuestions = !!combinedMood
+    && combinedMood.combined_basis === "single_35_phrase_scan_including_market_questions"
+    && questionData.ok === true && questionData.source_timeframe === "now 1-d"
+    && questionData.source_data_time === combinedMood.source_data_time
+    && questionData.anchor === "nifty" && Array.isArray(questionData.items)
+    && questionData.items.length === 2
+    && questionData.items.every(item => ["kya share market girega", "kya share market upar jayega"].includes(item.term) && Number(item.interest) === 0);
   const questionsExcluded = !!combinedMood && combinedMood.ok === true && !combinedMood.stale
     && Number.isFinite(Date.parse(combinedMood.source_data_time || ""))
-    && combinedMood.combined_basis === "single_35_phrase_scan_excluding_two_zero_weight_market_questions"
-    && questionData.ok === false && Array.isArray(questionData.items) && questionData.items.length === 0;
+    && ((combinedMood.combined_basis === "single_35_phrase_scan_excluding_two_zero_weight_market_questions"
+      && questionData.ok === false && Array.isArray(questionData.items) && questionData.items.length === 0) || legacyZeroQuestions);
   const combinedValues = combinedMood ? [
     Number(combinedMood.combined_bullish_pct),
     Number(combinedMood.combined_bearish_pct),
@@ -2087,7 +2092,6 @@ function renderTrends(t, combinedMood) {
   ] : [];
   const hasCombinedThreeWay = !failed && hasCurrentMood && questionsExcluded
     && combinedMood.ok === true && combinedMood.combined_ok === true
-    && combinedMood.combined_basis === "single_35_phrase_scan_excluding_two_zero_weight_market_questions"
     && combinedValues.every(value => Number.isFinite(value) && value >= 0 && value <= 100)
     && Math.abs(combinedValues.reduce((sum, value) => sum + value, 0) - 100) <= 0.2;
   const displayBullScore = hasCombinedThreeWay ? combinedValues[0] : bullScore;
@@ -2148,7 +2152,7 @@ function renderTrends(t, combinedMood) {
     </details>`;
   // Keep the tracked keyword list visible whenever its own Trends payload is valid.
   // The shared-reading gate controls mood scores, not whether fetched term rows exist.
-  const ct = (recovered || !t.ok || t.stale || !Array.isArray(t.crowd_terms)) ? [] : t.crowd_terms;
+  const ct = (recovered || !t.ok || t.stale || !Array.isArray(t.crowd_terms)) ? [] : t.crowd_terms.filter(p => !["kya share market girega", "kya share market upar jayega"].includes(String(p.term || "").toLowerCase()));
   // Termux snapshots provide the current 24-hour value as "now"; legacy feeds use "today_pct".
   const currentTrendPct = p => p.today_pct != null ? p.today_pct : p.now;
   const topOf = (dir) => {
