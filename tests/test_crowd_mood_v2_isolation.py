@@ -143,7 +143,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertFalse(updated["crowd_mood_seed"]["requested"])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "failed_35_phrase_validation")
 
-    def test_question_highlights_are_derived_without_a_second_request(self):
+    def test_excluded_question_highlights_are_empty_without_a_second_request(self):
         stamp = dt.datetime.now(dt.timezone.utc).isoformat()
         terms = (
             [{"term": f"bull {i}", "dir": "bull", "now": 10.0} for i in range(16)]
@@ -211,7 +211,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertEqual(updated["trends"]["scan_status"], "success")
         self.assertEqual(updated["crowd_mood"]["scan_status"], "success")
         self.assertTrue(updated["crowd_mood"]["combined_ok"])
-        self.assertTrue(updated["crowd_mood"]["question_highlights"]["ok"])
+        self.assertFalse(updated["crowd_mood"]["question_highlights"]["ok"])
+        self.assertEqual(updated["crowd_mood"]["question_highlights"]["items"], [])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
 
     def test_successful_scan_uses_one_timestamp_for_all_three_panels(self):
@@ -261,7 +262,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
             dt.datetime.fromisoformat(mood["valid_until_utc"]),
             crowd.next_crowd_mood_slot_utc(dt.datetime.now(dt.timezone.utc)),
         )
-        self.assertEqual({item["term"] for item in mood["question_highlights"]["items"]}, {"kya share market girega", "kya share market upar jayega"})
+        self.assertEqual(mood["question_highlights"]["items"], [])
         self.assertFalse(any(item["term"] in {"kya share market girega", "kya share market upar jayega"} for item in mood["crowd_terms"]))
         self.assertTrue(mood["combined_ok"])
         self.assertEqual(mood["source_data_time"], updated["trends"]["source_data_time"])
@@ -330,6 +331,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("t.source_data_time", trap_render)
         self.assertIn('(legacy.source_data_time || legacy.as_of) === t.source_data_time', trap_render)
         self.assertIn("t.trap_combined_bullish_pct", trap_render)
+        self.assertIn("questionsExcluded", trap_render)
         trends_start = source.index("function renderTrends(t, combinedMood) {")
         trends_end = source.index("function renderContrarian(", trends_start)
         trends_render = source[trends_start:trends_end]
@@ -352,7 +354,7 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertIn("t.trap_combined_bullish_pct", trap_render)
         self.assertIn("single_35_phrase_directional_scan", trap_render)
         self.assertIn("hasCombinedThreeWay", trends_render)
-        self.assertIn("single_35_phrase_scan_including_market_questions", trends_render)
+        self.assertIn("single_35_phrase_scan_excluding_two_zero_weight_market_questions", trends_render)
         self.assertNotIn("equal_weight_main_crowd_and_question_relative_interest", trap_render)
         self.assertNotIn("NEUTRAL खोज हिस्सा", crowd_render)
 
