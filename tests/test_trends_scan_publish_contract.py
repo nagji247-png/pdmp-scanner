@@ -41,10 +41,7 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
             "bullish_pct": 50.0, "bearish_pct": 50.0,
             "bull_score_pct": 45.0, "bear_score_pct": 45.0,
             "neutral_score_pct": 10.0, "state": "BULLISH",
-            "crowd_terms": [
-                {"term": "kya share market girega", "dir": "bear", "now": 25.0},
-                {"term": "kya share market upar jayega", "dir": "bull", "now": 25.0},
-            ],
+            "crowd_terms": [],
         }
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
@@ -110,7 +107,9 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
         self.assertEqual(saved["trends"]["scan_status"], "success")
         self.assertEqual(saved["crowd_mood"]["scan_status"], "success")
         self.assertTrue(saved["crowd_mood"]["combined_ok"])
-        self.assertTrue(saved["crowd_mood"]["question_highlights"]["ok"])
+        self.assertFalse(saved["crowd_mood"]["question_highlights"]["ok"])
+        self.assertEqual(saved["crowd_mood"]["question_highlights"]["items"], [])
+        self.assertEqual(saved["crowd_mood"]["combined_basis"], "single_35_phrase_scan_excluding_two_zero_weight_market_questions")
 
     def test_pdmp_workflow_runs_publisher_and_preserves_local_trends_for_scan_runs(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/scan.yml").read_text(encoding="utf-8")
