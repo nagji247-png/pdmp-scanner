@@ -376,7 +376,7 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             "trap_combined_bearish_pct": directional_bear,
             "trap_state": state,
             "trap_basis": "single_35_phrase_directional_scan",
-            "trap_formula": "bullish=15 remaining bullish phrase weights; bearish=16 remaining bearish phrase weights; neutral=1 neutral phrase weight; two zero-weight market questions excluded",
+            "trap_formula": "bullish=16 remaining bullish phrase weights; bearish=16 remaining bearish phrase weights; neutral=1 neutral phrase weight; two zero-weight market questions excluded",
         })
         # One shared publication identity makes all three Dashboard panels
         # accept only the exact same successful PDMP Trends scan.
