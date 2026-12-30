@@ -1657,14 +1657,10 @@ function renderTrapDetector(data) {
   const qh = t.question_highlights || {};
   const qStamp = Date.parse(qh.source_data_time || "");
   const sharedTrendsVisible = isSharedTrendsReadingVisible(legacy, t);
-  const qFresh = sharedTrendsVisible && t.ok === true && !t.stale
+  const questionsExcluded = sharedTrendsVisible && t.ok === true && !t.stale
     && Number.isFinite(Date.parse(t.source_data_time || ""))
-    && qh.ok === true && qh.source_timeframe === "now 1-d"
-    && qh.basis === "same_35_phrase_scan_no_additional_google_trends_request"
-      && qh.source_data_time === t.source_data_time
-      && qh.anchor === "nifty" && Number.isFinite(qStamp)
-    && qStamp <= Date.now() + 5 * 60 * 1000
-    && Array.isArray(qh.items) && qh.items.length === 2;
+    && t.combined_basis === "single_35_phrase_scan_excluding_two_zero_weight_market_questions"
+    && qh.ok === false && Array.isArray(qh.items) && qh.items.length === 0;
   const mainValues = [legacy.bull_score_pct, legacy.bear_score_pct, legacy.neutral_score_pct].map(Number);
   const mainFresh = legacy.ok === true && !legacy.stale && legacy.today_bull_pct != null
     && legacy.today_basis !== "related_queries_7d"
@@ -1673,7 +1669,7 @@ function renderTrapDetector(data) {
     && Math.abs(mainValues.reduce((sum, value) => sum + value, 0) - 100) <= 0.2;
   const bull = Number(t.trap_combined_bullish_pct);
   const bear = Number(t.trap_combined_bearish_pct);
-  const valid = t.ok === true && !t.stale && qFresh && mainFresh
+  const valid = t.ok === true && !t.stale && questionsExcluded && mainFresh
     && t.combined_ok === true
     && t.trap_basis === "single_35_phrase_directional_scan"
     && [bull, bear].every(value => Number.isFinite(value) && value >= 0 && value <= 100)
@@ -2080,23 +2076,18 @@ function renderTrends(t, combinedMood) {
     && t.today_basis !== "related_queries_7d"
     && Number.isFinite(Number(t.today_bull_pct)));
   const questionData = combinedMood && combinedMood.question_highlights || {};
-  const questionStamp = Date.parse(questionData.source_data_time || "");
-  const questionFresh = !!combinedMood && combinedMood.ok === true && !combinedMood.stale
+  const questionsExcluded = !!combinedMood && combinedMood.ok === true && !combinedMood.stale
     && Number.isFinite(Date.parse(combinedMood.source_data_time || ""))
-    && questionData.ok === true && questionData.source_timeframe === "now 1-d"
-    && questionData.basis === "same_35_phrase_scan_no_additional_google_trends_request"
-    && questionData.source_data_time === combinedMood.source_data_time
-    && questionData.anchor === "nifty" && Number.isFinite(questionStamp)
-    && questionStamp <= Date.now() + 5 * 60 * 1000
-    && Array.isArray(questionData.items) && questionData.items.length === 2;
+    && combinedMood.combined_basis === "single_35_phrase_scan_excluding_two_zero_weight_market_questions"
+    && questionData.ok === false && Array.isArray(questionData.items) && questionData.items.length === 0;
   const combinedValues = combinedMood ? [
     Number(combinedMood.combined_bullish_pct),
     Number(combinedMood.combined_bearish_pct),
     Number(combinedMood.combined_neutral_pct)
   ] : [];
-  const hasCombinedThreeWay = !failed && hasCurrentMood && questionFresh
+  const hasCombinedThreeWay = !failed && hasCurrentMood && questionsExcluded
     && combinedMood.ok === true && combinedMood.combined_ok === true
-    && combinedMood.combined_basis === "single_35_phrase_scan_including_market_questions"
+    && combinedMood.combined_basis === "single_35_phrase_scan_excluding_two_zero_weight_market_questions"
     && combinedValues.every(value => Number.isFinite(value) && value >= 0 && value <= 100)
     && Math.abs(combinedValues.reduce((sum, value) => sum + value, 0) - 100) <= 0.2;
   const displayBullScore = hasCombinedThreeWay ? combinedValues[0] : bullScore;
