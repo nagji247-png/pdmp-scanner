@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T09:17:00+05:30",
+  "updated_at": "2026-12-30T09:31:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -145696,16 +145696,66 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "MARKET ACTIVITY RADAR|2026-12-30|Automobile and Auto Components|BULLISH",
+      "department": "MARKET ACTIVITY RADAR",
+      "instrument": "Automobile and Auto Components",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-30",
+      "signal_time_ist": "2026-12-30T09:31:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "EICHERMOT": 8460.5
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "SECTOR ACTIVITY|2026-12-30|Automobile and Auto Components|BULLISH",
+      "department": "SECTOR ACTIVITY",
+      "instrument": "Automobile and Auto Components",
+      "direction": "BULLISH",
+      "signal_date": "2026-12-30",
+      "signal_time_ist": "2026-12-30T09:31:00+05:30",
+      "entry_price": null,
+      "member_prices": {
+        "EICHERMOT": 8460.5
+      },
+      "source": "NSE quote snapshot",
+      "details": {
+        "advancers": 1,
+        "decliners": 0,
+        "coverage": 1,
+        "return_method": "equal-weight available constituents"
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
     "MARKET ACTIVITY RADAR": {
-      "total": 526,
+      "total": 527,
       "correct": 120,
       "incorrect": 145,
       "flat": 14,
       "unverified": 221,
-      "pending": 26,
+      "pending": 27,
       "accuracy_pct": 45.28,
       "average_profit_pct": 0.8034,
       "average_loss_pct": 0.8094,
@@ -145728,12 +145778,12 @@
       "sample_size": 151
     },
     "SECTOR ACTIVITY": {
-      "total": 526,
+      "total": 527,
       "correct": 120,
       "incorrect": 145,
       "flat": 14,
       "unverified": 221,
-      "pending": 26,
+      "pending": 27,
       "accuracy_pct": 45.28,
       "average_profit_pct": 0.8034,
       "average_loss_pct": 0.8094,
