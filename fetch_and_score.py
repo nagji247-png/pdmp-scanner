@@ -7457,19 +7457,23 @@ def main():
         if not _d:
             continue
         news_component = production_news_component(_d.get("headline_score", _d.get("score", 0)))
-        # Main index score is News-only by explicit production policy.
-        # Crowd Mood remains available for its own dashboard panels and diagnostics,
-        # but must never alter NIFTY, SENSEX, or BANKNIFTY main scores.
+        # Main index score blends validated News (70%) and Google Trends (30%).
+        # If Trends is missing or invalid, the available News component is
+        # renormalized to 100% by validated_news_crowd_score.
         _score, _mode, _normalized_weights = validated_news_crowd_score(
-            news_component
+            news_component, crowd_component, crowd_score_valid,
+            news_weight=70.0, crowd_weight=30.0,
         )
         _d["score"] = _score
         _d["score_mode"] = _mode
     result["index_score_method"] = {
-        "mode": "news_only",
-        "weights": {"news": 100.0, "crowd": 0.0},
-        "normalized_weights_pct": {"news": 100.0, "crowd": 0.0},
-        "crowd_included": False,
+        "mode": "news_trends_70_30" if crowd_score_valid else "news_only_fallback",
+        "weights": {"news": 70.0, "crowd": 30.0},
+        "normalized_weights_pct": (
+            {"news": 70.0, "crowd": 30.0}
+            if crowd_score_valid else {"news": 100.0, "crowd": 0.0}
+        ),
+        "crowd_included": bool(crowd_score_valid),
         "crowd_source_valid": bool(crowd_valid),
         "crowd_basis": "directional_bull_bear_ratio; (BULLISH%-BEARISH%)/(BULLISH%+BEARISH%) maps to -10..+10; NEUTRAL information interest is displayed separately",
         "crowd_bull_pct": crowd_bull if fresh_trends else None,
