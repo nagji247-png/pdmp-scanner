@@ -32,10 +32,10 @@ TREND_MIN_WEIGHT = 20
 CROWD_EXTREME = 70
 CROWD_LOW = 30
 CROWD_MOOD_SLOTS_IST = ((7, 30), (9, 30), (11, 30), (13, 30), (20, 30))
-QUESTION_HIGHLIGHTS = [
-    {"term": "kya share market girega", "direction": "bearish"},
-    {"term": "kya share market upar jayega", "direction": "bullish"},
-]
+EXCLUDED_ZERO_WEIGHT_QUESTIONS = {
+    "kya share market girega",
+    "kya share market upar jayega",
+}
 def next_crowd_mood_slot_utc(now: dt.datetime) -> dt.datetime:
     """Return the next scheduled Crowd Mood slot (IST), not a fixed TTL."""
     ist = ZoneInfo("Asia/Kolkata")
@@ -265,11 +265,12 @@ def _validated_35_phrase_seed(seed: dict) -> dict:
         if not math.isfinite(weight) or weight < 0:
             raise ValueError(f"35-phrase seed has invalid search weight: {term}")
         counts[direction] += 1
-        sums[direction] += weight
-        clean_terms.append({
-            "term": term, "dir": direction, "now": round(weight, 2),
-            "avg": round(weight, 2), "today_pct": None, "yesterday_pct": None,
-        })
+        if term.casefold() not in EXCLUDED_ZERO_WEIGHT_QUESTIONS:
+            sums[direction] += weight
+            clean_terms.append({
+                "term": term, "dir": direction, "now": round(weight, 2),
+                "avg": round(weight, 2), "today_pct": None, "yesterday_pct": None,
+            })
     if counts != expected:
         raise ValueError(f"35-phrase direction counts mismatch: {counts!r}")
     total = sum(sums.values())
@@ -326,7 +327,7 @@ def _validated_35_phrase_seed(seed: dict) -> dict:
             "request_groups_total": 10, "requests_completed": 10,
             "route": "pdmp_validated_10_group_35_keyword_scan",
         },
-        "formula": "each phrase contributes its NIFTY-anchor-relative 24h search weight to its approved bull/bear/neutral group; directional mood normalizes bull versus bear only",
+        "formula": "remaining phrases contribute their NIFTY-anchor-relative 24h search weight; two zero-weight market questions are excluded; directional mood normalizes bull versus bear only",
     }
 
 
@@ -344,31 +345,10 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
         mood["scan_started_at"] = seed.get("scan_started_at") or seed.get("request_token") or seed.get("source_data_time")
         mood["scan_trigger"] = str(seed.get("scan_trigger") or "scheduled")
         mood["scheduled_slot_id"] = seed.get("scheduled_slot_id")
-        # Both market questions are members of the same validated 35-phrase
-        # scan. Their values are read from that scan; no second Trends request.
-        question_terms = {
-            (item["term"], item["direction"])
-            for item in QUESTION_HIGHLIGHTS
-        }
-        question_items = [
-            {
-                "term": row["term"],
-                "direction": "bearish" if row["dir"] == "bear" else "bullish",
-                "interest": round(float(row["now"]), 2),
-            }
-            for row in mood.get("crowd_terms", [])
-            if (row.get("term"), "bearish" if row.get("dir") == "bear" else "bullish") in question_terms
-        ]
-        if len(question_items) != 2:
-            raise ValueError("दोनों निर्धारित market questions मुख्य 35-keyword scan में नहीं मिले")
-        highlights = {
-            "ok": True, "source_timeframe": "now 1-d", "anchor": ANCHOR,
-            "source_data_time": mood["source_data_time"],
-            "items": question_items,
-            "basis": "same_35_phrase_scan_no_additional_google_trends_request",
-            "valid_until_utc": mood["valid_until_utc"],
-        }
-        mood["question_highlights"] = highlights
+        # The two persistent zero-weight market questions remain in the
+        # validated upstream scan, but are excluded from Crowd Mood display
+        # and scoring. No replacement phrases or extra Trends requests.
+        mood["question_highlights"] = {"ok": False, "items": []}
 
         # Trap Detector reuses the same one-scan directional result. Questions
         # are not scored again or blended a second time.
@@ -389,14 +369,14 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
             "combined_directional_bullish_pct": directional_bull,
             "combined_directional_bearish_pct": directional_bear,
             "combined_state": state,
-            "combined_basis": "single_35_phrase_scan_including_market_questions",
+            "combined_basis": "single_35_phrase_scan_excluding_two_zero_weight_market_questions",
             "trap_main_directional_bullish_pct": directional_bull,
             "trap_main_directional_bearish_pct": directional_bear,
             "trap_combined_bullish_pct": directional_bull,
             "trap_combined_bearish_pct": directional_bear,
             "trap_state": state,
             "trap_basis": "single_35_phrase_directional_scan",
-            "trap_formula": "bullish=17 bullish phrase weights; bearish=17 bearish phrase weights; neutral=1 neutral phrase weight; directional mood excludes neutral",
+            "trap_formula": "bullish=15 remaining bullish phrase weights; bearish=16 remaining bearish phrase weights; neutral=1 neutral phrase weight; two zero-weight market questions excluded",
         })
         # One shared publication identity makes all three Dashboard panels
         # accept only the exact same successful PDMP Trends scan.
