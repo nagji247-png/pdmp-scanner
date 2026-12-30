@@ -3677,30 +3677,60 @@ def _pivots(values, kind, k=3):
 
 
 def rsi_divergence(closes, recent_bars=40, timeframe_label="दैनिक", source_label="Yahoo Finance"):
-    """पुष्ट pivot पर bullish और bearish RSI divergence स्वतंत्र रूप से जाँचें."""
+    """Confirmed price pivots को पास के independently turning RSI pivots से मिलाकर divergence जाँचें."""
     if len(closes) < 60:
         return []
     rsi = _rsi_series(closes)
     if rsi[-1] is None:
         return []
+
     last = len(closes) - 1
-    lows = [i for i in _pivots(closes, "low") if i >= last - recent_bars and rsi[i] is not None]
-    highs = [i for i in _pivots(closes, "high") if i >= last - recent_bars and rsi[i] is not None]
+    first = max(0, last - recent_bars)
+    # Price pivot और RSI turning point कुछ bars अलग बन सकते हैं।
+    # इसलिए RSI का local extreme price pivot के आसपास ±2 confirmed bars में लें।
+    tolerance = 2
+
+    def oscillator_at(price_pivot, kind):
+        left = max(0, price_pivot - tolerance)
+        right = min(len(rsi), price_pivot + tolerance + 1)
+        candidates = [(i, rsi[i]) for i in range(left, right) if rsi[i] is not None]
+        if not candidates:
+            return None
+        return (min(candidates, key=lambda item: item[1]) if kind == "low"
+                else max(candidates, key=lambda item: item[1]))
+
+    price_lows = [i for i in _pivots(closes, "low") if first <= i <= last - 3]
+    price_highs = [i for i in _pivots(closes, "high") if first <= i <= last - 3]
     signals = []
-    if len(lows) >= 2:
-        a, b = lows[-2], lows[-1]
-        if closes[b] < closes[a] and rsi[b] > rsi[a]:
-            signals.append({
-                "label": "⚡ Bullish divergence",
-                "reason": f"{timeframe_label} कीमत lower low, RSI higher low ({rsi[a]:.1f} → {rsi[b]:.1f}) · स्रोत: {source_label}"
-            })
-    if len(highs) >= 2:
-        a, b = highs[-2], highs[-1]
-        if closes[b] > closes[a] and rsi[b] < rsi[a]:
-            signals.append({
-                "label": "⚡ Bearish divergence",
-                "reason": f"{timeframe_label} कीमत higher high, RSI lower high ({rsi[a]:.1f} → {rsi[b]:.1f}) · स्रोत: {source_label}"
-            })
+
+    # सबसे हाल की वैध जोड़ी खोजें; बीच में गैर-divergent pivot आने से
+    # उससे पहले की हालिया पुष्टि अपने-आप छूटनी नहीं चाहिए।
+    for pivots, kind in ((price_lows, "low"), (price_highs, "high")):
+        for a_pos in range(len(pivots) - 2, -1, -1):
+            a = pivots[a_pos]
+            for b in reversed(pivots[a_pos + 1:]):
+                ra = oscillator_at(a, kind)
+                rb = oscillator_at(b, kind)
+                if ra is None or rb is None:
+                    continue
+                price_condition = (closes[b] < closes[a] if kind == "low"
+                                   else closes[b] > closes[a])
+                rsi_condition = (rb[1] > ra[1] if kind == "low"
+                                 else rb[1] < ra[1])
+                if price_condition and rsi_condition:
+                    if kind == "low":
+                        signals.append({
+                            "label": "⚡ Bullish divergence",
+                            "reason": f"{timeframe_label} कीमत lower low, RSI higher low ({ra[1]:.1f} → {rb[1]:.1f}) · स्रोत: {source_label}"
+                        })
+                    else:
+                        signals.append({
+                            "label": "⚡ Bearish divergence",
+                            "reason": f"{timeframe_label} कीमत higher high, RSI lower high ({ra[1]:.1f} → {rb[1]:.1f}) · स्रोत: {source_label}"
+                        })
+                    break
+            if any(s["label"] == ("⚡ Bullish divergence" if kind == "low" else "⚡ Bearish divergence") for s in signals):
+                break
     return signals
 
 
