@@ -432181,10 +432181,10 @@
     },
     {
       "date": "2026-12-30",
-      "captured_at_utc": "2026-12-30T16:22Z",
-      "captured_at_ist": "2026-12-30T21:52+05:30",
+      "captured_at_utc": "2026-12-30T16:48Z",
+      "captured_at_ist": "2026-12-30T22:18+05:30",
       "price_source_note": "Index close must be dated to this trading session",
-      "news_capture_time_utc": "2026-12-30T16:22Z",
+      "news_capture_time_utc": "2026-12-30T16:48Z",
       "trends": {
         "valid": true,
         "as_of": "2026-12-30T14:56:00+00:00",
@@ -432263,91 +432263,91 @@
       },
       "market_news_context": {
         "ok": true,
-        "as_of": "2026-12-30T16:22Z",
+        "as_of": "2026-12-30T16:48Z",
         "items": [
           {
             "topic": "कच्चा तेल",
             "title": "Crude Oil Prices Today: What’s Driving WTI and What Investors Should Watch Next",
             "source": "24/7 Wall St.",
             "score": 0,
-            "age_hours": 1.5
+            "age_hours": 1.9
           },
           {
             "topic": "RBI नीति",
             "title": "RBI flags inflation, external risks and emerging financial sector stress",
             "source": "Business Standard",
             "score": 0,
-            "age_hours": 2.5
+            "age_hours": 2.9
+          },
+          {
+            "topic": "भारतीय बाज़ार",
+            "title": "Stock market in 2026: How NIFTY50, SENSEX and NIFTY Bank fared so far; check top gainers and losers",
+            "source": "Upstox",
+            "score": 1,
+            "age_hours": 3.3
           },
           {
             "topic": "कच्चा तेल",
             "title": "Oil falls more than 2% on rising US inventories",
             "source": "Reuters",
             "score": -1,
-            "age_hours": 2.8
+            "age_hours": 3.3
           },
           {
             "topic": "RBI नीति",
             "title": "Short-term market rates outpace repo rate amid uneven policy transmission",
             "source": "Business Standard",
             "score": 0,
-            "age_hours": 2.9
+            "age_hours": 3.3
           },
           {
             "topic": "RBI नीति",
             "title": "Short-term rates rise as money markets price in prolonged monetary tightening: RBI",
             "source": "Moneycontrol.com",
             "score": 1,
-            "age_hours": 2.9
+            "age_hours": 3.4
           },
           {
             "topic": "कच्चा तेल",
             "title": "Morgan Stanley Lowers Oil Price Forecasts After US-Iran Peace Deal",
             "source": "EnergyNow.com",
             "score": -1,
-            "age_hours": 3.0
+            "age_hours": 3.5
           },
           {
             "topic": "कच्चा तेल",
             "title": "Current price of oil as of December 30, 2026",
             "source": "Fortune",
             "score": 0,
-            "age_hours": 3.1
+            "age_hours": 3.6
           },
           {
             "topic": "RBI नीति",
             "title": "Budget, RBI policy to 8th Pay Commission: 7 big events to watch in 2027",
             "source": "The Financial Express",
             "score": 0,
-            "age_hours": 3.8
+            "age_hours": 4.3
           },
           {
             "topic": "RBI नीति",
             "title": "RBI Guv: Monetary Policy, Govt Measures to Ease Inflation",
             "source": "Rediff Money",
             "score": 0,
-            "age_hours": 4.8
+            "age_hours": 5.3
           },
           {
-            "topic": "कच्चा तेल",
-            "title": "Oil Prices Slip as Massive U.S. Crude Build Overshadows Houthi Attacks",
-            "source": "Crude Oil Prices Today | OilPrice.com",
-            "score": -1,
-            "age_hours": 10.4
-          },
-          {
-            "topic": "कच्चा तेल",
-            "title": "Oil Above $100, El Nino: Julius Baer's Nitin Raheja Flags Twin Risks To India's 2027 Earnings | Exclusive",
-            "source": "NDTV Profit",
+            "topic": "भारतीय बाज़ार",
+            "title": "Stock Market Today Live, December 30: Sensex ends 635 pts down at 81,546, Nifty closes at 25,078; BSE, Shriram Finance lose most",
+            "source": "BusinessLine",
             "score": 0,
-            "age_hours": 11.9
+            "age_hours": 5.9
           },
           {
-            "topic": "RBI नीति",
-            "title": "RBI’s Rate Hikes Raise Loan Burdens, Improve Deposit Returns as 2027 Nears",
-            "source": "Realty Plus Magazine",
-            "score": 0,
-            "age_hours": 12.7
+            "topic": "भारतीय बाज़ार",
+            "title": "Stock market today: Sensex falls 635 points, Nifty slips 0.78%; Dalal Street stares at first annual loss in a decade",
+            "source": "Livemint",
+            "score": -3,
+            "age_hours": 5.9
           }
         ]
       },
@@ -432358,7 +432358,7 @@
           "close_valid": true,
           "day_change_pct": -0.78,
           "price_source": "NSE India allIndices API · पिछला बंद भाव",
-          "score_mode": "news_only",
+          "score_mode": "news_crowd",
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -432383,7 +432383,7 @@
                 "source_date": "2026-12-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-30T16:22Z",
+                "observed_at": "2026-12-30T16:48Z",
                 "newest_headline_published_at": "2026-12-30T11:12:55Z",
                 "oldest_headline_published_at": "2026-12-30T01:18:34Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -432398,7 +432398,7 @@
                   "bfsi.economictimes.indiatimes.com"
                 ],
                 "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-                "newest_headline_age_h": 5.15,
+                "newest_headline_age_h": 5.6,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -438681,54 +438681,54 @@
               "title": "Closing Bell, 30 December 2026: BSE Sensex and Nifty 50 End in the Red After Witnessing Volatile Trade",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 5.2
+              "age_hours": 5.6
             },
             {
               "title": "Stock market today: Sensex falls 635 points, Nifty slips 0.78%; Dalal Street stares at first annual loss in a decade",
               "source": "Livemint",
               "score": -3,
-              "age_hours": 5.5
+              "age_hours": 5.9
             },
             {
               "title": "India stocks lower at close of trade; Nifty 50 down 0.51%",
               "source": "Investing.com",
               "score": -1,
-              "age_hours": 5.8
+              "age_hours": 6.2
             },
             {
               "title": "Stock Market Crash: What led to a sharp fall in Sensex and Nifty on Wednesday",
               "source": "CNBC TV18",
               "score": -3,
-              "age_hours": 8.0
+              "age_hours": 8.4
             },
             {
               "title": "Indian stocks set for muted start to New Year as earnings take focus",
               "source": "bfsi.economictimes.indiatimes.com",
               "score": 0,
-              "age_hours": 8.1
+              "age_hours": 8.5
             },
             {
               "title": "Nifty, Sensex open lower; market to stay range-bound with positive undertone: experts",
               "source": "DD News",
               "score": -1,
-              "age_hours": 8.1
+              "age_hours": 8.5
             },
             {
               "title": "Why Is the Stock Market Up Today? Sensex Jumps Over 700 Points, Nifty Crosses 25,450 as Four Factors Lift Sentiment",
               "source": "Kotak Neo",
               "score": 1,
-              "age_hours": 8.4
+              "age_hours": 8.9
             },
             {
               "title": "Stock Market Update 30 December 2026: Sensex Climbs Over 650 Points; Nifty 50 Trades Above 25,450 in Early Trading",
               "source": "Kotak Neo",
               "score": 1,
-              "age_hours": 10.9
+              "age_hours": 11.4
             }
           ],
           "client_retail_adjustment": 0.79,
-          "published_score": -2.8,
-          "published_score_mode": "news_only"
+          "published_score": -3.9,
+          "published_score_mode": "news_crowd"
         },
         "SENSEX": {
           "close": 81546.42,
@@ -438736,7 +438736,7 @@
           "close_valid": true,
           "day_change_pct": -0.77,
           "price_source": "BSE · पिछला बंद भाव",
-          "score_mode": "news_only",
+          "score_mode": "news_crowd",
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -438761,7 +438761,7 @@
                 "source_date": "2026-12-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-30T16:22Z",
+                "observed_at": "2026-12-30T16:48Z",
                 "newest_headline_published_at": "2026-12-30T10:49:02Z",
                 "oldest_headline_published_at": "2026-12-30T04:10:21Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -438772,7 +438772,7 @@
                   "Moneycontrol.com"
                 ],
                 "query": "\"BSE Sensex\" OR Sensex index India",
-                "newest_headline_age_h": 5.55,
+                "newest_headline_age_h": 5.99,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -439786,54 +439786,54 @@
               "title": "Sensex Today Tanks 636 Points | Nifty Below 25,100 | 3 Reasons Why Indian Share Markets Are Falling",
               "source": "Equitymaster",
               "score": -1,
-              "age_hours": 5.6
+              "age_hours": 6.0
             },
             {
               "title": "Sensex down 500 points: 3 reasons why stock market is falling today",
               "source": "India Today",
               "score": -1,
-              "age_hours": 7.9
+              "age_hours": 8.4
             },
             {
               "title": "Sensex settles 1,400 pts lower from day’s high, Nifty ends below 25,100: 3 key reasons behind market...",
               "source": "Moneycontrol.com",
               "score": -1,
-              "age_hours": 10.9
+              "age_hours": 11.3
             },
             {
               "title": "Sensex jumps 500 points: Why is stock market rising today?",
               "source": "India Today",
               "score": 1,
-              "age_hours": 12.2
+              "age_hours": 12.6
             },
             {
               "title": "Market Highlights: Sensex Drops 635 Points, Nifty 50 Ends Below 25,100; BSE, Shriram Finance Top Losers; Yes Bank Gains",
               "source": "NDTV Profit",
               "score": 0,
-              "age_hours": 12.6
+              "age_hours": 13.0
             },
             {
               "title": "Sensex Today Ends 337 Points Lower | Nifty Below 25,300 | Nifty Defence Index Down 1.9%",
               "source": "Equitymaster",
               "score": -1,
-              "age_hours": 29.8
+              "age_hours": 30.2
             },
             {
               "title": "India-US Trade Deal Fails to Lift Sensex and Nifty Despite Tariff Relief and $500 Billion Trade Target",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 368.4
+              "age_hours": 368.8
             },
             {
               "title": "Sensex, Nifty turn flat after falling in early trade",
               "source": "The Hindu",
               "score": -1,
-              "age_hours": 464.4
+              "age_hours": 464.8
             }
           ],
           "client_retail_adjustment": 0.79,
-          "published_score": -3.2,
-          "published_score_mode": "news_only"
+          "published_score": -4.2,
+          "published_score_mode": "news_crowd"
         },
         "BANKNIFTY": {
           "close": 62653.45,
@@ -439841,7 +439841,7 @@
           "close_valid": true,
           "day_change_pct": -0.31,
           "price_source": "NSE India allIndices API · पिछला बंद भाव",
-          "score_mode": "news_only",
+          "score_mode": "news_crowd",
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -439866,7 +439866,7 @@
                 "source_date": "2026-12-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-30T16:22Z",
+                "observed_at": "2026-12-30T16:48Z",
                 "newest_headline_published_at": "2026-12-30T13:30:53Z",
                 "oldest_headline_published_at": "2026-12-29T18:00:40Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -439879,7 +439879,7 @@
                   "scanx.trade"
                 ],
                 "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-                "newest_headline_age_h": 2.86,
+                "newest_headline_age_h": 3.3,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -446861,65 +446861,65 @@
               "title": "Stock market in 2026: How NIFTY50, SENSEX and NIFTY Bank fared so far; check top gainers and losers",
               "source": "Upstox",
               "score": 1,
-              "age_hours": 2.9
+              "age_hours": 3.3
             },
             {
               "title": "Nifty Slips Below 25,100 as Metal, Banks Drag; Realty Holds Firm",
               "source": "scanx.trade",
               "score": -2,
-              "age_hours": 5.9
+              "age_hours": 6.4
             },
             {
               "title": "Sensex Dips Over 500 Points, Nifty 50 Also Slumps: Why is the Stock Market Down Today?",
               "source": "Kotak Neo",
               "score": -3,
-              "age_hours": 5.9
+              "age_hours": 6.3
             },
             {
               "title": "Mid Day Bell: Nifty Flat as Realty Leads, Pharma Drags",
               "source": "scanx.trade",
               "score": -1,
-              "age_hours": 9.8
+              "age_hours": 10.2
             },
             {
               "title": "F&O expiry-day blues: Bank stocks drag markets amid rising cyber fears",
               "source": "Business Standard",
               "score": -1,
-              "age_hours": 21.9
+              "age_hours": 22.3
             },
             {
               "title": "Nifty Bank Falls 542 Points as Expiry Selling Hits Banks",
               "source": "Multibagg AI",
               "score": -1,
-              "age_hours": 22.4
+              "age_hours": 22.8
             },
             {
               "title": "Nifty Bank Falls 0.86% as December Expiry Drives Volatility",
               "source": "Multibagg AI",
               "score": -1,
-              "age_hours": 26.4
+              "age_hours": 26.8
             },
             {
               "title": "Indian markets end lower on Tuesday amid weakness in bank stocks, derivatives expiry",
               "source": "The New Indian Express",
               "score": -1,
-              "age_hours": 28.3
+              "age_hours": 28.8
             }
           ],
           "client_retail_adjustment": 0.79,
-          "published_score": -5.4,
-          "published_score_mode": "news_only"
+          "published_score": -5.7,
+          "published_score_mode": "news_crowd"
         }
       },
       "other_assets": {
         "GOLD": {
-          "close": 126695.15,
+          "close": 126628.2,
           "close_as_of": "2026-12-30",
           "close_valid": true,
           "price_source": "MCX live quote × 3% GST",
-          "day_change_pct": -0.55,
-          "headline_score": -1.2,
-          "published_score": -1.2,
+          "day_change_pct": -0.61,
+          "headline_score": -1.3,
+          "published_score": -1.3,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -446944,7 +446944,7 @@
                 "source_date": "2026-12-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-30T16:22Z",
+                "observed_at": "2026-12-30T16:48Z",
                 "newest_headline_published_at": "2026-12-30T15:28:04Z",
                 "oldest_headline_published_at": "2026-12-30T03:52:50Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -446959,7 +446959,7 @@
                   "The Times of India"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 0.9,
+                "newest_headline_age_h": 1.34,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -447199,58 +447199,58 @@
               "title": "Gold nears one-month low as dollar firms ahead of Fed minutes",
               "source": "Reuters",
               "score": 0,
-              "age_hours": 0.9
+              "age_hours": 1.3
             },
             {
               "title": "Gold price prediction: Bullion rate falls ahead of key US Fed interest rate document, what to expect on Ch",
               "source": "The Economic Times",
               "score": -1,
-              "age_hours": 2.4
+              "age_hours": 2.8
             },
             {
               "title": "Gold Price Resumes Selloff as Strong Dollar Caps Demand",
               "source": "FXEmpire",
               "score": -2,
-              "age_hours": 2.6
+              "age_hours": 3.1
             },
             {
               "title": "Gold outlook 2027: Will the yellow metal shine brighter or stumble? Key indicators to watch",
               "source": "The Times of India",
               "score": 0,
-              "age_hours": 6.2
+              "age_hours": 6.6
             },
             {
               "title": "Gold price outlook 2027: WGC sees possibility of 15% fall or 20% rally",
               "source": "BusinessLine",
               "score": 1,
-              "age_hours": 7.1
+              "age_hours": 7.5
             },
             {
               "title": "Gold Rate Today December 30: Check latest Gold prices in Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune & Other Cities",
               "source": "BusinessLine",
               "score": 0,
-              "age_hours": 8.4
+              "age_hours": 8.8
             },
             {
               "title": "Gold and Silver Price Forecast: Metals Slide Ahead of Fed Minutes",
               "source": "FXEmpire",
               "score": -1,
-              "age_hours": 8.5
+              "age_hours": 8.9
             },
             {
               "title": "Gold vs Silver vs Copper price prediction 2027: Which metal's rate may outperform others on MCX? Experts forecast",
               "source": "Livemint",
               "score": 0,
-              "age_hours": 9.8
+              "age_hours": 10.3
             }
           ]
         },
         "SILVER": {
-          "close": 150051.43,
+          "close": 149696.08,
           "close_as_of": "2026-12-30",
           "close_valid": true,
           "price_source": "MCX live quote + 3% GST Estimate",
-          "day_change_pct": -1.11,
+          "day_change_pct": -1.35,
           "headline_score": -1.0,
           "published_score": -1.0,
           "component_breakdown": {
@@ -447277,7 +447277,7 @@
                 "source_date": "2026-12-30",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2026-12-30T16:22Z",
+                "observed_at": "2026-12-30T16:48Z",
                 "newest_headline_published_at": "2026-12-30T15:55:59Z",
                 "oldest_headline_published_at": "2026-12-30T06:33:13Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -447294,7 +447294,7 @@
                   "The Tribune"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 0.44,
+                "newest_headline_age_h": 0.88,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -447534,49 +447534,49 @@
               "title": "Gold, silver prices crash in 2026: What drove the sharp correction and should investors buy these metals in 2027?",
               "source": "Livemint",
               "score": -1,
-              "age_hours": 0.4
+              "age_hours": 0.9
             },
             {
               "title": "Gold, Silver Rate Today Live Updates on December 30, 2026: Yellow metal steadies after one-month low; silver slips",
               "source": "The Times of India",
               "score": -1,
-              "age_hours": 0.8
+              "age_hours": 1.2
             },
             {
               "title": "Gold Rate Today: Gold Hits One-Month Low as Dollar Surges and Fed Eyes More Hikes",
               "source": "Asianet Newsable",
               "score": 2,
-              "age_hours": 3.2
+              "age_hours": 3.6
             },
             {
               "title": "Gold Prices Fall ₹1,900 To One-Month Low Of ₹1,26,900 Per 10 Grams, Silver Drops ₹3,000 Amid Firm US",
               "source": "Free Press Journal",
               "score": -2,
-              "age_hours": 3.6
+              "age_hours": 4.0
             },
             {
               "title": "Silver Price Forecast: XAG/USD turns upside down ahead of FOMC minutes",
               "source": "FXStreet",
               "score": 0,
-              "age_hours": 4.8
+              "age_hours": 5.3
             },
             {
               "title": "Silver Rate Today in Ballia (30 Dec 2026)",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 6.6
+              "age_hours": 7.0
             },
             {
               "title": "Silver price today: rises on December 30",
               "source": "FXStreet",
               "score": 1,
-              "age_hours": 6.8
+              "age_hours": 7.3
             },
             {
               "title": "Silver may trade in ₹1.7-1.8 lakh range by Diwali 2027, says Anmol Silver CEO Kishore Roonwal",
               "source": "CNBC TV18",
               "score": 0,
-              "age_hours": 8.4
+              "age_hours": 8.8
             }
           ]
         }
@@ -447699,16 +447699,16 @@
         }
       },
       "score_method": {
-        "mode": "news_only",
+        "mode": "news_trends_70_30",
         "weights": {
-          "news": 100.0,
-          "crowd": 0.0
+          "news": 70.0,
+          "crowd": 30.0
         },
         "normalized_weights_pct": {
-          "news": 100.0,
-          "crowd": 0.0
+          "news": 70.0,
+          "crowd": 30.0
         },
-        "crowd_included": false,
+        "crowd_included": true,
         "crowd_source_valid": true,
         "crowd_basis": "directional_bull_bear_ratio; (BULLISH%-BEARISH%)/(BULLISH%+BEARISH%) maps to -10..+10; NEUTRAL information interest is displayed separately",
         "crowd_bull_pct": 18.4,
@@ -447721,5 +447721,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-30T16:22Z"
+  "updated_at": "2026-12-30T16:48Z"
 }
