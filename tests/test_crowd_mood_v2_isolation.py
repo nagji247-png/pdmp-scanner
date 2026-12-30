@@ -173,7 +173,8 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertEqual(updated["trends"]["scan_status"], "success")
         self.assertEqual(updated["crowd_mood"]["scan_status"], "success")
         self.assertTrue(updated["crowd_mood"]["combined_ok"])
-        self.assertTrue(updated["crowd_mood"]["question_highlights"]["ok"])
+        self.assertFalse(updated["crowd_mood"]["question_highlights"]["ok"])
+        self.assertEqual(updated["crowd_mood"]["question_highlights"]["items"], [])
         self.assertEqual(updated["crowd_mood_seed"]["status"], "complete")
 
     def test_zero_question_weights_do_not_trigger_a_second_request_or_invalidate_main_mood(self):
@@ -254,16 +255,14 @@ class CrowdMoodV2IsolationTests(unittest.TestCase):
         self.assertEqual(mood["source_scan"]["bearish_phrase_count"], 17)
         self.assertEqual(mood["source_scan"]["neutral_phrase_count"], 1)
         self.assertAlmostEqual(mood["bullish_pct"] + mood["bearish_pct"], 100.0, places=1)
-        self.assertEqual(mood["question_highlights"]["basis"], "same_35_phrase_scan_no_additional_google_trends_request")
+        self.assertFalse(mood["question_highlights"]["ok"])
+        self.assertEqual(mood["question_highlights"]["items"], [])
         self.assertEqual(
             dt.datetime.fromisoformat(mood["valid_until_utc"]),
             crowd.next_crowd_mood_slot_utc(dt.datetime.now(dt.timezone.utc)),
         )
         self.assertEqual({item["term"] for item in mood["question_highlights"]["items"]}, {"kya share market girega", "kya share market upar jayega"})
-        self.assertEqual(
-            mood["question_highlights"]["valid_until_utc"],
-            mood["valid_until_utc"],
-        )
+        self.assertFalse(any(item["term"] in {"kya share market girega", "kya share market upar jayega"} for item in mood["crowd_terms"]))
         self.assertTrue(mood["combined_ok"])
         self.assertEqual(mood["source_data_time"], updated["trends"]["source_data_time"])
         self.assertEqual(updated["trends"]["as_of"], mood["source_data_time"])
