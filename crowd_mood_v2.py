@@ -396,7 +396,7 @@ def refresh_data_file(path: Path = Path("data.json")) -> bool:
         seed["status"] = "complete"
         print(
             "CROWD_MOOD_35_PHRASE_COMPLETE phrases=35 bull=17 bear=17 neutral=1 "
-            f"groups=10 questions_valid={highlights.get('ok') is True} "
+            f"groups=10 questions_valid={mood['question_highlights'].get('ok') is True} "
             f"combined={mood.get('combined_ok') is True}"
         )
     except Exception as exc:
