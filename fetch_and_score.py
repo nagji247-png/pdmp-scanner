@@ -3677,7 +3677,7 @@ def _pivots(values, kind, k=3):
 
 
 def rsi_divergence(closes, recent_bars=40, timeframe_label="दैनिक", source_label="Yahoo Finance"):
-    """Confirmed price pivots को पास के independently turning RSI pivots से मिलाकर divergence जाँचें."""
+    """सबसे हाल के confirmed price/RSI pivot pair से केवल एक divergence लौटाएँ."""
     if len(closes) < 60:
         return []
     rsi = _rsi_series(closes)
@@ -3686,8 +3686,6 @@ def rsi_divergence(closes, recent_bars=40, timeframe_label="दैनिक", so
 
     last = len(closes) - 1
     first = max(0, last - recent_bars)
-    # Price pivot और RSI turning point कुछ bars अलग बन सकते हैं।
-    # इसलिए RSI का local extreme price pivot के आसपास ±2 confirmed bars में लें।
     tolerance = 2
 
     def oscillator_at(price_pivot, kind):
@@ -3701,10 +3699,8 @@ def rsi_divergence(closes, recent_bars=40, timeframe_label="दैनिक", so
 
     price_lows = [i for i in _pivots(closes, "low") if first <= i <= last - 3]
     price_highs = [i for i in _pivots(closes, "high") if first <= i <= last - 3]
-    signals = []
+    candidates = []
 
-    # सबसे हाल की वैध जोड़ी खोजें; बीच में गैर-divergent pivot आने से
-    # उससे पहले की हालिया पुष्टि अपने-आप छूटनी नहीं चाहिए।
     for pivots, kind in ((price_lows, "low"), (price_highs, "high")):
         for a_pos in range(len(pivots) - 2, -1, -1):
             a = pivots[a_pos]
@@ -3719,19 +3715,23 @@ def rsi_divergence(closes, recent_bars=40, timeframe_label="दैनिक", so
                                  else rb[1] < ra[1])
                 if price_condition and rsi_condition:
                     if kind == "low":
-                        signals.append({
+                        signal = {
                             "label": "⚡ Bullish divergence",
                             "reason": f"{timeframe_label} कीमत lower low, RSI higher low ({ra[1]:.1f} → {rb[1]:.1f}) · स्रोत: {source_label}"
-                        })
+                        }
                     else:
-                        signals.append({
+                        signal = {
                             "label": "⚡ Bearish divergence",
                             "reason": f"{timeframe_label} कीमत higher high, RSI lower high ({ra[1]:.1f} → {rb[1]:.1f}) · स्रोत: {source_label}"
-                        })
+                        }
+                    candidates.append((b, signal))
                     break
-            if any(s["label"] == ("⚡ Bullish divergence" if kind == "low" else "⚡ Bearish divergence") for s in signals):
-                break
-    return signals
+
+    # एक timeframe में केवल सबसे हाल का पुष्ट संकेत रखें।
+    if not candidates:
+        return []
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    return [candidates[0][1]]
 
 
 def derive_card_indicator(name, sym, score, change):
@@ -3788,6 +3788,8 @@ def derive_card_indicator(name, sym, score, change):
             except Exception:
                 return {}
         signals = rsi_divergence(closes, recent_bars=40, timeframe_label="30-मिनट", source_label=source)
+        # कार्ड पर एक समय में एक ही दिशा: 30-मिनट प्राथमिक, अन्यथा दैनिक।
+        signals = signals_30m or signals_daily
         return {"indicator_signals": signals} if signals else {}
 
     # SENSEX RSI के लिए सत्यापित BSE ऐतिहासिक candles उपलब्ध नहीं हैं।
@@ -3796,7 +3798,8 @@ def derive_card_indicator(name, sym, score, change):
         return {}
 
     if name in ("NIFTY", "BANKNIFTY") or sym.endswith(".NS"):
-        signals = []
+        signals_30m = []
+        signals_daily = []
 
         # 30-मिनट: केवल पूरी हो चुकी candles लें; चलती candle से संकेत न बनाएँ।
         try:
@@ -3814,9 +3817,9 @@ def derive_card_indicator(name, sym, score, change):
                         break
                     h30 = h30.iloc[:-1]
                 closes30 = [float(v) for v in h30["Close"].dropna().tolist()]
-                signals.extend(rsi_divergence(
+                signals_30m = rsi_divergence(
                     closes30, recent_bars=40, timeframe_label="30-मिनट",
-                    source_label="Yahoo Finance पूरी हुई candles"))
+                    source_label="Yahoo Finance पूरी हुई candles")
         except Exception as exc:
             print(f"30-minute RSI divergence skipped {name}: {exc}")
 
@@ -3829,9 +3832,9 @@ def derive_card_indicator(name, sym, score, change):
                 if now_ist.time() < dt.time(15, 45) and hd.index[-1].date() == now_ist.date():
                     hd = hd.iloc[:-1]
                 closes_daily = [float(v) for v in hd["Close"].dropna().tolist()]
-                signals.extend(rsi_divergence(
+                signals_daily = rsi_divergence(
                     closes_daily, recent_bars=40, timeframe_label="दैनिक",
-                    source_label="Yahoo Finance पूरी हुई candles"))
+                    source_label="Yahoo Finance पूरी हुई candles")
         except Exception as exc:
             print(f"Daily RSI divergence skipped {name}: {exc}")
 
