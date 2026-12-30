@@ -3788,8 +3788,6 @@ def derive_card_indicator(name, sym, score, change):
             except Exception:
                 return {}
         signals = rsi_divergence(closes, recent_bars=40, timeframe_label="30-मिनट", source_label=source)
-        # कार्ड पर एक समय में एक ही दिशा: 30-मिनट प्राथमिक, अन्यथा दैनिक।
-        signals = signals_30m or signals_daily
         return {"indicator_signals": signals} if signals else {}
 
     # SENSEX RSI के लिए सत्यापित BSE ऐतिहासिक candles उपलब्ध नहीं हैं।
@@ -3837,6 +3835,10 @@ def derive_card_indicator(name, sym, score, change):
                     source_label="Yahoo Finance पूरी हुई candles")
         except Exception as exc:
             print(f"Daily RSI divergence skipped {name}: {exc}")
+
+        # कार्ड पर एक समय में एक ही दिशा: 30-मिनट प्राथमिक, अन्यथा दैनिक।
+        signals = signals_30m or signals_daily
+        return {"indicator_signals": signals} if signals else {}
 
         return {"indicator_signals": signals} if signals else {}
     return {}
