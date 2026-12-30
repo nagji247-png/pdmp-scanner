@@ -3839,8 +3839,6 @@ def derive_card_indicator(name, sym, score, change):
         # कार्ड पर एक समय में एक ही दिशा: 30-मिनट प्राथमिक, अन्यथा दैनिक।
         signals = signals_30m or signals_daily
         return {"indicator_signals": signals} if signals else {}
-
-        return {"indicator_signals": signals} if signals else {}
     return {}
 
 def process(name, sym, query, kind, events, today_str, instruments, div_events, all_returns, previous_item=None, now_utc=None):
