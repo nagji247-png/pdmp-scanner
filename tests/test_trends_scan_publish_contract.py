@@ -86,10 +86,7 @@ class TrendsScanPublicationContractTests(unittest.TestCase):
             "bullish_pct": 50.0, "bearish_pct": 50.0,
             "bull_score_pct": 45.0, "bear_score_pct": 45.0, "neutral_score_pct": 10.0,
             "state": "BULLISH",
-            "crowd_terms": [
-                {"term": "kya share market girega", "dir": "bear", "now": 25.0},
-                {"term": "kya share market upar jayega", "dir": "bull", "now": 25.0},
-            ],
+            "crowd_terms": [],
         }
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "data.json"
