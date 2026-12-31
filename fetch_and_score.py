@@ -26,6 +26,9 @@ from crowd_mood_intraday import update_archive as update_crowd_mood_archive
 from nse_option_buildup import (
     build_option_buildup_diagnostic, validate_option_buildup_diagnostic,
 )
+from data_only_market_diagnostics import (
+    build_atm_ce_pe_research_component, build_index_futures_research_component,
+)
 import feedparser, yfinance as yf
 import requests
 from curl_cffi import requests as curl_requests
@@ -793,6 +796,11 @@ def build_asset_component_breakdowns(
             index_oi_archive = json.load(handle)
     except (OSError, json.JSONDecodeError):
         index_oi_archive = {}
+    try:
+        with open("nse_index_futures_archive.json", "r", encoding="utf-8") as handle:
+            index_futures_archive = json.load(handle)
+    except (OSError, json.JSONDecodeError):
+        index_futures_archive = {}
 
     for name, item in (instruments or {}).items():
         if not isinstance(item, dict):
@@ -1165,14 +1173,22 @@ def build_asset_component_breakdowns(
                 max_age_days=3, min_matched_contracts=20,
                 expected_source_date=expected_option_eod_date,
             )
+            atm_research_component = build_atm_ce_pe_research_component(
+                atm_diagnostic
+            )
+            index_futures_research_component = build_index_futures_research_component(
+                index_futures_archive, name, news_source_date,
+                max_age_days=3, expected_source_date=expected_option_eod_date,
+            )
             raw_test_evidence = {
                 "eod_option_oi": (
                     provisional_components.get("eod_oi"),
                     "NSE EOD option OI holdout validation and independent ATM feature split pending",
                 ),
                 "atm_ce_pe": (
-                    atm_diagnostic,
-                    "ATM ±5/±10 is exploratory and shares the option-chain archive with EOD OI",
+                    atm_research_component,
+                    (atm_diagnostic or {}).get("reason") or
+                    "ATM CE/PE classified OI quantities are not yet sufficient for a directional research score",
                 ),
                 "client_ce_pe": (
                     client_ce_pe_component,
@@ -1183,8 +1199,9 @@ def build_asset_component_breakdowns(
                     "CLIENT Futures 14-session prospective gate has not passed; raw direct score is diagnostic-only",
                 ),
                 "index_futures": (
-                    None,
-                    "Exact-symbol/exact-expiry Index Futures holdout validation is diagnostic-only",
+                    index_futures_research_component,
+                    (index_futures_research_component or {}).get("reason") or
+                    "Exact-symbol/exact-expiry Index Futures evidence is not available for this index",
                 ),
                 "stock_basket": (
                     basket,
@@ -1219,6 +1236,9 @@ def build_asset_component_breakdowns(
                         else 1
                         if key == "stock_basket" and int(row.get("matched") or 0) > 0
                         else 1
+                        if key in ("client_futures", "index_futures")
+                        and row.get("score") is not None
+                        else 1
                         if key == "client_ce_pe"
                         and isinstance(row.get("evidence_fields"), list)
                         and len(row.get("evidence_fields")) == 4
@@ -1232,6 +1252,9 @@ def build_asset_component_breakdowns(
                     "matched_contracts": row.get("matched_contracts"),
                     "classified_contracts": row.get("classified_contracts"),
                     "diagnostic_reason": row.get("reason"),
+                    "scope": row.get("scope"),
+                    "method": row.get("method"),
+                    "not_index_specific": row.get("not_index_specific") is True,
                     "test_only": True,
                 }
             # Backtest validation is prospective and per component. A component
@@ -1294,9 +1317,11 @@ def build_asset_component_breakdowns(
             )
             exploratory_component_rows = {
                 key: {"score": row.get("score"), "source": row.get("source"),
-                      "source_date": row.get("source_date"), "observations": row.get("observations")}
+                      "source_date": row.get("source_date"), "observations": row.get("observations"),
+                      "scope": row.get("scope"), "method": row.get("method"),
+                      "display_only": row.get("display_only") is True}
                 for key, row in experimental_combined_components.items()
-                if isinstance(row, dict) and row.get("display_only") is not True
+                if isinstance(row, dict)
             }
             experimental_combined_final["exploratory_score"] = build_exploratory_data_only_score(
                 exploratory_component_rows,
