@@ -5393,5 +5393,26 @@
       "outcome": "continued"
     },
     "baseline_source": "Yahoo Finance"
+  },
+  {
+    "key": "2026-12-31|CRUDEOIL",
+    "date": "2026-12-31",
+    "instrument": "CRUDEOIL",
+    "score": 6.8,
+    "event_time_utc": "2026-12-31T18:47:20Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": null,
+    "baseline_time": null,
+    "baseline_attempted": false,
+    "intraday_source": "Awaiting verified 5-minute candle source",
+    "after_30m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
+    },
+    "after_60m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
+    }
   }
 ]
