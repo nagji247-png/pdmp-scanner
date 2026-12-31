@@ -104,15 +104,26 @@
       var experimental = breakdown.experimental_combined_components || {};
       var weights = breakdown.experimental_combined_weights || {};
       var weightedTotal = 0, weightTotal = 0, used = [];
-      Object.keys(experimental).forEach(function (key) {
-        var component = experimental[key] || {};
-        var componentScore = num(component.score);
-        var weight = num(weights[key]);
-        if (componentScore === null || weight === null || weight <= 0 ||
-            componentScore < -10 || componentScore > 10) return;
-        weightedTotal += componentScore * weight;
-        weightTotal += weight;
-        used.push(key);
+      // Keep all six research components independent. A missing or malformed
+      // component is isolated; it must never stop the other components.
+      var componentKeys = [
+        "eod_option_oi", "atm_ce_pe", "client_ce_pe",
+        "client_futures", "index_futures", "stock_basket"
+      ];
+      componentKeys.forEach(function (key) {
+        try {
+          var component = experimental[key];
+          if (!component || typeof component !== "object") return;
+          var componentScore = num(component.score);
+          var weight = num(weights[key]);
+          if (componentScore === null || weight === null || weight <= 0 ||
+              componentScore < -10 || componentScore > 10) return;
+          weightedTotal += componentScore * weight;
+          weightTotal += weight;
+          used.push(key);
+        } catch (error) {
+          // Isolate this component; continue calculating the remaining five.
+        }
       });
       var raw = weightTotal > 0 ? weightedTotal / weightTotal : null;
       var eodFinal = breakdown.provisional_final || {};
@@ -122,9 +133,9 @@
       var radians = Math.PI * (1 - mapped / 100);
       var needleX = 50 + 35 * Math.cos(radians);
       var needleY = 44 - 35 * Math.sin(radians);
-      var state = raw === null ? "डेटा नहीं" : raw >= 2 ? "BULLISH" : raw <= -2 ? "BEARISH" : "NEUTRAL";
+      var state = raw === null ? "SCORE HOLD" : raw >= 2 ? "BULLISH" : raw <= -2 ? "BEARISH" : "NEUTRAL";
       var tone = raw === null ? "#8fa8c4" : raw >= 2 ? "#35d07f" : raw <= -2 ? "#ff5d68" : "#ffbf47";
-      var basis = raw === null ? "Research score उपलब्ध नहीं" : "RESEARCH ONLY · " + used.length + " घटक";
+      var basis = raw === null ? "RESEARCH ONLY · 6 घटक निगरानी में" : "RESEARCH ONLY · " + used.length + "/6 घटक";
       var hasSharedClient = used.indexOf("client_ce_pe") !== -1 || used.indexOf("client_futures") !== -1;
       var sharedLabel = hasSharedClient ? "CLIENT डेटा साझा बाजार-स्तर का" : "केवल उपलब्ध इंडेक्स डेटा";
       var validationLabel = "VALIDATION PENDING · अभी अप्रमाणित";
