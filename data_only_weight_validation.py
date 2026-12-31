@@ -240,6 +240,7 @@ def _evaluate_component(records, next_returns, component_name):
         "wilson_95_lower_pct": round(lower, 2) if lower is not None else None,
         "weight_multiplier": round(multiplier, 4),
         "latest_sample_date": samples[-1]["date"] if samples else None,
+        "signal_assets": sorted({asset for sample in samples for asset in sample.get("assets", [])}),
         "reason": (
             "60+ prospective EOD next-session samples passed both-direction and Wilson confidence gates"
             if validated else
