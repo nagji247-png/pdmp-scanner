@@ -55,11 +55,10 @@ class DataOnlyTestScoreTests(unittest.TestCase):
             "2026-11-29",
         )
         self.assertEqual(result["status"], "available")
-        self.assertEqual(result["score"], 6.0)
-        self.assertEqual(result["included_components"], ["client_ce_pe"])
+        self.assertEqual(result["score"], -1.0)
+        self.assertEqual(result["included_components"], ["atm_ce_pe", "client_ce_pe"])
         self.assertIn("eod_option_oi", result["withheld_components"])
-        self.assertIn("atm_ce_pe", result["withheld_components"])
-        self.assertIn("same archive", result["withheld_components"]["eod_option_oi"])
+        self.assertIn("ATM CE/PE", result["withheld_components"]["eod_option_oi"])
 
     def test_unvalidated_or_insufficient_components_are_withheld(self):
         components = {
@@ -253,12 +252,16 @@ class DataOnlyTestScoreTests(unittest.TestCase):
     def test_exploratory_score_is_explicitly_unvalidated(self):
         rows = {
             "client_ce_pe": {"score": 4, "source": "NSE", "source_date": "2026-11-29", "observations": 1},
-            "client_futures": {"score": -2, "source": "NSE", "source_date": "2026-11-29", "observations": 3},
+            "client_futures": {"score": -2, "source": "NSE", "source_date": "2026-11-29",
+                               "observations": 3, "display_only": True,
+                               "scope": "shared market-wide CLIENT Futures"},
         }
         result = build_exploratory_data_only_score(rows, DATA_ONLY_WEIGHTS, "2026-11-29")
         self.assertEqual(result["status"], "exploratory")
         self.assertEqual(result["score"], 1.0)
         self.assertEqual(result["validation_status"], "NOT_VALIDATED")
+        self.assertTrue(result["component_evidence"]["client_futures"]["display_only"])
+        self.assertEqual(result["component_evidence"]["client_futures"]["scope"], "shared market-wide CLIENT Futures")
         self.assertFalse(result["adaptive_weights_applied"])
 
     def test_stock_basket_daily_snapshot_enters_exploratory_score_before_60_session_validation(self):
