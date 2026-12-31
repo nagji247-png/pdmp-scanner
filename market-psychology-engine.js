@@ -9,7 +9,7 @@
     return Number.isFinite(n) ? n : null;
   }
   function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
-  function escapeHtml(value) { return String(value).replace(/[&<>"\']/g, function (ch) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\\\"": "&quot;", "\\\'": "&#39;" })[ch]; }); }
+  function escapeHtml(value) { return String(value).replace(/[&<>"']/g, function (ch) { if (ch === "&") return "&amp;"; if (ch === "<") return "&lt;"; if (ch === ">") return "&gt;"; if (ch === '"') return "&quot;"; return "&#39;"; }); }
   function pct(value) { return value === null ? "—" : Math.round(value) + "/100"; }
   function signed(value) { return value === null ? "—" : (value > 0 ? "+" : "") + value.toFixed(2); }
   function direction(value, threshold) {
