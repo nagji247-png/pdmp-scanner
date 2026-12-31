@@ -95,14 +95,27 @@
       updatedLabel = timestampPart("day") + "-" + timestampPart("month") + "-" + timestampPart("year") + "/" +
         timestampPart("hour") + ":" + timestampPart("minute") + " " + timestampPart("dayPeriod").toUpperCase();
     }
-    // Index-wise mini dials use only each instrument's published per-index Final.
-    // A missing or ineligible Final stays blank; shared CLIENT OI is never split by index.
+    // Mini dials use every available numeric experimental component score,
+    // regardless of eligibility/validation. Missing scores are omitted, never zero-filled.
+    // Shared CLIENT metrics remain explicitly identified as market-wide inputs.
     function miniIndexGauge(name) {
       var instrument = instruments[name] || {};
       var breakdown = instrument.component_breakdown || {};
-      var finalScore = breakdown.final || {};
+      var experimental = breakdown.experimental_combined_components || {};
+      var weights = breakdown.experimental_combined_weights || {};
+      var weightedTotal = 0, weightTotal = 0, used = [];
+      Object.keys(experimental).forEach(function (key) {
+        var component = experimental[key] || {};
+        var componentScore = num(component.score);
+        var weight = num(weights[key]);
+        if (componentScore === null || weight === null || weight <= 0 ||
+            componentScore < -10 || componentScore > 10) return;
+        weightedTotal += componentScore * weight;
+        weightTotal += weight;
+        used.push(key);
+      });
+      var raw = weightTotal > 0 ? weightedTotal / weightTotal : null;
       var eodFinal = breakdown.provisional_final || {};
-      var raw = finalScore.status === "available" ? num(finalScore.score) : null;
       var eodRaw = eodFinal.status === "available" ? num(eodFinal.score) : null;
       var change = num(instrument.change_pct);
       var mapped = raw === null ? 50 : Math.max(0, Math.min(100, (raw + 10) * 5));
@@ -111,22 +124,23 @@
       var needleY = 44 - 35 * Math.sin(radians);
       var state = raw === null ? "डेटा नहीं" : raw >= 2 ? "BULLISH" : raw <= -2 ? "BEARISH" : "NEUTRAL";
       var tone = raw === null ? "#8fa8c4" : raw >= 2 ? "#35d07f" : raw <= -2 ? "#ff5d68" : "#ffbf47";
-      var components = Array.isArray(finalScore.included_components) ? finalScore.included_components : [];
-      var basis = raw === null ? "Final उपलब्ध नहीं" :
-        (components.length === 1 && components[0] === "news" ? "NEWS ONLY" : "Final score");
+      var basis = raw === null ? "Research score उपलब्ध नहीं" : "RESEARCH ONLY · " + used.length + " घटक";
+      var hasSharedClient = used.indexOf("client_ce_pe") !== -1 || used.indexOf("client_futures") !== -1;
+      var sharedLabel = hasSharedClient ? "CLIENT डेटा साझा बाजार-स्तर का" : "केवल उपलब्ध इंडेक्स डेटा";
+      var validationLabel = "VALIDATION PENDING · अभी अप्रमाणित";
       var scoreLabel = raw === null ? "--" : (raw > 0 ? "+" : "") + raw.toFixed(2);
       var priceLabel = change === null ? "Price —" : "Price " + (change > 0 ? "+" : "") + change.toFixed(2) + "%";
       var eodLabel = eodRaw === null ? "EOD OI —" : "EOD OI " + (eodRaw > 0 ? "+" : "") + eodRaw.toFixed(2) + " · provisional";
       return '<div class="tcg-mini" aria-label="' + name + ' ' + scoreLabel + ' ' + state + '">' +
         '<b>' + name + '</b>' +
-        '<svg viewBox="0 0 100 54" role="img" aria-label="' + name + ' signal dial">' +
+        '<svg viewBox="0 0 100 54" role="img" aria-label="' + name + ' experimental research signal dial">' +
         '<path d="M15 44 A35 35 0 0 1 85 44" fill="none" stroke="rgba(160,180,210,.22)" stroke-width="7" stroke-linecap="round"/>' +
         (raw === null ? '' : '<path d="M15 44 A35 35 0 0 1 85 44" pathLength="100" fill="none" stroke="' + tone + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + mapped + ' 100"/>') +
         (raw === null ? '' : '<path d="M50 44 L' + needleX.toFixed(1) + ' ' + needleY.toFixed(1) + '" stroke="' + tone + '" stroke-width="2.5" stroke-linecap="round"/>') +
         '<circle cx="50" cy="44" r="3" fill="#f5c542"/></svg>' +
         '<strong style="color:' + tone + '">' + scoreLabel + '</strong>' +
         '<span class="tcg-mini-state" style="color:' + tone + '">' + state + '</span>' +
-        '<small>' + basis + '</small><small>' + eodLabel + '</small><small>' + priceLabel + '</small></div>';
+        '<small>' + basis + '</small><small>' + validationLabel + '</small><small>' + sharedLabel + '</small><small>' + eodLabel + '</small><small>' + priceLabel + '</small></div>';
     }
     var miniGaugesHtml = '<div class="tcg-mini-row" aria-label="तीनों इंडेक्स के अलग-अलग स्कोर">' +
       indexes.map(miniIndexGauge).join("") + '</div>';
