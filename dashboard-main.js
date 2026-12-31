@@ -724,7 +724,9 @@ function openStockBasketDetails(key) {
          " · Research weight ×" + Number(test.research_weight_multiplier == null ? 1 : test.research_weight_multiplier).toFixed(2))
       : "";
     const diagnosticMeta = value && value.display_only
-      ? " · RAW DIAGNOSTIC ONLY · संयुक्त Research Score में शामिल नहीं"
+      ? (included
+        ? " · RAW DIAGNOSTIC · Exploratory Research Score में शामिल; validation pending"
+        : " · RAW DIAGNOSTIC ONLY · संयुक्त Research Score में शामिल नहीं")
       : (value && value.diagnostic_available
         ? " · " + Number(value.matched_contracts || 0) + " matched · " +
           Number(value.classified_contracts || 0) + " classified contracts · diagnostic only"
@@ -876,7 +878,7 @@ function renderStandaloneStockBasket(b, assetName) {
     : (combinedAvailable ? {
         status: "combined_test_only",
         score: Number(combined.score),
-        source: "TRINETRA · छह market-data घटकों का validated TEST score",
+        source: "TRINETRA · छह market-data घटकों का Research TEST score",
         source_date: null,
         matched: null, expected: null, coverage_pct: null,
         combined_included_components: combined.included_components || [],
