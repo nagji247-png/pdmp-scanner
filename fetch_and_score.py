@@ -1245,7 +1245,11 @@ def build_asset_component_breakdowns(
                         else None
                     ),
                     "withheld_reason": (
-                        None if explicitly_validated else withheld_reason
+                        None if explicitly_validated else
+                        "Option-chain overlap guard: ATM CE/PE चुना गया है; EOD Option OI को दूसरी बार नहीं गिना जाएगा।"
+                        if key == "eod_option_oi" and atm_research_component is not None else
+                        "Exploratory Research Score में शामिल; prospective validation अभी बाकी है।"
+                        if row.get("score") is not None else withheld_reason
                     ),
                     "display_only": row.get("display_only") is True,
                     "diagnostic_available": row.get("available") is True,
