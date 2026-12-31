@@ -126,17 +126,14 @@ def build_data_only_test_score(
         if why:
             withheld[name] = why
 
-    # NSE EOD option OI and ATM CE/PE are currently derived from the same
-    # underlying option-chain archive. Until a non-overlapping feature split
-    # is explicitly validated, never count both as independent score inputs.
-    overlapping_pair = ("eod_option_oi", "atm_ce_pe")
-    if all(name in eligible for name in overlapping_pair):
-        for name in overlapping_pair:
-            eligible.pop(name)
-            withheld[name] = (
-                "withheld with the other option-OI component: both currently "
-                "derive from the same archive and independence is not validated"
-            )
+    # Both option features share one archive. Prefer the explicitly requested
+    # ATM CE/PE feature when it is available; retain EOD OI only as a fallback.
+    if "atm_ce_pe" in eligible and "eod_option_oi" in eligible:
+        eligible.pop("eod_option_oi")
+        withheld["eod_option_oi"] = (
+            "overlap guard: ATM CE/PE is the selected option-chain feature; "
+            "EOD option OI is retained as a diagnostic, not a second contribution"
+        )
 
     # Scale weights before summing so very large but finite caller-supplied
     # weights cannot overflow the denominator or corrupt normalization.
@@ -209,13 +206,18 @@ def build_exploratory_data_only_score(components, weights, scan_date, max_age_da
             else:
                 included[name] = {"score": value, "weight": weight, "source": source.strip(),
                                   "source_date": source_date.isoformat(), "observations": observations,
-                                  "validation_status": "NOT_VALIDATED"}
+                                  "validation_status": "NOT_VALIDATED",
+                                  "scope": item.get("scope"),
+                                  "display_only": item.get("display_only") is True,
+                                  "method": item.get("method")}
         if why: withheld[name] = why
-    pair = ("eod_option_oi", "atm_ce_pe")
-    if all(name in included for name in pair):
-        for name in pair:
-            included.pop(name)
-            withheld[name] = "overlap guard: shares option-chain archive with paired component"
+    # Prefer ATM CE/PE over EOD OI when both are available from the same
+    # option-chain archive. This keeps one, not two, option-derived inputs.
+    if "atm_ce_pe" in included and "eod_option_oi" in included:
+        included.pop("eod_option_oi")
+        withheld["eod_option_oi"] = (
+            "overlap guard: ATM CE/PE selected; shared archive is not counted twice"
+        )
     max_weight = max((row["weight"] for row in included.values()), default=0.0)
     scaled = {name: row["weight"] / max_weight for name, row in included.items()} if max_weight else {}
     total = sum(scaled.values())
