@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:07:00+05:30",
+  "updated_at": "2026-12-31T10:47:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -149430,6 +149430,26 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2026-12-31|HINDALCO|BEARISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "HINDALCO",
+      "direction": "BEARISH",
+      "signal_date": "2026-12-31",
+      "signal_time_ist": "2026-12-31T10:47:45+05:30",
+      "entry_price": 917.6,
+      "member_prices": {},
+      "source": "NSE India direct quote API",
+      "details": {
+        "contrarian_score": 6.6
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -149490,12 +149510,12 @@
       "sample_size": 2175
     },
     "NEXT-SESSION REVERSAL": {
-      "total": 107,
+      "total": 108,
       "correct": 21,
       "incorrect": 19,
       "flat": 2,
       "unverified": 62,
-      "pending": 3,
+      "pending": 4,
       "accuracy_pct": 52.5,
       "average_profit_pct": 0.8046,
       "average_loss_pct": 1.3998,
