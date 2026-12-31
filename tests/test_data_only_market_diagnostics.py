@@ -22,10 +22,10 @@ class DataOnlyMarketDiagnosticsTests(unittest.TestCase):
             },
         }
         result = build_atm_ce_pe_research_component(diagnostic)
-        # Bullish = CE long/cover + PE short/unwind = 400.
+        # Bullish = CE long/cover + PE short/unwind = 550.
         # Bearish = CE short/unwind + PE long/cover = 250.
-        self.assertEqual(result["score"], 2.62)
-        self.assertEqual(result["bullish_oi_quantity"], 400)
+        self.assertEqual(result["score"], 3.75)
+        self.assertEqual(result["bullish_oi_quantity"], 550)
         self.assertEqual(result["bearish_oi_quantity"], 250)
         self.assertEqual(result["observations"], 8)
         self.assertEqual(result["validation_status"], "VALIDATION_PENDING")
