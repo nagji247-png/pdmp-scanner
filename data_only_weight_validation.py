@@ -204,7 +204,8 @@ def _evaluate_component(records, next_returns, component_name):
             continue
         samples.append({
             "date": market_day.isoformat(),
-            "score": round(signal_score, 4),\n            "assets": matched_assets,
+            "score": round(signal_score, 4),
+            "assets": matched_assets,
             "forecast": "BULLISH" if forecast > 0 else "BEARISH",
             "actual": "BULLISH" if actual > 0 else "BEARISH",
             "return_pct": round(actual_return, 6),
