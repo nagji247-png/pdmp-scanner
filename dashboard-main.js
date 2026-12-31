@@ -3651,6 +3651,7 @@ async function load() {
     const dashboardDataForHistory = data;
     renderRange(data.range);
     renderCrowd(crowdRenderData);
+    if (typeof window.renderTrinetraMarketPsychology === "function") window.renderTrinetraMarketPsychology(crowdRenderData);
     if (typeof window.renderTrinetraCrowdGauge === "function") window.renderTrinetraCrowdGauge(crowdRenderData);
     renderTrapDetector(crowdRenderData);
     renderFlow(data.fii_dii);
