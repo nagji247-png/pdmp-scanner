@@ -127,6 +127,25 @@ class DataOnlyWeightValidationTests(unittest.TestCase):
             self.assertLessEqual(item["research_weight_multiplier"], 1.20)
             self.assertEqual(item["status"], "VALIDATION_PENDING")
 
+    def test_validation_uses_only_indices_that_supplied_the_component(self):
+        archive = make_archive(days=66, component_names=("client_futures",))
+        sensex_price = 1000.0
+        for index, record in enumerate(archive["records"]):
+            component = record["indices"]["SENSEX"]["component_breakdown"]["experimental_combined_components"]["client_futures"]
+            component["score"] = None
+            record["indices"]["SENSEX"]["close"] = sensex_price
+            # Deliberately move SENSEX opposite to NIFTY/BANKNIFTY. It must not
+            # contaminate a component that has no SENSEX signal.
+            direction = 1 if index < 33 else -1
+            sensex_price *= 0.98 if direction > 0 else 1.02
+        report = build_data_only_weight_validation(
+            archive, archive["records"][-1]["date"]
+        )
+        item = report["components"]["client_futures"]
+        self.assertEqual(item["status"], "VALIDATED")
+        self.assertEqual(item["sample_sessions"], 65)
+        self.assertEqual(item["signal_assets"], ["BANKNIFTY", "NIFTY"])
+
     def test_no_forward_close_means_no_lookahead_or_false_sample(self):
         archive = make_archive(days=60)
         # Remove all closes after the first snapshot; no forward outcome exists.
@@ -172,6 +191,25 @@ class DataOnlyWeightValidationTests(unittest.TestCase):
         self.assertTrue(rows["client_ce_pe"]["eligible"])
         self.assertEqual(rows["client_ce_pe"]["validation_status"], "VALIDATED")
         self.assertFalse(rows["client_futures"]["eligible"])
+
+    def test_60_holdout_samples_can_validate_one_current_raw_observation(self):
+        report = {
+            "components": {
+                "index_futures": {"status": "VALIDATED", "sample_sessions": 60}
+            }
+        }
+        rows = {
+            "index_futures": {
+                "score": -4.2, "source": "NSE IDF",
+                "source_date": "2026-11-27", "observations": 1,
+                "upstream_validation_status": "VALIDATION_PENDING",
+            }
+        }
+        apply_backtest_validation(rows, report)
+        self.assertTrue(rows["index_futures"]["eligible"])
+        self.assertEqual(rows["index_futures"]["validation_status"], "VALIDATED")
+        self.assertEqual(rows["index_futures"]["observations"], 60)
+        self.assertEqual(rows["index_futures"]["evidence_observations"], 1)
 
     def test_invalid_current_evidence_stays_withheld_even_after_backtest(self):
         report = {"components": {"client_ce_pe": {"status": "VALIDATED"}}}

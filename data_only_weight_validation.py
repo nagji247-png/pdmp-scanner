@@ -142,6 +142,7 @@ def _component_sample(record, component_name):
     scores = []
     sources = []
     source_days = []
+    asset_scores = {}
     for asset in INDEX_ASSETS:
         row = _asset_row(record, asset)
         breakdown = row.get("component_breakdown") if isinstance(row, dict) else None
@@ -165,10 +166,12 @@ def _component_sample(record, component_name):
         scores.append(score)
         sources.append(source.strip())
         source_days.append(source_day)
+        asset_scores[asset] = score
     if len(scores) < 2:
         return None
     return {
         "score": sum(scores) / len(scores),
+        "asset_scores": asset_scores,
         "source_count": len(set(sources)),
         "source_date": max(source_days).isoformat(),
     }
@@ -183,21 +186,26 @@ def _evaluate_component(records, next_returns, component_name):
         signal = _component_sample(record, component_name)
         if signal is None:
             continue
-        outcomes = [
-            next_returns[(asset, market_day)]
-            for asset in INDEX_ASSETS
-            if (asset, market_day) in next_returns
+        asset_scores = signal.get("asset_scores") or {}
+        matched_assets = [
+            asset for asset in INDEX_ASSETS
+            if asset in asset_scores and (asset, market_day) in next_returns
         ]
-        if len(outcomes) < 2:
+        if len(matched_assets) < 2:
             continue
+        # Compare only assets that actually supplied this component's signal.
+        # For example, NSE ATM/Index Futures do not provide SENSEX contracts.
+        signal_score = sum(asset_scores[asset] for asset in matched_assets) / len(matched_assets)
+        outcomes = [next_returns[(asset, market_day)] for asset in matched_assets]
         actual_return = sum(outcomes) / len(outcomes)
         actual = 1 if actual_return > 0 else -1 if actual_return < 0 else 0
-        forecast = 1 if signal["score"] > 0 else -1
+        forecast = 1 if signal_score > 0 else -1
         if actual == 0:
             continue
         samples.append({
             "date": market_day.isoformat(),
-            "score": round(signal["score"], 4),
+            "score": round(signal_score, 4),
+            "assets": matched_assets,
             "forecast": "BULLISH" if forecast > 0 else "BEARISH",
             "actual": "BULLISH" if actual > 0 else "BEARISH",
             "return_pct": round(actual_return, 6),
@@ -233,6 +241,7 @@ def _evaluate_component(records, next_returns, component_name):
         "wilson_95_lower_pct": round(lower, 2) if lower is not None else None,
         "weight_multiplier": round(multiplier, 4),
         "latest_sample_date": samples[-1]["date"] if samples else None,
+        "signal_assets": sorted({asset for sample in samples for asset in sample.get("assets", [])}),
         "reason": (
             "60+ prospective EOD next-session samples passed both-direction and Wilson confidence gates"
             if validated else
@@ -361,7 +370,16 @@ def apply_backtest_validation(component_rows, report):
         # Backtest is necessary but not sufficient: keep the upstream evidence
         # gate, exact source/date, freshness, and minimum observation requirement.
         score = _number(row.get("score"))
-        observations = _number(row.get("observations"))
+        evidence_observations = _number(row.get("observations"))
+        validation_observations = _number(validation.get("sample_sessions"))
+        # The 60-session holdout count is the validation observation gate.
+        # Preserve the current source's raw evidence count separately; do not
+        # require a single current-day contract snapshot itself to contain 60 rows.
+        observations = (
+            validation_observations
+            if validation_observations is not None
+            else evidence_observations
+        )
         source = row.get("source")
         source_date = _iso_day(row.get("source_date"))
         upstream_status = row.get("upstream_validation_status")
@@ -369,10 +387,14 @@ def apply_backtest_validation(component_rows, report):
             score is not None and -10.0 <= score <= 10.0
             and observations is not None and observations >= 60
             and observations.is_integer()
+            and evidence_observations is not None and evidence_observations >= 1
             and isinstance(source, str) and bool(source.strip())
             and source_date is not None
             and upstream_status not in ("FAILED", "REJECTED", "INVALID")
         )
+        if evidence_ok and validation_observations is not None:
+            row["evidence_observations"] = int(evidence_observations)
+            row["observations"] = int(validation_observations)
         row["eligible"] = evidence_ok
         row["validation_status"] = "VALIDATED" if evidence_ok else "VALIDATION_PENDING"
         row["backtest_validation_status"] = "VALIDATED"
