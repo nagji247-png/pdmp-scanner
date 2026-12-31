@@ -9,6 +9,7 @@
     return Number.isFinite(n) ? n : null;
   }
   function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+  function escapeHtml(value) { return String(value).replace(/[&<>"\']/g, function (ch) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\\\"": "&quot;", "\\\'": "&#39;" })[ch]; }); }
   function pct(value) { return value === null ? "—" : Math.round(value) + "/100"; }
   function signed(value) { return value === null ? "—" : (value > 0 ? "+" : "") + value.toFixed(2); }
   function direction(value, threshold) {
@@ -168,7 +169,7 @@
       metric("Belief vs Position", result.gap, gapDetail, "tmp-purple") +
       metric("Capitulation Watch", result.capitulation, capDetail, "tmp-red") +
       '</div><div class="tmp-note">Price मुख्य मनोविज्ञान स्कोर में शामिल नहीं। ये शोध संकेत हैं, प्रमाणित ट्रेड-सिग्नल नहीं। ' +
-      'Search समय: ' + (result.trendTime || "—") + ' · Retail तारीख: ' + (result.retailDate || "—") +
+      'Search समय: ' + escapeHtml(result.trendTime || "—") + ' · Retail तारीख: ' + escapeHtml(result.retailDate || "—") +
       '</div></section>';
     var style = document.getElementById("trinetra-psychology-style");
     if (!style) {
