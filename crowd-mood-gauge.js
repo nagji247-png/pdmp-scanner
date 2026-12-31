@@ -114,6 +114,17 @@
         try {
           var component = experimental[key];
           if (!component || typeof component !== "object") return;
+          // EOD Option OI and ATM CE/PE come from the same option-chain archive.
+          // Prefer the more granular ATM CE/PE diagnostic when it has a valid
+          // numeric score; use EOD Option OI only as a fallback when ATM is absent.
+          if (key === "eod_option_oi") {
+            var atmComponent = experimental.atm_ce_pe;
+            var atmScore = atmComponent && typeof atmComponent === "object"
+              ? num(atmComponent.score) : null;
+            if (atmScore !== null && atmScore >= -10 && atmScore <= 10) return;
+            if (typeof component.withheld_reason === "string" &&
+                component.withheld_reason.toLowerCase().indexOf("overlap guard") !== -1) return;
+          }
           var componentScore = num(component.score);
           var weight = num(weights[key]);
           if (componentScore === null || weight === null || weight <= 0 ||
