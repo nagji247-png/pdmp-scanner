@@ -119,7 +119,7 @@ def intraday_signals(now: datetime) -> dict:
 
         # Build complete 15-minute candles from today's 5-minute bars.
         bars15 = nifty.resample("15min", origin="start_day", label="left", closed="left").agg(
-            {"Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"}
+            {"Open": "first", "High": "max", "Low": "min", "Close": "last"}
         ).dropna(subset=["Open", "High", "Low", "Close"])
         bars15 = bars15[bars15.index + pd.Timedelta(minutes=15) <= now]
         trend5 = ema_direction(nifty)
