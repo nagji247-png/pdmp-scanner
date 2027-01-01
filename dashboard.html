@@ -534,6 +534,39 @@
   .stock-basket-compact-score-row>b{font-size:13px;line-height:1.2;}
   .stock-basket-compact .stock-basket-compact-main small{width:auto;margin-top:1px;line-height:1.2;}
   .stock-basket-compact-score-row .stock-basket-eye{padding:3px 7px;font-size:10px;}
+
+/* TRINETRA VIX radar — isolated styles only */
+.trinetra-vix-card{--trinetra-vix-accent:#f5b942;--trinetra-vix-glow:rgba(245,185,66,.22);margin:12px 14px 18px;padding:16px;border:1px solid var(--trinetra-vix-accent);border-radius:15px;background:radial-gradient(ellipse at 85% 0%,rgba(30,90,150,.22),transparent 48%),linear-gradient(145deg,#07172d,#090f22);box-shadow:0 0 18px var(--trinetra-vix-glow),inset 0 1px rgba(160,220,255,.06);transition:border-color .25s,box-shadow .25s;min-width:0}
+.trinetra-vix-card.trinetra-vix-cheap{--trinetra-vix-accent:#28e0a0;--trinetra-vix-glow:rgba(40,224,160,.22)}
+.trinetra-vix-card.trinetra-vix-neutral{--trinetra-vix-accent:#f5b942;--trinetra-vix-glow:rgba(245,185,66,.2)}
+.trinetra-vix-card.trinetra-vix-expensive{--trinetra-vix-accent:#ff526b;--trinetra-vix-glow:rgba(255,82,107,.22)}
+.trinetra-vix-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.trinetra-vix-title{font-size:14px;font-weight:900;letter-spacing:1px;color:#dff7ff}
+.trinetra-vix-status{font-size:10px;font-weight:900;letter-spacing:.8px;color:var(--trinetra-vix-accent);border:1px solid currentColor;border-radius:20px;padding:5px 9px}
+.trinetra-vix-markets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.trinetra-vix-market{padding:12px;border:1px solid #183c62;border-radius:11px;background:rgba(4,14,31,.72);min-width:0}
+.trinetra-vix-label{font-size:10px;letter-spacing:1px;color:#8faecc;font-weight:800}
+.trinetra-vix-value{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.25;color:#effaff;margin:4px 0}
+.trinetra-vix-change{font-size:12px;font-weight:800}
+.trinetra-vix-up{color:#ff7180}.trinetra-vix-down{color:#39dfa8}.trinetra-vix-flat{color:#a9bad0}
+.trinetra-vix-divergence{margin-top:11px;padding:12px;border:1px solid #39516d;border-radius:10px;background:rgba(13,27,49,.88)}
+.trinetra-vix-divergence.trinetra-vix-bear{border-color:#ff526b;box-shadow:inset 0 0 18px rgba(255,82,107,.1)}
+.trinetra-vix-divergence.trinetra-vix-bull{border-color:#28e0a0;box-shadow:inset 0 0 18px rgba(40,224,160,.1)}
+.trinetra-vix-divergence-title{font-size:12px;font-weight:900;letter-spacing:.8px;margin-bottom:5px;color:#eaf6ff}
+.trinetra-vix-note{font-size:12px;line-height:1.55;color:#b9cce0}
+.trinetra-vix-iv{margin-top:13px}
+.trinetra-vix-iv-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:#cfe5fa}
+.trinetra-vix-iv-head strong{font-size:19px;color:var(--trinetra-vix-accent)}
+.trinetra-vix-track{height:11px;border-radius:20px;background:#172b48;overflow:hidden;margin:8px 0 10px;border:1px solid #294463}
+.trinetra-vix-fill{height:100%;width:0;background:linear-gradient(90deg,#28e0a0,#f5b942 55%,#ff526b);border-radius:20px;transition:width .35s}
+.trinetra-vix-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trinetra-vix-stat{padding:9px;border-radius:9px;background:rgba(6,19,39,.78);border:1px solid #183653;min-width:0}
+.trinetra-vix-stat span{display:block;font-size:9px;color:#83a1c0;letter-spacing:.5px}
+.trinetra-vix-stat b{display:block;font-size:14px;color:#e7f5ff;margin-top:4px;overflow-wrap:anywhere}
+.trinetra-vix-footer{font-size:10px;color:#819bb8;margin-top:12px;padding-top:9px;border-top:1px solid #183653;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.trinetra-vix-error{font-size:12px;color:#f4bd70;line-height:1.5}
+@media(max-width:520px){.trinetra-vix-card{margin:10px;padding:12px}.trinetra-vix-markets{gap:7px}.trinetra-vix-market{padding:9px}.trinetra-vix-stats{gap:6px}.trinetra-vix-stat{padding:7px}.trinetra-vix-stat b{font-size:12px}}
+
 </style>
 <style id="trinetra-market-radar-main-design">
 /* Main dashboard: Market Activity Radar visual hierarchy */
@@ -1313,6 +1346,15 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
 
 <section class="panel" style="grid-column:1 / -1"><h2>खरा सोना</h2><div id="goldForecast"></div></section>
 
+
+<section class="panel" style="grid-column:1 / -1" aria-label="TRINETRA VIX and Nifty Radar">
+  <div class="trinetra-vix-card trinetra-vix-neutral" id="trinetra-vix-card">
+    <div class="trinetra-vix-head"><div class="trinetra-vix-title">⚡ TRINETRA • VIX &amp; NIFTY RADAR</div><div class="trinetra-vix-status" id="trinetra-vix-signal">LOADING</div></div>
+    <div id="trinetra-vix-content" class="trinetra-vix-error">India VIX और Nifty 50 डेटा लोड हो रहा है…</div>
+    <div class="trinetra-vix-footer"><span id="trinetra-vix-zone">Option volatility zone</span><span id="trinetra-vix-updated">अपडेट: —</span></div>
+  </div>
+</section>
+
 <section class="panel crowd-panel"><h2 style="color:#C084FC">🧠 बाज़ार की सोच (भीड़ का मूड)</h2><div class="box" id="crowd"><div id="crowd-gauge"></div><div id="crowd-content"></div></div></section>
 
 <section class="panel crowd-panel"><h2 style="color:#FFB000">⚠️ CROWD TRAP DETECTOR — भीड़ बनाम कीमत</h2><div class="box" id="trap-detector"></div></section>
@@ -1377,5 +1419,44 @@ root.innerHTML='<div class="ma-empty">Market Activity अभी शुरू न
 <script src="daily-stock-buying-activity.js?v=2" defer></script>
 <script src="fpi-sector-tilt.js?v=11" defer></script>
 <script src="market-mood-index.js?v=2" defer></script>
+
+<script>
+(function(){
+  "use strict";
+  var card=document.getElementById("trinetra-vix-card");
+  if(!card)return;
+  var content=document.getElementById("trinetra-vix-content");
+  var fmt=function(v,d){return Number.isFinite(Number(v))?Number(v).toFixed(d==null?2:d):"—";};
+  var pct=function(v){var n=Number(v);return Number.isFinite(n)?(n>0?"+":"")+n.toFixed(2)+"%":"—";};
+  var changeClass=function(v){var n=Number(v);return !Number.isFinite(n)||n===0?"trinetra-vix-flat":n>0?"trinetra-vix-up":"trinetra-vix-down";};
+  function render(data){
+    var signal=String(data.signal||"NEUTRAL").toUpperCase();
+    var tone=signal==="CHEAP"?"cheap":signal==="EXPENSIVE"?"expensive":"neutral";
+    card.classList.remove("trinetra-vix-cheap","trinetra-vix-neutral","trinetra-vix-expensive");
+    card.classList.add("trinetra-vix-"+tone);
+    document.getElementById("trinetra-vix-signal").textContent=signal;
+    document.getElementById("trinetra-vix-zone").textContent=data.zone||"—";
+    document.getElementById("trinetra-vix-updated").textContent="अपडेट: "+(data.updated_at||"—");
+    var div=data.contrarian_divergence||{};
+    var divType=String(div.type||"NEUTRAL");
+    var divClass=divType==="BEARISH_DIV"?"trinetra-vix-bear":divType==="BULLISH_DIV"?"trinetra-vix-bull":"";
+    var iv=Math.max(0,Math.min(100,Number(data.iv_percentile)||0));
+    var divColor=divType==="BEARISH_DIV"?"#ff7180":divType==="BULLISH_DIV"?"#39dfa8":"#f5c66b";
+    content.innerHTML=
+      '<div class="trinetra-vix-markets">'+
+        '<div class="trinetra-vix-market"><div class="trinetra-vix-label">INDIA VIX</div><div class="trinetra-vix-value">'+fmt(data.current_vix)+'</div><div class="trinetra-vix-change '+changeClass(data.change_pct)+'">'+pct(data.change_pct)+' आज</div></div>'+
+        '<div class="trinetra-vix-market"><div class="trinetra-vix-label">NIFTY 50</div><div class="trinetra-vix-value">'+fmt(data.nifty_price,2)+'</div><div class="trinetra-vix-change '+changeClass(data.nifty_change_pct)+'">'+pct(data.nifty_change_pct)+' आज</div></div>'+
+      '</div>'+
+      '<div class="trinetra-vix-divergence '+divClass+'"><div class="trinetra-vix-divergence-title" style="color:'+divColor+'">'+(div.label||"NO DIVERGENCE")+'</div><div class="trinetra-vix-note">'+(div.note||"वर्तमान चाल में कोई स्पष्ट विरोधाभास नहीं।")+'</div></div>'+
+      '<div class="trinetra-vix-iv"><div class="trinetra-vix-iv-head"><span>IV PERCENTILE</span><strong>'+fmt(data.iv_percentile,1)+'%</strong></div><div class="trinetra-vix-track"><div class="trinetra-vix-fill" style="width:'+iv+'%"></div></div>'+
+      '<div class="trinetra-vix-stats"><div class="trinetra-vix-stat"><span>IV RANK</span><b>'+fmt(data.iv_rank,1)+'%</b></div><div class="trinetra-vix-stat"><span>52W LOW</span><b>'+fmt(data.low_52w)+'</b></div><div class="trinetra-vix-stat"><span>52W HIGH</span><b>'+fmt(data.high_52w)+'</b></div></div></div>';
+  }
+  fetch("./vix_data.json?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    .then(render)
+    .catch(function(){content.textContent="VIX डेटा अभी उपलब्ध नहीं है। GitHub Action चलने के बाद यह कार्ड अपने आप अपडेट होगा।";});
+})();
+</script>
+
 </body>
 </html>
