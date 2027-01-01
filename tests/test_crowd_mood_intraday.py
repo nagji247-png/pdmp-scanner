@@ -62,7 +62,7 @@ class CrowdMoodArchiveTests(unittest.TestCase):
             (80, 20, 0, "EXTREME_BULLISH"),
         ]
         for i, (bull, bear, neutral, expected) in enumerate(cases):
-            row = dict(base, trends={"ok": True, "stale": False, "today_basis": "now_1d",
+            row = dict(base, updated=f"2026-11-12T0{4+i}:01:00Z", trends={"ok": True, "stale": False, "today_basis": "now_1d",
                 "source_data_time": f"2026-11-12T0{4+i}:00:00Z",
                 "bull_score_pct": bull, "bear_score_pct": bear, "neutral_score_pct": neutral})
             archive = update_archive({}, row)
