@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T11:44Z",
+  "updated": "2027-01-01T12:21Z",
   "instruments": {
     "NIFTY": {
       "type": "index",
@@ -10,18 +10,42 @@
       "price_unit": "",
       "price_source": "NSE India allIndices API · पिछला बंद भाव",
       "news_query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-      "news_fetch_attempted_at": "2027-01-01T11:01:41.519702Z",
-      "news_fetch_status": "cached",
-      "news_fetch_error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%22Nifty+50%22+OR+Nifty+index+OR+Nifty+50+stocks+India&hl=en-IN&gl=IN&ceid=IN:en",
-      "score": 3.2,
-      "headline_score": 0.3,
+      "news_fetch_attempted_at": "2027-01-01T12:21:53.541108Z",
+      "news_fetch_status": "fresh",
+      "news_fetch_error": null,
+      "score": 3.0,
+      "headline_score": -0.0,
       "headlines": [
+        {
+          "title": "Share Market Today: Benchmarks Finish in the Red as BSE Sensex Drops a Little Over 94 Points; Nifty 50 Sheds More Than 34 Points",
+          "source": "Kotak Neo",
+          "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNR1Nva3JRNGN5RnNSeGpRN3FHWWk5c1pnR0xHMEVGUUE3LUJNNW8tS2w3UUk3NVFzMWZXWmpaVlZBX3ZNS002T0lkeGpPMVpmQVFPbE1leU1HQkk1SVFnQnlpR21TMEdZcDltMHZ0Q2QyN0t0VDdPb042YmxDWTJvc1ZzY3BCdExEVXBrM0FCbllwX1g0TDlUZERseFo3dVNCLURNVDhDcEo4YWtHTFo2ZnZlN1FwZ1lNTFRyVHNaZFl0YzlIdnd3aC1JSkNFU2pzTnN1QTRLdlVKYTAyalZzUUVhMXdHaHdfb05reUtPOUVlbXNjUTNhWlcyVE53QQ?oc=5",
+          "score": -1,
+          "age_h": 1.2,
+          "published_at": "2027-01-01T11:12:29Z"
+        },
+        {
+          "title": "Eicher Motors, Nestle India, SBI Life, Adani Ports SEZ top gainers and losers on Nifty and Sensex on Frida",
+          "source": "The Economic Times",
+          "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOYVZzT1R0ejZmZmRFaGY5OUc1Q3RZM2xzZ3RET01GeVp2VUwwRUZ6eHV2c1V2VkJacFltZGduU1hybHk2MEtBcTFvYWdFaHc2ZXhnWWpsQWZ5SDNabVR4dVotWjZPQW1fcnlQbnlDVmZBSU96dTgzYzIyX1U5RF9hc0J3ekpvNWNZeHljTjgwb3ZoRHhYamJhU3FHS05kVDdmMFNDMjh1YVhzZ2w5VTJYNzRKVE5ieHoxVWZoOU0wSVNab3pLLWFsYWdjb2diT0FWeGFUOV9ZakY2Z09aNjZtTUc2OUZHWEtUX2lBRklxdzZBaGZ0YmxkbEhqTzhpV0FWcU5Xbi12X0lCZ9IBjwJBVV95cUxOUEluYjhMUzNCMHpYVXNhN2xJTDJRMlRCMXlkS0s5a0pPYjh4SEQ3ZDhsSzVfTDdoODJEMWdEMWF3aUN1MFBQNHJYN3dIMVhyVUxSY25qU0s5b1M0MkVKUXY5RHVqVnZCNTNJWnhGVEdCRVViUU1pelZFMWVPN2pTaU5mN19EaGhSWWgtcFVhcE13SUlMWm9TRkxwLVNhaXo2VHJhRE9ONmRkcDBiV01YTGhNX1JyYXd4VE9veWI4MzBCdEJsSXg1bnNOVnk2eVp5TEdVMV9hMTAxaUtOSXp4eUVoc0twSFZWSDl6NzFxcHoxempNODVpdlpGLTdjUU1UVUZLaE1COVFiS01ab1p3?oc=5",
+          "score": 1,
+          "age_h": 1.2,
+          "published_at": "2027-01-01T11:12:41Z"
+        },
+        {
+          "title": "Sensex, Nifty erase early losses as auto stocks gain",
+          "source": "BusinessLine",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPb2dSRVdJcXJBOVU3bG9FUkg3RTVuVFI0Y0kxLU1JbEI1UjEtc3lPNXVBUjlIcWFUVE11RUNqZWtUeFp4Wm1MY1JkY1YzSVRXckVCTENySlA3bW5kamxsZVFaTGRacTM5cHZNZXIwX1BxODUwbksxMXhna2NianBBZmVpOE9WMldrd1N3al9MSllZR3RQTC1PVmlpMk9CZ1l0eUNDRVBUdFdkb1lZblVkbkNiejg1VjTSAb4BQVVfeXFMUEowRzZWbDBLX0pTRm9CWDNLVFZmY3VPZ0dUS3RmQ2FzdjJyZHlqMUU3UjUwazNvTlhVSFo4RnExSkMtSm02YXU4RGpqZWUyckZ6N09BU3lINzNScFJKeVBHYzBLTHg5OGxJYl9pU0VMVlhWLVh6dk5YcThURE5RUDhlanNZamlqMzF2aTNkQkFlMzBqc3BVejV5Ym95Y0RkWlc4aU0zYjNmbXJaSkZveEZYSHZVSEZ6OHhoamh6Zw?oc=5",
+          "score": 0,
+          "age_h": 4.1,
+          "published_at": "2027-01-01T08:13:23Z"
+        },
         {
           "title": "Share Market Today: Sensex Today and Nifty Volatile; High Oil Prices and Geopolitical Worries Affect Sentiment",
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPNDY4QlFEMWQzNGs0Y1B5TnBoTzlWSHlrV1ZyYUkyLUZHOThvOUN2ZnA2R2J6QWxnOXl1WE40SVRXRnpZc293WFVyX2JrdXY5RElCbkN1aWk1MjIzd0pfUjdUN1FzaUZZVkZTS2VCU21KdWNkY1MyUUdmMF9rMUVQX01adFUyQ1lJQ0M3SWlhT01Gc3FEMnkyQjZSWmpZMDFKTWpTanRPTG9pUldiWkpxMGIzVVJIUkc5YktBZ3ZDNEZ3ekExNjM5RmU1cUlSNzZqTEpCWHcyVEttSDhVVXc?oc=5",
           "score": 0,
-          "age_h": 4.5,
+          "age_h": 5.1,
           "published_at": "2027-01-01T07:15:31Z"
         },
         {
@@ -29,79 +53,55 @@
           "source": "Equitypandit",
           "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNekNoR084YUtheTZOejU2V0ExUldadk9McEVwUWRSbGtKZjNCSHVOTHh4cGVCQ2tud1YxcnZxcXg4amVTekdFQVZiMkg4S2NnX1A0a283dTBhdzJlVzVqZnZEdFh4Vk03ZEFXUThPSE9SRHlNTUp6X3p3cGtjZXluaDhuZ2JFYTFLbkl4Wkw0R0NpYUU?oc=5",
           "score": -1,
-          "age_h": 5.3,
+          "age_h": 5.9,
           "published_at": "2027-01-01T06:26:00Z"
-        },
-        {
-          "title": "Nifty 50 Falls 52 Points, Yet Over 1,700 Stocks Trade Higher on New Year's Day",
-          "source": "Dalal Street Investment Journal",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOdHZQb29Wb3RCeXhUcEd4Y3Rsa1h4SFFWbHNOOGF5bW4wVXVJR1VTWHFJdEpTWnVYYWx6R3NyLWlJVHJWdV80SGFWS1YwdmtBWGZIZURPdnp6MnNSdS1TN2VCZWxZY3ZGVl8tb1ozSUNOLUhLMTl3TGkyaHdzYjRuOXg0cnRUaWk2Vl9kNVlwTFNsa3VHb0owZ1p6eHFjMS1RNWUwNnBTOEd0aEh3NDJVYXdOVk9RbjJpQjFMQklYeTEydw?oc=5",
-          "score": 0,
-          "age_h": 6.7,
-          "published_at": "2027-01-01T05:05:08Z"
         },
         {
           "title": "Stock Market Update 1 January 2027: Sensex Fell Over 300 Pts; Nifty 50 Below 25,200 in Early Trading",
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQWW9WbGNoMWdxb21xenA3b0t2eldWS3o3MmphR1lBeUxRaEtBNVZCWWUwZDU4SWtMMURFZnF2Y2JzQ0NULWNFZmQzcGVBQjBGQnQ1YjAycVY1R3hPX1FJVVM5THR3SWRwNXh5SFRIaDlQVWtnS2ctdjg2MUpZTlJMSGZKNUZvc2k2SWFYN21aT3p6V1VRRjhMelRYM0VQdG1HWFdfdm1NZlV1QTdMajJjMGhxVFhLRWI4d01wYUpiYTBHX0MxVUlWdE02VFZMWXMzNG9fUUdJcw?oc=5",
           "score": -1,
-          "age_h": 6.9,
+          "age_h": 7.6,
           "published_at": "2027-01-01T04:48:50Z"
+        },
+        {
+          "title": "Stock Market Today: Sensex, Nifty Trade Flat Amid Volatility; Eicher, Nestle, Axis Bank Lead; Cupid Recovers",
+          "source": "NDTV Profit",
+          "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNbUlwRDQzdFAtazdidUJSbHRmckVLelJFLWc0VmY2RUpHLTBDMlE2Wm82NlB0aWtDUkZJSXBoLVBicmZPMWRNMVQyeGN6YzVsbWhidnp1RHZWanFVX3BWOHJJQ0J4QWVYTTQxcmdOdmxRcmltV29EdWY0U2ZWWUFtLXhnV1ZFbmg3N002b2pyS3duRmZFMjY3YVBpZS15MDVacTdzZGo0WnVtcEI4b2liS3lQT1Z6eGF1SFZtWUg1QktZemxsdXFrb3NObGRzSzlHdUdUUnZlM09Fb0M1c1JOXzdDZDRxM2JLQi0wX3hCRdIB9wFBVV95cUxQUnhCbkVrTDdhX2E3MzlaZEpoNkVPcEJRbE1YU0RzWDhKWWdnVnBocmhWbElvM2RMTkxyNG9JVEoweVJvVWF1aG9CZkVjUHVRdVpCaDZsYzFXSnUxMnZGLVN4eWwxellNdDRqVTNiU1RqNGZqMFVjQzhVa3FXVXpRZGlycXNtWW1TR0F1ZjdKUVhiQ05lQTI0d19MbkplQldiTW5lWTJSZzMwVTlzRmNjYmJNWkxqcHZ4LU92Sjk4UVJaU19zajVzVlg5UUp3MFVnV3hMMlRFRi04WFZSSzVkOEtFbUh6enZYZy1veGVIVXpURTY3ZzZn?oc=5",
+          "score": 0,
+          "age_h": 8.6,
+          "published_at": "2027-01-01T03:45:41Z"
         },
         {
           "title": "Stock market 2027 predictions, outlook: Nifty, Sensex forecast by Jefferies, Nomura, JPMorgan, Macquarie, ICICI Direct",
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxORnNISzl2MlpsUVRZMi1NZ1FHR1ZNNUtXUVBYQzRqRlZaWF9yWWJiQnphOF93WXh2Y0JISDRHcXhxR3l5cFpkVFprdkxmOU9jSENBUTJ4ZkFKWUtVX1hORnUyTEotVUZIRmc5US1TaThwQVFMalpnSWt2QWU5VGg1ZWZ6ZVFnZzU1SWJha2YxWW9NQnFLS0VqbHkwZTFrUllZX21sbkk3TGdNV19SOGhMOEFzYjJwUGhGc3E1Ymw2Vl90Uk1zelZpT0RvaXloanBZQURQbzlfek5wbUlrWWlVQnFiNU02ZlQ1YUt2cjBYWHhIMzFKZEVqWHdTTmU4Um1YQmdWZkROdDg5VWdQUXfSAZMCQVVfeXFMT2NIZ3BDTTI0a0xaS2hlS05ocnNUdDlaRWZvTHNLdlhWWmVKX2tHdk5vdkd6VjQ0c0NFbXdTZEFGU0gycnNFLXp2cV9RYWNyV1lHS2pOb2VGcDloTFJ1aXdUUGhMUllQcWp2OWFoTXZ4ZlFJSl9oakNDdnNXUUpuU1doZFRZc2hmNVQwU3RLcG56Um9MOWpQa1hTbDhtcnBuVnZJdnRsSFBUeE1yNk1PaTB2X1RURE9EQmZEa2VWM1lFNHFYUHM1eFhJdlNNWXZTVG1lb1ZHSE5jOGRyVGc5RnU3eGZYdXZycWFXSW1TTFRlU2tCYjE2RHpPRVN2RUFlTnphTk1BNG43Mm5IaEt1c2FtUTA?oc=5",
           "score": 0,
-          "age_h": 8.9,
+          "age_h": 9.5,
           "published_at": "2027-01-01T02:53:28Z"
-        },
-        {
-          "title": "Nifty50: Analysts flag a cautious start to New Year 2027 as Brent soars",
-          "source": "Business Standard",
-          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPMDdMUWxHYXFTTjdhbGdtMlU5VWx0ZlU5Uzc1a0h5N004V01FZTFZS3RJYXhCdzVaUWdiLWd4QUFlZHlZei13TVlMaXFham50V01NcjZGR2pqTWlBWWo4MXc2azk1bkpiVVBiUlRmMnEzTVpTSmk1eFB0TVhvRURDRkpSWHM5eHFWamYtWUxCZ3NNLUVEY202QXh3RTJuTENRNHRscWF1RUNQaU84X2NzTUUzZHEzTmxrYTJuT1lRcHdTTEl2NEx1VjlvcEs0UnJRdDBN0gHYAUFVX3lxTE1EN2JKMzhzczBPUVo1d29DbFM2T29Oc1pYcFFhTEtZQzlqaWlCaUFiRUxoOWN3OHQwdllFZ1JqU01RM1VPOWEtUmJqWHcyRk9GQnVvYm0yS3pkbHRtTjVVTDBBbnVyM3J1QkZmZWtmQ2t3Vlp3R0JQRlRtb1NxS1dsbnh4ZFAyMmdxY2FkTDMxVHoyVmhIbW5zX2JMVXQyOWgxWkFHUktpdjBxWjF0VW9lRFhSQlprX011S21WLWVHTHIzc25rd1J4elVBSEItQ3dpb2hVMnZoTA?oc=5",
-          "score": 0,
-          "age_h": 9.3,
-          "published_at": "2027-01-01T02:27:14Z"
         },
         {
           "title": "Markets in 2027: How to position portfolio in January? Experts guide",
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxONENDMy1LMjhlUk5KeXpsYjBEWWZUMjA0OVdEWGZZdFlkdUZxdXZUNDdkd0VLdGFMV1ZoYjZnOUcxRTV6TVJQMHFuYmFyZE1lNlZXNjl6OGtBV0Z2TmM0eXgwVHMwMG1qRHhlTEV6Q2JQNG9lNkVBdkJPY0dEMlF4N241aFVXSmlnY3c1blhieTlIZm1VNzBNaTlrdkZNa2RfbHZ1MlROMDJfN2ZGV2hhajBFVzRBbHFIWkVtWi10Z0Zqd3BpRHpYMlZZbmJTUQ?oc=5",
           "score": 0,
-          "age_h": 9.7,
+          "age_h": 10.3,
           "published_at": "2027-01-01T02:01:48Z"
-        },
-        {
-          "title": "Stock market outlook today, Jan 1: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty cues",
-          "source": "Livemint",
-          "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQUk1iUW5XTUdXZWllTTVWRTlUdmlzOTB2QVJQa1YtTG0zU1FhMVQ3alZFRTNFQ2JvaGR3RU44cWRaa2NPRjgtZU9mNzBlR2VOSm1GVE80em9Yd3hfWmJZMlpWVk1OczZ5QjZ4SVJjRUpOS1pMMW81eFQ0M0F5QUVyOEtKR3pnWlFub1hNYXU2NzFuVURPQnM1ME0tdFhZX3dSMkl2S0tUdlpzcVZGX1pCblYxa0dyZzhsZEREc3B6VE9Jd1A2cGNfeUxGTlBISEpPRjNxQnJxVGtvQ3RxNHBuU2UxR0RzbWxOOTEwNlpIb9IB9AFBVV95cUxQWXBLRHhidnM5N3I0TXlwdDdUclViX19pVDF4VXhaR2tYNzBBZmM0WHF2d3Z2T3V6UGtIc2ozajR5SFd1R21rRmlfTkg1dDA0N3NjNDNxTHRHYVduXzdDbVg1cjNJRVV0N3d3UUVsbFdZMEp2Uy04R2RQWENvdGtfVTVjSkNvTkRNTHhIdkl2MTRjeGZNNkdGTnRpbUVqTFBzSVY4X0VQWWpuSk9fajFJS2xYN1BrTjQwd3I2QkhLRU1rUWVDWnpETG1KVG1mZE1qbm5yQnVzb3doankyd3NEMWEyc2xnRU1HOUZtaG5xZUUyR1Vp?oc=5",
-          "score": 0,
-          "age_h": 10.4,
-          "published_at": "2027-01-01T01:20:17Z"
         },
         {
           "title": "2026 Stock Market Wrap: Smallcaps Gain 5.02%, Pharma Leads Sectoral Returns, and Nifty 50 Falls 4.02%",
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQZlYyNi1qeTZHSDl4T1p0X0xHWjJRWEZsSFRaeVVPaWtkMEtxN2ZHc2VMVndOdHlod01mSVlkbnZZX1F5Ymo2RGtwVmh0NFVHbmF6OW4tb2hTamhGcm1mUTNEMXhTeEtYYkxmcG1nZ0d4YlZ0S3Z4NWR5V3VUOUJ0Qzllbmx0eHhLdmJqSl9UWlFtZTVMSktlbnRYUE1DaHlHSHR3SUZvVVNic1VVcGZMallxWXk0M2xtWWNqX0o3dDRHOGlqeTJtUjlLUTBHY0NfWjJUbGd4SWkxTXhueDl0VkxwcDRROVhtYS1v?oc=5",
           "score": 0,
-          "age_h": 21.9,
+          "age_h": 22.5,
           "published_at": "2026-12-31T13:51:48Z"
-        },
-        {
-          "title": "Indian stock market ends decade-long winning streak in 2026: Why Nifty 50, Sensex failed to extend rally into 11th year",
-          "source": "Livemint",
-          "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPdjU3dXMwYkRwamtyQ0JRY0FHOEZZZHhWT2c3NGVmdTdIN3FycEp3SlYtLTh4U1dvY1drbU4yaXk2YTduZS0tUGFwZ0lpTXVBeDloejJFem5reUpxUmVBV2F1ZjJsOGJZaUh3ZlBOT1VFQ09RbFc4emhBbjBHQkVTVnZHelNqTF96d3BTazFqNUxvZDgzTXg3WEI5bnZfUk8xS1d2ZkFZcklkazIyeGlnMGViNEY2Snd0S0s2Y2VyUS05dDU0RWNaTjRrZVZuN3ZyRTlLVEdlb1N2VmlyYWxJLWxNelV0VXFKSXpVVzhKQzhHQVhNSmhDMVNMNXNBM2pfTGM0T0xodnZuUDJKRHVBLVFtelkzZ9IBmwJBVV95cUxNSlJXTGd6WVVJNHFBTUdjMXN6czlYbDBYTlZ1czN4eVY2enA0eWlBaGczbWttekNHZlRpZU12TmtwMUFSRVR1a19Ea1ZaSnJyN2FiOGlueXZUNm1jTHZZcDZDWkZEcC1vcl9JbEJoLXdCWng3WHg0cTlrYVBDOS1tOVJJb3dMdnlTWDRPcGlfUF9tS2NOTUZxY3d5NWs5bE1VZEx2eThEMXJNSkFyY19PaDM3Yjg4dGlJTjBQYXdsT2lPSUgzMHVxTUZSUnFmZjhTLUpZZFA1YllYZjk5N2xRNzVlS3ZiYVVEaERBOExBN0VyQnFlWkNBT2NZX1VyQjFlcGMwTDlZSzNWLW5JejdpSFBwTWRBalc3alpj?oc=5",
-          "score": 2,
-          "age_h": 23.9,
-          "published_at": "2026-12-31T11:52:23Z"
         },
         {
           "title": "Closing Bell, 31 December 2026: Sensex Jumps 703 Points and Nifty 50 Crosses 25,300 as Market Ends 2026 on a Strong Note",
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQVjB0V01YVXpiVmJPdGFIYmVNcm1RQy12Mmd0cUdlYWJjQ3RZWGpBVFYyYl9XaXYwd2lfem9PTmVhNmpPUGhOSm5KWXEwVFgtUENVN2dKSWx5ZktJRFI3eGFjamYwa003NjBSMzV6SlRmOTdGUVJhSFpPbUl4aU1oV3h5RUJBTUM0S0gxZTk1Y0hUUUlQYjRzMm1NcXF1eTRfRjNFYWFmaGpjbzV1X1ZNWWtPZV9MR0pVWVdzTkcxQW5icUltNWJwdUoybzE2RjFFN2JIN09ROThBVTlsaXc1N25oY3NBOERJVWN2MUNZN3hJdw?oc=5",
           "score": 1,
-          "age_h": 23.9,
+          "age_h": 24.6,
           "published_at": "2026-12-31T11:48:35Z"
         },
         {
@@ -109,12 +109,12 @@
           "source": "Investing.com",
           "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVEdkX2Y5cjlodjNza1NPZW5WdEpJTlNUUjRpb1g5OEtERHd2OVpsY1MzX1hwNTFCX3ZpX3UwSmNqSHFkNjRyUHhVd01rWVNJUG4tUUwtTjZvRkc5aEE4cVZEQnVXYWxfRmY2ai1hOTlnNGZkcncxdzZ3NXNDN0JBSXpLNlNLc3ZHUU5JQ1pwamlPaEt3TThsTE5sWm4zbTVpNG1fWWpheWk4bzhVdHJR?oc=5",
           "score": 1,
-          "age_h": 25.2,
+          "age_h": 25.8,
           "published_at": "2026-12-31T10:32:28Z"
         }
       ],
-      "pos_n": 3,
-      "neg_n": 2,
+      "pos_n": 4,
+      "neg_n": 3,
       "retail_adj": 0.48,
       "index_search_shadow": {
         "valid": false,
@@ -149,25 +149,26 @@
         },
         "components": {
           "news": {
-            "score": -0.15,
+            "score": -0.17,
             "source": "Google News RSS · asset-specific card query",
             "source_date": "2027-01-01",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2027-01-01T11:44Z",
-            "newest_headline_published_at": "2027-01-01T07:15:31Z",
-            "oldest_headline_published_at": "2026-12-31T11:48:35Z",
+            "observed_at": "2027-01-01T12:21Z",
+            "newest_headline_published_at": "2027-01-01T11:12:41Z",
+            "oldest_headline_published_at": "2026-12-31T13:51:48Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
             "evidence_count": 9,
             "publishers": [
               "Business Standard",
-              "Dalal Street Investment Journal",
+              "BusinessLine",
               "Equitypandit",
               "Kotak Neo",
-              "Livemint"
+              "NDTV Profit",
+              "The Economic Times"
             ],
             "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-            "newest_headline_age_h": 4.49,
+            "newest_headline_age_h": 1.15,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -1501,7 +1502,7 @@
         },
         "final": {
           "status": "available",
-          "score": -0.15,
+          "score": -0.17,
           "included_components": [
             "news"
           ],
@@ -1512,12 +1513,12 @@
         },
         "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
       },
-      "experimental_news_score": -0.1,
+      "experimental_news_score": -0.2,
       "experimental_score": 4.9,
       "experimental_score_mode": "shadow_news24h_dedup_crowd",
       "experimental_headline_count": 9,
-      "experimental_excluded_old_or_unknown": 1,
-      "experimental_excluded_cross_index_duplicates": 2,
+      "experimental_excluded_old_or_unknown": 2,
+      "experimental_excluded_cross_index_duplicates": 1,
       "score_mode": "news_crowd"
     },
     "SENSEX": {
@@ -1529,26 +1530,34 @@
       "price_unit": "",
       "price_source": "BSE · पिछला बंद भाव",
       "news_query": "\"BSE Sensex\" OR Sensex index India",
-      "news_fetch_attempted_at": "2027-01-01T11:01:41.519702Z",
-      "news_fetch_status": "cached",
+      "news_fetch_attempted_at": "2027-01-01T12:21:53.541108Z",
+      "news_fetch_status": "fresh",
       "news_fetch_error": null,
-      "score": 5.1,
-      "headline_score": 3.0,
+      "score": 4.0,
+      "headline_score": 1.4,
       "headlines": [
         {
           "title": "Stock market 2027 predictions, outlook: Nifty, Sensex forecast by Jefferies, Nomura, JPMorgan, Macquarie, ICICI Direct",
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxORnNISzl2MlpsUVRZMi1NZ1FHR1ZNNUtXUVBYQzRqRlZaWF9yWWJiQnphOF93WXh2Y0JISDRHcXhxR3l5cFpkVFprdkxmOU9jSENBUTJ4ZkFKWUtVX1hORnUyTEotVUZIRmc5US1TaThwQVFMalpnSWt2QWU5VGg1ZWZ6ZVFnZzU1SWJha2YxWW9NQnFLS0VqbHkwZTFrUllZX21sbkk3TGdNV19SOGhMOEFzYjJwUGhGc3E1Ymw2Vl90Uk1zelZpT0RvaXloanBZQURQbzlfek5wbUlrWWlVQnFiNU02ZlQ1YUt2cjBYWHhIMzFKZEVqWHdTTmU4Um1YQmdWZkROdDg5VWdQUXfSAZMCQVVfeXFMT2NIZ3BDTTI0a0xaS2hlS05ocnNUdDlaRWZvTHNLdlhWWmVKX2tHdk5vdkd6VjQ0c0NFbXdTZEFGU0gycnNFLXp2cV9RYWNyV1lHS2pOb2VGcDloTFJ1aXdUUGhMUllQcWp2OWFoTXZ4ZlFJSl9oakNDdnNXUUpuU1doZFRZc2hmNVQwU3RLcG56Um9MOWpQa1hTbDhtcnBuVnZJdnRsSFBUeE1yNk1PaTB2X1RURE9EQmZEa2VWM1lFNHFYUHM1eFhJdlNNWXZTVG1lb1ZHSE5jOGRyVGc5RnU3eGZYdXZycWFXSW1TTFRlU2tCYjE2RHpPRVN2RUFlTnphTk1BNG43Mm5IaEt1c2FtUTA?oc=5",
           "score": 0,
-          "age_h": 8.9,
+          "age_h": 9.5,
           "published_at": "2027-01-01T02:53:28Z"
+        },
+        {
+          "title": "Stock market outlook today, Jan 1: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty cues",
+          "source": "Livemint",
+          "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQUk1iUW5XTUdXZWllTTVWRTlUdmlzOTB2QVJQa1YtTG0zU1FhMVQ3alZFRTNFQ2JvaGR3RU44cWRaa2NPRjgtZU9mNzBlR2VOSm1GVE80em9Yd3hfWmJZMlpWVk1OczZ5QjZ4SVJjRUpOS1pMMW81eFQ0M0F5QUVyOEtKR3pnWlFub1hNYXU2NzFuVURPQnM1ME0tdFhZX3dSMkl2S0tUdlpzcVZGX1pCblYxa0dyZzhsZEREc3B6VE9Jd1A2cGNfeUxGTlBISEpPRjNxQnJxVGtvQ3RxNHBuU2UxR0RzbWxOOTEwNlpIb9IB9AFBVV95cUxQWXBLRHhidnM5N3I0TXlwdDdUclViX19pVDF4VXhaR2tYNzBBZmM0WHF2d3Z2T3V6UGtIc2ozajR5SFd1R21rRmlfTkg1dDA0N3NjNDNxTHRHYVduXzdDbVg1cjNJRVV0N3d3UUVsbFdZMEp2Uy04R2RQWENvdGtfVTVjSkNvTkRNTHhIdkl2MTRjeGZNNkdGTnRpbUVqTFBzSVY4X0VQWWpuSk9fajFJS2xYN1BrTjQwd3I2QkhLRU1rUWVDWnpETG1KVG1mZE1qbm5yQnVzb3doankyd3NEMWEyc2xnRU1HOUZtaG5xZUUyR1Vp?oc=5",
+          "score": 0,
+          "age_h": 11.0,
+          "published_at": "2027-01-01T01:20:17Z"
         },
         {
           "title": "Sensex Surges Over 700 Points as Indian Markets End 2026 on a Positive Note",
           "source": "INDIA New England News",
           "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRlBWcDZfTGpjclJsRV82MmdtRm5adHpuMkNkUXdZYTFTa3JkRV9jNGF0VWYtNEpLaFF1T3ktdWRkSFpEZW1vQTg1NTRpZlZIYlU2RjFPQloxUTRZd2lJWVE1TFZUYUZjX1p5OXJrRXZFZldEWmJJb0lFem5sTl9rMmZ2WGFVSTAybEIwN25ZbmdxM3Q4QlgzWmF6Nk5RUVZ6ZW53OFBrWQ?oc=5",
           "score": 2,
-          "age_h": 18.8,
+          "age_h": 19.4,
           "published_at": "2026-12-31T16:55:18Z"
         },
         {
@@ -1556,23 +1565,15 @@
           "source": "The Times of India",
           "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOMjRCWlRSNkxWRjc1U3daZ1hHaUhhTjFJd0JhU1hnN1gzc2pfTnZhOEpoem9nR0VBZkRPOUczdHo5eHhTOWhCdGZLNkkzUklrN2ZFZnZhTWJWTjA0YnU5VDZnblNxU1pFUzE5cGpSRjZRYTgxeG84T0U3QUdJQUREclJWNzdhQ1BPMkNIS0tEQWlfdVQ4N3ZjQzNKMnVzZV93QXVVQVNTWGFuMUNxeTFqZEZQRnNFZFp1TF9SbXVxQlJFMnFEZmY0bkRvV2M3aXZ2QlVIblN1Qlp5WjlQYkRhWW9scUJxdDJMZV9EOFJlUU9uWTVEMndka2Jac180WDRVS3Bsck80LVlodEd5VkZjRF8zcF9zOTlZ0gGeAkFVX3lxTE5WXzl4VmtYTWpISVNHeTBmd2llRHJhZnNocGxQY1NLNTBadXBlSmFIbjNCLWh2UUJxbjFzWm5aQjdjUjA2NTk3cHhnellZRG5HenpocXh5aVI1aDdOM21jSndjSXRSUTN3SDJKT3lNYmF3Ql9vLU1PZHZSbm82LWpLQXpINk13TEEzTGZQTUJFdGVFRmVRUVU0c3BBck0tSkw5bFY0QUNiVkJrTjdwOEYxRUNzMmNuX2FDLVp2RTBDdGwxZTdRcnYtcGd2R3dpY2VyOU54QjBrWUFIMVlFVHFBYU56X2JVZV9HQ2lhMEJIZU53cmt2NXJXdHNZS1FEa3EwWFU3ZTdTZ1IzMDlUUWJLMm9UckdlRW5XWXdMZVE?oc=5",
           "score": -1,
-          "age_h": 22.8,
+          "age_h": 23.4,
           "published_at": "2026-12-31T12:56:00Z"
-        },
-        {
-          "title": "Indian stock market ends decade-long winning streak in 2026: Why Nifty 50, Sensex failed to extend rally into 11th year",
-          "source": "Livemint",
-          "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPdjU3dXMwYkRwamtyQ0JRY0FHOEZZZHhWT2c3NGVmdTdIN3FycEp3SlYtLTh4U1dvY1drbU4yaXk2YTduZS0tUGFwZ0lpTXVBeDloejJFem5reUpxUmVBV2F1ZjJsOGJZaUh3ZlBOT1VFQ09RbFc4emhBbjBHQkVTVnZHelNqTF96d3BTazFqNUxvZDgzTXg3WEI5bnZfUk8xS1d2ZkFZcklkazIyeGlnMGViNEY2Snd0S0s2Y2VyUS05dDU0RWNaTjRrZVZuN3ZyRTlLVEdlb1N2VmlyYWxJLWxNelV0VXFKSXpVVzhKQzhHQVhNSmhDMVNMNXNBM2pfTGM0T0xodnZuUDJKRHVBLVFtelkzZ9IBmwJBVV95cUxNSlJXTGd6WVVJNHFBTUdjMXN6czlYbDBYTlZ1czN4eVY2enA0eWlBaGczbWttekNHZlRpZU12TmtwMUFSRVR1a19Ea1ZaSnJyN2FiOGlueXZUNm1jTHZZcDZDWkZEcC1vcl9JbEJoLXdCWng3WHg0cTlrYVBDOS1tOVJJb3dMdnlTWDRPcGlfUF9tS2NOTUZxY3d5NWs5bE1VZEx2eThEMXJNSkFyY19PaDM3Yjg4dGlJTjBQYXdsT2lPSUgzMHVxTUZSUnFmZjhTLUpZZFA1YllYZjk5N2xRNzVlS3ZiYVVEaERBOExBN0VyQnFlWkNBT2NZX1VyQjFlcGMwTDlZSzNWLW5JejdpSFBwTWRBalc3alpj?oc=5",
-          "score": 2,
-          "age_h": 23.9,
-          "published_at": "2026-12-31T11:52:23Z"
         },
         {
           "title": "Sensex Today Rallies 703 Points | Nifty Above 25,300 | 4 Reasons Why Indian Share Markets Are Rising",
           "source": "Equitymaster",
           "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQcW9ZQUx0Y0YwUE03RTRXOFBXV2g1c2FxaFFVekRUTEs2SjRrZ3hCNDlaREV0NEJ1T3RwOE0tNjRwSEtYNHIzMHlVYTNFcG9IbXdZZE85YnNQZmdhQlFHbGFpNHJTdnk0eFZfYmFFSEgxX2VTb0QxQ0phOUpWUXFqYzhvWFRmV3hYdkdkdmt3Y196VUhBa1RrWGNPMVFMNk9xSlB6NUg5X240V1ptNkZLUS1ES0JxUUdIQjJIbG5Yc3VqMFVoZDlyWDUwRUVENUVuUmdPdG9BZW5NNFptTXlGT0JEY3ZtM2pqd3BZMDRrSQ?oc=5",
           "score": 2,
-          "age_h": 25.1,
+          "age_h": 25.7,
           "published_at": "2026-12-31T10:37:26Z"
         },
         {
@@ -1580,7 +1581,7 @@
           "source": "NDTV Profit",
           "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQalBwMk5iX1diM09fNUNfVm1tZTJndFAzMDRsY3E3Vk9BTVFjU01lZ2U4aEJzNmdZWngxMXdWOG9TRmQ2UVJNV0M3bzJkQzNBaFNDZkNMR0J5ZnA0VkNQZHY2UjliYkdFdlM1azdBQnJId0tGbkRxYTVVY1MyWmJkTy15WGQ4RHI4ZlhIbWFkdDBLbkhJSURud0ZYZ1BjRHlLLWFaS3o1aV9VUEx4SmdQTmVseGhpaEhXSHNLMzlEaW1UZGRLZmpIZV9YRDlpSGFHVTlJUXVUNFBMVjFCV1Rmc3N6bWhYXzVPcmh0RUJCaFRlRHpxcjFNV1p5UUROX1E4QmJhaTVjdzlmM3NNc3lMems1eWd3clJsYjNRUlA2VdIBpwJBVV95cUxPLXVMMldxem9EZ0N3SFlVaE0ybkpheGZxZTJYUXRTWlc4aEZfMzhYRzk4b21MSjBjM2pmLXdKQ050MVlqNV9wNEJJYzZlRm01bG1ZNkFZTWFuc2xMR2MyQmZmcDgxMC1CX3U3c2w1MXlkd0hZVTh4X0RXRHhrSGRMV1EwY1ZwRGp0azdJZ0lpSXhmQ201clBKTVB1c2xRU083bFpic0Vrbmd4TWVXLVBXTFFJOXJNSTJyaE1ZSEZlRXA2Z3o3V2poQ2ZLX0Mwbjh2dmpjRW94Q0FnY2loNzRzaXI2aFpvVHNkcDU0S1RWeU5xajhENllNY1VOMVlOMHdCV0Q2WjJkNElsT0JqMVgxNTZ5UE9uRDI5eWkxQjBuQUNsMkVhbWU0?oc=5",
           "score": 0,
-          "age_h": 363.7,
+          "age_h": 364.4,
           "published_at": "2026-12-17T08:00:00Z"
         },
         {
@@ -1588,7 +1589,7 @@
           "source": "The Hindu",
           "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbnhoUV9xTy05U2MtMnUxRFkwRm1ILVRyNmNxTHRjVUF4Z1dUeGpkZVdpaEpVb3RzcmtQOHhLdEs0RnoyQ2p4WUt4S3RKUXl4ZDNhVzV1dWQ0bUhZRXJiVjYtRkFENE1McE1fenpPQmZsS0x1cXcxUE5XendvNWJnR2hQc2lSenA3U1lLMWVJVmkyeHFyLWVUTzZORXhPYTgxU3Q2aU10TnlIXzdIQWQ2OGFlSdIBugFBVV95cUxOdE12c1U5U1lEYnZsSjdqZ00zOHBTSTFDbW01cmJZSlFjaDI1dWdCaUhTVGFib3dyMFhKa0NkN0xPaW1PcFNYa3FDclZBaERhTE9mUmxDR1NkOG1qODJXNkVqN0M1VlhyWTlxbGhtQjFCQzExRk1ZYjVUSXMwUngxalpJUXFkVThxdWs1ZHVGYWo3VXVCQWF4cTBNUTV4ZVZEbDc2ZEkySzAybURCYzRFS2J0YzNUanRUeFE?oc=5",
           "score": -1,
-          "age_h": 507.7,
+          "age_h": 508.4,
           "published_at": "2026-12-11T08:00:00Z"
         },
         {
@@ -1596,7 +1597,7 @@
           "source": "India Today",
           "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOaDBkUUczUmNpb3IwMUI1N1Q3U09QYklOcEE2UEtKbFlWck54NGhpSTI5SWRkeUFlWGpMcEk1RWpXVS1XVHBDVmVmUFEtVUpXbTR4M1I0QWFBTmUyZmhWQnRRMTFOOXNnOHR0Z0xaWXNPWDJ5aUpfc05yVE1uSmcwX3RBTjdSUm9vNjBXVUlUN2MyUUR0cTV6SUZNaFRBclpNR0k4Rkw0dWV4eVhqWWdsVWtVVkVKLW5CRmNrUU04TXBUWkxCckZxcXFzcFFLb3JuaEx1cXV2NkJIMXc1XzJpUVZXc0ZuajDSAewBQVVfeXFMTTFXRHR0T3Vwem1UNlM5NzM3ZUVtQ1ZfT05uakNzQUVKZ1VyQWRHNlo4Z1NVUFY3V1RrTDlEaUhSVFd5TnI3RnVDZTFXUGpNczJuRXpFTHU0bm1MMkZoYXFYRURhMUY0aWQxUU1fR0ZwZlZ0SlVpYWtLSGFQMm51OFowNVZod1U3VGl3cFNiWEtkZXlUcC1zQ0IwWmZmcjlZcGlJNlVNTWt4OGxQYndSTWRHUkxfdmhwRWpzbEppQTBEVkd5N1lZVkFmS3BBTlRCdm5ZYjNmX3hFaVo0YU54X202TldFS1ZyY3VoUGw?oc=5",
           "score": 1,
-          "age_h": 507.7,
+          "age_h": 508.4,
           "published_at": "2026-12-11T08:00:00Z"
         },
         {
@@ -1604,7 +1605,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNM0o5blRzYTRRRWp2LWRCXzRxdEhWVEVoVFNIX1NocUwtUkJiWFJRT2Rwc21BV2lQb2xUWXFYSDkwUmFyWmcxb3lZcFRjZVJRN3Y3aDZldm9QTUFhc3VSUTNnOHZUUDZCMmlsSzZ6TndRNWpTWE1MaThlVkRMVldnVWxMaTFkeDFnN2hmRXo5czVEdnBjMXc?oc=5",
           "score": 0,
-          "age_h": 675.7,
+          "age_h": 676.4,
           "published_at": "2026-12-04T08:00:00Z"
         },
         {
@@ -1612,7 +1613,7 @@
           "source": "DD News",
           "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWks5WDVwWE9ULWNmYVItRHFralBSMTNFeEFBWXlTaFNBWnUxVkxPQnVQUTgzTlVEOE5hSzF5OUhTR1ozblZIUndqZXRCcWxJN05nd1NocTZmMVFKZGZ3emRkSXoteTlrMVB3b2FWNUpkRkc0VTRPcUZnc05ZV1o0VnR0QUdXWGJPcl8zYlBJQ1cyT2VaX19GNmZkNVpiMmxSb09hdC1hcUcwLWNMLUhQZl9rblZBX01H?oc=5",
           "score": -1,
-          "age_h": 935.9,
+          "age_h": 936.5,
           "published_at": "2026-11-23T11:50:04Z"
         },
         {
@@ -1620,7 +1621,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQdHRLUWlWUGExQUVQdm41Q3RTXzVkdzhBNVY1ckc2X2VmRHQ5ZGdESlV2Z290X0lWVXdCcHh2MkZkZE9rcWRfUVBzVTFiWHZEZTZXV0R2VjVaZlh5dXFBQUw2WE0wcHF1ZnBlWWR2REFwS3F4dXlCR3FoLXNBZDBHYmxva3NhLWt3eHV4ZGxoSjBQc3RPQ1pNVXl5c2pVaGIzYU54Ni1TUHh1bzI3dG9UYWR4NTR0QUxjalFCV3pvTXV6MzJacy1ORmxHZU1FcDVrLWpSUjNwYjEzSVFOejc5N0hn?oc=5",
           "score": 3,
-          "age_h": 987.7,
+          "age_h": 988.4,
           "published_at": "2026-11-21T08:00:00Z"
         },
         {
@@ -1628,12 +1629,12 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNc1htZzZZZk1DMllYOGk4c1Zkck5lMTdacy1vX0dXeUxqV3p0dnBEWk9uVmtwRXlJeFBqb2hZWlZNa2pDU3BQNFN5LTJHNl95bTlqVWk2RThoMU5hNTVPS1BfN1BiQ1R2LXhzSDYtUUs5Z0wxWEJ2ZHozUGQ5ZGhwWThEUzV6SHEwV3pXX1NqQVM2Y2JoMFVLV1ljdzVpSGVrVGk3MmlJTHBWUQ?oc=5",
           "score": 0,
-          "age_h": 1011.7,
+          "age_h": 1012.4,
           "published_at": "2026-11-20T08:00:00Z"
         }
       ],
-      "pos_n": 5,
-      "neg_n": 3,
+      "pos_n": 4,
+      "neg_n": 4,
       "retail_adj": 0.48,
       "index_search_shadow": {
         "valid": false,
@@ -1668,22 +1669,23 @@
         },
         "components": {
           "news": {
-            "score": 0.36,
+            "score": 0.18,
             "source": "Google News RSS · asset-specific card query",
-            "source_date": "2026-12-31",
+            "source_date": "2027-01-01",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2027-01-01T11:44Z",
-            "newest_headline_published_at": "2026-12-31T16:55:18Z",
+            "observed_at": "2027-01-01T12:21Z",
+            "newest_headline_published_at": "2027-01-01T01:20:17Z",
             "oldest_headline_published_at": "2026-12-31T12:56:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-            "evidence_count": 2,
+            "evidence_count": 3,
             "publishers": [
               "INDIA New England News",
+              "Livemint",
               "The Times of India"
             ],
             "query": "\"BSE Sensex\" OR Sensex index India",
-            "newest_headline_age_h": 18.83,
+            "newest_headline_age_h": 11.03,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -2751,7 +2753,7 @@
         },
         "final": {
           "status": "available",
-          "score": 0.36,
+          "score": 0.18,
           "included_components": [
             "news"
           ],
@@ -2762,12 +2764,12 @@
         },
         "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
       },
-      "experimental_news_score": 0.4,
-      "experimental_score": 5.2,
+      "experimental_news_score": 0.2,
+      "experimental_score": 5.1,
       "experimental_score_mode": "shadow_news24h_dedup_crowd",
-      "experimental_headline_count": 2,
+      "experimental_headline_count": 3,
       "experimental_excluded_old_or_unknown": 8,
-      "experimental_excluded_cross_index_duplicates": 2,
+      "experimental_excluded_cross_index_duplicates": 1,
       "score_mode": "news_crowd"
     },
     "BANKNIFTY": {
@@ -2779,50 +2781,58 @@
       "price_unit": "",
       "price_source": "NSE India allIndices API · पिछला बंद भाव",
       "news_query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-      "news_fetch_attempted_at": "2027-01-01T11:01:41.519702Z",
-      "news_fetch_status": "cached",
+      "news_fetch_attempted_at": "2027-01-01T12:21:53.541108Z",
+      "news_fetch_status": "fresh",
       "news_fetch_error": null,
-      "score": 1.0,
-      "headline_score": -2.8,
+      "score": 0.7,
+      "headline_score": -3.3,
       "headlines": [
         {
-          "title": "Sensex, Nifty fall for third straight week as markets begin 2027 on a weak note",
-          "source": "IndiaIPO",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNEplQzN1X01EcHFkOEdXcUFzQkZwNVNLT2lKaEZZVllCd0JQRGxsSWVITnlpYjhJM09PWDVoTlVyZG9QOUZmS3VVbURUcVN0bEZwY2YwdEVjYW00TnMyVUVRSXRQS09rMkFhd2NsdmJXZnM4UGFBYnlUOEgxSUZHdXk1RXg0OUxZQ0Z2M0hXWG9Qb2llRFFTWXI4Wk9zNmVRS296M3BfNVQwZnF5RXMydVZ5MHE?oc=5",
+          "title": "BSE Sensex Falls 95 Points as Oil Pressure Hits Nifty",
+          "source": "Multibagg AI",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE80N1Q0TXdTMzI4ejkzSldQQkFBNnhyanBUMGt4S0t2NWdRLVVhamVIMnlERVNmemc0dlpvVUNZQjlwY1VGQ2otUDZ4ZndmZmRTMDAxcXF2Q3Zyc2M1bmtEQUlBbGFWRzFTekdDaFhES284LVVWd1MtNXIyZHI?oc=5",
           "score": -1,
-          "age_h": 1.2,
-          "published_at": "2027-01-01T10:34:41Z"
+          "age_h": 1.4,
+          "published_at": "2027-01-01T11:00:27Z"
         },
         {
           "title": "Nifty Ends Marginally Lower; Auto Stocks Shine on Strong December Sales",
           "source": "scanx.trade",
           "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQRncySFN4aVdDbFVsSHUtRzVJaXgtUWQ1bTk3eE82U1pFWGNHQTY4NWR4TWNWUV8yNTRLM3JPZjFqVTFsX3ItZWFyc1ZidlFJV2VldC00ckszd0JzS0xtbzBhOUNzRlpiNFcxM3gxNGtQUGNPZk1LNVpHdURGblRNSlQ0dUUxNXBsa1R2dV9IMTN0UWhDSk5KUzlpTHlKNE9fVmRFdVdEZ2R4LW80bnNHanpYREhRME55MHZrTmc3QU05TzZQdnNEMGYzR3hzaUNmNlk1RTY1OE1PbDY5Rlc5enlIMjJQZWN4Nk5hWDRtRm9xOUMxQnFqV051bVdwdEdJ?oc=5",
           "score": -1,
-          "age_h": 1.2,
+          "age_h": 1.8,
           "published_at": "2027-01-01T10:31:45Z"
         },
         {
-          "title": "Nifty 50 Slips Below 25,300; PSU Bank Index Falls 1.05 Per Cent, Delhivery Plunges 7 Per Cent",
-          "source": "Dalal Street Investment Journal",
-          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQRjRJZW03dTRfRnp1ek5iZkk3VUZ6UndvbnlDaEJIdlM5d1hDaEJKV2hDS2ZiR2cwUlZCWU1rZWxEdUUxVy15WUNfQzE2OW0xYWV0elZPMzBfOUJsbUxyWnlZYnlVQU8wd0stT3A0V2tLN0M0NnQ4NkxxNVBWbHB6eEFwS1ZZVU16OEhONnJENG1uckhzc3Z3NFNuVlE4ZGNkUE1vc2h6aDFPLWctZFN5M04zTGVzaXZmVkRBX2RjakhLa0ZlQ1ljeGFHdDFmWmZlY3NCMg?oc=5",
-          "score": -4,
-          "age_h": 2.7,
-          "published_at": "2027-01-01T09:00:02Z"
+          "title": "Sensex, Nifty fall for third straight week as markets begin 2027 on a weak note",
+          "source": "IndiaIPO",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNEplQzN1X01EcHFkOEdXcUFzQkZwNVNLT2lKaEZZVllCd0JQRGxsSWVITnlpYjhJM09PWDVoTlVyZG9QOUZmS3VVbURUcVN0bEZwY2YwdEVjYW00TnMyVUVRSXRQS09rMkFhd2NsdmJXZnM4UGFBYnlUOEgxSUZHdXk1RXg0OUxZQ0Z2M0hXWG9Qb2llRFFTWXI4Wk9zNmVRS296M3BfNVQwZnF5RXMydVZ5MHE?oc=5",
+          "score": -1,
+          "age_h": 1.8,
+          "published_at": "2027-01-01T10:34:41Z"
         },
         {
           "title": "Navi Mutual Fund has declared change in the fund managers of its few schemes",
           "source": "Value Research",
           "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPcURya2N3SHhHNWE2Tm9zM21DSmhLS0FrOUV2VHJZQlV3NTZoTGxWZ3p0WjBhV0FTemdTWFdtbkRzLXFib3RSd0NoRlBvU0x3Z1UtOXU4clgtdHVSd21rLWwwY21Pdm5aVXctQ0VGXzBjSjJPaGdQMFNSVS1ybXFrRTRMdFAyeTlONmdoQ1ZLRWV0bFJGVF9JUVROTGNHR0pXR0pMY1JpSUJNMzVvakNDXw?oc=5",
           "score": 0,
-          "age_h": 2.8,
+          "age_h": 3.4,
           "published_at": "2027-01-01T08:56:46Z"
+        },
+        {
+          "title": "Nifty 50 Slips Below 25,300; PSU Bank Index Falls 1.05 Per Cent, Delhivery Plunges 7 Per Cent",
+          "source": "Dalal Street Investment Journal",
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQRjRJZW03dTRfRnp1ek5iZkk3VUZ6UndvbnlDaEJIdlM5d1hDaEJKV2hDS2ZiR2cwUlZCWU1rZWxEdUUxVy15WUNfQzE2OW0xYWV0elZPMzBfOUJsbUxyWnlZYnlVQU8wd0stT3A0V2tLN0M0NnQ4NkxxNVBWbHB6eEFwS1ZZVU16OEhONnJENG1uckhzc3Z3NFNuVlE4ZGNkUE1vc2h6aDFPLWctZFN5M04zTGVzaXZmVkRBX2RjakhLa0ZlQ1ljeGFHdDFmWmZlY3NCMg?oc=5",
+          "score": -4,
+          "age_h": 3.4,
+          "published_at": "2027-01-01T09:00:02Z"
         },
         {
           "title": "NSE to introduce corporate bond index futures on Bharat Bond Index",
           "source": "Business Standard",
           "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNdHY0STVDZ09hckJIMm4xdnR4QWxIZWMxbldMWjlqdFdEQ01zUmdiUzNPeE9xSC1CeTVGMm5EVTZDRWFJZmJLckRBT2hwWkJqZjN5S0hmUUZqX0laZHNiMXp3bUx6MkRXaWtoZFdNcE1SRlRpX0tZMnFfeDhtQkx0S2Z0ZXpHRnFxZkRFbzVwRmR3djVmc1NqNmlXT040aklIOWhMTHFXdzNUem9mTWVwMEFVOHp5dzFjcGlFVHZBcFplUzJJSmlRS3MzdU5BODh1cmhnMnE5MNIB3AFBVV95cUxOS09YOFdvWm1tb21hZEZBN0pnNWE0c19oUnMzSks3SWhKdFdQamtpZVNaNGw5TDNqUlJTemlDZlNBWjRJMmtlT09aOU9TdVB4X0xIVnJ4MHA0V3pWTWJnU2pnN05yNzBXVXhEX3pNQmtWUk96dmcxbGdKeWdJdGRsZUFZbGJ1TU1EeTJzYkI4WWFtRV9mMmJ5bDNqQzhFTXplNTFwQTM0UXZpX0Jyd185ckxGWXNXSk9CcGdWTmh1Tng2eUJkVVBsNXVBcXBJZVg4cnhWZ3FOUUtxSGlY?oc=5",
           "score": 0,
-          "age_h": 3.5,
+          "age_h": 4.1,
           "published_at": "2027-01-01T08:14:40Z"
         },
         {
@@ -2830,7 +2840,7 @@
           "source": "The Economic Times",
           "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQSE5zZGNJMTdFRmI1ek5sMTE1ZDdVUy1mRERUTmdnc0txOXBFZVdrMVFOeDdwV0J5OHBtY2NQcEZmWnF5SXQydmRYX01oTnBYeUh0MUxoTEhNVGZfUGptQmo0T1hBMEJxbE1yWFZkV2p3TG1FZHM0ajlyXzVqM1llQzJLU0J4bmh4alAwRjZzZDFldGtHc2hIWHlSUlhnRnA4VG9KcTRaV2RZdTluYXFLYkxkMHRlejU4R2NONUNOZnJOeEVhMjJvMDBMVkJRVXIzaHdLSEZBVFNIUDR4LThGUEIzM2tKRDNYaVhFcENrTURrQdIB9wFBVV95cUxOSHJ1ZzU2OGdPcnMyd1JQRG5DV0pPT0JxSEFmVG93RW15VjJKWGhRc0dybDVpYmhkMEMtYnAtMFgtamlLN25fMExYWVNyOW9QLXlQVm5KMzNUVjVVR2xpV2RtdElqRjVQdmVBSlllRVFHZ2xialljR0VSTFdsRmFmU1lhMk9LOE4wYk9raXp0LTdaR3BFaEo0ZVE3UzhOcXZWSFdYMDdLS2F2TUhYT0V4UnF2cFBDbVI3QnE1cGwzbWFyTUJpLWcxOWlnUXpsN3l3YkVFWUVjb0IwQU9UeGhnWllPNEdxNndQbmVTNGdtWl9nb0hOWGhB?oc=5",
           "score": 0,
-          "age_h": 3.8,
+          "age_h": 4.4,
           "published_at": "2027-01-01T07:56:44Z"
         },
         {
@@ -2838,7 +2848,7 @@
           "source": "scanx.trade",
           "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOTjBndnppZ3hPZmhNN0tRRi1hNW1uRFFFZFdNOW5tUF93a0hoaDdtLVV0MHRZWFFnWFFDNU14SEVkQ1hoZlg4azl2Z0hMdHNJa1FMZDgtd0RKS3RiOGhVU1ZZZ0g4QTV2cTB6Mk4wNWVnbldnMjRXc2FxQkpjekg5elRraVZZNUJ4YXpkekxvTDhzWGM0OFAzd2p4d0ZGN0s3VklWVk15T3Y3VWowVUpFdnJPOUUwNEhsRWZtWkMwelZzblJocWVfUDVCYXFGcG5BUDUybzlhb19HR0ZaQWJjeUxRTlZDZmZJZTJESEhPRDFQVXQ0YVg3dkxSQ0FXZw?oc=5",
           "score": -1,
-          "age_h": 5.1,
+          "age_h": 5.7,
           "published_at": "2027-01-01T06:39:00Z"
         },
         {
@@ -2846,7 +2856,7 @@
           "source": "Moneycontrol.com",
           "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQVHY2UldmTURuZ1MtR1lzMVFxdHozbWtBLXJEYU5KMkw3UldLT1BVYlFwS2NZbVlWOTd5WHEtRkRBa0xWcDUzUVZucXd5YXpERHFXTWluNUx2T2ZZdHlMYTdCMm5BaUNnNUdjZEF4bkRQYk45bDN1RTRLWXV2NzJSWUdldmY5c1A0MkIyQy1UQjVUUEJ4VG9xZll1ZkhLSUVQLVBua3J1LXBlMzBoSUhLMGZpUXM0TnMxT0ROR1BnMUVCWWlLemlwYTZRZHN3OEM4aUFEaDdhMm9RcFQwOERMa1pYMkFoek82bXItQ0FBQk82QdIB9wFBVV95cUxPMG9xSG1HRHVfQkpaYU9oVEQ2elFkV0pxODliMHpMMjBscXlGQlZuSE5vYzdobDJ6VWYxTFBDenZCd1FrQVo0VmtvandJOXdIbTlpZ3pHRHZpdThiTkRCaVlkYjJRNGt4UEZTU29PRm1VZ1V0NFRrWlM5b3dhVWM4dHhwMzVHV3g2ME52WnlBYTlQRkc4OVFMMFhkdFR1QmUtNFY0RGoyelBFbUJIekVZQ0YtYzVPdmRESjFOUzBrMElZUVJqOVdrMi01aEV1VGlzeEpXV2pUWGNoamx4UE1EQ0JBeW9TRDJQaVFONFV0N29fSnlUak9v?oc=5",
           "score": 1,
-          "age_h": 5.2,
+          "age_h": 5.9,
           "published_at": "2027-01-01T06:30:26Z"
         },
         {
@@ -2854,7 +2864,7 @@
           "source": "bfsi.economictimes.indiatimes.com",
           "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQcDJjRkU3amNvdXRHV21WVEZ2U3RLRnFwOFZwdmZ3U1pXR1RnUVVsUUVlM3pkX0s3OXIxeC1xeHZodG5QZVZvdWloV0NoY1Fnd0pQU1Fya2FpNDh0X3c0d2NYWHhNQm5PcFhpaWgtZXZOYnVsSUJHdVlfOG5abzlqQUVBOFNmM01nbHNwWmhRQlhrM1RIaFI4Y3F1YmNGTTJZTElrMXdLa3lVaWJDa0lxNTJTcnlFeDhSVXFZMFRHZUw0Vl8xdHRoU2tWVWRVV2JNb2NFLW1mU1B4UEZMeERxVdIB5gFBVV95cUxOQ2RYYktWWWlUX2dTOTZTS2RQWHE5MVN3UkhoYWtUWkdQYlJTMk9SNlEtZjdVdFRtQXZlaXUxU1B3RmNpa2tUMDVBbEJzTWtDUlc0RzNxSTBCbGdSWm9GR0RFaFhVcWpvaFIzOFZtMk9tcVlGVW5reHNCVEJmNzlFS2tiWGxzUS1BR1lVN0FRVi13N05Db1hITDQxSWNiWnQwWENjRnlEZjZoMGdrYTRTLWMzS1pZS2Ixc2dQdS02bnAxZmZXVkt6YndQOTlGRzkzdWJ4Z0dpZkw1cDE1RnE2NzNvSW5KQQ?oc=5",
           "score": 0,
-          "age_h": 7.3,
+          "age_h": 7.9,
           "published_at": "2027-01-01T04:28:30Z"
         },
         {
@@ -2862,28 +2872,20 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOOWNxaDJYR1lreTR1b1AtSjR1M2NuWEVUQ29BX2lLeVhmZkJkLVNBWFNhNW55cFdQYS1hT3ZYczJpUFRmVWh5Rl93ZVJUX1dCQUJCaHNzMk9aYzhqcDRKd09IVDY0eXgwcXRUUFZTUTIxeE41X25DSGdCM091TEhKNTM2QzBDc3ZRYlRDUXVhejVIN3hDU1o5QUlSdUJwaTFpS04wd1dJOERtTE9WY1VQSl9oSzl5T29tckZ3ZE9UelRvdG42X1FvOWE3WVRpNXMyVExhSXlHSUxzRUxZalpTTzJJQ2t6aHhQb01SOEc1Zm5CdHJrcTNWVzZqOEdJT1FSZ05z?oc=5",
           "score": 0,
-          "age_h": 26.5,
+          "age_h": 27.1,
           "published_at": "2026-12-31T09:15:07Z"
-        },
-        {
-          "title": "Indian markets end lower on Tuesday amid weakness in bank stocks, derivatives expiry",
-          "source": "The New Indian Express",
-          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNS2tPNTl2OVFjWFpIT1RJWHg1MFBJYlp3aTFUaEpXQUlka2xGdG50VEV3Xy1IZ3VtcGJpRzBmRllFd013UEF6b1VDMEF6NGhjbWxTSnZYMXRZcklGM0pFUVJBLS1YcnNqdUdYTWpoVU1xbW5kaUp3bHV4aHJYenFuVFJDYXNjQjRKWXNpM09ZV25abGJrQ25sa1F5dDFRS09najJNd3dVVlVaR1U0Sng5Ykx5RUlWYmhLSGI2bW0zblZRekN4N0JMTjNhXzN1RS1XT3lj0gHgAUFVX3lxTE41ZnZ2dmd2cml6d2tCYk9YeUg3WG5jUWdOWDNuWi1qM2FiTkJFaXEtejdjSTIxeW5FUEYwdkhfYjVPbEtfd0U5MGZfUndBMTk1SXFsak1BR0dfUnhIaU9TRjZ2WENDMGxkXzVXd0xjRnowS3JnTGRWeDh4TXBkZlFEVVI0U0htU1d1c3FSOVljMVd3R3lLd3FtenJjSDhybTRlekZLVlFLcnVoc1NISkRyN1d6WmtCZzdaUEVhZWFuSnNHM1BjY1pJX2g4RU9NcDQ1TjlJRkRUSjNFS0NsSGhD?oc=5",
-          "score": -1,
-          "age_h": 71.7,
-          "published_at": "2026-12-29T12:01:51Z"
         },
         {
           "title": "Closing Bell, 29 December 2026: Sensex Falls 337 Points, Nifty Ends Lower as Selling Hits Banking and IT Stocks",
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNN19ibU9pSld1RmNtOVVKMTNJZDUtMXBTUWpBOGx5VExIRWktNWEwWklnTE1tY1hWYlF6eXV4NmROY1lHSTRHdWFLRm9nMG93TkswWjdvZ2cwUmU4dW8yVmkzWDYtVVlNSzNERUl3TkpnamJqaEV1ZDRrek15cTJIYmpjVVBrcmtfMHQtMXN0SG11aGhPdVEwVUNYWUllOWRmVC1OcVRGRERFa0pwcENaSUJBR2dPMlVWNEJYTElQeFhoVTd5VnBZYV9wOHpGT2tHR1FuWDN2czFJWEVUbHhSVmxWS0NrZw?oc=5",
           "score": -2,
-          "age_h": 71.9,
+          "age_h": 72.5,
           "published_at": "2026-12-29T11:49:10Z"
         }
       ],
       "pos_n": 1,
-      "neg_n": 6,
+      "neg_n": 8,
       "indicator_signals": [
         {
           "label": "⚡ Bullish divergence",
@@ -2924,28 +2926,29 @@
         },
         "components": {
           "news": {
-            "score": -0.53,
+            "score": -0.58,
             "source": "Google News RSS · asset-specific card query",
             "source_date": "2027-01-01",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2027-01-01T11:44Z",
-            "newest_headline_published_at": "2027-01-01T10:34:41Z",
+            "observed_at": "2027-01-01T12:21Z",
+            "newest_headline_published_at": "2027-01-01T11:00:27Z",
             "oldest_headline_published_at": "2027-01-01T04:28:30Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-            "evidence_count": 9,
+            "evidence_count": 10,
             "publishers": [
               "Business Standard",
               "Dalal Street Investment Journal",
               "IndiaIPO",
               "Moneycontrol.com",
+              "Multibagg AI",
               "The Economic Times",
               "Value Research",
               "bfsi.economictimes.indiatimes.com",
               "scanx.trade"
             ],
             "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-            "newest_headline_age_h": 1.17,
+            "newest_headline_age_h": 1.36,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; cross-index duplicates excluded"
           }
@@ -3955,7 +3958,7 @@
         },
         "final": {
           "status": "available",
-          "score": -0.53,
+          "score": -0.58,
           "included_components": [
             "news"
           ],
@@ -3966,11 +3969,11 @@
         },
         "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
       },
-      "experimental_news_score": -0.5,
+      "experimental_news_score": -0.6,
       "experimental_score": 4.7,
       "experimental_score_mode": "shadow_news24h_dedup_crowd",
-      "experimental_headline_count": 9,
-      "experimental_excluded_old_or_unknown": 3,
+      "experimental_headline_count": 10,
+      "experimental_excluded_old_or_unknown": 2,
       "experimental_excluded_cross_index_duplicates": 0,
       "score_mode": "news_crowd"
     },
@@ -3983,18 +3986,26 @@
       "price_unit": "",
       "price_source": null,
       "news_query": "USD INR exchange rate India",
-      "news_fetch_attempted_at": "2027-01-01T11:01:41.519702Z",
-      "news_fetch_status": "cached",
-      "news_fetch_error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=USD+INR+exchange+rate+India&hl=en-IN&gl=IN&ceid=IN:en",
-      "score": 2.2,
-      "headline_score": 2.2,
+      "news_fetch_attempted_at": "2027-01-01T12:21:53.541108Z",
+      "news_fetch_status": "fresh",
+      "news_fetch_error": null,
+      "score": 2.0,
+      "headline_score": 2.0,
       "headlines": [
+        {
+          "title": "Convert 0.01 USDY (Ondo U.S. Dollar Yield) to INR (Indian Rupee)",
+          "source": "Bybit",
+          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAxQUp4cEZjYnY0aXJHREh4ckFtWXpaUDBoVDFzUmk2ZFh3SVVHdkNRYWtRYzdzU1V3MlFtdDA0M3lBeGgxMkxEdzk1amJVSUZBTWRXZ2RlWUowaGpZdTlZ?oc=5",
+          "score": 0,
+          "age_h": 4.4,
+          "published_at": "2027-01-01T07:55:00Z"
+        },
         {
           "title": "Convert 0.001 BTC (Bitcoin) to INR (Indian Rupee)",
           "source": "Bybit",
           "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8xa2lfMEg3ZmxzRGc2eC15b0RReFZYdHBhcHRXVkdMY1czZDBqcGp0SVdRSjFKQzFXUWQtbVV4R1BLTHpzV3ctd0VLVXFORTBQeEwxZFF0UnI4YXRqRm9r?oc=5",
           "score": 0,
-          "age_h": 6.9,
+          "age_h": 7.6,
           "published_at": "2027-01-01T04:48:00Z"
         },
         {
@@ -4002,23 +4013,15 @@
           "source": "Exchange Rates UK",
           "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcURyUjFYcXdTVXRUaDNOeUx2cmpBcjB2eEFRd09MUVQyeHNockR4MmZad2lpcmxmMUEzV29LaUM2cjNvbEtuVTdwdDBCc0psYVpOVzdkRmI1UGpEOFU2UmlSUFRWb3c5MzRWQzcycU9zdUhmOERKOUluU3k2RmN2a1ZzcFNyUDdWX0V1eXVNTkdRYzhYY1BBTnRVcFJLYnhpRTFkeC1oMFlleExZUHg3NjZKRGgyeVlJZl9JRnFBMFI4QQ?oc=5",
           "score": 1,
-          "age_h": 26.7,
+          "age_h": 27.4,
           "published_at": "2026-12-31T09:00:00Z"
-        },
-        {
-          "title": "Convert 0.01 USDY (Ondo U.S. Dollar Yield) to INR (Indian Rupee)",
-          "source": "Bybit",
-          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAxQUp4cEZjYnY0aXJHREh4ckFtWXpaUDBoVDFzUmk2ZFh3SVVHdkNRYWtRYzdzU1V3MlFtdDA0M3lBeGgxMkxEdzk1amJVSUZBTWRXZ2RlWUowaGpZdTlZ?oc=5",
-          "score": 0,
-          "age_h": 35.7,
-          "published_at": "2026-12-31T00:00:00Z"
         },
         {
           "title": "Indian Rupee - United States Dollar (INR - USD) Exchange Rate",
           "source": "Business Insider",
           "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE05NWpfMExoRGd1bWhnWWVWSXd1U051ZWZEYVBrVmJsM3hoekpMZE9fQmktQkZLZFVYNmRxUU9aM2taSkFWSjN3VjZqZTZWd1lKc0JZSjg2SDVDUVJFa0s1MkRKV0ZGcFBVM1E?oc=5",
           "score": 0,
-          "age_h": 36.7,
+          "age_h": 37.3,
           "published_at": "2026-12-30T23:02:02Z"
         },
         {
@@ -4026,7 +4029,7 @@
           "source": "LiteFinance",
           "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPQWJqTjMyMS03eXplQnZsQ09vYUhfdkxRS0lnSkF1RHJKRnNWaWdfT29XZ0ZxU3I0SHZfdHMtZzRRakt6T2hPa00zZDJ3YzZOQVRhaXhKMnU0RnhydG5haUc4b29vV0ZlMlczRkhKTkVjSFlOM252MWFxc0tYbVNxVEpMUFFmOUl3VUFxNk1fcTRCNTA?oc=5",
           "score": 0,
-          "age_h": 75.7,
+          "age_h": 76.4,
           "published_at": "2026-12-29T08:00:00Z"
         },
         {
@@ -4034,7 +4037,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOS3NEMldYYlBjNjZkOWttaEw0aU0zNEhkODdrRGlPZHFmZmI5OUVhclRweUotbG96d1Z3dkhXU1pDLW5CNjFoOHhEQTd0cG9EM1U2NjhlWFlWZkVwLU5SUjdVN0I1VURLYlM4Wk5UN29yQzNUM0F5RkhTLV9DcUFtU0ItdWU2d3lsTnlqc0Z0YTVYRTJLdkdOQkd3dmlQRF83bmVNbkMta2JCay10cHpBQks0ZVJWekhsaDR2bHBmakV1WkNCbXM1a0lVY2VzQ2tnVzZ4Q2RjV2lNSFcwSFE?oc=5",
           "score": 1,
-          "age_h": 603.7,
+          "age_h": 604.4,
           "published_at": "2026-12-07T08:00:00Z"
         },
         {
@@ -4042,7 +4045,7 @@
           "source": "TradingView",
           "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQRzhnQWNud0t1WnFYRlpVWk81SVZMZVpCb3piSkk3bUItN2NxWkduS05yWVV4V08tUVI0YjJTWWsxcFN0UDBvNDhQN3lqc3EzSWZKQUIwT0MzZ0psVlVqZEVBSE5QUG9UNm1LUGV2RDlpMWJjbHhmQ0xXNVBSQ1k5d1BZMXlxX09rbUs5Z3dISEhhVEdDWlE0dk5ROG1iVUZkNUxidDBEY2FUaDRtZFl1akFyYkxqQ1l5czhLbWd5RnVKZkZwSzcyYWRrTWpCZGtC?oc=5",
           "score": 1,
-          "age_h": 771.7,
+          "age_h": 772.4,
           "published_at": "2026-11-30T08:00:00Z"
         },
         {
@@ -4050,7 +4053,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNYXlFVFMzUXI0Zi1EQy1pcWhSTUxfaVFNVWpPcEtEaVJSYkdJSlZBczU5OTF5SklUVkFfbzJjRFZ3c1FKeWo3OXRyMnNMOGstNVcxcGVZbl9sMl9ZSlhWQU1sN3AyeUdFdFlxMFJpSDBiZTBqMTRxc1lNRjBqZnhEdkp6bF9XV2RnWFgzbXZDUVNRalZ6ZUNUaW11N0hKRmdFSS1MbmdyWVJjSkY4MkRybWRiaExhbE5ydFBwWWtfb181d1JicEpRaEh3?oc=5",
           "score": 0,
-          "age_h": 867.7,
+          "age_h": 868.4,
           "published_at": "2026-11-26T08:00:00Z"
         },
         {
@@ -4058,15 +4061,23 @@
           "source": "Reserve Bank of India",
           "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9XdjBoR3I5R2NJMG5QMzN1Z2ZtWVB0NkxSbU9jY0ZsZ3k4OUw1cDR6SDFMaDZXaUlXaFRveWk2em9Gd0hTZ09ZNGRrUFE3TVhxZm81TnRKR29vdFVJbWNWV05mUzZzOGk1ZGoxTw?oc=5",
           "score": 0,
-          "age_h": 891.7,
+          "age_h": 892.4,
           "published_at": "2026-11-25T08:00:00Z"
+        },
+        {
+          "title": "USD To INR Forecast: India's Inflation Test Puts December Rate Rise In Focus",
+          "source": "Exchange Rates UK",
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPWDlOb0VmNGlVN1Y4TFBJTUhfdFNiMF9vNy10MUt1c0NvTlB5bEY2UzJUeFRFeGlRR1lvT1M0YXYxVEVfeHdMVm94RTIyejl4NGFBMnpJMXhYajBEVlpiN1hvdjJfM0ZDSVJNQ0JxYy10M2M1LTRVMElETjFqVlRJTHgxRUdKZ29vdUdIWDhWc1pYZDE5Zy1wSThvQzdRc1hwa2R3Yk81S3VzYTNvbExtODB3NnJIbU1rWlVEbFFTbGFlaHJrSjdka1VnckVJMTNo?oc=5",
+          "score": 1,
+          "age_h": 1276.4,
+          "published_at": "2026-11-09T08:00:00Z"
         },
         {
           "title": "Rupee climbs to six-week high as Jio IPO-linked inflows bolster recovery",
           "source": "Reuters",
           "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTW50dk9NZE9aaGFzX24yNmxGN19HMlRSd29NajBxMFVXdDQ5RUVHYUVGTVBFX21jZDM4bnNVVXVFVE1jOHowcUpVWHJnNUZkSEVxaS1samY5ems0MEtqUUJGWm9OS0dmZGp1bmVkcEp3cTVMbmRkTi04LXpzT0lFQlhFYm9RbnZVYXM3ZkJoTTVBYlRLS3dvY1FRNmFrcDJFSXI3Qm9zMGk5TlZp?oc=5",
           "score": 1,
-          "age_h": 1756.7,
+          "age_h": 1757.4,
           "published_at": "2026-10-20T07:00:00Z"
         },
         {
@@ -4074,19 +4085,11 @@
           "source": "Bloomberg.com",
           "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQa2FUR252VzJjVlNaZncyWnFVdkNUOEo1enJKb2c3clBodVZEZmMxdi1xUUlIZDgzZEx4WlJqVTFqTHpFVjM3bk1KZUxidUliYVR4UnFJZHhpUE1YSXVQZFRMQ2xDQkpvOE5CUktVZllmZG83SGZkNDE2YzBGN2pVdC0xc2xDTzJpcVQ2ME8yX1J0NHYtTEpINTZ4U1I0Y2JEOXNwS0tleXdLNVBfckxOZU40Zw?oc=5",
           "score": 0,
-          "age_h": 1948.7,
-          "published_at": "2026-10-12T07:00:00Z"
-        },
-        {
-          "title": "Central bank measures, intervention spark rupee's sharpest rally in six months",
-          "source": "Reuters",
-          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQN3Q4Z3VQUzhKYUZNaXdCaXk2YWRvbFA5dVRuYVc4ZGx0YWo1UzlaM2Q5SkxPQXRsR0ZJNFFZT0huXzhEa29iNEd0ajM5cXVoM0ZfaVJ1bjFfcTRqM3NRRGJtSXo2Q1hiZ0NQVk1oZmtkbVJZbFpZWFhobnBhendjaEVIMTBLOHJ1ZUtOcExpaHJwUWVQRVdRN3NuWi1QVDllbGo2Y2xZa2VTYWhWNDN3SEY3Mi1ZRWxxTFB0RnkybkxxMVFq?oc=5",
-          "score": 2,
-          "age_h": 1948.7,
+          "age_h": 1949.4,
           "published_at": "2026-10-12T07:00:00Z"
         }
       ],
-      "pos_n": 5,
+      "pos_n": 6,
       "neg_n": 0,
       "reference_price": 93.53,
       "reference_date": "2026-12-31",
@@ -4118,16 +4121,16 @@
             "source_date": "2027-01-01",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2027-01-01T11:44Z",
-            "newest_headline_published_at": "2027-01-01T04:48:00Z",
+            "observed_at": "2027-01-01T12:21Z",
+            "newest_headline_published_at": "2027-01-01T07:55:00Z",
             "oldest_headline_published_at": "2027-01-01T04:48:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-            "evidence_count": 1,
+            "evidence_count": 2,
             "publishers": [
               "Bybit"
             ],
             "query": "USD INR exchange rate India",
-            "newest_headline_age_h": 6.95,
+            "newest_headline_age_h": 4.45,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -4342,25 +4345,25 @@
     },
     "GOLD": {
       "type": "index",
-      "change_pct": 0.3,
-      "price": 128327.7,
-      "price_time": "4.59 PM IST",
-      "price_as_of": "2027-01-01",
+      "change_pct": null,
+      "price": null,
+      "price_time": null,
+      "price_as_of": "",
       "price_unit": "₹/10g",
-      "price_source": "MCX live quote × 3% GST",
+      "price_source": "MCX GOLD quote पुराना है — नया भाव उपलब्ध नहीं",
       "news_query": "gold price",
-      "news_fetch_attempted_at": "2027-01-01T11:01:41.519702Z",
-      "news_fetch_status": "cached",
-      "news_fetch_error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=gold+price&hl=en-IN&gl=IN&ceid=IN:en",
-      "score": -0.5,
-      "headline_score": -0.5,
+      "news_fetch_attempted_at": "2027-01-01T12:21:53.541108Z",
+      "news_fetch_status": "fresh",
+      "news_fetch_error": null,
+      "score": -0.4,
+      "headline_score": -0.4,
       "headlines": [
         {
           "title": "Gold, silver end 2026 with deep losses; prices open flat in India on New Year’s Day",
           "source": "The Financial Express",
           "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOVWUzZXpPUUZYbjNWS1NkbmFILU1jNTIyZUl5UGJYeTA4SlEwQkQyYjRVbzJadGZlMXA2LUxHTC1McTVCNldKY1BxRHdQR3pJVHVEWDdyeFpZNWV2QzdHUmRUbFVRWHZfNnl1eEtHY0Z0VmFIVmJwY1R3QnhvOTZqMzh2akNfZWZuOGhRRG0xWjVqNDNSTV9tQmRqYzA5ZkEwV1NCbTQ0THg2V0I4QmY1WG1nMXRzRUJGbE9uUm5GSnpORzlSWHNzTFZBdHIyQVhidnJWVjU3RdIB3gFBVV95cUxPWHA4WVhfMHIwa2JRa3kxa0wyeVlyYjNuamUycFlJSnBudzhwb09SRXRLczdoQXhmXzZJdlpiT3JDUEcwWGVlTm12QzFzZVFhbDNFWVYyckdGVF9ZZTB3NkM1TkZmMmY1UkpmRkdXT2ZCQmRuSDVVYV9yVjlseUFOVllTMWhHQ1pSN0c1dlhZd25BcjRJdmM0ZGlGZGNQNTREb05odmVUaXplS1hocFB5MHk5ZlliWVU0ZmFNamQ4QmFzTnhuNmszVU41SnJkN0xSejBkcV9EV2VaNHd6d3c?oc=5",
           "score": -1,
-          "age_h": 3.5,
+          "age_h": 4.1,
           "published_at": "2027-01-01T08:16:26Z"
         },
         {
@@ -4368,7 +4371,7 @@
           "source": "BusinessLine",
           "link": "https://news.google.com/rss/articles/CBMioAJBVV95cUxQa01CbVBuM3JnU0FxTl9wRF9PTjVlbk81akE5dzF3YWdfYzhsSTZlNkxTMFVpaDJleXFiR0dhWi1uVG5wWVNYbUdVQU01UUhkZ2dTelFraHhSOU5BM3hySENoU2dCbXpEallWbmNBaVhhcWhiUnJYWFdHVFozQkNPanMwczFWa2xZZ0tzVmFsRHNpRUJNRFM4dXBDRmhNYU1paDl6bjI2UF9ub0FPa2NRbnQyaFd5cE55VExHdTBSYV9zdlhGZFpZQ19acTk1MnBUaVZ5VVlxYllVeEdseFNuMGpPWktFaWRpTDA3R2J6Nm1vN0ZNVEIyUV9kTXIxak9KREExaFpJNVYwX1BrdldlaEtNNE9FVW1WOXRUZ0NQV1TSAacCQVVfeXFMT2lkNzZ2UmtwSC01NGRjU3JiRWVwMnh0eF9vQnBvdU1PMy1aYURyOXhOb09LTk9CYi1yQlZjR3gtaWRiMm9kU05TNmF0cU9hX2pfNUFpWko2YnozRThHbDJWaXJKOTFXSl9odmdNUC1Bc25JWTVKX01UbnNqR0gtaFNoSnRrNS1RS2lVY3VsQTczSnJrVFRQWTBvd1BDdElGRmFzN0FfWUJveFhZMzFGNmZEZHNLUU9mTEpFWUpWU3hsa1IxV2dwZXZWTzJBT285cWtYUF9meFRBMW1ZQW1uaWV4bmRqRkdxT1RRWFBmMExqeHk4ZGlmYUJ3NTE4Mjh0amlwa0JHNjVNMXdsbmtiMk5zR1E0dUZYdDFLeDBDQ0VqanltOEZXcw?oc=5",
           "score": 0,
-          "age_h": 3.7,
+          "age_h": 4.3,
           "published_at": "2027-01-01T08:01:04Z"
         },
         {
@@ -4376,7 +4379,7 @@
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQdjQxWXZaMVdJYmwtUnFsNnc4NC1jRnBSUzQtYmI2STZ6TUFoTHFlRVVpT0lzTFdFbzlVQmZLWHBkanNUSWdRVHdqWTkyODB2X3NObW44Z1o5X1VEUU53YlhpbG5HdXRKSGE3RmYyeElzdnBKMVpmMGdsaWVEek5vVjh6QURoaTB3MXhweFpTd3QwWFFtcnNFWk01dU1qQWN6eGJZbGFPTDRkYzJVUy1jOFd5TG1tdmhUOThQZHF5ZThzN29iWDlVT0pUeks5MHpfVHAxVEl0SGNFa0FoaXNoSUJDTXNkVjhWWV9feElGcVhQT2ZfNHM0TUprYjRWWFHSAYQCQVVfeXFMTzRUVlB1U05HUVVIUmxZQjg3SEtETFBrTkRUcnQtcU1MUmJjcm9XbEpqS3ZLM2VzRDJoUmMyRGxoRUtrSGVabmN3bkRXUm43VTlvV0xoNFZadXpQTWFjZVphUHdMcFl0UVRsMGNaVFN4aEwxTUhMSzNtci1OTXNTZlh1VGNzNVdFR2hZQ0NEY2ZqNzlUMGlCS0xNZG9sdkFtZU9LSnNkSXJxbjNfb2x0ellDVVN4MmxsalV6QkE2UGtGeVNxb1NBNUR5aVNoNVJ2am9kZE5mbHZCS1V1ZEl1RERiQTBLYl80REJmQm5JN3JNdkxkRlhZcUlfQUVvcmhyRGRZMWw?oc=5",
           "score": 0,
-          "age_h": 4.4,
+          "age_h": 5.0,
           "published_at": "2027-01-01T07:20:59Z"
         },
         {
@@ -4384,7 +4387,7 @@
           "source": "DT Next",
           "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPMG8yYUQ4SG9iTmRocU5GRmZCc0tYeDBnbmFGcno2Ukp2SDBtU25vMWFlSDAzMnlwZ2Z0QlFFbHN1ZzNlZ09jcUhOOUJLU1B5NVkxRVhCNWRKeTBTaUc0cUpIQlpaNU9Ba3lNSi1tc2pUYXF5N0dPWUpUN2NkVnNsOWpvRXdPbjZ5ZEowTVFTWXVhcFBpTVNRVW15OXVCbDdfNm9rdjBXaHN4TU5Pa2F6VEpXN0I0VnBfREJ4TEh1ZDhHV3dmWnd5ZTJB0gHXAUFVX3lxTE5JN1ROV1hyWGtLM0Zuekx6TzBqSG9HYkpiTmYwS0c2WGx2UEZwRmZOdHpZci1WdTlpYzJMNzc5aE9yM196UjdaS05FQXFnS21qZ3kzV1QzTGRDakZiVkVsVklWNktMOEFvZ3E5dlhDZEZpYmxRdkJyZ3NaNjV3Q0I2bW5odHdJSms5OVIyZ2V3TUR3NGVmVktTcE41MFR6OEJoZkVlNjdhMnJTOVBWRmJlamZpdEdmbUJrVEozRlBXc1Y0NjJVRzBaaGYyeVJKdW0wS0g1NWZv?oc=5",
           "score": -1,
-          "age_h": 6.4,
+          "age_h": 7.0,
           "published_at": "2027-01-01T05:22:24Z"
         },
         {
@@ -4392,23 +4395,15 @@
           "source": "The Economic Times",
           "link": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPZXNYR29ZVUp3Vk1qTTFnMFFFbkNLdUFNaUhieWd2ZlpvYUduNzNHN3ZhaWpONWpwRGxIRm5UZnFnTGEwQXNxMHl0bzFoMkRKSTZ0VTBkODV5YUF0RzhjdWxTd3VZSVd1NmNnTlNqRG5CZnRpdkIzaUctek1QZlNKczBTTlpWX0pBNHhsZXl0RUZhUXJRRTVjbHdtRVNIUzNXSkd1QTBGdE5yWGlhUk5KVFNDUndjZ2ZFcGhNbzF2OTRZQUhSeGM0a0ZEbElqWFpfT1dSRzRfOXp5MUFtcEdwbVFJaXNHNDE2NTF5a2ZDRWpDVklVSTBEQ0JObTJ2eDRpRHQxeWhSeG4xRGU0eGhhdXhQTm5VblJ6OXpSekhxRG9OQ3h2T29hcWxVSkhna0FfMFpzVmxLZDJieG5rOG9N0gHEAkFVX3lxTE1aUTBkOWVpaU05VnhMNlVwalBhQ2JnbnhWalZEZjVCWklKNTQ2aDdsSWR4eV85d0kxRmhGdGR2QkxFeXlJekx2Z19ObWhtRVpBczgyeHFqa1BETExZZDZ5azcwemlxSTQtb2EwOUw5S1g2VEhqblFQbERmcW5RN0R3Z3M3T1I4MjJqZTRTSVJkRDlpV3N5YlZfU0FJcF9iRWZJNkVlQXJfekpiRkg0a1UxU1NsNXExRlpZay1GY2tuMFZBa05lYjU1cGhwRUgzRlJDVUpiWFFldFhvTGpBUzdtTTV2U2pOOEVWbjhCMnpwRHVpWlVXd0p0bXBOSTNNZ0laQWdBTTd0SzRKQkp0OGl5bmg3Ymhtc2FiUlAtLVNNYTJreUNZVEg2dlRBUFVqblVaTFl3LV9UaVJEdS1WN3VBb3VrVQ?oc=5",
           "score": 0,
-          "age_h": 7.0,
+          "age_h": 7.6,
           "published_at": "2027-01-01T04:44:04Z"
-        },
-        {
-          "title": "Will Gold Shine For Investors In 2027?",
-          "source": "News18",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTl9qSUdabFRTS1NZNDZrdWlwdk1HamhCUUhQTDNIclc1NXBPUWpUN3A5MnVKZ0RiR3BYOGRVSjBEbV9ZS1hiUFJWUVFDLTdveHZ4YWpubzRkam55MDhMTGRiVTFnWDlRQmJyc0Y3VWRDSWZmdEhKZTBBZkw3LXNlRVNHalZhRlZSdmVkVnJVcE1pcUQzNmRBU2s4Q2p0NkJkdEwzZ0l6NEE5S1FBOWJYWWNNOUZKQ0dGa19tdGowVEnSAcYBQVVfeXFMUDJmQ1BNVERGQVRKclR1anVaNE1RRmtBbUlDMlh0MzFwX2ZGcm1kX2ZVR2FZRm1MbG0zZFlXMXVFbk9IcmRkcVhLcFlxanhIT25HdVdaaFFLcGEweW9aYlBXOVdkbGJaY1hGVW9Jc0pOcmN1WXVmRE5kZm9WSy1za0c2VmVRVWR1Y0QxcUhQM1lBMUJ1SF9ldjNrSGd6RVNVdUxhdnQtdW0xX25YWktLN1Z5ZUR0SzM2SWVuRFJUWmhROENfd2NB?oc=5",
-          "score": 0,
-          "age_h": 7.2,
-          "published_at": "2027-01-01T04:30:40Z"
         },
         {
           "title": "Gold prices fall on New Year 2027: Check latest rates in Bhubaneswar and other cities",
           "source": "KalingaTV",
           "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBqb09uTzBjal9EaXFIa1Rva2Q1bFY5MGlMX0p6YzhmSUNsRm1DN0RCVk1mMDhsZzEyTGhSWXpncXItZHgteUFsd1J5WGY5TWhXSmRFWVAzYmZ6N3FrSy02bV9rdVNaeGVrUXQ2VkdDeVRzQUE?oc=5",
           "score": -1,
-          "age_h": 7.5,
+          "age_h": 8.1,
           "published_at": "2027-01-01T04:15:09Z"
         },
         {
@@ -4416,7 +4411,7 @@
           "source": "Mining.com",
           "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE15SXhEWW5xSmVNOGlYY21EQU5PMnQ1bnNFYzlNZjMwamhqWU1PcWZXNzV3aXJuTzh2cF9jNFA2a3pZdzY1YS1RT3ZGTUxFVXI5X2ZKLS1FSVN3aHdveTVsMU1vNzdMLUtvRjRKSHRJdHgyUElBUDMwWVBnMnpTY3c?oc=5",
           "score": 0,
-          "age_h": 10.9,
+          "age_h": 11.5,
           "published_at": "2027-01-01T00:49:50Z"
         },
         {
@@ -4424,7 +4419,7 @@
           "source": "Kitco",
           "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQjE3bXJ5R1hudE5sRll3cGMxNjBMOXRKZnJjWXM4anIwVzV4QWhua1oyRGZfVkQ1eGszcTVjUW1kcGFEZUloRU8teTRudWRkaHJMaFZEc2ZOejh3NVE0ai1YN1pnenJ3QldvZGVIOHIxX0JsS1c0ZDVXWWg1S1FyYnhTNXlFT0tGa2M2cjdKSDFyUnFpcGZ1cFF0WFJaSnpGUlFXZmpxWUhlZ1lJUTRWb3JIUmU2NEtpdVhSTHFB?oc=5",
           "score": 1,
-          "age_h": 18.6,
+          "age_h": 19.2,
           "published_at": "2026-12-31T17:10:57Z"
         },
         {
@@ -4432,7 +4427,7 @@
           "source": "Fortune",
           "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBiakpvVEdzMkRJaGV6VDRXWE9KQi1LWlZwY3pTN1hoZVNkUVpCLUVXalNEWjZWTUliTlR0c0V5WGtDanBKT3pnSVV6dnI0NjhEbWVYU3dIME5DMEhiMEQ4cHRCTW1wcEkyaEJOMDN3?oc=5",
           "score": 0,
-          "age_h": 20.8,
+          "age_h": 21.4,
           "published_at": "2026-12-31T14:58:00Z"
         },
         {
@@ -4440,7 +4435,7 @@
           "source": "The Hans India",
           "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPMldwYzNLTTc5Ql9uOXlBcjJPSEVQLXFVeV9LTG5KbW01cUlFbDYtX0tXWVBYcWloSlNUeHVBSVMzYnNkUTBkZTRHRC1kRnRwb2pXZnlSTlZTNlFGajVTM3gyUE5Ba0NnSDlfeEJtVXdaYjhCSkd3eFhJLTBTSVY3SG1idWtaY1BLVHlmWUY1ZHpzZnBYb09mMXdVTklpOXpYWl9BTHNtRFA2bFNlX1hhMS1Jek1fc3hmY0lUeGdSZ0U1dHB1eWdZSHdIYw?oc=5",
           "score": 0,
-          "age_h": 26.7,
+          "age_h": 27.3,
           "published_at": "2026-12-31T09:04:53Z"
         },
         {
@@ -4448,12 +4443,20 @@
           "source": "NDTV",
           "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZVdLSWZkR3lRaG56MFBydko2SkdITC1oUlVqR2t4RVNzUkNlT01xTHcwTEQ2ZENiYU9Ldld3Z2ZTajhUbkZONnpVbGszV3MtZXNSS0NrS1RoRVVyOHNiYW5GMUtQQk9QQUxKdURLTTNaVEE2M0ZpQkFPdHlXYkduQkRVaXBQeTBzTVFsX25KTTE2c0IwcVg3Y2ROSzdydFdpTmVRWUl2ZDRxYkw0ajNvVUxBcElmbWtjWXfSAcIBQVVfeXFMUDJkbWYxcW1mdjI0aXMzSXVDRzlJVDN6ZXBBMnF4RXhrTGJodjdnVmtOZ2hyNGNkQlc3LVAxZlY4cUFmOHFJUHU0bnNNV01OSFNiSlZRclpIM1BEaWF0VVVTQTVGb1dFQ2JOWXJ2VlBZaVUyeVBJYzFURDd3eVdaREZjWGdwOTVPR0hoRWgzVDFIeFdhRDYxWUtWMlFvSXdIOUF3LVcxLUJkRnUtQXF5TWEyaWpiRzFjLXRlMWZqOXJNU2c?oc=5",
           "score": 2,
-          "age_h": 27.3,
+          "age_h": 28.0,
           "published_at": "2026-12-31T08:24:49Z"
+        },
+        {
+          "title": "Gold price outlook 2027: SBI MF explains when investors should buy",
+          "source": "CNBC TV18",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUC13YTEyR1dSTldHU3R6NkFwSDQxdUlPMUNmc1ZZeVVFWGhjRVVYNi1DWTVsVVhNNU9uXzgxMnFCeDV4cElHQXRESndkd0ZlSDdDdnFpQ1lGQUNoUUFONXVYVzBFWjhLVkE3R3JKX24xQUdwTkR4RVNoZVYwR0ZYZ2MzVDVxMWRSb1hIOUhraU1RZWxuLU11VF9kSzlybEZqVEZPLVR5b2luNXdfT19vQ0lJMVVnaWY0eDIyR9IBwgFBVV95cUxQdy1UdzhjbE0wdG9McUo4cU5pTjJLSDZySWdQXzZ0b1BzOEk2Z2tvaTk1Nm1ZS1ktVmRRSEhuTW51bm85dllZU1hmeXJoTG5kQVl5ZXFzQklhNWcxLVdHSDh3Um9tQWNSUGRjbnRxTWJYUjNXREdDU21DTHRJbjBiczRraHIxRG9oVnNncFhsMW9qVnpPYUNsbTl6LVlrbFNMQmNrLVM4X2JFRUg1dmxYeDUtendaamIwd2ZvX0cyTGFsQQ?oc=5",
+          "score": 1,
+          "age_h": 29.9,
+          "published_at": "2026-12-31T06:27:25Z"
         }
       ],
-      "pos_n": 2,
-      "neg_n": 3,
+      "pos_n": 3,
+      "neg_n": 4,
       "asset_search_shadow": {
         "valid": false,
         "scope": "asset_specific_google_related_queries_shadow",
@@ -4487,16 +4490,16 @@
         },
         "components": {
           "news": {
-            "score": -0.24,
+            "score": -0.27,
             "source": "Google News RSS · asset-specific card query",
             "source_date": "2027-01-01",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2027-01-01T11:44Z",
+            "observed_at": "2027-01-01T12:21Z",
             "newest_headline_published_at": "2027-01-01T08:16:26Z",
             "oldest_headline_published_at": "2026-12-31T14:58:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-            "evidence_count": 10,
+            "evidence_count": 9,
             "publishers": [
               "BusinessLine",
               "DT Next",
@@ -4505,12 +4508,11 @@
               "Kitco",
               "Livemint",
               "Mining.com",
-              "News18",
               "The Economic Times",
               "The Financial Express"
             ],
             "query": "gold price",
-            "newest_headline_age_h": 3.47,
+            "newest_headline_age_h": 4.09,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -4740,7 +4742,7 @@
         "client_market_context": null,
         "final": {
           "status": "available",
-          "score": -0.24,
+          "score": -0.27,
           "included_components": [
             "news"
           ],
@@ -4754,57 +4756,65 @@
     },
     "SILVER": {
       "type": "index",
-      "change_pct": 0.26,
-      "price": 155132.42,
-      "price_time": "4.59 PM IST",
-      "price_as_of": "2027-01-01",
+      "change_pct": null,
+      "price": null,
+      "price_time": null,
+      "price_as_of": "2026-12-31",
       "price_unit": "₹/kg (Estimate)",
-      "price_source": "MCX live quote + 3% GST Estimate",
+      "price_source": "MCX SILVER quote पुराना है — नया भाव उपलब्ध नहीं",
       "news_query": "silver price",
-      "news_fetch_attempted_at": "2027-01-01T11:01:41.519702Z",
-      "news_fetch_status": "cached",
-      "news_fetch_error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=silver+price&hl=en-IN&gl=IN&ceid=IN:en",
-      "score": -1.5,
-      "headline_score": -1.5,
+      "news_fetch_attempted_at": "2027-01-01T12:21:53.541108Z",
+      "news_fetch_status": "fresh",
+      "news_fetch_error": null,
+      "score": -1.4,
+      "headline_score": -1.4,
       "headlines": [
         {
-          "title": "Gold, silver end 2026 with deep losses; prices open flat in India on New Year’s Day",
-          "source": "The Financial Express",
-          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOVWUzZXpPUUZYbjNWS1NkbmFILU1jNTIyZUl5UGJYeTA4SlEwQkQyYjRVbzJadGZlMXA2LUxHTC1McTVCNldKY1BxRHdQR3pJVHVEWDdyeFpZNWV2QzdHUmRUbFVRWHZfNnl1eEtHY0Z0VmFIVmJwY1R3QnhvOTZqMzh2akNfZWZuOGhRRG0xWjVqNDNSTV9tQmRqYzA5ZkEwV1NCbTQ0THg2V0I4QmY1WG1nMXRzRUJGbE9uUm5GSnpORzlSWHNzTFZBdHIyQVhidnJWVjU3RdIB3gFBVV95cUxPWHA4WVhfMHIwa2JRa3kxa0wyeVlyYjNuamUycFlJSnBudzhwb09SRXRLczdoQXhmXzZJdlpiT3JDUEcwWGVlTm12QzFzZVFhbDNFWVYyckdGVF9ZZTB3NkM1TkZmMmY1UkpmRkdXT2ZCQmRuSDVVYV9yVjlseUFOVllTMWhHQ1pSN0c1dlhZd25BcjRJdmM0ZGlGZGNQNTREb05odmVUaXplS1hocFB5MHk5ZlliWVU0ZmFNamQ4QmFzTnhuNmszVU41SnJkN0xSejBkcV9EV2VaNHd6d3c?oc=5",
+          "title": "EXPLAINED | Silver Prices Fell ₹84,000 a Kg in 2026. Will They Recover in 2027?",
+          "source": "Open Magazine",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRDY5OWhLS0Mzak5wVWo0Tk14OEJfbVJhNFJEQWp6cFJ6NG15NzJ1VTVfNTBqQmY4dXotbnAwTFBWUmxVcmJLUGlCdHFEZ0tPQXloWHpDU01uY3d2RDBETFkxczRDMlI0WkZfSkdZT3FpM0FJRjU4SUltWWozYWtXY3Z5emt4T3E5U2RRLTYydThJY3Q3NFZaTklNZjZFbUo3RkFETzh2NmMwaVFOanA4?oc=5",
           "score": -1,
-          "age_h": 3.5,
-          "published_at": "2027-01-01T08:16:26Z"
-        },
-        {
-          "title": "Silver Rate Today in Tinsukia (01 Jan 2027)",
-          "source": "Kotak Neo",
-          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1NNk8tLWRnbDJqZ3JZaFA1WHRpWGRwRFVxbHh4U3lLZlNnS3Vmdm9kSWxZeW4wZzlBQ01ONHh3dHpnLVVmNUNYdTFNS2RhVmExMTN2WGlRY0ZpNHhZZTJFYkd6OGFQRWwybFAxZDU4ZlhueTVxenJB?oc=5",
-          "score": 0,
-          "age_h": 4.0,
-          "published_at": "2027-01-01T07:42:37Z"
+          "age_h": 0.2,
+          "published_at": "2027-01-01T12:12:37Z"
         },
         {
           "title": "Gold, Silver Rate Today Live Updates (January 1, 2026): Gold and silver face a crucial 2027 as investors await a recovery after a bruising year",
           "source": "The Times of India",
           "link": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxORjNPOWVKQ3VaWkpfWXpPRmR0UkVFWUFBQk5VT0ZCUmtBbTBUVmN1V294aTRiXzVjd1IyV0NIU2RHaElwTDZiQlJJamttTUJiQTNXTTZCNTZ5M2N0ZHhNTGUtT2k4bm5lRHZRRjB5dXFNSUZpcjgxWWdfNlUzTmZtcnRBRGs5TkNNVFdzdmh6TXJDYmxFemlHTjB4R1ZyMFJ5UU1QQktXcEpDYVJpM0tYdTdOTFhXcjhVOWxYbC1GOGxZTllWR3JsQU1IbVF5ODkyN2NsT1NzSjZsTlBCaHVMLTVvYk9PVVktTHQ5MmdZVVJUVnRYMXJjQ3pRVjBxSm5XZFl6M3FxUHh0M0RSazh0eFcxX25NV3o0amNsY2twVWF1dThMUU1kYmU0TllXRkZtRnhta1ZfTlV6WlZFai1DZGJ4b2VPcDJrcjFoWklJQ2psTi1XYjdxbGtKRk5fWXJIUHRDaGZ6NzlZQkZL0gHyAkFVX3lxTE1SQmZqV1VFLTlpcWJxSWc5SkFSNTlhQ19GMUdTa2gzUjNXVEgyU3pIVmUyOXpVcjNFYzF1aEVvM28weXRzQ05jazlvRUl4R0lFYXpialk4Y2xsN1Awdl9hNWZZZGpWQ1RNR2VhRWNGRjJoN0RVVEVDcTVMMDRLNEJreDVoUGlfcmRJZUNvMF9pVGJWUWZyTWU0Yk5ldVdTM2F2MDVpUTlYWWZKZ1R1SjhrZy1VaTNhejFZemo3YU5YLVRqU0V0RGRqY1J3d2syc3ktaXJXR2J5V1FYcENvVWt5ei1sdWxCcmFJSkJGLTI4WnFsVjFvRjJIc1hGWURROFl0NUU1ejFqNjFGT1NJS003SjZ2a0ZuZlRIbHh6YTBWWFNqU3Zlb2NTeU5zVF9hNFZsR3l1aU5ib3duYWdmYXJDMDNFRXBzd0w1bHBLTmUwT3UzZzVMSHV3dU9mRk1GUnNBN19kR3JDOU1UaGtheWQ3OHc?oc=5",
           "score": 0,
-          "age_h": 5.0,
-          "published_at": "2027-01-01T06:47:00Z"
+          "age_h": 0.9,
+          "published_at": "2027-01-01T11:30:00Z"
         },
         {
-          "title": "Chennai gold price falls by Rs 120 per sovereign on January 1, 2027; check today's gold, silver rate",
-          "source": "DT Next",
-          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPMG8yYUQ4SG9iTmRocU5GRmZCc0tYeDBnbmFGcno2Ukp2SDBtU25vMWFlSDAzMnlwZ2Z0QlFFbHN1ZzNlZ09jcUhOOUJLU1B5NVkxRVhCNWRKeTBTaUc0cUpIQlpaNU9Ba3lNSi1tc2pUYXF5N0dPWUpUN2NkVnNsOWpvRXdPbjZ5ZEowTVFTWXVhcFBpTVNRVW15OXVCbDdfNm9rdjBXaHN4TU5Pa2F6VEpXN0I0VnBfREJ4TEh1ZDhHV3dmWnd5ZTJB0gHXAUFVX3lxTE5JN1ROV1hyWGtLM0Zuekx6TzBqSG9HYkpiTmYwS0c2WGx2UEZwRmZOdHpZci1WdTlpYzJMNzc5aE9yM196UjdaS05FQXFnS21qZ3kzV1QzTGRDakZiVkVsVklWNktMOEFvZ3E5dlhDZEZpYmxRdkJyZ3NaNjV3Q0I2bW5odHdJSms5OVIyZ2V3TUR3NGVmVktTcE41MFR6OEJoZkVlNjdhMnJTOVBWRmJlamZpdEdmbUJrVEozRlBXc1Y0NjJVRzBaaGYyeVJKdW0wS0g1NWZv?oc=5",
+          "title": "Silver Rate Today in Angul (01 Jan 2027)",
+          "source": "Kotak Neo",
+          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4ydUFIY1diTkJZLXFMa2FCbHp5Nlg2WXM2X3hmd05GOWxEQ0M0ZU5yNXg3WVozdFVXTnpyWDVheHcydnkxOGRhN2JVd25mU0gtSzVkcVh0Tzk3M19oeHE2R0h1djBId3d2RWRLVHFJalJNRG8?oc=5",
+          "score": 0,
+          "age_h": 4.0,
+          "published_at": "2027-01-01T08:21:28Z"
+        },
+        {
+          "title": "Gold, silver end 2026 with deep losses; prices open flat in India on New Year’s Day",
+          "source": "The Financial Express",
+          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOVWUzZXpPUUZYbjNWS1NkbmFILU1jNTIyZUl5UGJYeTA4SlEwQkQyYjRVbzJadGZlMXA2LUxHTC1McTVCNldKY1BxRHdQR3pJVHVEWDdyeFpZNWV2QzdHUmRUbFVRWHZfNnl1eEtHY0Z0VmFIVmJwY1R3QnhvOTZqMzh2akNfZWZuOGhRRG0xWjVqNDNSTV9tQmRqYzA5ZkEwV1NCbTQ0THg2V0I4QmY1WG1nMXRzRUJGbE9uUm5GSnpORzlSWHNzTFZBdHIyQVhidnJWVjU3RdIB3gFBVV95cUxPWHA4WVhfMHIwa2JRa3kxa0wyeVlyYjNuamUycFlJSnBudzhwb09SRXRLczdoQXhmXzZJdlpiT3JDUEcwWGVlTm12QzFzZVFhbDNFWVYyckdGVF9ZZTB3NkM1TkZmMmY1UkpmRkdXT2ZCQmRuSDVVYV9yVjlseUFOVllTMWhHQ1pSN0c1dlhZd25BcjRJdmM0ZGlGZGNQNTREb05odmVUaXplS1hocFB5MHk5ZlliWVU0ZmFNamQ4QmFzTnhuNmszVU41SnJkN0xSejBkcV9EV2VaNHd6d3c?oc=5",
           "score": -1,
-          "age_h": 6.4,
-          "published_at": "2027-01-01T05:22:24Z"
+          "age_h": 4.1,
+          "published_at": "2027-01-01T08:16:26Z"
+        },
+        {
+          "title": "Silver Rate Today: Coin Vs Silver Bar Vs Jewellery Prices In Bengaluru, Chennai, Mumbai, Pune, Delhi, Hyderabad And Kochi",
+          "source": "Dalal Street Investment Journal",
+          "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPQXRhRGZWMFZnYjY0MmxYRUlxRFpIYnRrSUptT1BmVHpfYktFZXRpVDdDWlREenJzMmY3aG1hZzNPbXJKdkdqYjdPelhEVnRhcTNPdnpVQWxfVTAxSkdoU3ZxTnJoQnRuYU9mb0Zxa1JkdVVfLWdELThKc0lNeXdZX1hDbVh6YWgyeU02OURvMV8zYWFsZnVVQVU1WGxweVpPcVdBY2dqbkRLX1ZRdFlvWHI4MlpHVkJrbDlYbW5ybW5qTGw5TVQ2RDRySWp5UHhQWGp3cUlIQTk2VjlYVDZXNS1oaEpaQk40V05PZzhIbXp1OGJwNXlJ?oc=5",
+          "score": 0,
+          "age_h": 7.5,
+          "published_at": "2027-01-01T04:50:07Z"
         },
         {
           "title": "Over 50% of retail investors see silver prices above $60/oz in 2027, experts predict silver in top spot once rally resumes",
           "source": "Kitco",
           "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWXFic1UzM2JpUjFDdEJoRi1ILVUwMFdHbFo1aUVSVjdwR2dlQUFEdnV2WnVwNkFTdWRTYWQyWUpZemZZaXlNdEFvQTZ4Z0dhNzhHLURCZ012WDg4ckNyMUZCaWtqT0lfaDF1RTNaSW45djZuYTNqOEljVTZ2MzVHRVhFX1hDLXBmYlBNb2hKU3NhQjFaWWQ5eWV0ZzRXbk85SmxoSTRkQjJvV1RFUGY1azhIZ1N3eTRxNFBSUA?oc=5",
           "score": 2,
-          "age_h": 13.7,
+          "age_h": 14.3,
           "published_at": "2026-12-31T22:02:15Z"
         },
         {
@@ -4812,7 +4822,7 @@
           "source": "FXStreet",
           "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSTN6TlRnVl9rcHByc3FNRVZhbU5HWWNlVF92Z19STjFJUm0xdXREOF9KOU1JRHgtY1k2ZmMzS2FqSkswRUxQMHFjQkhLRVRoSGpLQWY1eUhYY1NkMEl1UWtuQjRCcmR1UDhqMmVOalNoekVNN0FibmItS3ZISUhxRjdBRk9jYVU2bU5BdVFlY09tOXFGRE9fVGh4dDZ0eEk0LXpCS1pES3pSUEZCOVE?oc=5",
           "score": 0,
-          "age_h": 22.9,
+          "age_h": 23.5,
           "published_at": "2026-12-31T12:51:22Z"
         },
         {
@@ -4820,7 +4830,7 @@
           "source": "Zee Business",
           "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQM002bmlEbDVyVHZudHZsdXJqQTlJb0lZRE5Ocjd5SURKUXQ5dndqVWN0VFhaTXNmQ2U1cEd3VHNmSVlMX3dxeU5JcnVMenlGR2RRN3U3d2wyNHBLcWdZNVBFTnF5T09IZzQyeXRDaUFUc3prYlVpMC1UWlZycHRxZGlwbTVFZVc4Mno3QmlhU2NGSWxrTWFqSU9vdTB3NTdsUFFIbHZIbndvMVJpOHlMYXJIOGhMMU91dkhTVGRqTjF2Z3E4T3VFdXh6SzBlSDk0Y1djYXNqM0lkaW5GX0pFbU9uaGExMzRiMkE?oc=5",
           "score": -1,
-          "age_h": 22.9,
+          "age_h": 23.5,
           "published_at": "2026-12-31T12:50:16Z"
         },
         {
@@ -4828,44 +4838,36 @@
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQMVZhMjFpNl9hQkRkRVFRbzBvamdwaUoxTWxveS16MGNKTTAzM1NzWl9qS0NzSC1GR3NyV2JKMnozZ290REFYT1Y1RkpTMW9JX2dRdUpoQjBMQTZZSUtZR2dpeExUdlpXZG85XzViX2RkOGNycFVoS3R6VU9HaXh6Z3JCWW0zcGgtbmVzM0o2cWhJY01NSHkxT2JYR2NqVHltblEwQ0VJM08tRmZFWVU1Z3BhdDlDc1NBNjNLbS1LdlpDSndPU1M4WjZkclEwdndOZ3Atby12ZGZFd1g5SzRiam1fYncyb29kWkl1YVBGRkJxMVdDQnIzQVpR0gH_AUFVX3lxTFAzRkFnZjQwZktzcXNlMGlQdHdGUVcwd0JYNmNlT24tSTRlVWR0SmE3Q3RFWHJxb3ltaUItMnptS1R0ZmRsR0w3TnJFMFRRQ09ydDJXbDdOQUdZcEhFSkEyR3o1SFM1dFJMOVMtR3M1S0dYWVR2Y0lZU1VDSlp4QzM1dW9rOGpCMlZHQXAzekVYczJzaWROYWNKSi1ud3poTTNRb1N6ZkZ0T3VFR3h5eDZyWmJjcXhwc09EZE1UM1cxOWJ4b1d1NkR5RHd1T2Q0c1JHdk0wREtTdVI5REZESXZ5alRWZWNraDlJWml6MDJRZXBOWUhVOGxOdEVIZmpBTQ?oc=5",
           "score": 0,
-          "age_h": 22.9,
+          "age_h": 23.5,
           "published_at": "2026-12-31T12:49:40Z"
-        },
-        {
-          "title": "Gold (XAUUSD) & Silver Price Forecast: Weak 7-Year Auction, Can Gold Clear $3,618?",
-          "source": "FXEmpire",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPU0ItR2dGbkZXVUtjVUVhNmtZZ2VOU2pCOFpVTUVEakhrNUd0aDBhNmpnbHJsQ1cwdWgtOVNrcUtYZnA3LXVRVFN3aUZFakF3b2RSeXgtOEdObmdGLXRJdC1JSUNKX05aTlVPMlI1d3FackZBOG1BTDVLaFEwbUl1VncwR0NwYkc5UXdFMkt5bFV0aEZWbnJwRi1fR2stOFZvd3JsdXRzbUlGMmlhNWdjNUNDaXBzS3BpOUJ4YVppRVRxdw?oc=5",
-          "score": 0,
-          "age_h": 29.5,
-          "published_at": "2026-12-31T06:16:17Z"
-        },
-        {
-          "title": "Chennai Bullion Rates: Gold & Silver Prices Dec 31",
-          "source": "Rediff MoneyWiz",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTVpYRHZHVmdhRGU3OFVqR0dOU1dhTEtUaGY4VkRXTnFadWJCaVRPcjl1eVdoWGNCeEJqbXdaeWFONWU3d3FWWTZoUWh4d3o1eEtvUkU2ZWdYaXRNLUlNMlhRamZabjdBMUxyby1JbGV1d1NlOFhScW9ZekpQT1FiOFZ6dHpSUVBlZkh2ZkRERzRjWGdYZ0pBdGg0T3VfMk5k0gGmAUFVX3lxTE01Rm02VDZ3Y1d3MVNyQm1lVU11R2IxVHQ0WVdoUktoTFZDLUR4amwyelIzelEyUE9uaS1pYWtKVnhoZFI1VmtXUkxVaEdjaThtRy10MFdSeFZ1MzNjSmRhQ2lOd0draV84a3ZfTXRtM2lkX2toSjlmeXJBOEVFbU9STllwQ3pydm91Xzc3WmFPRFl5T3VKdWlzVmJNRGhaLXppdURTU2c?oc=5",
-          "score": 0,
-          "age_h": 31.2,
-          "published_at": "2026-12-31T04:32:43Z"
         },
         {
           "title": "Silver prices fall, but solar's copper transition gathers pace",
           "source": "Saur Energy",
           "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVWVVaFY0Tlpjb2IyRzZJbHlEQUI1ZHZGLVpwWUNDcVhpWndEaGp5U2U0ZkhrOXhsVy0xUklhaUMwQWk1b09UQ3dnY1dEMHFRSHN5N2hIUV9ycUZ4Q2RsN1lNR0E0eWtWbTlrdHUyS0UxTHRaeWdpOHJpdlE5SGVvMmpIOVAtbXAxLWNldzZBaGRaaFZkejRjcFRDQUpHNWlFdGQ4NDFlc3pQQXJlOGRxWUNEbG8?oc=5",
           "score": -1,
-          "age_h": 31.7,
+          "age_h": 32.3,
           "published_at": "2026-12-31T04:02:11Z"
         },
         {
-          "title": "Gold, silver prices crash in 2026: What drove the sharp correction and should investors buy these metals in 2027?",
-          "source": "Livemint",
-          "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPbV9CWGNhT0ROSHhtNE9nbnE0UlhEdXlpNGkxYjBmRVZyVVZJT2EweHdpd1VlVktwVXBZb0FkWndwc3pLemZNdzByODZXYzctV1lxbTR2ZkN0b0wwVmpCYk9SVkVESXhxbmJtS2dxS3ZjdlJnTUhMUnpzZjNYNmw5TEVUTEk3OFdUNFlRU1NLY204ZmlVQm1Qd3hzX2o0RkFyeWczaXhhMk9PVUxleGxQV3hfRTl5S2s2STVmcnNtQndYeGNvSHk1aWlyUHJmWG1PZUFqWjhvNTZVdmxIeS0yVXJkaU9wTTFFU3ZUQVpGU1JWZUtnbTVKZlZxUm5rQ3JKT2NJczBERjhJZ9IBjwJBVV95cUxPTnlFaE9idFF0cXdNbWFwZDlNbDEyNWJodHhVWUJodjNTa2JCSkNpT3pYWUdXRTVqWnBZdmUtVnZxN0YzcEJESFNOVmxzTnZMWlBHZmZ4VmZHX21rOExiNml1UmlMV3FfMHA5NllNSklGSDl3c3d1UWM5a0xvX0JwT3NPTWV3U3RhbnNYS2dHYUxyNlgzZ242bVF6SmhNV1JQRS1fMUstbGV0Z3dZaEIzdnFuVEFHYlVJOWhLVG5CVHI0S3BXOWRBaWJSU3c2NG9DN29GbF9iMEdrVk53TTdycmVpYVZieVc0RUhtVnN5ZVJyYkpFWWlkUFdfSnNqZDJDR3gxOWlBY29MUlJEU1kw?oc=5",
+          "title": "Gold and Silver Price Forecast: Metals Slide Ahead of Fed Minutes",
+          "source": "FXEmpire",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdE1ncERiQTJjME55RzJxamlkYUxTOGZkUVBFaXpLYk5hdDNpNU9kLTBYelZRT1NSamVuSUF1RmpKU0M0RHU4aVF3QmVqOEJVUzJQQ1V1NFBRb2gyUDRSZGwyZmhFd3ZHazh5OWJrT0Y2cTcwUEc5SUNQMEh0OGlYcml2SnVWTTcwRjRzdllJLUYxUXE4LUlGOXIxLVptbUM5aXFlal9mc1pxV3l3THJkRTg5UEFtQQ?oc=5",
           "score": -1,
-          "age_h": 43.8,
-          "published_at": "2026-12-30T15:55:59Z"
+          "age_h": 52.5,
+          "published_at": "2026-12-30T07:53:20Z"
+        },
+        {
+          "title": "Gold, silver price prediction forecast 2027: Experts forecast rates for New Year as bullion rises before 2026 ends",
+          "source": "Livemint",
+          "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNdXloN3UzWGs3UnJscVRpV2FEWkFpNFc3bHpFYTNJaEZJQzN4TkRhQXRPYU4wWUhKWXhPMHRzcThZQUVTUFhVNGVNVzBxbWdESXJuOUlUa2NmdldzNjFYaG9xSDlYdmY5Q3lFQkRBenJQbGNocWtZdjJkTWliS29OMEZscmNocEpEQk9FOXo2MnAweW9PMWFLeU15QlVqWTFVZHVHdzI1YVV4NUZhanJOay1QaG9pc3pTUXZkckRHekFJWm1XTW52UFMyNjVuV252SmM4VVlRVVk4MEZtc2s1MFZ0MW5KcTZKZURwRWh5a0RqLTZMWjRad0pEVjVyVjRRVk5PTUhkb0dyczjSAZACQVVfeXFMT3VjWU5LLXZHbmh3a0Vqc1AyQTBRbDVJOWI5R3l1bDhVVXo4MHJfUy1WZFdkMW11VmV4RHpHLWVTZ0tYSC1JU3lfV0E5UzdoSy1xVXE2VHcySlRReUJnX3NtWWQxR3VPTGZuS2YyZkhjLTk4YU1zOExpeC1PeU14X2Y4cUN1cENyRWlYN25sZmdwcFZFSDNvZ0dyVFFEckU1X3hSM29uVkt6SzVzeEhKMEJ1eFVRYTRGNHRWY1BhMGJ2NjlCV2RyMkE4OGRrVXBSYkU5NmxBaGFRSW9XcnJOdHdyd25Dc0xvcmI2cU5KX1EzeGpnbTJrWjJrdmRySXhUVXdyTHdIUFJGa1ZzU19MS2s?oc=5",
+          "score": 1,
+          "age_h": 127.3,
+          "published_at": "2026-12-27T05:01:47Z"
         }
       ],
-      "pos_n": 1,
-      "neg_n": 5,
+      "pos_n": 2,
+      "neg_n": 7,
       "indicator_label": "BUILDUP DATA UNAVAILABLE",
       "indicator_reason": "एक ही कॉन्ट्रैक्ट का भरोसेमंद Open Interest डेटा उपलब्ध नहीं",
       "asset_search_shadow": {
@@ -4901,28 +4903,29 @@
         },
         "components": {
           "news": {
-            "score": -0.21,
+            "score": -0.18,
             "source": "Google News RSS · asset-specific card query",
             "source_date": "2027-01-01",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2027-01-01T11:44Z",
-            "newest_headline_published_at": "2027-01-01T08:16:26Z",
+            "observed_at": "2027-01-01T12:21Z",
+            "newest_headline_published_at": "2027-01-01T12:12:37Z",
             "oldest_headline_published_at": "2026-12-31T12:49:40Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-            "evidence_count": 8,
+            "evidence_count": 9,
             "publishers": [
-              "DT Next",
+              "Dalal Street Investment Journal",
               "FXStreet",
               "Kitco",
               "Kotak Neo",
               "Livemint",
+              "Open Magazine",
               "The Financial Express",
               "The Times of India",
               "Zee Business"
             ],
             "query": "silver price",
-            "newest_headline_age_h": 3.47,
+            "newest_headline_age_h": 0.15,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -5152,7 +5155,7 @@
         "client_market_context": null,
         "final": {
           "status": "available",
-          "score": -0.21,
+          "score": -0.18,
           "included_components": [
             "news"
           ],
@@ -5166,25 +5169,25 @@
     },
     "CRUDEOIL": {
       "type": "index",
-      "change_pct": 0.54,
-      "price": 7615.0,
-      "price_time": "4:59 PM IST",
-      "price_as_of": "2027-01-01",
+      "change_pct": null,
+      "price": null,
+      "price_time": "",
+      "price_as_of": "",
       "price_unit": "₹/BBL",
-      "price_source": "MCX India official Market Watch · FUTCOM",
+      "price_source": "MCX CRUDEOIL भाव उपलब्ध नहीं",
       "news_query": "MCX crude oil futures India",
-      "news_fetch_attempted_at": "2027-01-01T11:01:41.519702Z",
-      "news_fetch_status": "cached",
+      "news_fetch_attempted_at": "2027-01-01T12:21:53.541108Z",
+      "news_fetch_status": "fresh",
       "news_fetch_error": null,
-      "score": 6.2,
-      "headline_score": 6.2,
+      "score": 5.8,
+      "headline_score": 5.8,
       "headlines": [
         {
           "title": "Gold, Silver and Crude Oil Rally Sharply on MCX; Base Metals Join Bullish Momentum",
           "source": "Hindusthan Samachar English",
           "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSXcwUV84ZHNfMEZIQmtnTDlKVlE0bVhBMEdxX0hYR2lVRllUaEt1MHIzd2QxMFRGSVJrTjVpbEV6Y2JiT3U1eXJqRVpLQVJycjFaM0pCcXlyb2ZZaVRjYnhCNU4zd0I3NGpqbkpmUHlpSHJ3OVdUd18xdXBvWmlPTnpVWG50c3VJbGFVdnRDclM3QQ?oc=5",
           "score": 4,
-          "age_h": 24.2,
+          "age_h": 24.8,
           "published_at": "2026-12-31T11:33:02Z"
         },
         {
@@ -5192,7 +5195,7 @@
           "source": "Hindusthan Samachar English",
           "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQXzR0S1BtbnZqSXpUVDhtcFVpSUY2VzNjdTJ2YWhWOHVjX2NwWHZqRFEtRVdwZVM0ckJVN0ZBaEZMVTNXUUgyNUIzXzFad0trbk95d2pEUk5Id3BDU28wQTVIanEyYnFFRW00MDlReUtDa3JJNTlFay1LYmVaNXpGRDFHWHYwZ0tPSUpz?oc=5",
           "score": 1,
-          "age_h": 24.2,
+          "age_h": 24.8,
           "published_at": "2026-12-31T11:33:02Z"
         },
         {
@@ -5200,7 +5203,7 @@
           "source": "DD India",
           "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOaG1QQ2RMdTBEdmxDTUJNNmJMbHFqdFBGUXVycXl1U0tyaDBLNnJpeW1NTmRqTFpzOU5lQ3ZrcER2M1c5YWNlZUhoN0ltUVp3LVJiYnpqV0RCYXg4cW1pYURjbEh5ckdZV1ZINW1KaDlHaU9MdWxjLVI3bUhLUkNGVWpTeTQ?oc=5",
           "score": 1,
-          "age_h": 97.4,
+          "age_h": 98.0,
           "published_at": "2026-12-28T10:21:21Z"
         },
         {
@@ -5208,7 +5211,7 @@
           "source": "Rediff MoneyWiz",
           "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQcDhwNU00c3hyYV9EUEtFUFlBcG5NdElleXNiZzFqb1lvZWdGMWkzTUhWbi14clJoX1BGLWJOcUJUVElyb0R5UklISVFiUi1DemFXNkhSNWRQNjAxSEJKTmMxbkpJNU9XVy1uZ1lrcnV1OWpvdHJjalhmSW9UUUtKNTdRWnltRzBPOTh4cHVnak5XMVFQY29z0gGcAUFVX3lxTE5PYkJ5UFIxTVV0M2ttZTNjOXRDZER2b01icTFBS28xY0tPNVRic3Vmak1zTzBxc3BNN0x0UzVaaUxoTThid0VYczhxLUw0X0hIYXVHczF5dVliQ0FUcERZdEVnMzZVN2dKTHJrY3VzalczSTdSUkpldk5ZbnFBbnJtWmxEX3llZTloelR2RUw0QXVvS2wxcWdwNDNsMg?oc=5",
           "score": -1,
-          "age_h": 221.7,
+          "age_h": 222.3,
           "published_at": "2026-12-23T06:02:24Z"
         },
         {
@@ -5216,7 +5219,7 @@
           "source": "ET EnergyWorld",
           "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNUxabnZFMWdHVHZRR3VBemdZZnREc1JMWjJpQXpHbWFBbGZ0OG9uWkhkT0ItVGtRRU9lRUp4N1lHY1I3eks1Zi1IUmNFOGpYTlFwVDY2emJVUV9lVWtyVDJyOVNCa0JoaVZRa0xEaG16dmVpWGhYQzltZGo4ZXBwUzRhejBoSFhSXzJTX2llbUVfemd5YWI0X1E0cXItMGNpLVlXY0lSOFdKVTdjQzQyVmJySTVwZjRKUjRpcms4b09qVmPSAcgBQVVfeXFMUFVvOE82c1cyS0N3SUlDZ3FkNU5sNGJ0SEVibXk4cWxqMkhQOG9qUkJhaGdFS2lTcWNKQXFfNnhmQlV0UDRnSFBuaFg3b2x2dGVOLXBNemdycXpkTE16YmozWWVMQmduWTA3cl9jd1VVckR1OEJxaDFrRnBWUVMwQk90NVN0TEFudTJaVU84aFJLMlhmbVM4Q0Nhd0RMNEhxc2pKUlpxNjRrbUNtTktMOGo0NTBYX3JKcDhVaUhUdzZlM2t1Rk8xQlg?oc=5",
           "score": 2,
-          "age_h": 231.8,
+          "age_h": 232.5,
           "published_at": "2026-12-22T19:54:00Z"
         },
         {
@@ -5224,7 +5227,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPejY1M0FXTE80T1hwVkpHVDRWRm55WTgzUlJnZWxTZUx1UkJOQXMtd1FrODFrVlpEbFRxVG51TVhOUkpMeUE2UkxHX0g3MW11UVFZN2pOM1ZHY3JVRjIxZTB1Z2kwS3ZSNGhQMzZ0YW9QRzYzOGJZMnA3bkQ3S1ptTmNnQWtOVms4a21xM0RRZVh5R3FmWTlBVVBUSERKYjdUTGxUc3BFY0NZQlM5djJNNTdscm1VVVI2SUVEX1VDUlVOYmdQZUpqbHlXZ3E?oc=5",
           "score": 2,
-          "age_h": 339.7,
+          "age_h": 340.4,
           "published_at": "2026-12-18T08:00:00Z"
         },
         {
@@ -5232,23 +5235,15 @@
           "source": "Univest",
           "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBqOWFqNmhqVTdVR1h1TFZDdkpMOEZtRmhEeWpxUGVGa3dMa2JXUG5qYlJ4WlRXOFZKaWk3ZGtCVHBST2U5bUNTNjYwd1h1TDBCV2ZXbkFib0tJVU9DMHRHdWlsdWJYRVFnMm56R0lVbDVXRTJUTWpiMVRwV3ZmZw?oc=5",
           "score": 0,
-          "age_h": 363.7,
+          "age_h": 364.4,
           "published_at": "2026-12-17T08:00:00Z"
-        },
-        {
-          "title": "Crude oil prices may remain under pressure as supply surplus concerns outweigh geopolitical risks",
-          "source": "The Times of India",
-          "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNaGtzMjN1c2tMTWN4VUZhX293TGdjbWRMd1FMc3RPWi1PLUhZN0kzWUNtRWU4QnlDUTRQWFFSMWdYdTBVS1hLZk12UGY5eVAwVHBwWjdSUEcxMUU3aVRlcXBRWVo5OTJESDZTZHdsN1dvQ1Zodl9nVVRxU1dIWWJBYUhCZ3V4WVVIU25xYS1iOG1SM2xXVFl1U2QtcDJDQ3ZiR2gwUUdjamhKT1hkc2UtX3VHWWVESEdieWtTbkR6OTl2YXhnVXlNYldkaXVCcmdRZnVObTVMU2RaNDlUVzZSMWxKRjFOTElQbW1fcG41WmFKUTRUanJ5TE5rZndNTzViWDR2UzFidENZRjhCcW1pc9IBlgJBVV95cUxQYkhwb19hcFdrNUtwRURyelFXUWNzMGhKcTRhWHRjZVg0WUdOMVMxZ3hJUE5ReENyVFFyZFctZUtueFRSTTZ0ekpxMGVLTHZId1JHTHpybkwxWXR1bEpXYk1TUHpFaWRVY0lqOUdpalZ0UFJHQVQyVWZwZHRoM3FZVVkyMnBNN3hqY1FtZlBUM2hzaEVxVXNoeHozMlgwdVduSHExVE95VXhFaWk2RzlJSHNRdUIyS0lUclBkX19XcVdUMDVkQmJJeWtINmdLRHdqNl9BR3gxQldRS3p6U0NnY19NYkpzeERKMldOSTVhdjJqSlp3ekhBNFB3dWJfWjdnbGliakZXMS1vOXZCcmc2dmRWVjhOUQ?oc=5",
-          "score": 0,
-          "age_h": 459.7,
-          "published_at": "2026-12-13T08:00:00Z"
         },
         {
           "title": "IndiGo, Asian Paints, Indian Oil, HPCL shares surge: Oil-sensitive stocks gain on 4.6% pullback in crude oil prices",
           "source": "Upstox",
           "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOY1A3TWZjaUFqWEdRbi1OZnFRY3IxM0VWU2hIZ2ZzUGZNTzZkRE1xRFVkVS1vVWlwUVVHRjFWNXc4ZE9peDhFSFV4RTJNeV9CY196M2wxRjJnY05mdk5zcDZnMmNYU1dUNkZsLTVVY2R5MThkWjJkbWVBaU10VlZRVVk2ZWxISjlmUnRZYmIzaGNzV1lGVTNNMGF6SzU0aUdnUmd2NGplOWdQbWFUeG9LLUFiTXpGbVpDcTVVVXZqcDczZXlaTGpPQUpGUnYtcmRGSldESV8xZTFoZTAtNmdKbE5ha3F5ZGFfSUNaaXJha1NDZFhFazVVcjBVSHllWkxsejhtRkxGb2lwNEQyZTVxRy11UUZJUQ?oc=5",
           "score": 3,
-          "age_h": 603.7,
+          "age_h": 604.4,
           "published_at": "2026-12-07T08:00:00Z"
         },
         {
@@ -5256,7 +5251,7 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQOFpseGk3SEppd19FQVVOUHBhWFFuOUlfczdWc1czYXJ5R3ZvdGtiVnhoTG9lcVkwcXlScXlybXEtanIyZGxIenZZZk94eUQ0ZVM0bUJMbU1VcDNUSWxFcU9EeTVwZnhfNDlWSXRoUk8tSm9uek13RUNlRVJPYWVWUFJidlhiM2hrRlJHbll2Um94dzg0WmlybmFQclhMY3otdHZDR1VVOA?oc=5",
           "score": 0,
-          "age_h": 867.7,
+          "age_h": 868.4,
           "published_at": "2026-11-26T08:00:00Z"
         },
         {
@@ -5264,7 +5259,7 @@
           "source": "CMB News",
           "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONnUwNUFNT3ZHNlhnQ2o5SWZUSGZVQjRneDY4SU42bTJGeFp2aFA5NzFWcU9NdUhvWE1xVGUzWm9taUpMeVAzR3hHbi14RW1ENFJzN3psUFFuVTNMZ19nQ0t5OG5OZVBGOXZXdmxQei0zZDhPRGpSY1dtRW9fMEM5ZE9GZXRGY2R5b2VYZGtOZTE5OWFOY1FYc3NoeUxrNC1IdGxiOWhFd004eHBpTnc?oc=5",
           "score": 0,
-          "age_h": 1948.7,
+          "age_h": 1949.4,
           "published_at": "2026-10-12T07:00:00Z"
         },
         {
@@ -5272,8 +5267,16 @@
           "source": "ICICI Direct",
           "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQeFhfQlc4RE5kRjF3NlA5SW9fNXB1RjMzS2tYYnJYdmFrN0t4OEl6VXlXU24tbkZrSkI1V0phbm1OLUFZSUNiWEZXcXBGR3FRVHBtZlFaREVuRUNxS041SVlPTnU2X3lBVnlHSUhJeEE5ckoteE1QOEhENlhzSnVGSnZzYVpOSzVlTEhpMndVUmlCeUZ2WlI1ZXd1UjlfVjQzT1E?oc=5",
           "score": 0,
-          "age_h": 3964.7,
+          "age_h": 3965.4,
           "published_at": "2026-07-20T07:00:00Z"
+        },
+        {
+          "title": "SEBI Cannot Be Compelled To Annul Trade Settlement; Bombay High Court Upholds Negative MCX Crude Oil Pricing",
+          "source": "The Bar Bulletin",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQN240cmlieEowanBCQnVMNkRrcFJwSndqMnVpSWh1eVdoR1pGT2lwcXI2NGNFQzg4UnM0R3RFeTJ3b296WGlhZzRkampmSVJleGYySkg0dUI0b3UycW9BczFuY3F4TjAySUtQa0k2YkFGVHB1UEhGWXJ5NWpsRDlJbTVENVpVOXhjWXI4LXFMZFg4Ry1ZOWszTmR6Yw?oc=5",
+          "score": 0,
+          "age_h": 4565.4,
+          "published_at": "2026-06-25T07:00:00Z"
         }
       ],
       "pos_n": 6,
@@ -5538,57 +5541,57 @@
     },
     "BITCOIN": {
       "type": "index",
-      "change_pct": 0.31,
-      "price": 49471.0,
-      "price_time": "5.14 PM IST",
+      "change_pct": 0.12,
+      "price": 49373.57,
+      "price_time": "5.52 PM IST",
       "price_as_of": "2027-01-01",
       "price_unit": "",
       "price_source": "Coinbase BTC-USD latest executed trade",
       "news_query": "bitcoin price",
-      "news_fetch_attempted_at": "2027-01-01T11:01:41.519702Z",
-      "news_fetch_status": "cached",
-      "news_fetch_error": "429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=bitcoin+price&hl=en-IN&gl=IN&ceid=IN:en",
-      "score": 1.5,
-      "headline_score": 1.5,
+      "news_fetch_attempted_at": "2027-01-01T12:21:53.541108Z",
+      "news_fetch_status": "fresh",
+      "news_fetch_error": null,
+      "score": 1.1,
+      "headline_score": 1.1,
       "headlines": [
         {
-          "title": "BTC price at 5 AM EST on Jan 1, 2027",
+          "title": "BTC price range on Jan 1, 2027 at 8am EST Crypto Prediction Market",
           "source": "Robinhood",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRWdZTHhUTFRVdE9pcUYxc1Nzc3ZBTk5DMndfbEdaSXlIZV9tNUJuc0pVMGwyV3V0R2JPUEFudTNaYU1DbURwaGtnOHk0YnFrQ3Rmb082RDhHYW5teXg2UXFTOW1WZ0RBaEUtdF82YWpSaTZmNmFSZFlGejdVSlJVZllKem5OMWVDM2QyX2o1TUFSZi1vWWxiS3NMNy1YR3BVU1BhRExRbk1sWFNVZ0E?oc=5",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYVZwUXM2a2hiR1Q3Ymx2UGhqMmYyTlZMOWV6OElaaGpWSWFCNmhQbXZYQWZtR05talVjOWNtUG80ZHE2WUlQYlkzS093bFNZRVBVM0dLQ3FzTnJCWVhNQjVDR1ctZl9oVXlJYVpJeHN4QWZ2MFZzbWQyRXp3M0JlS0Jsd2hvMFNGRmtyRXZ6X3dmVEhKX0J1UGZJdFcwNEZCenUxZDBvLVQteHNyNEYydllsaFA?oc=5",
           "score": 0,
-          "age_h": 2.7,
-          "published_at": "2027-01-01T09:04:02Z"
+          "age_h": 0.3,
+          "published_at": "2027-01-01T12:02:39Z"
         },
         {
-          "title": "BTC price range on Jan 1, 2027 at 3am EST Prediction Market",
-          "source": "Robinhood",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOajR5dmRMR0h4ck15OUVoQUJSS01yVHRSUVo1X3VzdEVEdV9PdUxMUUdXa3JhbGxLRVA1bzVXSjN0MkNDVk1PWGlSY2ZEU2Zib09McmVqRDc5Wm5SNDY1MmZTY1hRY3JlLTZxT3diR0psZ2hfc01hTTBHcm1mUUQ2cDVabUJCS3Q1bThxVlExanl1U25MX3M4Z0tGd1dWaXo4czFjMkFZVnRQT25qNVRYWUl3Vlo?oc=5",
+          "title": "OPTIMUS BULL YIELD Price, OBY Price, Live Charts, and Marketcap - Coinbase France",
+          "source": "Coinbase",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNVQtT0dWajJ6bExlZmFTMmZ0X3Z3aFNZdXVpSDJGaThCY1ZDeEtDUThaQXlrZ3JCLUh1Z1NPbFk5ZE5TUzhrZEZtSzRSRXRhVGU2ajBVd3dPSkdJNzlsY1FmZUhkblVFelBDY1JIOWZ4WHBEMVN1ODZ6MnRrZ1VsTWY3RXpiTDJyRG5GWmR3dzlySGVKNy04MFJQVU0xMHR6RjZxbA?oc=5",
           "score": 0,
-          "age_h": 4.6,
-          "published_at": "2027-01-01T07:07:38Z"
+          "age_h": 1.3,
+          "published_at": "2027-01-01T11:01:12Z"
+        },
+        {
+          "title": "BTC price at 7 AM EST on Jan 1, 2027",
+          "source": "Robinhood",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPVW5KVmJYQmN6TE9CeGxGeG01WVluQWhoYm81Q25tSUhjeXFXVUZ4enlyR0FCTUYtX29kc2hhMHp3endzZkRua2N2bzZZcHE2UXFQRWR1X1JUdldKbFZoV2J4TUltS2NXaHlMbzNUdS1QeDk1NVBjTDlvdXVSZWRnZWFzQzJHWmJQbXAtYlh4b2VVazVaaFgyX0N3NjU0dzZyRTRHQ1R1ZWpidTNHLVE?oc=5",
+          "score": 0,
+          "age_h": 1.3,
+          "published_at": "2027-01-01T11:04:32Z"
         },
         {
           "title": "Why is Bitcoin price down today, January 1?",
           "source": "Crypto News",
           "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ENjhuX0doZkFmeWxnc2RITmlBck1SMUd2aW5US1MxSy10TlA5WVhDSHNWV1ZyeGN4bVMxNF9SSFRzZDRYQWQ3MUpmTUFNbE1Ha01TMzFfcU9lUWF3QVdkbnZ2eC1TRERsTGtz?oc=5",
           "score": 0,
-          "age_h": 5.9,
+          "age_h": 6.5,
           "published_at": "2027-01-01T05:51:00Z"
-        },
-        {
-          "title": "'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes",
-          "source": "CoinDesk",
-          "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPZUJKTk9wczBDM2c2Q1hZWlF3VDBiOElaOVR0NEVwUGlkaGcyWVVpQzR2ZFVSUnVzeHJlMk5xNzFFUzdYTDcwTElFRENXNkVDa3RlT3M0aldZNGR6bGtkRHBnNjd0V05pWEt2YU9iMG1nYUFzV2RPR3VlRkIyNExEVHU5elVTZmR3cEZmdHY2NFZIcmdlQWFoWFV6YVlYazAwTUVIeE8tXzhGUGF2RTlTbWwwT2xjRzBrQWpJYWQzczJsNHAyUGo3RXFqLTZFeFNybDZsWUZlYXRzOXBLa0tWaVNZRWREZw?oc=5",
-          "score": 0,
-          "age_h": 14.1,
-          "published_at": "2026-12-31T21:40:32Z"
         },
         {
           "title": "Bitcoin Price Forecast: BTC briefly claims $50,000 as developers advance quantum upgrade",
           "source": "FXStreet",
           "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQWWlPUEFJMEN0OXdtT29JckItem10aHRGdGluUm8wMmZRN1F1dXRjX3ZxSXEtekJ1OUJtU0ljOEZVUE5ZMnR4cGFjNE5HcjhNcmRIazFELU9SekpyTmRhc3o0NjRLMXd6cWhyMzZJQzhyUlhTOEFUUXZyU0MzUTFWQWVwTHpxN2dOX2xkR1A0TGo1N1RBUFU5NUI5X0pPd1RUM0R1OFZkaGlkai1DMm5mWmJwZFVHOXZoaG9LVmRMMHBaNkVsQnJrbHFWMnhBMmpqUll6OTAwWWxVSG0tT2dz?oc=5",
           "score": 2,
-          "age_h": 15.8,
+          "age_h": 16.4,
           "published_at": "2026-12-31T19:57:24Z"
         },
         {
@@ -5596,7 +5599,7 @@
           "source": "The Block",
           "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQMzNiUUlQLXg2YkhFTEJ5U2FQV3VHOE1HWTBSNi14Mkc3NWxzbmJUQno5b2R5dWtXTjF0anc1cGNmUGZGeDZjTUtDX0wyZ1p3VmZ4RzNuZmVKWFBxblVPMzhoaXhveUFWeEs2SWozNFFVaU4yeGRXaGl6UnVUdFRkX0NlU3pJQnM1X0phSmxoSVR3Nm1URk54bW8yX1RGLWFZdVlFUlFZandPeG45cGxBRGp1YUVMVmVyeUtOejFVeWtpUDRESjBQMEduTWNNM0xPWVR6d21qYjVHbnN2amt6NTkzaFpQdw?oc=5",
           "score": 0,
-          "age_h": 16.7,
+          "age_h": 17.3,
           "published_at": "2026-12-31T19:01:38Z"
         },
         {
@@ -5604,7 +5607,7 @@
           "source": "24/7 Wall St.",
           "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRm91eFpwQVo3RU0yUFNiaTRuQkFDa0NCSWNLYkxlLTY5Y0YxWXpmZ2JWM3NQcy1JVkFnTGN0cGtGVWcyNDhZQzBHQ1ZmZVhEa2MyV0wxZTZLXy1Ic1Y0cFBuY2tUYzFURThTY2RTQ28ydHVJMGFQTWVQemxnWTBxOG9tSFEwVTVSWl9DTkRJMFBUYlVKR25PUERZclNZWW1rcUE?oc=5",
           "score": 0,
-          "age_h": 17.0,
+          "age_h": 17.6,
           "published_at": "2026-12-31T18:47:00Z"
         },
         {
@@ -5612,7 +5615,7 @@
           "source": "CoinDesk",
           "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYjczMkxDZnNkVUlfdGVsMF8zUFpqb3hyMGN6UFJHTjA4X0ZVMW91QXhhSl9sZnB4LXh4NFRCRFdGOHY4YVluZzV2RkRWMlQxNllQVVFuRk1Rd2lRYW15dHl4cjdqeEVEV052bEs0RVQtcFhqaHhudHpNdmpvYUtWWi1VUjJzUXBRZnhYc1gxQWV2VnRjTWFsdl9PeGxEcDB3TDV3R3JyLWI?oc=5",
           "score": 1,
-          "age_h": 19.2,
+          "age_h": 19.8,
           "published_at": "2026-12-31T16:32:12Z"
         },
         {
@@ -5620,23 +5623,15 @@
           "source": "Fortune",
           "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9EM3ZPdmRTb2cxbmozY3otRWN4cmJpdU9QUS10NlVTVkhvXzhzNzlIRGxxNlhHd0U5Ry1YWWl3bXVIckp6eFFiSVd5UWtVMFVneWZGQUFJdFNwcnZYYUpXM1ZJVnI0Ukk?oc=5",
           "score": 0,
-          "age_h": 20.0,
+          "age_h": 20.7,
           "published_at": "2026-12-31T15:42:12Z"
-        },
-        {
-          "title": "Bitcoin Price Forecast: CryptoQuant sees BTC reaching $84K in 2027 as bottoming continues",
-          "source": "FXStreet",
-          "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPNXNwY1lMSEZuQ2JaS3VlWFdCSFc1TEJpenhES0pDcE9WREdNazF4ZUpYekhkR2NSSWx4U0pEVWFfOHEtalpkRGJBdzdsc2FRQWl1WXBVWWdPVjZva0wwdzQwdjRjRFpsVkpjczAtcEtGQWlyTFNFdGtuSUtTcU9aaHhUdS1KdHBTb1hzNkpiTTYwdjJkTGt5RHFhYnhnWk9RcldpYkVNQVdWVERmclhDa1R6eVJTX05nY0p3MUJybTVvT1Izc2JMdGUyZWQ0Ql91dGdmd2Y5Q05XR2xOZXhYdQ?oc=5",
-          "score": 0,
-          "age_h": 27.9,
-          "published_at": "2026-12-31T07:53:50Z"
         },
         {
           "title": "The boldest bitcoin predictions for 2027 are in — from $25,000 to $150,000",
           "source": "CNBC",
           "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ybm9TZjFYNjAycHd4c0gtcVc5c2ZzOWk1UW45bGZVLVp4NXBSVjJsNHdyQ2tiZ2hIZW9PUWduQ05nbEJjNVdRbGZfSDljcDgyc04yQ3o4anRjT01KTW5yV1R2R1Z3amJlS253Q3VxMjlxb1FyQ3fSAXtBVV95cUxNZnlqVC1WYVA0eG5XcGptUnJBUUlGR3g5dHVmaDFoQll4eXFzQkszNGFlcHVGRm1veW1JcDQ3LXRHSkpESXIzTzdWSlhKUTNveFdlUFVkQ0U0LUpWQkR0UDlxRXFOdnhzekRkc2RXRm03MUp5Njc0SzlPWDA?oc=5",
           "score": 0,
-          "age_h": 53.6,
+          "age_h": 54.3,
           "published_at": "2026-12-30T06:06:23Z"
         },
         {
@@ -5644,16 +5639,24 @@
           "source": "FXEmpire",
           "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQLXIwMk9TWHJCaHFYVmdiRkRKUnFIUUJpQ2tWbWVwLWJfSk43SWZhN1JUMUpBdWw5R2Z4VjE4MFVwQ1MyZFdZSnRvUDFuQ3d6RG5YcmhnVFVlZGk0VVhGa1FacVVSRjVSNUdoUEwwMTRuUThSaElGV1h5bnQ1SENUNVZjQWdvc0U2MjJpbXBXUEVIV2liQ2xZVFo1cmlIbWF3R0xWU01XWDc3TzhXTXJFajU0OGhGcFE0dWdfanEtZFN3LXVJc0xKc0xtaGpYQQ?oc=5",
           "score": 2,
-          "age_h": 56.2,
+          "age_h": 56.8,
           "published_at": "2026-12-30T03:33:00Z"
+        },
+        {
+          "title": "Bitcoin Falls After Coinbase Hack, Pushing Crypto Toward Historic Loss",
+          "source": "Barron's",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQc3dBelJIQlNaZGdMOTY4RkNZVzRvbkw5ckRsYTM5OEFWR3hmTVVTQkRUQlZfV0RfdlE1SVhkQ3MyTXdoMFo5QWRHVk81b0UwV1VBd2IzajhTMVhUZERVR19yNFhYOHIxZ0RTcl9nNFRqVFRlU2Zub3lYRGZXbVN6eWZMZi1xX1FWdmpr?oc=5",
+          "score": -2,
+          "age_h": 92.6,
+          "published_at": "2026-12-28T15:44:00Z"
         }
       ],
       "pos_n": 3,
-      "neg_n": 0,
+      "neg_n": 1,
       "indicator_signals": [
         {
           "label": "⚡ Bullish divergence",
-          "reason": "30-मिनट कीमत lower low, RSI higher low (37.0 → 37.2) · स्रोत: Yahoo Finance"
+          "reason": "30-मिनट कीमत lower low, RSI higher low (36.9 → 37.2) · स्रोत: Yahoo Finance"
         }
       ],
       "component_breakdown": {
@@ -5675,19 +5678,20 @@
         },
         "components": {
           "news": {
-            "score": 0.27,
+            "score": 0.26,
             "source": "Google News RSS · asset-specific card query",
             "source_date": "2027-01-01",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2027-01-01T11:44Z",
-            "newest_headline_published_at": "2027-01-01T09:04:02Z",
+            "observed_at": "2027-01-01T12:21Z",
+            "newest_headline_published_at": "2027-01-01T12:02:39Z",
             "oldest_headline_published_at": "2026-12-31T15:42:12Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
             "evidence_count": 9,
             "publishers": [
               "24/7 Wall St.",
               "CoinDesk",
+              "Coinbase",
               "Crypto News",
               "FXStreet",
               "Fortune",
@@ -5695,7 +5699,7 @@
               "The Block"
             ],
             "query": "bitcoin price",
-            "newest_headline_age_h": 2.68,
+            "newest_headline_age_h": 0.32,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -5896,7 +5900,7 @@
         "client_market_context": null,
         "final": {
           "status": "available",
-          "score": 0.27,
+          "score": 0.26,
           "included_components": [
             "news"
           ],
@@ -5917,18 +5921,18 @@
       "price_unit": "",
       "price_source": "Yahoo Finance · LAST CLOSING PRICE",
       "news_query": "Nasdaq stock market",
-      "news_fetch_attempted_at": "2027-01-01T11:01:41.519702Z",
-      "news_fetch_status": "cached",
+      "news_fetch_attempted_at": "2027-01-01T12:21:53.541108Z",
+      "news_fetch_status": "fresh",
       "news_fetch_error": null,
-      "score": -2.9,
-      "headline_score": -2.9,
+      "score": -1.5,
+      "headline_score": -1.5,
       "headlines": [
         {
           "title": "US stock markets prediction: Will Dow Jones, S&P 500, Nasdaq face more selling in 2027? Forecast by experts on New Year",
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHNTWTFEWktZaS1XNWsxY1I0bU81U2tyT251TkN6UHhoLXBUeWJNd203RWZpcS1XQTJjYmx3RFBDVFl2cUdXa280MkNrU3FXdENHMXJfUjBfVlEtODE2YnVKU3o2SFFmSm0tQWE0MkZOYTJpZ1AyLTZYc0xnSU5hZm5Qclh5OUtLVmNITnZCcnlUdVA1a0t4ZlEtYUZSOHhEU3RuaV81Tk1MTlFobHFRdTYyeVRBSF9sSlViVzBRUdIBxAFBVV95cUxQdFljZUNXaUJVRlRhZkdQQkxGWEdrREZzdWRadVdlZDhza29KYXRuMHVUbGxkTlFPMGU0NEJPUEFCYmQ1cVplenJaMHR1MENsVHliSVQtYTExZ1I3czktNUZTaW1qcWxFQi1zbWpQblVtN3FhTk9jWHRDYUdtSnNLS04xOTJCXzdwcXBkTHJjR2VncmJDNUs5SG14Q2NxT0Q5bnExNE84aE55QS1sa1JyNFdkTjlSQVVYYzRKOXR4NHl0R3Nt?oc=5",
           "score": 0,
-          "age_h": 6.0,
+          "age_h": 6.7,
           "published_at": "2027-01-01T05:42:48Z"
         },
         {
@@ -5936,23 +5940,15 @@
           "source": "FXEmpire",
           "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUTZWcnlOelBRQnEyYmNYZzZHaFEzYXRIYWlmb0VJajhlMXJTQjQxanRwZHdPc3h1djVidjdzR0txSDk5dDJCZV9VOFBzbUswYWtMcUZERXYxNnQ5TGFyRF9BczV0ck1maUJsYmRCd3E1eGsyX3FXUGJ3TmpTelM4ZlVEX1Z4VEtXVWlrcS1TY3JQcndLU00wcERVdnNMTWpLNHNxZkxHbU8yNV9hOXhxYXdkaXl6SjJ5Nlhfc0M4OE9TWDQ?oc=5",
           "score": -2,
-          "age_h": 7.0,
+          "age_h": 7.7,
           "published_at": "2027-01-01T04:42:00Z"
-        },
-        {
-          "title": "US markets today: Why did Nasdaq, Dow Jones, S&P 500 end 2026 in the red? 3 key factors for Wall Street's sell-off",
-          "source": "Livemint",
-          "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPQ0VfN3NXdl95eE0zT1l6UFcwMmtpeGdlTzh3ZGx0VXVjNHFZckdJN05TbGxObmdiVkFKejdqZXBFUjg5WkdQSlhSY1AyWHpHbi04aGZuWmRoUktPc3VnMFd1bm1oY0d5S0p6SDNvUGRZQjM1Y2tCR1lXalJCZVRnZXNGSjdxU3l1UFM3dEpqeW9RMElkZVh1QXVVVjBvVllzNmUxTHJ3QV9fS3lBQ0w4UUtPam9qSG1KeGhoTGZPNjZCLWdDSEJ2S01fdjRNR1pHZWVtUkxKNVZjOTNGTmZOWi1vOGt3U0NWNGY0ZkdRME1veUpVWlZWSTdkU3U2Z0QyOUNLNVlzRzhhVFFfUGfSAZMCQVVfeXFMTXlnQ3h5S1FIY1M1Sks0c0VkNHR6T2VTaWhkZUxQT2xvX2U4dEdPYjJSd2o0Z3laUVNGX2dLcHJJRTJnM0dBOEVydTY1VGlQaFF4ODRXOFF1TjNIYlNXeXRoMVYyYk5jajRralZELU5ZSEVsV18yX3lZczh4NE1mSnNHNUk0Y2lFZmFHTk9IdXNkSkZkVlV4aFJraHhadUd2anBjS3B1STVGN2x3WmRESEV4OUdXTW5HTjFlX01Wa0ctdzYxeDBNUUNDeksteUNDUHlRckhwa0MtSEl3bXlVMEtPbVhUX3otZEFXWjN5MTdVcGdxQk43WjZuRjhZaE05NjdRVzdXbmU4ejdxS3VTYzg0MzQ?oc=5",
-          "score": -2,
-          "age_h": 8.5,
-          "published_at": "2027-01-01T03:16:59Z"
         },
         {
           "title": "The Stock Market Is Showing Something It Has Shown Only 4 Other Times in Almost a Century. History Says How Stocks Fared From There.",
           "source": "Nasdaq",
           "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdmZ5VkZJU1pUQkhrWnhFQ3U5cXFBYnJHYUNhT1FIaVVjQThzWHF1RTY0TzJhU2lDa2pyalFSTExQZDMtZ1F0NkRDM09NME5hcGlJWFlxTUZtM0hGejlVdU5hUkh5QVFCUUNrRUV1QjNoV1RFRlJvbnJlcjg2a0Z6YTE2MzI5dHgwbjFJbjNwVHhGQWJaZDNsMFZ6WW8zbU0zM3Jwb2I2YzNielFFXzlGTkx0RHQyYndQTVBIYWtsaw?oc=5",
           "score": 0,
-          "age_h": 8.8,
+          "age_h": 9.4,
           "published_at": "2027-01-01T02:57:00Z"
         },
         {
@@ -5960,7 +5956,7 @@
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQUk1iUW5XTUdXZWllTTVWRTlUdmlzOTB2QVJQa1YtTG0zU1FhMVQ3alZFRTNFQ2JvaGR3RU44cWRaa2NPRjgtZU9mNzBlR2VOSm1GVE80em9Yd3hfWmJZMlpWVk1OczZ5QjZ4SVJjRUpOS1pMMW81eFQ0M0F5QUVyOEtKR3pnWlFub1hNYXU2NzFuVURPQnM1ME0tdFhZX3dSMkl2S0tUdlpzcVZGX1pCblYxa0dyZzhsZEREc3B6VE9Jd1A2cGNfeUxGTlBISEpPRjNxQnJxVGtvQ3RxNHBuU2UxR0RzbWxOOTEwNlpIb9IB9AFBVV95cUxQWXBLRHhidnM5N3I0TXlwdDdUclViX19pVDF4VXhaR2tYNzBBZmM0WHF2d3Z2T3V6UGtIc2ozajR5SFd1R21rRmlfTkg1dDA0N3NjNDNxTHRHYVduXzdDbVg1cjNJRVV0N3d3UUVsbFdZMEp2Uy04R2RQWENvdGtfVTVjSkNvTkRNTHhIdkl2MTRjeGZNNkdGTnRpbUVqTFBzSVY4X0VQWWpuSk9fajFJS2xYN1BrTjQwd3I2QkhLRU1rUWVDWnpETG1KVG1mZE1qbm5yQnVzb3doankyd3NEMWEyc2xnRU1HOUZtaG5xZUUyR1Vp?oc=5",
           "score": 0,
-          "age_h": 10.4,
+          "age_h": 11.0,
           "published_at": "2027-01-01T01:20:17Z"
         },
         {
@@ -5968,7 +5964,7 @@
           "source": "Nasdaq",
           "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMDZscGptNnh0cTJOR2wtbGIyQXZMeW44cEFKc2FSWHhzbHRWaFgwdk1UaE1BQlZ2N0lKYWl0WFk3OHBBSUh6dkFyRkIzcUFrdDVoME9Id0t0ZVBWV3F5V2VoZFhsLTROTGhDZzBWX0hPaEhQZC1TMm52d2tMU2swSXgzd0lqTTBvN1BpS1o4X2gyTDJOSUlGRWdSa2pUb19qNTFDSllVanhFNlE5SkE?oc=5",
           "score": -1,
-          "age_h": 12.4,
+          "age_h": 13.1,
           "published_at": "2026-12-31T23:19:00Z"
         },
         {
@@ -5976,7 +5972,7 @@
           "source": "Investing.com India",
           "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPWmt2VHhOZ1ZxTVJYdmhvd3p0VUNDNGFuLVpQaEpUYjNCN2s4UGlUc09JeU5NN25CY3NHLXE0TzJ4b3I1cURnR3lCNnppMlppMVhhWEJhd2xlLTV2WHNHRnFuRGVQaFB0STRsRlJIRUxObGFHVTNaOXlUR1Z6LWV3NGhoNUdLSHV1Y0QxM1JlaEpPRzdqQjdlWmJ1b200Z285M0V2N1hRM2JEUkJSeFYyOWdKWTFmVVh3UTlFUFBCTElOYmlwMlp2MWZTdTRKRWFwa29QaFI2QU1SR2wzNDFTclBzMA?oc=5",
           "score": 0,
-          "age_h": 12.7,
+          "age_h": 13.3,
           "published_at": "2026-12-31T23:01:40Z"
         },
         {
@@ -5984,7 +5980,7 @@
           "source": "Investing.com India",
           "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNYXNELU51UW10NEFac240NTNUMGtwZE9QX3JXRTlfMGZxT2pGYVVDdUZ4dlRkSm8yMG5mMGNFbDFQZ2dENTBJcE5PRlIzUHFZbnlTR2U1bVN4N1pQMll4aXFSSmtKU1Q3N2ZfM29RTmNBbmJHOTBGQ3FzdnExZ2ZjUTA0ZEdfdEtTZC1PX3dpalhiTHVMbzRKaElWd3IwTUJyRm5KZmlyY0NmUlVqWEQxeXR3ME5aOUp5UXltdmVWZklZNEhlSTFROWhkRTZSOUNLS1J1eGItcnhWMGJYd2xZekU3RzI5aTNrN3Iw?oc=5",
           "score": 0,
-          "age_h": 12.9,
+          "age_h": 13.5,
           "published_at": "2026-12-31T22:50:34Z"
         },
         {
@@ -5992,7 +5988,7 @@
           "source": "Nasdaq",
           "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPb25lZ0tXZHZfTHkwa2RENUlPZ1BpR3NzbXNULWR6TlRaYmV2UXh2TU1yV1R6djRETE5GZmpHVWxUaTZ5aHF2QmU0Um1kQUVxTUU3TFptQWxwWVRGZkZOcnpGdGJkSk52bkFoX3FualJJenB2bDZmR3JNWWlQNWVDdW1aY3YyU0NWemh2V0FfRjhVLU1kd2t5S2dCM3d1dDdVZXJQVUMtY1dOZw?oc=5",
           "score": -1,
-          "age_h": 13.1,
+          "age_h": 13.7,
           "published_at": "2026-12-31T22:39:00Z"
         },
         {
@@ -6000,7 +5996,7 @@
           "source": "Business Insider",
           "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPZ1FpTzV3WVhhRUFEVVBOSndPUXZOVUdQV0lIeTF1WjItWllua3YteXl0QV9xQ3FhNmlIcG85SXVWRkxIeElyZWxPU2J1SU41RUpaSXo0LXdmRDNsX1ZGQXM4dGtXeFdsd0xmMXNnNGNXYmZtT09MNlh0dl9xOXhFNzZORlBDSWtvMW1kU2lRcE5hX0o3Yk1yYlFYMmRDMms?oc=5",
           "score": 1,
-          "age_h": 14.7,
+          "age_h": 15.4,
           "published_at": "2026-12-31T21:01:00Z"
         },
         {
@@ -6008,7 +6004,7 @@
           "source": "TradingView",
           "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxQUVlrU1NuTHhDMzFKM01KUXB5WEZoQzRBMDRNcUVfbFlnZ2FGa1lxUmpwNHpuUjhCYmljWEtxVGFzdWhZalMyZ3FJdGItVl8yTjBfdjdyajRBSGxZNEFiYlVNdDY3dm5RZF92T0xvVGp2Mm1QZlVuQ0wzUUhDaDdhQWVDbk9rRVVzRld4N0wtSGhRWjBQUVpSeXpkTF8tLUt5RV85SndOU09VU3pPcDJkenROVW40amplTTNIcndWTHpQUkZvTHBzbGtfWXNvN2NrWVJKbTdtU2RZSkFMdUhzRWFQdjNpRDJvSEJHZmFzRVVTOG56QkVXdFctdXhtQ2dGRWExQzA4QU5XaVJjcGtfd3JLemNUeVlVblBYUnB3?oc=5",
           "score": -1,
-          "age_h": 22.1,
+          "age_h": 22.7,
           "published_at": "2026-12-31T13:39:00Z"
         },
         {
@@ -6016,12 +6012,20 @@
           "source": "Yahoo Finance",
           "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQdVktbll0R3JKOC1jVnVJelUwTDRHR3ctRlpDMHc3QlBmcWJweWUwZWRwOHd5emdKak5VeTNaUTR5Um9uU0VmeDJmcDU1QWtJd3VMemdGT2FPMm1fZFJTNGU3RnpJSk9Yb0tUV255SFpaYjhrckl5T1UwMF9WY2hHVVBwVDlDd2NTZkxmeEZvWkRkWnJSbVcyUTZnSTA5SGNidFAtcDB4Z3l0VldtRjdKblJzckxMb3BncFVNMWRXbno1QmZlbzNlM3Vhbm5VZGNX?oc=5",
           "score": 0,
-          "age_h": 123.7,
+          "age_h": 124.4,
           "published_at": "2026-12-27T08:00:00Z"
+        },
+        {
+          "title": "Stock Market Today: Nasdaq Reverses Higher As U.S. Shutdown Looms; Nvidia 10-Q On Watch",
+          "source": "Investor's Business Daily",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPblQ4MWl5MGpQOHRfLUNSeFR3ODNLZ0hZVnhyeWt0WmxhV0RmYUl3MWdXQnpzREFIVVhxSU9YbFJVY194YzlwR2Zrd2F1b185NC1xWjF3TENXX1d1YmlfcHhvT1RPblNsVEoyQ3NyVDFrd29nYUFvMEhuQ1F5RkktYlUxTmhrWVFDU0xtNm40VzhlOTRwSXFKX3oyMV8xcXJyRUJubXkxSTd2eUtmZHk0OVVmNlJLUXM?oc=5",
+          "score": 1,
+          "age_h": 556.4,
+          "published_at": "2026-12-09T08:00:00Z"
         }
       ],
-      "pos_n": 1,
-      "neg_n": 5,
+      "pos_n": 2,
+      "neg_n": 4,
       "component_breakdown": {
         "version": 1,
         "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -6041,16 +6045,16 @@
         },
         "components": {
           "news": {
-            "score": -0.61,
+            "score": -0.38,
             "source": "Google News RSS · asset-specific card query",
             "source_date": "2027-01-01",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2027-01-01T11:44Z",
+            "observed_at": "2027-01-01T12:21Z",
             "newest_headline_published_at": "2027-01-01T05:42:48Z",
             "oldest_headline_published_at": "2026-12-31T13:39:00Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-            "evidence_count": 11,
+            "evidence_count": 10,
             "publishers": [
               "Business Insider",
               "FXEmpire",
@@ -6060,7 +6064,7 @@
               "TradingView"
             ],
             "query": "Nasdaq stock market",
-            "newest_headline_age_h": 6.04,
+            "newest_headline_age_h": 6.65,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -6261,7 +6265,7 @@
         "client_market_context": null,
         "final": {
           "status": "available",
-          "score": -0.61,
+          "score": -0.38,
           "included_components": [
             "news"
           ],
@@ -6282,26 +6286,34 @@
       "price_unit": "",
       "price_source": "Yahoo Finance · LAST CLOSING PRICE",
       "news_query": "Dow Jones stock market",
-      "news_fetch_attempted_at": "2027-01-01T11:01:41.519702Z",
-      "news_fetch_status": "cached",
+      "news_fetch_attempted_at": "2027-01-01T12:21:53.541108Z",
+      "news_fetch_status": "fresh",
       "news_fetch_error": null,
-      "score": -5.4,
-      "headline_score": -5.4,
+      "score": -1.8,
+      "headline_score": -1.8,
       "headlines": [
+        {
+          "title": "US Stock Market Holiday On New Year's Day, January 1, 2027: When Will Dow Jones, Nasdaq & S&P 500 Reopen? Are Futures Open?",
+          "source": "Goodreturns",
+          "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOWXh4cU0tY3lMVWdhS19CbHF6WDA4NTZzOHhwTHdrQlNvVDFPMzZOT2xDZXBaY0s3OVVTOVZxbnZGTE9xT1NzNXV4c05KblhTNm9QQko0WVJkZDlsWHZGZDFZZ1c0a29hRVJBc2RFSjZ6TnpSNkNmWTdKYjI3U2N6UzhvQWRXRUlDRXV0UXdMNTVfOV9pOGhySzFpOGlxMDdkVF84RGY4dmRzZjBDX1FWQXhDY3RxV1hyRWhxUkR6REVocTBMNWlibk1tTzg1dE96b3ZOdC00TnVPeWx3?oc=5",
+          "score": 0,
+          "age_h": 3.1,
+          "published_at": "2027-01-01T09:17:13Z"
+        },
         {
           "title": "Dow Jones and S&P500: US Stocks End 2026 With Four-Day Losing Streak",
           "source": "FXEmpire",
           "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaERBRTQ2V3JfRnl5YkROdDVIdmpUX0RJd2lNUXRmNmNhYWlldWU2UGFfM1RRSUZRN3dVZDUxb2h6Z3piRTBSQ1hVb0NLdjUxREdDYWlwRFB3WFZGTUxZUzUxckppY2lONFJfSjNjWjlGWW5ocGhjR2Y3UDctc1gyM1VvYkNDNVo4amFTdUpUQjgxQWo1eGJDSVNqRW5vY1hoSFNhZHZmdUhTb09OaU5XS0dlWi0yb1NB?oc=5",
           "score": 0,
-          "age_h": 5.8,
-          "published_at": "2027-01-01T05:57:24Z"
+          "age_h": 4.5,
+          "published_at": "2027-01-01T07:55:00Z"
         },
         {
           "title": "US stock markets prediction: Will Dow Jones, S&P 500, Nasdaq face more selling in 2027? Forecast by experts on New Year",
           "source": "Livemint",
           "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHNTWTFEWktZaS1XNWsxY1I0bU81U2tyT251TkN6UHhoLXBUeWJNd203RWZpcS1XQTJjYmx3RFBDVFl2cUdXa280MkNrU3FXdENHMXJfUjBfVlEtODE2YnVKU3o2SFFmSm0tQWE0MkZOYTJpZ1AyLTZYc0xnSU5hZm5Qclh5OUtLVmNITnZCcnlUdVA1a0t4ZlEtYUZSOHhEU3RuaV81Tk1MTlFobHFRdTYyeVRBSF9sSlViVzBRUdIBxAFBVV95cUxQdFljZUNXaUJVRlRhZkdQQkxGWEdrREZzdWRadVdlZDhza29KYXRuMHVUbGxkTlFPMGU0NEJPUEFCYmQ1cVplenJaMHR1MENsVHliSVQtYTExZ1I3czktNUZTaW1qcWxFQi1zbWpQblVtN3FhTk9jWHRDYUdtSnNLS04xOTJCXzdwcXBkTHJjR2VncmJDNUs5SG14Q2NxT0Q5bnExNE84aE55QS1sa1JyNFdkTjlSQVVYYzRKOXR4NHl0R3Nt?oc=5",
           "score": 0,
-          "age_h": 6.0,
+          "age_h": 6.7,
           "published_at": "2027-01-01T05:42:48Z"
         },
         {
@@ -6309,84 +6321,76 @@
           "source": "Kotak Neo",
           "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOMFlGTjdjV0t2TDFQc3hfc3J3Z1pZbHV5NFhaWXo0eEVQb1dKYWk0eWMzTl8yNE5acjVfX0R4d213aHNaQ29TNXNTbDJwaGVmNU5OMTZrMGNvNlJZZVd3SDdqYlZheUpLRFpwTWNGS1h2d1kyVFItcDRPd19XbUx4ZVVuaFRad0RpZmg3MTA2MDUwTE1lYWJtTzFacS1lcFRGNGx6SzFBcFByZFBGN1JRYU9kemVUTDVEdldHMkRoNFRJcjRTeVY0aEFUMDIwZVUyYTlSdWJSNVIxd0d0VlhoQ1Yybmh1ZHZwSHc?oc=5",
           "score": -4,
-          "age_h": 6.5,
+          "age_h": 7.1,
           "published_at": "2027-01-01T05:17:04Z"
-        },
-        {
-          "title": "US markets today: Why did Nasdaq, Dow Jones, S&P 500 end 2026 in the red? 3 key factors for Wall Street's sell-off",
-          "source": "Livemint",
-          "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPQ0VfN3NXdl95eE0zT1l6UFcwMmtpeGdlTzh3ZGx0VXVjNHFZckdJN05TbGxObmdiVkFKejdqZXBFUjg5WkdQSlhSY1AyWHpHbi04aGZuWmRoUktPc3VnMFd1bm1oY0d5S0p6SDNvUGRZQjM1Y2tCR1lXalJCZVRnZXNGSjdxU3l1UFM3dEpqeW9RMElkZVh1QXVVVjBvVllzNmUxTHJ3QV9fS3lBQ0w4UUtPam9qSG1KeGhoTGZPNjZCLWdDSEJ2S01fdjRNR1pHZWVtUkxKNVZjOTNGTmZOWi1vOGt3U0NWNGY0ZkdRME1veUpVWlZWSTdkU3U2Z0QyOUNLNVlzRzhhVFFfUGfSAZMCQVVfeXFMTXlnQ3h5S1FIY1M1Sks0c0VkNHR6T2VTaWhkZUxQT2xvX2U4dEdPYjJSd2o0Z3laUVNGX2dLcHJJRTJnM0dBOEVydTY1VGlQaFF4ODRXOFF1TjNIYlNXeXRoMVYyYk5jajRralZELU5ZSEVsV18yX3lZczh4NE1mSnNHNUk0Y2lFZmFHTk9IdXNkSkZkVlV4aFJraHhadUd2anBjS3B1STVGN2x3WmRESEV4OUdXTW5HTjFlX01Wa0ctdzYxeDBNUUNDeksteUNDUHlRckhwa0MtSEl3bXlVMEtPbVhUX3otZEFXWjN5MTdVcGdxQk43WjZuRjhZaE05NjdRVzdXbmU4ejdxS3VTYzg0MzQ?oc=5",
-          "score": -2,
-          "age_h": 8.5,
-          "published_at": "2027-01-01T03:16:59Z"
-        },
-        {
-          "title": "Dow Jones and S&P500: Oil Rally Adds Pressure to Year-End Stock Selloff",
-          "source": "FXEmpire",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMWRQeUNTdVNIUXBRWHU3WXpaYmR6bS1OaVUxRGMwU01zWkVvMC1waW55VkVxOVRBaU9KUXZuM25RekYxRDFFdVVvNndFc091YVppU1hITkstejVsT1lWNFhVUjdHN2daaU45MV9yTE11Y05LYkxTRWMwT2V6NWk2X3BxOWVkbWNUTnNYQTJTcjhUQm5UeEJnNHJaWWxERlJKRUtHWXhjYnM0ZDNiQ19UQ2tmZ2ZmNk1YZXoteA?oc=5",
-          "score": 0,
-          "age_h": 9.1,
-          "published_at": "2027-01-01T02:40:00Z"
         },
         {
           "title": "Stock Market News, Dec. 31, 2026: Oil, Treasury Yields Jump on Prospect of Attack on Iran",
           "source": "WSJ",
           "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNcUFaeWkzNHh1cHlpOXFOb2RNMVJBU0xWRmpXeVlOY0FZdXVMQ2ZwYlJzc1lIMkhLZEFxR2tKNDFqZTlOYjRKR3htNXpmam4xenFqVHhjN3dnV2lTaHgwamN5UC1PQmpGTkVfRU4zNGlhMTNVQkh2WFJOOE1sTnpxQTRDdFZIVVE?oc=5",
           "score": 1,
-          "age_h": 10.7,
+          "age_h": 11.4,
           "published_at": "2027-01-01T01:00:00Z"
+        },
+        {
+          "title": "US stocks stumble to end 2026, down for fourth straight day",
+          "source": "Reuters",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRmtUc0VsQ25MdGJUTkFKSGVWWTVZUS1lVkFDWjVFMF95ekFhSV90cGJKZUtrcmZsSDlzLVF5V2h3ZHF1STRCeEU0WS1teU9WR0I2cTd1RUNnS2NkUUdWS09BazdMTjdxUnRhWWZiTVhNTnlIcjE0azBrdW1xNDRINDE4TzVwbUkzUjNWTGZXci1OdU1ERHBJdTNiUDE4ZVlMcEJNMUtqYXJEZ3A5UXYzRi1fd2tLdTg?oc=5",
+          "score": 0,
+          "age_h": 11.6,
+          "published_at": "2027-01-01T00:46:57Z"
+        },
+        {
+          "title": "Dow Jones Futures: Stock Market Breaks Key Levels; Meta, SpaceX, Amazon, Tesla Near Buy Points To Start 2027",
+          "source": "Investor's Business Daily",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZHdnRHEta1lkU1J3NWZRcTRiT1lpSGphcGtxQ3VrNkFKYm12WGhGbHFzQWVoVkU2Q0lFeS01TThES1VrdXJlVlgyeTd0Y01CZTJia3lFaUI5ZzNYVTdZLTd5anBwTHBRaVNWNEtfaWF2RFlOTF9jSkVEMlM4b0QzZXhlY1pIOE5qaE5MY0tzeG1lVkFuc0xWeFMtQzhpd1lEVE0tczdVUWFmTl9ueHRmYU1DazFnc21P?oc=5",
+          "score": 1,
+          "age_h": 11.7,
+          "published_at": "2027-01-01T00:38:00Z"
+        },
+        {
+          "title": "S&P 500 advances for 2026 despite losses in final four months",
+          "source": "Reuters",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU3ZyTDhjSXQ3UmVoR01JcjA0SXBLdVNrd0FrSWtTQUpCUU1qWHpBV05vT1ZpZlpjQUM3aDNkYUdfVUl2Q0lOcldSVU5PLXdHeVpWVFA5NWh6bWUtQl9mUUxwUGJKN1R5eE5DbUQ3M1A1NE4wa0ctQTNDcjRWUUxYX1dOTEV6Ml92TUUxaWdXb2lGN2ZXSHpiYS1rUDVudzQ?oc=5",
+          "score": -1,
+          "age_h": 12.6,
+          "published_at": "2026-12-31T23:47:38Z"
+        },
+        {
+          "title": "Wall Street just had its worst year since 2022. But there were plenty of market winners in 2026",
+          "source": "CNN",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5FY3RIZHFpVTdUUW90TDVfMVNRV1hCSWRUMU5LdEhqSl8yNzB1N1hQQzBZY1hYLXAyeU9NQ3pDbm94MWFoaFMwSmhuS2l3X2FZa2hxWWhUV2M5U2duQUZ3TXdDeGRDem80YXRGektB?oc=5",
+          "score": 0,
+          "age_h": 13.9,
+          "published_at": "2026-12-31T22:30:00Z"
         },
         {
           "title": "Stock market today: Dow, S&P 500, Nasdaq notch single-digit gains in 2026 despite late-year slump",
           "source": "Yahoo Finance",
           "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOOFFncjJ5U2JfaGlOaFYtcGhXZzNfRmdWWHVacm9WMU9mVVo3eXA1SW1sNHd1NWo3c0prRnlGN3NmbS10YTJ1c1J3cThzMG9MOHhpUWpXM3RxVnVCemxZQWhDNm9FVGF4NDRUUmVhTTdYUVhMaXROVjlvZWJxM0RaUU5KVjZ3UHo0VmJ4T2Nhb3ZiSUxlRUJqN2JvZFlIM0stNE9jWmE5TjExS3pYRmNGOC1JUlVtb0NtQk15RkQ2NXdESlUtNXZqcWdQcGR6cFNXX3E5dVdzcXBMeGl0bTZGQQ?oc=5",
           "score": -1,
-          "age_h": 14.3,
+          "age_h": 15.0,
           "published_at": "2026-12-31T21:24:59Z"
         },
         {
-          "title": "Here Are The 5 Best Dow Jones Stocks Of 2026",
-          "source": "Investor's Business Daily",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNLXAtblc3X1dwZ1l1bWI2TUNYdkN6XzJyQWg5VkVKWUVBeWx6WGtmSUlZRUo2aV9yU21oRS0zVW5CUjVSUThzQjNaTkVpYms4Z0hJQ245MlhncTdqTTE2N2dwUXN2MS1QbnA1VUtVZnk5d0NFVnFROVphd2hHN2ZTeUFCMmdJNmtfS2hHSkFUcDZFY3pTcm9PcnZma2pKQ0U?oc=5",
+          "title": "Dow Jones price chart",
+          "source": "Business Insider",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE13bXMzQ3B2T1d2YVMtbGdSQ1VLdGhCcHg5RjJCLWRrUjBibFlUdWJJXzc4NG41Zm9DaEpyMHVQVl9uclp5Zk15X29FNy1rX2pHODZkaWhBVzlkZktBV0ZXenFYMFR1bzFR?oc=5",
           "score": 0,
-          "age_h": 14.5,
-          "published_at": "2026-12-31T21:13:00Z"
+          "age_h": 15.3,
+          "published_at": "2026-12-31T21:03:28Z"
         },
         {
-          "title": "Three Reasons Why US Stock Market Is Crashing: Nasdaq Plunges 1.5%, Dow Down 600 Points",
-          "source": "NDTV Profit",
-          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMUN6YURkZHZrVnpXcFBpR3lqb3JNT3Nyc0FMQkN2cjQwUWV3YzZPV2kza2d4dTFlZHREWUFOWDhheWJ6aTlNR1pCNTJGcWdoNWpyUU5CZlY2dW1Zd0VpT3kwcmRkbGJzMFBvbElZVWxNSW55VmVWeXU3aEJVdE9QbGRKdVhMNG9nVXN4eUpwSDNsQVRaY3pEY3VhaldUcGY0VkdrOXAtcmYwbHpQeDBVT2NkQkhwMHBpVzdENU9memtvaERYanBJ0gHPAUFVX3lxTE4xUDBqNXhIejRIeklhc1VDSVV3a2dnclp3ZzlOWVZhY1Vodl9PVHFUejdCbmtuaDc5TlB4Qnp4ZEwxVnVDX2l0U0dfblR5Z0tCdHJ4WlNDV0xsLXdoU19sZWxhYXhlUWQ0TE85TnhHYWFGODFUV3hkY3p6eWI0cmlPWUVkdkpYN3NWYjc2UDVrSUJfcFdmRWliODB2NU5UblctdzJlZVN2ZFpoRFVXMWVPR0J6ay1DTy1PUFNYcUFYOE10ZWpmNHFlSVlkNHFzdw?oc=5",
-          "score": -4,
-          "age_h": 19.0,
-          "published_at": "2026-12-31T16:42:17Z"
-        },
-        {
-          "title": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Fall After Fed Minutes Hint at Further Rate Hikes — FCX, NET, CAI in Focus (UPDATED)",
-          "source": "TradingView",
-          "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxQUVlrU1NuTHhDMzFKM01KUXB5WEZoQzRBMDRNcUVfbFlnZ2FGa1lxUmpwNHpuUjhCYmljWEtxVGFzdWhZalMyZ3FJdGItVl8yTjBfdjdyajRBSGxZNEFiYlVNdDY3dm5RZF92T0xvVGp2Mm1QZlVuQ0wzUUhDaDdhQWVDbk9rRVVzRld4N0wtSGhRWjBQUVpSeXpkTF8tLUt5RV85SndOU09VU3pPcDJkenROVW40amplTTNIcndWTHpQUkZvTHBzbGtfWXNvN2NrWVJKbTdtU2RZSkFMdUhzRWFQdjNpRDJvSEJHZmFzRVVTOG56QkVXdFctdXhtQ2dGRWExQzA4QU5XaVJjcGtfd3JLemNUeVlVblBYUnB3?oc=5",
-          "score": -1,
-          "age_h": 22.1,
-          "published_at": "2026-12-31T13:39:00Z"
-        },
-        {
-          "title": "Dow Jones Futures Fall As Oil Prices, Yields Jump On Risk Of Fresh Iran Attacks",
-          "source": "Investor's Business Daily",
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNc3FYaWtuQ0FJaDJqQ19IMWpPRGE2d0QyeUhodzRST2x2QW1PMGFRQUNJX2RJZWNJVG44ZmhCbF9oRi1hSDFDUG93aU1ZVVl1T1lLTVFZWlpyZEt6MVlkMEtRbjk5MExMVTZROF9YbHRoRU5EajI5Z0FkYmMyU000eUpHcXF4WGY3UUQ1OExrN2FRNWdmWjBEeVh4b2V5ejJxWmxNemJlY1g1MjByS0JQbmZENFFQMHp4NzhEXzNHRQ?oc=5",
-          "score": 0,
-          "age_h": 22.7,
-          "published_at": "2026-12-31T13:02:00Z"
-        },
-        {
-          "title": "Dow Jones Industrial Average Drops Nearly 500 Points as Tech Weakness Drags Wall Street to a Third Losing Day",
-          "source": "Kotak Neo",
-          "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPelRZN3B2Uk1fTW5VbkNzb2ZHcUVSME1DdmNZTzhvQ2phbG9OTk1yMDlWeld5b3NhaHBzM3ZkcGNHU1dFMFlRTEVHNjljeS1LVHlMWmlSY2FKWjlicGtkY3lwN1RMU1FSRWFBWFRTb3Eya2ZQcl8tT2dxdm1kWjhSaGpEMTRuTHBEVG1BbGFkdVppajlpWE9fT25qWTNFT0hKZEJiNGVFekRFSGx4bXF2REk2RmFTMXh4X0pFUGtjSktXSVNiVzJYb0h0VG81S053WU9SRXdhOUNyTlFqT3cyTFZNcUhLdGc5ZWc0?oc=5",
-          "score": -2,
-          "age_h": 32.2,
-          "published_at": "2026-12-31T03:35:11Z"
+          "title": "Wall Street opens in red amid renewed tensions in the Middle East; NASDAQ 100, Dow Jones and S&P head for gains in 2026",
+          "source": "Upstox",
+          "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPWUlSZVFjUVlJZlg2cEp2RVVWM2ZiM29SRzZoWTNMWVhrZ1puTkRHWTNaSnJJcGJOUXBWWHBELUE0blR0ZjVPZDFvMlRIeEMzRVBza2psZmFTeVZyZ3NzWExnWGYyYkp6cHFSOXowNnhqc2c0bGlEeU4wWGpuYkw1NE5yMmpEdjAtV3dvMDNZazVYTGtDTEFIdjNqTWU3THBOby1HQWZBeXpOVkVpdWY0U3prdlI3S25fZmFLaldXMXNRUHdUM1lEbGQ0c1gyTmVTOXpTNWZWam1nalZobXZDRlVHcDJYN0Z4dk1GMHl3ekxOX2pxQnVVZUZQajNxTTZSNzFwNG1MNmtWNzV1OFpxMg?oc=5",
+          "score": 1,
+          "age_h": 21.2,
+          "published_at": "2026-12-31T15:09:02Z"
         }
       ],
-      "pos_n": 1,
-      "neg_n": 6,
+      "pos_n": 3,
+      "neg_n": 5,
       "component_breakdown": {
         "version": 1,
         "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -6406,28 +6410,30 @@
         },
         "components": {
           "news": {
-            "score": -1.01,
+            "score": -0.27,
             "source": "Google News RSS · asset-specific card query",
             "source_date": "2027-01-01",
             "weight": 40.0,
             "included": true,
-            "observed_at": "2027-01-01T11:44Z",
-            "newest_headline_published_at": "2027-01-01T05:57:24Z",
-            "oldest_headline_published_at": "2026-12-31T13:02:00Z",
+            "observed_at": "2027-01-01T12:21Z",
+            "newest_headline_published_at": "2027-01-01T09:17:13Z",
+            "oldest_headline_published_at": "2026-12-31T15:09:02Z",
             "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-            "evidence_count": 11,
+            "evidence_count": 12,
             "publishers": [
+              "Business Insider",
+              "CNN",
               "FXEmpire",
+              "Goodreturns",
               "Investor's Business Daily",
               "Kotak Neo",
               "Livemint",
-              "NDTV Profit",
-              "TradingView",
-              "WSJ",
-              "Yahoo Finance"
+              "Reuters",
+              "Upstox",
+              "WSJ"
             ],
             "query": "Dow Jones stock market",
-            "newest_headline_age_h": 5.79,
+            "newest_headline_age_h": 3.08,
             "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
             "note": "24h timestamped headlines; asset-specific card query"
           }
@@ -6628,7 +6634,7 @@
         "client_market_context": null,
         "final": {
           "status": "available",
-          "score": -1.01,
+          "score": -0.27,
           "included_components": [
             "news"
           ],
@@ -53232,10 +53238,10 @@
   },
   "stock_analysis": {},
   "stock_analysis_slot": "2027-01-01T16:00:00",
-  "stock_analysis_as_of": "2027-01-01T11:44Z",
+  "stock_analysis_as_of": "2027-01-01T12:21Z",
   "opportunity": {},
   "opportunity_slot": "2027-01-01T16:00:00",
-  "opportunity_as_of": "2027-01-01T11:44Z",
+  "opportunity_as_of": "2027-01-01T12:21Z",
   "range": {
     "ok": true,
     "vix": 13.36,
@@ -53304,8 +53310,8 @@
   ],
   "headline_split": {
     "pos": 8,
-    "neg": 11,
-    "unique_headlines": 34,
+    "neg": 12,
+    "unique_headlines": 35,
     "scope": "NIFTY+SENSEX+BANKNIFTY; duplicate titles removed"
   },
   "fii_dii": {
@@ -53314,7 +53320,7 @@
     "fii": 1492.62,
     "dii": 1282.5,
     "stale": false,
-    "as_of_run": "2027-01-01T11:44Z"
+    "as_of_run": "2027-01-01T12:21Z"
   },
   "participant_oi": {
     "ok": true,
@@ -53324,7 +53330,7 @@
     "source_url": "https://archives.nseindia.com/content/nsccl/fao_participant_oi_31122026.csv",
     "source_sha256": "648c45e59d6122121ef8424b3eaf5932867faf5734abe7c22ba9bb332c65ff6e",
     "source_bytes": 969,
-    "retrieved_at": "2027-01-01T11:45:02Z",
+    "retrieved_at": "2027-01-01T12:22:05Z",
     "provenance_status": "sha256_verified",
     "scope": "F&O participant totals; stock F&O is aggregate, not per individual stock",
     "participants": {
@@ -53449,7 +53455,7 @@
     "source_url": "https://archives.nseindia.com/content/nsccl/fao_participant_oi_30122026.csv",
     "source_sha256": "2d5b46550b66b0dc8a7402a84e9c3eab8e682de0970e2a678f9f0e4b4de4b98e",
     "source_bytes": 961,
-    "retrieved_at": "2027-01-01T11:45:03Z",
+    "retrieved_at": "2027-01-01T12:22:05Z",
     "provenance_status": "sha256_verified",
     "scope": "F&O participant totals; stock F&O is aggregate, not per individual stock",
     "participants": {
@@ -53535,7 +53541,7 @@
     "source_url": "https://archives.nseindia.com/content/nsccl/fao_participant_oi_29122026.csv",
     "source_sha256": "0c8593bb89ef65c2714aa1e4161e076572925011ac1cd052caf51c79f40bb527",
     "source_bytes": 962,
-    "retrieved_at": "2027-01-01T11:45:03Z",
+    "retrieved_at": "2027-01-01T12:22:05Z",
     "provenance_status": "sha256_verified",
     "scope": "F&O participant totals; stock F&O is aggregate, not per individual stock",
     "participants": {
@@ -53624,22 +53630,22 @@
     "ok": true,
     "items": [
       {
+        "topic": "RBI नीति",
+        "title": "RBI Governor Sanjay Malhotra says cyber safeguards in place as bank outages raise concerns",
+        "source": "The Economic Times",
+        "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNUG1vcUMyMlpVaGIwMV9maWY1NVQtNE13eGRmRG1pczhhSzEwbVdJM3ZMcmg4M0hxZEFoRkhXeHNQTFEtTUpHMldtOGFuQmRSMktZU3lnOUY5cG4wcWtaLUxBUTI1VlVwVW85RHFiVUU3aWdMLVNnem53SHpBQXpaejF2Z2EyZjUtN25RNTdnX0lKdDdtQ0VhbE9zWktJRFVKVkQ0OGcyNmlaMHBUVzBjZUxWTkFIeGVrYThtc0hia1lGQTNUelVIT0tabm40Zk5TaUJ2ekUwcWZ4N0Y3TTZyV09XNFFtUUpPQXBF0gHwAUFVX3lxTE44ZDNJc0lGUTJNQlBDbmU5WHBIeG9XSWVyWnNKVkllSWNTZFAxV1JJakV5ZHRFMGxrSUtwaHl6c09IV2hFMGN0SVYtOENaUHZZSXFTbUl0amhDdGEtaU5xelBLSGRwVTR1eW03OGgzb01lcXB0SDZKemZsTkx4QkM4QVZyaXFhdUZpdXd5NktqNmpMUjFMdzB3bXU0Q3FUYXRKZWM2LXQ2b0tIdEVBMlpKcW1rWnF4T2hqZXlIaHNkeEd5alRlcVVJcEZXZnJoVkpveVdzc295dkJPY0dHbjBZYXFrcU90RzNuaGtoT190TQ?oc=5",
+        "score": 0,
+        "impact": "तटस्थ",
+        "age_h": 0.1
+      },
+      {
         "topic": "भारतीय बाज़ार",
         "title": "Share Market Today: Benchmarks Finish in the Red as BSE Sensex Drops a Little Over 94 Points; Nifty 50 Sheds More Than 34 Points",
         "source": "Kotak Neo",
         "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNR1Nva3JRNGN5RnNSeGpRN3FHWWk5c1pnR0xHMEVGUUE3LUJNNW8tS2w3UUk3NVFzMWZXWmpaVlZBX3ZNS002T0lkeGpPMVpmQVFPbE1leU1HQkk1SVFnQnlpR21TMEdZcDltMHZ0Q2QyN0t0VDdPb042YmxDWTJvc1ZzY3BCdExEVXBrM0FCbllwX1g0TDlUZERseFo3dVNCLURNVDhDcEo4YWtHTFo2ZnZlN1FwZ1lNTFRyVHNaZFl0YzlIdnd3aC1JSkNFU2pzTnN1QTRLdlVKYTAyalZzUUVhMXdHaHdfb05reUtPOUVlbXNjUTNhWlcyVE53QQ?oc=5",
         "score": -1,
         "impact": "तटस्थ",
-        "age_h": 0.5
-      },
-      {
-        "topic": "भारतीय बाज़ार",
-        "title": "Eicher Motors, Nestle India, SBI Life, Adani Ports SEZ top gainers and losers on Nifty and Sensex on Friday",
-        "source": "The Economic Times",
-        "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOYVZzT1R0ejZmZmRFaGY5OUc1Q3RZM2xzZ3RET01GeVp2VUwwRUZ6eHV2c1V2VkJacFltZGduU1hybHk2MEtBcTFvYWdFaHc2ZXhnWWpsQWZ5SDNabVR4dVotWjZPQW1fcnlQbnlDVmZBSU96dTgzYzIyX1U5RF9hc0J3ekpvNWNZeHljTjgwb3ZoRHhYamJhU3FHS05kVDdmMFNDMjh1YVhzZ2w5VTJYNzRKVE5ieHoxVWZoOU0wSVNab3pLLWFsYWdjb2diT0FWeGFUOV9ZakY2Z09aNjZtTUc2OUZHWEtUX2lBRklxdzZBaGZ0YmxkbEhqTzhpV0FWcU5Xbi12X0lCZw?oc=5",
-        "score": 1,
-        "impact": "तटस्थ",
-        "age_h": 0.5
+        "age_h": 1.2
       },
       {
         "topic": "कच्चा तेल",
@@ -53648,25 +53654,25 @@
         "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVy1KYlkySm5kV0dvOEtPcVlYR1JuOUtYdG5uc1lkSlc0UmduU29YQ3pEcHhUSGxHMkRfYmtvOTk1SW5ReDFUR0dua2JOR19rYW9DdURBOVFBWWF4NWc2VjhFNF9QcGxoMlVNdlAtUmJLTmdQMEhRYnJhZHRocDVoeXh6dXZXeGNTUTY5dUd3c2VzaGRxc05OOTd5THRadmJYVnpnX2kzQzXSAa4BQVVfeXFMTXplRk9iM0NtTGNNVFY3bGF4ZXBLSmZTNmpHS0FmeV9heGdRQklCeEdOWFZ6X09NOTF4RUtZQ3Bnd0dhUFA2bnlNU3pzc0syQnV2YWd2MEtBOVFWRC1tV05FVXZKbW80cC1wb0RRRGJwM2RVcWduVUtFSGpDQjJtdVdSLV9wR1ZYSEw1WjNhNmJ3ZzRLRHhYVERxdU5ERWI1OERGZFROVTdJMEJDejhB?oc=5",
         "score": 0,
         "impact": "तटस्थ",
-        "age_h": 0.8
+        "age_h": 1.4
       },
       {
         "topic": "भारतीय बाज़ार",
-        "title": "Swiggy Stock Price Drops 8% as Rival Zepto Raises Over ₹444 Crore From Existing Investors Ahead of Its Proposed IPO",
-        "source": "Kotak Neo",
-        "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNWnpwZ0puOFpLeFpxeGR1dHhZaXlzQjI3NW5aMlBkSHZpUHkwaVhNTVlQNThiYlRTQWdUMzA5M245a0U1bDcyU2RXZmVHaDVVem83elBkN3NYWXlnc2xhLVV2NjkxWEpYczFOUEYtaXZlSDN1Zzl3VE1PLVgxVkxIb0xzVlVIWGF1YXYtNS1Id3FZcE5EOHRoQTM5R1NSZnlJLU1PV0hDOGJYc3AzZEpHQkdGRVpKc3BBdzdpYVNKV3IxUWd4cjRZTVJiZ1dQV1o2MW00RFJrUXA1dWgtSTNXdlpva1JBa0V2S0JpV3hMZlRucUlR?oc=5",
+        "title": "Sensex Today | Stock Market Highlights: Sensex ends 100 pts lower, Nifty near 25,300; PSU banks, oil & gas drag; FMCG, auto gain",
+        "source": "Moneycontrol.com",
+        "link": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQOUVsNDRlQUU3YmdLUHJ3YXZncnZwczlBOE1Id2p0NFBUM3I1VVJjNndXUk0zZm9qOW84SmF4U3ZKVG9Rc2htdnZPaVE5OXRVQTVCRHZITi1mZHN1VEI5ZVd1TGFpU3ZOQm9Jak9KcktBRkdxSUE2LUUxYkZibHpfRUprY0RXa1VNSksycTdkTF9qX0FxczhCT1Z3dFdGLXZ2a1RIVGxvVTZLQm5qaV83QV9hQW53bnk2UnFTMmdCbTMwanZtRXRMdWgxY2tQc3VFRENmYkRsSVVzVl9NejBRZ1lldmtDcHNBOTRUVDFxS1JucTVSUkpndjZ2eW1pTHFyM0phRFQ3MHFXMzRJbVNOdnBudU1HNUtpX3U2RGNBY1pBMVnSAagCQVVfeXFMT3c1RDNJclJERzdsTzFKQlBBY1puNkpPVGNOWUVBMUZnSlp3VDlXa0dJVDNjREE5dV8wX2V1bzZ6ZjE1QTJ2S0t2VGwwTDNJVFZvd0ROUjREcjc5bDhhZDQ3aFU4eWtFSkZ2bVd0Uy1waVVYdGRnU2c4VWl2ajNBNFpvVENVZGJvdG1lMFVkaGNJZDZ6ZjkzSlJ3T3ZQNzFEdC11ZHB2dzZQU0RyYzJwUTNhbGYtbU9TdGZ0OW54QjJWS0FmNDhvcDBrTUZHY2x2UnlwZEZxODhxZ3BTcmxBaWM3QURFMlc5V2t2V1YwYWNkWXlPdk9PbUxDQTJrTHZ2MGRlajhtcHgzMUpUWnZad1N5ZWNmUG1LYWNFUU9hTWJYbU5zZFRJRUw?oc=5",
         "score": -1,
         "impact": "तटस्थ",
-        "age_h": 3.0
+        "age_h": 2.0
       },
       {
         "topic": "भारतीय बाज़ार",
-        "title": "Share Market Today: Sensex Today and Nifty Volatile; High Oil Prices and Geopolitical Worries Affect Sentiment",
-        "source": "Kotak Neo",
-        "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPNDY4QlFEMWQzNGs0Y1B5TnBoTzlWSHlrV1ZyYUkyLUZHOThvOUN2ZnA2R2J6QWxnOXl1WE40SVRXRnpZc293WFVyX2JrdXY5RElCbkN1aWk1MjIzd0pfUjdUN1FzaUZZVkZTS2VCU21KdWNkY1MyUUdmMF9rMUVQX01adFUyQ1lJQ0M3SWlhT01Gc3FEMnkyQjZSWmpZMDFKTWpTanRPTG9pUldiWkpxMGIzVVJIUkc5YktBZ3ZDNEZ3ekExNjM5RmU1cUlSNzZqTEpCWHcyVEttSDhVVXc?oc=5",
+        "title": "Stock Market Today Live: Sensex, Nifty erase early losses as auto stocks gain",
+        "source": "BusinessLine",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZW5WV1JSYjBtTnhReU1YZVJwOUFTQWlScHM2WEhuWEhIeTNRckp1VzRXU1pFZExfZFNMYmI2Y1pDUWNPeWlBc3BMUzJnbThxd01IeGxCU0UtZTZCWGVtamEydlB0d3dZaFJEWHBNQVJzVFFBX01iLVFNMS1HR2FxcjhIZWxHYml1SlRnN1QzQ3ItZ3FDamhpSl9fUTdWcGdyTkFHUkZxUWJBQ3hCUnpINFduSGtqUW5oTG9EeGFKdG1MeVo4TTc40gHOAUFVX3lxTE5icWdHZ3dBc3FublJhMFpyTnJnUTRIblhGTGtYblBZSkpyemZuNUlHQXlLMTRyQUVfQ1NxX1ZNSDJ2LTRBeFBCVVBGMjljSzctazBjdzh1ZXpUb040WW1oazNzdlNJWTdORVBnbF85djdUa1laM0JmRC10d3JXZDFUMWhOZnp0THk5RERVejA4VWNyM1hab19ZelJuQlhvTVhlVlFDeXRzNUZ0b2MwQXdCXzFxLWNqd0JyZ3NKOU9tck52eS02a2xyd3BMRk9B?oc=5",
         "score": 0,
         "impact": "तटस्थ",
-        "age_h": 4.5
+        "age_h": 2.2
       },
       {
         "topic": "RBI नीति",
@@ -53675,7 +53681,7 @@
         "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQd1B4MnROTzJta296OFF4X2VSNFVkb09yV0FpNUo1a1p1bDNua29USWFfTmRNRXdKSUNIYUNEV2xmUS1wSlZMRWd5REpGUWdJMVF5cWJhdmZxdFVmMi1QUlNZR0d4WDY1OWdLQ29kUldQWHMwWld6YnZGdDZuUXo3R0twaWJaNFdpa0dSd0hWSHNhMUd4QUU3YllKeThWM2FLNWVQV1FEVTh0WEM0UE1OVFpDQ0xSVzU0ZFJPbVZRTGs1NlU1MU5vZ1p30gHPAUFVX3lxTE93MjZ1bVJuUkwyWlkxVjRoa0Fwd2NIX2hDRVZkY20tV1FfSTliZjZkU3FCTWpFcU1zbk11TS1DZ1hpMWR4QThEY2ZyT0Y0UVBnNUppbXVRaEpkWk1BLWZuazB3VzdSRm5RVnNTQ0YtM1RhZXNEa3k0MHgyNXl6YWE1UTYtZng5YVZ0aFVqZlZ6ekpORk9UYXFWTHBBanZWMHU0SGVyYnNzVm5Uc3dLZ1R5NVVWUmlZLXpHWXhPNXVGZXBpRThDUXR2LXFKVk9jRQ?oc=5",
         "score": 0,
         "impact": "तटस्थ",
-        "age_h": 5.0
+        "age_h": 5.6
       },
       {
         "topic": "भारतीय बाज़ार",
@@ -53684,7 +53690,7 @@
         "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNekNoR084YUtheTZOejU2V0ExUldadk9McEVwUWRSbGtKZjNCSHVOTHh4cGVCQ2tud1YxcnZxcXg4amVTekdFQVZiMkg4S2NnX1A0a283dTBhdzJlVzVqZnZEdFh4Vk03ZEFXUThPSE9SRHlNTUp6X3p3cGtjZXluaDhuZ2JFYTFLbkl4Wkw0R0NpYUU?oc=5",
         "score": -1,
         "impact": "तटस्थ",
-        "age_h": 5.3
+        "age_h": 5.9
       },
       {
         "topic": "कच्चा तेल",
@@ -53693,16 +53699,7 @@
         "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOLW9fVG9pRjZjQTRybVFGdGtuVE1LUVJ6ZG9YQVNvYWN1YnZfZE5xRW9jejl4NTZ2XzdyRURuZDVQLUR4V2JMV2NrOW8zelNuZlBIaVE2RDhzYWZzanRRVURtSVNwVTNRM3ZSbFZtSjhBMVlhV3pZVUJCTHhQNVFzZ0xNR0pCWXFMOE5TNlluUnV5ODNGVGlSX2laRjhEUVlUWTM1bHNoR0hWLVdJMUIwWFdVRmNWV0tJTnl4eHQwekdNaEdOc1ZB0gHMAUFVX3lxTE1fMDdqME9KdGI3RTZHZG5FTE16UVllMmJwci1jT2F4WlI1eDc4enFnSS03MW5YTGJlcU1BdlFXeHdXdjgxbHZBdi1SVmVUbnhQTTROV3VDbENPTC1tZ1BnN3NFOWtiZFdJU1drR21WT241WDNlWDFPWHI2czUzQ0JVV2xqbVRWVXY3SmZJLW9yQ2pUQk1CVzRSZWs5OG5GeVhOZlhIRExfbjhTcmJ1ajgyZXdVb0JLM2RxZkxsX01Ka3FrYkFZcWVVcXAtcQ?oc=5",
         "score": 0,
         "impact": "तटस्थ",
-        "age_h": 5.5
-      },
-      {
-        "topic": "भारतीय बाज़ार",
-        "title": "Sensex today | Stock Market Live Updates: Sensex, Nifty erase early losses as auto stocks gain",
-        "source": "BusinessLine",
-        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZW5WV1JSYjBtTnhReU1YZVJwOUFTQWlScHM2WEhuWEhIeTNRckp1VzRXU1pFZExfZFNMYmI2Y1pDUWNPeWlBc3BMUzJnbThxd01IeGxCU0UtZTZCWGVtamEydlB0d3dZaFJEWHBNQVJzVFFBX01iLVFNMS1HR2FxcjhIZWxHYml1SlRnN1QzQ3ItZ3FDamhpSl9fUTdWcGdyTkFHUkZxUWJBQ3hCUnpINFduSGtqUW5oTG9EeGFKdG1MeVo4TTc4?oc=5",
-        "score": 0,
-        "impact": "तटस्थ",
-        "age_h": 5.7
+        "age_h": 6.1
       },
       {
         "topic": "कच्चा तेल",
@@ -53711,16 +53708,7 @@
         "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPbFNvcFFUcUFsV21MT196Y0xKSkpRaXBkaWl6dHNfUjJGQWhvQ3M2dlZ3MVRmNmxWZ1RLaEhJLUxNVUtxWVlNNXo4R1h6ZHNuNGNSTUM5UDhHSGpxVmFNSjBhX216VVk4bFBuOGRLQjJQeEFTemEzYkpYSWZaNEhTVVFoZmh3elZWR3FzRVg2NUhwV3g2enNoaGZBSHpFRGdUMWR0dmI5c1FhR19oZ0lGeU5yQTBTRU5WemJWUHFscHhtdnl2dTJ5YnkwSllFRF9VTUM2SWc3SUNONi1RQ2E5SnFxbFVrRlduREHSAe8BQVVfeXFMT0M5QktGN18xZENnUWtNNkFYNXh6dXBYR0UzekpZcVVCaEhuUmsyQjY3UXNXbEhkZXdWT2M3c2NLZTNFX2FyMzE4ZFN1WloySEdEZ0lqYmJ5OE1acEg0dU1ZQkpzdHVZSk1KU0RfLUFRTVZwZ011STU0U1JNUWJhc281VEZsaXItRlRURTd3RGVCVUlHcTZyY2NJdzFJOGtVZEY0bkFNekx6Z2RDMHpWMkk0VWlnTDRtb2c0LVJSZEFQZkZCaUVHaVJMbENmckdqejA1d2xTNjRDUVlSQzZDYXVkYzhXRnJRYV9KSXo5c2c?oc=5",
         "score": 0,
         "impact": "तटस्थ",
-        "age_h": 5.7
-      },
-      {
-        "topic": "भारतीय बाज़ार",
-        "title": "Sensex Today Trades Lower | Nifty Below 25,250 | Bajaj Finance & Sun Pharma Top Losers",
-        "source": "Equitymaster",
-        "link": "https://news.google.com/rss/articles/CBMivwJBVV95cUxQXy1HUS1zSU5RdWdWUVE3NUhwc3pYdThKZUdMTzNkWUVrQ2llM1ZXV0hIUndQazQ2b180eUQ1YmlvczY0MURUckE2RGpITnYtX0M3MnJXLXRuMFJ4S2tXbGJ6U3V3Rkg4UGV2MHN2NFJWS2I0TjJ2eFZxSlpLc3VWeGllbGVqTUk0b2RUSUoxa3VkY0tDVVo1OVVHSEZ1MjZISmNYYy1zMEZBUHZTTU03QjhURDlsV08waHdFWnp2ZHZVY3luVXJqSzZDTnEtcnJkcGNJRTh2YzlHQ3pQUm56TlprSkJuWVp3YkpwXzBjelJtOFl0aEg4ak8tdFdxT05Zd2VQM2paVWhJOFNPaVUtOWVmbXpsc09nWnNvdnZGd0NRRDdzWmZySWRPVi1mdjZudXV5ZVVVcFlnWENJR0FN?oc=5",
-        "score": -1,
-        "impact": "तटस्थ",
-        "age_h": 6.7
+        "age_h": 6.3
       },
       {
         "topic": "भारतीय बाज़ार",
@@ -53729,11 +53717,29 @@
         "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQWW9WbGNoMWdxb21xenA3b0t2eldWS3o3MmphR1lBeUxRaEtBNVZCWWUwZDU4SWtMMURFZnF2Y2JzQ0NULWNFZmQzcGVBQjBGQnQ1YjAycVY1R3hPX1FJVVM5THR3SWRwNXh5SFRIaDlQVWtnS2ctdjg2MUpZTlJMSGZKNUZvc2k2SWFYN21aT3p6V1VRRjhMelRYM0VQdG1HWFdfdm1NZlV1QTdMajJjMGhxVFhLRWI4d01wYUpiYTBHX0MxVUlWdE02VFZMWXMzNG9fUUdJcw?oc=5",
         "score": -1,
         "impact": "तटस्थ",
-        "age_h": 6.9
+        "age_h": 7.6
+      },
+      {
+        "topic": "RBI नीति",
+        "title": "RBI Chief Sees Limited Hit to India’s Growth From Rate Hike",
+        "source": "Bloomberg.com",
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZGs2dTV0Rm9zc2J1cFd4Z1k1bDhzMUNkNmhWNlVvdElHMnJwWGliZ0M0X0NJYnFqVFdjeGt0bjdtcWlxV0swM1Mxa1JKNE40dmNLazk1UDNUNlV3cVhzYWNDZzJkdHNjdzVwQm9GRG80WWIyZXQ0LTNmb0h5ai1pZGM4NmpBS0l1ckd3ZmlVWGhqYUMteWp1TmM0aWJ0TXFrWW5SXzVTeWZOTEdqWVdv?oc=5",
+        "score": 0,
+        "impact": "तटस्थ",
+        "age_h": 8.2
+      },
+      {
+        "topic": "भारतीय बाज़ार",
+        "title": "Stock Market Today: Sensex, Nifty Trade Flat Amid Volatility; Eicher, Nestle, Axis Bank Lead; Cupid Recovers",
+        "source": "NDTV Profit",
+        "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNbUlwRDQzdFAtazdidUJSbHRmckVLelJFLWc0VmY2RUpHLTBDMlE2Wm82NlB0aWtDUkZJSXBoLVBicmZPMWRNMVQyeGN6YzVsbWhidnp1RHZWanFVX3BWOHJJQ0J4QWVYTTQxcmdOdmxRcmltV29EdWY0U2ZWWUFtLXhnV1ZFbmg3N002b2pyS3duRmZFMjY3YVBpZS15MDVacTdzZGo0WnVtcEI4b2liS3lQT1Z6eGF1SFZtWUg1QktZemxsdXFrb3NObGRzSzlHdUdUUnZlM09Fb0M1c1JOXzdDZDRxM2JLQi0wX3hCRdIB9wFBVV95cUxQUnhCbkVrTDdhX2E3MzlaZEpoNkVPcEJRbE1YU0RzWDhKWWdnVnBocmhWbElvM2RMTkxyNG9JVEoweVJvVWF1aG9CZkVjUHVRdVpCaDZsYzFXSnUxMnZGLVN4eWwxellNdDRqVTNiU1RqNGZqMFVjQzhVa3FXVXpRZGlycXNtWW1TR0F1ZjdKUVhiQ05lQTI0d19MbkplQldiTW5lWTJSZzMwVTlzRmNjYmJNWkxqcHZ4LU92Sjk4UVJaU19zajVzVlg5UUp3MFVnV3hMMlRFRi04WFZSSzVkOEtFbUh6enZYZy1veGVIVXpURTY3ZzZn?oc=5",
+        "score": 0,
+        "impact": "तटस्थ",
+        "age_h": 8.6
       }
     ],
     "stale": false,
-    "as_of": "2027-01-01T11:44Z"
+    "as_of": "2027-01-01T12:21Z"
   },
   "trends": {
     "ok": true,
@@ -55955,7 +55961,7 @@
   "signals": {
     "state": {
       "NIFTY": {
-        "score": 3.2,
+        "score": 3.0,
         "sent": 1,
         "price_dir": -1,
         "vwap_side": null,
@@ -56009,23 +56015,23 @@
           {
             "start": "2026-12-28T04:45:00Z",
             "end": "2026-12-28T05:15:00Z",
-            "open": 25228.8008,
+            "open": 25206.4004,
             "high": 25335.4004,
             "low": 25205.5996,
             "close": 25334.5508,
             "volume": 0.0,
-            "change_pct": 0.4192,
+            "change_pct": 0.5084,
             "direction": 1
           },
           {
             "start": "2026-12-28T05:15:00Z",
             "end": "2026-12-28T05:45:00Z",
-            "open": 25326.0,
+            "open": 25334.5,
             "high": 25370.0996,
             "low": 25321.5508,
-            "close": 25348.6992,
+            "close": 25348.8008,
             "volume": 0.0,
-            "change_pct": 0.0896,
+            "change_pct": 0.0564,
             "direction": 1
           },
           {
@@ -56053,12 +56059,12 @@
           {
             "start": "2026-12-28T06:45:00Z",
             "end": "2026-12-28T07:15:00Z",
-            "open": 25258.5996,
+            "open": 25269.0,
             "high": 25312.5508,
             "low": 25251.0,
             "close": 25302.5996,
             "volume": 0.0,
-            "change_pct": 0.1742,
+            "change_pct": 0.133,
             "direction": 1
           },
           {
@@ -56067,20 +56073,20 @@
             "open": 25302.0508,
             "high": 25335.6504,
             "low": 25295.25,
-            "close": 25310.6504,
+            "close": 25310.75,
             "volume": 0.0,
-            "change_pct": 0.034,
+            "change_pct": 0.0344,
             "direction": 1
           },
           {
             "start": "2026-12-28T07:45:00Z",
             "end": "2026-12-28T08:15:00Z",
-            "open": 25309.75,
+            "open": 25310.0,
             "high": 25318.6504,
             "low": 25286.5,
             "close": 25308.8008,
             "volume": 0.0,
-            "change_pct": -0.0038,
+            "change_pct": -0.0047,
             "direction": -1
           },
           {
@@ -56089,9 +56095,9 @@
             "open": 25307.4004,
             "high": 25324.9492,
             "low": 25297.3496,
-            "close": 25303.6992,
+            "close": 25305.0,
             "volume": 0.0,
-            "change_pct": -0.0146,
+            "change_pct": -0.0095,
             "direction": -1
           },
           {
@@ -56130,13 +56136,13 @@
           {
             "start": "2026-12-29T03:45:00Z",
             "end": "2026-12-29T04:15:00Z",
-            "open": 25398.8008,
+            "open": 25348.25,
             "high": 25398.8008,
             "low": 25293.3496,
             "close": 25390.8496,
             "volume": 0.0,
-            "change_pct": -0.0313,
-            "direction": -1
+            "change_pct": 0.1681,
+            "direction": 1
           },
           {
             "start": "2026-12-29T04:15:00Z",
@@ -56166,9 +56172,9 @@
             "open": 25333.75,
             "high": 25342.5996,
             "low": 25305.3496,
-            "close": 25312.5996,
+            "close": 25312.5,
             "volume": 0.0,
-            "change_pct": -0.0835,
+            "change_pct": -0.0839,
             "direction": -1
           },
           {
@@ -56221,9 +56227,9 @@
             "open": 25194.9004,
             "high": 25205.5996,
             "low": 25183.0508,
-            "close": 25186.0,
+            "close": 25185.9004,
             "volume": 0.0,
-            "change_pct": -0.0353,
+            "change_pct": -0.0357,
             "direction": -1
           },
           {
@@ -56251,12 +56257,12 @@
           {
             "start": "2026-12-29T09:15:00Z",
             "end": "2026-12-29T09:45:00Z",
-            "open": 25172.4004,
+            "open": 25174.6992,
             "high": 25189.6992,
             "low": 25141.9004,
             "close": 25176.0,
             "volume": 0.0,
-            "change_pct": 0.0143,
+            "change_pct": 0.0052,
             "direction": 1
           },
           {
@@ -56273,34 +56279,34 @@
           {
             "start": "2026-12-30T03:45:00Z",
             "end": "2026-12-30T04:15:00Z",
-            "open": 25321.6992,
+            "open": 25322.3008,
             "high": 25484.3008,
             "low": 25285.8008,
             "close": 25474.4492,
             "volume": 0.0,
-            "change_pct": 0.6032,
+            "change_pct": 0.6008,
             "direction": 1
           },
           {
             "start": "2026-12-30T04:15:00Z",
             "end": "2026-12-30T04:45:00Z",
-            "open": 25473.9492,
+            "open": 25474.3496,
             "high": 25496.3008,
             "low": 25426.6992,
             "close": 25427.25,
             "volume": 0.0,
-            "change_pct": -0.1833,
+            "change_pct": -0.1849,
             "direction": -1
           },
           {
             "start": "2026-12-30T04:45:00Z",
             "end": "2026-12-30T05:15:00Z",
-            "open": 25424.5508,
+            "open": 25427.5996,
             "high": 25442.25,
             "low": 25362.0996,
             "close": 25368.1992,
             "volume": 0.0,
-            "change_pct": -0.2216,
+            "change_pct": -0.2336,
             "direction": -1
           },
           {
@@ -56309,9 +56315,9 @@
             "open": 25368.1992,
             "high": 25376.8496,
             "low": 25268.5996,
-            "close": 25269.0,
+            "close": 25268.6992,
             "volume": 0.0,
-            "change_pct": -0.391,
+            "change_pct": -0.3922,
             "direction": -1
           },
           {
@@ -56320,9 +56326,9 @@
             "open": 25268.9004,
             "high": 25283.4004,
             "low": 25240.9492,
-            "close": 25280.75,
+            "close": 25280.5996,
             "volume": 0.0,
-            "change_pct": 0.0469,
+            "change_pct": 0.0463,
             "direction": 1
           },
           {
@@ -56353,9 +56359,9 @@
             "open": 25149.5996,
             "high": 25167.5996,
             "low": 25111.9492,
-            "close": 25117.1504,
+            "close": 25117.25,
             "volume": 0.0,
-            "change_pct": -0.129,
+            "change_pct": -0.1286,
             "direction": -1
           },
           {
@@ -56364,9 +56370,9 @@
             "open": 25117.25,
             "high": 25124.5,
             "low": 25060.5,
-            "close": 25070.5996,
+            "close": 25071.1504,
             "volume": 0.0,
-            "change_pct": -0.1857,
+            "change_pct": -0.1835,
             "direction": -1
           },
           {
@@ -56375,9 +56381,9 @@
             "open": 25070.8496,
             "high": 25130.4492,
             "low": 25061.25,
-            "close": 25107.8008,
+            "close": 25107.3008,
             "volume": 0.0,
-            "change_pct": 0.1474,
+            "change_pct": 0.1454,
             "direction": 1
           },
           {
@@ -56386,9 +56392,9 @@
             "open": 25107.4492,
             "high": 25132.0,
             "low": 25088.75,
-            "close": 25106.6504,
+            "close": 25105.6504,
             "volume": 0.0,
-            "change_pct": -0.0032,
+            "change_pct": -0.0072,
             "direction": -1
           },
           {
@@ -56397,9 +56403,9 @@
             "open": 25106.6992,
             "high": 25112.1504,
             "low": 25027.75,
-            "close": 25060.6504,
+            "close": 25060.1504,
             "volume": 0.0,
-            "change_pct": -0.1834,
+            "change_pct": -0.1854,
             "direction": -1
           },
           {
@@ -56507,9 +56513,9 @@
             "open": 25226.4492,
             "high": 25241.9492,
             "low": 25129.8496,
-            "close": 25145.6992,
+            "close": 25146.0,
             "volume": 0.0,
-            "change_pct": -0.3201,
+            "change_pct": -0.3189,
             "direction": -1
           },
           {
@@ -56518,9 +56524,9 @@
             "open": 25144.3008,
             "high": 25175.5,
             "low": 25140.8008,
-            "close": 25175.25,
+            "close": 25175.5,
             "volume": 0.0,
-            "change_pct": 0.1231,
+            "change_pct": 0.1241,
             "direction": 1
           },
           {
@@ -56584,9 +56590,9 @@
             "open": 25240.1504,
             "high": 25293.25,
             "low": 25238.4004,
-            "close": 25282.25,
+            "close": 25282.1504,
             "volume": 0.0,
-            "change_pct": 0.1668,
+            "change_pct": 0.1664,
             "direction": 1
           },
           {
@@ -56603,23 +56609,23 @@
           {
             "start": "2027-01-01T05:45:00Z",
             "end": "2027-01-01T06:15:00Z",
-            "open": 25296.25,
+            "open": 25293.3008,
             "high": 25316.4004,
             "low": 25259.8008,
             "close": 25275.8496,
             "volume": 0.0,
-            "change_pct": -0.0806,
+            "change_pct": -0.069,
             "direction": -1
           },
           {
             "start": "2027-01-01T06:15:00Z",
             "end": "2027-01-01T06:45:00Z",
-            "open": 25276.4004,
+            "open": 25275.9492,
             "high": 25314.8496,
             "low": 25272.6992,
             "close": 25301.5996,
             "volume": 0.0,
-            "change_pct": 0.0997,
+            "change_pct": 0.1015,
             "direction": 1
           },
           {
@@ -56702,13 +56708,13 @@
         ]
       },
       "BANKNIFTY": {
-        "score": 1.0,
-        "sent": 1,
+        "score": 0.7,
+        "sent": 0,
         "price_dir": -1,
         "vwap_side": null,
         "vol_hi": null,
         "vol_ok": false,
-        "since": "2027-01-01T11:36Z",
+        "since": "2027-01-01T12:21Z",
         "last_30m": {
           "start": "2027-01-01T09:45:00Z",
           "end": "2027-01-01T10:15:00Z",
@@ -56913,9 +56919,9 @@
             "open": 63174.8008,
             "high": 63234.1992,
             "low": 63110.3008,
-            "close": 63118.6484,
+            "close": 63119.4492,
             "volume": 0.0,
-            "change_pct": -0.0889,
+            "change_pct": -0.0876,
             "direction": -1
           },
           {
@@ -56946,20 +56952,20 @@
             "open": 62914.1484,
             "high": 62918.6016,
             "low": 62756.0508,
-            "close": 62780.8984,
+            "close": 62781.4492,
             "volume": 0.0,
-            "change_pct": -0.2118,
+            "change_pct": -0.2109,
             "direction": -1
           },
           {
             "start": "2026-12-29T07:15:00Z",
             "end": "2026-12-29T07:45:00Z",
-            "open": 62785.8008,
+            "open": 62785.5,
             "high": 62825.3984,
             "low": 62654.3008,
             "close": 62702.0,
             "volume": 0.0,
-            "change_pct": -0.1335,
+            "change_pct": -0.133,
             "direction": -1
           },
           {
@@ -57188,9 +57194,9 @@
             "open": 62558.75,
             "high": 62565.0,
             "low": 62261.1484,
-            "close": 62394.8008,
+            "close": 62392.1484,
             "volume": 0.0,
-            "change_pct": -0.2621,
+            "change_pct": -0.2663,
             "direction": -1
           },
           {
@@ -57229,12 +57235,12 @@
           {
             "start": "2026-12-31T06:45:00Z",
             "end": "2026-12-31T07:15:00Z",
-            "open": 62397.6484,
+            "open": 62396.4492,
             "high": 62562.1992,
             "low": 62323.1484,
             "close": 62535.3008,
             "volume": 0.0,
-            "change_pct": 0.2206,
+            "change_pct": 0.2225,
             "direction": 1
           },
           {
@@ -57287,9 +57293,9 @@
             "open": 62702.8008,
             "high": 62862.3984,
             "low": 62651.25,
-            "close": 62828.1992,
+            "close": 62826.5,
             "volume": 0.0,
-            "change_pct": 0.2,
+            "change_pct": 0.1973,
             "direction": 1
           },
           {
@@ -57416,12 +57422,12 @@
           {
             "start": "2027-01-01T08:45:00Z",
             "end": "2027-01-01T09:15:00Z",
-            "open": 62738.3516,
+            "open": 62740.1992,
             "high": 62826.1484,
             "low": 62711.0,
             "close": 62825.4492,
             "volume": 0.0,
-            "change_pct": 0.1388,
+            "change_pct": 0.1359,
             "direction": 1
           },
           {
@@ -58902,22 +58908,6 @@
     "events": [
       {
         "time": "2027-01-01T06:41Z",
-        "instrument": "NIFTY",
-        "prev_score": 1.2,
-        "new_score": 1.2,
-        "changed": [
-          "कीमत"
-        ],
-        "vol_data": false,
-        "held_minutes": 40,
-        "price_at_change": 25275.8496,
-        "price_after": 25318.25,
-        "move_pct": 0.17,
-        "after_minutes": 35,
-        "direction": "ऊपर"
-      },
-      {
-        "time": "2027-01-01T06:41Z",
         "instrument": "BANKNIFTY",
         "prev_score": 1.6,
         "new_score": 1.6,
@@ -59142,6 +59132,22 @@
         "move_pct": 0.0,
         "after_minutes": 8,
         "direction": "लगभग स्थिर"
+      },
+      {
+        "time": "2027-01-01T12:21Z",
+        "instrument": "BANKNIFTY",
+        "prev_score": 1.0,
+        "new_score": 0.7,
+        "changed": [
+          "भावना"
+        ],
+        "vol_data": false,
+        "held_minutes": 45,
+        "price_at_change": 62838.0,
+        "price_after": null,
+        "move_pct": null,
+        "after_minutes": null,
+        "direction": null
       }
     ],
     "watch": [
