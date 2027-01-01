@@ -567,6 +567,18 @@
 .trinetra-vix-error{font-size:12px;color:#f4bd70;line-height:1.5}
 @media(max-width:520px){.trinetra-vix-card{margin:10px;padding:12px}.trinetra-vix-markets{gap:7px}.trinetra-vix-market{padding:9px}.trinetra-vix-stats{gap:6px}.trinetra-vix-stat{padding:7px}.trinetra-vix-stat b{font-size:12px}}
 
+
+/* VIX two-stage decision layer — scoped to the VIX radar only */
+.trinetra-vix-signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.trinetra-vix-signal-box{min-width:0;padding:12px;border:1px solid #285078;border-radius:11px;background:linear-gradient(145deg,rgba(8,29,54,.94),rgba(6,17,36,.96))}
+.trinetra-vix-signal-box.warning{border-left:3px solid #f5b942}
+.trinetra-vix-signal-box.confirmed-bull{border-color:#28e0a0;box-shadow:inset 0 0 16px rgba(40,224,160,.08)}
+.trinetra-vix-signal-box.confirmed-bear{border-color:#ff526b;box-shadow:inset 0 0 16px rgba(255,82,107,.08)}
+.trinetra-vix-signal-kicker{font-size:10px;font-weight:900;letter-spacing:.8px;color:#8fb4d8}
+.trinetra-vix-signal-label{font-size:15px;font-weight:950;margin:6px 0;color:#f0f8ff}
+.trinetra-vix-signal-note{font-size:11px;line-height:1.5;color:#b9cce0}
+.trinetra-vix-signal-meta{font-size:10px;color:#88a6c7;margin-top:8px;line-height:1.45}
+@media(max-width:520px){.trinetra-vix-signal-grid{grid-template-columns:1fr}.trinetra-vix-signal-box{padding:10px}}
 </style>
 <style id="trinetra-market-radar-main-design">
 /* Main dashboard: Market Activity Radar visual hierarchy */
@@ -1428,6 +1440,7 @@ root.innerHTML='<div class="ma-empty">Market Activity अभी शुरू न
   var content=document.getElementById("trinetra-vix-content");
   var fmt=function(v,d){return Number.isFinite(Number(v))?Number(v).toFixed(d==null?2:d):"—";};
   var pct=function(v){var n=Number(v);return Number.isFinite(n)?(n>0?"+":"")+n.toFixed(2)+"%":"—";};
+  var esc=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
   var changeClass=function(v){var n=Number(v);return !Number.isFinite(n)||n===0?"trinetra-vix-flat":n>0?"trinetra-vix-up":"trinetra-vix-down";};
   function render(data){
     var signal=String(data.signal||"NEUTRAL").toUpperCase();
@@ -1439,22 +1452,35 @@ root.innerHTML='<div class="ma-empty">Market Activity अभी शुरू न
     document.getElementById("trinetra-vix-updated").textContent="अपडेट: "+(data.updated_at||"—");
     var div=data.contrarian_divergence||{};
     var divType=String(div.type||"NEUTRAL");
-    var divClass=divType==="BEARISH_DIV"?"trinetra-vix-bear":divType==="BULLISH_DIV"?"trinetra-vix-bull":"";
+    var divClass=divType==="BEARISH_DIV"||divType==="NORMAL_BEAR"?"trinetra-vix-bear":divType==="BULLISH_DIV"||divType==="NORMAL_BULL"?"trinetra-vix-bull":"";
     var iv=Math.max(0,Math.min(100,Number(data.iv_percentile)||0));
-    var divColor=divType==="BEARISH_DIV"?"#ff7180":divType==="BULLISH_DIV"?"#39dfa8":"#f5c66b";
+    var divColor=divClass==="trinetra-vix-bear"?"#ff7180":divClass==="trinetra-vix-bull"?"#39dfa8":"#f5c66b";
+    var intra=data.intraday||{};
+    var warning=intra.warning||{};
+    var confirmation=intra.confirmation||{};
+    var warningTone=warning.direction==="BULLISH"?"#39dfa8":warning.direction==="BEARISH"?"#ff7180":"#f5c66b";
+    var confirmationClass=confirmation.status==="CONFIRMED"?(confirmation.direction==="BULLISH"?"confirmed-bull":"confirmed-bear"):"";
+    var intradayMeta=intra.session_available
+      ? "NIFTY "+pct(intra.nifty_intraday_pct)+" · VIX "+pct(intra.vix_intraday_pct)
+      : "आज का पर्याप्त intraday data अभी उपलब्ध नहीं";
+    var premiumNote=signal==="EXPENSIVE"?"IVP ऊँचा है: Premium महँगा हो सकता है; Entry Confirmation के बाद भी जोखिम/स्टॉप-लॉस जाँचें.":signal==="CHEAP"?"IVP कम है: Premium अपेक्षाकृत सस्ता है; दिशा की पुष्टि फिर भी जरूरी है.":"IVP सामान्य दायरे में है; Premium और दिशा दोनों जाँचें.";
     content.innerHTML=
       '<div class="trinetra-vix-markets">'+
         '<div class="trinetra-vix-market"><div class="trinetra-vix-label">INDIA VIX</div><div class="trinetra-vix-value">'+fmt(data.current_vix)+'</div><div class="trinetra-vix-change '+changeClass(data.change_pct)+'">'+pct(data.change_pct)+' आज</div></div>'+
         '<div class="trinetra-vix-market"><div class="trinetra-vix-label">NIFTY 50</div><div class="trinetra-vix-value">'+fmt(data.nifty_price,2)+'</div><div class="trinetra-vix-change '+changeClass(data.nifty_change_pct)+'">'+pct(data.nifty_change_pct)+' आज</div></div>'+
       '</div>'+
-      '<div class="trinetra-vix-divergence '+divClass+'"><div class="trinetra-vix-divergence-title" style="color:'+divColor+'">'+(div.label||"NO DIVERGENCE")+'</div><div class="trinetra-vix-note">'+(div.note||"वर्तमान चाल में कोई स्पष्ट विरोधाभास नहीं।")+'</div></div>'+
+      '<div class="trinetra-vix-divergence '+divClass+'"><div class="trinetra-vix-divergence-title" style="color:'+divColor+'">'+esc(div.label||"NO DIVERGENCE")+'</div><div class="trinetra-vix-note">'+esc(div.note||"वर्तमान चाल में कोई स्पष्ट विरोधाभास नहीं।")+'</div></div>'+
       '<div class="trinetra-vix-iv"><div class="trinetra-vix-iv-head"><span>IV PERCENTILE</span><strong>'+fmt(data.iv_percentile,1)+'%</strong></div><div class="trinetra-vix-track"><div class="trinetra-vix-fill" style="width:'+iv+'%"></div></div>'+
-      '<div class="trinetra-vix-stats"><div class="trinetra-vix-stat"><span>IV RANK</span><b>'+fmt(data.iv_rank,1)+'%</b></div><div class="trinetra-vix-stat"><span>52W LOW</span><b>'+fmt(data.low_52w)+'</b></div><div class="trinetra-vix-stat"><span>52W HIGH</span><b>'+fmt(data.high_52w)+'</b></div></div></div>';
+      '<div class="trinetra-vix-stats"><div class="trinetra-vix-stat"><span>IV RANK</span><b>'+fmt(data.iv_rank,1)+'%</b></div><div class="trinetra-vix-stat"><span>52W LOW</span><b>'+fmt(data.low_52w)+'</b></div><div class="trinetra-vix-stat"><span>52W HIGH</span><b>'+fmt(data.high_52w)+'</b></div></div></div>'+
+      '<div class="trinetra-vix-signal-grid">'+
+        '<div class="trinetra-vix-signal-box warning"><div class="trinetra-vix-signal-kicker">1 · EARLY WARNING</div><div class="trinetra-vix-signal-label" style="color:'+warningTone+'">'+esc(warning.label||"WAIT")+'</div><div class="trinetra-vix-signal-note">'+esc(warning.note||"शुरुआती संकेत उपलब्ध नहीं।")+'</div><div class="trinetra-vix-signal-meta">'+esc(intradayMeta)+'</div></div>'+
+        '<div class="trinetra-vix-signal-box '+confirmationClass+'"><div class="trinetra-vix-signal-kicker">2 · ENTRY CONFIRMATION</div><div class="trinetra-vix-signal-label">'+esc(confirmation.label||"WAIT — ENTRY NOT CONFIRMED")+'</div><div class="trinetra-vix-signal-note">'+esc(confirmation.note||"5m और 15m पुष्टि की प्रतीक्षा।")+'</div><div class="trinetra-vix-signal-meta">5m: '+esc(intra.five_min_trend||"—")+' · 15m: '+esc(intra.fifteen_min_trend||"—")+' · '+esc(intra.asof||"—")+'</div></div>'+
+      '</div><div class="trinetra-vix-signal-meta">'+esc(premiumNote)+'</div>';
   }
   fetch("./vix_data.json?t="+Date.now(),{cache:"no-store"})
     .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
     .then(render)
-    .catch(function(){content.textContent="VIX डेटा अभी उपलब्ध नहीं है। GitHub Action चलने के बाद यह कार्ड अपने आप अपडेट होगा।";});
+    .catch(function(){content.textContent="VIX डेटा अभी उपलब्ध नहीं है। GitHub Action सफल होने के बाद कार्ड अपडेट होगा।";});
 })();
 </script>
 
