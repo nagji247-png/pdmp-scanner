@@ -223,7 +223,10 @@ def validate_trend_bar_alignment(reading, bars, max_delay_minutes=30):
         return {"eligible": False, "reason": "first_bar_delay_exceeded",
                 "first_bar_start_utc": first_start.isoformat(), "delay_minutes": delay,
                 "horizon_coverage": empty_coverage}
-    coverage = {str(minutes): any(end >= source + dt.timedelta(minutes=minutes)
+    # Forward horizons are anchored to the first eligible bar open, not the
+    # Trends source timestamp; otherwise the source-to-bar delay can shorten
+    # the measured market-response window.
+    coverage = {str(minutes): any(end == first_start + dt.timedelta(minutes=minutes)
                                   for start, end in after) for minutes in horizons}
     return {"eligible": True, "reason": "eligible", "first_bar_start_utc": first_start.isoformat(),
             "delay_minutes": round(delay, 2), "horizon_coverage": coverage}
