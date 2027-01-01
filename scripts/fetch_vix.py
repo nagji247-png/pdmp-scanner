@@ -42,11 +42,11 @@ def divergence(nifty_change: float, vix_change: float) -> dict[str, str]:
 
 
 def ema_direction(frame: pd.DataFrame):
-    if frame is None or len(frame) < 25:
+    if frame is None or len(frame) < 15:
         return None
     close = frame["Close"].astype(float)
-    e9 = close.ewm(span=9, adjust=False).mean()
-    e21 = close.ewm(span=21, adjust=False).mean()
+    e9 = close.ewm(span=5, adjust=False).mean()
+    e21 = close.ewm(span=13, adjust=False).mean()
     last = finite(close.iloc[-1])
     prev = finite(close.iloc[-2])
     high_prev = finite(frame["High"].iloc[-2])
