@@ -5328,8 +5328,8 @@
     "instrument": "APOLLOHOSP",
     "score": 6.3,
     "event_time_utc": "2026-12-30T00:26:59Z",
-    "outcome": null,
-    "next_change": null,
+    "outcome": "continued",
+    "next_change": 2.61,
     "baseline_price": null,
     "baseline_time": null,
     "baseline_attempted": true,
@@ -5349,8 +5349,8 @@
     "instrument": "APOLLOHOSP",
     "score": 6.0,
     "event_time_utc": "2026-12-31T00:32:21Z",
-    "outcome": null,
-    "next_change": null,
+    "outcome": "continued",
+    "next_change": 0.11,
     "baseline_price": null,
     "baseline_time": null,
     "baseline_attempted": true,
@@ -5370,8 +5370,8 @@
     "instrument": "HINDALCO",
     "score": 6.6,
     "event_time_utc": "2026-12-31T05:17:45Z",
-    "outcome": null,
-    "next_change": null,
+    "outcome": "reversed",
+    "next_change": -0.32,
     "baseline_price": 917.35,
     "baseline_time": "2026-12-31T05:15:00Z",
     "baseline_attempted": true,
@@ -5434,6 +5434,48 @@
     "after_60m": {
       "status": "unavailable",
       "reason": "सिग्नल समय के आसपास की पूरी 5-मिनट candle 30 मिनट में नहीं मिली"
+    }
+  },
+  {
+    "key": "2027-01-01|HINDALCO",
+    "date": "2027-01-01",
+    "instrument": "HINDALCO",
+    "score": 9.1,
+    "event_time_utc": "2027-01-01T18:21:49Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": null,
+    "baseline_time": null,
+    "baseline_attempted": false,
+    "intraday_source": "Awaiting verified 5-minute candle source",
+    "after_30m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
+    },
+    "after_60m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
+    }
+  },
+  {
+    "key": "2027-01-01|EICHERMOT",
+    "date": "2027-01-01",
+    "instrument": "EICHERMOT",
+    "score": 7.5,
+    "event_time_utc": "2027-01-01T18:21:53Z",
+    "outcome": null,
+    "next_change": null,
+    "baseline_price": null,
+    "baseline_time": null,
+    "baseline_attempted": false,
+    "intraday_source": "Awaiting verified 5-minute candle source",
+    "after_30m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
+    },
+    "after_60m": {
+      "status": "pending",
+      "reason": "सिग्नल समय की पूरी candle फिर खोजी जाएगी"
     }
   }
 ]

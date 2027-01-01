@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:14:00+05:30",
+  "updated_at": "2027-01-01T23:51:00+05:30",
   "events": [
     {
       "id": "MARKET ACTIVITY RADAR|2026-11-25|Services|BULLISH",
@@ -154888,7 +154888,6 @@
         "REPCOHOME": 321.35,
         "RESPONIND": 128.95,
         "RGL": 131.94,
-        "RHETAN": 12.45,
         "RHIM": 339.5,
         "RICOAUTO": 87.19,
         "RIR": 126.94,
@@ -156103,7 +156102,6 @@
         "REPCOHOME": 321.35,
         "RESPONIND": 128.95,
         "RGL": 131.94,
-        "RHETAN": 12.45,
         "RHIM": 339.5,
         "RICOAUTO": 87.19,
         "RIR": 126.94,
@@ -156560,6 +156558,69 @@
       "signed_return_pct": null,
       "status": "PENDING",
       "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "LATEST ACTIVITY ALERTS|2027-01-01|EICHERMOT|BULLISH",
+      "department": "LATEST ACTIVITY ALERTS",
+      "instrument": "EICHERMOT",
+      "direction": "BULLISH",
+      "signal_date": "2027-01-01",
+      "signal_time_ist": "2027-01-01T23:51:00+05:30",
+      "entry_price": 8846.0,
+      "member_prices": {},
+      "source": "NSE India direct quote API · पिछला बंद भाव",
+      "details": {
+        "kind": "high",
+        "change_pct": 4.25,
+        "positive_news": 9,
+        "negative_news": 0
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2027-01-01|HINDALCO|BEARISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "HINDALCO",
+      "direction": "BEARISH",
+      "signal_date": "2027-01-01",
+      "signal_time_ist": "2027-01-01T23:51:49+05:30",
+      "entry_price": 906.0,
+      "member_prices": {},
+      "source": "NSE India direct quote API · पिछला बंद भाव",
+      "details": {
+        "contrarian_score": 9.1
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
+    },
+    {
+      "id": "NEXT-SESSION REVERSAL|2027-01-01|EICHERMOT|BEARISH",
+      "department": "NEXT-SESSION REVERSAL",
+      "instrument": "EICHERMOT",
+      "direction": "BEARISH",
+      "signal_date": "2027-01-01",
+      "signal_time_ist": "2027-01-01T23:51:53+05:30",
+      "entry_price": 8846.0,
+      "member_prices": {},
+      "source": "NSE India direct quote API · पिछला बंद भाव",
+      "details": {
+        "contrarian_score": 7.5
+      },
+      "evaluation_date": null,
+      "exit_price": null,
+      "return_pct": null,
+      "signed_return_pct": null,
+      "status": "PENDING",
+      "reason": "अगले ट्रेडिंग सेशन की सत्यापित क्लोजिंग बाकी"
     }
   ],
   "summary": {
@@ -156578,12 +156639,12 @@
       "sample_size": 314
     },
     "LATEST ACTIVITY ALERTS": {
-      "total": 494,
+      "total": 495,
       "correct": 89,
       "incorrect": 88,
       "flat": 2,
       "unverified": 302,
-      "pending": 13,
+      "pending": 14,
       "accuracy_pct": 50.28,
       "average_profit_pct": 5.6786,
       "average_loss_pct": 2.8542,
@@ -156620,12 +156681,12 @@
       "sample_size": 2172
     },
     "NEXT-SESSION REVERSAL": {
-      "total": 108,
+      "total": 110,
       "correct": 22,
       "incorrect": 19,
       "flat": 2,
       "unverified": 65,
-      "pending": 0,
+      "pending": 2,
       "accuracy_pct": 53.66,
       "average_profit_pct": 0.8254,
       "average_loss_pct": 1.3998,
