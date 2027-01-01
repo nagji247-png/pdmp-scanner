@@ -535,51 +535,20 @@
   .stock-basket-compact .stock-basket-compact-main small{width:auto;margin-top:1px;line-height:1.2;}
   .stock-basket-compact-score-row .stock-basket-eye{padding:3px 7px;font-size:10px;}
 
-/* TRINETRA VIX radar — isolated styles only */
-.trinetra-vix-card{--trinetra-vix-accent:#f5b942;--trinetra-vix-glow:rgba(245,185,66,.22);margin:12px 14px 18px;padding:16px;border:1px solid var(--trinetra-vix-accent);border-radius:15px;background:radial-gradient(ellipse at 85% 0%,rgba(30,90,150,.22),transparent 48%),linear-gradient(145deg,#07172d,#090f22);box-shadow:0 0 18px var(--trinetra-vix-glow),inset 0 1px rgba(160,220,255,.06);transition:border-color .25s,box-shadow .25s;min-width:0}
-.trinetra-vix-card.trinetra-vix-cheap{--trinetra-vix-accent:#28e0a0;--trinetra-vix-glow:rgba(40,224,160,.22)}
-.trinetra-vix-card.trinetra-vix-neutral{--trinetra-vix-accent:#f5b942;--trinetra-vix-glow:rgba(245,185,66,.2)}
-.trinetra-vix-card.trinetra-vix-expensive{--trinetra-vix-accent:#ff526b;--trinetra-vix-glow:rgba(255,82,107,.22)}
-.trinetra-vix-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.trinetra-vix-title{font-size:14px;font-weight:900;letter-spacing:1px;color:#dff7ff}
-.trinetra-vix-status{font-size:10px;font-weight:900;letter-spacing:.8px;color:var(--trinetra-vix-accent);border:1px solid currentColor;border-radius:20px;padding:5px 9px}
-.trinetra-vix-markets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.trinetra-vix-market{padding:12px;border:1px solid #183c62;border-radius:11px;background:rgba(4,14,31,.72);min-width:0}
-.trinetra-vix-label{font-size:10px;letter-spacing:1px;color:#8faecc;font-weight:800}
-.trinetra-vix-value{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.25;color:#effaff;margin:4px 0}
-.trinetra-vix-change{font-size:12px;font-weight:800}
-.trinetra-vix-up{color:#ff7180}.trinetra-vix-down{color:#39dfa8}.trinetra-vix-flat{color:#a9bad0}
-.trinetra-vix-divergence{margin-top:11px;padding:12px;border:1px solid #39516d;border-radius:10px;background:rgba(13,27,49,.88)}
-.trinetra-vix-divergence.trinetra-vix-bear{border-color:#ff526b;box-shadow:inset 0 0 18px rgba(255,82,107,.1)}
-.trinetra-vix-divergence.trinetra-vix-bull{border-color:#28e0a0;box-shadow:inset 0 0 18px rgba(40,224,160,.1)}
-.trinetra-vix-divergence-title{font-size:12px;font-weight:900;letter-spacing:.8px;margin-bottom:5px;color:#eaf6ff}
-.trinetra-vix-note{font-size:12px;line-height:1.55;color:#b9cce0}
-.trinetra-vix-iv{margin-top:13px}
-.trinetra-vix-iv-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:#cfe5fa}
-.trinetra-vix-iv-head strong{font-size:19px;color:var(--trinetra-vix-accent)}
-.trinetra-vix-track{height:11px;border-radius:20px;background:#172b48;overflow:hidden;margin:8px 0 10px;border:1px solid #294463}
-.trinetra-vix-fill{height:100%;width:0;background:linear-gradient(90deg,#28e0a0,#f5b942 55%,#ff526b);border-radius:20px;transition:width .35s}
-.trinetra-vix-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.trinetra-vix-stat{padding:9px;border-radius:9px;background:rgba(6,19,39,.78);border:1px solid #183653;min-width:0}
-.trinetra-vix-stat span{display:block;font-size:9px;color:#83a1c0;letter-spacing:.5px}
-.trinetra-vix-stat b{display:block;font-size:14px;color:#e7f5ff;margin-top:4px;overflow-wrap:anywhere}
-.trinetra-vix-footer{font-size:10px;color:#819bb8;margin-top:12px;padding-top:9px;border-top:1px solid #183653;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.trinetra-vix-error{font-size:12px;color:#f4bd70;line-height:1.5}
-@media(max-width:520px){.trinetra-vix-card{margin:10px;padding:12px}.trinetra-vix-markets{gap:7px}.trinetra-vix-market{padding:9px}.trinetra-vix-stats{gap:6px}.trinetra-vix-stat{padding:7px}.trinetra-vix-stat b{font-size:12px}}
-
-
-/* VIX two-stage decision layer — scoped to the VIX radar only */
-.trinetra-vix-signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
-.trinetra-vix-signal-box{min-width:0;padding:12px;border:1px solid #285078;border-radius:11px;background:linear-gradient(145deg,rgba(8,29,54,.94),rgba(6,17,36,.96))}
-.trinetra-vix-signal-box.warning{border-left:3px solid #f5b942}
-.trinetra-vix-signal-box.confirmed-bull{border-color:#28e0a0;box-shadow:inset 0 0 16px rgba(40,224,160,.08)}
-.trinetra-vix-signal-box.confirmed-bear{border-color:#ff526b;box-shadow:inset 0 0 16px rgba(255,82,107,.08)}
-.trinetra-vix-signal-kicker{font-size:10px;font-weight:900;letter-spacing:.8px;color:#8fb4d8}
-.trinetra-vix-signal-label{font-size:15px;font-weight:950;margin:6px 0;color:#f0f8ff}
-.trinetra-vix-signal-note{font-size:11px;line-height:1.5;color:#b9cce0}
-.trinetra-vix-signal-meta{font-size:10px;color:#88a6c7;margin-top:8px;line-height:1.45}
-@media(max-width:520px){.trinetra-vix-signal-grid{grid-template-columns:1fr}.trinetra-vix-signal-box{padding:10px}}
-</style>
+/* TRINETRA VIX DRISHTI — isolated card styles */
+.trinetra-eye-card{--te-accent:#ffbe0b;--te-glow:rgba(255,190,11,.24);width:100%;max-width:410px;margin:10px auto 14px;padding:12px;border:1px solid var(--te-accent);border-radius:18px;background:radial-gradient(ellipse at 50% 20%,rgba(20,65,105,.25),transparent 58%),linear-gradient(155deg,#061226,#050b19 72%);box-shadow:0 0 18px var(--te-glow),inset 0 0 20px rgba(30,90,140,.08);color:#e8f5ff;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.trinetra-eye-card.te-cheap{--te-accent:#00ff88;--te-glow:rgba(0,255,136,.24)}.trinetra-eye-card.te-neutral{--te-accent:#ffbe0b;--te-glow:rgba(255,190,11,.24)}.trinetra-eye-card.te-expensive{--te-accent:#ff2e63;--te-glow:rgba(255,46,99,.24)}
+.trinetra-eye-card .te-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}.trinetra-eye-card .te-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.trinetra-eye-card .te-tripundra{width:20px;height:24px;flex:0 0 20px;display:flex;flex-direction:column;justify-content:center;gap:3px;filter:drop-shadow(0 0 5px var(--te-accent))}.trinetra-eye-card .te-tripundra i{display:block;height:2px;border-radius:100%;background:var(--te-accent)}.trinetra-eye-card .te-tripundra i:nth-child(1),.trinetra-eye-card .te-tripundra i:nth-child(3){width:15px;margin-left:2px}.trinetra-eye-card .te-tripundra i:nth-child(2){width:20px}
+.trinetra-eye-card .te-title{font-size:14px;line-height:1.05;font-weight:950;letter-spacing:1.4px;color:#f0f8ff}.trinetra-eye-card .te-subtitle{font-size:8px;letter-spacing:1.45px;font-weight:800;color:#8eabc8;margin-top:3px}.trinetra-eye-card .te-badge{padding:5px 9px;border:1px solid var(--te-accent);border-radius:20px;color:var(--te-accent);font-size:9px;font-weight:950;letter-spacing:.9px;box-shadow:0 0 9px var(--te-glow);white-space:nowrap}
+.trinetra-eye-card .te-eye-wrap{width:100%;max-width:300px;margin:0 auto -2px;filter:drop-shadow(0 0 9px var(--te-glow))}.trinetra-eye-card .te-eye-svg{display:block;width:100%;height:auto;overflow:hidden}.trinetra-eye-card .te-eye-iris{fill:rgba(0,15,32,.82);stroke:var(--te-accent);stroke-width:1.5}.trinetra-eye-card .te-energy-ring{fill:none;stroke:var(--te-accent);stroke-width:1.15;stroke-dasharray:3 5;opacity:.7;transform-origin:130px 59px;animation:te-ring-spin 24s linear infinite}.trinetra-eye-card .te-ivp-arc{fill:none;stroke:var(--te-accent);stroke-width:3.2;stroke-linecap:round;transform:rotate(-90deg);transform-origin:130px 59px;transition:stroke-dashoffset .5s}.trinetra-eye-card .te-ivp-number{font-size:19px;font-weight:950;fill:#f4fbff;text-anchor:middle}.trinetra-eye-card .te-ivp-label{font-size:7px;font-weight:850;fill:var(--te-accent);text-anchor:middle;letter-spacing:1.6px}
+.trinetra-eye-card .te-iv-track{height:4px;margin:0 7px 8px;border-radius:8px;background:#142b45;overflow:hidden}.trinetra-eye-card .te-iv-fill{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#00ff88,#ffbe0b 55%,#ff2e63);box-shadow:0 0 8px var(--te-glow);transition:width .5s}
+.trinetra-eye-card .te-market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.trinetra-eye-card .te-market{min-width:0;padding:8px 9px;border:1px solid #183654;border-radius:10px;background:rgba(4,15,32,.8)}.trinetra-eye-card .te-label{font-size:9px;font-weight:850;letter-spacing:.85px;color:#8ca9c7}.trinetra-eye-card .te-value{font-size:21px;line-height:1.15;font-weight:950;color:#f0f8ff;margin:3px 0}.trinetra-eye-card .te-change{font-size:10px;font-weight:850}.trinetra-eye-card .te-up{color:#00ff88}.trinetra-eye-card .te-down{color:#ff4d6d}.trinetra-eye-card .te-flat{color:#a9bad0}
+.trinetra-eye-card .te-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}.trinetra-eye-card .te-stat{min-width:0;padding:6px 7px;border:1px solid #17324e;border-radius:8px;background:rgba(5,17,35,.8)}.trinetra-eye-card .te-stat span{display:block;font-size:8px;letter-spacing:.55px;color:#83a1c0;font-weight:800}.trinetra-eye-card .te-stat b{display:block;margin-top:3px;font-size:12px;color:#e7f5ff;overflow-wrap:anywhere}
+.trinetra-eye-card .te-divergence{margin-top:7px;padding:7px 9px;border:1px solid #5b4a20;border-radius:8px;background:rgba(255,190,11,.055);display:flex;align-items:center;gap:8px;min-width:0}.trinetra-eye-card .te-divergence.te-bull{border-color:#087e58;background:rgba(0,255,136,.06)}.trinetra-eye-card .te-divergence.te-bear{border-color:#8c2945;background:rgba(255,46,99,.07)}.trinetra-eye-card .te-div-title{flex:0 0 auto;font-size:9px;font-weight:950;color:#ffbe0b}.trinetra-eye-card .te-divergence.te-bull .te-div-title{color:#00ff88}.trinetra-eye-card .te-divergence.te-bear .te-div-title{color:#ff4d6d}.trinetra-eye-card .te-div-note{min-width:0;font-size:9px;line-height:1.3;color:#b7c9dc}
+.trinetra-eye-card .te-signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}.trinetra-eye-card .te-signal-box{min-width:0;padding:7px;border:1px solid #193753;border-radius:9px;background:rgba(4,14,30,.82)}.trinetra-eye-card .te-signal-kicker{font-size:8px;font-weight:900;letter-spacing:.35px;color:#8eabc8;white-space:nowrap}.trinetra-eye-card .te-signal-label{font-size:11px;font-weight:950;color:var(--te-accent);margin:4px 0 3px;line-height:1.2;overflow-wrap:anywhere}.trinetra-eye-card .te-signal-note{font-size:9px;line-height:1.3;color:#b9cce0;overflow-wrap:anywhere}.trinetra-eye-card .te-signal-meta{font-size:8px;line-height:1.25;color:#7894b2;margin-top:4px;overflow-wrap:anywhere}
+.trinetra-eye-card .te-footer{display:flex;justify-content:space-between;gap:7px;margin-top:8px;padding-top:6px;border-top:1px solid #183653;font-size:8px;color:#819bb8}.trinetra-eye-card .te-footer span{min-width:0;overflow-wrap:anywhere}.trinetra-eye-card .te-error{font-size:11px;color:#f4bd70;line-height:1.4;padding:8px 0}
+@keyframes te-ring-spin{to{transform:rotate(360deg)}}@media(max-width:380px){.trinetra-eye-card{padding:9px}.trinetra-eye-card .te-title{font-size:12px}.trinetra-eye-card .te-value{font-size:18px}.trinetra-eye-card .te-signal-kicker{font-size:7px}.trinetra-eye-card .te-signal-box{padding:6px}}@media(prefers-reduced-motion:reduce){.trinetra-eye-card .te-energy-ring{animation:none}.trinetra-eye-card .te-iv-fill,.trinetra-eye-card .te-ivp-arc{transition:none}}</style>
 <style id="trinetra-market-radar-main-design">
 /* Main dashboard: Market Activity Radar visual hierarchy */
 body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#020817 100%)}
@@ -1359,13 +1328,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#123d72 0,#07152d 42%,#02081
 <section class="panel" style="grid-column:1 / -1"><h2>खरा सोना</h2><div id="goldForecast"></div></section>
 
 
-<section class="panel" style="grid-column:1 / -1" aria-label="TRINETRA VIX and Nifty Radar">
-  <div class="trinetra-vix-card trinetra-vix-neutral" id="trinetra-vix-card">
-    <div class="trinetra-vix-head"><div class="trinetra-vix-title">⚡ TRINETRA • VIX &amp; NIFTY RADAR</div><div class="trinetra-vix-status" id="trinetra-vix-signal">LOADING</div></div>
-    <div id="trinetra-vix-content" class="trinetra-vix-error">India VIX और Nifty 50 डेटा लोड हो रहा है…</div>
-    <div class="trinetra-vix-footer"><span id="trinetra-vix-zone">Option volatility zone</span><span id="trinetra-vix-updated">अपडेट: —</span></div>
-  </div>
-</section>
+<section class="panel" style="grid-column:1 / -1" aria-label="TRINETRA VIX and Nifty Drishti"><div class="trinetra-eye-card te-neutral" id="trinetra-vix-card"><div class="te-head"><div class="te-brand"><span class="te-tripundra" aria-hidden="true"><i></i><i></i><i></i></span><div><div class="te-title">TRINETRA</div><div class="te-subtitle">VIX &amp; NIFTY DRISHTI</div></div></div><div class="te-badge" id="trinetra-vix-signal">LOADING</div></div><div id="trinetra-vix-content" class="te-error">India VIX और NIFTY डेटा लोड हो रहा है…</div><div class="te-footer"><span id="trinetra-vix-zone">Option volatility zone</span><span id="trinetra-vix-updated">अपडेट: —</span></div></div></section>
 
 <section class="panel crowd-panel"><h2 style="color:#C084FC">🧠 बाज़ार की सोच (भीड़ का मूड)</h2><div class="box" id="crowd"><div id="crowd-gauge"></div><div id="crowd-content"></div></div></section>
 
@@ -1433,54 +1396,32 @@ root.innerHTML='<div class="ma-empty">Market Activity अभी शुरू न
 <script src="market-mood-index.js?v=2" defer></script>
 
 <script>
-(function(){
-  "use strict";
-  var card=document.getElementById("trinetra-vix-card");
-  if(!card)return;
-  var content=document.getElementById("trinetra-vix-content");
-  var fmt=function(v,d){return Number.isFinite(Number(v))?Number(v).toFixed(d==null?2:d):"—";};
-  var pct=function(v){var n=Number(v);return Number.isFinite(n)?(n>0?"+":"")+n.toFixed(2)+"%":"—";};
-  var esc=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
-  var changeClass=function(v){var n=Number(v);return !Number.isFinite(n)||n===0?"trinetra-vix-flat":n>0?"trinetra-vix-up":"trinetra-vix-down";};
-  function render(data){
-    var signal=String(data.signal||"NEUTRAL").toUpperCase();
-    var tone=signal==="CHEAP"?"cheap":signal==="EXPENSIVE"?"expensive":"neutral";
-    card.classList.remove("trinetra-vix-cheap","trinetra-vix-neutral","trinetra-vix-expensive");
-    card.classList.add("trinetra-vix-"+tone);
-    document.getElementById("trinetra-vix-signal").textContent=signal;
-    document.getElementById("trinetra-vix-zone").textContent=data.zone||"—";
-    document.getElementById("trinetra-vix-updated").textContent="अपडेट: "+(data.updated_at||"—");
-    var div=data.contrarian_divergence||{};
-    var divType=String(div.type||"NEUTRAL");
-    var divClass=divType==="BEARISH_DIV"||divType==="NORMAL_BEAR"?"trinetra-vix-bear":divType==="BULLISH_DIV"||divType==="NORMAL_BULL"?"trinetra-vix-bull":"";
-    var iv=Math.max(0,Math.min(100,Number(data.iv_percentile)||0));
-    var divColor=divClass==="trinetra-vix-bear"?"#ff7180":divClass==="trinetra-vix-bull"?"#39dfa8":"#f5c66b";
-    var intra=data.intraday||{};
-    var warning=intra.warning||{};
-    var confirmation=intra.confirmation||{};
-    var warningTone=warning.direction==="BULLISH"?"#39dfa8":warning.direction==="BEARISH"?"#ff7180":"#f5c66b";
-    var confirmationClass=confirmation.status==="CONFIRMED"?(confirmation.direction==="BULLISH"?"confirmed-bull":"confirmed-bear"):"";
-    var intradayMeta=intra.session_available
-      ? "NIFTY "+pct(intra.nifty_intraday_pct)+" · VIX "+pct(intra.vix_intraday_pct)
-      : "आज का पर्याप्त intraday data अभी उपलब्ध नहीं";
-    var premiumNote=signal==="EXPENSIVE"?"IVP ऊँचा है: Premium महँगा हो सकता है; Entry Confirmation के बाद भी जोखिम/स्टॉप-लॉस जाँचें.":signal==="CHEAP"?"IVP कम है: Premium अपेक्षाकृत सस्ता है; दिशा की पुष्टि फिर भी जरूरी है.":"IVP सामान्य दायरे में है; Premium और दिशा दोनों जाँचें.";
-    content.innerHTML=
-      '<div class="trinetra-vix-markets">'+
-        '<div class="trinetra-vix-market"><div class="trinetra-vix-label">INDIA VIX</div><div class="trinetra-vix-value">'+fmt(data.current_vix)+'</div><div class="trinetra-vix-change '+changeClass(data.change_pct)+'">'+pct(data.change_pct)+' आज</div></div>'+
-        '<div class="trinetra-vix-market"><div class="trinetra-vix-label">NIFTY 50</div><div class="trinetra-vix-value">'+fmt(data.nifty_price,2)+'</div><div class="trinetra-vix-change '+changeClass(data.nifty_change_pct)+'">'+pct(data.nifty_change_pct)+' आज</div></div>'+
-      '</div>'+
-      '<div class="trinetra-vix-divergence '+divClass+'"><div class="trinetra-vix-divergence-title" style="color:'+divColor+'">'+esc(div.label||"NO DIVERGENCE")+'</div><div class="trinetra-vix-note">'+esc(div.note||"वर्तमान चाल में कोई स्पष्ट विरोधाभास नहीं।")+'</div></div>'+
-      '<div class="trinetra-vix-iv"><div class="trinetra-vix-iv-head"><span>IV PERCENTILE</span><strong>'+fmt(data.iv_percentile,1)+'%</strong></div><div class="trinetra-vix-track"><div class="trinetra-vix-fill" style="width:'+iv+'%"></div></div>'+
-      '<div class="trinetra-vix-stats"><div class="trinetra-vix-stat"><span>IV RANK</span><b>'+fmt(data.iv_rank,1)+'%</b></div><div class="trinetra-vix-stat"><span>52W LOW</span><b>'+fmt(data.low_52w)+'</b></div><div class="trinetra-vix-stat"><span>52W HIGH</span><b>'+fmt(data.high_52w)+'</b></div></div></div>'+
-      '<div class="trinetra-vix-signal-grid">'+
-        '<div class="trinetra-vix-signal-box warning"><div class="trinetra-vix-signal-kicker">1 · EARLY WARNING</div><div class="trinetra-vix-signal-label" style="color:'+warningTone+'">'+esc(warning.label||"WAIT")+'</div><div class="trinetra-vix-signal-note">'+esc(warning.note||"शुरुआती संकेत उपलब्ध नहीं।")+'</div><div class="trinetra-vix-signal-meta">'+esc(intradayMeta)+'</div></div>'+
-        '<div class="trinetra-vix-signal-box '+confirmationClass+'"><div class="trinetra-vix-signal-kicker">2 · ENTRY CONFIRMATION</div><div class="trinetra-vix-signal-label">'+esc(confirmation.label||"WAIT — ENTRY NOT CONFIRMED")+'</div><div class="trinetra-vix-signal-note">'+esc(confirmation.note||"5m और 15m पुष्टि की प्रतीक्षा।")+'</div><div class="trinetra-vix-signal-meta">5m: '+esc(intra.five_min_trend||"—")+' · 15m: '+esc(intra.fifteen_min_trend||"—")+' · '+esc(intra.asof||"—")+'</div></div>'+
-      '</div><div class="trinetra-vix-signal-meta">'+esc(premiumNote)+'</div>';
-  }
-  fetch("./vix_data.json?t="+Date.now(),{cache:"no-store"})
-    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
-    .then(render)
-    .catch(function(){content.textContent="VIX डेटा अभी उपलब्ध नहीं है। GitHub Action सफल होने के बाद कार्ड अपडेट होगा।";});
+(function(){"use strict";
+var card=document.getElementById("trinetra-vix-card");if(!card)return;var content=document.getElementById("trinetra-vix-content");
+var fmt=function(v,d){return Number.isFinite(Number(v))?Number(v).toFixed(d==null?2:d):"—";};
+var pct=function(v){var n=Number(v);return Number.isFinite(n)?(n>0?"+":"")+n.toFixed(2)+"%":"—";};
+var esc=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+var changeClass=function(v,reverse){var n=Number(v);return !Number.isFinite(n)||n===0?"te-flat":((n>0)!==!!reverse?"te-up":"te-down");};
+function render(data){
+var signal=String(data.signal||"NEUTRAL").toUpperCase(),tone=signal==="CHEAP"?"cheap":signal==="EXPENSIVE"?"expensive":"neutral";
+card.classList.remove("te-cheap","te-neutral","te-expensive");card.classList.add("te-"+tone);
+document.getElementById("trinetra-vix-signal").textContent=signal;document.getElementById("trinetra-vix-zone").textContent=data.zone||"—";document.getElementById("trinetra-vix-updated").textContent="अपडेट: "+(data.updated_at||"—");
+var div=data.contrarian_divergence||{},dt=String(div.type||"NEUTRAL"),dc=dt==="BEARISH_DIV"||dt==="NORMAL_BEAR"?"te-bear":dt==="BULLISH_DIV"||dt==="NORMAL_BULL"?"te-bull":"";
+var iv=Math.max(0,Math.min(100,Number(data.iv_percentile)||0)),circ=2*Math.PI*27,offset=circ-(iv/100)*circ,intra=data.intraday||{},warning=intra.warning||{},confirmation=intra.confirmation||{};
+var wt=warning.direction==="BULLISH"?"#00ff88":warning.direction==="BEARISH"?"#ff4d6d":"#ffbe0b",cc=confirmation.status==="CONFIRMED"?(confirmation.direction==="BULLISH"?"te-up":"te-down"):"";
+var meta=intra.session_available?"NIFTY "+pct(intra.nifty_intraday_pct)+" · VIX "+pct(intra.vix_intraday_pct):"आज पर्याप्त intraday data उपलब्ध नहीं";
+content.className="";
+content.innerHTML=
+'<div class="te-eye-wrap"><svg class="te-eye-svg" viewBox="0 0 260 118" role="img" aria-label="Third eye IV percentile '+fmt(iv,1)+' percent"><defs><clipPath id="te-eye-clip"><path d="M24 59 C55 27 91 12 130 12 C169 12 205 27 236 59 C205 91 169 106 130 106 C91 106 55 91 24 59 Z"/></clipPath><radialGradient id="te-iris-grad"><stop offset="0" stop-color="#07172b"/><stop offset=".68" stop-color="#0b2944"/><stop offset="1" stop-color="#020916"/></radialGradient><filter id="te-eye-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
+'<g clip-path="url(#te-eye-clip)"><circle cx="130" cy="59" r="43" fill="url(#te-iris-grad)"/><circle class="te-eye-iris" cx="130" cy="59" r="34"/><circle class="te-energy-ring" cx="130" cy="59" r="39"/><circle cx="130" cy="59" r="27" fill="none" stroke="#29445d" stroke-width="3"/><circle class="te-ivp-arc" cx="130" cy="59" r="27" stroke-dasharray="'+circ.toFixed(2)+'" stroke-dashoffset="'+offset.toFixed(2)+'"/><path d="M111 42 Q119 35 128 39" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".2" fill="none"/><circle cx="117" cy="46" r="2" fill="#fff" opacity=".5"/><text class="te-ivp-number" x="130" y="61">'+fmt(iv,1)+'%</text><text class="te-ivp-label" x="130" y="72">IVP (1Y)</text></g>'+
+'<path d="M18 59 C53 19 91 5 130 5 C169 5 207 19 242 59" fill="none" stroke="var(--te-accent)" stroke-width="3.1" stroke-linecap="round" filter="url(#te-eye-glow)"/><path d="M18 59 C53 99 91 113 130 113 C169 113 207 99 242 59" fill="none" stroke="var(--te-accent)" stroke-width="2.5" stroke-linecap="round"/><path d="M18 59 L8 49 M18 59 L8 69 M242 59 L252 49 M242 59 L252 69" stroke="var(--te-accent)" stroke-width="1.5" stroke-linecap="round" opacity=".75"/><path d="M29 54 C66 22 96 15 130 15 C164 15 194 22 231 54" fill="none" stroke="var(--te-accent)" stroke-width="1" opacity=".55"/><path d="M29 64 C66 96 96 103 130 103 C164 103 194 96 231 64" fill="none" stroke="var(--te-accent)" stroke-width=".8" opacity=".28"/></svg></div>'+
+'<div class="te-iv-track"><div class="te-iv-fill" style="width:'+iv+'%"></div></div>'+
+'<div class="te-market-grid"><div class="te-market"><div class="te-label">INDIA VIX</div><div class="te-value">'+fmt(data.current_vix)+'</div><div class="te-change '+changeClass(data.change_pct,true)+'">'+pct(data.change_pct)+' आज</div></div><div class="te-market"><div class="te-label">NIFTY 50</div><div class="te-value">'+fmt(data.nifty_price,2)+'</div><div class="te-change '+changeClass(data.nifty_change_pct,false)+'">'+pct(data.nifty_change_pct)+' आज</div></div></div>'+
+'<div class="te-stats"><div class="te-stat"><span>IV RANK</span><b>'+fmt(data.iv_rank,1)+'%</b></div><div class="te-stat"><span>52W LOW</span><b>'+fmt(data.low_52w)+'</b></div><div class="te-stat"><span>52W HIGH</span><b>'+fmt(data.high_52w)+'</b></div></div>'+
+'<div class="te-divergence '+dc+'"><span class="te-div-title">'+esc(div.label||"NO DIVERGENCE")+'</span><span class="te-div-note">'+esc(div.note||"निफ्टी और VIX में स्पष्ट विरोधाभास नहीं।")+'</span></div>'+
+'<div class="te-signal-grid"><div class="te-signal-box"><div class="te-signal-kicker">1 • EARLY WARNING</div><div class="te-signal-label" style="color:'+wt+'">'+esc(warning.label||"WAIT")+'</div><div class="te-signal-note">'+esc(warning.note||"शुरुआती संकेत उपलब्ध नहीं।")+'</div><div class="te-signal-meta">'+esc(meta)+'</div></div><div class="te-signal-box"><div class="te-signal-kicker">2 • CONFIRMATION</div><div class="te-signal-label '+cc+'">'+esc(confirmation.label||"WAIT — ENTRY NOT CONFIRMED")+'</div><div class="te-signal-note">'+esc(confirmation.note||"5m और 15m पुष्टि की प्रतीक्षा।")+'</div><div class="te-signal-meta">5m: '+esc(intra.five_min_trend||"—")+' · 15m: '+esc(intra.fifteen_min_trend||"—")+' · '+esc(intra.asof||"—")+'</div></div></div>';
+}
+fetch("./vix_data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(render).catch(function(){content.className="te-error";content.textContent="VIX डेटा अभी उपलब्ध नहीं है। GitHub Action सफल होने के बाद कार्ड अपडेट होगा।";});
 })();
 </script>
 
