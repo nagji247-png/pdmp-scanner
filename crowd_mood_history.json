@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Daily extreme crowd events and scan-time index quote evidence; research only",
-  "updated_at": "2027-01-01T04:36:00+00:00",
+  "updated_at": "2027-01-01T05:12:00+00:00",
   "events": [
     {
       "event_key": "2026-10-20|legacy|EXTREME_BEARISH",
@@ -95027,6 +95027,48 @@
       "price_source": "NSE India allIndices API",
       "quote_timestamp_utc": null,
       "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2027-01-01T05:12:00+00:00",
+      "scan_market_date": "2027-01-01",
+      "market_date": "2027-01-01",
+      "index": "NIFTY",
+      "price": 25265.4,
+      "price_as_of": "01/01/2027",
+      "price_time": "10:41 AM IST",
+      "quote_market_date": "2027-01-01",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2027-01-01T05:12:00+00:00",
+      "scan_market_date": "2027-01-01",
+      "market_date": "2027-01-01",
+      "index": "SENSEX",
+      "price": 82210.23,
+      "price_as_of": "01/01/2027",
+      "price_time": "10:41 AM IST",
+      "quote_market_date": "2027-01-01",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "BSE",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2027-01-01T05:12:00+00:00",
+      "scan_market_date": "2027-01-01",
+      "market_date": "2027-01-01",
+      "index": "BANKNIFTY",
+      "price": 62877.7,
+      "price_as_of": "01/01/2027",
+      "price_time": "10:41 AM IST",
+      "quote_market_date": "2027-01-01",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
     }
   ],
   "intraday_30m_bars": [
@@ -101749,6 +101791,18 @@
       "volume": 0.0,
       "change_pct": -0.0893,
       "direction": -1
+    },
+    {
+      "index": "NIFTY",
+      "start": "2027-01-01T04:15:00Z",
+      "end": "2027-01-01T04:45:00Z",
+      "open": 25183.8496,
+      "high": 25293.5996,
+      "low": 25178.1992,
+      "close": 25240.3496,
+      "volume": 0.0,
+      "change_pct": 0.2244,
+      "direction": 1
     }
   ]
 }
