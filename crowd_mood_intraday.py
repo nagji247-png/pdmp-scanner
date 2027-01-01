@@ -181,6 +181,13 @@ def validate_trend_bar_alignment(reading, bars, max_delay_minutes=30):
     source = _parse_stamp(reading.get("trends_source_timestamp_utc"))
     if source is None:
         return {"eligible": False, "reason": "invalid_source_timestamp", "horizon_coverage": empty_coverage}
+    captured_value = reading.get("captured_at_utc")
+    if captured_value is not None:
+        captured = _parse_stamp(captured_value)
+        if captured is None:
+            return {"eligible": False, "reason": "invalid_capture_timestamp", "horizon_coverage": empty_coverage}
+        if source > captured:
+            return {"eligible": False, "reason": "source_after_capture_timestamp", "horizon_coverage": empty_coverage}
     market_date = reading.get("market_date")
     try:
         expected_date = dt.date.fromisoformat(market_date)
