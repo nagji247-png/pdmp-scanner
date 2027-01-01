@@ -54,5 +54,50 @@ class CrowdMoodArchiveTests(unittest.TestCase):
         self.assertFalse(nifty["intraday_eligible"])
 
 
+    def test_all_fresh_classes_are_archived_without_extra_rows_for_same_source(self):
+        base = {"updated": "2026-11-12T04:00:00Z", "instruments": {}}
+        cases = [
+            (20, 80, 0, "EXTREME_BEARISH"),
+            (50, 50, 0, "NON_EXTREME"),
+            (80, 20, 0, "EXTREME_BULLISH"),
+        ]
+        for i, (bull, bear, neutral, expected) in enumerate(cases):
+            row = dict(base, trends={"ok": True, "stale": False, "today_basis": "now_1d",
+                "source_data_time": f"2026-11-12T0{4+i}:00:00Z",
+                "bull_score_pct": bull, "bear_score_pct": bear, "neutral_score_pct": neutral})
+            archive = update_archive({}, row)
+            readings = archive["trend_readings"]
+            self.assertEqual(len(readings), 1)
+            self.assertEqual(readings[0]["mood"], expected)
+            self.assertTrue(readings[0]["research_only"])
+            self.assertEqual(archive["schema_version"], 2)
+
+    def test_distinct_source_timestamps_are_retained_and_same_source_is_deduplicated(self):
+        row = {"updated": "2026-11-12T04:00:00Z", "trends": {"ok": True, "stale": False,
+            "today_basis": "now_1d", "source_data_time": "2026-11-12T03:55:00Z",
+            "bull_score_pct": 50, "bear_score_pct": 50, "neutral_score_pct": 0}, "instruments": {}}
+        archive = update_archive({}, row)
+        archive = update_archive(archive, dict(row, updated="2026-11-12T04:15:00Z"))
+        later = dict(row, updated="2026-11-12T04:30:00Z",
+            trends=dict(row["trends"], source_data_time="2026-11-12T04:25:00Z"))
+        archive = update_archive(archive, later)
+        self.assertEqual(len(archive["trend_readings"]), 2)
+        self.assertEqual([x["mood"] for x in archive["trend_readings"]], ["NON_EXTREME", "NON_EXTREME"])
+
+    def test_invalid_trends_are_not_misclassified_as_non_extreme(self):
+        invalid = [
+            {"ok": False, "stale": False, "today_basis": "now_1d",
+             "bull_score_pct": 50, "bear_score_pct": 50, "neutral_score_pct": 0},
+            {"ok": True, "stale": True, "today_basis": "now_1d",
+             "bull_score_pct": 50, "bear_score_pct": 50, "neutral_score_pct": 0},
+            {"ok": True, "stale": False, "today_basis": "now_7d",
+             "bull_score_pct": 50, "bear_score_pct": 50, "neutral_score_pct": 0},
+        ]
+        for trends in invalid:
+            row = {"updated": "2026-11-12T04:00:00Z",
+                "trends": dict(trends, source_data_time="2026-11-12T03:55:00Z"), "instruments": {}}
+            self.assertEqual(update_archive({}, row).get("trend_readings", []), [])
+
+
 if __name__ == "__main__":
     unittest.main()
