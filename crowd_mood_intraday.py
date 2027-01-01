@@ -89,7 +89,7 @@ def update_archive(archive, result, captured_at=None):
     source_time = _parse_stamp(trends.get("source_data_time") or trends.get("as_of"))
     # Preserve every valid fresh directional class for matched research controls.
     # This uses the already-collected scan payload; it performs no provider call.
-    if mood and source_time:
+    if mood and source_time and source_time <= captured:
         basis = str(trends.get("today_basis") or "")
         reading_key = "|".join((market_date, basis, source_time.isoformat()))
         if not any(x.get("reading_key") == reading_key for x in trend_readings):
