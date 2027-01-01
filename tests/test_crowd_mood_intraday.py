@@ -102,7 +102,7 @@ class CrowdMoodArchiveTests(unittest.TestCase):
     def test_future_trends_source_timestamp_is_not_archived(self):
         row = {"updated": "2026-11-12T04:00:00Z", "trends": {"ok": True, "stale": False,
             "today_basis": "now_1d", "source_data_time": "2026-11-12T04:05:00Z",
-            "bull_score_pct": 50, "bear_score_pct": 50, "neutral_score_pct": 0}, "instruments": {}}
+            "bull_score_pct": 80, "bear_score_pct": 20, "neutral_score_pct": 0}, "instruments": {}}
         archive = update_archive({}, row)
         self.assertEqual(archive.get("trend_readings", []), [])
         self.assertEqual(archive.get("events", []), [])
