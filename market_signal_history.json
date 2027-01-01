@@ -450433,10 +450433,10 @@
     },
     {
       "date": "2027-01-01",
-      "captured_at_utc": "2027-01-01T15:12Z",
-      "captured_at_ist": "2027-01-01T20:42+05:30",
+      "captured_at_utc": "2027-01-01T15:51Z",
+      "captured_at_ist": "2027-01-01T21:21+05:30",
       "price_source_note": "Index close must be dated to this trading session",
-      "news_capture_time_utc": "2027-01-01T15:12Z",
+      "news_capture_time_utc": "2027-01-01T15:51Z",
       "trends": {
         "valid": true,
         "as_of": "2027-01-01T14:56:00+00:00",
@@ -450515,91 +450515,91 @@
       },
       "market_news_context": {
         "ok": true,
-        "as_of": "2027-01-01T15:12Z",
+        "as_of": "2027-01-01T15:51Z",
         "items": [
           {
             "topic": "RBI नीति",
             "title": "RBI to issue new Rs 10, Rs 20 notes with enhanced security features",
             "source": "bfsi.economictimes.indiatimes.com",
             "score": 0,
-            "age_hours": 1.5
+            "age_hours": 2.2
           },
           {
             "topic": "RBI नीति",
             "title": "RBI Governor Sanjay Malhotra says cyber safeguards in place as bank outages raise concerns",
             "source": "The Economic Times",
             "score": 0,
-            "age_hours": 3.0
+            "age_hours": 3.6
           },
           {
             "topic": "कच्चा तेल",
             "title": "Oil price situation, week 53/2026: 22 ships hit, Brent ends the year at 90.33 dollars",
             "source": "globaloilshock.com",
             "score": 0,
-            "age_hours": 3.8
+            "age_hours": 4.4
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Share Market Today: Benchmarks Finish in the Red as BSE Sensex Drops a Little Over 94 Points; Nifty 50 Sheds More Than 34 Points",
             "source": "Kotak Neo",
             "score": -1,
-            "age_hours": 4.0
+            "age_hours": 4.7
           },
           {
             "topic": "कच्चा तेल",
             "title": "Indian Stocks Start 2027 Bearish Amid Oil Price Surge",
             "source": "Rediff MoneyWiz",
             "score": 0,
-            "age_hours": 4.3
+            "age_hours": 4.9
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Sensex Today End 95 Points Lower | Nifty Below 25,300 | Swiggy Down 7%",
             "source": "Equitymaster",
             "score": -1,
-            "age_hours": 4.5
+            "age_hours": 5.1
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Sensex today | Stock Market Live Updates: Markets end first trading session of 2027 on bearish note",
             "source": "BusinessLine",
             "score": -2,
-            "age_hours": 4.7
+            "age_hours": 5.4
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Sensex Today | Stock Market Highlights: Sensex ends 100 pts lower, Nifty near 25,300; PSU banks, oil & gas drag; FMCG, auto gain",
             "source": "Moneycontrol.com",
             "score": -1,
-            "age_hours": 4.9
+            "age_hours": 5.5
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Sensex, Nifty erase opening losses, end flat on first trading of 2027 amid geopolitical concerns, elevated crude",
             "source": "ANI News",
             "score": -1,
-            "age_hours": 4.9
+            "age_hours": 5.6
           },
           {
             "topic": "RBI नीति",
             "title": "‘There is no preset monetary policy path’: RBI governor on rate hikes, rupee and reforms",
             "source": "CNBC TV18",
             "score": 0,
-            "age_hours": 8.5
+            "age_hours": 9.1
           },
           {
             "topic": "भारतीय बाज़ार",
             "title": "Indian Stock Market Today: Sensex Recovers from Early Losses",
             "source": "Equitypandit",
             "score": -1,
-            "age_hours": 8.8
+            "age_hours": 9.4
           },
           {
             "topic": "कच्चा तेल",
             "title": "Crude oil price sharply up on escalating Middle East tensions",
             "source": "Business Standard",
             "score": 0,
-            "age_hours": 8.9
+            "age_hours": 9.6
           }
         ]
       },
@@ -450635,8 +450635,8 @@
                 "source_date": "2027-01-01",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2027-01-01T15:12Z",
-                "newest_headline_published_at": "2027-01-01T11:12:29Z",
+                "observed_at": "2027-01-01T15:51Z",
+                "newest_headline_published_at": "2027-01-01T11:14:39Z",
                 "oldest_headline_published_at": "2027-01-01T02:01:48Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
                 "evidence_count": 6,
@@ -450644,10 +450644,10 @@
                   "Business Standard",
                   "BusinessLine",
                   "Kotak Neo",
-                  "NDTV Profit"
+                  "Livemint"
                 ],
                 "query": "\"Nifty 50\" OR Nifty index OR Nifty 50 stocks India",
-                "newest_headline_age_h": 4.0,
+                "newest_headline_age_h": 4.62,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -450749,9 +450749,9 @@
                 "validation_status": "VALIDATION_PENDING",
                 "upstream_eligible": false,
                 "upstream_validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
-                "score": -2.1621,
+                "score": -0.5308,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "observations": 1,
                 "withheld_reason": "Exploratory Research Score में शामिल; prospective validation अभी बाकी है।",
                 "display_only": false,
@@ -450770,9 +450770,9 @@
                 "validation_status": "VALIDATION_PENDING",
                 "upstream_eligible": false,
                 "upstream_validation_status": "DIAGNOSTIC_ONLY",
-                "score": -0.0521,
+                "score": -0.1271,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "observations": 1,
                 "withheld_reason": "Exploratory Research Score में शामिल; prospective validation अभी बाकी है।",
                 "display_only": true,
@@ -450866,7 +450866,7 @@
               },
               "exploratory_score": {
                 "status": "exploratory",
-                "score": -0.12,
+                "score": 0.32,
                 "research_only": true,
                 "validation_status": "NOT_VALIDATED",
                 "label": "EXPLORATORY · UNVALIDATED · EDUCATIONAL ONLY",
@@ -450895,10 +450895,10 @@
                     "method": "प्रत्येक सत्र: 10 × (nearest-expiry PE OI − CE OI) ÷ (PE OI + CE OI); उपलब्ध सत्रों का औसत"
                   },
                   "client_ce_pe": {
-                    "score": -2.1621,
+                    "score": -0.5308,
                     "weight": 1.1,
                     "source": "NSE official participant-wise OI",
-                    "source_date": "2026-12-31",
+                    "source_date": "2027-01-01",
                     "observations": 1,
                     "validation_status": "NOT_VALIDATED",
                     "scope": "shared market-wide CLIENT aggregate; same component on NIFTY, SENSEX and BANKNIFTY; not index-specific",
@@ -450906,10 +450906,10 @@
                     "method": "10 × [(CE Long − CE Short) + (PE Short − PE Long)] ÷ sum(abs(all four CE/PE changes)); CE Buy + PE Sell bullish; clamp −10..+10"
                   },
                   "client_futures": {
-                    "score": -0.0521,
+                    "score": -0.1271,
                     "weight": 1.0,
                     "source": "NSE official participant-wise OI",
-                    "source_date": "2026-12-31",
+                    "source_date": "2027-01-01",
                     "observations": 1,
                     "validation_status": "NOT_VALIDATED",
                     "scope": "shared market-wide CLIENT Index Futures; not index-specific",
@@ -451793,9 +451793,9 @@
                 "applicable": true,
                 "included": false,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "scope": "shared market-wide CLIENT aggregate; not index-specific",
-                "diagnostic_score": -2.1621,
+                "diagnostic_score": -0.5308,
                 "directional_reading": "bearish_client_positioning",
                 "validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
                 "reason": "चारों CLIENT CE/PE बदलाव उपलब्ध हैं और diagnostic score दिखाया गया है, लेकिन यह market-wide aggregate है और predictive holdout validation pending है; इसलिए NIFTY/SENSEX/BANKNIFTY के per-index provisional Final से बाहर।"
@@ -451804,7 +451804,7 @@
                 "applicable": true,
                 "included": false,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "scope": "shared market-wide CLIENT Futures aggregate; not index-specific",
                 "validation_status": "validation_failed",
                 "reason": "14 सत्र पूरे हुए, लेकिन सभी तीनों indices में 60% hit-rate, 95% Wilson lower bound >50% और कम-से-कम 4 bullish + 4 bearish signals की शर्त एक साथ पूरी नहीं हुई।"
@@ -451833,35 +451833,35 @@
             "client_market_context": {
               "available": true,
               "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-31",
-              "previous_date": "2026-12-30",
+              "source_date": "2027-01-01",
+              "previous_date": "2026-12-31",
               "scope": "NSE participant-wise market-wide Index F&O aggregate; not index-specific",
               "included_in_asset_final": false,
               "reason": null,
               "ce_build_up": {
-                "call_long_change": -132657,
-                "call_short_change": 91103
+                "call_long_change": 593080,
+                "call_short_change": 636601
               },
               "pe_build_up": {
-                "put_long_change": 525592,
-                "put_short_change": 482923
+                "put_long_change": 471239,
+                "put_short_change": 403082
               },
               "client_index_futures": {
-                "long_change": 224,
-                "short_change": 1417
+                "long_change": -1711,
+                "short_change": 1221
               },
               "evidence_components": {
                 "ce_long": {
                   "field": "index_call_long",
-                  "change": -132657,
-                  "current_gross": 3248290,
-                  "previous_gross": 3380947,
-                  "change_pct_prior_gross": -3.9237,
+                  "change": 593080,
+                  "current_gross": 3841370,
+                  "previous_gross": 3248290,
+                  "change_pct_prior_gross": 18.2582,
                   "crowd_bias": "bullish",
                   "contrarian_bias": "bearish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -451869,15 +451869,15 @@
                 },
                 "ce_short": {
                   "field": "index_call_short",
-                  "change": 91103,
-                  "current_gross": 3150723,
-                  "previous_gross": 3059620,
-                  "change_pct_prior_gross": 2.9776,
+                  "change": 636601,
+                  "current_gross": 3787324,
+                  "previous_gross": 3150723,
+                  "change_pct_prior_gross": 20.2049,
                   "crowd_bias": "bearish",
                   "contrarian_bias": "bullish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -451885,15 +451885,15 @@
                 },
                 "pe_long": {
                   "field": "index_put_long",
-                  "change": 525592,
-                  "current_gross": 2532554,
-                  "previous_gross": 2006962,
-                  "change_pct_prior_gross": 26.1884,
+                  "change": 471239,
+                  "current_gross": 3003793,
+                  "previous_gross": 2532554,
+                  "change_pct_prior_gross": 18.6073,
                   "crowd_bias": "bearish",
                   "contrarian_bias": "bullish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -451901,15 +451901,15 @@
                 },
                 "pe_short": {
                   "field": "index_put_short",
-                  "change": 482923,
-                  "current_gross": 2978468,
-                  "previous_gross": 2495545,
-                  "change_pct_prior_gross": 19.3514,
+                  "change": 403082,
+                  "current_gross": 3381550,
+                  "previous_gross": 2978468,
+                  "change_pct_prior_gross": 13.5332,
                   "crowd_bias": "bullish",
                   "contrarian_bias": "bearish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -451917,15 +451917,15 @@
                 },
                 "futures_long": {
                   "field": "future_index_long",
-                  "change": 224,
-                  "current_gross": 172971,
-                  "previous_gross": 172747,
-                  "change_pct_prior_gross": 0.1297,
+                  "change": -1711,
+                  "current_gross": 171260,
+                  "previous_gross": 172971,
+                  "change_pct_prior_gross": -0.9892,
                   "crowd_bias": "bullish",
                   "contrarian_bias": "bearish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -451933,15 +451933,15 @@
                 },
                 "futures_short": {
                   "field": "future_index_short",
-                  "change": 1417,
-                  "current_gross": 57631,
-                  "previous_gross": 56214,
-                  "change_pct_prior_gross": 2.5207,
+                  "change": 1221,
+                  "current_gross": 58852,
+                  "previous_gross": 57631,
+                  "change_pct_prior_gross": 2.1187,
                   "crowd_bias": "bearish",
                   "contrarian_bias": "bullish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -451953,26 +451953,26 @@
                 "futures": "Withheld: market-wide CLIENT futures directional holdout results do not establish a robust edge."
               },
               "client_ce_pe_diagnostic": {
-                "score": -2.1621,
+                "score": -0.5308,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "weight": 23.08,
                 "included": true,
                 "scope": "shared market-wide CLIENT aggregate; same component on NIFTY, SENSEX and BANKNIFTY; not index-specific",
                 "method": "10 × [(CE Long − CE Short) + (PE Short − PE Long)] ÷ sum(abs(all four CE/PE changes)); CE Buy + PE Sell bullish; clamp −10..+10",
                 "validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
                 "directional_reading": "bearish_client_positioning",
-                "call_net_change": -223760.0,
-                "put_net_change": -42669.0,
-                "combined_net_change": -266429.0,
-                "gross_absolute_change": 1232275.0,
+                "call_net_change": -43521.0,
+                "put_net_change": -68157.0,
+                "combined_net_change": -111678.0,
+                "gross_absolute_change": 2104002.0,
                 "evidence_fields": [
                   "ce_long",
                   "ce_short",
                   "pe_long",
                   "pe_short"
                 ],
-                "previous_source_date": "2026-12-30",
+                "previous_source_date": "2026-12-31",
                 "not_index_specific": true,
                 "not_validated_predictor": true
               },
@@ -451992,7 +451992,7 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -0.4,
+          "headline_score": -0.2,
           "experimental_news_score": -0.3,
           "experimental_score": -0.3,
           "experimental_score_mode": "shadow_news24h_dedup_only",
@@ -452002,56 +452002,56 @@
           "headline_count": 12,
           "headlines": [
             {
+              "title": "Indian stock market in New Year 2027: Can Nifty 50 index break the 8-year 'January Jinx'? Here's what experts predict",
+              "source": "Livemint",
+              "score": 0,
+              "age_hours": 4.6
+            },
+            {
               "title": "Share Market Today: Benchmarks Finish in the Red as BSE Sensex Drops a Little Over 94 Points; Nifty 50 Sheds More Than 34 Points",
               "source": "Kotak Neo",
               "score": -1,
-              "age_hours": 4.0
+              "age_hours": 4.7
             },
             {
               "title": "Sensex, Nifty erase early losses as auto stocks gain",
               "source": "BusinessLine",
               "score": 0,
-              "age_hours": 7.0
+              "age_hours": 7.6
             },
             {
               "title": "Share Market Today: Sensex Today and Nifty Volatile; High Oil Prices and Geopolitical Worries Affect Sentiment",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 8.0
+              "age_hours": 8.6
             },
             {
               "title": "Stock Market Update 1 January 2027: Sensex Fell Over 300 Pts; Nifty 50 Below 25,200 in Early Trading",
               "source": "Kotak Neo",
               "score": -1,
-              "age_hours": 10.4
-            },
-            {
-              "title": "Stock Market Highlights: Sensex, Nifty End First Session Of 2027 In Red; SBI Life, Cipla, IndiGo Among Top Losers",
-              "source": "NDTV Profit",
-              "score": 0,
-              "age_hours": 11.5
+              "age_hours": 11.0
             },
             {
               "title": "Stock market 2027 predictions, outlook: Nifty, Sensex forecast by Jefferies, Nomura, JPMorgan, Macquarie, ICICI Direct",
               "source": "Livemint",
               "score": 0,
-              "age_hours": 12.3
+              "age_hours": 13.0
             },
             {
               "title": "Markets in 2027: How to position portfolio in January? Experts guide",
               "source": "Business Standard",
               "score": 0,
-              "age_hours": 13.2
+              "age_hours": 13.8
             },
             {
               "title": "2026 Stock Market Wrap: Smallcaps Gain 5.02%, Pharma Leads Sectoral Returns, and Nifty 50 Falls 4.02%",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 25.3
+              "age_hours": 26.0
             }
           ],
-          "client_retail_adjustment": 0.48,
-          "published_score": -0.4,
+          "client_retail_adjustment": 0.34,
+          "published_score": -0.2,
           "published_score_mode": "news_only"
         },
         "SENSEX": {
@@ -452080,23 +452080,24 @@
             },
             "components": {
               "news": {
-                "score": 0.5,
+                "score": 0.34,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2027-01-01",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2027-01-01T15:12Z",
-                "newest_headline_published_at": "2027-01-01T10:55:29Z",
+                "observed_at": "2027-01-01T15:51Z",
+                "newest_headline_published_at": "2027-01-01T14:41:00Z",
                 "oldest_headline_published_at": "2026-12-31T16:55:18Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-                "evidence_count": 3,
+                "evidence_count": 4,
                 "publishers": [
                   "INDIA New England News",
                   "India Today",
-                  "Livemint"
+                  "Livemint",
+                  "The Times of India"
                 ],
                 "query": "\"BSE Sensex\" OR Sensex index India",
-                "newest_headline_age_h": 4.29,
+                "newest_headline_age_h": 1.18,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -452168,9 +452169,9 @@
                 "validation_status": "VALIDATION_PENDING",
                 "upstream_eligible": false,
                 "upstream_validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
-                "score": -2.1621,
+                "score": -0.5308,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "observations": 1,
                 "withheld_reason": "Exploratory Research Score में शामिल; prospective validation अभी बाकी है।",
                 "display_only": false,
@@ -452189,9 +452190,9 @@
                 "validation_status": "VALIDATION_PENDING",
                 "upstream_eligible": false,
                 "upstream_validation_status": "DIAGNOSTIC_ONLY",
-                "score": -0.0521,
+                "score": -0.1271,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "observations": 1,
                 "withheld_reason": "Exploratory Research Score में शामिल; prospective validation अभी बाकी है।",
                 "display_only": true,
@@ -452285,7 +452286,7 @@
               },
               "exploratory_score": {
                 "status": "exploratory",
-                "score": 1.0,
+                "score": 1.58,
                 "research_only": true,
                 "validation_status": "NOT_VALIDATED",
                 "label": "EXPLORATORY · UNVALIDATED · EDUCATIONAL ONLY",
@@ -452301,10 +452302,10 @@
                 },
                 "component_evidence": {
                   "client_ce_pe": {
-                    "score": -2.1621,
+                    "score": -0.5308,
                     "weight": 1.1,
                     "source": "NSE official participant-wise OI",
-                    "source_date": "2026-12-31",
+                    "source_date": "2027-01-01",
                     "observations": 1,
                     "validation_status": "NOT_VALIDATED",
                     "scope": "shared market-wide CLIENT aggregate; same component on NIFTY, SENSEX and BANKNIFTY; not index-specific",
@@ -452312,10 +452313,10 @@
                     "method": "10 × [(CE Long − CE Short) + (PE Short − PE Long)] ÷ sum(abs(all four CE/PE changes)); CE Buy + PE Sell bullish; clamp −10..+10"
                   },
                   "client_futures": {
-                    "score": -0.0521,
+                    "score": -0.1271,
                     "weight": 1.0,
                     "source": "NSE official participant-wise OI",
-                    "source_date": "2026-12-31",
+                    "source_date": "2027-01-01",
                     "observations": 1,
                     "validation_status": "NOT_VALIDATED",
                     "scope": "shared market-wide CLIENT Index Futures; not index-specific",
@@ -452976,9 +452977,9 @@
                 "applicable": true,
                 "included": false,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "scope": "shared market-wide CLIENT aggregate; not index-specific",
-                "diagnostic_score": -2.1621,
+                "diagnostic_score": -0.5308,
                 "directional_reading": "bearish_client_positioning",
                 "validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
                 "reason": "चारों CLIENT CE/PE बदलाव उपलब्ध हैं और diagnostic score दिखाया गया है, लेकिन यह market-wide aggregate है और predictive holdout validation pending है; इसलिए NIFTY/SENSEX/BANKNIFTY के per-index provisional Final से बाहर।"
@@ -452987,7 +452988,7 @@
                 "applicable": true,
                 "included": false,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "scope": "shared market-wide CLIENT Futures aggregate; not index-specific",
                 "validation_status": "validation_failed",
                 "reason": "14 सत्र पूरे हुए, लेकिन सभी तीनों indices में 60% hit-rate, 95% Wilson lower bound >50% और कम-से-कम 4 bullish + 4 bearish signals की शर्त एक साथ पूरी नहीं हुई।"
@@ -453016,35 +453017,35 @@
             "client_market_context": {
               "available": true,
               "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-31",
-              "previous_date": "2026-12-30",
+              "source_date": "2027-01-01",
+              "previous_date": "2026-12-31",
               "scope": "NSE participant-wise market-wide Index F&O aggregate; not index-specific",
               "included_in_asset_final": false,
               "reason": null,
               "ce_build_up": {
-                "call_long_change": -132657,
-                "call_short_change": 91103
+                "call_long_change": 593080,
+                "call_short_change": 636601
               },
               "pe_build_up": {
-                "put_long_change": 525592,
-                "put_short_change": 482923
+                "put_long_change": 471239,
+                "put_short_change": 403082
               },
               "client_index_futures": {
-                "long_change": 224,
-                "short_change": 1417
+                "long_change": -1711,
+                "short_change": 1221
               },
               "evidence_components": {
                 "ce_long": {
                   "field": "index_call_long",
-                  "change": -132657,
-                  "current_gross": 3248290,
-                  "previous_gross": 3380947,
-                  "change_pct_prior_gross": -3.9237,
+                  "change": 593080,
+                  "current_gross": 3841370,
+                  "previous_gross": 3248290,
+                  "change_pct_prior_gross": 18.2582,
                   "crowd_bias": "bullish",
                   "contrarian_bias": "bearish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -453052,15 +453053,15 @@
                 },
                 "ce_short": {
                   "field": "index_call_short",
-                  "change": 91103,
-                  "current_gross": 3150723,
-                  "previous_gross": 3059620,
-                  "change_pct_prior_gross": 2.9776,
+                  "change": 636601,
+                  "current_gross": 3787324,
+                  "previous_gross": 3150723,
+                  "change_pct_prior_gross": 20.2049,
                   "crowd_bias": "bearish",
                   "contrarian_bias": "bullish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -453068,15 +453069,15 @@
                 },
                 "pe_long": {
                   "field": "index_put_long",
-                  "change": 525592,
-                  "current_gross": 2532554,
-                  "previous_gross": 2006962,
-                  "change_pct_prior_gross": 26.1884,
+                  "change": 471239,
+                  "current_gross": 3003793,
+                  "previous_gross": 2532554,
+                  "change_pct_prior_gross": 18.6073,
                   "crowd_bias": "bearish",
                   "contrarian_bias": "bullish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -453084,15 +453085,15 @@
                 },
                 "pe_short": {
                   "field": "index_put_short",
-                  "change": 482923,
-                  "current_gross": 2978468,
-                  "previous_gross": 2495545,
-                  "change_pct_prior_gross": 19.3514,
+                  "change": 403082,
+                  "current_gross": 3381550,
+                  "previous_gross": 2978468,
+                  "change_pct_prior_gross": 13.5332,
                   "crowd_bias": "bullish",
                   "contrarian_bias": "bearish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -453100,15 +453101,15 @@
                 },
                 "futures_long": {
                   "field": "future_index_long",
-                  "change": 224,
-                  "current_gross": 172971,
-                  "previous_gross": 172747,
-                  "change_pct_prior_gross": 0.1297,
+                  "change": -1711,
+                  "current_gross": 171260,
+                  "previous_gross": 172971,
+                  "change_pct_prior_gross": -0.9892,
                   "crowd_bias": "bullish",
                   "contrarian_bias": "bearish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -453116,15 +453117,15 @@
                 },
                 "futures_short": {
                   "field": "future_index_short",
-                  "change": 1417,
-                  "current_gross": 57631,
-                  "previous_gross": 56214,
-                  "change_pct_prior_gross": 2.5207,
+                  "change": 1221,
+                  "current_gross": 58852,
+                  "previous_gross": 57631,
+                  "change_pct_prior_gross": 2.1187,
                   "crowd_bias": "bearish",
                   "contrarian_bias": "bullish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -453136,26 +453137,26 @@
                 "futures": "Withheld: market-wide CLIENT futures directional holdout results do not establish a robust edge."
               },
               "client_ce_pe_diagnostic": {
-                "score": -2.1621,
+                "score": -0.5308,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "weight": 23.08,
                 "included": true,
                 "scope": "shared market-wide CLIENT aggregate; same component on NIFTY, SENSEX and BANKNIFTY; not index-specific",
                 "method": "10 × [(CE Long − CE Short) + (PE Short − PE Long)] ÷ sum(abs(all four CE/PE changes)); CE Buy + PE Sell bullish; clamp −10..+10",
                 "validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
                 "directional_reading": "bearish_client_positioning",
-                "call_net_change": -223760.0,
-                "put_net_change": -42669.0,
-                "combined_net_change": -266429.0,
-                "gross_absolute_change": 1232275.0,
+                "call_net_change": -43521.0,
+                "put_net_change": -68157.0,
+                "combined_net_change": -111678.0,
+                "gross_absolute_change": 2104002.0,
                 "evidence_fields": [
                   "ce_long",
                   "ce_short",
                   "pe_long",
                   "pe_short"
                 ],
-                "previous_source_date": "2026-12-30",
+                "previous_source_date": "2026-12-31",
                 "not_index_specific": true,
                 "not_validated_predictor": true
               },
@@ -453164,7 +453165,7 @@
             },
             "final": {
               "status": "available",
-              "score": 0.5,
+              "score": 0.34,
               "included_components": [
                 "news"
               ],
@@ -453175,66 +453176,66 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": 1.5,
-          "experimental_news_score": 0.5,
-          "experimental_score": 0.5,
+          "headline_score": 1.1,
+          "experimental_news_score": 0.3,
+          "experimental_score": 0.3,
           "experimental_score_mode": "shadow_news24h_dedup_only",
-          "experimental_headline_count": 3,
-          "experimental_excluded_old_or_unknown": 8,
+          "experimental_headline_count": 4,
+          "experimental_excluded_old_or_unknown": 7,
           "experimental_excluded_cross_index_duplicates": 1,
           "headline_count": 12,
           "headlines": [
             {
+              "title": "No stock market high for over 2 years: Will Sensex finally break the bear grip to hit 1 lakh in 2027?",
+              "source": "The Times of India",
+              "score": 0,
+              "age_hours": 1.2
+            },
+            {
               "title": "Dalal Street starts 2027 on cautious note! Sensex, Nifty end first session in red",
               "source": "India Today",
               "score": 0,
-              "age_hours": 4.3
+              "age_hours": 4.9
             },
             {
               "title": "Stock market 2027 predictions, outlook: Nifty, Sensex forecast by Jefferies, Nomura, JPMorgan, Macquarie, ICICI Direct",
               "source": "Livemint",
               "score": 0,
-              "age_hours": 12.3
+              "age_hours": 13.0
             },
             {
               "title": "Stock market outlook today, Jan 1: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty cues",
               "source": "Livemint",
               "score": 0,
-              "age_hours": 13.9
+              "age_hours": 14.5
             },
             {
               "title": "Sensex Surges Over 700 Points as Indian Markets End 2026 on a Positive Note",
               "source": "INDIA New England News",
               "score": 2,
-              "age_hours": 22.3
+              "age_hours": 22.9
             },
             {
               "title": "Sensex, Nifty end 2026 in red after first annual fall in 11 years: What drove markets and what lies ahead",
               "source": "The Times of India",
               "score": -1,
-              "age_hours": 26.3
+              "age_hours": 26.9
             },
             {
               "title": "Sensex Today Rallies 703 Points | Nifty Above 25,300 | 4 Reasons Why Indian Share Markets Are Rising",
               "source": "Equitymaster",
               "score": 2,
-              "age_hours": 28.6
+              "age_hours": 29.2
             },
             {
               "title": "India-US Trade Deal Fails to Lift Sensex and Nifty Despite Tariff Relief and $500 Billion Trade Target",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 415.2
-            },
-            {
-              "title": "Sensex, Nifty turn flat after falling in early trade",
-              "source": "The Hindu",
-              "score": -1,
-              "age_hours": 511.2
+              "age_hours": 415.9
             }
           ],
-          "client_retail_adjustment": 0.48,
-          "published_score": 1.5,
+          "client_retail_adjustment": 0.34,
+          "published_score": 1.1,
           "published_score_mode": "news_only"
         },
         "BANKNIFTY": {
@@ -453268,7 +453269,7 @@
                 "source_date": "2027-01-01",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2027-01-01T15:12Z",
+                "observed_at": "2027-01-01T15:51Z",
                 "newest_headline_published_at": "2027-01-01T13:00:46Z",
                 "oldest_headline_published_at": "2027-01-01T04:28:30Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
@@ -453284,7 +453285,7 @@
                   "scanx.trade"
                 ],
                 "query": "\"Bank Nifty\" OR Nifty Bank index OR banking index India",
-                "newest_headline_age_h": 2.2,
+                "newest_headline_age_h": 2.85,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; cross-index duplicates excluded"
               }
@@ -453386,9 +453387,9 @@
                 "validation_status": "VALIDATION_PENDING",
                 "upstream_eligible": false,
                 "upstream_validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
-                "score": -2.1621,
+                "score": -0.5308,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "observations": 1,
                 "withheld_reason": "Exploratory Research Score में शामिल; prospective validation अभी बाकी है।",
                 "display_only": false,
@@ -453407,9 +453408,9 @@
                 "validation_status": "VALIDATION_PENDING",
                 "upstream_eligible": false,
                 "upstream_validation_status": "DIAGNOSTIC_ONLY",
-                "score": -0.0521,
+                "score": -0.1271,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "observations": 1,
                 "withheld_reason": "Exploratory Research Score में शामिल; prospective validation अभी बाकी है।",
                 "display_only": true,
@@ -453503,7 +453504,7 @@
               },
               "exploratory_score": {
                 "status": "exploratory",
-                "score": -1.08,
+                "score": -0.64,
                 "research_only": true,
                 "validation_status": "NOT_VALIDATED",
                 "label": "EXPLORATORY · UNVALIDATED · EDUCATIONAL ONLY",
@@ -453532,10 +453533,10 @@
                     "method": "प्रत्येक सत्र: 10 × (nearest-expiry PE OI − CE OI) ÷ (PE OI + CE OI); उपलब्ध सत्रों का औसत"
                   },
                   "client_ce_pe": {
-                    "score": -2.1621,
+                    "score": -0.5308,
                     "weight": 1.1,
                     "source": "NSE official participant-wise OI",
-                    "source_date": "2026-12-31",
+                    "source_date": "2027-01-01",
                     "observations": 1,
                     "validation_status": "NOT_VALIDATED",
                     "scope": "shared market-wide CLIENT aggregate; same component on NIFTY, SENSEX and BANKNIFTY; not index-specific",
@@ -453543,10 +453544,10 @@
                     "method": "10 × [(CE Long − CE Short) + (PE Short − PE Long)] ÷ sum(abs(all four CE/PE changes)); CE Buy + PE Sell bullish; clamp −10..+10"
                   },
                   "client_futures": {
-                    "score": -0.0521,
+                    "score": -0.1271,
                     "weight": 1.0,
                     "source": "NSE official participant-wise OI",
-                    "source_date": "2026-12-31",
+                    "source_date": "2027-01-01",
                     "observations": 1,
                     "validation_status": "NOT_VALIDATED",
                     "scope": "shared market-wide CLIENT Index Futures; not index-specific",
@@ -454106,9 +454107,9 @@
                 "applicable": true,
                 "included": false,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "scope": "shared market-wide CLIENT aggregate; not index-specific",
-                "diagnostic_score": -2.1621,
+                "diagnostic_score": -0.5308,
                 "directional_reading": "bearish_client_positioning",
                 "validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
                 "reason": "चारों CLIENT CE/PE बदलाव उपलब्ध हैं और diagnostic score दिखाया गया है, लेकिन यह market-wide aggregate है और predictive holdout validation pending है; इसलिए NIFTY/SENSEX/BANKNIFTY के per-index provisional Final से बाहर।"
@@ -454117,7 +454118,7 @@
                 "applicable": true,
                 "included": false,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "scope": "shared market-wide CLIENT Futures aggregate; not index-specific",
                 "validation_status": "validation_failed",
                 "reason": "14 सत्र पूरे हुए, लेकिन सभी तीनों indices में 60% hit-rate, 95% Wilson lower bound >50% और कम-से-कम 4 bullish + 4 bearish signals की शर्त एक साथ पूरी नहीं हुई।"
@@ -454146,35 +454147,35 @@
             "client_market_context": {
               "available": true,
               "source": "NSE official participant-wise OI",
-              "source_date": "2026-12-31",
-              "previous_date": "2026-12-30",
+              "source_date": "2027-01-01",
+              "previous_date": "2026-12-31",
               "scope": "NSE participant-wise market-wide Index F&O aggregate; not index-specific",
               "included_in_asset_final": false,
               "reason": null,
               "ce_build_up": {
-                "call_long_change": -132657,
-                "call_short_change": 91103
+                "call_long_change": 593080,
+                "call_short_change": 636601
               },
               "pe_build_up": {
-                "put_long_change": 525592,
-                "put_short_change": 482923
+                "put_long_change": 471239,
+                "put_short_change": 403082
               },
               "client_index_futures": {
-                "long_change": 224,
-                "short_change": 1417
+                "long_change": -1711,
+                "short_change": 1221
               },
               "evidence_components": {
                 "ce_long": {
                   "field": "index_call_long",
-                  "change": -132657,
-                  "current_gross": 3248290,
-                  "previous_gross": 3380947,
-                  "change_pct_prior_gross": -3.9237,
+                  "change": 593080,
+                  "current_gross": 3841370,
+                  "previous_gross": 3248290,
+                  "change_pct_prior_gross": 18.2582,
                   "crowd_bias": "bullish",
                   "contrarian_bias": "bearish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -454182,15 +454183,15 @@
                 },
                 "ce_short": {
                   "field": "index_call_short",
-                  "change": 91103,
-                  "current_gross": 3150723,
-                  "previous_gross": 3059620,
-                  "change_pct_prior_gross": 2.9776,
+                  "change": 636601,
+                  "current_gross": 3787324,
+                  "previous_gross": 3150723,
+                  "change_pct_prior_gross": 20.2049,
                   "crowd_bias": "bearish",
                   "contrarian_bias": "bullish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -454198,15 +454199,15 @@
                 },
                 "pe_long": {
                   "field": "index_put_long",
-                  "change": 525592,
-                  "current_gross": 2532554,
-                  "previous_gross": 2006962,
-                  "change_pct_prior_gross": 26.1884,
+                  "change": 471239,
+                  "current_gross": 3003793,
+                  "previous_gross": 2532554,
+                  "change_pct_prior_gross": 18.6073,
                   "crowd_bias": "bearish",
                   "contrarian_bias": "bullish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -454214,15 +454215,15 @@
                 },
                 "pe_short": {
                   "field": "index_put_short",
-                  "change": 482923,
-                  "current_gross": 2978468,
-                  "previous_gross": 2495545,
-                  "change_pct_prior_gross": 19.3514,
+                  "change": 403082,
+                  "current_gross": 3381550,
+                  "previous_gross": 2978468,
+                  "change_pct_prior_gross": 13.5332,
                   "crowd_bias": "bullish",
                   "contrarian_bias": "bearish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -454230,15 +454231,15 @@
                 },
                 "futures_long": {
                   "field": "future_index_long",
-                  "change": 224,
-                  "current_gross": 172971,
-                  "previous_gross": 172747,
-                  "change_pct_prior_gross": 0.1297,
+                  "change": -1711,
+                  "current_gross": 171260,
+                  "previous_gross": 172971,
+                  "change_pct_prior_gross": -0.9892,
                   "crowd_bias": "bullish",
                   "contrarian_bias": "bearish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -454246,15 +454247,15 @@
                 },
                 "futures_short": {
                   "field": "future_index_short",
-                  "change": 1417,
-                  "current_gross": 57631,
-                  "previous_gross": 56214,
-                  "change_pct_prior_gross": 2.5207,
+                  "change": 1221,
+                  "current_gross": 58852,
+                  "previous_gross": 57631,
+                  "change_pct_prior_gross": 2.1187,
                   "crowd_bias": "bearish",
                   "contrarian_bias": "bullish",
                   "source": "NSE official participant-wise OI",
-                  "source_date": "2026-12-31",
-                  "previous_source_date": "2026-12-30",
+                  "source_date": "2027-01-01",
+                  "previous_source_date": "2026-12-31",
                   "included_in_asset_final": false,
                   "score": null,
                   "score_status": "withheld_unvalidated",
@@ -454266,26 +454267,26 @@
                 "futures": "Withheld: market-wide CLIENT futures directional holdout results do not establish a robust edge."
               },
               "client_ce_pe_diagnostic": {
-                "score": -2.1621,
+                "score": -0.5308,
                 "source": "NSE official participant-wise OI",
-                "source_date": "2026-12-31",
+                "source_date": "2027-01-01",
                 "weight": 23.08,
                 "included": true,
                 "scope": "shared market-wide CLIENT aggregate; same component on NIFTY, SENSEX and BANKNIFTY; not index-specific",
                 "method": "10 × [(CE Long − CE Short) + (PE Short − PE Long)] ÷ sum(abs(all four CE/PE changes)); CE Buy + PE Sell bullish; clamp −10..+10",
                 "validation_status": "PROVISIONAL_DIAGNOSTIC · quantity-based; predictive holdout validation pending",
                 "directional_reading": "bearish_client_positioning",
-                "call_net_change": -223760.0,
-                "put_net_change": -42669.0,
-                "combined_net_change": -266429.0,
-                "gross_absolute_change": 1232275.0,
+                "call_net_change": -43521.0,
+                "put_net_change": -68157.0,
+                "combined_net_change": -111678.0,
+                "gross_absolute_change": 2104002.0,
                 "evidence_fields": [
                   "ce_long",
                   "ce_short",
                   "pe_long",
                   "pe_short"
                 ],
-                "previous_source_date": "2026-12-30",
+                "previous_source_date": "2026-12-31",
                 "not_index_specific": true,
                 "not_validated_predictor": true
               },
@@ -454305,7 +454306,7 @@
             },
             "formula": "sum(component_score × user-approved provisional_weight) / sum(weights of available provisional components)"
           },
-          "headline_score": -3.0,
+          "headline_score": -3.4,
           "experimental_news_score": -0.6,
           "experimental_score": -0.6,
           "experimental_score_mode": "shadow_news24h_dedup_only",
@@ -454318,53 +454319,53 @@
               "title": "Multi Commodity Exchange Silver fell 35.5% versus Nifty 50 in 2026",
               "source": "Multibagg AI",
               "score": -1,
-              "age_hours": 2.2
+              "age_hours": 2.8
             },
             {
               "title": "Nifty Ends Marginally Lower; Auto Stocks Shine on Strong December Sales",
               "source": "scanx.trade",
               "score": -1,
-              "age_hours": 4.7
+              "age_hours": 5.3
             },
             {
               "title": "Sensex, Nifty fall for third straight week as markets begin 2027 on a weak note",
               "source": "IndiaIPO",
               "score": -1,
-              "age_hours": 4.6
+              "age_hours": 5.3
             },
             {
               "title": "Navi Mutual Fund has declared change in the fund managers of its few schemes",
               "source": "Value Research",
               "score": 0,
-              "age_hours": 6.3
+              "age_hours": 6.9
             },
             {
               "title": "Nifty 50 Slips Below 25,300; PSU Bank Index Falls 1.05 Per Cent, Delhivery Plunges 7 Per Cent",
               "source": "Dalal Street Investment Journal",
               "score": -4,
-              "age_hours": 6.2
+              "age_hours": 6.9
             },
             {
               "title": "NSE to introduce corporate bond index futures on Bharat Bond Index",
               "source": "Business Standard",
               "score": 0,
-              "age_hours": 7.0
+              "age_hours": 7.6
             },
             {
               "title": "Mid Market Update: Nifty Dips as Auto Stocks Shine Amid Broad Weakness",
               "source": "scanx.trade",
               "score": -1,
-              "age_hours": 8.6
+              "age_hours": 9.2
             },
             {
               "title": "Bank Nifty rises 450 pts from day's low to trade near 62,850: What lies ahead for sectoral index?",
               "source": "Moneycontrol.com",
               "score": 1,
-              "age_hours": 8.7
+              "age_hours": 9.4
             }
           ],
-          "client_retail_adjustment": 0.48,
-          "published_score": -3.0,
+          "client_retail_adjustment": 0.34,
+          "published_score": -3.4,
           "published_score_mode": "news_only"
         }
       },
@@ -454375,8 +454376,8 @@
           "close_valid": false,
           "price_source": "MCX GOLD quote पुराना है — नया भाव उपलब्ध नहीं",
           "day_change_pct": null,
-          "headline_score": -0.3,
-          "published_score": -0.3,
+          "headline_score": -0.4,
+          "published_score": -0.4,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -454396,27 +454397,28 @@
             },
             "components": {
               "news": {
-                "score": -0.25,
+                "score": -0.26,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2027-01-01",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2027-01-01T15:12Z",
-                "newest_headline_published_at": "2027-01-01T13:30:00Z",
-                "oldest_headline_published_at": "2027-01-01T04:15:09Z",
+                "observed_at": "2027-01-01T15:51Z",
+                "newest_headline_published_at": "2027-01-01T10:30:27Z",
+                "oldest_headline_published_at": "2026-12-31T17:10:57Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-                "evidence_count": 7,
+                "evidence_count": 9,
                 "publishers": [
                   "BusinessLine",
+                  "DT Next",
                   "KalingaTV",
+                  "Kitco",
                   "Livemint",
                   "Mining.com",
                   "The Economic Times",
-                  "The Financial Express",
-                  "The Times of India"
+                  "The Financial Express"
                 ],
                 "query": "gold price",
-                "newest_headline_age_h": 1.71,
+                "newest_headline_age_h": 5.35,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -454646,7 +454648,7 @@
             "client_market_context": null,
             "final": {
               "status": "available",
-              "score": -0.25,
+              "score": -0.26,
               "included_components": [
                 "news"
               ],
@@ -454674,52 +454676,52 @@
           "headline_count": 12,
           "headlines": [
             {
-              "title": "Gold, Silver Rate Today Live Updates (January 1, 2026): Gold and silver face a crucial 2027 as investors await a recovery after a bruising year",
-              "source": "The Times of India",
-              "score": 0,
-              "age_hours": 1.7
-            },
-            {
               "title": "Gold price dip spurs buying in India and China",
               "source": "Mining.com",
               "score": 0,
-              "age_hours": 4.7
+              "age_hours": 5.4
             },
             {
               "title": "Gold, silver end 2026 with deep losses; prices open flat in India on New Year’s Day",
               "source": "The Financial Express",
               "score": -1,
-              "age_hours": 6.9
+              "age_hours": 7.6
             },
             {
               "title": "Gold Rate Today January 1: Check latest Gold prices in Coimbatore, Nagpur, Visakhapatnam, Surat, Jaipur, Lucknow, Chandigarh & Other Cities",
               "source": "BusinessLine",
               "score": 0,
-              "age_hours": 7.2
+              "age_hours": 7.8
             },
             {
               "title": "Gold rate today Noida, Greater Noida 1st Jan 2027: 22 carat, 24 carat, 18 carat price per 10 grams Tanishq",
               "source": "Livemint",
               "score": 0,
-              "age_hours": 7.9
+              "age_hours": 8.5
+            },
+            {
+              "title": "Chennai gold price falls by Rs 120 per sovereign on January 1, 2027; check today's gold, silver rate",
+              "source": "DT Next",
+              "score": -1,
+              "age_hours": 10.5
             },
             {
               "title": "Gold rate today (January 1, 2027): Check 24k, 22k, 20k and 18k gold jewellery prices from IBJA, Malabar Go",
               "source": "The Economic Times",
               "score": 0,
-              "age_hours": 10.5
+              "age_hours": 11.1
             },
             {
               "title": "Gold prices fall on New Year 2027: Check latest rates in Bhubaneswar and other cities",
               "source": "KalingaTV",
               "score": -1,
-              "age_hours": 11.0
+              "age_hours": 11.6
             },
             {
-              "title": "Gold price outlook 2027: Is a recovery possible amid hawkish US Fed signals, or should investors brace for more losses?",
+              "title": "New Year gold rates: Tanishq vs Malabar vs Kalyan vs Joyalukkas; check 22k gold prices in your city on 1 January 2027",
               "source": "Livemint",
-              "score": -1,
-              "age_hours": 26.3
+              "score": 0,
+              "age_hours": 13.4
             }
           ]
         },
@@ -454729,8 +454731,8 @@
           "close_valid": false,
           "price_source": "MCX SILVER quote पुराना है — नया भाव उपलब्ध नहीं",
           "day_change_pct": null,
-          "headline_score": -1.3,
-          "published_score": -1.3,
+          "headline_score": -1.6,
+          "published_score": -1.6,
           "component_breakdown": {
             "version": 1,
             "scope": "per-asset provisional score with shared market-wide CLIENT CE/PE; published PDMP score is unchanged",
@@ -454750,18 +454752,17 @@
             },
             "components": {
               "news": {
-                "score": -0.14,
+                "score": -0.17,
                 "source": "Google News RSS · asset-specific card query",
                 "source_date": "2027-01-01",
                 "weight": 40.0,
                 "included": true,
-                "observed_at": "2027-01-01T15:12Z",
-                "newest_headline_published_at": "2027-01-01T13:30:00Z",
+                "observed_at": "2027-01-01T15:51Z",
+                "newest_headline_published_at": "2027-01-01T15:30:00Z",
                 "oldest_headline_published_at": "2026-12-31T22:02:15Z",
                 "source_date_basis": "newest eligible publisher timestamp converted to IST; observed_at is scan time",
-                "evidence_count": 6,
+                "evidence_count": 5,
                 "publishers": [
-                  "Dalal Street Investment Journal",
                   "Kitco",
                   "Kotak Neo",
                   "Open Magazine",
@@ -454769,7 +454770,7 @@
                   "The Times of India"
                 ],
                 "query": "silver price",
-                "newest_headline_age_h": 1.71,
+                "newest_headline_age_h": 0.36,
                 "method": "source-weighted, recency-weighted mean of headline sentiment points; clamped to -10..+10; shadow calibration pending",
                 "note": "24h timestamped headlines; asset-specific card query"
               }
@@ -454999,7 +455000,7 @@
             "client_market_context": null,
             "final": {
               "status": "available",
-              "score": -0.14,
+              "score": -0.17,
               "included_components": [
                 "news"
               ],
@@ -455030,167 +455031,167 @@
               "title": "Gold, Silver Rate Today Live Updates (January 1, 2026): Gold and silver face a crucial 2027 as investors await a recovery after a bruising year",
               "source": "The Times of India",
               "score": 0,
-              "age_hours": 1.7
+              "age_hours": 0.4
             },
             {
               "title": "EXPLAINED | Silver Prices Fell ₹84,000 a Kg in 2026. Will They Recover in 2027?",
               "source": "Open Magazine",
               "score": -1,
-              "age_hours": 3.0
+              "age_hours": 3.7
             },
             {
               "title": "Silver Rate Today in Sitapur (01 Jan 2027)",
               "source": "Kotak Neo",
               "score": 0,
-              "age_hours": 4.4
+              "age_hours": 5.1
             },
             {
               "title": "Gold, silver end 2026 with deep losses; prices open flat in India on New Year’s Day",
               "source": "The Financial Express",
               "score": -1,
-              "age_hours": 6.9
-            },
-            {
-              "title": "Silver Rate Today: Coin Vs Silver Bar Vs Jewellery Prices In Bengaluru, Chennai, Mumbai, Pune, Delhi, Hyderabad And Kochi",
-              "source": "Dalal Street Investment Journal",
-              "score": 0,
-              "age_hours": 10.4
+              "age_hours": 7.6
             },
             {
               "title": "Over 50% of retail investors see silver prices above $60/oz in 2027, experts predict silver in top spot once rally resumes",
               "source": "Kitco",
               "score": 2,
-              "age_hours": 17.2
+              "age_hours": 17.8
             },
             {
-              "title": "Silver Price Forecast: XAG/USD attempts to establish a base near $40",
-              "source": "FXStreet",
+              "title": "Gold, silver price outlook 2027: Precious metals eye $4,500 as weaker dollar and Fed policy offer support",
+              "source": "Livemint",
               "score": 0,
-              "age_hours": 26.4
+              "age_hours": 27.0
             },
             {
-              "title": "Silver Price Outlook 2027: Volatility to continue, but how much can prices fall? ICICI Direct explains",
-              "source": "Zee Business",
-              "score": -1,
-              "age_hours": 26.4
+              "title": "Gold (XAUUSD) & Silver Price Forecast: Weak 7-Year Auction, Can Gold Clear $3,618?",
+              "source": "FXEmpire",
+              "score": 0,
+              "age_hours": 33.6
+            },
+            {
+              "title": "Chennai Bullion Rates: Gold & Silver Prices Dec 31",
+              "source": "Rediff MoneyWiz",
+              "score": 0,
+              "age_hours": 35.3
             }
           ]
         }
       },
       "participant_oi": {
-        "date": "2026-12-31",
+        "date": "2027-01-01",
         "source": "NSE official participant-wise OI",
         "scope": "F&O participant totals; stock F&O is aggregate, not per individual stock",
         "changes": {
           "ok": true,
-          "prev_date": "2026-12-30",
+          "prev_date": "2026-12-31",
           "by_group": {
             "FII": {
-              "future_index_long": 1742,
-              "future_index_short": 10618,
-              "index_call_long": 46367,
-              "index_call_short": -3993,
-              "index_put_long": 43540,
-              "index_put_short": 85561
+              "future_index_long": 568,
+              "future_index_short": 2441,
+              "index_call_long": 21402,
+              "index_call_short": 2882,
+              "index_put_long": -14812,
+              "index_put_short": 54782
             },
             "DII": {
-              "future_index_long": 381,
-              "future_index_short": -2487,
-              "index_call_long": 700,
-              "index_call_short": 400,
-              "index_put_long": 7230,
-              "index_put_short": -50
+              "future_index_long": 515,
+              "future_index_short": 0,
+              "index_call_long": 150,
+              "index_call_short": 170,
+              "index_put_long": 377,
+              "index_put_short": 250
             },
             "PRO": {
-              "future_index_long": -180,
-              "future_index_short": -7381,
-              "index_call_long": -15566,
-              "index_call_short": -188666,
-              "index_put_long": 74965,
-              "index_put_short": 82892
+              "future_index_long": -58,
+              "future_index_short": -4348,
+              "index_call_long": 12338,
+              "index_call_short": -12683,
+              "index_put_long": 118649,
+              "index_put_short": 117339
             },
             "CLIENT": {
-              "future_index_long": 224,
-              "future_index_short": 1417,
-              "index_call_long": -132657,
-              "index_call_short": 91103,
-              "index_put_long": 525592,
-              "index_put_short": 482923
+              "future_index_long": -1711,
+              "future_index_short": 1221,
+              "index_call_long": 593080,
+              "index_call_short": 636601,
+              "index_put_long": 471239,
+              "index_put_short": 403082
             }
           }
         },
         "participants": {
           "CLIENT": {
-            "future_index_long": 172971,
-            "future_index_short": 57631,
-            "index_call_long": 3248290,
-            "index_call_short": 3150723,
-            "index_put_long": 2532554,
-            "index_put_short": 2978468,
-            "future_stock_long": 3253504,
-            "future_stock_short": 219343,
-            "stock_call_long": 1244044,
-            "stock_call_short": 776996,
-            "stock_put_long": 551980,
-            "stock_put_short": 761440,
-            "future_index_net": 115340,
-            "index_call_net": 97567,
-            "index_put_net": -445914,
-            "future_stock_net": 3034161
+            "future_index_long": 171260,
+            "future_index_short": 58852,
+            "index_call_long": 3841370,
+            "index_call_short": 3787324,
+            "index_put_long": 3003793,
+            "index_put_short": 3381550,
+            "future_stock_long": 3258528,
+            "future_stock_short": 227523,
+            "stock_call_long": 1385240,
+            "stock_call_short": 840778,
+            "stock_put_long": 588275,
+            "stock_put_short": 800695,
+            "future_index_net": 112408,
+            "index_call_net": 54046,
+            "index_put_net": -377757,
+            "future_stock_net": 3031005
           },
           "DII": {
-            "future_index_long": 36917,
+            "future_index_long": 37432,
             "future_index_short": 26166,
-            "index_call_long": 8396,
-            "index_call_short": 1578,
-            "index_put_long": 50971,
-            "index_put_short": 390,
-            "future_stock_long": 280794,
-            "future_stock_short": 4451988,
-            "stock_call_long": 933,
-            "stock_call_short": 283749,
-            "stock_put_long": 50061,
-            "stock_put_short": 16458,
-            "future_index_net": 10751,
-            "index_call_net": 6818,
-            "index_put_net": 50581,
-            "future_stock_net": -4171194
+            "index_call_long": 8546,
+            "index_call_short": 1748,
+            "index_put_long": 51348,
+            "index_put_short": 640,
+            "future_stock_long": 285222,
+            "future_stock_short": 4443222,
+            "stock_call_long": 945,
+            "stock_call_short": 333905,
+            "stock_put_long": 49392,
+            "stock_put_short": 17494,
+            "future_index_net": 11266,
+            "index_call_net": 6798,
+            "index_put_net": 50708,
+            "future_stock_net": -4158000
           },
           "FII": {
-            "future_index_long": 36515,
-            "future_index_short": 136004,
-            "index_call_long": 481700,
-            "index_call_short": 685113,
-            "index_put_long": 723421,
-            "index_put_short": 427290,
-            "future_stock_long": 3398549,
-            "future_stock_short": 2682252,
-            "stock_call_long": 139753,
-            "stock_call_short": 154496,
-            "stock_put_long": 142518,
-            "stock_put_short": 113646,
-            "future_index_net": -99489,
-            "index_call_net": -203413,
-            "index_put_net": 296131,
-            "future_stock_net": 716297
+            "future_index_long": 37083,
+            "future_index_short": 138445,
+            "index_call_long": 503102,
+            "index_call_short": 687995,
+            "index_put_long": 708609,
+            "index_put_short": 482072,
+            "future_stock_long": 3401661,
+            "future_stock_short": 2689186,
+            "stock_call_long": 150884,
+            "stock_call_short": 172727,
+            "stock_put_long": 152416,
+            "stock_put_short": 128956,
+            "future_index_net": -101362,
+            "index_call_net": -184893,
+            "index_put_net": 226537,
+            "future_stock_net": 712475
           },
           "PRO": {
-            "future_index_long": 22469,
-            "future_index_short": 49071,
-            "index_call_long": 885410,
-            "index_call_short": 786381,
-            "index_put_long": 769793,
-            "index_put_short": 670590,
-            "future_stock_long": 744969,
-            "future_stock_short": 324233,
-            "stock_call_long": 654018,
-            "stock_call_short": 823507,
-            "stock_put_long": 713300,
-            "stock_put_short": 566315,
-            "future_index_net": -26602,
-            "index_call_net": 99029,
-            "index_put_net": 99203,
-            "future_stock_net": 420736
+            "future_index_long": 22411,
+            "future_index_short": 44723,
+            "index_call_long": 897748,
+            "index_call_short": 773698,
+            "index_put_long": 888442,
+            "index_put_short": 787929,
+            "future_stock_long": 742303,
+            "future_stock_short": 327783,
+            "stock_call_long": 692359,
+            "stock_call_short": 882018,
+            "stock_put_long": 739532,
+            "stock_put_short": 582470,
+            "future_index_net": -22312,
+            "index_call_net": 124050,
+            "index_put_net": 100513,
+            "future_stock_net": 414520
           }
         }
       },
@@ -455212,10 +455213,10 @@
         "client_included": false,
         "client_diagnostic_only": true,
         "client_diagnostic_available": true,
-        "client_adjustment_diagnostic": 0.48,
+        "client_adjustment_diagnostic": 0.34,
         "client_excluded_reason": "NSE participant OI has not demonstrated a validated out-of-sample predictive edge; it remains diagnostic only."
       }
     }
   ],
-  "updated_at": "2027-01-01T15:12Z"
+  "updated_at": "2027-01-01T15:51Z"
 }
