@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "description": "Daily extreme crowd events and scan-time index quote evidence; research only",
-  "updated_at": "2027-01-01T03:46:00+00:00",
+  "updated_at": "2027-01-01T04:01:00+00:00",
   "events": [
     {
       "event_key": "2026-10-20|legacy|EXTREME_BEARISH",
@@ -94938,6 +94938,48 @@
       "price": 62611.5,
       "price_as_of": "01/01/2027",
       "price_time": "09:16 AM IST",
+      "quote_market_date": "2027-01-01",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2027-01-01T04:01:00+00:00",
+      "scan_market_date": "2027-01-01",
+      "market_date": "2027-01-01",
+      "index": "NIFTY",
+      "price": 25199.7,
+      "price_as_of": "01/01/2027",
+      "price_time": "09:30 AM IST",
+      "quote_market_date": "2027-01-01",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "NSE India allIndices API",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2027-01-01T04:01:00+00:00",
+      "scan_market_date": "2027-01-01",
+      "market_date": "2027-01-01",
+      "index": "SENSEX",
+      "price": 81995.81,
+      "price_as_of": "01/01/2027",
+      "price_time": "09:30 AM IST",
+      "quote_market_date": "2027-01-01",
+      "quote_kind": "intraday_or_unknown",
+      "price_source": "BSE",
+      "quote_timestamp_utc": null,
+      "intraday_eligible": false
+    },
+    {
+      "captured_at_utc": "2027-01-01T04:01:00+00:00",
+      "scan_market_date": "2027-01-01",
+      "market_date": "2027-01-01",
+      "index": "BANKNIFTY",
+      "price": 62688.35,
+      "price_as_of": "01/01/2027",
+      "price_time": "09:30 AM IST",
       "quote_market_date": "2027-01-01",
       "quote_kind": "intraday_or_unknown",
       "price_source": "NSE India allIndices API",
