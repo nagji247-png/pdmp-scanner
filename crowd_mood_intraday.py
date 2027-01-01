@@ -78,6 +78,7 @@ def _quote(item):
 def update_archive(archive, result, captured_at=None):
     archive = archive if isinstance(archive, dict) else {}
     events = list(archive.get("events") or [])
+    trend_readings = list(archive.get("trend_readings") or [])
     snapshots = list(archive.get("price_snapshots") or [])
     captured = _parse_stamp(captured_at or result.get("updated"))
     if captured is None:
@@ -86,6 +87,27 @@ def update_archive(archive, result, captured_at=None):
     trends = result.get("trends") or {}
     mood, share = classify_mood(trends)
     source_time = _parse_stamp(trends.get("source_data_time") or trends.get("as_of"))
+    # Preserve every valid fresh directional class for matched research controls.
+    # This uses the already-collected scan payload; it performs no provider call.
+    if mood and source_time:
+        basis = str(trends.get("today_basis") or "")
+        reading_key = "|".join((market_date, basis, source_time.isoformat()))
+        if not any(x.get("reading_key") == reading_key for x in trend_readings):
+            trend_readings.append({
+                "reading_key": reading_key,
+                "market_date": market_date,
+                "captured_at_utc": captured.isoformat(),
+                "trends_source_timestamp_utc": source_time.isoformat(),
+                "basis": basis,
+                "bull_pct": float(trends["bull_score_pct"]),
+                "bear_pct": float(trends["bear_score_pct"]),
+                "neutral_pct": float(trends["neutral_score_pct"]),
+                "directional_bull_share_pct": share,
+                "mood": mood,
+                "mood_source": "fresh_google_trends",
+                "index_scope": list(INDEXES),
+                "research_only": True,
+            })
     if mood in ("EXTREME_BULLISH", "EXTREME_BEARISH") and source_time:
         key = market_date + "|" + mood
         if not any(x.get("event_key") == key for x in events):
@@ -138,8 +160,9 @@ def update_archive(archive, result, captured_at=None):
         known_bars.add(bar.get("end"))
     archived_bars.sort(key=lambda x: str(x.get("end") or ""))
     archived_bars = archived_bars[-4000:]
-    archive.update({"schema_version": 1, "description": "Daily extreme crowd events and scan-time index quote evidence; research only",
+    archive.update({"schema_version": 2, "description": "Research-only crowd readings, extreme events, index quotes and intraday bars",
         "updated_at": captured.isoformat(), "events": [x for x in events if recent(x)][-400:],
+        "trend_readings": [x for x in trend_readings if recent(x)][-2000:],
         "price_snapshots": [x for x in snapshots if recent(x)][-14400:],
         "intraday_30m_bars": archived_bars})
     return archive
