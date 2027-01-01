@@ -108,7 +108,7 @@ def update_archive(archive, result, captured_at=None):
                 "index_scope": list(INDEXES),
                 "research_only": True,
             })
-    if mood in ("EXTREME_BULLISH", "EXTREME_BEARISH") and source_time:
+    if mood in ("EXTREME_BULLISH", "EXTREME_BEARISH") and source_time and source_time <= captured:
         key = market_date + "|" + mood
         if not any(x.get("event_key") == key for x in events):
             events.append({"event_key": key, "market_date": market_date,
