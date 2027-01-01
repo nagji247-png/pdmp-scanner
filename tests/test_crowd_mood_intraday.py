@@ -164,5 +164,21 @@ class CrowdMoodArchiveTests(unittest.TestCase):
         self.assertEqual(result["horizon_coverage"], {"30": True, "60": True, "120": False, "240": False})
 
 
+
+    def test_alignment_rejects_naive_and_future_source_timestamps(self):
+        from crowd_mood_intraday import validate_trend_bar_alignment
+        bars = [{"index": "NIFTY", "start": "2026-11-12T03:45:00Z", "end": "2026-11-12T04:15:00Z"}]
+        naive = {"market_date": "2026-11-12", "trends_source_timestamp_utc": "2026-11-12T03:45:00"}
+        future = {"market_date": "2026-11-12", "trends_source_timestamp_utc": "2026-11-12T04:00:00Z", "captured_at_utc": "2026-11-12T03:55:00Z"}
+        self.assertEqual(validate_trend_bar_alignment(naive, bars)["reason"], "invalid_source_timestamp")
+        self.assertEqual(validate_trend_bar_alignment(future, bars)["reason"], "source_after_capture_timestamp")
+
+    def test_alignment_rejects_naive_capture_timestamp(self):
+        from crowd_mood_intraday import validate_trend_bar_alignment
+        reading = {"market_date": "2026-11-12", "trends_source_timestamp_utc": "2026-11-12T03:45:00Z", "captured_at_utc": "2026-11-12T03:50:00"}
+        bars = [{"index": "NIFTY", "start": "2026-11-12T03:45:00Z", "end": "2026-11-12T04:15:00Z"}]
+        self.assertEqual(validate_trend_bar_alignment(reading, bars)["reason"], "invalid_capture_timestamp")
+
+
 if __name__ == "__main__":
     unittest.main()
