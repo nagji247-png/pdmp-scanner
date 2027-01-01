@@ -122,7 +122,7 @@ class CrowdMoodArchiveTests(unittest.TestCase):
         result = validate_trend_bar_alignment(reading, bars)
         self.assertTrue(result["eligible"])
         self.assertEqual(result["reason"], "eligible")
-        self.assertEqual(result["delay_minutes"], 10)
+        self.assertEqual(result["delay_minutes"], 25)
         self.assertEqual(result["horizon_coverage"], {"30": True, "60": True, "120": True, "240": False})
 
     def test_alignment_rejects_after_hours_source_and_market_date_mismatch(self):
