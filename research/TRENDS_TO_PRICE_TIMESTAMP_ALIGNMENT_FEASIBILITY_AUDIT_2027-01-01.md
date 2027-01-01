@@ -44,7 +44,7 @@ Strict same-session forward-horizon coverage among those 10:
 | 120 minutes | 7 |
 | 240 minutes | 4 |
 
-The remaining 36 of 47 event rows are not eligible for this strict same-session intraday comparison: many source timestamps are outside regular market hours, some dates have no same-date bars, and some first bars are too far after the source reading. Do not roll those events into the next session's first bar and label the result a 30/60-minute response.
+The remaining 37 of 47 event rows are not eligible for this strict same-session intraday comparison: many source timestamps are outside regular market hours, some dates have no same-date bars, and some first bars are too far after the source reading. Do not roll those events into the next session's first bar and label the result a 30/60-minute response.
 
 ## 4. Why the old archive cannot support the intended comparison
 
