@@ -24,7 +24,7 @@ For each fresh event:
 4. Require the first eligible bar to start within 30 minutes of the source timestamp.
 5. Require the source timestamp and forward horizon to remain inside the same regular market session (09:15–15:30 IST).
 6. For the strict 30-minute series, require all consecutive bar-start intervals on that date to equal 30 minutes.
-7. Count a horizon only if an eligible bar end reaches the source timestamp plus that horizon before the same session closes.
+7. Anchor forward horizons to the first eligible bar's start (the first observable price-response entry point), not to the Trends source timestamp. Count a horizon only when a bar ends exactly at first eligible bar start + 30/60/120/240 minutes and before the same session closes.
 
 This is deliberately stricter than simply finding any later bar on the same calendar date. Events published after the close cannot be evaluated against the next session as if it were an immediate 30-minute response.
 
@@ -36,12 +36,12 @@ Of the 47 fresh extreme event rows:
 - One of those 11 dates had non-30-minute cadence and was excluded by the strict 30-minute gate.
 - **10 events pass the strict 30-minute timestamp/cadence gate.**
 
-Strict same-session forward-horizon coverage among those 10:
+Strict same-session forward-horizon coverage among those 10, recalculated with horizons anchored to the first eligible bar start:
 | Horizon | Events with eligible bar outcome |
 |---|---:|
 | 30 minutes | 10 |
 | 60 minutes | 10 |
-| 120 minutes | 7 |
+| 120 minutes | 9 |
 | 240 minutes | 4 |
 
 The remaining 37 of 47 event rows are not eligible for this strict same-session intraday comparison: many source timestamps are outside regular market hours, some dates have no same-date bars, and some first bars are too far after the source reading. Do not roll those events into the next session's first bar and label the result a 30/60-minute response.
@@ -73,7 +73,7 @@ Maintain separate exclusion counts for: after-hours, no same-date bars, first-ba
 
 For any future 7/14/22-day research window, report actual eligible observation counts rather than assuming the nominal number of calendar days supplies enough samples. Do not silently convert after-hours readings into next-session intraday events.
 
-## 6. Decision
+## 6. Automated validation prototype (research branch only)\n\nA pure helper, `validate_trend_bar_alignment`, and focused unit tests were added to `crowd_mood_intraday.py` and `tests/test_crowd_mood_intraday.py`. The helper performs no fetch, archive mutation, score change, or production write. It returns a machine-readable eligibility reason and independent 30/60/120/240-minute coverage flags. Forward horizons begin at the first eligible bar start so the source-to-first-bar delay is not incorrectly counted as part of the market-response window.\n\nThe current archive was replayed against this strict contract: 47 anchor-relative extreme rows; 10 pass; 8 bullish and 2 bearish. Horizon coverage is 10/10/9/4 for 30/60/120/240 minutes. The schema-v1 archive still has no Non-Extreme controls, so this does not create a predictive comparison. The prototype is not wired into the production scan and does not activate schema-v2 collection.\n\n## 7. Decision
 
 **Current historical archive: insufficient for an Extreme vs Non-Extreme predictive comparison.** The strict same-session extreme-only candidate set is just 10 events, and the control group is empty.
 
