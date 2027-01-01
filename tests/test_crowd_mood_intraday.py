@@ -151,5 +151,18 @@ class CrowdMoodArchiveTests(unittest.TestCase):
         self.assertEqual(validate_trend_bar_alignment(reading, bars)["reason"], "bar_duration_not_30m")
 
 
+
+    def test_horizon_windows_start_at_first_eligible_bar_not_trends_timestamp(self):
+        from crowd_mood_intraday import validate_trend_bar_alignment
+        reading = {"market_date": "2026-11-12", "trends_source_timestamp_utc": "2026-11-12T03:50:00Z"}
+        bars = [
+            {"index": "NIFTY", "start": "2026-11-12T04:15:00Z", "end": "2026-11-12T04:45:00Z"},
+            {"index": "NIFTY", "start": "2026-11-12T04:45:00Z", "end": "2026-11-12T05:15:00Z"},
+        ]
+        result = validate_trend_bar_alignment(reading, bars)
+        self.assertTrue(result["eligible"])
+        self.assertEqual(result["horizon_coverage"], {"30": True, "60": True, "120": False, "240": False})
+
+
 if __name__ == "__main__":
     unittest.main()
