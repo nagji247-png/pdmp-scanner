@@ -108,5 +108,48 @@ class CrowdMoodArchiveTests(unittest.TestCase):
         self.assertEqual(archive.get("events", []), [])
 
 
+
+    def test_alignment_accepts_only_bars_after_source_and_reports_horizons(self):
+        from crowd_mood_intraday import validate_trend_bar_alignment
+        reading = {"market_date": "2026-11-12", "trends_source_timestamp_utc": "2026-11-12T03:50:00Z"}
+        bars = [
+            {"index": "NIFTY", "start": "2026-11-12T03:45:00Z", "end": "2026-11-12T04:15:00Z"},
+            {"index": "NIFTY", "start": "2026-11-12T04:15:00Z", "end": "2026-11-12T04:45:00Z"},
+            {"index": "NIFTY", "start": "2026-11-12T04:45:00Z", "end": "2026-11-12T05:15:00Z"},
+            {"index": "NIFTY", "start": "2026-11-12T05:15:00Z", "end": "2026-11-12T05:45:00Z"},
+            {"index": "NIFTY", "start": "2026-11-12T05:45:00Z", "end": "2026-11-12T06:15:00Z"},
+        ]
+        result = validate_trend_bar_alignment(reading, bars)
+        self.assertTrue(result["eligible"])
+        self.assertEqual(result["reason"], "eligible")
+        self.assertEqual(result["delay_minutes"], 10)
+        self.assertEqual(result["horizon_coverage"], {"30": True, "60": True, "120": True, "240": False})
+
+    def test_alignment_rejects_after_hours_source_and_market_date_mismatch(self):
+        from crowd_mood_intraday import validate_trend_bar_alignment
+        bars = [{"index": "NIFTY", "start": "2026-11-12T03:45:00Z", "end": "2026-11-12T04:15:00Z"}]
+        after_hours = {"market_date": "2026-11-12", "trends_source_timestamp_utc": "2026-11-12T10:05:00Z"}
+        mismatch = {"market_date": "2026-11-12", "trends_source_timestamp_utc": "2026-11-11T04:00:00Z"}
+        self.assertEqual(validate_trend_bar_alignment(after_hours, bars)["reason"], "source_outside_session")
+        self.assertEqual(validate_trend_bar_alignment(mismatch, bars)["reason"], "market_date_mismatch")
+
+    def test_alignment_rejects_reading_before_first_bar_and_irregular_cadence(self):
+        from crowd_mood_intraday import validate_trend_bar_alignment
+        reading = {"market_date": "2026-11-12", "trends_source_timestamp_utc": "2026-11-12T03:45:00Z"}
+        delayed = [{"index": "NIFTY", "start": "2026-11-12T04:30:00Z", "end": "2026-11-12T05:00:00Z"}]
+        irregular = [
+            {"index": "NIFTY", "start": "2026-11-12T03:45:00Z", "end": "2026-11-12T04:15:00Z"},
+            {"index": "NIFTY", "start": "2026-11-12T04:30:00Z", "end": "2026-11-12T05:00:00Z"},
+        ]
+        self.assertEqual(validate_trend_bar_alignment(reading, delayed)["reason"], "first_bar_delay_exceeded")
+        self.assertEqual(validate_trend_bar_alignment(reading, irregular)["reason"], "irregular_cadence")
+
+    def test_alignment_rejects_non_30_minute_bar_duration(self):
+        from crowd_mood_intraday import validate_trend_bar_alignment
+        reading = {"market_date": "2026-11-12", "trends_source_timestamp_utc": "2026-11-12T03:45:00Z"}
+        bars = [{"index": "NIFTY", "start": "2026-11-12T03:45:00Z", "end": "2026-11-12T04:00:00Z"}]
+        self.assertEqual(validate_trend_bar_alignment(reading, bars)["reason"], "bar_duration_not_30m")
+
+
 if __name__ == "__main__":
     unittest.main()
