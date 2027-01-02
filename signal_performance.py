@@ -374,6 +374,56 @@ def summarize(events):
 
 
 
+def build_verified_prediction_accuracy(events):
+    """Summarize unique, prospectively recorded stock-direction signals.
+
+    Latest Activity Alerts take precedence over Daily Stock Buying Activity
+    when both record the same instrument on the same signal date. This avoids
+    counting the same stock/session twice and keeps the higher-ranked alert.
+    Market/sector breadth and Contrarian reversal events are intentionally
+    excluded because they are not individual stock predictions.
+    """
+    selected = {}
+    priority = {
+        "DAILY STOCK BUYING ACTIVITY": 1,
+        "LATEST ACTIVITY ALERTS": 2,
+    }
+    for event in events if isinstance(events, list) else []:
+        if not isinstance(event, dict):
+            continue
+        department = event.get("department")
+        if department not in priority:
+            continue
+        instrument = str(event.get("instrument") or "").strip().upper()
+        signal_date = parse_date(event.get("signal_date"))
+        if not instrument or not signal_date:
+            continue
+        key = (signal_date.isoformat(), instrument)
+        old = selected.get(key)
+        if old is None or priority[department] > priority.get(old.get("department"), 0):
+            selected[key] = event
+
+    rows = list(selected.values())
+    correct = sum(e.get("status") == "CORRECT" for e in rows)
+    incorrect = sum(e.get("status") == "INCORRECT" for e in rows)
+    flat = sum(e.get("status") == "FLAT" for e in rows)
+    pending = sum(e.get("status") == "PENDING" for e in rows)
+    unverified = sum(e.get("status") == "UNVERIFIED" for e in rows)
+    evaluated = correct + incorrect
+    return {
+        "evaluated": evaluated,
+        "correct": correct,
+        "incorrect": incorrect,
+        "flat": flat,
+        "pending": pending,
+        "unverified": unverified,
+        "accuracy_pct": round(correct / evaluated * 100, 2) if evaluated else None,
+        "total_signals": len(rows),
+        "deduplication": "one record per instrument and signal date; Latest Activity Alerts preferred",
+        "source_departments": ["LATEST ACTIVITY ALERTS", "DAILY STOCK BUYING ACTIVITY"],
+    }
+
+
 def filter_ledger_events(events, company_symbols, eligible_symbols):
     """Keep historical stock signals inside the current ₹1,000 Cr universe.
 
@@ -448,6 +498,8 @@ def main():
             known_ids.add(event["id"])
     ledger["updated_at"] = stamp.isoformat(timespec="seconds")
     ledger["summary"] = summarize(events)
+    data["verified_prediction_accuracy"] = build_verified_prediction_accuracy(events)
+    DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\\n", encoding="utf-8")
     LEDGER.write_text(json.dumps(ledger, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps({"events": len(events), "departments": ledger["summary"]}, ensure_ascii=False))
 
