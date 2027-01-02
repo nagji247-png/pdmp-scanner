@@ -2336,15 +2336,15 @@ function renderVerifiedAccuracy(v) {
   const box = document.getElementById("verified-accuracy");
   if (!box) return;
 
-  // This panel accepts only separately recorded, prospectively verified predictions.
-  // The legacy Contrarian Watch history is deliberately not reused as prediction accuracy.
+  // Only unique, prospective stock signals with a later verified outcome are counted.
   const evaluated = Number(v && v.evaluated);
   const correct = Number(v && v.correct);
   const incorrect = Number(v && v.incorrect);
   const flat = Number(v && v.flat);
   const pending = Number(v && v.pending);
-  const hasCounts = v && [evaluated, correct, incorrect, flat, pending].every(Number.isFinite)
-    && evaluated >= 0 && correct >= 0 && incorrect >= 0 && flat >= 0 && pending >= 0
+  const unverified = Number(v && v.unverified);
+  const hasCounts = v && [evaluated, correct, incorrect, flat, pending, unverified].every(Number.isFinite)
+    && evaluated >= 0 && correct >= 0 && incorrect >= 0 && flat >= 0 && pending >= 0 && unverified >= 0
     && evaluated === correct + incorrect;
 
   if (!hasCounts || evaluated < 30) {
@@ -2359,15 +2359,16 @@ function renderVerifiedAccuracy(v) {
         </div>
         <div style="font-size:13px;color:#dfe3ef">${countText} कम-से-कम 30 सत्यापित नतीजे होने तक Accuracy प्रतिशत नहीं दिखाया जाएगा।</div>
       </div>
-      <div class="ev"><div>सही भविष्यवाणियाँ</div><div>—</div></div>
-      <div class="ev"><div>गलत भविष्यवाणियाँ</div><div>—</div></div>
+      <div class="ev"><div>सही भविष्यवाणियाँ</div><div>${hasCounts ? correct : "—"}</div></div>
+      <div class="ev"><div>गलत भविष्यवाणियाँ</div><div>${hasCounts ? incorrect : "—"}</div></div>
       <div class="ev"><div>Flat / बिना स्पष्ट चाल</div><div>${hasCounts ? flat : "—"}</div></div>
       <div class="ev"><div>Pending / नतीजा बाकी</div><div>${hasCounts ? pending : "—"}</div></div>
-      <div class="sub" style="margin-top:10px">Contrarian Watch की ऐतिहासिक next-session reversal rate को यहाँ prediction accuracy नहीं माना गया है। इस सेक्शन में केवल पहले से दर्ज संकेत और बाद में वास्तविक बाजार डेटा से जाँचे गए परिणाम आएँगे।</div>`;
+      <div class="ev"><div>Unverified / जाँच नहीं हो सकी</div><div>${hasCounts ? unverified : "—"}</div></div>
+      <div class="sub" style="margin-top:10px">एक ही शेयर और तारीख़ का संकेत एक बार गिना जाता है। Contrarian Watch और सेक्टर के दोहराए गए संकेत इसमें शामिल नहीं हैं।</div>`;
     return;
   }
 
-  const accuracy = correct + incorrect > 0 ? (correct / (correct + incorrect)) * 100 : null;
+  const accuracy = evaluated > 0 ? (correct / evaluated) * 100 : null;
   const accuracyText = accuracy == null ? "—" : accuracy.toFixed(1) + "%";
   box.innerHTML = `
     <div style="display:flex;align-items:center;gap:14px;background:#1e2540;border-radius:8px;padding:12px;margin-bottom:8px">
@@ -2375,11 +2376,14 @@ function renderVerifiedAccuracy(v) {
         <div class="bigm" style="font-size:28px">${accuracyText}</div>
         <div style="font-size:10px;color:#7b82a0;letter-spacing:.5px">VERIFIED ACCURACY</div>
       </div>
-      <div style="font-size:13px;color:#dfe3ef">${correct} सही · ${incorrect} गलत · ${evaluated} जाँचे गए</div>
+      <div style="font-size:13px;color:#dfe3ef">
+        <b>${correct}</b> सही · <b>${incorrect}</b> गलत · <b>${evaluated}</b> जाँचे गए
+      </div>
     </div>
     <div class="ev"><div>Flat / बिना स्पष्ट चाल</div><div>${flat}</div></div>
     <div class="ev"><div>Pending / नतीजा बाकी</div><div>${pending}</div></div>
-    <div class="sub" style="margin-top:10px">Accuracy = सही ÷ (सही + गलत)। Flat और Pending को Accuracy के हर में शामिल नहीं किया गया है।</div>`;
+    <div class="ev"><div>Unverified / जाँच नहीं हो सकी</div><div>${unverified}</div></div>
+    <div class="sub" style="margin-top:10px">Accuracy = सही ÷ (सही + गलत)। एक ही शेयर और तारीख़ का संकेत एक बार गिना जाता है।</div>`;
 }
 
 function renderDivergence(dv, instruments = {}) {
