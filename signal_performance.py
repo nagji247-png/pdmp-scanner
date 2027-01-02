@@ -499,7 +499,7 @@ def main():
     ledger["updated_at"] = stamp.isoformat(timespec="seconds")
     ledger["summary"] = summarize(events)
     data["verified_prediction_accuracy"] = build_verified_prediction_accuracy(events)
-    DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\\n", encoding="utf-8")
+    DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     LEDGER.write_text(json.dumps(ledger, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps({"events": len(events), "departments": ledger["summary"]}, ensure_ascii=False))
 
