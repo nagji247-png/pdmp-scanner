@@ -469,17 +469,21 @@ def load_exchange_calendar(path=EXCHANGE_CALENDAR_PATH):
     if not isinstance(calendar, dict) or calendar.get("exchange") != "NSE":
         raise ValueError("NSE exchange calendar missing or invalid")
     year = calendar.get("calendar_year")
+    years = calendar.get("calendar_years", [year])
     holidays = calendar.get("holidays")
     special = calendar.get("special_sessions")
-    if not isinstance(year, int) or not isinstance(holidays, list) or not isinstance(special, dict):
+    if (not isinstance(year, int) or not isinstance(years, list)
+            or not years or any(not isinstance(item, int) for item in years)
+            or not isinstance(holidays, list) or not isinstance(special, dict)):
         raise ValueError("NSE exchange calendar schema is invalid")
     holiday_dates = {parse_date(item.get("date")) for item in holidays if isinstance(item, dict) and item.get("date")}
     special_dates = {parse_date(key) for key in special}
-    return {"year": year, "holidays": holiday_dates, "special_sessions": special_dates}
+    return {"year": year, "years": set(years), "holidays": holiday_dates, "special_sessions": special_dates}
 
 def is_nse_trading_session(day, calendar):
     day = parse_date(day)
-    if day.year != calendar["year"]:
+    covered_years = calendar.get("years", {calendar["year"]})
+    if day.year not in covered_years:
         raise ValueError(f"NSE calendar does not cover {day.year}")
     if day in calendar["special_sessions"]:
         return True

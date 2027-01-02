@@ -351,6 +351,15 @@ class NSEIndexOptionOIArchiveTests(unittest.TestCase):
         self.assertTrue(nse_archive.is_nse_trading_session("2026-11-08", calendar))
         self.assertFalse(nse_archive.is_nse_trading_session("2026-11-07", calendar))
 
+    def test_exchange_calendar_covers_2026_and_2027_without_weekday_fallback(self):
+        calendar = nse_archive.load_exchange_calendar()
+        self.assertTrue(nse_archive.is_nse_trading_session("2027-01-01", calendar))
+        self.assertFalse(nse_archive.is_nse_trading_session("2027-01-26", calendar))
+        self.assertFalse(nse_archive.is_nse_trading_session("2027-03-10", calendar))
+        self.assertTrue(nse_archive.is_nse_trading_session("2026-11-06", calendar))
+        with self.assertRaisesRegex(ValueError, "does not cover 2028"):
+            nse_archive.is_nse_trading_session("2028-01-03", calendar)
+
     def test_backfill_returns_failure_when_latest_required_session_is_unavailable(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "nse_index_option_oi.json"
