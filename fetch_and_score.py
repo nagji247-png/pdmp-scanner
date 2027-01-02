@@ -780,7 +780,10 @@ def build_asset_component_breakdowns(
     try:
         exchange_calendar = load_exchange_calendar()
         scan_year = int(news_source_date[:4])
-        if exchange_calendar.get("calendar_year") != scan_year:
+        covered_years = exchange_calendar.get(
+            "calendar_years", [exchange_calendar.get("calendar_year")]
+        )
+        if scan_year not in covered_years:
             expected_option_eod_date = "NSE_CALENDAR_UNAVAILABLE"
         else:
             expected_option_eod_date = expected_latest_completed_session(
